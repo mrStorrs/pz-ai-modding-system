@@ -23,6 +23,7 @@ Use this skill when a Project Zomboid mod is broken and you need to find the cau
 - Start with `/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/console.txt`, then check any related crash logs, save logs, or mod-specific output under `/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/`.
 - Look for Lua stack traces, missing files, nil accesses, bad item names, broken event hooks, and load-order problems.
 - Match the log line to the mod file and code path before guessing.
+- On B42.21, `Translator.reportMissingArgumentsFromPastAbuse` errors can abort mod-options construction. Check JSON translation values for literal `%` characters: encode those as `%%`, preserve numbered `%1`–`%9` placeholders and intentional Java format tokens, and pass substitution arguments directly to `getText`. Fetching a numbered template without arguments and then applying `gsub` can leave `$s` fragments. Validate percent-bearing strings with the active Java formatter/`Translator.formatFixer` behavior; Lua syntax checks cannot prove translation correctness.
 
 ### 3. Check Workshop before patching
 
