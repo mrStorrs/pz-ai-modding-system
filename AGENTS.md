@@ -59,3 +59,10 @@ Do not invoke this guide merely because a mod contains loot-related items, capsu
 - `.tools/decompile-pz.sh` is a tracked helper for decompiling Project Zomboid Java classes into the ignored `.pz-reference/` tree. It requires a local Vineflower jar at `.tools/vineflower.jar` or `VINEFLOWER_JAR=/path/to/vineflower.jar`.
 - `.tools/pz-continue-debug.sh` is a tracked local debug launcher that starts Project Zomboid, clicks through Continue, and captures diagnostics under ignored `.runtime/`.
 - `.lua-scripts/` is scratch space for one-off in-game Lua repair snippets. Do not track it unless a script is deliberately promoted into reusable tooling.
+
+## Save Backup Preference
+
+CJ manages save backups with a separate backup program. Do not create automatic
+save backups unless CJ explicitly requests one. Keep mod/configuration rollback
+copies and local Git commits for mod changes. This preference was given on
+2026-11-14 and overrides older automatic-save-backup workflow instructions.
