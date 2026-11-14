@@ -1,0 +1,11 @@
+{
+  "rollback": "/home/cjstorrs/projects/game-mods/zomboid/.runtime/cat-trips/20261114-122103",
+  "configs": [
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods/default.txt",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Lua/pz_modlist_settings.cfg",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/Sandbox/2026-11-13_12-00-47/mods.txt"
+  ],
+  "mod": "companionCatCjsTweaks",
+  "interval": "deterministic 15 to 5 seconds, equal strength/Combat weighting",
+  "validation": "Offline tests passed; in-game validation pending"
+}
