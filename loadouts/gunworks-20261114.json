@@ -1,0 +1,122 @@
+{
+  "date": "2026-11-14",
+  "game": "42.22.2",
+  "installed": [
+    {
+      "workshop": "3722064198",
+      "folder": "Gunworks_gang_framework",
+      "id": "SWMG",
+      "action": "installed",
+      "files": 138,
+      "payload_digest": "78c68048addd67e736952b0f14744df86dd69a1957388646d0afd7edd4e4db93"
+    },
+    {
+      "workshop": "3722134990",
+      "folder": "GunsOfMarz",
+      "id": "GunsOfMarz",
+      "action": "installed",
+      "files": 1272,
+      "payload_digest": "e031c57dd2ab992c346ae2bd8faa417bd62bf265947876aa4bab18ad6e2e11ab"
+    },
+    {
+      "workshop": "3812612054",
+      "folder": "ProjectViewpointADS",
+      "id": "ProjectViewpointADS",
+      "action": "installed",
+      "files": 45,
+      "payload_digest": "83a4404eb2a0bfb8f5d6d12b9a812043c4d43b0783caafb6ab96e81390bf2822"
+    },
+    {
+      "workshop": "3812864848",
+      "folder": "ViewpointTrueBallistics",
+      "id": "ViewpointTrueBallistics",
+      "action": "installed",
+      "files": 83,
+      "payload_digest": "770aa58c43cde29e27261e9e220571c1c1a0b7776d0450d93b19dfcae5bd1390"
+    },
+    {
+      "workshop": "3813194971",
+      "folder": "ViewpointAdvancedThrowables",
+      "id": "ViewpointAdvancedThrowables",
+      "action": "installed",
+      "files": 59,
+      "payload_digest": "9269c418de1f024d5b381843835bbd24dafff5117e54f0f1c3a385020558323e"
+    },
+    {
+      "workshop": "3393104411",
+      "folder": "PushCar",
+      "id": "PushCarMod",
+      "action": "installed",
+      "files": 25,
+      "payload_digest": "4c285e41fc0cc8abe72034d308074d014097cc1cce0930020b001e510f3e7dae"
+    },
+    {
+      "workshop": "3791294616",
+      "folder": "CompanionCat",
+      "id": "CompanionCat",
+      "action": "installed",
+      "files": 142,
+      "payload_digest": "8477a040dac7c236748f035425759de8ce6ee937fe03f1fc1a218ded233b4f66"
+    },
+    {
+      "workshop": "3818873810",
+      "folder": "DGVCurtains",
+      "id": "DGVCurtains",
+      "action": "already current",
+      "files": 472
+    },
+    {
+      "workshop": "3810179295",
+      "folder": "pz3dMinimap",
+      "id": "aparosa_pz3dMinimap",
+      "action": "installed",
+      "files": 112,
+      "payload_digest": "4feb16c82ca4ce1841c0c4175c1dc91fb989a11002eacb848c415de371cde26a"
+    }
+  ],
+  "disabled": [
+    "B42RainsFirearmsAndGunPartsExpanded",
+    "B42RainsFirearmsAndGunPartsMoreCombos",
+    "cjsFirearmAimingOverhaul",
+    "cjsFirearmDamageChanceFix",
+    "companionDogsDobermanCjsTweaks"
+  ],
+  "enabled_order": [
+    "SWMG",
+    "GunsOfMarz",
+    "ProjectViewpointADS",
+    "ViewpointTrueBallistics",
+    "ViewpointAdvancedThrowables",
+    "PushCarMod",
+    "pushCarCjsTweaks",
+    "CompanionCat",
+    "DGVCurtains",
+    "aparosa_pz3dMinimap"
+  ],
+  "configs": [
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods/default.txt",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Lua/pz_modlist_settings.cfg",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/Sandbox/2026-11-13_12-00-47/mods.txt"
+  ],
+  "rollback": "/home/cjstorrs/projects/game-mods/zomboid/.runtime/mod-loadout-20261114/rollback-114941",
+  "push_car_compat": "pushCarCjsTweaks; B42.22 descriptor added to upstream live PushCar",
+  "validation": {
+    "lua_files_parsed": 185,
+    "push_car_action_cases": 24,
+    "java_advice_woven": {
+      "Recoil & ADS": 37,
+      "True Ballistics": 16,
+      "Advanced Throwables": 9
+    },
+    "unmatched_hooks": [
+      "ADS: legacy SceneDrawer.drawCrosshair and FP.snapshot; current AimSnapshot hook passes",
+      "True Ballistics: old multiplayer GameClient.sendPlayerHit and WeaponHit classes; single-player hooks pass"
+    ],
+    "limitations": [
+      "No game launched; gameplay, visuals and performance unverified",
+      "Minimap JAR has no ZombieBuddy Patch annotations to weave in this audit",
+      "New Java modules may request native-mod approval on launch"
+    ],
+    "review": "Targeted dependency, payload hash, load-order, Lua syntax and diff checks passed. CPU pose workaround retained."
+  }
+}
