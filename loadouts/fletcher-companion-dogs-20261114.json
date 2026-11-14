@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-14",
+  "installed": [
+    {
+      "id": "Fletcher",
+      "workshop": "3813857786",
+      "files": 1038,
+      "sha256_manifest": "f566d852db8234e15607965795c4c7a701d828da6b7f8d8fa8ef97c952075af2"
+    },
+    {
+      "id": "FletcherViewpoint",
+      "workshop": "3813857786",
+      "files": 3,
+      "sha256_manifest": "6243817a40b07c34e845542539d9c388c2ba29b0f466ce1a0f0e2a95ac3db1cf"
+    },
+    {
+      "id": "CompanionDogs",
+      "workshop": "3740052292",
+      "files": 754,
+      "sha256_manifest": "166ca511423eb24b78049296e978799108a4672a0413bbcd4aa2234ea944597f"
+    }
+  ],
+  "disabled": [
+    "cjsSimpleBows"
+  ],
+  "retained_enabled": [
+    "cjsCompanionDogsCombatTweaks"
+  ],
+  "rollback": "/home/cjstorrs/projects/game-mods/zomboid/.runtime/bows-dogs/rollback-20261114-121641",
+  "configs": [
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods/default.txt",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Lua/pz_modlist_settings.cfg",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/Sandbox/2026-11-13_12-00-47/mods.txt"
+  ],
+  "verification": "182 Lua syntax checks, five Fletcher Java advice targets, seven existing Dogs tweak test scripts passed; native runtime testing pending. Fletcher tiledef parsed and within limits."
+}
