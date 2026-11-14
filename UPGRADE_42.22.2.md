@@ -4,7 +4,7 @@ Installed 2026-11-14 using the current native Linux Steam payload (build 2648663
 
 W900's obsolete vehicle hook was replaced with the current upstream fix (`rSemiTruck` commit `d7c7c83`). Updated upstream Viewpoint, ShelfContents3D, Near Vegetation, sour_kisel voxel models, Neat Building 1.8.3 and the Standardized Vehicle Upgrades heavy-chain recipe. Existing CJS firearm aiming behavior was ported to the new game API without balance changes.
 
-Five separate compatibility mods were added: `tchernoLibCjsTweaks`, `autoLootCjsTweaks`, `viewpointCjsTweaks`, `modOptionsCjsTweaks`, and `rebalancedYieldsButcheringCjsTweaks`. Eligibility caps were extended for the other validated existing payloads. Default/new-game and saved profiles were updated. Existing saves and their mod lists were not modified.
+Five separate compatibility mods were added: `tchernoLibCjsTweaks`, `autoLootCjsTweaks`, `viewpointCjsTweaks`, `modOptionsCjsTweaks`, and `rebalancedYieldsButcheringCjsTweaks`. Eligibility caps were extended for the other validated existing payloads. Default/new-game and saved profiles were updated. Existing save mod lists were subsequently updated at the user’s request; see `SAVE_MOD_LIST_UPDATE_42.22.2.md`. World and character data were not modified.
 
 ## Evidence and undo records
 
@@ -16,7 +16,7 @@ All task artifacts are under [.runtime/upgrade-20261114](.runtime/upgrade-202611
 - [promotion.json](.runtime/upgrade-20261114/promotion.json): every changed mod path and prior project HEAD.
 - [REVIEW.md](.runtime/upgrade-20261114/REVIEW.md): review findings and limits.
 - [runtime-validation.json](.runtime/upgrade-20261114/runtime-validation.json): final fresh-world test.
-- [save-integrity.json](.runtime/upgrade-20261114/save-integrity.json): 197165 existing save files unchanged.
+- [save-integrity.json](.runtime/upgrade-20261114/save-integrity.json): 197165 existing save files verified before the follow-up mod-list update.
 
 Full backup: `backup-20261114-004445` under the artifact directory, 617125 files verified by SHA-256. Fresh pre-install save/config backup: `pre-install-20261114-011504`, 197169 files verified. The previous active game directory is also retained as `previous-active-game`.
 
