@@ -1,0 +1,13 @@
+# Visceral nightly compatibility
+
+Installed `visceralCjsTweaks` 1.1.0, local commit `346bd68`, for Visceral 1.3.0, Viewpoint 0.1.7-rc4 and PZ 42.22.2. The live mod remains a direct-child project symlink. The new 42.22 payload is selected over the retained older 42.20 payload; no mod-list or upstream JAR changes were needed.
+
+The supplied/current console errors were reproduced against the actual upstream injector: its old texture-buffer anchors no longer match the nightly's shader storage buffers. The compatibility advice restores all six standard/Iris wound injection points, converts wound palette reads to SSBO array access, and preserves the nightly's look-aware art/outline sampling. The failed-program retry now uses GlProgram.paths and link(pack, previous), replacing the removed vertexPath API. It only retries model programs and retains upstream's disable-wounds/one-retry behavior. Existing head-explosion and gore controls are unchanged. No per-frame scans were added.
+
+Validation passed: actual upstream failure reproduction; six injection points; palette and outline checks; advice weaving on installed Visceral methods; fallback API, pack forwarding, result and recursion checks; existing effect-control behavior; Lua syntax; packaging, dependency and symlink checks; staged whitespace review. glslang compiled the resulting core vertex, gbuffer, shadow and outline shaders, and linked model.vert with model_gbuffer.frag. Current upstream manifests had already been checked in the preceding compatibility pass; neither Near Vegetation nor Visceral supplies this fix. No review findings remain in the implemented scope.
+
+Actual GPU rendering, combat wounds/dismemberment and Iris shader-pack integration remain unverified in-game. Restart the game completely to load both this tweak and the preceding Near Vegetation fix. The running game was not controlled, closed or tested. The current console is from before this install and still contains the old failures.
+
+Mod/config rollback copies: `.runtime/visceral-nightly-compat/rollback/` (previous tweak JAR and native approval JSON). The old JAR bytes match the retained 42.20 payload. No saves were copied or changed, per the user's backup preference. Test shader dumps, expanded GLSL and the temporary extracted validator are under `.runtime/visceral-nightly-compat/`; they are untracked. Only the exact new JAR SHA256 was added to the existing native approval list, preserving other decisions: `1fc1b0e08364515eaa8268a5f5f2165f3fe12d54af28e61fb50a41fc96929c45`.
+
+Undo: revert `346bd68` in visceralCjsTweaks and restart; the older payload remains intact. Preserve later native approval decisions if restoring configuration. Nothing was pushed.
