@@ -1,0 +1,10 @@
+{
+  "mod": "gunsOfMarzCjsTweaks",
+  "rollback": "/home/cjstorrs/projects/game-mods/zomboid/.runtime/gom-ammo/rollback-20261114-121120",
+  "configs": [
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods/default.txt",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Lua/pz_modlist_settings.cfg",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/Sandbox/2026-11-13_12-00-47/mods.txt"
+  ],
+  "in_game_test": "pending"
+}
