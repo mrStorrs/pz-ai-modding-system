@@ -1,0 +1,12 @@
+{
+  "mod": "shelfContents3dCjsTweaks",
+  "target": "ShelfContents3D 0.6.8",
+  "rollback": "/home/cjstorrs/projects/game-mods/zomboid/.runtime/shelf-shift/20261114-123258",
+  "configs": [
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods/default.txt",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Lua/pz_modlist_settings.cfg",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/Sandbox/2026-11-13_12-00-47/mods.txt"
+  ],
+  "behavior": "Close only on near-to-far transition while either Shift key is held; original 2.5-tile range",
+  "validation": "Policy tests and both advice weaving checks passed; in-game validation pending"
+}
