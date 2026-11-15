@@ -1,0 +1,16 @@
+{
+  "removed": "ProjectViewpointADS",
+  "rollback": "/home/cjstorrs/projects/game-mods/zomboid/.runtime/remove-ads/20261114-220158",
+  "changed_load_lists": [
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods/default.txt",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Lua/pz_modlist_settings.cfg",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/Sandbox/2026-11-14_13-24-36_crash/mods.txt",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/Sandbox/2026-11-13_12-00-47/mods.txt",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/Sandbox/94822275579477555634/mods.txt",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/Sandbox/2026-11-14_13-24-36/mods.txt"
+  ],
+  "current_save": "Sandbox/2026-11-14_13-24-36",
+  "default_and_continue_match": true,
+  "remaining_mod_count": 412,
+  "installed_payload_archived": true
+}
