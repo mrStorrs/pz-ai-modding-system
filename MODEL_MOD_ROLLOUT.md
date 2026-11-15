@@ -3,9 +3,10 @@
 ## Current status — 2026-11-15
 
 Created 13 separate CJS model packs for custom furniture and decorations used by
-the enabled maps. All are committed locally and pass static validation. **The 13
-new packs are unlinked: installation is pending Project Zomboid closing.** No
-new live mod, load list or Viewpoint consent record has been changed. Empty
+the enabled maps. All are committed locally, pass static validation and are now **installed**.
+Thirteen exact direct-child project links and additions to default, b42-4 and
+the current save mod list were verified with the game closed. Viewpoint consent
+records remain unchanged. Empty
 private repositories have been configured; no commits or assets were pushed.
 
 These packs supply meshes, textures and sprite bindings. They do not change map
@@ -89,22 +90,26 @@ have differences; their current installed/project source payloads are deliberate
 retained and hash-pinned. No map was refreshed as part of modeling. See
 `.runtime/model-map-audit/workshop-source-check.json` for per-file comparisons.
 
-## Install next
+## Installed — 2026-11-15
 
-After game exit, run `python3 .tools/pz-model-packs/install_packs.py` (use
-`--dry-run` to inspect first). The plan preserves maps, existing mod order and
-favorites, adding each pack only where its source and Viewpoint are enabled.
-It targets default, the existing preset and the newest save's mods.txt. The
-script refuses a running game, dirty pack repos and unexpected live entries.
+Installed using `.tools/pz-model-packs/install_packs.py` after verifying the game
+was closed. All 13 exact direct-child project symlinks, clean local commits,
+42.22/common payloads and dependency IDs were checked. Each ID appears once in
+mods/default.txt, preset b42-4 and Sandbox/2026-11-15_08-23-22/mods.txt.
+Existing order, map blocks and favorites are preserved. No save/world binaries
+were changed and no automatic save backup was created.
 
-Installation first makes timestamped, byte-verified **configuration rollback
-copies**, records link state, uses the targeted project-link helper and verifies
-exact direct-child symlinks. No automatic save backup is requested or created.
-The fresh rollback location and install receipt must be recorded here after
-installation. Current plan: `.runtime/model-map-audit/install-plan.diff`.
+Fresh byte-verified configuration rollback and link-state receipt:
+`.runtime/model-map-audit/preinstall-20261115-215158/`.
+Installation receipt: `.runtime/model-map-audit/installed-model-packs.json`.
+The copied configuration hashes were checked again after installation; Viewpoint
+properties remain byte-identical. Pack code/assets were committed beforehand;
+no assets or commits were pushed. Earlier tooling/skill commit: `bf2e4a2`.
 
-Restart afterward and select the new CJS packs in Viewpoint's addon manager.
-The installer does not change consent records or bypass that selection.
+Start the game and select the new CJS packs in Viewpoint's addon manager.
+Consent records were not changed or bypassed. No game was launched for testing;
+the existing console log cannot validate these newly installed packs. Native,
+source, preview and geometry checks above passed; in-game checks remain pending.
 
 ## Grapeseed already installed
 
