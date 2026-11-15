@@ -68,6 +68,8 @@ Run only the probes relevant to the changed files and user request.
 - Verify Java-exposed method names and signatures from active local vanilla usage, decompiled/bytecode evidence, or known working mods before approving new calls. Public Java methods alone do not prove Lua exposure: verify the owner is exposed and prefer the wrapper API used by current vanilla Lua (for example, WorldMapSymbolsV2 instead of raw WorldMapSymbols).
 - Flag dynamic Java userdata probes such as `object[methodName]`, `if object.someMethod then`, or dot-style method guards. Known PZ userdata may not support them reliably.
 - Prefer direct colon calls only after verifying the method owner and signature. Be cautious with `pcall` ladders; Kahlua may still log Java binding errors.
+- For passive ISUIElement HUD overlays, explicitly return false from onRightMouseDown/onRightMouseUp. B42.22 native routing treats nil from inherited handlers as consumed even when setConsumeMouseEvents(false) is set. Verify world-input pass-through as well as rendering.
+
 - Treat global monkey-patches of vanilla UI, build, context-menu, timed-action, render, and inventory methods as high-risk. Trace an unrelated vanilla object through the fallback path.
 - For event hooks, verify event timing and payloads before keying logic to strings or nullable values.
 
