@@ -988,3 +988,35 @@ tweaks directories, instead of resolving a partial directory.
   active Rocco buildable companion. The final cell ledger contains 1,669
   ownership rows, 1,661 distinct cells, and only the eight conflicts that
   predated this requested queue.
+
+## Grapeseed Viewpoint furniture — 2026-11-14
+
+- User requested initial Viewpoint support for invisible, placeable Grapeseed
+  furniture. Added three storage models to the existing `grapeseedCjsTweaks`
+  generic `42/` payload: Tristan's toolbox (24–27), metal cabinet (28–31), and
+  secure safe (42–43), all in `location_gas_paperco_01`. Mod commit `daae51c`;
+  local only. Existing unrelated edits in that repo remain uncommitted.
+- Workshop item `2463499011`, target ID `42Grapeseed`, map token `Grapeseed`.
+  Local Workshop and installed binary/text tiledefs and texture pack match.
+  Binary definitions confirm moveability and S/E/N/W or E/S orientation coverage.
+  Existing model-pack manifests had no bindings for these sprite names.
+- Current Steam page, newest 100 comments (2026-03-13 through 2026-11-08,
+  including all 55 in the last six months), pinned B42 bug-report introduction
+  and all 59 replies checked. No Viewpoint model fix identified. Spawn, roof,
+  loot, and prison-overlap reports are separate map issues; this work does not
+  claim to resolve them or change map cells. Existing ledger conflicts remain.
+- Post-change Zomboid review found no new static findings: native installed
+  Viewpoint 0.1.7-rc4 manifest/OBJ/MTL/PNG loader passes all three models and ten
+  bindings, including triangle winding, finite coordinates, footprint/height,
+  texture coordinates, mip levels, and orientation. Lua parses; diff whitespace
+  passes; actual mesh preview inspected. Total 532 triangles, shared 64×32 PNG,
+  no per-frame Lua work. Frame-time performance remains unmeasured.
+- Existing enabled tweaks mod remains a verified direct-child live symlink.
+  No map/save binaries, load lists, or Viewpoint settings changed; no new map
+  directory override. Rollback mod/config copy was verified at
+  `.runtime/grapeseed-viewpoint/rollback-20261114-220834/`; save backups omitted
+  per the user's preference. Preview: `.runtime/grapeseed-viewpoint/furniture-preview.png`.
+- Game was closed and was not launched. Next: user selects CJS Grapeseed Tweaks
+  in Viewpoint's addon manager and checks all orientations, visibility, floor
+  alignment, pickup/placement, and container access in game. Appearance remains
+  unconfirmed; expand furniture coverage after this initial batch is checked.
