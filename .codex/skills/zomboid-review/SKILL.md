@@ -63,7 +63,7 @@ Run only the probes relevant to the changed files and user request.
 
 - When a shared game method changes signature, audit callers and wrappers across selected live version folders plus common, including CJS patches. Test the current argument identities; a mock copied from the old implementation cannot validate API compatibility.
 
-- PZ Kahlua does not provide standard Lua `package.loaded`. Cache modules returned by `require`; discovery tests must run with `package=nil` so standard Lua cannot hide this runtime mismatch.
+- PZ Kahlua does not provide standard Lua `package.loaded` or global `next`. Cache modules returned by `require`; use the iterator returned by `pairs` for resumable table traversal. Compatibility tests must run with `package=nil` and `next=nil` so standard Lua cannot hide these runtime mismatches.
 
 - Verify Java-exposed method names and signatures from active local vanilla usage, decompiled/bytecode evidence, or known working mods before approving new calls. Public Java methods alone do not prove Lua exposure: verify the owner is exposed and prefer the wrapper API used by current vanilla Lua (for example, WorldMapSymbolsV2 instead of raw WorldMapSymbols).
 - Flag dynamic Java userdata probes such as `object[methodName]`, `if object.someMethod then`, or dot-style method guards. Known PZ userdata may not support them reliably.
