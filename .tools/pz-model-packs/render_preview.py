@@ -8,61 +8,80 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
 
-def dot(a,b):
-    return sum(x*y for x,y in zip(a,b))
 
-
-def render(mesh,atlas,rear=False):
-    width,height=220,220
-    image=Image.new("RGB",(width,height),(33,38,45))
-    pixels=image.load()
-    depth=[-1e9]*(width*height)
-    tex=atlas.image.load()
-    u=(-.8,.6,0) if rear else (.8,-.6,0)
-    v=(.3,.4,.8660254) if rear else (-.3,-.4,.8660254)
-    camera=(-.519615,-.69282,.5) if rear else (.519615,.69282,.5)
-    vertices=[p for ps,_,_ in mesh.faces for p in ps]
-    xs,ys=[dot(p,u) for p in vertices],[dot(p,v) for p in vertices]
-    scale=min(190/max(max(xs)-min(xs),.1),190/max(max(ys)-min(ys),.1))
-    midx,midy=(max(xs)+min(xs))/2,(max(ys)+min(ys))/2
+def render(mesh, atlas, rear=False):
+    width, height = 220, 220
+    image = Image.new("RGB", (width, height), (33, 38, 45))
+    pixels = image.load()
+    depth = [-1e9] * (width * height)
+    tex = atlas.image.load()
+    u = (-0.8, 0.6, 0) if rear else (0.8, -0.6, 0)
+    v = (0.3, 0.4, 0.8660254) if rear else (-0.3, -0.4, 0.8660254)
+    camera = (-0.519615, -0.69282, 0.5) if rear else (0.519615, 0.69282, 0.5)
+    vertices = [p for ps, _, _ in mesh.faces for p in ps]
+    xs, ys = [dot(p, u) for p in vertices], [dot(p, v) for p in vertices]
+    scale = min(190 / max(max(xs) - min(xs), 0.1), 190 / max(max(ys) - min(ys), 0.1))
+    midx, midy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
 
     def project(p):
-        return 110+(dot(p,u)-midx)*scale,110-(dot(p,v)-midy)*scale,dot(p,camera)
+        return (
+            110 + (dot(p, u) - midx) * scale,
+            110 - (dot(p, v) - midy) * scale,
+            dot(p, camera),
+        )
 
-    for ps,material,uv in mesh.faces:
-        a=tuple(ps[1][j]-ps[0][j] for j in range(3))
-        b=tuple(ps[2][j]-ps[0][j] for j in range(3))
-        n=(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
-        length=math.sqrt(dot(n,n))
-        if length<1e-10:
+    for ps, material, uv in mesh.faces:
+        a = tuple(ps[1][j] - ps[0][j] for j in range(3))
+        b = tuple(ps[2][j] - ps[0][j] for j in range(3))
+        n = (
+            a[1] * b[2] - a[2] * b[1],
+            a[2] * b[0] - a[0] * b[2],
+            a[0] * b[1] - a[1] * b[0],
+        )
+        length = math.sqrt(dot(n, n))
+        if length < 1e-10:
             raise ValueError("degenerate preview face")
-        n=tuple(x/length for x in n)
-        if dot(n,camera)<=0:
+        n = tuple(x / length for x in n)
+        if dot(n, camera) <= 0:
             continue
-        shade=.65+.35*max(0,dot(n,(.3,.4,.8660254)))
-        xx,yy,ww,hh=atlas.rects[material]
-        points=[project(p)+(xx+.5+ut*(ww-1),yy+.5+vt*(hh-1)) for p,(ut,vt) in zip(ps,uv)]
-        for j in range(1,len(points)-1):
-            a,b,c=points[0],points[j],points[j+1]
-            ax,ay,az,au,av=a;bx,by,bz,bu,bv=b;cx,cy,cz,cu,cv=c
-            den=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy)
-            if abs(den)<1e-8:
+        shade = 0.65 + 0.35 * max(0, dot(n, (0.3, 0.4, 0.8660254)))
+        xx, yy, ww, hh = atlas.rects[material]
+        points = [
+            project(p) + (xx + 0.5 + ut * (ww - 1), yy + 0.5 + vt * (hh - 1))
+            for p, (ut, vt) in zip(ps, uv)
+        ]
+        for j in range(1, len(points) - 1):
+            a, b, c = points[0], points[j], points[j + 1]
+            ax, ay, az, au, av = a
+            bx, by, bz, bu, bv = b
+            cx, cy, cz, cu, cv = c
+            den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+            if abs(den) < 1e-8:
                 continue
-            for y in range(max(0,int(min(ay,by,cy))),min(height,int(max(ay,by,cy))+1)):
-                for x in range(max(0,int(min(ax,bx,cx))),min(width,int(max(ax,bx,cx))+1)):
-                    aa=((by-cy)*(x-cx)+(cx-bx)*(y-cy))/den
-                    bb=((cy-ay)*(x-cx)+(ax-cx)*(y-cy))/den
-                    cc=1-aa-bb
-                    if min(aa,bb,cc)<0:
+            for y in range(
+                max(0, int(min(ay, by, cy))), min(height, int(max(ay, by, cy)) + 1)
+            ):
+                for x in range(
+                    max(0, int(min(ax, bx, cx))), min(width, int(max(ax, bx, cx)) + 1)
+                ):
+                    aa = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / den
+                    bb = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / den
+                    cc = 1 - aa - bb
+                    if min(aa, bb, cc) < 0:
                         continue
-                    z=aa*az+bb*bz+cc*cz
-                    index=y*width+x
-                    if z<=depth[index]:
+                    z = aa * az + bb * bz + cc * cz
+                    index = y * width + x
+                    if z <= depth[index]:
                         continue
-                    color=tex[int(aa*au+bb*bu+cc*cu),int(aa*av+bb*bv+cc*cv)]
-                    if color[3]<128:
+                    color = tex[
+                        int(aa * au + bb * bu + cc * cu),
+                        int(aa * av + bb * bv + cc * cv),
+                    ]
+                    if color[3] < 128:
                         continue
-                    depth[index]=z
-                    pixels[x,y]=tuple(int(channel*shade) for channel in color[:3])
+                    depth[index] = z
+                    pixels[x, y] = tuple(int(channel * shade) for channel in color[:3])
     return image

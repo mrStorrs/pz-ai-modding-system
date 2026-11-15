@@ -1,134 +1,120 @@
 # Viewpoint Model Pack Rollout
 
-## Scope and workflow
+## Current status — 2026-11-15
 
-User requested model packs for custom placeable furniture in all other enabled
-maps after approving the Grapeseed pilot. This is model-asset work, not new map
-installation: do not modify map cells, terrain, save binaries, or source mods.
-Use separate `CJS <Source Name> 3D Models` projects. When several maps use one
-shared tile pack, model its sprites once under the actual source owner to avoid
-competing bindings. Preserve selected existing Viewpoint packs and original
-Grapeseed models. Do not push unless requested.
+Created 13 separate CJS model packs for custom furniture and decorations used by
+the enabled maps. All are committed locally and pass static validation. **The 13
+new packs are unlinked: installation is pending Project Zomboid closing.** No
+new live mod, load list or Viewpoint consent record has been changed. Empty
+private repositories have been configured; no commits or assets were pushed.
 
-## Grapeseed completed
+These packs supply meshes, textures and sprite bindings. They do not change map
+cells, source maps, collision, loot, save binaries or furniture behavior. Shared
+tile libraries get one source-owner pack, avoiding competing bindings. Existing
+selected Viewpoint packs and Grapeseed's user-confirmed models are preserved.
 
-- `cjsGrapeseed3DModels` 1.1.0 installed at commit `c40ded3`; live symlink verified.
-- 260 models / 267 sprite bindings / 83 families / 44,752 total triangles;
-  maximum new mesh 1,260. Source coverage and native loader checks pass.
-- Installed while the game was closed. User has since restarted it. New packs
-  can be built in unlinked project directories; defer their live installation
-  until game exit or an explicit user-authorized asset update while running.
-- Fresh verified preinstall rollback:
-  `.runtime/grapeseed-model-expansion/preinstall-20261115-072136/`.
-  No save backup per user preference; no saves or load lists edited by install.
-  External cleanup removed some old saves after the snapshot; do not restore
-  them. Viewpoint settings differ only in serialization/comments, not values.
-- Expanded models still need in-game visual checks; initial three were reported
-  working by CJ. Spawn reference: `cjsGrapeseed3DModels/SPAWN.md`.
+| Pack / details | Models | Triangles | Atlas MiB¹ | Local commit | Inventory commands |
+|---|---:|---:|---:|---|---|
+| [Estate39](cjsEstate393DModels/README.md) | 610 | 13,338 | 29.22 | `bd3a15c` | [Spawn](cjsEstate393DModels/SPAWN.md) |
+| [PertsPartyTiles](cjsPertsPartyTiles3DModels/README.md) | 22 | 2,779 | 1.33 | `e52fcc0` | [Spawn](cjsPertsPartyTiles3DModels/SPAWN.md) |
+| [RoccosTiles](cjsRoccosTiles3DModels/README.md) | 1,007 | 71,376 | 45.49 | `08da24f` | [Spawn](cjsRoccosTiles3DModels/SPAWN.md) |
+| [HavenFall](cjsHavenFall3DModels/README.md) | 836 | 60,162 | 55.78 | `099833d` | [Spawn](cjsHavenFall3DModels/SPAWN.md) |
+| [LiuDingTiles](cjsLiuDingTiles3DModels/README.md) | 232 | 29,670 | 13.28 | `b3a54e3` | [Spawn](cjsLiuDingTiles3DModels/SPAWN.md) |
+| [RaccoonCity](cjsRaccoonCity3DModels/README.md) | 1,621 | 184,956 | 95.62 | `23726e0` | [Spawn](cjsRaccoonCity3DModels/SPAWN.md) |
+| [MelosTilesForMiles](cjsMelosTilesForMiles3DModels/README.md) | 479 | 8,612 | 37.19 | `502be97` | [Spawn](cjsMelosTilesForMiles3DModels/SPAWN.md) |
+| [ErikasTiles](cjsErikasTiles3DModels/README.md) | 76 | 3,744 | 2.66 | `de5de1a` | [Spawn](cjsErikasTiles3DModels/SPAWN.md) |
+| [CommunityTilePack](cjsCommunityTilePack3DModels/README.md) | 468 | 210,660 | 23.91 | `de4dffd` | [Spawn](cjsCommunityTilePack3DModels/SPAWN.md) |
+| [Constown](cjsConstown3DModels/README.md) | 231 | 16,668 | 11.95 | `a05c303` | [Spawn](cjsConstown3DModels/SPAWN.md) |
+| [CathayaValley](cjsCathayaValley3DModels/README.md) | 256 | 17,796 | 21.25 | `a14ce31` | [Spawn](cjsCathayaValley3DModels/SPAWN.md) |
+| [WillowbrookBastion](cjsWillowbrookBastion3DModels/README.md) | 986 | 126,789 | 58.44 | `2987744` | [Spawn](cjsWillowbrookBastion3DModels/SPAWN.md) |
+| [RavenCreek](cjsRavenCreek3DModels/README.md) | 4 | 40 | 1.33 | `f7cea8c` | [Spawn](cjsRavenCreek3DModels/SPAWN.md) |
+| **Total new packs** | **6,828** | **746,590** | **397.44** | | |
 
-## Discovery checkpoint
+¹ Unpadded RGBA atlas budget including four mip levels; not measured GPU
+residency or frame-time performance. Furniture uses 1× textures derived from
+2× source canvases, retaining resolution for text, artwork and thin graphics.
+Largest individual mesh: 1,578 triangles. Registration runs once at game start;
+there are no per-frame Lua scans or runtime model generation.
 
-`.tools/pz-model-audit.py` reads the enabled default loadout, selected active
-version/common roots, binary registered tile definitions, compiled lotheader
-sprite dictionaries, and selected Viewpoint pack bindings/groups. Results live
-under ignored `.runtime/model-map-audit/audit.json`. Header references are
-candidate coverage, not proof of an actual placement; some dictionaries can
-contain unused sprites. Before building a source pack, exclude supported vanilla
-names and verify actual artwork, geometry and source ownership.
+## Coverage and limits
 
-Initial audit found 25 map-bearing mods. Maps with no unmatched custom moveable
-references need no additional pack. A source tiledef contains Windows-1252
-property text in Melos; the audited reader handles UTF-8 and that narrow legacy
-encoding instead of dropping the file.
+Discovery examined 25 enabled map-bearing mods, their registered binary tiledefs,
+map-header sprite references, source art and existing selected Viewpoint bindings.
+Header dictionaries can contain unused names: references are candidates, not
+proof that each object is placed. Coverage includes the referenced furniture
+and decoration candidates plus their rotation and multi-square family partners.
 
-Native geometry finding: installed Viewpoint 0.1.7-rc4 `TileMeshes.lookup` and
-assignment lookup still hardcode the `game` namespace. Mod-provided
-`tileGeometry.txt` / depth assignments are reusable source data, but their
-existence alone does not prove Viewpoint coverage. Prototype an offline export
-using the actual game parser and Viewpoint MeshBuilder to preserve authored
-shapes and mirrored UVs. Author only missing shapes; avoid replacing thousands
-of source models with generic guesses. Java export prototype is at
-`.runtime/model-map-audit/ModelGeometryExport.java`; native geometry exports and
-index are under `.runtime/model-map-audit/geometry/`.
+The twelve general-source ledgers record **zero unresolved in-scope sprites**,
+312 already-supported floor variants and 637 explicit exclusions. Exclusions
+cover building walls/pavilions/cornices/bridges, full-size vehicle wrecks and
+motorcycles, giant city monuments, Raccoon's landscape trees, and eight
+unreferenced ambiguous Willow display fragments. This is not a replacement for
+all scenery in these maps. Raven Creek's separate pack covers four custom signs.
 
-## Source-owner queue
+Blackpine uses Perts, Melos, Erika and Community packs; Begonia uses LiuDing and
+Rocco; Dawn uses Rocco. Other packs cover their named source maps. Mods without
+unmatched in-scope custom references need no extra model pack.
 
-Counts below are unmatched custom moveable names referenced by enabled map
-headers before native geometry/assignment evaluation, not final modeling totals.
+Native authored geometry is retained when usable. Missing shapes use inspected,
+low-polygon geometry with the original source artwork. Irregular clutter and
+figurines are coarse 3D approximations; hidden surfaces are inferred. Static
+checks cannot establish exact visual fidelity. In-game rotations, alignment,
+multi-piece assembly, pickup/replacement, container access and representative
+late-game performance remain to be checked. No test objects were added to saves.
 
-| Source owner | Candidate variants | Maps using these sprites | State |
-|---|---:|---|---|
-| RavenCreekB42 | 1 | RavenCreekB42 | 4 models; native tests + visual preview pass; unlinked; commit bbc6b3a |
-| Erikas_Tiles | 11 | BlackpineCounty | Audit native shapes/artwork next |
-| PertsPartyTiles | 15 | BlackpineCounty | 22 models; native checks pass; decorative figures need authored volume; unlinked |
-| melos_tiles_for_miles_pack | 142 | BlackpineCounty | Audit native shapes/artwork next |
-| Cathaya Valley 2.0 B42 version | 156 | Cathaya Valley 2.0 B42 version | Audit native shapes/artwork next |
-| Constown42 | 200 | Constown42 | Audit native shapes/artwork next |
-| UnofficialMappersCommunityTilePack | 224 | BlackpineCounty, Cathaya Valley 2.0 B42 version | Audit native shapes/artwork next |
-| Estate 39 | 413 | Estate 39 | 610 models +26 native floor variants; no unresolved; visual QA ongoing; unlinked |
-| Willowbrook Bastion! | 529 | Willowbrook Bastion! | Audit native shapes/artwork next |
-| LiuDing_Tiles | 540 | Begonia_Town | Audit native shapes/artwork next |
-| Roccos_Tiles | 750 | Begonia_Town, dawn_town | Audit native shapes/artwork next |
-| HavenFall | 767 | HavenFall | Audit native shapes/artwork next |
-| RaccoonCityB42 | 1441 | RaccoonCityB42 | Audit native shapes/artwork next |
+## Verification
 
-## Next actions
+- Installed Viewpoint manifest/OBJ/MTL/PNG loaders pass all 6,828 models, including
+  finite vertices, bounds, UVs, winding, nondegenerate faces, budgets and mip levels.
+- Every OBJ was rendered from front and rear; all 13 galleries have zero empty
+  or near-empty view flags. Representative objects and multi-piece assemblies
+  were inspected against source artwork and corrected.
+- Eight geometry regression checks, Python compilation, undefined-name lint,
+  Lua syntax and one-time registration checks pass.
+- Zero duplicate new direct bindings and zero conflicts with selected existing
+  pack bindings/groups. Source hashes and active 42.22/common packaging checked.
+- A Perts rebuild in an isolated detached worktree produced byte-identical
+  runtime assets and coverage.json. The temporary worktree was removed.
 
-1. Finish native geometry/alias coverage census and validate exported coordinates,
-   normals and texture mapping against a representative native source model.
-2. Complete Raven Creek's four custom Ominous sign variants first (the other
-   registered road-sign names are vanilla overrides), then process each source
-   owner in the queue, retaining an explicit modeled/covered/unresolved ledger.
-3. Keep authored geometry when available. Inspect contact sheets before building
-   missing furniture; verify grid sections, rotations, references, all native
-   loaders, previews, bounds, budgets, source drift and spawn commands.
-4. Create local commits, install completed packs with verified mod/config rollback
-   and precise dependency/load-list updates, and report remaining visual checks.
+Detailed evidence is ignored under `.runtime/model-map-audit/`: audit.json,
+source checks, per-pack coverage/build/native-loader logs, verified-render logs,
+render galleries, binding-overlaps.json and model-pack-commits.json. The current
+console log predates these uninstalled packs and cannot verify their runtime use.
 
-## Native export checkpoint
+## Source provenance
 
-Other source packs are unlinked prototypes. Initial native-loader checks passed
-for Rocco (781 models), HavenFall (539), LiuDing (138), Raccoon (64), Melos
-(417), Erika (4) and Community (83). Their unresolved sprites remain recorded
-in each coverage.json. No completion or live enablement is implied. Constown,
-Cathaya and Willowbrook still need authored geometry. Exact full-canvas alpha
-silhouette matches can recover shared native shapes only when the resulting
-shape is unambiguous; inspect actual output before installation.
+Raven, Perts, Rocco, Cathaya, Melos, Community and Raccoon relevant source assets
+match local Workshop payloads. Estate, Erika, Constown, Haven, LiuDing and Willow
+have differences; their current installed/project source payloads are deliberately
+retained and hash-pinned. No map was refreshed as part of modeling. See
+`.runtime/model-map-audit/workshop-source-check.json` for per-file comparisons.
 
-Estate live robin.tiles/robin.pack differ from the Workshop payload, while its
-floor pack matches. The current project is the live source (clean commit
-d579a84); models intentionally target it. Do not refresh map payloads as part
-of this asset-only task. Raven Creek and Perts source packs/tiledefs match their
-local Workshop files byte-for-byte.
+## Install next
 
-## Completed project checkpoints
+After game exit, run `python3 .tools/pz-model-packs/install_packs.py` (use
+`--dry-run` to inspect first). The plan preserves maps, existing mod order and
+favorites, adding each pack only where its source and Viewpoint are enabled.
+It targets default, the existing preset and the newest save's mods.txt. The
+script refuses a running game, dirty pack repos and unexpected live entries.
 
-- Raven Creek: `bbc6b3a`, 4 custom signs, 40 triangles; unlinked.
-- Estate 39: `86ab7b6`, 610 models plus 26 native floors; 13,620 triangles;
-  catalogue/source/Lua/native checks pass; unlinked; in-game placement pending.
-- Erika: `86e4923`, 76 models plus 1 native floor; 3,408 triangles;
-  catalogue/source/Lua/native checks pass; unlinked; in-game placement pending.
-  Live Erika tiledefs/pack differ from Workshop; clean live/project sources are
-  intentionally retained and hash-pinned. Do not refresh the map dependencies.
+Installation first makes timestamped, byte-verified **configuration rollback
+copies**, records link state, uses the targeted project-link helper and verifies
+exact direct-child symlinks. No automatic save backup is requested or created.
+The fresh rollback location and install receipt must be recorded here after
+installation. Current plan: `.runtime/model-map-audit/install-plan.diff`.
 
-The broader prototypes now include generated furniture approximations; these
-need review against source art and actual OBJ previews. Native geometry is
-preferred where available. No generic prototype is installed or claimed as
-finished. Shared atlas GPU allocations are deduplicated by canonical texture
-path in the current Viewpoint PackArt cache (verified bytecode); frame-time
-performance still requires representative in-game measurement.
+Restart afterward and select the new CJS packs in Viewpoint's addon manager.
+The installer does not change consent records or bypass that selection.
 
-## Current validation checkpoint
+## Grapeseed already installed
 
-Every generated OBJ in Estate 39 (610) and Erika (76) was rendered from front
-and rear; neither catalogue has an empty-view flag. The source strings/IDs and
-original art are retained; representative and lowest-coverage views were
-inspected. Full in-game assembly and placement remain pending.
+`cjsGrapeseed3DModels` 1.1.0 is live at `c40ded3`: 260 models / 267 bindings /
+83 families / 44,752 triangles (maximum new mesh 1,260). The original toolbox,
+cabinet and safe are byte-identical and CJ reported them working perfectly.
+Expanded models pass source/native/preview checks; expanded in-game checks remain
+pending. [Inventory commands](cjsGrapeseed3DModels/SPAWN.md).
 
-Rocco now accounts for all 1,007 requested variants, 64,808 triangles, at most
-488 triangles per mesh. Its source tiledef and pack exactly match Workshop
-3666137359. Atlas packing reduced the unpadded four-mip RGBA footprint from
-168,509,440 to 103,403,520 bytes; this is an asset budget, not measured GPU
-residency or frame-time performance. Full render pass is being rerun after
-repairing one-sided display planes. Perts now has solid Halloween display
-figures; all 22 models pass native checks and front/rear empty-view probes.
+Verified mod/config rollback:
+`.runtime/grapeseed-model-expansion/preinstall-20261115-072136/`.
+No save backup or save/world binary changes. Historical source/map review remains
+in MAP_MOD_ROLLOUT.md; these asset-only packs do not alter the map-cell ledger.

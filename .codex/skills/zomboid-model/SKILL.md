@@ -102,8 +102,24 @@ inspection rather than an assumed index-to-rotation rule.
   are coarse occlusion proxies, not finished furniture meshes. Exporting them
   directly can leave holes or turn chairs into blocks; inspect the actual
   generated OBJ and add real legs/openings or solid backs as appropriate.
+  Preserve usable composite source geometry; replacing a stacked-desk assembly
+  with a generic table loses real parts. Thin disconnected panels can form a
+  nonplanar object, so test each connected surface for two-sided rendering.
+  Packed art can be uniformly translucent; alpha below 200 is not missing art.
+  Source `SpriteGridPos` values are world-oriented: undo `Facing` before choosing
+  canonical end panels, arms or headboards. Preview whole assemblies as well as
+  individual sections. Some depth files repeat the complete object per section;
+  partition verified identical world geometry between grid cells to avoid overlap.
   Native parsing and low polygon counts do not establish good visuals or
   measured runtime performance.
+  Compare source art with actual OBJ previews: empty-view checks cannot detect
+  a wrong object type, floating floor furniture or a missing composite part.
+  Gameplay names can be misleading (a lamp holder may be a table). Keep original
+  properties intact and record render-only interpretation separately. Run
+  undefined-name checks on offline generators as well as complete native builds.
+  `WallObject` describes placement, not planar geometry: mounted cabinets and
+  toilets still need volume. Restrict special-case geometry to verified sprites;
+  generic decoration names can cover bottles, clocks and figures in one sheet.
 - Apply `zomboid-review`, verify layout and live links, review the diff, and
   create local commits covering only task changes. Do not push without a user
   request. Distinguish completed static checks from remaining in-game checks.
