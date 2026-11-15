@@ -71,6 +71,16 @@ class Mesh:
         for points in [(a,d,c,b),(e,f,g,h),(a,b,f,e),(d,h,g,c),(a,e,h,d),(b,c,g,f)]:
             self.face(points, color)
 
+    def segment(self, a, b, radius, color, sides=8):
+        axis=[b[i]-a[i] for i in range(3)];length=math.sqrt(sum(x*x for x in axis))
+        if length<=1e-8:raise ValueError('zero-length segment')
+        axis=[x/length for x in axis];ref=(1,0,0) if abs(axis[0])<.8 else (0,1,0)
+        u=(axis[1]*ref[2]-axis[2]*ref[1],axis[2]*ref[0]-axis[0]*ref[2],axis[0]*ref[1]-axis[1]*ref[0]);length=math.sqrt(sum(x*x for x in u));u=[x/length for x in u]
+        v=(axis[1]*u[2]-axis[2]*u[1],axis[2]*u[0]-axis[0]*u[2],axis[0]*u[1]-axis[1]*u[0])
+        rings=[[(p[j]+radius*(u[j]*math.cos(i*math.tau/sides)+v[j]*math.sin(i*math.tau/sides))) for j in range(3)] for p in (a,b) for i in range(sides)]
+        bottom,top=rings[:sides],rings[sides:];self.face(bottom[::-1],color);self.face(top,color)
+        for i in range(sides):j=(i+1)%sides;self.face([bottom[i],bottom[j],top[j],top[i]],color)
+
     def frustum(self, x, y, z, r0, r1, height, color, sides=8):
         a = [(x+r0*math.cos(i*math.tau/sides), y+r0*math.sin(i*math.tau/sides), z) for i in range(sides)]
         self.face(list(reversed(a)), color)

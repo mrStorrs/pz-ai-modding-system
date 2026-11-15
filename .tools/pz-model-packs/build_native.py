@@ -8,6 +8,7 @@ from furniture_templates import make as furniture_template
 from furniture_templates import sampled_material
 from authored_models import make as authored_model
 from inspected_furniture import make as inspected_furniture
+from plants import make as plant_model
 
 WORKSPACE=Path(__file__).resolve().parents[2]
 AUDIT=WORKSPACE/'.runtime/model-map-audit'
@@ -19,6 +20,10 @@ def mesh_from_native(data,name,values,image=None,solid_images=None,fill_backs=Fa
     # A volumetric prop needs solid backs where single-view art has no pixels.
     first=data[:3];normal=data[5:8]
     volumetric=any(abs(sum((data[i+j]-first[j])*normal[j] for j in range(3)))>.02 for i in range(0,len(data),8))
+    front_texture=name
+    if fill_backs and volumetric and image is not None:
+        body=sampled_material(image,solid_images,.8);opaque=solid_images[body].resize(image.size);opaque.alpha_composite(image)
+        front_texture=name+'_opaque';solid_images[front_texture]=opaque
 
     for start in range(0,len(data),24):
         raw=[data[i:i+8] for i in (start,start+8,start+16)]
@@ -31,7 +36,7 @@ def mesh_from_native(data,name,values,image=None,solid_images=None,fill_backs=Fa
         normal=(raw[0][5],raw[0][7],raw[0][6])
         if sum(a*b for a,b in zip(cross,normal))<0:
             points.reverse();uv.reverse()
-        material=name
+        material=front_texture
         if fill_backs and volumetric and image is not None and sum(raw[0][i+5]*direction for i,direction in enumerate((1,.8164966,1)))<0:
             material=sampled_material(image,solid_images,.8)
             uv=[(.1,.1),(.9,.1),(.5,.9)]
@@ -43,7 +48,10 @@ def family(name,props):
 
 def build(owner,update=False):
     report=json.loads((AUDIT/'audit.json').read_text())
-    display,modid=json.loads((AUDIT/'owner-config.json').read_text())[owner]
+    for entry in report['tilefiles']:
+        if entry['mod']==owner and hashlib.sha256(Path(entry['path']).read_bytes()).hexdigest()!=entry['sha256']:
+            raise ValueError('Source tile definitions changed; rerun source audit: '+entry['path'])
+    display,modid=json.loads((Path(__file__).parent/'owners.json').read_text())[owner]
     root=WORKSPACE/modid
     if root.exists():
         if not update:raise ValueError('Refusing to overwrite existing project: '+str(root))
@@ -54,12 +62,15 @@ def build(owner,update=False):
     root.mkdir(exist_ok=True);subprocess.run(['git','init','-q','-b','main'],cwd=root,check=True)
     census=json.loads((AUDIT/'geometry/census.json').read_text())
     needed={name for name,value in census.items() if value['owner']==owner}
+    if update:needed.update(prior['requested_candidates'])
     wanted_families={family(name,report['custom_moveables'][name]['properties']) for name in needed}
     # Include source rotation/grid partners within the same named tileset family.
     needed|={name for name,value in report['custom_moveables'].items() if value['owner']==owner
              and family(name,value['properties']) in wanted_families and any(family(name,value['properties'])[1:])}
     geometry={};aliases={}
     for entry in json.loads((AUDIT/'geometry/index.json').read_text()):
+        if entry['ok'] and 'source_sha256' in entry and hashlib.sha256(Path(entry['source']).read_bytes()).hexdigest()!=entry['source_sha256']:
+            raise ValueError('Native geometry changed; rerun export: '+entry['source'])
         if entry['ok']:geometry.setdefault(entry['owner'],{}).update(json.loads(Path(entry['output']).read_text())['meshes'])
     roots={key:value['roots'] for key,value in report['active_mods'].items()}
     roots['game']=['/home/cjstorrs/games/Project Zomboid Linux 42.20.0/game/projectzomboid']
@@ -93,19 +104,30 @@ def build(owner,update=False):
                 entries=texturepack(pack,needed)
                 art.update({n:entries[n] for n in needed if n in entries})
                 sources.append({'path':str(pack),'sha256':hashlib.sha256(pack.read_bytes()).hexdigest()})
+    grid_groups=collections.defaultdict(list)
+    for n in needed:
+        p=report['custom_moveables'][n]['properties']
+        if 'SpriteGridPos' in p:grid_groups[(*family(n,p),p.get('Facing'))].append(tuple(map(int,p['SpriteGridPos'].split(','))))
+    def with_grid(name,props):
+        grid=grid_groups.get((*family(name,props),props.get('Facing')),[(0,0)])
+        return dict(props,_GridBounds=(min(x for x,y in grid),max(x for x,y in grid),min(y for x,y in grid),max(y for x,y in grid)))
     meshes={};conversion={};records={};solid_images={};supported={}
     for name,source in sorted(resolved.items()):
         props=report['custom_moveables'][name]['properties']
         if 'solidfloor' in props:
             supported[name]='Viewpoint native floor rendering';unresolved.pop(name,None);continue
         if name not in art:unresolved[name]='Missing packed source artwork';continue
-        authored=authored_model(owner,name,props,art[name][0],art[name][1],solid_images)
+        if art[name][1].getbbox() is None:unresolved[name]='Fully transparent source artwork';continue
+        authored=authored_model(owner,name,with_grid(name,props),art[name][0],art[name][1],solid_images)
+        if authored is None:authored=plant_model(name,props,art[name][0],art[name][1],solid_images)
+        if authored is None and props.get('CustomName','').lower() in ('bath','bathtub'):
+            authored=inspected_furniture(owner,name,with_grid(name,props),art[name][0],art[name][1],solid_images)
         if authored is not None:
             mesh,kind=authored;meshes[name]=mesh
             records[name]={'properties':props,'triangles':mesh.triangles(),'native_source':None,'authored_shape':kind}
             unresolved.pop(name,None);continue
         if source is None:
-            replacement=inspected_furniture(owner,name,props,art[name][0],art[name][1],solid_images)
+            replacement=inspected_furniture(owner,name,with_grid(name,props),art[name][0],art[name][1],solid_images)
             if replacement:
                 mesh,kind=replacement;meshes[name]=mesh
                 records[name]={'properties':props,'triangles':mesh.triangles(),'native_source':None,'authored_shape':kind}
@@ -114,7 +136,7 @@ def build(owner,update=False):
         closed=any(word in props.get('CustomName','').lower() for word in ('counter','cabinet','locker','fridge','refriger','vending','drawer','crate','box','barrel','drum','safe','bin','dumpster','container','oven','stove','washing','dryer','microwave','dishwasher','photocopier'))
         mesh,discarded=mesh_from_native(geometry[source[0]][source[1]],name,art[name][0],art[name][1],solid_images,closed)
         if not mesh.faces:unresolved[name]='Native geometry contains no non-degenerate faces';continue
-        replacement=furniture_template(geometry[source[0]][source[1]],name,art[name][0],art[name][1],props,solid_images)
+        replacement=furniture_template(geometry[source[0]][source[1]],name,art[name][0],art[name][1],with_grid(name,props),solid_images)
         if replacement is not None:mesh,template_kind=replacement
         else:template_kind=None
         meshes[name]=mesh;conversion[name]={'namespace':source[0],'geometry_name':source[1],'discarded_degenerate_triangles':discarded}
@@ -131,7 +153,9 @@ def build(owner,update=False):
             path=assets/(name+'.obj');mesh.write(path,atlas);path.write_text(path.read_text().replace('mtllib placeables.mtl',f'mtllib page-{page}.mtl'))
             manifest.extend([f'model.{name}={name}.obj',f'bind.{name}={name},0,0,0,0,1'])
     (assets/'package.properties').write_text('\n'.join(manifest)+'\n')
-    metadata={'source_owner':owner,'source_packs':sources,'sprites':records,'already_supported':supported,'unresolved':unresolved,'requested_candidates':sorted(needed)}
+    definitions=[{'path':e['path'],'sha256':e['sha256']} for e in report['tilefiles'] if e['mod']==owner]
+    source_geometry=[{'path':e['source'],'sha256':hashlib.sha256(Path(e['source']).read_bytes()).hexdigest()} for e in json.loads((AUDIT/'geometry/index.json').read_text()) if e['owner']==owner]
+    metadata={'source_owner':owner,'source_packs':sources,'source_tiledefs':definitions,'source_geometry':source_geometry,'sprites':records,'already_supported':supported,'unresolved':unresolved,'requested_candidates':sorted(needed)}
     (root/'coverage.json').write_text(json.dumps(metadata,indent=2)+'\n')
     (root/'42.22/mod.info').write_text(f'name=CJS {display} 3D Models\nid={modid}\ndescription=Viewpoint models using authored {display} furniture geometry.\nposter=poster.png\nauthor=CJ Storrs\nmodversion=0.1.0\nversionMin=42.22.0\nrequire=\\{owner},\\Viewpoint\n')
     if meshes:art[next(iter(meshes))][1].save(root/'42.22/poster.png')
@@ -139,7 +163,7 @@ def build(owner,update=False):
     (lua/(modid+'.lua')).write_text(f'Events.OnGameStart.Add(function()\n    if not Viewpoint.ModelPacks.register("{modid}", "media/models/package.properties") then\n        error("[{modid}] Model registration failed")\n    end\nend)\n')
     (root/'.gitignore').write_text('__pycache__/\n*.pyc\n')
     (root/'README.md').write_text(f'# CJS {display} 3D Models\n\nUnlinked work-in-progress model pack. Uses original authored geometry exported\nwith the installed game parser and Viewpoint MeshBuilder, preserving each\nsource sprite and its geometry/depth alias. Volumetric rear faces use sampled\nsolid colors where single-view source art would otherwise leave holes. Original artwork and geometry remain\nthe work of their source creators.\n\nCurrent models: {len(meshes)}. Unresolved variants: {len(unresolved)}. See coverage.json.\nDo not describe this pack as complete or install until unresolved items are\nmodeled/reviewed and all native loaders and previews pass. No map or save data\nis modified.\n')
-    print(modid,len(meshes),'native models,',len(unresolved),'unresolved; source triangles',sum(m.triangles() for m in meshes.values()))
+    print(modid,len(meshes),'models,',len(unresolved),'unresolved; source triangles',sum(m.triangles() for m in meshes.values()))
     return root
 
 if __name__=='__main__':

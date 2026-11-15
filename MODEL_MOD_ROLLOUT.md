@@ -100,3 +100,20 @@ floor pack matches. The current project is the live source (clean commit
 d579a84); models intentionally target it. Do not refresh map payloads as part
 of this asset-only task. Raven Creek and Perts source packs/tiledefs match their
 local Workshop files byte-for-byte.
+
+## Completed project checkpoints
+
+- Raven Creek: `bbc6b3a`, 4 custom signs, 40 triangles; unlinked.
+- Estate 39: `86ab7b6`, 610 models plus 26 native floors; 13,620 triangles;
+  catalogue/source/Lua/native checks pass; unlinked; in-game placement pending.
+- Erika: `86e4923`, 76 models plus 1 native floor; 3,408 triangles;
+  catalogue/source/Lua/native checks pass; unlinked; in-game placement pending.
+  Live Erika tiledefs/pack differ from Workshop; clean live/project sources are
+  intentionally retained and hash-pinned. Do not refresh the map dependencies.
+
+The broader prototypes now include generated furniture approximations; these
+need review against source art and actual OBJ previews. Native geometry is
+preferred where available. No generic prototype is installed or claimed as
+finished. Shared atlas GPU allocations are deduplicated by canonical texture
+path in the current Viewpoint PackArt cache (verified bytecode); frame-time
+performance still requires representative in-game measurement.

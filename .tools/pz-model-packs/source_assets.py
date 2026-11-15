@@ -26,7 +26,11 @@ def tiledefs(path):
     def line():
         nonlocal pos
         end = data.index(b"\n", pos)
-        value = data[pos:end].decode().strip()
+        raw = data[pos:end]
+        try:
+            value = raw.decode('utf-8').strip()
+        except UnicodeDecodeError:
+            value = raw.decode('cp1252').strip()
         pos = end + 1
         return value
 

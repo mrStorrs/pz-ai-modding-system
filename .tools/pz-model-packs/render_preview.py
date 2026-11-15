@@ -66,4 +66,3 @@ def render(mesh,atlas,rear=False):
                     depth[index]=z
                     pixels[x,y]=tuple(int(channel*shade) for channel in color[:3])
     return image
-
