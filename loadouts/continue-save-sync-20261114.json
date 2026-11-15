@@ -1,0 +1,10 @@
+{
+  "save": "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/Sandbox/2026-11-14_13-24-36/mods.txt",
+  "added": [
+    "shelfContents3dCjsTweaks",
+    "gunsOfMarzCjsTweaks"
+  ],
+  "rollback": "/home/cjstorrs/projects/game-mods/zomboid/.runtime/continue-loadout/20261114-205318",
+  "verified": "413 IDs match default in order",
+  "metadata_fix": "GoM tweak dependency IDs separated with a comma"
+}

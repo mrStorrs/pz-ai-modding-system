@@ -79,6 +79,8 @@ When enabling, disabling, adding, or removing mods from a loadout, update all ac
 Rules:
 
 - Use the actual `id=` from the relevant `mod.info`, not the display name or folder name.
+- Resolve Continue's current save from the active user-data `latestSave.ini` (save name, then game mode) on each loadout change; do not reuse a remembered save path or infer it from `mods.txt` modification times. Verify that save's ordered IDs against the intended default loadout.
+- Separate multiple `mod.info` dependency IDs with commas (for example `require=\GunsOfMarz,\ZombieBuddy`); concatenated backslash-prefixed IDs are not separate dependencies.
 - Search for existing entries before editing; do not duplicate an ID.
 - Preserve the existing load order. For additions, append near the matching tail of the active list or preset instead of alphabetizing.
 - Treat `Lua/saved_builds.txt` as character occupation/trait builds, not a mod load list.
