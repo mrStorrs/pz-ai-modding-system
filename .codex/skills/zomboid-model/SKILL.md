@@ -14,7 +14,10 @@ terrain, loot, or collision rules.
 
 - Read workspace `AGENTS.md`, `b42.20-codex-instructions.md`, and the local
   `zomboid-modding` skill. The active-build section takes precedence over old
-  version notes and directory names. Apply map instructions for map work.
+  version notes and directory names. A model pack that only supplies meshes,
+  textures and bindings is not a map mod: inspecting source-map furniture does
+  not trigger map-install/cell-rollout procedures. Apply map instructions when
+  actually changing map payloads or map enablement.
 - Keep models in **CJS <Target Name> 3D Models**, folder/ID
   `cjs<TargetName>3DModels`, repo `pz-cjs-<target-name>-3d-models`.
   Require the target and Viewpoint, not its tweaks mod. Keep gameplay/map
@@ -95,8 +98,12 @@ inspection rather than an assumed index-to-rotation rule.
   `cjsGrapeseed3DModels/tests/` is a local example; inspect current APIs before
   reusing its reflective test harness.
 - Inspect rendered previews, including rear and side views for volumetric
-  objects. Native parsing and low polygon counts do not establish good visuals
-  or measured runtime performance.
+  objects. Mod-authored tile-depth boxes often depend on sprite alpha and
+  are coarse occlusion proxies, not finished furniture meshes. Exporting them
+  directly can leave holes or turn chairs into blocks; inspect the actual
+  generated OBJ and add real legs/openings or solid backs as appropriate.
+  Native parsing and low polygon counts do not establish good visuals or
+  measured runtime performance.
 - Apply `zomboid-review`, verify layout and live links, review the diff, and
   create local commits covering only task changes. Do not push without a user
   request. Distinguish completed static checks from remaining in-game checks.

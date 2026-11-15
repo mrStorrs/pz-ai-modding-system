@@ -1,0 +1,146 @@
+"""Create an unlinked model project from audited native source geometry."""
+from pathlib import Path
+import argparse,collections,hashlib,json,math,re,shutil,subprocess
+from model_geometry import Atlas,Mesh
+from source_assets import texturepack
+from PIL import Image
+from furniture_templates import make as furniture_template
+from furniture_templates import sampled_material
+from authored_models import make as authored_model
+from inspected_furniture import make as inspected_furniture
+
+WORKSPACE=Path(__file__).resolve().parents[2]
+AUDIT=WORKSPACE/'.runtime/model-map-audit'
+
+def mesh_from_native(data,name,values,image=None,solid_images=None,fill_backs=False):
+    _,_,width,height,ox,oy,ow,oh=values
+    scale=1 if (ow,oh)==(64,128) else 2
+    mesh=Mesh();discarded=0
+    # A volumetric prop needs solid backs where single-view art has no pixels.
+    first=data[:3];normal=data[5:8]
+    volumetric=any(abs(sum((data[i+j]-first[j])*normal[j] for j in range(3)))>.02 for i in range(0,len(data),8))
+
+    for start in range(0,len(data),24):
+        raw=[data[i:i+8] for i in (start,start+8,start+16)]
+        points=[(p[0],p[2],p[1]) for p in raw]
+        uv=[(max(0,min(1,(p[3]*scale-ox)/width)),max(0,min(1,(p[4]*scale-oy)/height))) for p in raw]
+        u=[points[1][i]-points[0][i] for i in range(3)];v=[points[2][i]-points[0][i] for i in range(3)]
+        cross=(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])
+        if sum(n*n for n in cross)<=1e-18:
+            discarded+=1;continue
+        normal=(raw[0][5],raw[0][7],raw[0][6])
+        if sum(a*b for a,b in zip(cross,normal))<0:
+            points.reverse();uv.reverse()
+        material=name
+        if fill_backs and volumetric and image is not None and sum(raw[0][i+5]*direction for i,direction in enumerate((1,.8164966,1)))<0:
+            material=sampled_material(image,solid_images,.8)
+            uv=[(.1,.1),(.9,.1),(.5,.9)]
+        mesh.face(points,material,uv)
+    return mesh,discarded
+
+def family(name,props):
+    return name.rsplit('_',1)[0],props.get('GroupName',''),props.get('CustomName','')
+
+def build(owner,update=False):
+    report=json.loads((AUDIT/'audit.json').read_text())
+    display,modid=json.loads((AUDIT/'owner-config.json').read_text())[owner]
+    root=WORKSPACE/modid
+    if root.exists():
+        if not update:raise ValueError('Refusing to overwrite existing project: '+str(root))
+        live=Path('/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods')/modid
+        if live.exists() or live.is_symlink():raise ValueError('Update only an unlinked source project or isolated worktree')
+        prior=json.loads((root/'coverage.json').read_text())
+        if prior['source_owner']!=owner or any('native_source' not in entry for entry in prior['sprites'].values()):raise ValueError('Preserve hand-authored source models')
+    root.mkdir(exist_ok=True);subprocess.run(['git','init','-q','-b','main'],cwd=root,check=True)
+    census=json.loads((AUDIT/'geometry/census.json').read_text())
+    needed={name for name,value in census.items() if value['owner']==owner}
+    wanted_families={family(name,report['custom_moveables'][name]['properties']) for name in needed}
+    # Include source rotation/grid partners within the same named tileset family.
+    needed|={name for name,value in report['custom_moveables'].items() if value['owner']==owner
+             and family(name,value['properties']) in wanted_families and any(family(name,value['properties'])[1:])}
+    geometry={};aliases={}
+    for entry in json.loads((AUDIT/'geometry/index.json').read_text()):
+        if entry['ok']:geometry.setdefault(entry['owner'],{}).update(json.loads(Path(entry['output']).read_text())['meshes'])
+    roots={key:value['roots'] for key,value in report['active_mods'].items()}
+    roots['game']=['/home/cjstorrs/games/Project Zomboid Linux 42.20.0/game/projectzomboid']
+    for key,paths in roots.items():
+        for path in paths:
+            p=Path(path)/'media/tileDepthTextureAssignments.txt'
+            if p.exists():aliases.setdefault(key,{}).update(re.findall(r'^\s*([\w.-]+)\s*=\s*([\w.-]+)\s*,',p.read_text(errors='replace'),re.M))
+    def resolve(key,name,seen=None):
+        seen=set() if seen is None else set(seen)
+        if (key,name) in seen:return None
+        seen.add((key,name))
+        if name in geometry.get(key,{}):return key,name
+        target=aliases.get(key,{}).get(name)
+        if target:
+            result=resolve(key,target,seen) or resolve('game',target,seen)
+            if result:return result
+        if key!='game' and name in geometry.get('game',{}):return 'game',name
+        return None
+    matches=json.loads((AUDIT/'geometry/silhouette-matches.json').read_text()) if (AUDIT/'geometry/silhouette-matches.json').exists() else {}
+    resolved={name:resolve(owner,name) for name in needed}
+    for name,source in resolved.items():
+        if source is None and name in matches and matches[name]['owner']==owner:
+            resolved[name]=tuple(matches[name]['source'])
+    unresolved={n:'No authored geometry or resolved depth alias' for n,v in resolved.items() if v is None}
+    art={};sources=[]
+    for path in roots[owner]:
+        media=Path(path)/'media'
+        for stem in dict.fromkeys(report['active_mods'][owner]['meta'].get('pack',[])):
+            pack=media/'texturepacks'/(stem+'.pack')
+            if pack.exists():
+                entries=texturepack(pack,needed)
+                art.update({n:entries[n] for n in needed if n in entries})
+                sources.append({'path':str(pack),'sha256':hashlib.sha256(pack.read_bytes()).hexdigest()})
+    meshes={};conversion={};records={};solid_images={};supported={}
+    for name,source in sorted(resolved.items()):
+        props=report['custom_moveables'][name]['properties']
+        if 'solidfloor' in props:
+            supported[name]='Viewpoint native floor rendering';unresolved.pop(name,None);continue
+        if name not in art:unresolved[name]='Missing packed source artwork';continue
+        authored=authored_model(owner,name,props,art[name][0],art[name][1],solid_images)
+        if authored is not None:
+            mesh,kind=authored;meshes[name]=mesh
+            records[name]={'properties':props,'triangles':mesh.triangles(),'native_source':None,'authored_shape':kind}
+            unresolved.pop(name,None);continue
+        if source is None:
+            replacement=inspected_furniture(owner,name,props,art[name][0],art[name][1],solid_images)
+            if replacement:
+                mesh,kind=replacement;meshes[name]=mesh
+                records[name]={'properties':props,'triangles':mesh.triangles(),'native_source':None,'authored_shape':kind}
+                unresolved.pop(name,None)
+            continue
+        closed=any(word in props.get('CustomName','').lower() for word in ('counter','cabinet','locker','fridge','refriger','vending','drawer','crate','box','barrel','drum','safe','bin','dumpster','container','oven','stove','washing','dryer','microwave','dishwasher','photocopier'))
+        mesh,discarded=mesh_from_native(geometry[source[0]][source[1]],name,art[name][0],art[name][1],solid_images,closed)
+        if not mesh.faces:unresolved[name]='Native geometry contains no non-degenerate faces';continue
+        replacement=furniture_template(geometry[source[0]][source[1]],name,art[name][0],art[name][1],props,solid_images)
+        if replacement is not None:mesh,template_kind=replacement
+        else:template_kind=None
+        meshes[name]=mesh;conversion[name]={'namespace':source[0],'geometry_name':source[1],'discarded_degenerate_triangles':discarded}
+        if name in matches:conversion[name]['shape_match_evidence']=matches[name]['evidence']
+        records[name]={'properties':props,'triangles':mesh.triangles(),'native_source':conversion[name],'solid_furniture_template':template_kind}
+    assets=root/'42.22/media/models';assets.mkdir(parents=True,exist_ok=True)
+    (root/'common').mkdir(exist_ok=True);(root/'common/.gitkeep').touch()
+    manifest=['id='+modid,'name=CJS '+display+' 3D Models','format=1']
+    items=list(meshes.items())
+    for page,start in enumerate(range(0,len(items),24)):
+        group=items[start:start+24];textures={n:art[n][1] for n,m in group};textures.update({key:solid_images[key] for n,m in group for ps,key,uv in m.faces if key in solid_images});atlas=Atlas(textures);atlas.image.save(assets/f'page-{page}.png')
+        (assets/f'page-{page}.mtl').write_text(f'newmtl atlas\nKd 1 1 1\nmap_Kd page-{page}.png\n')
+        for name,mesh in group:
+            path=assets/(name+'.obj');mesh.write(path,atlas);path.write_text(path.read_text().replace('mtllib placeables.mtl',f'mtllib page-{page}.mtl'))
+            manifest.extend([f'model.{name}={name}.obj',f'bind.{name}={name},0,0,0,0,1'])
+    (assets/'package.properties').write_text('\n'.join(manifest)+'\n')
+    metadata={'source_owner':owner,'source_packs':sources,'sprites':records,'already_supported':supported,'unresolved':unresolved,'requested_candidates':sorted(needed)}
+    (root/'coverage.json').write_text(json.dumps(metadata,indent=2)+'\n')
+    (root/'42.22/mod.info').write_text(f'name=CJS {display} 3D Models\nid={modid}\ndescription=Viewpoint models using authored {display} furniture geometry.\nposter=poster.png\nauthor=CJ Storrs\nmodversion=0.1.0\nversionMin=42.22.0\nrequire=\\{owner},\\Viewpoint\n')
+    if meshes:art[next(iter(meshes))][1].save(root/'42.22/poster.png')
+    lua=root/'42.22/media/lua/client';lua.mkdir(parents=True,exist_ok=True)
+    (lua/(modid+'.lua')).write_text(f'Events.OnGameStart.Add(function()\n    if not Viewpoint.ModelPacks.register("{modid}", "media/models/package.properties") then\n        error("[{modid}] Model registration failed")\n    end\nend)\n')
+    (root/'.gitignore').write_text('__pycache__/\n*.pyc\n')
+    (root/'README.md').write_text(f'# CJS {display} 3D Models\n\nUnlinked work-in-progress model pack. Uses original authored geometry exported\nwith the installed game parser and Viewpoint MeshBuilder, preserving each\nsource sprite and its geometry/depth alias. Volumetric rear faces use sampled\nsolid colors where single-view source art would otherwise leave holes. Original artwork and geometry remain\nthe work of their source creators.\n\nCurrent models: {len(meshes)}. Unresolved variants: {len(unresolved)}. See coverage.json.\nDo not describe this pack as complete or install until unresolved items are\nmodeled/reviewed and all native loaders and previews pass. No map or save data\nis modified.\n')
+    print(modid,len(meshes),'native models,',len(unresolved),'unresolved; source triangles',sum(m.triangles() for m in meshes.values()))
+    return root
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--owner',required=True);parser.add_argument('--update-unlinked',action='store_true');args=parser.parse_args();build(args.owner,args.update_unlinked)

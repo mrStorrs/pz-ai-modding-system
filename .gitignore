@@ -22,3 +22,11 @@
 # Ignore generated Python bytecode inside explicitly tracked instruction/tool trees.
 **/__pycache__/
 *.py[cod]
+
+# Reusable offline Viewpoint model audit and export helpers.
+!/.tools/pz-model-audit.py
+!/.tools/ModelGeometryExport.java
+!/.tools/pz-model-packs/
+!/.tools/pz-model-packs/**
+/.tools/pz-model-packs/**/__pycache__/
+/.tools/pz-model-packs/**/*.py[cod]
