@@ -61,6 +61,8 @@ Run only the probes relevant to the changed files and user request.
 
 ### Lua, Kahlua, Java Bridge, Vanilla Overrides
 
+- PZ Kahlua does not provide standard Lua `package.loaded`. Cache modules returned by `require`; discovery tests must run with `package=nil` so standard Lua cannot hide this runtime mismatch.
+
 - Verify Java-exposed method names and signatures from active local vanilla usage, decompiled/bytecode evidence, or known working mods before approving new calls.
 - Flag dynamic Java userdata probes such as `object[methodName]`, `if object.someMethod then`, or dot-style method guards. Known PZ userdata may not support them reliably.
 - Prefer direct colon calls only after verifying the method owner and signature. Be cautious with `pcall` ladders; Kahlua may still log Java binding errors.
