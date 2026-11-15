@@ -44,6 +44,20 @@ When adding CJS-only behavior to a third-party or Workshop-backed mod, prefer a 
 
 Patch/tweaks repos must be named `pz-<mod-name>-cjs-tweaks`, with `<mod-name>` in kebab-case, e.g. CleanUI -> `pz-clean-ui-cjs-tweaks`. Use the same words without `pz-` for the project folder and `mod.info` `id=`, converted to lower camelCase, e.g. CleanUI -> `cleanUiCjsTweaks`.
 
+## CJS 3D Model Mods
+
+Keep Viewpoint models in a separate model mod from the target map/mod's CJS
+tweaks. Use display name `CJS <Target Name> 3D Models`, folder and `mod.info`
+ID `cjs<TargetName>3DModels`, and repository `pz-cjs-<target-name>-3d-models`.
+Example: Grapeseed -> `CJS Grapeseed 3D Models`, `cjsGrapeseed3DModels`,
+`pz-cjs-grapeseed-3d-models`.
+
+The model mod owns geometry, textures, Viewpoint bindings, registration code,
+and model build/validation tools. Keep gameplay, map, and compatibility repairs
+in the separate tweaks mod. Require the target and Viewpoint, without requiring
+the tweaks mod, and load after both dependencies. Use the model mod's own ID
+for Viewpoint registration so it can be selected independently.
+
 ## Easy Distributions
 
 Only when a task modifies an item's loot distribution, including adding or removing that item from loot tables or changing how often it appears there, read and apply:

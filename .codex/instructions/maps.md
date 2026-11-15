@@ -254,6 +254,10 @@ a new save or previously unfilled containers.
 
 ### 6. Create A Tweaks Mod Only When Needed
 
+Viewpoint 3D model additions belong in a separate `CJS <Map Name> 3D Models`
+mod, following `AGENTS.md`'s CJS 3D Model Mods convention, rather than a map's
+tweaks mod. The tweaks rules below apply to map/behavior repairs.
+
 Use a separate private tweaks project for confirmed, layerable fixes. Each map
 gets its own project:
 

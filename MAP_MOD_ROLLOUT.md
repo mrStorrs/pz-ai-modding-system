@@ -991,32 +991,35 @@ tweaks directories, instead of resolving a partial directory.
 
 ## Grapeseed Viewpoint furniture — 2026-11-14
 
-- User requested initial Viewpoint support for invisible, placeable Grapeseed
-  furniture. Added three storage models to the existing `grapeseedCjsTweaks`
-  generic `42/` payload: Tristan's toolbox (24–27), metal cabinet (28–31), and
-  secure safe (42–43), all in `location_gas_paperco_01`. Mod commit `daae51c`;
-  local only. Existing unrelated edits in that repo remain uncommitted.
-- Workshop item `2463499011`, target ID `42Grapeseed`, map token `Grapeseed`.
-  Local Workshop and installed binary/text tiledefs and texture pack match.
-  Binary definitions confirm moveability and S/E/N/W or E/S orientation coverage.
-  Existing model-pack manifests had no bindings for these sprite names.
-- Current Steam page, newest 100 comments (2026-03-13 through 2026-11-08,
-  including all 55 in the last six months), pinned B42 bug-report introduction
-  and all 59 replies checked. No Viewpoint model fix identified. Spawn, roof,
-  loot, and prison-overlap reports are separate map issues; this work does not
-  claim to resolve them or change map cells. Existing ledger conflicts remain.
-- Post-change Zomboid review found no new static findings: native installed
-  Viewpoint 0.1.7-rc4 manifest/OBJ/MTL/PNG loader passes all three models and ten
-  bindings, including triangle winding, finite coordinates, footprint/height,
-  texture coordinates, mip levels, and orientation. Lua parses; diff whitespace
-  passes; actual mesh preview inspected. Total 532 triangles, shared 64×32 PNG,
-  no per-frame Lua work. Frame-time performance remains unmeasured.
-- Existing enabled tweaks mod remains a verified direct-child live symlink.
-  No map/save binaries, load lists, or Viewpoint settings changed; no new map
-  directory override. Rollback mod/config copy was verified at
-  `.runtime/grapeseed-viewpoint/rollback-20261114-220834/`; save backups omitted
-  per the user's preference. Preview: `.runtime/grapeseed-viewpoint/furniture-preview.png`.
-- Game was closed and was not launched. Next: user selects CJS Grapeseed Tweaks
-  in Viewpoint's addon manager and checks all orientations, visibility, floor
-  alignment, pickup/placement, and container access in game. Appearance remains
-  unconfirmed; expand furniture coverage after this initial batch is checked.
+- User requested Viewpoint support for invisible, placeable Grapeseed furniture,
+  then specified a standalone **CJS Grapeseed 3D Models** mod. Current folder/ID
+  `cjsGrapeseed3DModels`; repo `pz-cjs-grapeseed-3d-models`; complete `42.22/`
+  and lowercase `common/` roots. Requires `42Grapeseed` and `Viewpoint`, without
+  depending on Grapeseed Tweaks. Model commit `b318191`; extraction/removal from
+  tweaks commit `7ef8b40`. Local commits only; private remote created, no push.
+- Models: Tristan's toolbox (24–27), metal cabinet (28–31), secure safe (42–43),
+  all in `location_gas_paperco_01`. Geometry/textures are byte-identical to the
+  original batch (`daae51c`). Existing unrelated tweaks edits remain untouched.
+- Original upstream audit: Workshop `2463499011`, target `42Grapeseed`, token
+  `Grapeseed`; binary/text tiledefs and texture pack match local Workshop.
+  Binary definitions confirm moveability/orientations; installed model packs
+  lacked bindings. Current Steam page, newest 100 comments (2026-03-13 through
+  2026-11-08, all 55 in the last six months), pinned introduction and 59 replies
+  checked. No Viewpoint model fix identified. Other map reports are separate.
+- Review: native installed Viewpoint 0.1.7-rc4 loader passes 3 models/10 bindings,
+  winding, finite coordinates, footprint/height, UVs, mip levels and rotations;
+  Lua syntax and diff whitespace pass. Total 532 triangles, shared 64×32 PNG,
+  no per-frame Lua work. Original geometry preview inspected; runtime appearance
+  and frame times remain unconfirmed. Existing log predates the split.
+- Both projects have verified direct-child live symlinks. Added only the new ID
+  after `viewpointCjsTweaks` in default, b42-4 and 33 save mod lists. Removing
+  that addition restores all 35 files byte-for-byte. Continue was resolved from
+  latestSave.ini as Sandbox/2026-11-14_13-24-36; its list matches default exactly.
+- Verified rollback: `.runtime/grapeseed-model-split-20261114-222457/` (mod and
+  configuration files). No save/world binaries changed; no automatic save backup
+  per user preference. No map payload, tiledefs, cell ownership or map-token
+  override added. Viewpoint settings unchanged; game was closed, not launched.
+- Naming/separation convention recorded in AGENTS.md, the Zomboid modding skill
+  and map instructions. Next runtime step: select **CJS Grapeseed 3D Models**
+  in Viewpoint's addon manager; check visibility, floor alignment, orientations,
+  pickup/placement and container access before expanding the initial batch.
