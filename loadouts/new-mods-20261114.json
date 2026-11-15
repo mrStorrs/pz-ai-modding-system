@@ -1,0 +1,101 @@
+{
+  "installed": [
+    {
+      "workshop": "3794207681",
+      "folder": "FittedSheets",
+      "id": "FittedSheets",
+      "files": 13,
+      "sha256": "bd9d36370e150c01c1d5c92a0893eb891c62a412d7ea66a3d38996707068de54"
+    },
+    {
+      "workshop": "3780683663",
+      "folder": "CyesPushDoors",
+      "id": "CyesPushDoors",
+      "files": 50,
+      "sha256": "d28bf454a17cffa5ca137f82cddd610ddcb13dd37bf91c9c743fbb80ffb78867"
+    },
+    {
+      "workshop": "3781319724",
+      "folder": "FurniturePushPull",
+      "id": "FurniturePushPull",
+      "files": 7,
+      "sha256": "51f876970aa334cfe738855efeb70340aa5c3796239e167b2cd41c54872eaf83"
+    },
+    {
+      "workshop": "3784235810",
+      "folder": "PeixesBRExpansion",
+      "id": "PeixesBRExpansion",
+      "files": 885,
+      "sha256": "5541dfbb639c2ec6b4d3a93feb67c644a5c887982f25d33f4f6cac1ca4b7746a"
+    },
+    {
+      "workshop": "3815617457",
+      "folder": "HydeCoOrchard",
+      "id": "HydeCoOrchard",
+      "files": 240,
+      "sha256": "143e34da91e6a281effc47e415ee62b7220b28b98c6740436ac9e6943bec136e"
+    },
+    {
+      "workshop": "3823828778",
+      "folder": "LootTracker",
+      "id": "LootTrackerB42",
+      "files": 64,
+      "sha256": "ca065a0fddc6b80bf79d1a5d0e655d0dc491181447643b490db2e5a8d0983c4e"
+    },
+    {
+      "workshop": "3797356103",
+      "folder": "KnoxAquarium",
+      "id": "KnoxAquarium",
+      "files": 105,
+      "sha256": "bfafc15c44fdc982aee6456adfb55cf61f76daefe57510bc8f5c61ea099a7907"
+    },
+    {
+      "workshop": "3832452920",
+      "folder": "VisibleVehicleCorpsesCore",
+      "id": "VisibleVehicleCorpsesCore",
+      "files": 21,
+      "sha256": "7527d6382e5ca258498599702695c4d1dc127bba8d538daac3ae9b3b122260a1"
+    },
+    {
+      "workshop": "3832452920",
+      "folder": "VisibleVehicleCorpses",
+      "id": "VisibleVehicleCorpses",
+      "files": 9,
+      "sha256": "e7d137e13372722220929fdfad1c561b70b870c7e3394073ee69e05f88c351e4"
+    },
+    {
+      "workshop": "3832452920",
+      "folder": "VisibleVehicleCorpsesVanilla",
+      "id": "VisibleVehicleCorpsesVanilla",
+      "files": 8,
+      "sha256": "b518ca208cd53b51162d41de795478b2f476cf978effc289b246bb1fb6f393e6"
+    },
+    {
+      "workshop": "3827381192",
+      "folder": "ToyotaTacoma",
+      "id": "ToyotaTacoma",
+      "files": 34,
+      "sha256": "eb480a2cedf343b91ba3434fce1a3833234a5d9d00e51f1a3d93703a3df1fa27"
+    }
+  ],
+  "backup": "/home/cjstorrs/projects/game-mods/zomboid/.runtime/new-mods-20261114/20261114-233440",
+  "configs": [
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods/default.txt",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Lua/pz_modlist_settings.cfg",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/Sandbox/2026-11-14_13-24-36_crash/mods.txt",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/Sandbox/2026-11-13_12-00-47/mods.txt",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/Sandbox/94822275579477555634/mods.txt",
+    "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/Sandbox/2026-11-14_13-24-36/mods.txt"
+  ],
+  "continue": "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/Sandbox/2026-11-14_13-24-36/mods.txt",
+  "enabled_count": 424,
+  "lua_syntax_files": 145,
+  "optional_excluded": "VisibleVehicleCorpsesMZ requires absent MZInteriors",
+  "validation": "Workshop bytes verified; Lua syntax passed; live runtime pending",
+  "packaging_fixes": [
+    "mods/PeixesBRExpansion/42/poster.png",
+    "mods/PeixesBRExpansion/42/icon.png"
+  ],
+  "common_lua_syntax_files": 0,
+  "java_advice": "9 patches passed weaving against installed game and Viewpoint classes"
+}
