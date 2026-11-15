@@ -50,6 +50,8 @@ def project_front(mesh, name, values, image, solid=None):
 
 def make(owner,name,props,values,image,solid):
     label=props.get('CustomName','').lower()
+    if owner=='Roccos_Tiles' and name in ('Roccos_Tiles_Plants_03_22','Roccos_Tiles_Plants_03_30','Roccos_Tiles_Plants_03_38','Roccos_Tiles_Plants_03_42'):
+        return planar(name,props,values),'source wall-flower decoration'
     if owner=='HavenFall' and 'hanging' in props.get('GroupName','').lower() and label=='singlebed':
         m=Mesh();body=sampled_material(image,solid);gx,gy=map(int,props.get('SpriteGridPos','0,0').split(','));lo_x,hi_x,lo_y,hi_y=props['_GridBounds']
         middle=(lo_y+hi_y)/2;half=(hi_y-lo_y+1)/2
@@ -101,8 +103,10 @@ def make(owner,name,props,values,image,solid):
         if (ps[1][0]-ps[0][0])*(ps[2][1]-ps[0][1])-(ps[1][1]-ps[0][1])*(ps[2][0]-ps[0][0])<0:ps.reverse();uv.reverse()
         m=Mesh();m.face(ps,name,uv)
         return m,'floor rug/decal'
-    wall_graphic=props.get('MoveType')=='WallObject' and any(word in label for word in ('painting','poster','sign','vines','flower'))
-    if re.fullmatch(r'(painting|poster|wallpaper)\d*',label) or label=='melos wallpapers' or wall_graphic or (label=='sign' and any(k.startswith('attached') for k in props)) or props.get('GroupName')=='Emoji' or (owner=='Constown42' and name.startswith('pineville_artworks_')) or (owner=='Cathaya Valley 2.0 B42 version' and (props.get('GroupName')=='Guangzhou' or label=='paper')):
+    attached=props.get('MoveType')=='WallObject' or any(k.startswith('attached') for k in props)
+    whole_label=(props.get('GroupName','')+' '+label).lower()
+    wall_graphic=attached and any(word in whole_label for word in ('painting','poster','sign','vines','flower','plaque','portrait','logo','mural','wallpaper'))
+    if re.fullmatch(r'(painting|poster|wallpaper)\d*',label) or label=='melos wallpapers' or wall_graphic or (label=='sign' and any(k.startswith('attached') for k in props)) or props.get('GroupName')=='Emoji' or (owner=='Roccos_Tiles' and '_Poster_' in name) or (owner=='Constown42' and name.startswith('pineville_artworks_')) or (owner=='Cathaya Valley 2.0 B42 version' and (props.get('GroupName')=='Guangzhou' or label=='paper')):
         return planar(name,props,values),'wall artwork'
     if owner=='Estate 39':
         if props.get('MoveType')=='WallObject' or label in ('painting','sign'):

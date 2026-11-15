@@ -16,6 +16,8 @@ def category(props):
 
 def sampled_material(image,solid_images,darken=1):
     pixels=[p[:3] for p in image.getdata() if p[3]>200]
+    if not pixels:pixels=[p[:3] for p in image.getdata() if p[3]>0]
+    if not pixels:raise ValueError('Cannot sample fully transparent source artwork')
     counts=collections.Counter(tuple(c//24 for c in rgb) for rgb in pixels)
     key=counts.most_common(1)[0][0]
     group=[p for p in pixels if tuple(c//24 for c in p)==key]

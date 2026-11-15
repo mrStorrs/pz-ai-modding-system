@@ -117,3 +117,18 @@ preferred where available. No generic prototype is installed or claimed as
 finished. Shared atlas GPU allocations are deduplicated by canonical texture
 path in the current Viewpoint PackArt cache (verified bytecode); frame-time
 performance still requires representative in-game measurement.
+
+## Current validation checkpoint
+
+Every generated OBJ in Estate 39 (610) and Erika (76) was rendered from front
+and rear; neither catalogue has an empty-view flag. The source strings/IDs and
+original art are retained; representative and lowest-coverage views were
+inspected. Full in-game assembly and placement remain pending.
+
+Rocco now accounts for all 1,007 requested variants, 64,808 triangles, at most
+488 triangles per mesh. Its source tiledef and pack exactly match Workshop
+3666137359. Atlas packing reduced the unpadded four-mip RGBA footprint from
+168,509,440 to 103,403,520 bytes; this is an asset budget, not measured GPU
+residency or frame-time performance. Full render pass is being rerun after
+repairing one-sided display planes. Perts now has solid Halloween display
+figures; all 22 models pass native checks and front/rear empty-view probes.

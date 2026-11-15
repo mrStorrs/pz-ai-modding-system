@@ -6,11 +6,13 @@ from furniture_templates import sampled_material
 
 def make(name,props,values,image,solid):
     label=(props.get('GroupName','')+' '+props.get('CustomName','')).lower()
-    if not any(word in label for word in ('plant','flowerbed','flower chest','dragon tree','decorate plant','bamboo')):return None
+    if not any(word in label for word in ('plant','flowerbed','flower chest','garden pot','dragon tree','decorate plant','bamboo')):return None
     if props.get('MoveType')=='WallObject' or any(k.startswith('attached') for k in props):return None
     _,_,w,h,ox,oy,ow,oh=values;scale=1 if (ow,oh)==(64,128) else 2
     height=max(.4,min(2.5,(oh-16*scale-oy)/(39.191833*scale)-.25))
-    crop=image.crop((0,max(0,int(h*.7)),w,h));body=sampled_material(crop,solid)
+    opaque=image.getchannel('A').point(lambda a:255 if a>200 else 0).getbbox()
+    if opaque is None:return None
+    crop=image.crop((opaque[0],opaque[1]+int((opaque[3]-opaque[1])*.7),opaque[2],opaque[3]));body=sampled_material(crop,solid)
     rng=random.Random(int.from_bytes(hashlib.sha256(label.encode()).digest()[:8],'little'))
     m=Mesh();box=any(word in label for word in ('planter','flowerbed','chest','container'))
     if box:
@@ -34,9 +36,11 @@ def make(name,props,values,image,solid):
         for j in range(6):
             angle=j*math.tau/6+rng.uniform(-.2,.2);z=base+stem*(.3+.1*j)
             x=cx+math.cos(angle)*.19;y=cy+math.sin(angle)*.19
-            m.segment((cx,cy,z-.06),(x,y,z),.008,'green',5)
-            m.ellipsoid(x,y,z,.13,.075,.045,'leaf' if j%2 else 'green',6,3)
+            side=(-math.sin(angle)*.065,math.cos(angle)*.065)
+            tip=(cx+math.cos(angle)*.34,cy+math.sin(angle)*.34,z+.05)
+            ps=[(cx,cy,z-.05),(x+side[0],y+side[1],z+.06),tip,(x-side[0],y-side[1],z+.06)]
+            color='leaf' if j%2 else 'green';m.face(ps,color);m.face(ps[::-1],color)
             if flowering:
                 color='pink' if 'red' not in label else 'red'
-                m.ellipsoid(x,y,z+.06,.055,.055,.035,color,6,3)
+                m.ellipsoid(x,y,z+.06,.055,.055,.035,color,6,2)
     return m,'solid planter and foliage'

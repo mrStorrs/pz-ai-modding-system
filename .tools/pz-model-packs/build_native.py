@@ -1,6 +1,7 @@
 """Create an unlinked model project from audited native source geometry."""
 from pathlib import Path
-import argparse,collections,hashlib,json,math,re,shutil,subprocess
+import argparse,collections,hashlib,json,math,re,shutil,subprocess,tempfile
+from validate_pack import validate
 from model_geometry import Atlas,Mesh
 from source_assets import texturepack
 from PIL import Image
@@ -9,6 +10,8 @@ from furniture_templates import sampled_material
 from authored_models import make as authored_model
 from inspected_furniture import make as inspected_furniture
 from plants import make as plant_model
+from extra_furniture import make as extra_furniture
+from figures import make as figure_model
 
 WORKSPACE=Path(__file__).resolve().parents[2]
 AUDIT=WORKSPACE/'.runtime/model-map-audit'
@@ -18,8 +21,13 @@ def mesh_from_native(data,name,values,image=None,solid_images=None,fill_backs=Fa
     scale=1 if (ow,oh)==(64,128) else 2
     mesh=Mesh();discarded=0
     # A volumetric prop needs solid backs where single-view art has no pixels.
-    first=data[:3];normal=data[5:8]
-    volumetric=any(abs(sum((data[i+j]-first[j])*normal[j] for j in range(3)))>.02 for i in range(0,len(data),8))
+    first=data[:3];normal=(0,0,0)
+    for start in range(0,len(data),24):
+        a=[data[start+8+j]-data[start+j] for j in range(3)];b=[data[start+16+j]-data[start+j] for j in range(3)]
+        normal=(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]);length=math.sqrt(sum(n*n for n in normal))
+        if length>1e-9:
+            first=data[start:start+3];normal=tuple(n/length for n in normal);break
+    volumetric=any(abs(sum((data[i+j]-first[j])*normal[j] for j in range(3)))>1e-4 for i in range(0,len(data),8))
     front_texture=name
     if fill_backs and volumetric and image is not None:
         body=sampled_material(image,solid_images,.8);opaque=solid_images[body].resize(image.size);opaque.alpha_composite(image)
@@ -41,6 +49,7 @@ def mesh_from_native(data,name,values,image=None,solid_images=None,fill_backs=Fa
             material=sampled_material(image,solid_images,.8)
             uv=[(.1,.1),(.9,.1),(.5,.9)]
         mesh.face(points,material,uv)
+        if not volumetric:mesh.face(points[::-1],material,uv[::-1])
     return mesh,discarded
 
 def family(name,props):
@@ -59,7 +68,8 @@ def build(owner,update=False):
         if live.exists() or live.is_symlink():raise ValueError('Update only an unlinked source project or isolated worktree')
         prior=json.loads((root/'coverage.json').read_text())
         if prior['source_owner']!=owner or any('native_source' not in entry for entry in prior['sprites'].values()):raise ValueError('Preserve hand-authored source models')
-    root.mkdir(exist_ok=True);subprocess.run(['git','init','-q','-b','main'],cwd=root,check=True)
+    root.mkdir(exist_ok=True)
+    if not (root/'.git').exists():subprocess.run(['git','init','-q','-b','main'],cwd=root,check=True)
     census=json.loads((AUDIT/'geometry/census.json').read_text())
     needed={name for name,value in census.items() if value['owner']==owner}
     if update:needed.update(prior['requested_candidates'])
@@ -119,6 +129,8 @@ def build(owner,update=False):
         if name not in art:unresolved[name]='Missing packed source artwork';continue
         if art[name][1].getbbox() is None:unresolved[name]='Fully transparent source artwork';continue
         authored=authored_model(owner,name,with_grid(name,props),art[name][0],art[name][1],solid_images)
+        if authored is None:authored=figure_model(owner,name,props,art[name][0],art[name][1],solid_images)
+        if authored is None:authored=extra_furniture(owner,name,props,art[name][0],art[name][1],solid_images)
         if authored is None:authored=plant_model(name,props,art[name][0],art[name][1],solid_images)
         if authored is None and props.get('CustomName','').lower() in ('bath','bathtub'):
             authored=inspected_furniture(owner,name,with_grid(name,props),art[name][0],art[name][1],solid_images)
@@ -133,36 +145,69 @@ def build(owner,update=False):
                 records[name]={'properties':props,'triangles':mesh.triangles(),'native_source':None,'authored_shape':kind}
                 unresolved.pop(name,None)
             continue
-        closed=any(word in props.get('CustomName','').lower() for word in ('counter','cabinet','locker','fridge','refriger','vending','drawer','crate','box','barrel','drum','safe','bin','dumpster','container','oven','stove','washing','dryer','microwave','dishwasher','photocopier'))
+        closed=any(word in props.get('CustomName','').lower() for word in ('counter','cabinet','locker','fridge','refriger','vending','drawer','crate','box','barrel','drum','safe','bin','dumpster','container','oven','stove','washing','dryer','microwave','dishwasher','photocopier','desk','table','chair','couch','sofa','bed','shelves')) or props.get('GroupName') in ('Body Bag','Containment Bag','Wrapped Corpse')
         mesh,discarded=mesh_from_native(geometry[source[0]][source[1]],name,art[name][0],art[name][1],solid_images,closed)
         if not mesh.faces:unresolved[name]='Native geometry contains no non-degenerate faces';continue
-        replacement=furniture_template(geometry[source[0]][source[1]],name,art[name][0],art[name][1],with_grid(name,props),solid_images)
+        data=geometry[source[0]][source[1]]
+        replacement=furniture_template(data,name,art[name][0],art[name][1],with_grid(name,props),solid_images) if len(data)//24<=36 else None
         if replacement is not None:mesh,template_kind=replacement
         else:template_kind=None
         meshes[name]=mesh;conversion[name]={'namespace':source[0],'geometry_name':source[1],'discarded_degenerate_triangles':discarded}
         if name in matches:conversion[name]['shape_match_evidence']=matches[name]['evidence']
         records[name]={'properties':props,'triangles':mesh.triangles(),'native_source':conversion[name],'solid_furniture_template':template_kind}
-    assets=root/'42.22/media/models';assets.mkdir(parents=True,exist_ok=True)
-    (root/'common').mkdir(exist_ok=True);(root/'common/.gitkeep').touch()
-    manifest=['id='+modid,'name=CJS '+display+' 3D Models','format=1']
-    items=list(meshes.items())
-    for page,start in enumerate(range(0,len(items),24)):
-        group=items[start:start+24];textures={n:art[n][1] for n,m in group};textures.update({key:solid_images[key] for n,m in group for ps,key,uv in m.faces if key in solid_images});atlas=Atlas(textures);atlas.image.save(assets/f'page-{page}.png')
-        (assets/f'page-{page}.mtl').write_text(f'newmtl atlas\nKd 1 1 1\nmap_Kd page-{page}.png\n')
-        for name,mesh in group:
-            path=assets/(name+'.obj');mesh.write(path,atlas);path.write_text(path.read_text().replace('mtllib placeables.mtl',f'mtllib page-{page}.mtl'))
-            manifest.extend([f'model.{name}={name}.obj',f'bind.{name}={name},0,0,0,0,1'])
-    (assets/'package.properties').write_text('\n'.join(manifest)+'\n')
-    definitions=[{'path':e['path'],'sha256':e['sha256']} for e in report['tilefiles'] if e['mod']==owner]
-    source_geometry=[{'path':e['source'],'sha256':hashlib.sha256(Path(e['source']).read_bytes()).hexdigest()} for e in json.loads((AUDIT/'geometry/index.json').read_text()) if e['owner']==owner]
-    metadata={'source_owner':owner,'source_packs':sources,'source_tiledefs':definitions,'source_geometry':source_geometry,'sprites':records,'already_supported':supported,'unresolved':unresolved,'requested_candidates':sorted(needed)}
-    (root/'coverage.json').write_text(json.dumps(metadata,indent=2)+'\n')
-    (root/'42.22/mod.info').write_text(f'name=CJS {display} 3D Models\nid={modid}\ndescription=Viewpoint models using authored {display} furniture geometry.\nposter=poster.png\nauthor=CJ Storrs\nmodversion=0.1.0\nversionMin=42.22.0\nrequire=\\{owner},\\Viewpoint\n')
-    if meshes:art[next(iter(meshes))][1].save(root/'42.22/poster.png')
-    lua=root/'42.22/media/lua/client';lua.mkdir(parents=True,exist_ok=True)
-    (lua/(modid+'.lua')).write_text(f'Events.OnGameStart.Add(function()\n    if not Viewpoint.ModelPacks.register("{modid}", "media/models/package.properties") then\n        error("[{modid}] Model registration failed")\n    end\nend)\n')
-    (root/'.gitignore').write_text('__pycache__/\n*.pyc\n')
-    (root/'README.md').write_text(f'# CJS {display} 3D Models\n\nUnlinked work-in-progress model pack. Uses original authored geometry exported\nwith the installed game parser and Viewpoint MeshBuilder, preserving each\nsource sprite and its geometry/depth alias. Volumetric rear faces use sampled\nsolid colors where single-view source art would otherwise leave holes. Original artwork and geometry remain\nthe work of their source creators.\n\nCurrent models: {len(meshes)}. Unresolved variants: {len(unresolved)}. See coverage.json.\nDo not describe this pack as complete or install until unresolved items are\nmodeled/reviewed and all native loaders and previews pass. No map or save data\nis modified.\n')
+    builds=AUDIT/'builds';builds.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=modid+'-',dir=builds) as temp:
+        staged=Path(temp)
+        assets=staged/'42.22/media/models';assets.mkdir(parents=True,exist_ok=True)
+        (staged/'common').mkdir(exist_ok=True);(staged/'common/.gitkeep').touch()
+        manifest=['id='+modid,'name=CJS '+display+' 3D Models','format=1']
+        items=list(meshes.items());atlas_bytes=0;start=0;page=0
+        while start<len(items):
+            count=min(96,len(items)-start)
+            while True:
+                group=items[start:start+count];materials={key for n,m in group for ps,key,uv in m.faces}
+                textures={n:art[n][1] for n,m in group if n in materials};textures.update({key:solid_images[key] for key in materials if key in solid_images})
+                options=[]
+                for width in (256,512,1024):
+                    try:options.append(Atlas(textures,width))
+                    except ValueError as error:
+                        if not str(error).startswith('art exceeds the shared atlas'):raise
+                if options:break
+                if count==1:raise ValueError('One model exceeds the shared atlas budget: '+group[0][0])
+                count=max(1,count//2)
+            atlas=min(options,key=lambda a:(a.image.width*a.image.height,max(a.image.size)));atlas.image.save(assets/f'page-{page}.png')
+            atlas_bytes+=sum(max(1,atlas.image.width>>level)*max(1,atlas.image.height>>level)*4 for level in range(4))
+            (assets/f'page-{page}.mtl').write_text(f'newmtl atlas\nKd 1 1 1\nmap_Kd page-{page}.png\n')
+            for name,mesh in group:
+                path=assets/(name+'.obj');mesh.write(path,atlas);path.write_text(path.read_text().replace('mtllib placeables.mtl',f'mtllib page-{page}.mtl'))
+                manifest.extend([f'model.{name}={name}.obj',f'bind.{name}={name},0,0,0,0,1'])
+            start+=count;page+=1
+        (assets/'package.properties').write_text('\n'.join(manifest)+'\n')
+        definitions=[{'path':e['path'],'sha256':e['sha256']} for e in report['tilefiles'] if e['mod']==owner]
+        source_geometry=[{'path':e['source'],'sha256':hashlib.sha256(Path(e['source']).read_bytes()).hexdigest()} for e in json.loads((AUDIT/'geometry/index.json').read_text()) if e['owner']==owner]
+        budget={'models':len(meshes),'total_triangles':sum(m.triangles() for m in meshes.values()),'max_triangles':max((m.triangles() for m in meshes.values()),default=0),'atlas_pages':page,'atlas_unpadded_rgba_bytes_4mips':atlas_bytes}
+        metadata={'source_owner':owner,'source_packs':sources,'source_tiledefs':definitions,'source_geometry':source_geometry,'budget':budget,'sprites':records,'already_supported':supported,'unresolved':unresolved,'requested_candidates':sorted(needed)}
+        (staged/'coverage.json').write_text(json.dumps(metadata,indent=2)+'\n')
+        (staged/'42.22/mod.info').write_text(f'name=CJS {display} 3D Models\nid={modid}\ndescription=Viewpoint models using authored {display} furniture geometry.\nposter=poster.png\nauthor=CJ Storrs\nmodversion=0.1.0\nversionMin=42.22.0\nrequire=\\{owner},\\Viewpoint\n')
+        if meshes:art[next(iter(meshes))][1].save(staged/'42.22/poster.png')
+        lua=staged/'42.22/media/lua/client';lua.mkdir(parents=True,exist_ok=True)
+        (lua/(modid+'.lua')).write_text(f'Events.OnGameStart.Add(function()\n    if not Viewpoint.ModelPacks.register("{modid}", "media/models/package.properties") then\n        error("[{modid}] Model registration failed")\n    end\nend)\n')
+        (staged/'.gitignore').write_text('__pycache__/\n*.pyc\n')
+        (staged/'README.md').write_text(f'# CJS {display} 3D Models\n\nUnlinked work-in-progress model pack. Uses original authored geometry exported\nwith the installed game parser and Viewpoint MeshBuilder, preserving each\nsource sprite and its geometry/depth alias. Volumetric rear faces use sampled\nsolid colors where single-view source art would otherwise leave holes. Original artwork and geometry remain\nthe work of their source creators.\n\nCurrent models: {len(meshes)}. Unresolved variants: {len(unresolved)}. See coverage.json.\nDo not describe this pack as complete or install until unresolved items are\nmodeled/reviewed and all native loaders and previews pass. No map or save data\nis modified.\n')
+        families=collections.defaultdict(list)
+        for name,entry in records.items():
+            p=entry['properties'];families[(p.get('GroupName','')+' '+p.get('CustomName','')).strip()].append(name)
+        spawn=['# Inventory spawn reference','','Use the furniture placement tool after spawning. Assemble matching grid sections for multi-square objects.','','```lua','local i = instanceItem("Moveables.Moveable"); assert(i:ReadFromWorldSprite("'+next(iter(records))+'")); getPlayer():getInventory():AddItem(i)','```','','| Family | Sprite variants |','|---|---|'] if records else ['# No modeled inventory sprites yet']
+        for label,names in sorted(families.items()):spawn.append('| '+label.replace('|','/')+' | '+', '.join('`'+n+'`' for n in names)+' |')
+        (staged/'SPAWN.md').write_text('\n'.join(spawn)+'\n')
+        (staged/'tests').mkdir()
+        for filename in ('ModelPackAudit.java','validate_pack.py'):
+            shutil.copyfile(Path(__file__).parent/filename,staged/'tests'/filename)
+        validate(staged)
+        if (root/'42.22').exists():(root/'42.22').replace(staged/'previous-version')
+        (staged/'42.22').replace(root/'42.22')
+        for filename in ('coverage.json','.gitignore','README.md','SPAWN.md'):(staged/filename).replace(root/filename)
+        for folder in ('common','tests'):shutil.copytree(staged/folder,root/folder,dirs_exist_ok=True)
     print(modid,len(meshes),'models,',len(unresolved),'unresolved; source triangles',sum(m.triangles() for m in meshes.values()))
     return root
 

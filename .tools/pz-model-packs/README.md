@@ -35,3 +35,8 @@ The current Viewpoint GPU art cache uses the canonical texture path, allowing
 models on one atlas page to share its GPU allocation. Keep shared MTL texture
 paths identical. Native-loader inspection establishes sharing behavior, not
 measured frame-time performance in a populated game world.
+
+Builds are staged under ignored `.runtime/model-map-audit/builds/`. Catalogue,
+source hashes, Lua and the native mesh loader must pass before replacing the
+unlinked project payload. Failed conversions leave the previous payload in
+place. Previews and in-game visual checks remain separate gates.

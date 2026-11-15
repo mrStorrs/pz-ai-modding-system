@@ -23,9 +23,9 @@ COLORS = {
 
 
 class Atlas:
-    def __init__(self, images):
+    def __init__(self, images, width=1024):
         self.rects = {}
-        self.image = Image.new("RGBA", (1024, 2048))
+        self.image = Image.new("RGBA", (width, 2048))
         rng = random.Random(2463499011)
         for i, (key, rgb) in enumerate(COLORS.items()):
             x, y = i % 16*16, i//16*16
@@ -37,6 +37,7 @@ class Atlas:
         x, y, row = 8, 72, 0
         for key, image in sorted(images.items(), key=lambda item: (-item[1].height,-item[1].width,item[0])):
             w, h = image.size
+            if w+16>width:raise ValueError('art exceeds the shared atlas width')
             if x+w+8 > self.image.width:
                 x, y, row = 8, y+row+16, 0
             if y+h+8 > self.image.height:
@@ -47,7 +48,7 @@ class Atlas:
             row = max(row, h)
         used = y+row+8
         height = 1 << (used-1).bit_length()
-        self.image = self.image.crop((0, 0, 1024, height))
+        self.image = self.image.crop((0, 0, width, height))
 
     def uv(self, key, u, v):
         x, y, w, h = self.rects[key]
@@ -63,7 +64,7 @@ class Mesh:
         if uv is None:
             uv = [(.5+.46*math.cos(i*math.tau/len(points)),
                    .5+.46*math.sin(i*math.tau/len(points))) for i in range(len(points))]
-        self.faces.append((list(points), material, list(uv)))
+        self.faces.append(([tuple(p) for p in points], material, list(uv)))
 
     def box(self, x0, x1, y0, y1, z0, z1, color):
         a,b,c,d = (x0,y0,z0),(x1,y0,z0),(x1,y1,z0),(x0,y1,z0)
