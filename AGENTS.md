@@ -7,6 +7,7 @@ This workspace contains Project Zomboid mods. Its Codex Zomboid skills are proje
 Before Project Zomboid mod or save work in this workspace, read the relevant local skill completely:
 
 - `.codex/skills/zomboid-modding/SKILL.md` for mod creation, maintenance, packaging, live linking, load-list updates, and general mod workflow.
+- `.codex/skills/zomboid-model/SKILL.md` for Project Viewpoint 3D furniture/decor model packs, custom-tile coverage, model validation, and inventory spawn commands.
 - `.codex/skills/zomboid-bug-fixing/SKILL.md` for logs, Lua errors, broken behavior, missing assets, save-compatible fixes, and loot/spawn bugs.
 - `.codex/skills/zomboid-revive/SKILL.md` for safely reviving and fully healing a dead local B42.20 character in a backed-up save.
 - `.codex/skills/zomboid-review/SKILL.md` after any Project Zomboid mod code, packaging, live-install, mod-list, or asset-reference change.
