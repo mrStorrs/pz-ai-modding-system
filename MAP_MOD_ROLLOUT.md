@@ -1023,3 +1023,40 @@ tweaks directories, instead of resolving a partial directory.
   and map instructions. Next runtime step: select **CJS Grapeseed 3D Models**
   in Viewpoint's addon manager; check visibility, floor alignment, orientations,
   pickup/placement and container access before expanding the initial batch.
+
+## Grapeseed placeable-model expansion — 2026-11-15
+
+- CJ reported the initial toolbox/cabinet/safe working perfectly, then requested
+  a reusable `zomboid-model` skill and the rest of Grapeseed's placeables. Skill
+  created at `.codex/skills/zomboid-model/SKILL.md`, routed from AGENTS.md, and
+  validated with the skill-creator validator (initial commit `184aae1`).
+- Live `cjsGrapeseed3DModels` remains at `b318191` because Project Zomboid is
+  running. Finished expansion commit `c40ded3` is on `feature/grapeseed-placeables`
+  in `.runtime/grapeseed-model-expansion/worktree`. Install is pending game exit;
+  no live mod, load list, Viewpoint setting, save/world binary or map asset changed.
+- Coverage comes from all 267 IsMoveAble records in the verified binary source,
+  across 83 named families / seven tilesheets. Includes 260 models, 44,752 total
+  triangles (maximum new mesh 1,260), a shared 1024x2048 atlas, original wall/floor
+  art, separate multi-tile sections and spawn reference `SPAWN.md`. Confirmed
+  toolbox/cabinet/safe geometry and textures remain byte-identical.
+- Post-change inline Zomboid review: source matches local Workshop; native
+  installed Viewpoint parser/OBJ/MTL/PNG loader passes every model, winding,
+  finite coordinates, bounds, UVs, mip levels and triangle/texture budgets.
+  Independent binary-source coverage check includes duplicate-binding rejection
+  and all multi-tile sections. Lua/whitespace checks pass. Inspected 88 offline
+  front/rear views across every new model category and corrected preview issues.
+  No per-frame Lua, scans, save mutation, collision or loot edits added.
+- Volumetric shapes/colors are approximations; static coverage does not establish
+  runtime fidelity or frame times. Remaining in-game checks include orientation,
+  wall/tabletop/floor alignment, multi-tile panel/dumpster assembly, pickup and
+  container access. Existing logs do not validate the staged expansion. Original
+  Workshop/comment audit remains recorded above; no new map evaluation or cell
+  changes were needed for this isolated asset expansion.
+- Verified mod/config rollback:
+  `.runtime/grapeseed-model-expansion/rollback-20261115-065542/`.
+  No automatic save backup, per user preference. Previews:
+  `.runtime/grapeseed-model-expansion/previews/models-1.png` through `models-4.png`.
+- Resume: verify game exit, make a fresh mod/config rollback, fast-forward
+  `cjsGrapeseed3DModels/main` to the feature commit, run the targeted link helper,
+  verify the live manifest/version and unchanged load lists, then report restart
+  and Viewpoint pack-selection instructions. Do not push unless requested.
