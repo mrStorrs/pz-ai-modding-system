@@ -65,7 +65,7 @@ Run only the probes relevant to the changed files and user request.
 
 - PZ Kahlua does not provide standard Lua `package.loaded`. Cache modules returned by `require`; discovery tests must run with `package=nil` so standard Lua cannot hide this runtime mismatch.
 
-- Verify Java-exposed method names and signatures from active local vanilla usage, decompiled/bytecode evidence, or known working mods before approving new calls.
+- Verify Java-exposed method names and signatures from active local vanilla usage, decompiled/bytecode evidence, or known working mods before approving new calls. Public Java methods alone do not prove Lua exposure: verify the owner is exposed and prefer the wrapper API used by current vanilla Lua (for example, WorldMapSymbolsV2 instead of raw WorldMapSymbols).
 - Flag dynamic Java userdata probes such as `object[methodName]`, `if object.someMethod then`, or dot-style method guards. Known PZ userdata may not support them reliably.
 - Prefer direct colon calls only after verifying the method owner and signature. Be cautious with `pcall` ladders; Kahlua may still log Java binding errors.
 - Treat global monkey-patches of vanilla UI, build, context-menu, timed-action, render, and inventory methods as high-risk. Trace an unrelated vanilla object through the fallback path.
