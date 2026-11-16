@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **42/568 families and 146/1,621 variants reviewed.**
+2026-11-16. **48/568 families and 166/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-526 families and 1,475 variants are unreviewed. In-game checks remain pending.
+520 families and 1,455 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 325,106 triangles, maximum 4,164, seventeen atlas pages, 100,270,080 RGBA
+budget: 366,462 triangles, maximum 4,164, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 118 offline regressions and
+These are static counts, not measured frame times. All 124 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -481,3 +481,42 @@ Rollback: `.runtime/model-quality/raccoon-grinder-table-before-20261116-104050/`
 No map, gameplay, Lua, load-list, running-game or save changes occurred.
 
 Approved grinder-table checkpoint: `afe88f3c3faee1824e881dacb453683896aaac44`.
+
+
+Commercial-range checkpoint: all six families and twenty sprites are approved.
+Distinct builds retain the single gas hob and stockpot, four real wire fryer
+baskets (two filled), the recessed chopped-green well and separate patty/round
+hotplate, five steaks and six pale rounds, two gas hobs with cucumber board and
+filled bowl, and the skewer grill with soup bowl, stockpot and lower cookware.
+Cabinets have individual doors or stacked drawers, curved handles, dark handle
+recesses, source-specific knob counts, panel seams and grounded adjustable feet.
+The two open storage bays remain open from both long sides. The lower grill tray
+leans against its frame instead of floating through the pot. Source crops supply
+brushed steel and cooked-meat detail. Hidden construction and food depth are
+inferred from the supplied two-dimensional artwork.
+
+Source inspection established different render poses within this sheet:
+ranges 1–3 show their backs in S and controls in E; ranges 4–6 reverse that.
+The render-only E turn is 90 degrees, preserving source section/content order.
+Original Facing, SpriteGridPos, container and other properties remain unchanged.
+The initial draft's covered vegetable well, one-sided storage openings, wrong
+right-hand cabinet layout, sparse food counts and ungrounded tray were corrected.
+
+All twelve whole source/before/exported front/rear/side comparisons in
+`.runtime/model-quality/raccoon-ranges-review-v5/00.png` through `02.png` were
+inspected. Native loading passes 1,621 bindings, zero unresolved, 366,462 triangles
+total, maximum 4,164 and unchanged 17-page/95.62 MiB four-mip texture budget.
+All other 1,601 OBJ vertex/normal streams match afe88f3; source IDs/properties,
+source hashes, candidate coverage and exclusions match. All 124 regressions and
+undefined-name checks pass. New tests protect both-facing cell partitioning,
+source-specific control sides, grounded feet, open pot/basket cavities, an
+unsealed vegetable well and storage openings from both sides. Static review has
+no remaining findings. In-game placement/pickup, cooking/container interactions,
+two-cell assembly and measured frame times remain pending. Current console data
+belongs to the unchanged installed baseline, not these isolated assets.
+
+Rollback: `.runtime/model-quality/raccoon-ranges-before-20261116-110805/`
+(1,668 mod files plus seven configs SHA-verified). Live remains at 23726e0. No
+source-map, gameplay, Lua, load-list, running-game or save changes occurred.
+
+Approved commercial-range checkpoint: `5f607ad78c05a70f23dd2878ad4e9382369166c6`.

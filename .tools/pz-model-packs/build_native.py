@@ -47,6 +47,7 @@ from raccoon_timber_supports import make as raccoon_timber_support_model
 from raccoon_covered_bodies import make as raccoon_covered_body_model
 from raccoon_coffee_cart import make as raccoon_coffee_cart_model
 from raccoon_grinder_table import make as raccoon_grinder_table_model
+from raccoon_ranges import make as raccoon_range_model
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -445,6 +446,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_covered_body_model, source_art=art),
             partial(raccoon_coffee_cart_model, source_art=art),
             partial(raccoon_grinder_table_model, source_art=art),
+            partial(raccoon_range_model, source_art=art),
         ):
             authored = reference_model(
                 owner,

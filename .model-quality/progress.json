@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "afe88f3c3faee1824e881dacb453683896aaac44",
+      "review_commit": "5f607ad78c05a70f23dd2878ad4e9382369166c6",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10537,8 +10537,11 @@
             "shisan_furnace_16",
             "shisan_furnace_8"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-ranges-review-v5/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "66080f246de2": {
           "label": "shisan_furnace / RearKitchen / Stove2",
@@ -10548,8 +10551,11 @@
             "shisan_furnace_18",
             "shisan_furnace_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-ranges-review-v5/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "60e7bab2fedc": {
           "label": "shisan_furnace / RearKitchen / Stove3",
@@ -10559,8 +10565,11 @@
             "shisan_furnace_19",
             "shisan_furnace_20"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-ranges-review-v5/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "c7065319386d": {
           "label": "shisan_furnace / RearKitchen / Stove4",
@@ -10568,8 +10577,11 @@
             "shisan_furnace_0",
             "shisan_furnace_24"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-ranges-review-v5/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "f535f6de3ee5": {
           "label": "shisan_furnace / RearKitchen / Stove5",
@@ -10579,8 +10591,11 @@
             "shisan_furnace_25",
             "shisan_furnace_26"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-ranges-review-v5/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "d673be51b640": {
           "label": "shisan_furnace / RearKitchen / Stove6",
@@ -10590,8 +10605,11 @@
             "shisan_furnace_3",
             "shisan_furnace_4"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-ranges-review-v5/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "90754e21d753": {
           "label": "shisan_furnace / Stove / Flip cover",
