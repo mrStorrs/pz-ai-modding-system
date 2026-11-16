@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **36/568 families and 124/1,621 variants reviewed.**
+2026-11-16. **38/568 families and 132/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-532 families and 1,497 variants are unreviewed. In-game checks remain pending.
+530 families and 1,489 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,17 +34,18 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 279,658 triangles, maximum 3,660, seventeen atlas pages, 100,270,080 RGBA
+budget: 307,914 triangles, maximum 3,700, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 99 offline regressions and
+These are static counts, not measured frame times. All 103 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
 retain each surface once across all four facings.
 
-All source IDs/properties are unchanged. Outside the 34 bathroom and 36 rebuilt bedroom variants,
-vertex/normal geometry matches the baseline. Other UVs can change when shared
-atlases repack; those families remain unreviewed. The live Workshop source was
+All source IDs/properties are unchanged. Each checkpoint below records its
+geometry delta against the preceding approved commit. Shared atlas UVs can repack
+without changing vertex/normal streams. Families absent from the approval ledger
+remain unreviewed. The live Workshop source was
 checked against item 3388468313: all three source texture packs and the tile
 definition are byte-identical. No source maps, collision, gameplay, loot,
 registration behavior or loadout files changed. No runtime scans or per-frame
@@ -55,7 +56,7 @@ Verified phase rollback: `.runtime/model-quality/raccoon-before-20261116-132238/
 closure, test-object injection, save mutation or automatic save backup occurred.
 The live project remains at baseline 23726e0; this worktree is not installed.
 
-All 12 kitchen families (40 variants) are now approved. All three TV families (ten variants) are approved. Next: the 14 shisan_furnace families (50 variants), beginning with the tire-filled timber supports.
+All 12 kitchen families (40 variants) are now approved. All three TV families (ten variants) are approved. Two timber-support families (eight variants) are approved. Next: the remaining 12 shisan_furnace families (42 variants), beginning with the covered bodies.
 Keep all unreviewed families explicit in the shared progress ledger.
 
 Approved bathroom checkpoint: `de2b26300b5cabd9221feb1494918dec775c63cc`.
@@ -265,7 +266,7 @@ these panes, so actual game transparency remains pending.
 Both source/before/exported front/rear/side whole-assembly comparisons in
 `.runtime/model-quality/raccoon-freezer-review-v2/00.png` were inspected.
 Native loading passes 1,621 bindings with zero unresolved, unchanged source IDs
-and properties, 279,658 triangles total, maximum 3,660, and unchanged 95.62 MiB
+and properties, 250,762 triangles total, maximum 2,962, and unchanged 95.62 MiB
 texture budget with four mips. All other 1,615 OBJ vertex/normal streams match
 132fb45. All 90 regressions and undefined-name checks pass. A shared divider
 fix gives faces exactly on a cell plane one owner; tests protect boundary,
@@ -351,3 +352,40 @@ Rollback: `.runtime/model-quality/raccoon-tv-before-20261116-091733/`
 stays at 23726e0. No source-map, gameplay, Lua, load-list or save changes occurred.
 
 Approved TV checkpoint: `b2392c812551cee155dad287a8096c459a8415cd`.
+
+
+Timber support checkpoint: eight variants across both straight/corner families
+are approved. Round closed timbers have grounded splayed feet, source-derived
+bark, light cut ends and three raised rope ridges at their lashings. The straight
+frame has front rails, rear braces and a low rear rail; the corner is a separate
+L-shaped three-post frame with two perpendicular pairs of rails. Both contain
+two stacked profiled tires and a leaning third tire with a real open center.
+Source-facing poses retain the different upright-tire visibility. Hidden sides
+and exact cross-sections are inferred. Source-baked floor shadows are excluded.
+
+Only exposed rope ridges need geometry; their buried edges end inside the timber.
+This keeps the straight/corner models at 3,700/3,604 triangles, including all
+three tires, with no runtime scans or extra Lua. All eight source/before/exported
+front/rear/side comparisons in both pages of
+`.runtime/model-quality/raccoon-supports-review-v1/` were inspected. Discovery
+also inspected all three furnace source sheets (34 assemblies), all seven
+baseline comparison pages and the complete enlarged eight-pose support sheet.
+Those discovery views do not approve the other furnace families.
+
+Native Viewpoint loading passes all 1,621 bindings with zero unresolved, 307,914
+triangles total, maximum 3,700, and unchanged 95.62 MiB four-mip texture budget.
+The other 1,613 OBJ vertex/normal streams match b2392c8 and all source
+IDs/properties are unchanged. All 103 regressions and undefined-name checks pass.
+New probes protect open outward tire rings, flat closed post feet, grounded
+poses, three-tire volume conservation independent of tessellation, the corner's
+second upper rail, and a 4,000-triangle per-support limit. Static review has no
+remaining findings. In-game placement/pickup and measured frame times remain
+pending; native loading and triangle counts do not establish runtime performance.
+
+Rollback: `.runtime/model-quality/raccoon-fence-before-20261116-093545/`
+(1,668 mod files plus seven configs SHA-verified). Live remains unchanged at
+23726e0; no source-map, Lua, gameplay, load-list, running-game or save changes.
+Current review summaries are synchronized here and in the pack's QUALITY.md;
+historical freezer validation figures are restored to their actual checkpoint.
+
+Approved timber-support checkpoint: `31442f5df063db1a30edbb1a7bb2f606bdf07c0a`.
