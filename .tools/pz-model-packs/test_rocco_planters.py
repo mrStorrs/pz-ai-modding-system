@@ -3,13 +3,124 @@
 import unittest
 from PIL import Image, ImageDraw
 from model_geometry import Mesh
-from rocco_planters import make, planted_cutout
+from rocco_planters import make, planted_cutout, pot, project_pot, pot_canopy
 from source_foliage import make as foliage
 from rocco_windowboxes import make as windowbox
 from rocco_leaf_plants import make as blades
+from rocco_special_planters import make as special_planter
 
 
 class RoccoPlanterTests(unittest.TestCase):
+    def test_rose_can_weathering_wraps_once_instead_of_repeating_per_panel(self):
+        mesh, _ = special_planter(
+            "Roccos_Tiles",
+            "Roccos_Tiles_Plants_02_42",
+            {},
+            [0, 0, 128, 256, 0, 0, 128, 256],
+            Image.new("RGBA", (128, 256)),
+            {},
+        )
+        panels = [
+            uv
+            for ps, mat, uv in mesh.faces
+            if mat == "rocco_discarded_rose_can_surface"
+            and max(p[2] for p in ps) - min(p[2] for p in ps) > 0.10
+        ]
+        self.assertTrue(panels)
+        self.assertTrue(
+            all(max(u for u, v in uv) - min(u for u, v in uv) <= 0.063 for uv in panels)
+        )
+        self.assertLess(min(u for uv in panels for u, v in uv), 0.01)
+        self.assertGreater(max(u for uv in panels for u, v in uv), 0.99)
+
+    def test_pot_rim_pixels_do_not_become_floating_leaves(self):
+        image = Image.new("RGBA", (128, 256))
+        image.putpixel((64, 195), (165, 85, 40, 255))
+        image.putpixel((65, 195), (55, 110, 40, 255))
+        image.putpixel((64, 170), (210, 190, 160, 255))
+        masked = pot_canopy([0, 0, 128, 256, 0, 0, 128, 256], image, 30)
+        self.assertEqual(masked.getpixel((64, 195))[3], 0)
+        self.assertEqual(masked.getpixel((65, 195)), image.getpixel((65, 195)))
+        self.assertEqual(masked.getpixel((64, 170)), image.getpixel((64, 170)))
+        self.assertEqual(image.getpixel((64, 195))[3], 255)
+
+    def test_painted_pot_art_keeps_original_detail_and_solid_surfaces(self):
+        image = Image.new("RGBA", (128, 256), (175, 135, 85, 255))
+        ImageDraw.Draw(image).rectangle((63, 208, 67, 212), fill=(0, 0, 0, 0))
+        images = {"pot_base": Image.new("RGBA", (32, 32), (100, 120, 130, 255))}
+        mesh = pot("pot_base", 0.2, 0.4, "ceramic")
+        project_pot(
+            mesh, "painted_pot", [0, 0, 128, 256, 0, 0, 128, 256], image, images
+        )
+        surface = images["painted_pot_pot_surface"]
+        self.assertLess(surface.height, image.height)
+        self.assertEqual(surface.getchannel("A").getextrema(), (255, 255))
+        self.assertIn((175, 135, 85, 255), set(surface.getdata()))
+
+    def test_foreground_pot_leaves_survive_below_the_screen_origin(self):
+        image = Image.new("RGBA", (8, 8), (60, 110, 40, 255))
+        images = {}
+        mesh = foliage(
+            "foreground",
+            [0, 0, 8, 8, 60, 228, 128, 256],
+            image,
+            images,
+            0.3,
+            roots=((0.6, 0.6),),
+            root_specs=((0.6, 0.6, 0.3, 0.45, 0.25),),
+        )
+        self.assertTrue(mesh.faces)
+        self.assertIn("foreground_foliage", images)
+
+    def test_sunflower_centers_keep_dark_pixels_and_real_alpha_holes(self):
+        image = Image.new("RGBA", (20, 20))
+        draw = ImageDraw.Draw(image)
+        draw.ellipse((2, 2, 17, 17), fill=(210, 150, 40, 255))
+        draw.ellipse((6, 6, 13, 13), fill=(35, 30, 20, 255))
+        image.putpixel((4, 7), (0, 0, 0, 0))
+        images = {}
+        foliage(
+            "sunflower_center",
+            [0, 0, 20, 20, 54, 100, 128, 256],
+            image,
+            images,
+            0.1,
+            dark_centers=True,
+        )
+        texture = images["sunflower_center_foliage"]
+        self.assertEqual(texture.getpixel((8, 8)), (35, 30, 20, 255))
+        self.assertEqual(texture.getpixel((2, 5))[3], 0)
+
+    def test_lower_drawn_box_variants_keep_their_plants(self):
+        image = Image.new("RGBA", (128, 256))
+        ImageDraw.Draw(image).rectangle((15, 155, 65, 221), fill=(60, 110, 40, 255))
+        for index in (22, 30, 38, 42):
+            images = {}
+            mesh, _ = windowbox(
+                "Roccos_Tiles",
+                "Roccos_Tiles_Plants_03_" + str(index),
+                {"Facing": "E"},
+                [0, 0, 128, 256, 0, 0, 128, 256],
+                image,
+                images,
+            )
+            self.assertTrue(any(mat.endswith("_foliage") for ps, mat, uv in mesh.faces))
+            body = [
+                p[2]
+                for ps, mat, uv in mesh.faces
+                if mat.startswith("begonia_windowbox_")
+                for p in ps
+            ]
+            self.assertAlmostEqual(min(body), 0.19, delta=0.01)
+            self.assertAlmostEqual(max(body), 0.41, delta=0.01)
+            projected = [
+                224 + 32 * (x + y) - 78.383666 * z
+                for ps, mat, uv in mesh.faces
+                if mat.startswith("begonia_windowbox_")
+                for x, y, z in ps
+            ]
+            self.assertAlmostEqual(max(projected), 209, delta=2)
+
     def test_blade_plants_have_no_disconnected_floating_tips(self):
         for index in (24, 32, 34, 35):
             mesh = blades(index, 0.34, {})
@@ -138,6 +249,9 @@ class RoccoPlanterTests(unittest.TestCase):
             values,
             image,
             images,
+            source_art={
+                f"Roccos_Tiles_Plants_02_{i}": (values, image) for i in range(9, 39)
+            },
         )
         return result[0], images
 
@@ -155,6 +269,22 @@ class RoccoPlanterTests(unittest.TestCase):
         mesh, images = self.build(105)
         self.assertFalse(any(k.endswith("_foliage") for k in images))
         self.assertEqual(sum(mat == "soil" for ps, mat, uv in mesh.faces), 4)
+
+    def test_grouped_plants_require_matching_source_art(self):
+        with self.assertRaisesRegex(ValueError, "Matching source plant art"):
+            make(
+                "Roccos_Tiles",
+                "Roccos_Tiles_Plants_02_106",
+                {},
+                [0, 0, 128, 256, 0, 0, 128, 256],
+                Image.new("RGBA", (128, 256)),
+                {},
+            )
+
+    def test_mixed_arrangements_107_and_110_have_three_source_pots(self):
+        for index in (107, 110):
+            mesh, images = self.build(index)
+            self.assertEqual(sum(mat == "soil" for ps, mat, uv in mesh.faces), 3)
 
     def test_misleading_tainted_water_label_builds_reference_rubbish(self):
         mesh, images = self.build(

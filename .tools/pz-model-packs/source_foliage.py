@@ -4,7 +4,7 @@ import hashlib
 import math
 import random
 from collections import deque
-from PIL import Image
+from PIL import Image, ImageFilter
 from model_geometry import Mesh
 from mesh_clip import clip_polygon, clean_polygon
 
@@ -18,21 +18,7 @@ def subtract_container(values, image, reference):
         for x in range(image.width):
             color = image.getpixel((x, y))
             base = canvas.getpixel((x + values[4], y + values[5]))
-            r, g, b, a = color
-            plant_color = (
-                g > r * 1.03
-                and g > b * 1.08
-                or b > g * 1.08
-                or min(r, g, b) > 95
-                and max(r, g, b) - min(r, g, b) < 65
-                or r > g * 1.5
-                and b > g * 0.7
-                or r > 180
-                and g > 130
-            )
             if color[3] <= 100 or max(abs(a - b) for a, b in zip(color, base)) <= 15:
-                cutout.putpixel((x, y), (0, 0, 0, 0))
-            elif base[3] > 100 and not plant_color:
                 cutout.putpixel((x, y), (0, 0, 0, 0))
     return cutout
 
@@ -168,16 +154,31 @@ def make(
     pre_masked=False,
     min_leaf_z=None,
     axis_spread=0.06,
+    root_specs=(),
+    dark_centers=False,
+    warm_regions=(),
+    stem_radius=0.007,
 ):
+    """root_specs contain (x, y, soil_z, crown_z, crown_width) for each pot."""
     _, _, w, h, ox, oy, ow, oh = values
     scale = 1 if (ow, oh) == (64, 128) else 2
     texture = name + "_foliage"
     mask = Image.new("RGBA", image.size)
+    foreground_depth = max(((s[0] + s[1]) / 2 for s in root_specs), default=0)
     occupied = []
     for y in range(h):
         z = (oh - 16 * scale - oy - y) / (39.191833 * scale)
         for x in range(w):
             r, g, b, a = image.getpixel((x, y))
+            # Foreground plants can fall below the source's nominal ground line.
+            sample_z = z
+            if root_specs:
+                sample_z += 0.8164966 * foreground_depth
+            elif pre_masked and plant_axis is not None:
+                screen = (ox + x - ow / 2) / (32 * scale)
+                sample_z += 0.4082483 * (
+                    (screen if plant_axis == "y" else -screen) + 2 * plant_plane
+                )
             green = (g > r * 1.08 and g > b * 1.12 and g > 35) or (
                 g > r * 0.98 and g - b > 28 and g > 70
             )
@@ -193,19 +194,40 @@ def make(
             pale = min(r, g, b) > 135 and max(r, g, b) - min(r, g, b) < 35
             if (
                 a > 100
-                and z > -0.02
+                and sample_z > -0.02
                 and (
                     pre_masked
+                    or r > g * 0.98
+                    and g > b * 1.15
+                    and any(
+                        x0 <= ox + x < x1 and y0 <= oy + y < y1
+                        for x0, y0, x1, y1 in warm_regions
+                    )
                     or green
                     or flowers
-                    and z > base_z + 0.08
+                    and sample_z > base_z + 0.08
                     and (colorful or pale and white_flowers)
                     or dry
-                    and z > base_z + 0.08
+                    and sample_z > base_z + 0.08
                 )
             ):
                 mask.putpixel((x, y), (r, g, b, a))
                 occupied.append((x, y))
+    if dark_centers and occupied:
+        grown = mask.getchannel("A").filter(ImageFilter.MaxFilter(11))
+        for y in range(h):
+            z = (oh - 16 * scale - oy - y) / (
+                39.191833 * scale
+            ) + 0.8164966 * foreground_depth
+            if z <= base_z + 0.08:
+                continue
+            for x in range(w):
+                color = image.getpixel((x, y))
+                if grown.getpixel((x, y)) > 100 and color[3] > 100:
+                    mask.putpixel((x, y), color)
+        occupied = [
+            (x, y) for y in range(h) for x in range(w) if mask.getpixel((x, y))[3] > 100
+        ]
     if not occupied:
         return Mesh()
     patches = leaf_patches(mask, occupied, spacing=spacing)
@@ -218,6 +240,7 @@ def make(
     )
     m = Mesh()
     centers = []
+    center_roots = []
     for pixels in patches:
         centerpx = sum(x for x, y in pixels) / len(pixels)
         centerpy = sum(y for x, y in pixels) / len(pixels)
@@ -228,6 +251,24 @@ def make(
         if not trailing:
             depth = max(depth, min(0.42, (base_z + 0.03 - apparent) / 0.8164966))
         a = ((ox + centerpx) - ow / 2) / (32 * scale)
+        assigned = None
+        floor_z = min_leaf_z
+        if root_specs:
+
+            def cost(spec):
+                rx, ry, soil, crown, spread = spec
+                d = (rx + ry) / 2
+                height = apparent + 0.8164966 * d
+                return (
+                    ((a - rx + ry) / spread) ** 2
+                    + ((height - crown) / 0.50) ** 2
+                    + (20 if height < soil else 0)
+                )
+
+            rx, ry, soil, crown, spread = min(root_specs, key=cost)
+            assigned = (rx, ry)
+            depth = (rx + ry) / 2 + rng.uniform(-0.04, 0.04)
+            floor_z = soil - 0.04
         centerx, centery = a / 2 + depth, -a / 2 + depth
         if plant_axis == "y":
             centery = plant_plane + rng.uniform(-axis_spread, axis_spread)
@@ -246,9 +287,9 @@ def make(
 
         points = [point(x, y) for x, y in pixels]
         uv = [((x - bx) / bw, (y - by) / bh) for x, y in pixels]
-        if min_leaf_z is not None:
+        if floor_z is not None:
             clipped = clean_polygon(
-                clip_polygon(list(zip(points, uv)), 0, 0, -min_leaf_z, -1)
+                clip_polygon(list(zip(points, uv)), 0, 0, -floor_z, -1)
             )
             if len(clipped) < 3:
                 continue
@@ -261,7 +302,11 @@ def make(
             uv.reverse()
         m.face(points, texture, uv)
         m.face(points[::-1], texture, uv[::-1])
-        center = point(centerpx, centerpy)
+        center = (
+            tuple(sum(p[k] for p in points) / len(points) for k in range(3))
+            if floor_z is not None
+            else point(centerpx, centerpy)
+        )
         crossed = [
             (center[0] - (y - center[1]), center[1] + (x - center[0]), z)
             for x, y, z in points
@@ -269,20 +314,33 @@ def make(
         m.face(crossed, texture, uv)
         m.face(crossed[::-1], texture, uv[::-1])
         centers.append(center)
+        center_roots.append(assigned)
     for rootx, rooty in roots:
         canopy = [
             p
-            for p in centers
-            if min(roots, key=lambda r: (r[0] - p[0]) ** 2 + (r[1] - p[1]) ** 2)
+            for p, assigned in zip(centers, center_roots)
+            if (
+                assigned
+                or min(roots, key=lambda r: (r[0] - p[0]) ** 2 + (r[1] - p[1]) ** 2)
+            )
             == (rootx, rooty)
         ]
         if not canopy:
             continue
-        height = max(base_z + 0.08, max(p[2] for p in canopy) * 0.70)
-        height = min(height, max(base_z + 0.02, max(p[2] for p in canopy) - 0.02))
-        m.segment((rootx, rooty, base_z), (rootx, rooty, height), 0.007, stem, 6)
+        root_base = next((s[2] for s in root_specs if s[:2] == (rootx, rooty)), base_z)
+        height = max(root_base + 0.08, max(p[2] for p in canopy) * 0.70)
+        height = min(height, max(root_base + 0.02, max(p[2] for p in canopy) - 0.02))
+        m.segment(
+            (rootx, rooty, root_base), (rootx, rooty, height), stem_radius, stem, 6
+        )
         for x, y, z in canopy:
-            start = (rootx, rooty, max(base_z + 0.02, min(height, z - 0.10)))
+            start = (rootx, rooty, max(root_base + 0.02, min(height, z - 0.10)))
             if math.dist(start, (x, y, z)) > 0.02:
-                m.segment(start, (x, y, z), 0.0025, stem, 4)
+                m.segment(
+                    start,
+                    (x, y, z),
+                    0.0025 if stem_radius == 0.007 else stem_radius * 0.35,
+                    stem,
+                    4,
+                )
     return m

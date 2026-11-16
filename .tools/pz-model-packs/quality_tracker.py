@@ -116,7 +116,7 @@ def render():
         "",
         f'**{complete}/{len(data["packs"])} packs model-complete.**',
         "",
-        "Current pack: Rocco (Begonia), followed by Raccoon City,",
+        "Current pack: Raccoon City, followed by",
         "HavenFall, Estate 39, Community, Willowbrook, Cathaya, Constown, Grapeseed",
         "expansion, Perts, Erika and Melos. Raven Creek is checked separately as a small",
         "sign-only pack. Keep the original three Grapeseed models unchanged.",

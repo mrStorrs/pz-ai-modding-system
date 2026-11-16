@@ -8,11 +8,12 @@ from begonia_furniture import material, orient
 from rocco_bathroom import connect, superellipse
 from source_foliage import make as foliage, subtract_container
 from authored_models import project_front
-from rocco_planter_clutter import make as discarded_contents
+from rocco_planter_clutter import make as discarded_contents, leaf_bed
 from rocco_leaf_plants import make as leaf_plant
+from rocco_stem_plants import make as stem_plant
 
 
-def wood_texture(images, key):
+def wood_texture(images, key, base=(132, 94, 49)):
     if images[key].size == (96, 128):
         return
     texture = Image.new("RGBA", (96, 128))
@@ -27,8 +28,7 @@ def wood_texture(images, key):
             brightness = grain + seam + (stave % 3 - 1) * 7
             texture.putpixel(
                 (x, y),
-                tuple(max(0, min(255, round(c + brightness))) for c in (132, 94, 49))
-                + (255,),
+                tuple(max(0, min(255, round(c + brightness))) for c in base) + (255,),
             )
     images[key] = texture
 
@@ -160,8 +160,7 @@ def wooden_box(wood, edge, broken=False, lining=None):
     return m
 
 
-def cloth(mesh, z=0.86, partial=False):
-    color = "white"
+def cloth(mesh, z=0.86, partial=False, color="white"):
     rng = random.Random(321)
     if not partial:
 
@@ -170,7 +169,7 @@ def cloth(mesh, z=0.86, partial=False):
                 -0.46 + ix * 0.92 / 12,
                 -0.46 + iy * 0.92 / 6,
                 z
-                + 0.014 * math.sin(ix * 2.1 + iy * 0.7)
+                + 0.026 * math.sin(ix * 2.1 + iy * 0.7)
                 - 0.025 * math.sin(ix * math.pi / 12) * math.sin(iy * math.pi / 6),
             )
 
@@ -191,18 +190,25 @@ def cloth(mesh, z=0.86, partial=False):
             b = a + 0.115
             bottom = z - 0.38 - rng.random() * 0.12
             nextbottom = z - 0.38 - rng.random() * 0.12
-            points = [
+            fold = 0.035 if i % 2 else -0.025
+            left = (
                 (a, 0.46, z),
-                (a, 0.47, bottom),
-                (b, 0.47, nextbottom),
+                (a, 0.47 + fold, z - 0.20),
+                (a, 0.47 + fold * 0.6, bottom),
+            )
+            right = (
                 (b, 0.46, z),
-            ]
-            for tri in (
-                (points[0], points[1], points[2]),
-                (points[0], points[2], points[3]),
-            ):
-                part.face(tri, color)
-                part.face(tri[::-1], color)
+                (b, 0.47 - fold, z - 0.20),
+                (b, 0.47 - fold * 0.6, nextbottom),
+            )
+            for j in range(2):
+                points = (left[j], left[j + 1], right[j + 1], right[j])
+                for tri in (
+                    (points[0], points[1], points[2]),
+                    (points[0], points[2], points[3]),
+                ):
+                    part.face(tri, color)
+                    part.face(tri[::-1], color)
         mesh.add(part.transformed(side * 90))
 
 
@@ -293,10 +299,68 @@ def project_pot(mesh, name, values, image, images):
             exterior.faces.append(face)
         else:
             remaining.append(face)
-    images[name] = image
+    fallback = images[exterior.faces[0][1]] if exterior.faces else None
     project_front(exterior, name, values, image)
+    projected = [uv for ps, mat, uv in exterior.faces if mat == name]
+    if projected:
+        w, h = image.size
+        uvs = [p for uv in projected for p in uv]
+        x0 = max(0, math.floor(min(u for u, v in uvs) * (w - 1)))
+        y0 = max(0, math.floor(min(v for u, v in uvs) * (h - 1)))
+        x1 = min(w, math.ceil(max(u for u, v in uvs) * (w - 1)) + 1)
+        y1 = min(h, math.ceil(max(v for u, v in uvs) * (h - 1)) + 1)
+        key = name + "_pot_surface"
+        # Preserve fine motifs without packing unused pixels from the plant canopy.
+        cropped = image.crop((x0, y0, x1, y1))
+        surface = fallback.resize(cropped.size).copy()
+        surface.alpha_composite(cropped)
+        images[key] = surface
+        exterior.faces = [
+            (
+                (
+                    ps,
+                    key,
+                    [
+                        (
+                            (u * (w - 1) - x0) / max(1, x1 - x0 - 1),
+                            (v * (h - 1) - y0) / max(1, y1 - y0 - 1),
+                        )
+                        for u, v in uv
+                    ],
+                )
+                if mat == name
+                else (ps, mat, uv)
+            )
+            for ps, mat, uv in exterior.faces
+        ]
     mesh.faces = remaining + exterior.faces
     return mesh
+
+
+def pot_canopy(values, image, index):
+    # The upper rim can project above the modeled soil; remove it before leaf clustering.
+    cx, cy, rx, ry = {
+        21: (62, 180, 23, 10),
+        22: (64, 195, 25, 10),
+        23: (64, 196, 19, 8),
+        25: (64, 186, 23, 9),
+        27: (64, 190, 25, 10),
+        28: (64, 193, 31, 14),
+        30: (64, 195, 27, 11),
+        33: (64, 198, 24, 10),
+        38: (64, 198, 24, 10),
+    }.get(index, (64, 198, 19, 8))
+    cutout = image.copy()
+    for y in range(image.height):
+        for x in range(image.width):
+            sx, sy = values[4] + x, values[5] + y
+            if abs(sx - cx) > rx + 5 or sy < cy - ry:
+                continue
+            r, g, b, a = image.getpixel((x, y))
+            green = g > r * 1.08 and g > b * 1.12 and g > 35
+            if not green:
+                cutout.putpixel((x, y), (0, 0, 0, 0))
+    return cutout
 
 
 def trough(mesh, props, metal=False):
@@ -357,13 +421,57 @@ def planted_volume(mesh, custom, image, images):
         mesh.face(rings[0][::-1], mat)
         mesh.face(rings[-1], mat)
     elif custom.lower() == "kale":
-        for x in (-0.28, 0, 0.28):
-            mesh.ellipsoid(x, 0, 0.94, 0.13, 0.25, 0.15, mat, 12, 5)
+        for cx in (-0.28, 0, 0.28):
+            mesh.segment((cx, 0, 0.76), (cx, 0, 0.83), 0.009, mat, 6)
+            for leaf in range(9):
+                angle = leaf * math.tau / 9
+                dx, dy = math.cos(angle), math.sin(angle)
+                rows = []
+                for t, width in ((0, 0.012), (0.25, 0.065), (0.65, 0.055)):
+                    r = 0.01 + 0.14 * t
+                    x, y = cx + dx * r, dy * r
+                    z = 0.82 + 0.16 * t
+                    ripple = 0.014 * math.sin(leaf + t * 13)
+                    rows.append(
+                        [
+                            (x - dy * width, y + dx * width, z + ripple),
+                            (x, y, z + 0.015),
+                            (x + dy * width, y - dx * width, z - ripple),
+                        ]
+                    )
+                for j in range(2):
+                    for side in (0, 1):
+                        ps = [
+                            rows[j][side],
+                            rows[j + 1][side],
+                            rows[j + 1][side + 1],
+                            rows[j][side + 1],
+                        ]
+                        uv = [
+                            (side / 2, j / 3),
+                            (side / 2, (j + 1) / 3),
+                            ((side + 1) / 2, (j + 1) / 3),
+                            ((side + 1) / 2, j / 3),
+                        ]
+                        for ids in ((0, 1, 2), (0, 2, 3)):
+                            p = [ps[k] for k in ids]
+                            u = [uv[k] for k in ids]
+                            mesh.face(p, mat, u)
+                            mesh.face(p[::-1], mat, u[::-1])
+                for side in (0, 1):
+                    ps = [
+                        rows[-1][side],
+                        (cx + dx * 0.15, dy * 0.15, 0.98),
+                        rows[-1][side + 1],
+                    ]
+                    mesh.face(ps, mat)
+                    mesh.face(ps[::-1], mat)
     else:
         mesh.ellipsoid(0, 0, 0.92, 0.43, 0.29, 0.12, mat, 16, 5)
 
 
-def dead_pea_trellis(mesh):
+def dead_pea_trellis(mesh, images):
+    leaf = material(images, "dead_pea_leaves", (153, 115, 59))
     for x in (-0.40, -0.14, 0.14, 0.40):
         mesh.segment((x, 0, 0.76), (x, 0.015, 1.65), 0.009, "lightwood", 6)
     for z in (0.94, 1.18, 1.42):
@@ -378,7 +486,16 @@ def dead_pea_trellis(mesh):
                 "darkwood",
                 4,
             )
-            mesh.ellipsoid(x + 0.04, -0.03, z, 0.026, 0.012, 0.009, "darkwood", 6, 2)
+            root = (x + 0.025 * math.sin(j * 2), -0.025, z)
+            side = -1 if j % 2 else 1
+            tip = (root[0] + side * (0.065 + 0.015 * math.sin(j)), -0.035, z - 0.04)
+            middle = (root[0] + side * 0.035, -0.015, z + 0.012)
+            left = (middle[0], -0.044, z - 0.005)
+            right = (middle[0], 0.012, z - 0.005)
+            for ps in ((root, left, tip, middle), (root, middle, tip, right)):
+                for tri in ((ps[0], ps[1], ps[2]), (ps[0], ps[2], ps[3])):
+                    mesh.face(tri, leaf)
+                    mesh.face(tri[::-1], leaf)
 
 
 def planted_cutout(props, values, image, source_art):
@@ -408,7 +525,12 @@ def make(owner, name, props, values, image, images, source_art=None):
     dark = material(images, "planter_liner", (42, 68, 43))
     if custom == "Tainted Water" and group != "Metal Planter":
         dark = material(images, "planter_garbage_liner", (67, 78, 83))
-    wood_texture(images, wood)
+    if custom == "Broken" and "_Plants_01_" in name:
+        wood = material(images, "broken_planter_staves", (107, 78, 43))
+        edge = material(images, "broken_planter_frame", (85, 63, 35))
+        wood_texture(images, wood, (107, 78, 43))
+    else:
+        wood_texture(images, wood)
     if "_Plants_01_" in name:
         metal = group == "Metal Planter"
         m = (
@@ -427,11 +549,22 @@ def make(owner, name, props, values, image, images, source_art=None):
         )
         base = 0.57 if metal else 0.80
         if custom == "Broken":
-            return trough(m, props), "Rocco reference broken planter"
+            for x, y in ((-0.35, 0.47), (0.26, 0.47), (0.37, -0.29), (-0.15, 0.10)):
+                m.ellipsoid(
+                    x, y, 0.03 if y > 0.4 else 0.085, 0.09, 0.08, 0.025, "soil", 7, 3
+                )
+            images[name] = image
+            return (
+                project_front(trough(m, props), name, values, image),
+                "Rocco reference broken planter",
+            )
         if custom == "Coffin" and not metal:
-            cloth(m)
+            linen = material(images, "coffin_linen", (181, 178, 159))
+            petals = material(images, "coffin_petals", (224, 225, 207))
+            center = material(images, "coffin_flower_centers", (166, 171, 124))
+            cloth(m, color=linen)
             m.box(-0.37, -0.345, -0.12, -0.085, 0.84, 1.45, wood)
-            m.box(-0.43, -0.28, -0.125, -0.08, 1.22, 1.28, wood)
+            m.box(-0.48, -0.24, -0.125, -0.08, 1.22, 1.28, wood)
             rng = random.Random(69)
             for i in range(16):
                 x, y = rng.uniform(-0.25, 0.25), rng.uniform(-0.24, 0.24)
@@ -445,10 +578,11 @@ def make(owner, name, props, values, image, images, source_art=None):
                         0.032,
                         0.032,
                         0.020,
-                        "white",
+                        petals,
                         6,
                         2,
                     )
+                m.ellipsoid(x, y, 0.952, 0.017, 0.022, 0.014, center, 8, 3)
             return trough(m, props), "Rocco reference flower-covered wooden coffin"
         if custom in ("Empty", "Empty Container"):
             return trough(m, props), "Rocco reference empty " + (
@@ -506,8 +640,10 @@ def make(owner, name, props, values, image, images, source_art=None):
             m.face(superellipse(0.45, 0.24, 0.56, power=0.36), "soil")
         if metal and custom == "Tainted Water":
             metal_cover(m)
+        if metal and custom in ("Grass", "Flower", "Tainted Water"):
+            leaf_bed(m, images, custom)
         if custom.lower() == "dying greenpeas":
-            dead_pea_trellis(m)
+            dead_pea_trellis(m, images)
             return (
                 trough(m, props, metal),
                 "Rocco reference dead pea vines and bamboo trellis",
@@ -564,7 +700,7 @@ def make(owner, name, props, values, image, images, source_art=None):
             plant_axis="y" if props.get("Facing") in ("S", "N") else "x",
             pre_masked=cutout is not None,
             min_leaf_z=base - 0.04 if not metal and custom != "Trash" else None,
-            axis_spread=0.18 if not metal else 0.06,
+            axis_spread=0.26 if not metal else 0.06,
         )
         if not metal and "flowerbed" in custom.lower():
             for offset in (-0.13, 0.13):
@@ -624,7 +760,10 @@ def make(owner, name, props, values, image, images, source_art=None):
                     steel,
                     6,
                 )
-            return m, "Rocco reference cooking-pot planter"
+            return (
+                project_pot(m, name, values, image, images),
+                "Rocco reference cooking-pot planter",
+            )
         rgb, ink, h, r = (
             ((48, 85, 88), (182, 185, 165), 0.42, 0.22)
             if index == 0
@@ -685,7 +824,7 @@ def make(owner, name, props, values, image, images, source_art=None):
             h = 0.41
         else:
             m = pot(body, r, h, style, rim)
-        if index in (30, 33, 38):
+        if index in (30, 33, 38) or style == "metal":
             m = project_pot(m, name, values, image, images)
         if style == "metal":
             for sign in (-1, 1):
@@ -712,6 +851,8 @@ def make(owner, name, props, values, image, images, source_art=None):
                 )
         if index in (24, 32, 34, 35):
             m.add(leaf_plant(index, h, images))
+        elif index in (13, 16, 17):
+            m.add(stem_plant(index, h, images))
         elif index in (36, 37):
             cap = material(
                 images,
@@ -729,13 +870,13 @@ def make(owner, name, props, values, image, images, source_art=None):
                 )
             ):
                 m.frustum(x, y, h - 0.04, 0.012, 0.012, z, "paper", 8)
-                m.ellipsoid(x, y, h + z - 0.04, radius, radius, 0.035, cap, 12, 4)
+                m.ellipsoid(x, y, h + z - 0.04, radius, radius, 0.050, cap, 12, 4)
                 if index == 37:
                     for dx, dy in ((0, 0), (0.025, 0.01), (-0.02, 0.02), (0, -0.02)):
                         m.ellipsoid(
                             x + dx,
                             y + dy,
-                            h + z - 0.008,
+                            h + z + 0.007,
                             0.008,
                             0.008,
                             0.004,
@@ -748,16 +889,29 @@ def make(owner, name, props, values, image, images, source_art=None):
                 foliage(
                     name,
                     values,
-                    image,
+                    pot_canopy(values, image, index),
                     images,
                     h,
-                    stem="darkwood" if index in (14, 16, 17, 18, 23, 35) else "green",
-                    roots=() if index in (24, 32, 34) else ((0, 0),),
+                    stem=(
+                        "darkwood"
+                        if index in (9, 10, 14, 16, 17, 18, 21, 23, 27, 28, 35)
+                        else "green"
+                    ),
+                    roots=(
+                        tuple(
+                            (x, y)
+                            for x, y in ((-0.04, 0.02), (0.03, 0.03), (0.05, -0.03))
+                        )
+                        if index in (27, 31)
+                        else ((0, 0),)
+                    ),
                     dry=index in (14, 16, 17, 18, 23, 35),
                     white_flowers=index == 38,
-                    spacing=20,
+                    spacing=props.get("_LeafSpacing", 8),
                     depth_spread=0.22,
                     min_leaf_z=h - 0.04,
+                    dark_centers=index == 31,
+                    stem_radius=0.020 if index == 28 else 0.007,
                 )
             )
         return m, "Rocco reference potted source plant " + str(index)
@@ -771,8 +925,15 @@ def make(owner, name, props, values, image, images, source_art=None):
             ]
         elif index == 107:
             layout = [
-                (-0.12, 0.18, 0.15, 0.35, "wood"),
-                (0.28, 0.12, 0.13, 0.27, "wood"),
+                (-0.18, 0.28, 0.15, 0.35, "wood"),
+                (0.10, -0.22, 0.13, 0.30, "wood"),
+                (0.30, 0.30, 0.15, 0.30, "wood"),
+            ]
+        elif index == 110:
+            layout = [
+                (-0.20, 0.30, 0.18, 0.30, "plastic"),
+                (0.12, -0.20, 0.18, 0.35, "white"),
+                (0.30, 0.35, 0.18, 0.30, "plastic"),
             ]
         elif index == 106:
             layout = [
@@ -789,8 +950,8 @@ def make(owner, name, props, values, image, images, source_art=None):
         elif index == 104:
             layout = [
                 (-0.12, -0.12, 0.19, 0.40, "white"),
-                (-0.12, 0.30, 0.12, 0.28, "wood"),
-                (0.30, -0.12, 0.15, 0.35, "wood"),
+                (-0.12, 0.30, 0.16, 0.35, "wood"),
+                (0.30, -0.12, 0.17, 0.35, "wood"),
             ]
         else:
             style = (
@@ -810,6 +971,58 @@ def make(owner, name, props, values, image, images, source_art=None):
                 ),
                 (0.20, 0.20, 0.13, 0.30, style),
             ]
+        members = {
+            104: (22, 16, 13),
+            106: (20, 14, 21),
+            107: (10, 11, 16),
+            109: (25, 25, 25, 25),
+            110: (31, 22, 20),
+            111: (24, 12, 21),
+            112: (27, 9),
+            113: (31, 31, 31, 31),
+            114: (22,),
+        }.get(index)
+        if members:
+            if source_art is None:
+                raise ValueError("Matching source plant art is required for " + name)
+            sizes = {
+                20: (0.18, 0.30),
+                21: (0.20, 0.40),
+                22: (0.20, 0.38),
+                24: (0.17, 0.34),
+                25: (0.13, 0.30),
+                27: (0.17, 0.34),
+                31: (0.18, 0.30),
+            }
+            for member, (x, y, r, h, style) in zip(members, layout):
+                member_name = "Roccos_Tiles_Plants_02_" + str(member)
+                member_values, member_image = source_art[member_name]
+                plant, _ = make(
+                    owner,
+                    member_name,
+                    {"_LeafSpacing": 12},
+                    member_values,
+                    member_image,
+                    images,
+                    source_art,
+                )
+                source_r, source_h = sizes.get(member, (0.16, 0.28))
+                m.faces.extend(
+                    (
+                        [
+                            (
+                                px * r / source_r + x,
+                                py * r / source_r + y,
+                                pz * h / source_h,
+                            )
+                            for px, py, pz in ps
+                        ],
+                        mat,
+                        uv,
+                    )
+                    for ps, mat, uv in plant.faces
+                )
+            return m, "Rocco reference assembled source pot arrangement " + str(index)
         grey = material(images, "planter_arrangement_charcoal", (83, 88, 75))
         for x, y, r, h, style in layout:
             body = (
@@ -822,7 +1035,10 @@ def make(owner, name, props, values, image, images, source_art=None):
                     body, r, h, "ceramic" if style in ("white", "terra") else style
                 ).transformed(dx=x, dy=y)
             )
-        if index != 105:
+        if index == 108:
+            root_specs = tuple(
+                (x, y, h, h + 0.20, 0.35) for x, y, r, h, style in layout
+            )
             m.add(
                 foliage(
                     name,
@@ -832,11 +1048,13 @@ def make(owner, name, props, values, image, images, source_art=None):
                     min(h for x, y, r, h, style in layout),
                     roots=tuple((x, y) for x, y, r, h, style in layout),
                     stem="darkwood",
-                    flowers=index in (104, 107, 108, 110, 113),
+                    flowers=True,
                     white_flowers=False,
-                    spacing=16,
+                    spacing=8,
                     depth_spread=0.24,
                     min_leaf_z=min(h for x, y, r, h, style in layout) - 0.04,
+                    root_specs=root_specs,
+                    warm_regions=((75, 160, 125, 203),),
                 )
             )
         return m, "Rocco reference source pot arrangement " + str(index)

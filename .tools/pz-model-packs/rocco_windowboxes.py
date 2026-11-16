@@ -20,7 +20,10 @@ def make(owner, name, props, values, image, images, source_art=None):
         "windowbox_rim_" + str((i // 4) % 4),
         tuple(min(255, c + 17) for c in color),
     )
-    z0, z1 = 0.65, 0.87
+    # Their opaque container pixels are 36px lower; the packed frames include padding.
+    lowered = i in (22, 30, 38, 42)
+    shift = -36 / 78.383666 if lowered else 0
+    z0, z1 = 0.65 + shift, 0.87 + shift
     wall = -0.375 if props.get("Facing") == "E" else -0.344
     lower = superellipse(0.30, 0.060, z0, cy=wall, power=0.25)
     top = superellipse(0.34, 0.095, z1, cy=wall, power=0.25)
@@ -83,6 +86,10 @@ def make(owner, name, props, values, image, images, source_art=None):
             "Roccos_Tiles_Plants_03_"
             + str(4 * ((i // 4) % 4) + (1 if props.get("Facing") == "S" else 0))
         )
+        if reference is not None and lowered:
+            reference_values = list(reference[0])
+            reference_values[5] += 36
+            reference = (reference_values, reference[1])
         leaves = (
             subtract_container(values, image, reference)
             if reference is not None
@@ -103,7 +110,7 @@ def make(owner, name, props, values, image, images, source_art=None):
                 plant_axis="y" if props.get("Facing") in ("S", "N") else "x",
                 plant_plane=wall,
                 pre_masked=reference is not None,
-                min_leaf_z=None if i in (64, 65) else z1 - 0.085,
+                min_leaf_z=None if i in (64, 65) else z1 - 0.035,
                 trailing=i in (64, 65),
                 white_flowers=True,
             )

@@ -6,6 +6,34 @@ from model_geometry import Mesh
 from begonia_furniture import material
 
 
+def leaf_bed(mesh, images, kind):
+    rgb = (
+        (123, 128, 76)
+        if kind == "Grass"
+        else (119, 139, 85) if kind == "Tainted Water" else (76, 105, 63)
+    )
+    leaf = material(images, "metal_tub_leaf_bed_" + kind.replace(" ", "_"), rgb)
+    rng = random.Random(116)
+    for j in range(70):
+        x, y = rng.uniform(-0.41, 0.41), rng.uniform(-0.20, 0.20)
+        if kind == "Tainted Water" and x > 0.25:
+            continue
+        angle = rng.random() * math.tau
+        dx, dy = math.cos(angle), math.sin(angle)
+        w, h = 0.025, 0.040
+        tips = [
+            (x - dx * h, y - dy * h, 0.565),
+            (x - dy * w, y + dx * w, 0.565),
+            (x + dx * h, y + dy * h, 0.565),
+            (x + dy * w, y - dx * w, 0.565),
+        ]
+        center = (x, y, 0.585 + rng.random() * 0.012)
+        for side in range(4):
+            ps = [tips[side], tips[(side + 1) % 4], center]
+            mesh.face(ps, leaf)
+            mesh.face(ps[::-1], leaf)
+
+
 def make(mesh, images, kind):
     paper = material(images, "planter_waste_paper", (178, 173, 150))
     carton = material(images, "planter_waste_cardboard", (135, 112, 78))

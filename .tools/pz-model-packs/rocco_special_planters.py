@@ -2,6 +2,7 @@
 
 import math
 import random
+from PIL import Image
 from model_geometry import Mesh
 from begonia_furniture import material, orient, handle
 from rocco_bathroom import connect
@@ -21,7 +22,7 @@ def ring(radius, z, count=20):
     ]
 
 
-def blossom(mesh, x, y, z, color, r=0.023):
+def blossom(mesh, x, y, z, color, r=0.042):
     mesh.ellipsoid(x, y, z, r, r, r * 0.8, color, 8, 3)
     for j in range(5):
         a = j * math.tau / 5
@@ -137,45 +138,89 @@ def make(owner, name, props, values, image, images):
             part = Mesh()
             handle(part, -0.075, 0.075, 0, 0.18, steel)
             m.add(part.transformed(-sign * 90, dx=sign * 0.417))
-        m = orient(m.transformed(dx=-0.06, dy=-0.15), props)
-        cutout = image.copy()
-        for y in range(cutout.height):
-            for x in range(cutout.width):
-                r, g, b, a = cutout.getpixel((x, y))
-                keep = (
-                    g > r * 1.12
-                    and g > b * 1.12
-                    or r > g * 1.35
-                    and r > b * 1.1
-                    or b > r * 1.15
-                    and b > g * 1.1
-                    or r > g * 1.1
-                    and b > g * 1.1
-                    or r > 160
-                    and g > 120
-                    and b < 100
-                    or min(r, g, b) > 130
-                    and max(r, g, b) - min(r, g, b) < 45
-                )
-                if not keep:
-                    cutout.putpixel((x, y), (0, 0, 0, 0))
-        m.add(
-            foliage(
-                name,
-                values,
-                cutout,
-                images,
-                0.15,
-                roots=(),
-                plant_axis="y" if props.get("Facing") in ("S", "N") else "x",
-                plant_plane=-0.15,
-                white_flowers=False,
-                pre_masked=True,
-                min_leaf_z=0.35,
-            )
+        leaves = material(images, "chest_flower_leaves", (66, 109, 56))
+        palette = (
+            (190, 144, 47),
+            (155, 64, 51),
+            (105, 151, 180),
+            (157, 107, 149),
+            (187, 187, 158),
+            (114, 99, 156),
         )
+        colors = [
+            material(images, "chest_flower_" + str(j), rgb)
+            for j, rgb in enumerate(palette)
+        ]
+        center = material(images, "chest_flower_center", (107, 90, 43))
+        rng = random.Random(40)
+        for row in range(4):
+            for col in range(7):
+                x = -0.31 + col * 0.103 + rng.uniform(-0.012, 0.012)
+                y = -0.16 + row * 0.105 + rng.uniform(-0.012, 0.012)
+                z = 0.39 + rng.random() * 0.12 + (0.07 if row == 0 else 0)
+                m.segment((x, y, 0.31), (x, y, z), 0.0027, leaves, 5)
+                for leaf_row in range(2):
+                    for side in (-1, 1):
+                        level = 0.35 + leaf_row * 0.035
+                        ps = [
+                            (x, y, level),
+                            (x + side * 0.045, y - 0.027, level + 0.012),
+                            (x + side * 0.073, y, level + 0.018),
+                            (x + side * 0.045, y + 0.027, level + 0.012),
+                        ]
+                        m.face(ps, leaves)
+                        m.face(ps[::-1], leaves)
+                color = colors[(col + row * 2) % len(colors)]
+                radius = 0.040 + rng.random() * 0.009
+                for petal in range(6):
+                    angle = petal * math.tau / 6
+                    dx, dy = math.cos(angle), math.sin(angle)
+                    ps = [
+                        (x, y, z + 0.003),
+                        (
+                            x + dx * radius * 0.6 - dy * 0.018,
+                            y + dy * radius * 0.6 + dx * 0.018,
+                            z,
+                        ),
+                        (x + dx * radius, y + dy * radius, z - 0.004),
+                        (
+                            x + dx * radius * 0.6 + dy * 0.018,
+                            y + dy * radius * 0.6 - dx * 0.018,
+                            z,
+                        ),
+                    ]
+                    ps = [
+                        (px, y + (py - y) * 0.6, pz - (py - y) * 0.8)
+                        for px, py, pz in ps
+                    ]
+                    m.face(ps, color)
+                    m.face(ps[::-1], color)
+                m.ellipsoid(x, y, z + 0.005, 0.011, 0.008, 0.009, center, 6, 3)
+        m = orient(m.transformed(dx=-0.06, dy=-0.15), props)
         return m, "Rocco reference open military flower chest"
-    m = hollow_drum(0.23, 0.62, steel)
+    weathered = "rocco_discarded_rose_can_surface"
+    texture = Image.new("RGBA", (128, 128))
+    rng = random.Random(42)
+    for y in range(128):
+        for x in range(128):
+            streak = math.sin(x * 0.31 + math.sin(y * 0.025))
+            rusted = streak > 0.78 and y > 25 + 30 * math.sin(x * 0.07)
+            rgb = (119, 101, 78) if rusted else (149, 153, 145)
+            shade = rng.randrange(-8, 9) - (12 if x % 8 < 2 else 0)
+            texture.putpixel((x, y), tuple(max(0, c + shade) for c in rgb) + (255,))
+    images[weathered] = texture
+    m = hollow_drum(0.23, 0.62, weathered)
+    for j, (ps, mat, uv) in enumerate(m.faces):
+        if mat != weathered:
+            continue
+        if max(p[2] for p in ps) - min(p[2] for p in ps) < 0.001:
+            uv = [(x / 0.5 + 0.5, y / 0.5 + 0.5) for x, y, z in ps]
+        else:
+            angles = [(math.atan2(y, x) / math.tau) % 1 for x, y, z in ps]
+            if max(angles) - min(angles) > 0.5:
+                angles = [u + 1 if u < 0.5 else u for u in angles]
+            uv = [(min(1, u), 1 - z / 0.62) for u, (x, y, z) in zip(angles, ps)]
+        m.faces[j] = ps, mat, uv
     for j in range(16):
         a = j * math.tau / 16
         x, y = 0.231 * math.cos(a), 0.231 * math.sin(a)

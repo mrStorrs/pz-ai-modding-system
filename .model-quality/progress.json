@@ -15340,9 +15340,9 @@
       }
     },
     "cjsRoccosTiles3DModels": {
-      "source": ".runtime/begonia-model-quality/worktrees/cjsRoccosTiles3DModels",
-      "review_commit": "066cff4db3d89cb635412c613ec36c742901f54e",
-      "installed_commit": "8a54519c2a44aa6680b4c417b43b7e061e446046",
+      "source": "cjsRoccosTiles3DModels",
+      "review_commit": "6c1386a2422d88f3705455e06ccd6f426c6e700b",
+      "installed_commit": "6c1386a2422d88f3705455e06ccd6f426c6e700b",
       "runtime": "pending",
       "families": {
         "874c66a2533e": {
@@ -17435,8 +17435,11 @@
             "Roccos_Tiles_Plants_01_114",
             "Roccos_Tiles_Plants_01_115"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "906574642fae": {
           "label": "Roccos_Tiles_Plants_01 / Metal Planter / Flower",
@@ -17446,8 +17449,11 @@
             "Roccos_Tiles_Plants_01_122",
             "Roccos_Tiles_Plants_01_123"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "45e43766af3d": {
           "label": "Roccos_Tiles_Plants_01 / Metal Planter / Grass",
@@ -17457,8 +17463,11 @@
             "Roccos_Tiles_Plants_01_118",
             "Roccos_Tiles_Plants_01_119"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "c685a5dfe55e": {
           "label": "Roccos_Tiles_Plants_01 / Metal Planter / Tainted Water",
@@ -17468,8 +17477,11 @@
             "Roccos_Tiles_Plants_01_126",
             "Roccos_Tiles_Plants_01_127"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "ef9074d67933": {
           "label": "Roccos_Tiles_Plants_01 / Planter",
@@ -17479,8 +17491,11 @@
             "Roccos_Tiles_Plants_01_86",
             "Roccos_Tiles_Plants_01_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "5ee13273ff58": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Avender",
@@ -17490,8 +17505,11 @@
             "Roccos_Tiles_Plants_01_70",
             "Roccos_Tiles_Plants_01_71"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "90d9caf4ba16": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Broken",
@@ -17501,8 +17519,11 @@
             "Roccos_Tiles_Plants_01_94",
             "Roccos_Tiles_Plants_01_95"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "107b787e18b6": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Coffin",
@@ -17512,8 +17533,11 @@
             "Roccos_Tiles_Plants_01_98",
             "Roccos_Tiles_Plants_01_99"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "31645ea5abae": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Comfrey",
@@ -17523,8 +17547,11 @@
             "Roccos_Tiles_Plants_01_66",
             "Roccos_Tiles_Plants_01_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "2e2642b60024": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Empty",
@@ -17534,8 +17561,11 @@
             "Roccos_Tiles_Plants_01_2",
             "Roccos_Tiles_Plants_01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "3d138a560d0a": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Empty Container",
@@ -17545,8 +17575,11 @@
             "Roccos_Tiles_Plants_01_106",
             "Roccos_Tiles_Plants_01_107"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "7ca10f2bf02e": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Fern1",
@@ -17556,8 +17589,11 @@
             "Roccos_Tiles_Plants_01_74",
             "Roccos_Tiles_Plants_01_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "790919ae35cc": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Fern2",
@@ -17567,8 +17603,11 @@
             "Roccos_Tiles_Plants_01_78",
             "Roccos_Tiles_Plants_01_79"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "02cab8f0186a": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Green Bush",
@@ -17578,8 +17617,11 @@
             "Roccos_Tiles_Plants_01_6",
             "Roccos_Tiles_Plants_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "460d1042d3f1": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Hedge",
@@ -17589,8 +17631,11 @@
             "Roccos_Tiles_Plants_01_54",
             "Roccos_Tiles_Plants_01_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "44188e60edcc": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Hemp",
@@ -17600,8 +17645,11 @@
             "Roccos_Tiles_Plants_01_42",
             "Roccos_Tiles_Plants_01_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "d5a5ed376c84": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Mint",
@@ -17611,8 +17659,11 @@
             "Roccos_Tiles_Plants_01_14",
             "Roccos_Tiles_Plants_01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "4efccf0e01c1": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Roses",
@@ -17622,8 +17673,11 @@
             "Roccos_Tiles_Plants_01_46",
             "Roccos_Tiles_Plants_01_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "237631b9fd7f": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Soybeans",
@@ -17633,8 +17687,11 @@
             "Roccos_Tiles_Plants_01_8",
             "Roccos_Tiles_Plants_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "280ce6684654": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Straw",
@@ -17644,8 +17701,11 @@
             "Roccos_Tiles_Plants_01_82",
             "Roccos_Tiles_Plants_01_83"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "e8bfb8f8493a": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Tainted Water",
@@ -17655,8 +17715,11 @@
             "Roccos_Tiles_Plants_01_102",
             "Roccos_Tiles_Plants_01_103"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "afa5a69790e9": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Trash",
@@ -17666,8 +17729,11 @@
             "Roccos_Tiles_Plants_01_90",
             "Roccos_Tiles_Plants_01_91"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "d6bba49f3b0a": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Water Container",
@@ -17677,8 +17743,11 @@
             "Roccos_Tiles_Plants_01_110",
             "Roccos_Tiles_Plants_01_111"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "c0a1d20146df": {
           "label": "Roccos_Tiles_Plants_01 / Planter / Watermelon",
@@ -17688,8 +17757,11 @@
             "Roccos_Tiles_Plants_01_62",
             "Roccos_Tiles_Plants_01_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "e5a0458fc10c": {
           "label": "Roccos_Tiles_Plants_01 / Planter / dying Greenpeas",
@@ -17699,8 +17771,11 @@
             "Roccos_Tiles_Plants_01_50",
             "Roccos_Tiles_Plants_01_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "7ea6455174e8": {
           "label": "Roccos_Tiles_Plants_01 / Planter / kale",
@@ -17710,8 +17785,11 @@
             "Roccos_Tiles_Plants_01_22",
             "Roccos_Tiles_Plants_01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "f2100cd5949f": {
           "label": "Roccos_Tiles_Plants_01 / Planter / purple Flowerbed",
@@ -17721,8 +17799,11 @@
             "Roccos_Tiles_Plants_01_30",
             "Roccos_Tiles_Plants_01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "934823f97f23": {
           "label": "Roccos_Tiles_Plants_01 / Planter / red Flowerbed",
@@ -17732,8 +17813,11 @@
             "Roccos_Tiles_Plants_01_26",
             "Roccos_Tiles_Plants_01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "77d9135d3217": {
           "label": "Roccos_Tiles_Plants_01 / Planter / sunflower",
@@ -17743,8 +17827,11 @@
             "Roccos_Tiles_Plants_01_18",
             "Roccos_Tiles_Plants_01_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "96dd7313741a": {
           "label": "Roccos_Tiles_Plants_01 / Planter / weed",
@@ -17754,8 +17841,11 @@
             "Roccos_Tiles_Plants_01_58",
             "Roccos_Tiles_Plants_01_59"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "8212360729b0": {
           "label": "Roccos_Tiles_Plants_01 / Planter / white Flowerbed",
@@ -17765,8 +17855,11 @@
             "Roccos_Tiles_Plants_01_34",
             "Roccos_Tiles_Plants_01_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "86adf8f81602": {
           "label": "Roccos_Tiles_Plants_01 / Planter / yellow Flowerbed",
@@ -17776,48 +17869,66 @@
             "Roccos_Tiles_Plants_01_38",
             "Roccos_Tiles_Plants_01_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "55bcbd569f82": {
           "label": "Roccos_Tiles_Plants_02 / A Garden Pot",
           "sprites": [
             "Roccos_Tiles_Plants_02_0"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "f79db0ab8601": {
           "label": "Roccos_Tiles_Plants_02 / B Garden Pot",
           "sprites": [
             "Roccos_Tiles_Plants_02_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "3b02ea5dc339": {
           "label": "Roccos_Tiles_Plants_02 / Broken BBQ Grill",
           "sprites": [
             "Roccos_Tiles_Plants_02_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "5a73b92197b1": {
           "label": "Roccos_Tiles_Plants_02 / C Garden Pot",
           "sprites": [
             "Roccos_Tiles_Plants_02_2"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "e66309905c42": {
           "label": "Roccos_Tiles_Plants_02 / D Garden Pot",
           "sprites": [
             "Roccos_Tiles_Plants_02_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "f34b8c598070": {
           "label": "Roccos_Tiles_Plants_02 / Dragon Tree",
@@ -17834,16 +17945,22 @@
             "Roccos_Tiles_Plants_02_113",
             "Roccos_Tiles_Plants_02_114"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "8784632a9908": {
           "label": "Roccos_Tiles_Plants_02 / E Garden Pot",
           "sprites": [
             "Roccos_Tiles_Plants_02_4"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "234e4163cbce": {
           "label": "Roccos_Tiles_Plants_02 / Flower Chest",
@@ -17851,8 +17968,11 @@
             "Roccos_Tiles_Plants_02_40",
             "Roccos_Tiles_Plants_02_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "da4d0400e876": {
           "label": "Roccos_Tiles_Plants_02 / Plant",
@@ -17888,16 +18008,22 @@
             "Roccos_Tiles_Plants_02_38",
             "Roccos_Tiles_Plants_02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "ae78919c2821": {
           "label": "Roccos_Tiles_Plants_02 / Trash Can Rose",
           "sprites": [
             "Roccos_Tiles_Plants_02_42"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "742951d0e224": {
           "label": "Roccos_Tiles_Plants_03",
@@ -17945,8 +18071,11 @@
             "Roccos_Tiles_Plants_03_93",
             "Roccos_Tiles_Plants_03_96"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".model-quality/rocco-botany-review.md"
+          ]
         },
         "61fd72d45f42": {
           "label": "Roccos_Tiles_Poster_01 / portrait / Sam Dicky",

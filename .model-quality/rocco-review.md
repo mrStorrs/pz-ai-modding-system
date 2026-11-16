@@ -1,88 +1,73 @@
-# Rocco reference review — in progress
+# Rocco reference-quality pass
 
-2026-11-16. **226/269 semantic families, 787/1,007 sprite variants reviewed.**
-Approved asset checkpoint: `066cff4db3d89cb635412c613ec36c742901f54e`.
-The earlier approved furniture checkpoint was `0a7c8ed`.
-Installed commit remains `8a54519c2a44aa6680b4c417b43b7e061e446046`.
-This checkpoint is not the completed pack and has not been installed.
+2026-11-16. **269/269 families and 1,007/1,007 sprite variants model-complete.**
+Release: 0.2.0. In-game placement, pickup/replacement, storage access, wall mounting
+and late-game performance checks remain pending.
 
-Reviewed source art against old and rebuilt whole assemblies from front, rear
-and side. Preserve the first-pass 100 variants: their OBJ vertices and normals
-are unchanged. The per-family ledger records exact approved membership.
+All supplied furniture families passed source/before/front/rear/side review,
+including complete grid assemblies and every supplied facing. Earlier approved
+787 models retain their vertex/normal geometry. The original first-pass storage,
+barrel, stove, case and portable-TV models are preserved.
 
-Approved reference rebuilds include all kitchen counters, filing cabinets,
-lockers, small boxes/crates, bathroom sections, office desks, rolling whiteboards,
-folding steps, radiators, slot machines, storage racks, shop counters, retail
-shelving/carts/produce bins, portable pipe barriers and the cable reel. Retained
-usable source-shaped timber, boards, cloth doors, wall frames, posters, rugs and
-the standing store sign after visual review.
+The pass corrects cupboard orientation and open bays, drawer/mailbox layouts,
+painted locker and counter colors, storage racks, shop displays, steps, radiators,
+rolling boards, barriers, cable reels, concrete and composite special props.
+Physical ovens/mail tubes, charges, round table/chair stacks, dumpster beds,
+canopies, bags, shelving contents and mounted bodies replace coarse proxies.
 
-The review corrected wrong object types, mirrored storage openings, three-drawer
-filing layouts, two-by-eight mail compartments, full multi-square assemblies,
-source mounting offsets and several mislabeled colors. Painted counter tops and
-locker palettes now follow the artwork. Solid surfaces replace alpha holes;
-containers and trays retain their real openings. Pipework, hardware, deck edges,
-feet and cable loops are actual geometry. No runtime generation or scans added.
+The final 220 botanical variants have open containers with solid backs, patterned
+pot exteriors, separate inner glaze, continuous snake/aloe/grass blades, rooted
+flower stalks and twigs, modeled mushrooms, ruffled kale, dense flower beds,
+cloth folds, rubbish, trailing ivy and actual trellises. Grouped plants reuse their
+matching individual source plants; arrangements 107 and 110 each have three pots.
+The military chest has a full 3D flower bed. The rose can has a removable-looking
+leaning lid, corrugations, worn metal and fallen flowers.
 
-Approved-checkpoint build: native Viewpoint loader accepts all 1,007 model/binding pairs;
-source hashes, Lua parsing and registration checks pass; zero unresolved entries.
-530,630 triangles total, maximum 3,720 per model. Eleven atlas pages use
-24,545,280 bytes at four RGBA mip levels (23.41 MiB). All 36 then-current regression tests pass,
-including grid sections, real tray counts, source-axis foliage placement,
-mislabeled locker colors and drawer layouts. Undefined-name checks pass.
+Wall-box mounting follows the visible empty-container silhouette. Lowered boxes
+22/30/38/42 are 36 opaque pixels below their reference; packed-frame padding does
+not determine mounting. Hanging foliage retains its original container position.
+Pale petals and dark sunflower centers survive source masking. Container pixels
+are excluded from leaf clusters, and painted pot surfaces remain opaque.
 
-Evidence, relative to workspace root:
+Visual evidence, relative to the Zomboid workspace:
 
-- `.runtime/model-quality/rocco-reference-review/`: 237 source/before/front/rear/
-  side comparisons. Earlier Coffee/painted-counter and locker palettes in this
-  broad gallery are superseded by `rocco-palette-review-0.png` and `-1.png`.
-- `.runtime/model-quality/rocco-displays-review/`: 28 display/rack/barrier/reel
-  comparisons, with the exact sprite groups in `comparisons.json`.
-- `.runtime/model-quality/rocco-retained-review/`: 30 comparisons for retained
-  construction, poster, rug and sign families; concrete remains under review.
-- `.runtime/model-quality/rocco-reference-catalogue/`: all 1,007 bindings viewed
-  front/rear, zero empty/near-empty flags; generated before the display rebuild.
-- `.runtime/model-quality/rocco-checkpoint-build.log`: full native validation.
+- `.runtime/model-quality/rocco-reference-review/`, `rocco-displays-review/`,
+  `rocco-retained-review/`: furniture and retained construction/art assemblies.
+- `rocco-palette-review-0.png` and `rocco-palette-review-1.png` in the same runtime
+  directory: corrected counter and label-mismatched locker colors.
+- `.runtime/model-quality/rocco-remaining-review-v4/`: every special-prop facing
+  and concrete piece; plant views there are superseded.
+- `.runtime/model-quality/rocco-table-native-proof.png`: actual exported table
+  with the radio, speaker and unoccluded placard.
+- `.runtime/model-quality/rocco-botany-review-v11/`: all 156 botanical comparisons,
+  including all 42 wall-box variants; every page inspected.
+- `.runtime/model-quality/rocco-botany-review-v12/`: updated 114 planter/pot/prop
+  comparisons; every page inspected, together with v11 covering all 220 variants.
+- `.runtime/model-quality/rocco-botany-review-v14/`: final flower chests and
+  continuous can-weathering UVs; `rocco-botany-review-v16/` supersedes its pea vines.
+  All source/before/front/rear/side and whole-assembly views inspected.
 
-Remaining **220 variants**: 216 planter/window-box variants undergoing visual
-refinement and four special planted props. Generated assets for some remaining variants are provisional; an
-`authored_shape` label does not count as approval. Do not install this worktree
-until the remaining catalogue meets the visual gate.
+Native installed-Viewpoint manifest/OBJ/MTL/PNG loading, source hashes, Lua syntax
+and one-time registration checks pass: 1,007 bindings, zero unresolved, 626,172
+triangles, maximum 4,744, eleven atlas pages and 32,901,120 RGBA bytes with four
+mip levels (31.38 MiB). All 53 offline regressions and undefined-name checks pass.
+These are static budgets, not measured in-game frame times. Hidden faces are
+inferred from visible materials because the source supplies one projected view.
 
-Review gate: only model assets, coverage/docs and offline generator tooling
-changed. Source IDs/properties, map payloads, collision, loot and save data are
-unchanged. Active payload remains `42.22/` with lowercase `common/`; dependency
-IDs and registration are unchanged. The live direct symlink still resolves to
-the installed project, not this staging worktree. No game was launched or closed,
-and no test objects were injected. Wall/grid alignment, pickup/replacement,
-container interaction and measured frame times remain in-game checks, pending.
+Review gate: only asset-pack files, documentation and offline tooling changed.
+Source IDs/properties, map payloads, collision, loot and saves are unchanged.
+Dependencies and one-time registration remain stable. Payload roots are 42.22/
+and lowercase common/. No runtime generation, scans or per-frame Lua were added.
+No game launch, closure, test-object injection or automatic save backup occurred.
 
-Verified mod rollback: `.runtime/model-quality/rocco-before-20261116-074925/`
-(1,042 files). No unsolicited save backups or save mutation.
+Verified baseline rollback: `.runtime/model-quality/rocco-before-20261116-074925/`.
+Latest isolated phase rollback: `.runtime/model-quality/rocco-v7-before-20261116-120441/`
+(1,042 files verified against asset commit a3b7701). A fresh mod/config rollback is
+required immediately before live installation.
 
-## Special-prop checkpoint
-
-All 36 Props_02 variants and both concrete chunks passed source/front/rear/side
-review, including every supplied facing and complete two-cell dumpster assemblies.
-Evidence: `.runtime/model-quality/rocco-remaining-review-v4/comparisons.json`,
-pages 00 and 21–24 and 37–39. The radio-table placard was then moved clear of
-the radio and checked in `.runtime/model-quality/rocco-table-native-proof.png`.
-These plant views are provisional; later plant galleries supersede them.
-
-Corrected solid rounded chair backs and outward edge normals, open oven and
-mailbox cavities, charge wiring, dumpster bedding/canopies, barrel contents,
-pointed stakes, tire base, circular table stacks, sandbags and real shelf backs.
-Hidden surfaces are inferred from the visible materials. Native validation passes
-for 1,007 bindings: 578,104 triangles, maximum 4,624, eleven atlas pages totaling
-32,901,120 bytes (31.38 MiB) at four mip levels. All 41 regression tests and
-undefined-name checks pass. All earlier 749 approved models retained their vertex
-and normal geometry through the special-prop rebuild.
-
-Plants remain unapproved: source-empty-planter subtraction now preserves pale
-flowers, while pot styles, lined rims, cloth folds, trimmed hedge volume, pea
-trellises and straw are refined. The current 220 plant variants still need the
-final source/every-facing/whole-assembly visual gate. No live install occurred.
-Latest verified rollback: `.runtime/model-quality/rocco-special-before-20261116-100020/`
-(1,042 files, copied from `0a7c8ed`).
-
-Latest unapproved botany draft: `a3b770180a18532db9ce06551627cf146c3342eb`; see [botany review](rocco-botany-review.md).
+Installed release commit: `6c1386a2422d88f3705455e06ccd6f426c6e700b`.
+The existing live symlink resolves to the clean main project at that commit.
+All 1,042 tracked files match the reviewed worktree, and all seven mod/Viewpoint/
+loadout configuration files are byte-identical. Fresh verified install rollback:
+`.runtime/model-quality/rocco-preinstall-20261116-132122/`.
+Receipt: `.runtime/model-quality/rocco-reference-install.json`.
