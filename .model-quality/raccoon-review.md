@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **30/568 families and 106/1,621 variants reviewed.**
+2026-11-16. **33/568 families and 114/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-538 families and 1,515 variants are unreviewed. In-game checks remain pending.
+535 families and 1,507 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 250,762 triangles, maximum 2,962, seventeen atlas pages, 100,270,080 RGBA
+budget: 274,954 triangles, maximum 3,660, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 90 offline regressions and
+These are static counts, not measured frame times. All 94 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -55,7 +55,7 @@ Verified phase rollback: `.runtime/model-quality/raccoon-before-20261116-132238/
 closure, test-object injection, save mutation or automatic save backup occurred.
 The live project remains at baseline 23726e0; this worktree is not installed.
 
-Next: the remaining three kitchen families (eight variants), then the remaining furniture catalogue.
+All 12 kitchen families (40 variants) are now approved. Next: the three TV families (ten variants), then the remaining furniture catalogue.
 Keep all unreviewed families explicit in the shared progress ledger.
 
 Approved bathroom checkpoint: `de2b26300b5cabd9221feb1494918dec775c63cc`.
@@ -265,7 +265,7 @@ these panes, so actual game transparency remains pending.
 Both source/before/exported front/rear/side whole-assembly comparisons in
 `.runtime/model-quality/raccoon-freezer-review-v2/00.png` were inspected.
 Native loading passes 1,621 bindings with zero unresolved, unchanged source IDs
-and properties, 250,762 triangles total, maximum 2,962, and unchanged 95.62 MiB
+and properties, 274,954 triangles total, maximum 3,660, and unchanged 95.62 MiB
 texture budget with four mips. All other 1,615 OBJ vertex/normal streams match
 132fb45. All 90 regressions and undefined-name checks pass. A shared divider
 fix gives faces exactly on a cell plane one owner; tests protect boundary,
@@ -280,3 +280,37 @@ isolated; no live install, game launch, source-map, gameplay, load-list or save
 change occurred.
 
 Approved stocked-freezer checkpoint: `a8196867f29554c813d487bf00d30cc57ea6e60f`.
+
+
+Kitchen props checkpoint: eight variants across the final three kitchen families
+are approved. The two tabletop settings contain two/three individual plates with
+pink centers, square trimmed mats, paired hollow stemmed glasses, a real open
+vase with branched pink flowers, or two dark bottles. These replace the unrelated
+single-mug proxies. Tabletop bases remain at local Z=0 and retain placement flags.
+
+The wall rack has a brown bracket/post, curved braces, five wrought hooks, a
+sagging chain of alternating open links and five separate irregular cured cuts.
+Cuts have closed horizontal cross-sections and tapered ends; visible marbling is
+sampled from the E artwork. Rear/side thickness and unseen surface detail are
+inferred. Baked floor shadows are excluded. Review rejected camera-aligned depth
+inflation that sheared opposite views, and inward chain-link winding was fixed.
+
+Both pages of `.runtime/model-quality/raccoon-kitchen-props-review-v3/`
+(eight source/before/exported front/rear/side comparisons, every supplied facing)
+were inspected. This supersedes v1/v2 rack geometry and texture drafts. All 94
+regressions and undefined-name checks pass, including hollow glassware, tabletop
+floor contact, closed outward cuts, level sections and outward alternating links.
+Native Viewpoint loading passes 1,621 bindings with zero unresolved, 274,954
+triangles total, maximum 3,660, and unchanged 95.62 MiB texture budget with four
+mips. All 1,613 other OBJ vertex/normal streams match a819686 and all sprite
+IDs/properties are unchanged. Static review has no remaining findings; in-game
+placement, pickup, transparency and measured frame times remain pending.
+
+Rollback: `.runtime/model-quality/raccoon-kitchen-props-before-20261116-085829/`
+(1,668 mod files plus seven configs SHA-verified). Active 42.22 metadata,
+dependencies, source hashes and live symlink were checked. The console contains
+baseline asset-load entries and unrelated fluid-name/translation warnings; it
+cannot validate these isolated edits. Live remains at 23726e0. No source map,
+load-list, loot, gameplay, save or running-game changes occurred.
+
+Approved kitchen-props checkpoint: `525046c9f9961e5f0e7eaedf93fdd5c6df3319d1`.

@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "a8196867f29554c813d487bf00d30cc57ea6e60f",
+      "review_commit": "525046c9f9961e5f0e7eaedf93fdd5c6df3319d1",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12268,8 +12268,11 @@
             "shisan_kitchen_2",
             "shisan_kitchen_6"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-kitchen-props-review-v3/"
+          ]
         },
         "4b42ad874602": {
           "label": "shisan_kitchen / Decoration / Dining plate2",
@@ -12277,8 +12280,11 @@
             "shisan_kitchen_3",
             "shisan_kitchen_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-kitchen-props-review-v3/"
+          ]
         },
         "7984c5571d7f": {
           "label": "shisan_kitchen / Hang / Meat",
@@ -12288,8 +12294,11 @@
             "shisan_kitchen_14",
             "shisan_kitchen_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-kitchen-props-review-v3/"
+          ]
         },
         "940446316784": {
           "label": "shisan_kitchen / Luxury / Table1",

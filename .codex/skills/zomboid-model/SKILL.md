@@ -128,6 +128,8 @@ inspection rather than an assumed index-to-rotation rule.
   partition verified identical world geometry between grid cells to avoid overlap.
   Give faces exactly on a shared cell plane one owner; inclusive clipping alone
   can duplicate those surfaces in adjacent sections.
+  Keep rounded cross-sections in object space; screen-aligned depth inflation
+  can shear opposite views even when the reference-facing silhouette matches.
   Native parsing and low polygon counts do not establish good visuals or
   measured runtime performance.
   Compare source art with actual OBJ previews: empty-view checks cannot detect
