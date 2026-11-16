@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **7/568 families and 34/1,621 variants reviewed.**
+2026-11-16. **13/568 families and 54/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-561 families and 1,587 variants are unreviewed. In-game checks remain pending.
+555 families and 1,567 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,15 +34,15 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 199,524 triangles, maximum 1,744, seventeen atlas pages, 100,270,080 RGBA
+budget: 209,226 triangles, maximum 1,744, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 59 offline regressions and
+These are static counts, not measured frame times. All 64 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
 retain each surface once across all four facings.
 
-All source IDs/properties are unchanged. Outside the 34 bathroom variants,
+All source IDs/properties are unchanged. Outside the 34 bathroom and 16 rebuilt bedroom variants,
 vertex/normal geometry matches the baseline. Other UVs can change when shared
 atlases repack; those families remain unreviewed. The live Workshop source was
 checked against item 3388468313: all three source texture packs and the tile
@@ -55,7 +55,36 @@ Verified phase rollback: `.runtime/model-quality/raccoon-before-20261116-132238/
 closure, test-object injection, save mutation or automatic save backup occurred.
 The live project remains at baseline 23726e0; this worktree is not installed.
 
-Next: bedroom storage, the full three-cell wardrobe and other furniture families.
+Next: bedroom books, computers, chairs, bass guitar and mounted trophies, then
+the remaining furniture families.
 Keep all unreviewed families explicit in the shared progress ledger.
 
 Approved bathroom checkpoint: `de2b26300b5cabd9221feb1494918dec775c63cc`.
+
+
+Bedroom storage checkpoint: sixteen rebuilt variants across five families,
+plus four retained door-curtain variants (one family). Three bedside designs
+preserve rounded stacked drawers, cream cabinet sides with white drawer fronts,
+and woven rattan with a stone top. The marble console is a single two-cell bridge
+with end walls. The wardrobe is one three-cell assembly with three physical bays,
+six glazed front sections, clothing on hangers, source-matched bags and boxes,
+drawers and four pairs of shoes. Empty upper sections remain empty. Hidden sides
+are inferred; no opaque panes cover the wardrobe interior.
+
+All seven pages of `raccoon-bedroom-review-v1/` (32 comparisons) were inspected;
+only the five storage families and thin fabric door curtains are approved from
+that gallery. The remaining bedroom objects are still unreviewed. The final four
+cabinet finish comparisons in `raccoon-bedroom-review-v2/00.png` were inspected.
+These galleries are under `.runtime/model-quality/`. Exported front/rear/side
+views include whole console/wardrobe assemblies and every supplied facing.
+Area regressions prove each assembly surface is partitioned once. Ray probes
+verify clear wardrobe openings and empty upper sections; garment bounds stay
+inside their physical bays. All 1,605 other OBJ vertex/normal streams match the
+bathroom checkpoint, and all 1,621 source IDs/properties are unchanged.
+
+Storage-phase rollback: `.runtime/model-quality/raccoon-bedroom-before-20261116-135953/`
+(1,668 mod files and seven configuration files verified). No findings remain in
+the scoped static review; runtime placement, pickup and performance checks remain
+pending. This partial pack remains isolated and is not installed.
+
+Approved storage checkpoint: `d3fa38d494362deec62eba8ad1bbed378990c655`.

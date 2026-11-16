@@ -32,6 +32,7 @@ from rocco_displays import make as rocco_display_model
 from rocco_special_props import make as rocco_special_model
 from rocco_special_planters import make as rocco_special_planter_model
 from raccoon_bathroom import make as raccoon_bathroom_model
+from raccoon_bedroom import make as raccoon_bedroom_model
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -415,6 +416,7 @@ def build(owner, update=False, output=None):
             rocco_special_model,
             rocco_special_planter_model,
             raccoon_bathroom_model,
+            raccoon_bedroom_model,
         ):
             authored = reference_model(
                 owner,

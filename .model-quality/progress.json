@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "de2b26300b5cabd9221feb1494918dec775c63cc",
+      "review_commit": "d3fa38d494362deec62eba8ad1bbed378990c655",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10285,8 +10285,12 @@
             "shisan_bedroom_0",
             "shisan_bedroom_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-bedroom-review-v1/",
+            ".runtime/model-quality/raccoon-bedroom-review-v2/"
+          ]
         },
         "f8915ee0504f": {
           "label": "shisan_bedroom / Luxury / Bedside Table2",
@@ -10294,8 +10298,12 @@
             "shisan_bedroom_2",
             "shisan_bedroom_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-bedroom-review-v1/",
+            ".runtime/model-quality/raccoon-bedroom-review-v2/"
+          ]
         },
         "864fcbafe6cd": {
           "label": "shisan_bedroom / Luxury / Bedside Table4",
@@ -10303,8 +10311,12 @@
             "shisan_bedroom_6",
             "shisan_bedroom_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-bedroom-review-v1/",
+            ".runtime/model-quality/raccoon-bedroom-review-v2/"
+          ]
         },
         "62f64a616f92": {
           "label": "shisan_bedroom / Luxury / Computer1",
@@ -10323,8 +10335,12 @@
             "shisan_bedroom_36",
             "shisan_bedroom_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-bedroom-review-v1/",
+            ".runtime/model-quality/raccoon-bedroom-review-v2/"
+          ]
         },
         "62275acd66a3": {
           "label": "shisan_bedroom / Luxury / Table2",
@@ -10334,8 +10350,12 @@
             "shisan_bedroom_20",
             "shisan_bedroom_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-bedroom-review-v1/",
+            ".runtime/model-quality/raccoon-bedroom-review-v2/"
+          ]
         },
         "1f32fcb5b1cb": {
           "label": "shisan_bedroom / Luxury / Wardrobe6",
@@ -10347,8 +10367,12 @@
             "shisan_bedroom_52",
             "shisan_bedroom_53"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-bedroom-review-v1/",
+            ".runtime/model-quality/raccoon-bedroom-review-v2/"
+          ]
         },
         "0e9e5e9f7bdc": {
           "label": "shisan_bedroom / Notebook / Computer1",

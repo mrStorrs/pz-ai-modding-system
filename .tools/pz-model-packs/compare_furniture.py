@@ -16,10 +16,14 @@ def main(
     prefix="Begonia detailed ",
     sheet_prefixes=(),
     every_facing=False,
+    sprites=(),
 ):
     coverage = json.loads((after / "coverage.json").read_text())
     groups = {}
+    wanted = set(sprites)
     for name, entry in coverage["sprites"].items():
+        if wanted and name not in wanted:
+            continue
         if sheet_prefixes and not name.startswith(tuple(sheet_prefixes)):
             continue
         if not all_models and not entry.get("authored_shape", "").startswith(prefix):
@@ -133,6 +137,7 @@ if __name__ == "__main__":
     parser.add_argument("--prefix", default="Begonia detailed ")
     parser.add_argument("--sheet-prefix", action="append", default=[])
     parser.add_argument("--every-facing", action="store_true")
+    parser.add_argument("--sprite", action="append", default=[])
     args = parser.parse_args()
     main(
         args.before,
@@ -142,4 +147,5 @@ if __name__ == "__main__":
         args.prefix,
         args.sheet_prefix,
         args.every_facing,
+        args.sprite,
     )
