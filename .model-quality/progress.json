@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "96c187e9b718212e8fe41be3ebe2296d80a9b012",
+      "review_commit": "f846c6b6c7b25e82036ecdcfa52990569e43578a",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12321,8 +12321,11 @@
             "shisan_kitchen_26",
             "shisan_kitchen_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-kitchen-chairs-review-v1/"
+          ]
         },
         "a80e5a209987": {
           "label": "shisan_kitchen / Ordinary / Chair2",
@@ -12332,8 +12335,11 @@
             "shisan_kitchen_22",
             "shisan_kitchen_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-kitchen-chairs-review-v1/"
+          ]
         },
         "a9e352ab390f": {
           "label": "shisan_kitchen / Ordinary / Chair3",
@@ -12343,8 +12349,11 @@
             "shisan_kitchen_8",
             "shisan_kitchen_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-kitchen-chairs-review-v1/"
+          ]
         },
         "b604014816ca": {
           "label": "shisan_kitchen / Seafood / Freezer",

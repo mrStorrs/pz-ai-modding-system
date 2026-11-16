@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **21/568 families and 74/1,621 variants reviewed.**
+2026-11-16. **24/568 families and 86/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-547 families and 1,547 variants are unreviewed. In-game checks remain pending.
+544 families and 1,535 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 229,906 triangles, maximum 2,962, seventeen atlas pages, 100,270,080 RGBA
+budget: 239,666 triangles, maximum 2,962, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 72 offline regressions and
+These are static counts, not measured frame times. All 75 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -55,7 +55,7 @@ Verified phase rollback: `.runtime/model-quality/raccoon-before-20261116-132238/
 closure, test-object injection, save mutation or automatic save backup occurred.
 The live project remains at baseline 23726e0; this worktree is not installed.
 
-Next: the kitchen families, then the remaining furniture catalogue.
+Next: the remaining nine kitchen families (28 variants), then the remaining furniture catalogue.
 Keep all unreviewed families explicit in the shared progress ledger.
 
 Approved bathroom checkpoint: `de2b26300b5cabd9221feb1494918dec775c63cc`.
@@ -153,3 +153,37 @@ The current console contains baseline asset load messages, not runtime evidence
 for these worktree changes. No save or load-list changes occurred.
 
 Approved trophy checkpoint: `96c187e9b718212e8fe41be3ebe2296d80a9b012`.
+
+
+Kitchen chair checkpoint: all twelve variants across three families are approved.
+The worn chair has four seat planks, narrow back stiles and a rounded back rail;
+the amber chair has a rounded seat and four individual back spindles. Both have
+tapered, splayed legs and continuous wood mapping. The teal chair has a padded
+curved shell, source-derived brocade fabric, metal piping, thin legs and black
+feet. The arm gaps remain open, and inner/outer back surfaces face outward.
+Black foot caps terminate flat at Z=0; a tilted-cap floor intrusion caught by the
+floor-contact regression was corrected. Hidden surfaces are inferred from the
+visible construction and finish.
+
+All three pages of `.runtime/model-quality/raccoon-kitchen-chairs-review-v1/`
+(12 source/before/exported front/rear/side comparisons, every supplied facing)
+were inspected. Discovery evidence includes all three source assembly sheets in
+`.runtime/model-quality/raccoon-kitchen-source/` and all seven baseline comparison
+pages in `.runtime/model-quality/raccoon-kitchen-baseline/` (32 comparisons).
+Those discovery sheets do not approve the other nine kitchen families.
+
+Native loading passes all 1,621 bindings with zero unresolved and unchanged
+source IDs/properties. The other 1,609 OBJ vertex/normal streams match the trophy
+checkpoint. Shared atlas repacking can change their UV coordinates, but their
+approved shapes remain unchanged. Texture memory stays at 95.62 MiB with four
+mips. All 75 regressions and undefined-name checks pass. The new probes protect
+floor contact, four real spindles with open gaps, shell thickness and arm openings.
+The existing planar material-coordinate helper was renamed for reuse without
+changing its arithmetic or prior callers' behavior. No findings remain in this
+scoped static review. Placement/pickup and runtime performance remain pending.
+
+Verified phase rollback: `.runtime/model-quality/raccoon-kitchen-before-20261116-072058/`
+(1,668 mod files plus seven configuration files verified). No live installation,
+load-list change, game launch or save mutation occurred.
+
+Approved kitchen-chair checkpoint: `f846c6b6c7b25e82036ecdcfa52990569e43578a`.

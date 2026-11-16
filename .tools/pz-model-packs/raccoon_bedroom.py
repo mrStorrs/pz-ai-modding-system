@@ -65,7 +65,7 @@ def stone(images, key, dark=False):
     return key
 
 
-def stone_uv(mesh, key, scale=1):
+def planar_uv(mesh, key, scale=1):
     vertices = [p for ps, mat, uv in mesh.faces if mat == key for p in ps]
     lower = [min(p[i] for p in vertices) for i in range(3)]
     sizes = [max(scale, max(p[i] for p in vertices) - lower[i]) for i in range(3)]
@@ -150,7 +150,7 @@ def bedside(index, props, images):
         mesh.box(-0.12, 0.12, 0.359, 0.378, 0.58, 0.611, gold)
         top = stone(images, "raccoon_bedside_stone")
         soft_box(mesh, 0, 0, 0.86, 0.74, 0.97, 0.085, top, 0.35)
-        stone_uv(mesh, top)
+        planar_uv(mesh, top)
         for x in (-0.34, 0.34):
             for y in (-0.28, 0.28):
                 mesh.box(x - 0.01, x + 0.01, y - 0.01, y + 0.01, 0, 0.17, gold)
@@ -167,7 +167,7 @@ def console(props, images):
     mesh.box(-0.48, 1.48, -0.36, 0.36, 0.86, 0.96, marble)
     for x in (-0.48, 1.34):
         mesh.box(x, x + 0.14, -0.36, 0.36, 0, 0.86, marble)
-    stone_uv(mesh, marble, 2)
+    planar_uv(mesh, marble, 2)
     return orient(mesh, props)
 
 
