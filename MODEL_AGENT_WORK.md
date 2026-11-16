@@ -11,8 +11,8 @@ Draft backlog is bounded to one batch; pause new assignments when finishing beco
 
 | Initial builder | Family | Variants | Status | Artifacts | Parent approval |
 |---|---|---:|---|---|---|
-| /root/frozen_display | shisan_furniture_1 / FrozenTheme / Freezer | 6 | Ready for parent review | [frozen_display](.runtime/model-quality/agent-batch-01/frozen_display/REPORT.md) | Pending |
-| /root/vending_machine | shisan_furniture_1 / Vending / Machine | 2 | Ready for parent review | [vending_machine](.runtime/model-quality/agent-batch-01/vending_machine/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_1 / FrozenTheme / Freezer | 6 | Approved / committed | [frozen_display](.runtime/model-quality/agent-batch-01/frozen_display/REPORT.md) | 1f7bedf8cf34f3b8786ca2894040492c0efb5cff |
+| /root/vending_machine | shisan_furniture_1 / Vending / Machine | 2 | Approved / committed | [vending_machine](.runtime/model-quality/agent-batch-01/vending_machine/REPORT.md) | 1f7bedf8cf34f3b8786ca2894040492c0efb5cff |
 | /root/luxury_bed | shisan_furniture_1 / Luxury / Bed1 | 8 | Ready for parent review | [luxury_bed](.runtime/model-quality/agent-batch-01/luxury_bed/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_furniture_1 / Luxury / Wardrobe1 | 6 | Ready for parent review | [wardrobe1](.runtime/model-quality/agent-batch-01/wardrobe1/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_furniture_1 / Luxury / Wardrobe3 | 4 | Ready for parent review | [wardrobe3](.runtime/model-quality/agent-batch-01/wardrobe3/REPORT.md) | Pending |

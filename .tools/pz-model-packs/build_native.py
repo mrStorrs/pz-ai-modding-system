@@ -59,6 +59,8 @@ from raccoon_refrigeration import make as raccoon_refrigeration_model
 from raccoon_ornate_bookcase import make as raccoon_ornate_bookcase_model
 from raccoon_indoor_bin import make as raccoon_indoor_bin_model
 from raccoon_metal_ladder import make as raccoon_metal_ladder_model
+from raccoon_frozen_display import make as raccoon_frozen_display_model
+from raccoon_vending_machine import make as raccoon_vending_machine_model
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -469,6 +471,8 @@ def build(owner, update=False, output=None):
             partial(raccoon_ornate_bookcase_model, source_art=art),
             partial(raccoon_indoor_bin_model, source_art=art),
             partial(raccoon_metal_ladder_model, source_art=art),
+            partial(raccoon_frozen_display_model, source_art=art),
+            partial(raccoon_vending_machine_model, source_art=art),
         ):
             authored = reference_model(
                 owner,

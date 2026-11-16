@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **65/568 families and 218/1,621 variants reviewed.**
+2026-11-16. **67/568 families and 226/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-503 families and 1,403 variants are unreviewed. In-game checks remain pending.
+501 families and 1,395 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 413,590 triangles, maximum 4,912, seventeen atlas pages, 100,270,080 RGBA
-bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 154 offline regressions and
+budget: 417,226 triangles, maximum 4,912, seventeen atlas pages, 105,840,640 RGBA
+bytes with four mip levels (100.94 MiB).
+These are static counts, not measured frame times. All 158 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -738,3 +738,35 @@ gameplay, load-list or save changes occurred; live remains at baseline23726e0.
 Initial agent drafts remain separate from parent-approved completion.
 
 Approved parent-finished bookcase/bin/ladder checkpoint: `2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1`.
+
+
+Parent-finished retail checkpoint: the three-cell Frozen open display and yellow
+vending machine are approved (eight sprites). The display has four actual
+shelves, recessed shaded backing, three open blue bins, curved illustrated
+canopy and stepped illustrated end cheeks. Whole-object partitioning removes
+the baseline's opaque walls between cells. Its opposite unseen cheek reuses the
+visible source illustration; hidden rear is inferred gray casing. Parent added
+static shelf-cavity shading. The vending cabinet has real stock/shelf recesses,
+blue bars, lower delivery opening, separate payment housing, roof puck and
+hanging reader/cables. Parent enlarged the fixture-free weathering sample,
+calibrated its tone/contrast, separated the cleaner roof finish, added the reader
+LED and removed invented side vents. Source poster/labels remain on flat panels;
+small products and unseen rear are inferred. No runtime Lua was added.
+
+All four source/before/exported front/rear/side whole-object comparisons in
+`.runtime/model-quality/raccoon-retail-parent-review-v1/00.png` were inspected.
+Native loading passes 1,621 bindings, zero unresolved, 417,226 triangles total,
+maximum 4,912. Seventeen atlas pages use 105,840,640 RGBA bytes with four mip
+levels (100.94 MiB, +5.31 MiB for source graphics/finishes); this is a static
+budget, not measured frame-time proof. All other 1,613 OBJ vertex/normal streams
+match 2a0dbef; source properties, hashes, catalogue and exclusions match. All158
+regressions and undefined-name checks pass; new probes protect exclusive three-
+cell ownership, four open shelf bays, accessible lower bins and both vending
+recesses. Static review has no remaining findings. In-game placement, pickup,
+container interactions, cell assembly and measured frame times remain pending.
+
+Rollback: `.runtime/model-quality/raccoon-retail-parent-before-20261116-131319/`
+(1,668 mod files plus seven configs SHA-verified at 2a0dbef). No live, map,
+gameplay, load-list or save changes occurred. Live remains23726e0.
+
+Approved retail checkpoint: `1f7bedf8cf34f3b8786ca2894040492c0efb5cff`.

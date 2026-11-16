@@ -18,10 +18,10 @@
         "shisan_furniture_1_90"
       ],
       "agent": "/root/frozen_display",
-      "status": "Ready for parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-batch-01/frozen_display",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "1f7bedf8cf34f3b8786ca2894040492c0efb5cff"
     },
     {
       "slug": "vending_machine",
@@ -31,10 +31,10 @@
         "shisan_furniture_1_94"
       ],
       "agent": "/root/vending_machine",
-      "status": "Ready for parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-batch-01/vending_machine",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "1f7bedf8cf34f3b8786ca2894040492c0efb5cff"
     },
     {
       "slug": "luxury_bed",

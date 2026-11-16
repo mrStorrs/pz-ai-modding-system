@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1",
+      "review_commit": "1f7bedf8cf34f3b8786ca2894040492c0efb5cff",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10677,8 +10677,11 @@
             "shisan_furniture_1_89",
             "shisan_furniture_1_90"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-retail-parent-review-v1/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "3f37bbf6f5cb": {
           "label": "shisan_furniture_1 / Luxury / Bed1",
@@ -10854,8 +10857,11 @@
             "shisan_furniture_1_86",
             "shisan_furniture_1_94"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-retail-parent-review-v1/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "8eef5a213c6e": {
           "label": "shisan_furniture_1 / Woodiness / Bookshelf1",
