@@ -770,3 +770,42 @@ Rollback: `.runtime/model-quality/raccoon-retail-parent-before-20261116-131319/`
 gameplay, load-list or save changes occurred. Live remains23726e0.
 
 Approved retail checkpoint: `1f7bedf8cf34f3b8786ca2894040492c0efb5cff`.
+
+
+Unapproved storage finishing checkpoint: five initial agent families (28 sprites)
+have been integrated into the isolated worktree for further parent work. These
+are Luxury Bed1 and Wardrobe1/3/4/5. They do NOT increase the approval totals
+above. Parent reshaped pillow volumes/poses, added upper wardrobe lining, closed
+the curved crown's open fascia, closed cornice gaps, refined the ivory U-frame,
+added both source cloth patterns and revised the ivory cap to a raised flat
+center with rolled shoulders after rejecting an overly domed version. Hanging
+clothes in Wardrobe5 now have rounded finite cross-sections; its global cache
+keyed only by id(images) was removed to avoid stale mesh/material reuse.
+
+Both pages of `.runtime/model-quality/raccoon-storage-parent-review-v2/` were
+inspected: ten source/before/exported front/rear/side whole-assembly comparisons
+cover every facing/content variant. Visual review still has findings: cloth
+creases and pillow corners/headboard finish; interpretation and brightness of
+Wardrobe1's cream upper headers; ornate crest/carved finish and gathered silk/
+damask fidelity; Wardrobe4's molded cap/clothing depth and fabric readability;
+and Wardrobe5's fuller source-specific contents and interior shading. Exact
+remaining findings are tracked in MODEL_AGENT_WORK.md and agent-work.json.
+No unfinished family is marked reviewed, and no draft returns to an agent.
+
+Native loading passes 1,621 bindings, zero unresolved, 454,895 triangles total,
+maximum 4,912, seventeen pages and 100.94 MiB four-mip RGBA texture budget.
+All other 1,593 OBJ vertex/normal streams match approved1f7bedf; all source
+properties, hashes, catalogue and exclusions match. All163 regressions pass;
+the five storage-specific tests were rerun after the cap revision. They protect
+exclusive cell surfaces in both facings, grounded parts, open storage bays,
+connected cornices and rounded pillow volume. Undefined-name and formatting
+checks pass. These structural checks do not resolve the visual findings or
+prove in-game placement, interactions, frame times or camera appearance.
+
+Rollback: `.runtime/model-quality/raccoon-storage-parent-before-20261116-132029/`
+(1,668 mod files plus seven configs SHA-verified at approved1f7bedf). No live,
+map, gameplay, load-list or save changes occurred. Live remains23726e0.
+The most recent approved Raccoon checkpoint remains1f7bedf; current working
+assets contain these explicitly unapproved drafts awaiting more parent finishing.
+
+Unapproved storage working checkpoint: `40686e5624c3427764fed948b75fe25fb5b1b528`. Approval totals remain unchanged.

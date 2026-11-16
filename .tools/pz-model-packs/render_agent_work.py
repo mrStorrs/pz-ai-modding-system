@@ -1,0 +1,53 @@
+from pathlib import Path
+import json
+
+root = Path(__file__).resolve().parents[2]
+data = json.loads((root / ".model-quality/agent-work.json").read_text())
+lines = [
+    "# Model agent work tracker",
+    "",
+    "User-authorized workflow: at most nine initial-build agents plus the parent (ten active threads total).",
+    "The parent owns every finishing change, correction, final source/assembly review, validation, integration and commit.",
+    "Drafts are never sent back to agents for fixes. Agents may receive a different new family after handoff.",
+    "",
+    "A draft is not a completed model. Only parent-approved commits enter [the completion ledger](MODEL_QUALITY_PROGRESS.md).",
+    "Draft backlog is bounded to one batch; pause new assignments when finishing becomes the bottleneck.",
+    "",
+    "## Current batch: Raccoon City 01",
+    "",
+    "| Initial builder | Family | Variants | Status | Artifacts | Parent approval |",
+    "|---|---|---:|---|---|---|",
+]
+seen = set()
+for a in data["assignments"]:
+    assert not seen.intersection(a["sprites"]), a["family"]
+    seen.update(a["sprites"])
+    lines.append(
+        f"| {a['agent']} | {a['family']} | {len(a['sprites'])} | {a['status']} | [{a['slug']}]({a['artifacts']}/REPORT.md) | {a['approved_commit'] or 'Pending'} |"
+    )
+lines += ["", "## Pending parent findings", ""]
+for a in data["assignments"]:
+    if not a["status"].startswith("Approved"):
+        for finding in a.get("parent_findings", []):
+            lines.append(f"- **{a['slug']}**: {finding}")
+lines += ["", "## Parent finishing queue", ""]
+for a in data["parent_queue"]:
+    lines.append(f"- **{a['family']}** — {a['status']}; `{a['artifacts']}`.")
+lines += [
+    "",
+    "## Gate before approval",
+    "",
+    "- Compare all supplied art variants and assembled source/before/exported front, rear and side views.",
+    "- Fix source fidelity, geometry, UVs, winding, floor/grid alignment, overlapping faces and budgets inline.",
+    "- Run relevant offline checks and the installed native Viewpoint loader; record remaining in-game checks separately.",
+    "- Commit approved assets and generators locally, then update the completion ledger with exact sprite coverage.",
+    "- Install only a complete reviewed pack with the game closed and fresh verified rollback.",
+    "",
+    "Starting checkpoint: Raccoon City 58/568 families, 198/1,621 variants; 3/14 packs complete.",
+    "The approved Raccoon asset worktree begins at `10cd8f5`; live remains at `23726e0`.",
+    "",
+    "The structured assignment record is `.model-quality/agent-work.json`; only the parent updates it.",
+    "Each builder owns only its isolated artifact directory. No builder edits production code or the shared ledger.",
+    "",
+]
+(root / "MODEL_AGENT_WORK.md").write_text("\n".join(lines))

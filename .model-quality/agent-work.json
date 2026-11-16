@@ -50,9 +50,12 @@
         "shisan_furniture_1_7"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Ready for parent review",
+      "status": "Parent finishing",
       "artifacts": ".runtime/model-quality/agent-batch-01/luxury_bed",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent reshaped pillow volumes and poses; cloth creases/corners and the headboard veneer still need closer source matching.",
+        "Platform storage and blanket geometry pass structural checks; native loading is not final visual approval."
+      ],
       "approved_commit": null
     },
     {
@@ -67,9 +70,11 @@
         "shisan_furniture_1_26"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Ready for parent review",
+      "status": "Parent finishing",
       "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe1",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent added upper lining; confirm whether the bright source headers are closed cream panels rather than open cubbies, then match their brightness and wood grain."
+      ],
       "approved_commit": null
     },
     {
@@ -82,9 +87,11 @@
         "shisan_furniture_1_47"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Ready for parent review",
+      "status": "Parent finishing",
       "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe3",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent closed the gap below the curved crown; source gold crest, carved finish, silk folds and curtain gathering remain too simplified."
+      ],
       "approved_commit": null
     },
     {
@@ -97,9 +104,12 @@
         "shisan_furniture_1_107"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Ready for parent review",
+      "status": "Parent finishing",
       "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe4",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent closed cornice gaps, refined the U-frame and added both source fabrics.",
+        "Initial rounded cap was too domed; revised to a raised flat center with rolled shoulders. Recheck the exported silhouette and clothing depth/readability."
+      ],
       "approved_commit": null
     },
     {
@@ -114,9 +124,12 @@
         "shisan_furniture_1_117"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Ready for parent review",
+      "status": "Parent finishing",
       "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe5",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent removed the unsafe id(images) global mesh cache and gave hanging clothes rounded finite profiles.",
+        "Source-specific fabric folds, fuller storage contents and interior shading still need refinement in both content variants."
+      ],
       "approved_commit": null
     },
     {
@@ -163,5 +176,12 @@
       "artifacts": ".runtime/model-quality/luna-ornate-bookcase-trial-20261116-202044/",
       "approved_commit": "2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1"
     }
-  ]
+  ],
+  "finishing_checkpoint": {
+    "status": "In progress; five families remain unapproved",
+    "visual_evidence": ".runtime/model-quality/raccoon-storage-parent-review-v2",
+    "native_log": ".runtime/model-quality/raccoon-storage-parent-v2-build.log",
+    "asset_commit": "40686e5624c3427764fed948b75fe25fb5b1b528",
+    "last_approved_asset_commit": "1f7bedf8cf34f3b8786ca2894040492c0efb5cff"
+  }
 }
