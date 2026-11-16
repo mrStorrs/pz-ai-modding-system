@@ -1,0 +1,51 @@
+# CJS model quality progress
+
+All 14 model packs created for this project are in scope. Work one pack at a time.
+Reference target: the original Grapeseed toolbox/cabinet/safe, preserving actual
+source shapes, proportions, colors and characteristic details. Do not infer
+visual completion from parser success, coverage counts or empty-view checks.
+
+**Model-complete** means every family has passed source/front/rear/side/assembly
+review and native validation at the recorded commit. Installation and in-game
+verification are separate columns; unfinished runtime checks remain explicit.
+Shared libraries are reviewed once for every map that uses them.
+
+| Pack | Families reviewed | Sprite variants reviewed | Model status | Installed reviewed commit | In-game |
+|---|---:|---:|---|---|---|
+| cjsCathayaValley3DModels | 0/88 | 0/256 | Queued | Baseline installed | pending |
+| cjsCommunityTilePack3DModels | 0/50 | 0/468 | Queued | Baseline installed | pending |
+| cjsConstown3DModels | 0/91 | 0/231 | Queued | Baseline installed | pending |
+| cjsErikasTiles3DModels | 0/6 | 0/76 | Queued | Baseline installed | pending |
+| cjsEstate393DModels | 0/188 | 0/610 | Queued | Baseline installed | pending |
+| cjsGrapeseed3DModels | 0/82 | 0/267 | Queued | Baseline installed | pending |
+| cjsHavenFall3DModels | 0/252 | 0/836 | Queued | Baseline installed | pending |
+| cjsLiuDingTiles3DModels | 9/50 | 60/232 | In progress | Pending update | pending |
+| cjsMelosTilesForMiles3DModels | 0/50 | 0/479 | Queued | Baseline installed | pending |
+| cjsPertsPartyTiles3DModels | 0/8 | 0/22 | Queued | Baseline installed | pending |
+| cjsRaccoonCity3DModels | 0/568 | 0/1621 | Queued | Baseline installed | pending |
+| cjsRavenCreek3DModels | 1/1 | 4/4 | Model-complete | Yes | pending |
+| cjsRoccosTiles3DModels | 30/269 | 100/1007 | In progress | Pending update | pending |
+| cjsWillowbrookBastion3DModels | 0/147 | 0/986 | Queued | Baseline installed | pending |
+
+**1/14 packs model-complete.**
+
+Current order: finish LiuDing, then Rocco (Begonia), followed by Raccoon City,
+HavenFall, Estate 39, Community, Willowbrook, Cathaya, Constown, Grapeseed
+expansion, Perts, Erika and Melos. Raven Creek is checked separately as a small
+sign-only pack. Keep the original three Grapeseed models unchanged.
+
+The structured [family ledger](.model-quality/progress.json) records exact
+sprite membership, status and review evidence. A family remains unreviewed until
+all its variants and parts meet the standard. Same-label artwork can conceal
+different colors/contents: compare each variant, not only one label representative.
+
+No automatic save backups. Keep verified mod/config rollback copies before
+changes and live installs, use isolated worktrees while the game runs, commit
+only task files locally, and do not push.
+
+## Current evidence
+
+- [Begonia first pass](BEGONIA_MODEL_QUALITY.md): 160 variants rebuilt and
+  reviewed; both packs still have other families to finish.
+- Root tools/quality rules: `c3b3513`; staged LiuDing `5bd74c2`, Rocco `8a54519`.
+- Initial installed payload and pack inventory: [rollout](MODEL_MOD_ROLLOUT.md).
