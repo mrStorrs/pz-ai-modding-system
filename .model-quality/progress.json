@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "dafb27dd90c369853f1399e9a29321277c43b321",
+      "review_commit": "afe88f3c3faee1824e881dacb453683896aaac44",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10525,8 +10525,11 @@
             "shisan_furnace_5",
             "shisan_furnace_6"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-grinder-table-review-v1/00.png",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "96cf1b1b901a": {
           "label": "shisan_furnace / RearKitchen / Stove1",

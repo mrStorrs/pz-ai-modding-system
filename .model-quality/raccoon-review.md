@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **41/568 families and 142/1,621 variants reviewed.**
+2026-11-16. **42/568 families and 146/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-527 families and 1,479 variants are unreviewed. In-game checks remain pending.
+526 families and 1,475 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 317,910 triangles, maximum 4,164, seventeen atlas pages, 100,270,080 RGBA
+budget: 325,106 triangles, maximum 4,164, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 113 offline regressions and
+These are static counts, not measured frame times. All 118 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -454,3 +454,30 @@ Rollback: `.runtime/model-quality/raccoon-prep-carts-before-20261116-101642/`
 source-map, gameplay, Lua, load-list, running-game or save changes occurred.
 
 Approved coffee-cart checkpoint: `dafb27dd90c369853f1399e9a29321277c43b321`.
+
+
+Grinder preparation-table checkpoint: all four sprites of one two-cell family
+are approved. Both facings retain the complete steel frame, four casters, lower
+shelf, six fitted cream trays, an open-grip yellow potato crate with individual
+potatoes, dough and meat boards, knife, loose food and green stalks. The grinder
+has a closed motor cap, raised emergency button, separate outlet and a hollow
+hopper with a real feed opening. Source crops supply metal, potato and meat
+finishes; hidden construction is inferred. Initial dark end cap, obscured button
+and food-tinted counter sample were corrected before final export.
+
+Both whole source/before/exported front/rear/side comparisons in
+`.runtime/model-quality/raccoon-grinder-table-review-v1/00.png` were inspected.
+Native loading passes all 1,621 bindings, zero unresolved, 325,106 triangles,
+maximum 4,164 and unchanged 17-page/95.62 MiB four-mip texture budget. All other
+1,617 OBJ vertex/normal streams match dafb27d; source IDs/properties are unchanged.
+All 118 regressions and undefined-name checks pass. New probes cover whole-table
+partitioning, grounded casters, the hollow hopper/feed neck, closed motor cap,
+visible stop button, open crate grip and tray-stack clearance. Static review has
+no remaining findings. In-game placement/pickup, container access, two-cell
+assembly and measured frame times remain pending.
+
+Rollback: `.runtime/model-quality/raccoon-grinder-table-before-20261116-104050/`
+(1,668 mod files plus seven configs SHA-verified). Live remains at 23726e0.
+No map, gameplay, Lua, load-list, running-game or save changes occurred.
+
+Approved grinder-table checkpoint: `afe88f3c3faee1824e881dacb453683896aaac44`.
