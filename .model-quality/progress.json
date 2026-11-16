@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "d3fa38d494362deec62eba8ad1bbed378990c655",
+      "review_commit": "1ca6d7ad3eeee77ce3e4d2a43fbc028e35bacad4",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10258,8 +10258,11 @@
             "shisan_bedroom_32",
             "shisan_bedroom_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-bass-review-v3/"
+          ]
         },
         "32571a58cb3c": {
           "label": "shisan_bedroom / Decoration / Books",
@@ -10267,8 +10270,11 @@
             "shisan_bedroom_14",
             "shisan_bedroom_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-props-review-v1/"
+          ]
         },
         "2ebf27aca3d1": {
           "label": "shisan_bedroom / Decoration / Books and Tea",
@@ -10276,8 +10282,11 @@
             "shisan_bedroom_12",
             "shisan_bedroom_13"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-props-review-v1/"
+          ]
         },
         "c806c03fddac": {
           "label": "shisan_bedroom / Luxury / Bedside Table1",
@@ -10324,8 +10333,11 @@
             "shisan_bedroom_22",
             "shisan_bedroom_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-props-review-v1/"
+          ]
         },
         "48de3845ba20": {
           "label": "shisan_bedroom / Luxury / Door Curtain",
@@ -10382,8 +10394,11 @@
             "shisan_bedroom_30",
             "shisan_bedroom_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-props-review-v1/"
+          ]
         },
         "2279b97ee3e4": {
           "label": "shisan_bedroom / Ordinary / Chair4",
@@ -10393,8 +10408,11 @@
             "shisan_bedroom_26",
             "shisan_bedroom_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-props-review-v1/"
+          ]
         },
         "8b85d633b356": {
           "label": "shisan_bedroom / Wall Decoration / Cattle",
