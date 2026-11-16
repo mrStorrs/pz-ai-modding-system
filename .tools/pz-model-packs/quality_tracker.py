@@ -7,57 +7,143 @@ import subprocess
 from collections import defaultdict
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parents[2]
-DATA=ROOT/'.model-quality/progress.json'
-REPORT=ROOT/'MODEL_QUALITY_PROGRESS.md'
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / ".model-quality/progress.json"
+REPORT = ROOT / "MODEL_QUALITY_PROGRESS.md"
 
 
 def families(coverage):
-    groups=defaultdict(list)
-    for name,entry in coverage['sprites'].items():
-        props=entry.get('properties',entry)
-        key=(name.rsplit('_',1)[0],props.get('GroupName',''),props.get('CustomName',''))
+    groups = defaultdict(list)
+    for name, entry in coverage["sprites"].items():
+        props = entry.get("properties", entry)
+        key = (
+            name.rsplit("_", 1)[0],
+            props.get("GroupName", ""),
+            props.get("CustomName", ""),
+        )
         groups[key].append(name)
-    result={}
-    for key,names in sorted(groups.items()):
-        label=' / '.join(p for p in key if p)
-        result[hashlib.sha256(label.encode()).hexdigest()[:12]]={'label':label,'sprites':sorted(names),'status':'unreviewed','evidence':[]}
+    result = {}
+    for key, names in sorted(groups.items()):
+        label = " / ".join(p for p in key if p)
+        result[hashlib.sha256(label.encode()).hexdigest()[:12]] = {
+            "label": label,
+            "sprites": sorted(names),
+            "status": "unreviewed",
+            "evidence": [],
+        }
     return result
 
 
 def initialize():
-    if DATA.exists():raise RuntimeError('Tracker already exists; do not erase review evidence')
-    packs={}
-    for path in sorted(ROOT.glob('cjs*3DModels/coverage.json')):
-        mod=path.parent.name
-        staged=ROOT/'.runtime/begonia-model-quality/worktrees'/mod
-        source=staged if (staged/'coverage.json').exists() else path.parent
-        c=json.loads((source/'coverage.json').read_text())
-        groups=families(c)
+    if DATA.exists():
+        raise RuntimeError("Tracker already exists; do not erase review evidence")
+    packs = {}
+    for path in sorted(ROOT.glob("cjs*3DModels/coverage.json")):
+        mod = path.parent.name
+        staged = ROOT / ".runtime/begonia-model-quality/worktrees" / mod
+        source = staged if (staged / "coverage.json").exists() else path.parent
+        c = json.loads((source / "coverage.json").read_text())
+        groups = families(c)
         for group in groups.values():
-            if all(c['sprites'][n].get('authored_shape','').startswith('Begonia detailed ') for n in group['sprites']):
-                group['status']='reviewed'
-                group['evidence']=['BEGONIA_MODEL_QUALITY.md']
-        commit=subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD']).decode().strip()
-        packs[mod]={'source':str(source.relative_to(ROOT)),'review_commit':commit,'installed_commit':subprocess.check_output(['git','-C',str(path.parent),'rev-parse','HEAD']).decode().strip(),'runtime':'pending','families':groups}
+            if all(
+                c["sprites"][n]
+                .get("authored_shape", "")
+                .startswith("Begonia detailed ")
+                for n in group["sprites"]
+            ):
+                group["status"] = "reviewed"
+                group["evidence"] = ["BEGONIA_MODEL_QUALITY.md"]
+        commit = (
+            subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"])
+            .decode()
+            .strip()
+        )
+        packs[mod] = {
+            "source": str(source.relative_to(ROOT)),
+            "review_commit": commit,
+            "installed_commit": subprocess.check_output(
+                ["git", "-C", str(path.parent), "rev-parse", "HEAD"]
+            )
+            .decode()
+            .strip(),
+            "runtime": "pending",
+            "families": groups,
+        }
     DATA.parent.mkdir(exist_ok=True)
-    DATA.write_text(json.dumps({'schema':1,'packs':packs},indent=2)+'\n')
+    DATA.write_text(json.dumps({"schema": 1, "packs": packs}, indent=2) + "\n")
 
 
 def render():
-    data=json.loads(DATA.read_text())
-    text=['# CJS model quality progress','','All 14 model packs created for this project are in scope. Work one pack at a time.','Reference target: the original Grapeseed toolbox/cabinet/safe, preserving actual','source shapes, proportions, colors and characteristic details. Do not infer','visual completion from parser success, coverage counts or empty-view checks.','','**Model-complete** means every family has passed source/front/rear/side/assembly','review and native validation at the recorded commit. Installation and in-game','verification are separate columns; unfinished runtime checks remain explicit.','Shared libraries are reviewed once for every map that uses them.','','| Pack | Families reviewed | Sprite variants reviewed | Model status | Installed reviewed commit | In-game |','|---|---:|---:|---|---|---|']
-    complete=0
-    for mod,pack in data['packs'].items():
-        fs=pack['families'];reviewed=[v for v in fs.values() if v['status']=='reviewed'];count=sum(len(v['sprites']) for v in reviewed);total=sum(len(v['sprites']) for v in fs.values());done=len(reviewed)==len(fs)
-        complete+=done;state='Model-complete' if done else 'In progress' if reviewed else 'Queued'
-        installed=('Yes' if pack['review_commit']==pack['installed_commit'] else 'Pending update') if reviewed else 'Baseline installed'
-        text.append(f"| {mod} | {len(reviewed)}/{len(fs)} | {count}/{total} | {state} | {installed} | {pack['runtime']} |")
-    text += ['',f'**{complete}/{len(data["packs"])} packs model-complete.**','','Current order: finish LiuDing, then Rocco (Begonia), followed by Raccoon City,','HavenFall, Estate 39, Community, Willowbrook, Cathaya, Constown, Grapeseed','expansion, Perts, Erika and Melos. Raven Creek is checked separately as a small','sign-only pack. Keep the original three Grapeseed models unchanged.','','The structured [family ledger](.model-quality/progress.json) records exact','sprite membership, status and review evidence. A family remains unreviewed until','all its variants and parts meet the standard. Same-label artwork can conceal','different colors/contents: compare each variant, not only one label representative.','','No automatic save backups. Keep verified mod/config rollback copies before','changes and live installs, use isolated worktrees while the game runs, commit','only task files locally, and do not push.','','## Current evidence','','- [Begonia first pass](BEGONIA_MODEL_QUALITY.md): 160 variants rebuilt and','  reviewed; both packs still have other families to finish.','- Root tools/quality rules: `c3b3513`; staged LiuDing `5bd74c2`, Rocco `8a54519`.','- Initial installed payload and pack inventory: [rollout](MODEL_MOD_ROLLOUT.md).']
-    REPORT.write_text('\n'.join(text)+'\n')
+    data = json.loads(DATA.read_text())
+    text = [
+        "# CJS model quality progress",
+        "",
+        "All 14 model packs created for this project are in scope. Work one pack at a time.",
+        "Reference target: the original Grapeseed toolbox/cabinet/safe, preserving actual",
+        "source shapes, proportions, colors and characteristic details. Do not infer",
+        "visual completion from parser success, coverage counts or empty-view checks.",
+        "",
+        "**Model-complete** means every family has passed source/front/rear/side/assembly",
+        "review and native validation at the recorded commit. Installation and in-game",
+        "verification are separate columns; unfinished runtime checks remain explicit.",
+        "Shared libraries are reviewed once for every map that uses them.",
+        "",
+        "| Pack | Families reviewed | Sprite variants reviewed | Model status | Installed reviewed commit | In-game |",
+        "|---|---:|---:|---|---|---|",
+    ]
+    complete = 0
+    for mod, pack in data["packs"].items():
+        fs = pack["families"]
+        reviewed = [v for v in fs.values() if v["status"] == "reviewed"]
+        count = sum(len(v["sprites"]) for v in reviewed)
+        total = sum(len(v["sprites"]) for v in fs.values())
+        done = len(reviewed) == len(fs)
+        complete += done
+        state = "Model-complete" if done else "In progress" if reviewed else "Queued"
+        installed = (
+            (
+                "Yes"
+                if pack["review_commit"] == pack["installed_commit"]
+                else "Pending update"
+            )
+            if reviewed
+            else "Baseline installed"
+        )
+        text.append(
+            f"| {mod} | {len(reviewed)}/{len(fs)} | {count}/{total} | {state} | {installed} | {pack['runtime']} |"
+        )
+    text += [
+        "",
+        f'**{complete}/{len(data["packs"])} packs model-complete.**',
+        "",
+        "Current order: finish LiuDing, then Rocco (Begonia), followed by Raccoon City,",
+        "HavenFall, Estate 39, Community, Willowbrook, Cathaya, Constown, Grapeseed",
+        "expansion, Perts, Erika and Melos. Raven Creek is checked separately as a small",
+        "sign-only pack. Keep the original three Grapeseed models unchanged.",
+        "",
+        "The structured [family ledger](.model-quality/progress.json) records exact",
+        "sprite membership, status and review evidence. A family remains unreviewed until",
+        "all its variants and parts meet the standard. Same-label artwork can conceal",
+        "different colors/contents: compare each variant, not only one label representative.",
+        "",
+        "No automatic save backups. Keep verified mod/config rollback copies before",
+        "changes and live installs, use isolated worktrees while the game runs, commit",
+        "only task files locally, and do not push.",
+        "",
+        "## Current evidence",
+        "",
+        "- [Begonia first pass](BEGONIA_MODEL_QUALITY.md): 160 variants rebuilt and",
+        "  reviewed; both packs still have other families to finish.",
+        "- Root tools/quality rules: `c3b3513`; staged LiuDing `5bd74c2`, Rocco `8a54519`.",
+        "- Initial installed payload and pack inventory: [rollout](MODEL_MOD_ROLLOUT.md).",
+    ]
+    REPORT.write_text("\n".join(text) + "\n")
 
 
-if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--initialize',action='store_true');args=parser.parse_args()
-    if args.initialize:initialize()
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--initialize", action="store_true")
+    args = parser.parse_args()
+    if args.initialize:
+        initialize()
     render()

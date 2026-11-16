@@ -8102,8 +8102,8 @@
     },
     "cjsLiuDingTiles3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsLiuDingTiles3DModels",
-      "review_commit": "5bd74c2e954d535cfde38b8756957c69a021bcf5",
-      "installed_commit": "b3a54e3d1ab15f839a9400ec67766a02b276e8d1",
+      "review_commit": "c224b6b20404eeef3c55506de78c1ccc6a3f1162",
+      "installed_commit": "c224b6b20404eeef3c55506de78c1ccc6a3f1162",
       "runtime": "pending",
       "families": {
         "8f37954cf8da": {
@@ -8135,8 +8135,10 @@
             "LiuDing_Tiles_TrompeLoeil_Floor_8",
             "LiuDing_Tiles_TrompeLoeil_Floor_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "affe7179d9da": {
           "label": "LiuDing_Tiles_aircraft / Car Lift_01 / _LD02",
@@ -8154,8 +8156,10 @@
             "LiuDing_Tiles_aircraft_28",
             "LiuDing_Tiles_aircraft_29"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "b31defb570a5": {
           "label": "LiuDing_Tiles_aircraft / Car Lift_02 / _LD02",
@@ -8163,8 +8167,10 @@
             "LiuDing_Tiles_aircraft_10",
             "LiuDing_Tiles_aircraft_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "6c92b60d4d2f": {
           "label": "LiuDing_Tiles_aircraft / Car jack / _LD02",
@@ -8176,7 +8182,7 @@
           ],
           "status": "reviewed",
           "evidence": [
-            "BEGONIA_MODEL_QUALITY.md"
+            ".model-quality/liuding-review.md"
           ]
         },
         "b947820eaf05": {
@@ -8193,7 +8199,7 @@
           ],
           "status": "reviewed",
           "evidence": [
-            "BEGONIA_MODEL_QUALITY.md"
+            ".model-quality/liuding-review.md"
           ]
         },
         "ecc094fdaf42": {
@@ -8206,7 +8212,7 @@
           ],
           "status": "reviewed",
           "evidence": [
-            "BEGONIA_MODEL_QUALITY.md"
+            ".model-quality/liuding-review.md"
           ]
         },
         "44f35dd28c8a": {
@@ -8219,7 +8225,7 @@
           ],
           "status": "reviewed",
           "evidence": [
-            "BEGONIA_MODEL_QUALITY.md"
+            ".model-quality/liuding-review.md"
           ]
         },
         "2dab07ed6070": {
@@ -8227,8 +8233,10 @@
           "sprites": [
             "LiuDing_Tiles_aircraft_8"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "8981990d8eb6": {
           "label": "LiuDing_Tiles_aircraft / pallet_jack / _LD02",
@@ -8244,7 +8252,7 @@
           ],
           "status": "reviewed",
           "evidence": [
-            "BEGONIA_MODEL_QUALITY.md"
+            ".model-quality/liuding-review.md"
           ]
         },
         "7445945b0a83": {
@@ -8261,7 +8269,7 @@
           ],
           "status": "reviewed",
           "evidence": [
-            "BEGONIA_MODEL_QUALITY.md"
+            ".model-quality/liuding-review.md"
           ]
         },
         "6fa0b16b9545": {
@@ -8284,8 +8292,10 @@
             "LiuDing_Tiles_coffee_94",
             "LiuDing_Tiles_coffee_95"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "e5ba95d8bf6f": {
           "label": "LiuDing_Tiles_coffee / Long Bench / _LD02",
@@ -8305,7 +8315,7 @@
           ],
           "status": "reviewed",
           "evidence": [
-            "BEGONIA_MODEL_QUALITY.md"
+            ".model-quality/liuding-review.md"
           ]
         },
         "2f2c390b7d96": {
@@ -8318,8 +8328,10 @@
             "LiuDing_Tiles_coffee_02_8",
             "LiuDing_Tiles_coffee_02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "5149e28bad2c": {
           "label": "LiuDing_Tiles_coffee_02 / bamboo_02 / _LD02",
@@ -8327,8 +8339,10 @@
             "LiuDing_Tiles_coffee_02_14",
             "LiuDing_Tiles_coffee_02_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "4ec517c14432": {
           "label": "LiuDing_Tiles_coffee_02 / bamboo_03 / _LD02",
@@ -8338,8 +8352,10 @@
             "LiuDing_Tiles_coffee_02_18",
             "LiuDing_Tiles_coffee_02_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "a7494b9a5f14": {
           "label": "LiuDing_Tiles_coffee_02 / coffee chari / _LD02",
@@ -8351,7 +8367,7 @@
           ],
           "status": "reviewed",
           "evidence": [
-            "BEGONIA_MODEL_QUALITY.md"
+            ".model-quality/liuding-review.md"
           ]
         },
         "0cb2dadbc267": {
@@ -8359,8 +8375,10 @@
           "sprites": [
             "LiuDing_Tiles_coffee_02_0"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "6f774c7d7459": {
           "label": "LiuDing_Tiles_express / Courier / Package01_LD02",
@@ -8368,8 +8386,10 @@
             "LiuDing_Tiles_express_58",
             "LiuDing_Tiles_express_59"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "55b156e23909": {
           "label": "LiuDing_Tiles_express / Courier / Package02_LD02",
@@ -8378,8 +8398,10 @@
             "LiuDing_Tiles_express_61",
             "LiuDing_Tiles_express_62"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "0821a3fbbf03": {
           "label": "LiuDing_Tiles_express / Courier / Package03_LD02",
@@ -8387,8 +8409,10 @@
             "LiuDing_Tiles_express_64",
             "LiuDing_Tiles_express_65"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "079778524860": {
           "label": "LiuDing_Tiles_express / Direct Home Express / signs02_LD02",
@@ -8400,8 +8424,10 @@
             "LiuDing_Tiles_express_8",
             "LiuDing_Tiles_express_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "e70d6a667fab": {
           "label": "LiuDing_Tiles_express / Direct Home Express / signs_LD02",
@@ -8411,8 +8437,10 @@
             "LiuDing_Tiles_express_2",
             "LiuDing_Tiles_express_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "48bc53e928a7": {
           "label": "LiuDing_Tiles_express / Platform / Truck_LD02",
@@ -8428,7 +8456,7 @@
           ],
           "status": "reviewed",
           "evidence": [
-            "BEGONIA_MODEL_QUALITY.md"
+            ".model-quality/liuding-review.md"
           ]
         },
         "aabb728fbf89": {
@@ -8437,8 +8465,10 @@
             "LiuDing_Tiles_express_56",
             "LiuDing_Tiles_express_57"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "546290272647": {
           "label": "LiuDing_Tiles_fencing / Barbed Wire Barrier / _LD02",
@@ -8448,8 +8478,10 @@
             "LiuDing_Tiles_fencing_2",
             "LiuDing_Tiles_fencing_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "bf5b0fd9c311": {
           "label": "LiuDing_Tiles_signs / Beijing / zhajiangmian_LD02",
@@ -8465,8 +8497,10 @@
             "LiuDing_Tiles_signs_8",
             "LiuDing_Tiles_signs_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "ec4482b563c8": {
           "label": "LiuDing_Tiles_signs / Farming / Supply_LD02",
@@ -8478,8 +8512,10 @@
             "LiuDing_Tiles_signs_14",
             "LiuDing_Tiles_signs_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "b5cf8638e723": {
           "label": "LiuDing_Tiles_signs / open / _LD02",
@@ -8487,8 +8523,10 @@
             "LiuDing_Tiles_signs_16",
             "LiuDing_Tiles_signs_17"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "328296dcd075": {
           "label": "LiuDing_Tiles_veteran BBQ / Charcoal grill_1 / _LD02",
@@ -8496,8 +8534,10 @@
             "LiuDing_Tiles_veteran BBQ_40",
             "LiuDing_Tiles_veteran BBQ_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "a538eaacbddd": {
           "label": "LiuDing_Tiles_veteran BBQ / Charcoal grill_2 / _LD02",
@@ -8505,8 +8545,10 @@
             "LiuDing_Tiles_veteran BBQ_41",
             "LiuDing_Tiles_veteran BBQ_44"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "2a55dcfc10e0": {
           "label": "LiuDing_Tiles_veteran BBQ / Charcoal grill_3 / _LD02",
@@ -8514,16 +8556,20 @@
             "LiuDing_Tiles_veteran BBQ_42",
             "LiuDing_Tiles_veteran BBQ_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "9b556216720a": {
           "label": "LiuDing_Tiles_veteran BBQ / Grill / _LD02",
           "sprites": [
             "LiuDing_Tiles_veteran BBQ_46"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "af7203e2660d": {
           "label": "LiuDing_Tiles_veteran BBQ / beer / case1_LD02",
@@ -8533,8 +8579,10 @@
             "LiuDing_Tiles_veteran BBQ_66",
             "LiuDing_Tiles_veteran BBQ_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "d021a5c28963": {
           "label": "LiuDing_Tiles_veteran BBQ / beer / case2_LD02",
@@ -8544,24 +8592,30 @@
             "LiuDing_Tiles_veteran BBQ_74",
             "LiuDing_Tiles_veteran BBQ_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "a03eef5de34b": {
           "label": "LiuDing_Tiles_veteran BBQ / beer / case4_LD02",
           "sprites": [
             "LiuDing_Tiles_veteran BBQ_80"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "ad8cbb7c70e3": {
           "label": "LiuDing_Tiles_veteran BBQ / red plastic stool / _LD02",
           "sprites": [
             "LiuDing_Tiles_veteran BBQ_4"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "f412d3068ead": {
           "label": "LiuDing_Tiles_veteran BBQ / red plastic stool_1 / _LD02",
@@ -8571,8 +8625,10 @@
             "LiuDing_Tiles_veteran BBQ_26",
             "LiuDing_Tiles_veteran BBQ_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "2f2803e6a1f7": {
           "label": "LiuDing_Tiles_veteran BBQ / red plastic stool_2 / _LD02",
@@ -8582,8 +8638,10 @@
             "LiuDing_Tiles_veteran BBQ_30",
             "LiuDing_Tiles_veteran BBQ_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "c37851395215": {
           "label": "LiuDing_Tiles_veteran BBQ / red plastic stool_3 / _LD02",
@@ -8593,8 +8651,10 @@
             "LiuDing_Tiles_veteran BBQ_34",
             "LiuDing_Tiles_veteran BBQ_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "523f68bfec5d": {
           "label": "LiuDing_Tiles_veteran BBQ / red plastic stool_4 / _LD02",
@@ -8604,32 +8664,40 @@
             "LiuDing_Tiles_veteran BBQ_38",
             "LiuDing_Tiles_veteran BBQ_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "f47411aa474a": {
           "label": "LiuDing_Tiles_veteran BBQ / red plastic stool_5 / _LD02",
           "sprites": [
             "LiuDing_Tiles_veteran BBQ_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "4fc1b5c6924a": {
           "label": "LiuDing_Tiles_veteran BBQ / red plastic table / _LD02",
           "sprites": [
             "LiuDing_Tiles_veteran BBQ_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "4eb350197581": {
           "label": "LiuDing_Tiles_veteran BBQ / white plastic stool / _LD02",
           "sprites": [
             "LiuDing_Tiles_veteran BBQ_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "4fbe7aadd1e7": {
           "label": "LiuDing_Tiles_veteran BBQ / white plastic stool_1 / _LD02",
@@ -8639,8 +8707,10 @@
             "LiuDing_Tiles_veteran BBQ_8",
             "LiuDing_Tiles_veteran BBQ_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "52ac123b4edb": {
           "label": "LiuDing_Tiles_veteran BBQ / white plastic stool_2 / _LD02",
@@ -8650,8 +8720,10 @@
             "LiuDing_Tiles_veteran BBQ_14",
             "LiuDing_Tiles_veteran BBQ_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "1b1a3eb9f474": {
           "label": "LiuDing_Tiles_veteran BBQ / white plastic stool_3 / _LD02",
@@ -8661,8 +8733,10 @@
             "LiuDing_Tiles_veteran BBQ_18",
             "LiuDing_Tiles_veteran BBQ_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "7822cdcb8b2c": {
           "label": "LiuDing_Tiles_veteran BBQ / white plastic stool_4 / _LD02",
@@ -8672,24 +8746,30 @@
             "LiuDing_Tiles_veteran BBQ_22",
             "LiuDing_Tiles_veteran BBQ_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "8fd2f354dd93": {
           "label": "LiuDing_Tiles_veteran BBQ / white plastic stool_5 / _LD02",
           "sprites": [
             "LiuDing_Tiles_veteran BBQ_2"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "039f8f763570": {
           "label": "LiuDing_Tiles_veteran BBQ / white plastic table / _LD02",
           "sprites": [
             "LiuDing_Tiles_veteran BBQ_0"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         },
         "2497e9ea63f9": {
           "label": "LiuDing_Tiles_windows / Mortuary Refrigerator / _LD02",
@@ -8703,8 +8783,10 @@
             "LiuDing_Tiles_windows_6",
             "LiuDing_Tiles_windows_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/liuding-review.md"
+          ]
         }
       }
     },
@@ -15260,7 +15342,7 @@
     "cjsRoccosTiles3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRoccosTiles3DModels",
       "review_commit": "8a54519c2a44aa6680b4c417b43b7e061e446046",
-      "installed_commit": "08da24f4c2ecf8fa8a6a8226071fbcdc0eb1f646",
+      "installed_commit": "8a54519c2a44aa6680b4c417b43b7e061e446046",
       "runtime": "pending",
       "families": {
         "874c66a2533e": {

@@ -100,3 +100,14 @@ lists/Viewpoint consent. Do not close the user's game or push without a request.
 
 The model skill now requires per-family source/before/after assembly comparison;
 loader success, coverage and empty-view probes are separate from visual quality.
+
+## Full LiuDing catalogue review and install
+
+LiuDing 0.2.0 is now model-complete at `c224b6b` (232 variants / 50 catalogue
+families, 146 reconstructed). Rocco's first pass `8a54519` is also installed;
+Rocco's remaining families are the active work. See
+[completion tracker](MODEL_QUALITY_PROGRESS.md) and
+[LiuDing review](.model-quality/liuding-review.md). The earlier first-pass status
+above is historical. Fresh verified mod/config rollback:
+`.runtime/model-quality/preinstall-20261116-074742/`. Load lists, Viewpoint
+settings and save binaries were unchanged. Runtime checks remain pending.

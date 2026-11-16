@@ -20,6 +20,7 @@ from pianos import make as piano_model
 from mesh_clip import world_geometry_key, partition
 from bags import make as bag_model
 from begonia_furniture import make as begonia_model
+from liuding_props import make as liuding_model
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -385,7 +386,7 @@ def build(owner, update=False, output=None):
         if art[name][1].getbbox() is None:
             unresolved[name] = "Fully transparent source artwork"
             continue
-        authored = begonia_model(
+        authored = liuding_model(
             owner,
             name,
             with_grid(name, props),
@@ -393,6 +394,15 @@ def build(owner, update=False, output=None):
             art[name][1],
             solid_images,
         )
+        if authored is None:
+            authored = begonia_model(
+                owner,
+                name,
+                with_grid(name, props),
+                art[name][0],
+                art[name][1],
+                solid_images,
+            )
         if authored is None:
             authored = authored_model(
                 owner,
@@ -682,20 +692,34 @@ def build(owner, update=False, output=None):
                     label = (
                         p.get("GroupName", "") + " " + p.get("CustomName", "")
                     ).lower()
-                    preserve = mesh.triangles() <= 8 or any(
-                        word in label
-                        for word in (
-                            "sign",
-                            "poster",
-                            "painting",
-                            "plaque",
-                            "billboard",
-                            "blackboard",
-                            "wallboard",
-                            "menu board",
-                            "wall light",
-                            "neon",
-                            "photo",
+                    detailed_panel = (
+                        records[name]
+                        .get("authored_shape", "")
+                        .startswith(
+                            (
+                                "LiuDing reference carved wood",
+                                "LiuDing reference mortuary hatch",
+                            )
+                        )
+                    )
+                    preserve = (
+                        detailed_panel
+                        or mesh.triangles() <= 8
+                        or any(
+                            word in label
+                            for word in (
+                                "sign",
+                                "poster",
+                                "painting",
+                                "plaque",
+                                "billboard",
+                                "blackboard",
+                                "wallboard",
+                                "menu board",
+                                "wall light",
+                                "neon",
+                                "photo",
+                            )
                         )
                     )
                     if tuple(values[6:]) == (128, 256) and not preserve:

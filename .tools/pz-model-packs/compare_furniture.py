@@ -8,11 +8,13 @@ from preview_assembly import assemble
 from render_preview import render
 
 
-def main(before, after, output):
+def main(before, after, output, all_models=False):
     coverage = json.loads((after / "coverage.json").read_text())
     groups = {}
     for name, entry in coverage["sprites"].items():
-        if not entry.get("authored_shape", "").startswith("Begonia detailed "):
+        if not all_models and not entry.get("authored_shape", "").startswith(
+            "Begonia detailed "
+        ):
             continue
         p = entry["properties"]
         key = (
@@ -109,5 +111,10 @@ if __name__ == "__main__":
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="Compare every family, including models awaiting quality review",
+    )
     args = parser.parse_args()
-    main(args.before, args.after, args.output)
+    main(args.before, args.after, args.output, args.all)

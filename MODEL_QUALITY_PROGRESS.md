@@ -19,15 +19,15 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsEstate393DModels | 0/188 | 0/610 | Queued | Baseline installed | pending |
 | cjsGrapeseed3DModels | 0/82 | 0/267 | Queued | Baseline installed | pending |
 | cjsHavenFall3DModels | 0/252 | 0/836 | Queued | Baseline installed | pending |
-| cjsLiuDingTiles3DModels | 9/50 | 60/232 | In progress | Pending update | pending |
+| cjsLiuDingTiles3DModels | 50/50 | 232/232 | Model-complete | Yes | pending |
 | cjsMelosTilesForMiles3DModels | 0/50 | 0/479 | Queued | Baseline installed | pending |
 | cjsPertsPartyTiles3DModels | 0/8 | 0/22 | Queued | Baseline installed | pending |
 | cjsRaccoonCity3DModels | 0/568 | 0/1621 | Queued | Baseline installed | pending |
 | cjsRavenCreek3DModels | 1/1 | 4/4 | Model-complete | Yes | pending |
-| cjsRoccosTiles3DModels | 30/269 | 100/1007 | In progress | Pending update | pending |
+| cjsRoccosTiles3DModels | 30/269 | 100/1007 | In progress | Yes | pending |
 | cjsWillowbrookBastion3DModels | 0/147 | 0/986 | Queued | Baseline installed | pending |
 
-**1/14 packs model-complete.**
+**2/14 packs model-complete.**
 
 Current order: finish LiuDing, then Rocco (Begonia), followed by Raccoon City,
 HavenFall, Estate 39, Community, Willowbrook, Cathaya, Constown, Grapeseed
