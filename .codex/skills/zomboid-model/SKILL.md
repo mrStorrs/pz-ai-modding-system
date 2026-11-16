@@ -130,6 +130,9 @@ inspection rather than an assumed index-to-rotation rule.
   can duplicate those surfaces in adjacent sections.
   Keep rounded cross-sections in object space; screen-aligned depth inflation
   can shear opposite views even when the reference-facing silhouette matches.
+  Assign explicit UVs to directional grain and labels; primitive defaults can
+  skew them. Remove foreground fixture pixels from sampled finishes before
+  mapping them onto underlying surfaces.
   Native parsing and low polygon counts do not establish good visuals or
   measured runtime performance.
   Compare source art with actual OBJ previews: empty-view checks cannot detect

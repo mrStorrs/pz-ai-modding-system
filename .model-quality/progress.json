@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "654ae458ed006e544d314a089b011ff51fa65641",
+      "review_commit": "10cd8f53ac43e33bd2d5baf6722fdb634827a56b",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10633,8 +10633,11 @@
           "sprites": [
             "shisan_furniture_1_127"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-gurney-bookshelf-camp-review-v1/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "59628266fe98": {
           "label": "shisan_furniture_1 / Cooler / Freezer",
@@ -10751,8 +10754,11 @@
             "shisan_furniture_1_122",
             "shisan_furniture_1_123"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-gurney-bookshelf-camp-review-v1/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "1303087298de": {
           "label": "shisan_furniture_1 / Metalworking / Shelves",
@@ -10847,8 +10853,11 @@
             "shisan_furniture_1_8",
             "shisan_furniture_1_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-gurney-bookshelf-camp-review-v1/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "22570b1b5e5d": {
           "label": "shisan_furniture_1 / Woodiness / Bookshelf2",

@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **55/568 families and 189/1,621 variants reviewed.**
+2026-11-16. **58/568 families and 198/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-513 families and 1,432 variants are unreviewed. In-game checks remain pending.
+510 families and 1,423 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 395,994 triangles, maximum 4,912, seventeen atlas pages, 100,270,080 RGBA
+budget: 402,630 triangles, maximum 4,912, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 139 offline regressions and
+These are static counts, not measured frame times. All 144 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -628,3 +628,44 @@ Rollback: `.runtime/model-quality/raccoon-shelves-barriers-before-20261116-11394
 No map, gameplay, Lua, load-list, running-game or save changes occurred.
 
 Approved shelf/barrier checkpoint: `654ae458ed006e544d314a089b011ff51fa65641`.
+
+
+Medical trolley, plain bookcase and camp-pot checkpoint: all nine sprites of
+three families are approved. The medical trolley replaces the bed-shaped blocks
+with an open folding steel chassis, four caster assemblies, pivots, side guards,
+foot rail, three rounded yellow pads, a raised backrest and two retaining belts.
+Its S source cells run along Y, with the head in cell 0 and foot in cell 1; E
+runs along X. Standard orientation preserves those source positions exactly.
+The six-compartment bookcase has seven thick boards, real open bays, side walls
+and a closed back in every facing. Source grain uses explicit rectangular UVs;
+primitive diamond UVs had skewed the first draft. Baked interior shading retains
+the reference's dark cavities without runtime lighting work or added geometry.
+
+The camp pot has a hollow rounded rusted bowl, three thin tripod poles, top
+binding/cap, an alternating linked chain, three suspension branches and charred
+sticks above a grounded ash patch. Source projection guided the asymmetric feet,
+low bowl and tall support. The first repeated triangle texture was replaced by
+continuous cylindrical bowl UVs. Crop-derived rust, cushion cloth and wood grain
+retain the source finishes; hidden construction and surface depth are inferred.
+The model skill now records explicit directional UVs and removal of foreground
+fixture pixels before mapping sampled surfaces.
+
+All seven source/before/exported front/rear/side comparisons in
+`.runtime/model-quality/raccoon-gurney-bookshelf-camp-review-v1/00.png` and
+`01.png` were inspected. Native loading passes all 1,621 bindings, zero unresolved,
+402,630 triangles total, maximum 4,912 and unchanged 17-page/95.62 MiB four-mip
+texture budget. Whole trolley/bookcase/pot counts are 1,772 / 132 / 2,900 triangles.
+The other 1,612 OBJ vertex/normal streams match 654ae45; source properties,
+hashes, coverage and exclusions match. All 144 regressions and undefined-name
+checks pass. Probes protect trolley cell ownership, grounded wheels, raised head
+and open chassis; six accessible bookcase bays/closed rear; and a deep open bowl
+above grounded ash. Static review has no remaining findings. In-game placement/
+pickup, multi-cell trolley assembly, furniture interactions and measured frame
+times remain pending. Live remains at the unchanged 23726e0 baseline.
+
+Rollback: `.runtime/model-quality/raccoon-gurney-bookshelf-camp-before-20261116-115120/`
+(1,668 mod files plus seven configs SHA-verified; the pre-edit model skill is also
+preserved under `instructions/`). No map, gameplay, Lua, load-list, running-game
+or save changes occurred.
+
+Approved trolley/bookcase/camp-pot checkpoint: `10cd8f53ac43e33bd2d5baf6722fdb634827a56b`.
