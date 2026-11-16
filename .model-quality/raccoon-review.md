@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **24/568 families and 86/1,621 variants reviewed.**
+2026-11-16. **26/568 families and 94/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-544 families and 1,535 variants are unreviewed. In-game checks remain pending.
+542 families and 1,527 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 239,666 triangles, maximum 2,962, seventeen atlas pages, 100,270,080 RGBA
+budget: 242,714 triangles, maximum 2,962, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 75 offline regressions and
+These are static counts, not measured frame times. All 79 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -55,7 +55,7 @@ Verified phase rollback: `.runtime/model-quality/raccoon-before-20261116-132238/
 closure, test-object injection, save mutation or automatic save backup occurred.
 The live project remains at baseline 23726e0; this worktree is not installed.
 
-Next: the remaining nine kitchen families (28 variants), then the remaining furniture catalogue.
+Next: the remaining seven kitchen families (20 variants), then the remaining furniture catalogue.
 Keep all unreviewed families explicit in the shared progress ledger.
 
 Approved bathroom checkpoint: `de2b26300b5cabd9221feb1494918dec775c63cc`.
@@ -187,3 +187,31 @@ Verified phase rollback: `.runtime/model-quality/raccoon-kitchen-before-20261116
 load-list change, game launch or save mutation occurred.
 
 Approved kitchen-chair checkpoint: `f846c6b6c7b25e82036ecdcfa52990569e43578a`.
+
+
+Kitchen table checkpoint: eight variants across two families are approved. Each
+is one complete two-cell table partitioned across the source grid. The white
+marble table has a continuous source-derived top and two real steel loop supports,
+with clear openings and grounded lower crossbars. The printed table has four
+turned wooden legs, a solid hidden tabletop and a draped, double-sided cloth skirt
+with a white hem. Source-stitched artwork retains the green/white print; hidden
+fabric uses matching rectified source motifs. Shared reference caching preserves
+identical print data across repeated section/facing builds. Source-baked floor
+shadows are not geometry. Hidden construction is inferred.
+
+All four source/before/exported front/rear/side whole-assembly comparisons in
+`.runtime/model-quality/raccoon-tables-review-v1/00.png` were inspected. All
+1,621 bindings load natively with zero unresolved, unchanged source IDs/properties
+and unchanged texture budget (95.62 MiB with four mips). All other 1,613 OBJ
+vertex/normal streams match the kitchen-chair checkpoint. All 79 regressions and
+undefined-name checks pass. Tests verify exact once-only assembly area across
+both facings, open loop supports, solid undersides, grounded legs and stable print
+caching. Loop floor contact is checked within 0.0001 world units, allowing the
+miter's measured 0.000021-unit rounding gap. Static review has no remaining
+findings; in-game placement/pickup and measured runtime performance remain pending.
+
+Verified phase rollback: `.runtime/model-quality/raccoon-tables-before-20261116-073953/`
+(1,668 mod files plus seven configuration files verified). This partial pack
+remains isolated. No save, source map, gameplay, loot or load-list changes occurred.
+
+Approved kitchen-table checkpoint: `ab1e78337efa7db014d22a105dc79a277f9c4a6f`.

@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "f846c6b6c7b25e82036ecdcfa52990569e43578a",
+      "review_commit": "ab1e78337efa7db014d22a105dc79a277f9c4a6f",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12299,8 +12299,11 @@
             "shisan_kitchen_4",
             "shisan_kitchen_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-tables-review-v1/"
+          ]
         },
         "4596194da079": {
           "label": "shisan_kitchen / Luxury / Table3",
@@ -12310,8 +12313,11 @@
             "shisan_kitchen_18",
             "shisan_kitchen_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-tables-review-v1/"
+          ]
         },
         "080512695370": {
           "label": "shisan_kitchen / Ordinary / Chair1",
