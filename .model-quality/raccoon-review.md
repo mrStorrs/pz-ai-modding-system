@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **50/568 families and 174/1,621 variants reviewed.**
+2026-11-16. **55/568 families and 189/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-518 families and 1,447 variants are unreviewed. In-game checks remain pending.
+513 families and 1,432 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 393,462 triangles, maximum 4,912, seventeen atlas pages, 100,270,080 RGBA
+budget: 395,994 triangles, maximum 4,912, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 133 offline regressions and
+These are static counts, not measured frame times. All 139 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -590,3 +590,41 @@ Notable baseline problems include duplicated shelf parts, block-shaped medical
 beds, wooden substitutes for metal road barriers and sliced bed/wardrobe forms.
 
 Approved camping-station checkpoint: `97984628d93f2f5410284e8d4154d9ba25ed45d0`.
+
+
+Steel-shelf and road-barrier checkpoint: all fifteen sprites of five families
+are approved. Each of the three shelf families now forms one three-tier frame
+with four L-section corner posts, solid sheet-metal tops/undersides and narrow
+edge lips. The green military frame retains its silver diamond-plate finish;
+the other two retain tier-specific blue/green rusted sheet metal. All S/E art
+for the Metalworking and Solar Energy shelves was checked pixel-identical, so
+those finishes are shared. Shelf photographs are rectified into object space;
+unobstructed portions of both views replace foreground-post occlusion. The first
+single-view draft wrongly printed a diagonal post onto each shelf and was fixed
+before native export. The two-cell partition preserves every surface once.
+
+The straight S/E and corner road barriers replace the previous wooden A-frames.
+They have a curved tubular upper rail, seven thin rungs, low crossrail, rusted
+metal finish, splayed gray feet and grounded pads. The corner retains both
+perpendicular rails and shares its junction upright. Render poses follow the
+actual artwork, including the corner's absent Facing metadata. Hidden material
+thickness and joints are inferred; all source properties remain unchanged.
+
+All nine source/before/exported front/rear/side comparisons in
+`.runtime/model-quality/raccoon-shelves-barriers-review-v1/00.png` and `01.png`
+were inspected. Native loading passes all 1,621 bindings, zero unresolved,
+395,994 triangles total, maximum 4,912 and unchanged 17-page/95.62 MiB four-mip
+texture budget. Whole shelves use 204 triangles; barriers use 604 straight or
+1,180 corner. The other 1,606 OBJ vertex/normal streams match 9798462; source
+properties, hashes, coverage and exclusions match. All 139 regressions and
+undefined-name checks pass. New probes protect whole-shelf partitioning, three
+closed tiers, open gaps without middle posts, thin grounded metal barrier poses,
+open rungs and both corner rails. Static review has no remaining findings.
+In-game placement/pickup, two-cell shelf assembly and measured frame times remain
+pending. The installed baseline and its log remain separate from this worktree.
+
+Rollback: `.runtime/model-quality/raccoon-shelves-barriers-before-20261116-113945/`
+(1,668 mod files plus seven configs SHA-verified). Live remains at 23726e0.
+No map, gameplay, Lua, load-list, running-game or save changes occurred.
+
+Approved shelf/barrier checkpoint: `654ae458ed006e544d314a089b011ff51fa65641`.

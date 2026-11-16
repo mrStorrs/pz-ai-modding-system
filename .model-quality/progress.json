@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "97984628d93f2f5410284e8d4154d9ba25ed45d0",
+      "review_commit": "654ae458ed006e544d314a089b011ff51fa65641",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10762,8 +10762,11 @@
             "shisan_furniture_1_40",
             "shisan_furniture_1_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-shelves-barriers-review-v1/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "3340e799bd63": {
           "label": "shisan_furniture_1 / Military / Shelves",
@@ -10773,8 +10776,11 @@
             "shisan_furniture_1_52",
             "shisan_furniture_1_53"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-shelves-barriers-review-v1/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "dba402ee7eba": {
           "label": "shisan_furniture_1 / Road / Dredging",
@@ -10782,16 +10788,22 @@
             "shisan_furniture_1_124",
             "shisan_furniture_1_125"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-shelves-barriers-review-v1/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "9c546419dac6": {
           "label": "shisan_furniture_1 / Road / Dredging2",
           "sprites": [
             "shisan_furniture_1_126"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-shelves-barriers-review-v1/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "a0f5852d48f6": {
           "label": "shisan_furniture_1 / Solar Energy / Shelves",
@@ -10801,8 +10813,11 @@
             "shisan_furniture_1_60",
             "shisan_furniture_1_61"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-shelves-barriers-review-v1/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "75d22913e313": {
           "label": "shisan_furniture_1 / Supermarket / Freezer",
