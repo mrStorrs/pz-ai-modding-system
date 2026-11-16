@@ -18,13 +18,13 @@ Draft backlog is bounded to one batch; pause new assignments when finishing beco
 | /root/wardrobe3 | shisan_furniture_1 / Luxury / Wardrobe3 | 4 | Ready for parent review | [wardrobe3](.runtime/model-quality/agent-batch-01/wardrobe3/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_furniture_1 / Luxury / Wardrobe4 | 4 | Ready for parent review | [wardrobe4](.runtime/model-quality/agent-batch-01/wardrobe4/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_1 / Luxury / Wardrobe5 | 6 | Ready for parent review | [wardrobe5](.runtime/model-quality/agent-batch-01/wardrobe5/REPORT.md) | Pending |
-| /root/indoor_bin | shisan_furniture_2 / Bin / IndoorBin | 2 | Ready for parent review | [indoor_bin](.runtime/model-quality/agent-batch-01/indoor_bin/REPORT.md) | Pending |
-| /root/metal_ladder | shisan_furniture_2 / Metal / Ladder | 2 | Ready for parent review | [metal_ladder](.runtime/model-quality/agent-batch-01/metal_ladder/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_2 / Bin / IndoorBin | 2 | Approved / committed | [indoor_bin](.runtime/model-quality/agent-batch-01/indoor_bin/REPORT.md) | 2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1 |
+| /root/metal_ladder | shisan_furniture_2 / Metal / Ladder | 2 | Approved / committed | [metal_ladder](.runtime/model-quality/agent-batch-01/metal_ladder/REPORT.md) | 2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1 |
 
 ## Parent finishing queue
 
 - **Four refrigeration families** — Approved / committed; `.tools/pz-model-packs/raccoon_refrigeration.py`.
-- **Woodiness / Bookshelf2 (Luna trial)** — finishing; `.runtime/model-quality/luna-ornate-bookcase-trial-20261116-202044/`.
+- **Woodiness / Bookshelf2 (Luna trial)** — Approved / committed; `.runtime/model-quality/luna-ornate-bookcase-trial-20261116-202044/`.
 
 ## Gate before approval
 

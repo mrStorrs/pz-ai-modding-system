@@ -127,10 +127,12 @@
         "shisan_furniture_2_79"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Ready for parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-batch-01/indoor_bin",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Calibrate cylinder footprint/height against source projection; add source-derived lid finish."
+      ],
+      "approved_commit": "2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1"
     },
     {
       "slug": "metal_ladder",
@@ -140,10 +142,12 @@
         "shisan_furniture_2_103"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Ready for parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-batch-01/metal_ladder",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Review mirrored E pose and open tread geometry; add hinge fasteners."
+      ],
+      "approved_commit": "2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1"
     }
   ],
   "parent_queue": [
@@ -155,8 +159,9 @@
     },
     {
       "family": "Woodiness / Bookshelf2 (Luna trial)",
-      "status": "finishing",
-      "artifacts": ".runtime/model-quality/luna-ornate-bookcase-trial-20261116-202044/"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/luna-ornate-bookcase-trial-20261116-202044/",
+      "approved_commit": "2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1"
     }
   ]
 }

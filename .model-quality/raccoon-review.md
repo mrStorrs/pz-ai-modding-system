@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **62/568 families and 212/1,621 variants reviewed.**
+2026-11-16. **65/568 families and 218/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-506 families and 1,409 variants are unreviewed. In-game checks remain pending.
+503 families and 1,403 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 406,990 triangles, maximum 4,912, seventeen atlas pages, 100,270,080 RGBA
+budget: 413,590 triangles, maximum 4,912, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 149 offline regressions and
+These are static counts, not measured frame times. All 154 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -706,3 +706,35 @@ Parallel initial drafts are tracked separately in `MODEL_AGENT_WORK.md`; those
 families are not approved until the parent finishes and validates them.
 
 Approved refrigeration checkpoint: `08f80827c14c224d4dddcb036013b37467b5fa69`.
+
+
+Parent-finished bookcase/bin/ladder checkpoint: six sprites across three families
+are approved. The ornate bookcase retains four open bays, solid back and paneled
+sides, turned dark front posts, stepped plinth/cornice, brass studs and three
+closed curved wooden crown straps. Parent corrections close the disconnected
+base, remove coplanar trim intersections, replace repeated/default UVs and use
+source wood grain with static cavity shading. The pedal bin has a rounded metal
+barrel, source-matched footprint/height, separate pedal/hinge and a projected
+source lid finish with the duplicate painted hinge removed. The ladder retains
+five open ribbed steps, a narrow folded rear frame, grounded feet and mint cap;
+its E pose follows the source X/Y reflection, with corrected winding. Parent
+added hinge fasteners. Unseen surfaces are inferred.
+
+All six source/before/exported front/rear/side comparisons in
+`.runtime/model-quality/raccoon-parent-small-families-review-v2/00.png` and
+`01.png` were inspected. Native loading passes all 1,621 bindings, zero unresolved,
+413,590 triangles total, maximum 4,912, unchanged seventeen atlas pages and
+95.62 MiB four-mip RGBA budget. All other 1,615 OBJ vertex/normal streams match
+08f8082; source properties, hashes, catalogue and exclusions match. All 154
+regressions pass, including probes for the connected base, nonoverlapping side
+trim, four accessible bookcase bays, grounded bin/pedal poses and ladder
+reflection area. Undefined-name and formatting checks pass. Static review has
+no remaining findings. In-game placement/pickup, interactions and measured
+frame times remain pending. No runtime Lua was added.
+
+Rollback: `.runtime/model-quality/raccoon-agent-finishing-before-20261116-125858/`
+(1,668 mod files plus seven configs SHA-verified at 08f8082). No live, map,
+gameplay, load-list or save changes occurred; live remains at baseline23726e0.
+Initial agent drafts remain separate from parent-approved completion.
+
+Approved parent-finished bookcase/bin/ladder checkpoint: `2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1`.

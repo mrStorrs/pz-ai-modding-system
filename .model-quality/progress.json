@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "08f80827c14c224d4dddcb036013b37467b5fa69",
+      "review_commit": "2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10877,8 +10877,11 @@
             "shisan_furniture_1_108",
             "shisan_furniture_1_110"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-parent-small-families-review-v2/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "9b9585116a37": {
           "label": "shisan_furniture_2 / Bin / IndoorBin",
@@ -10886,8 +10889,11 @@
             "shisan_furniture_2_78",
             "shisan_furniture_2_79"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-parent-small-families-review-v2/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "5cd4b7a1c22b": {
           "label": "shisan_furniture_2 / Bin / SlumsBin1",
@@ -10993,8 +10999,11 @@
             "shisan_furniture_2_102",
             "shisan_furniture_2_103"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-parent-small-families-review-v2/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "5850e31bde0e": {
           "label": "shisan_furniture_2 / Military / Crate1",
