@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **38/568 families and 132/1,621 variants reviewed.**
+2026-11-16. **40/568 families and 140/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-530 families and 1,489 variants are unreviewed. In-game checks remain pending.
+528 families and 1,481 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 307,914 triangles, maximum 3,700, seventeen atlas pages, 100,270,080 RGBA
+budget: 309,702 triangles, maximum 3,700, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 103 offline regressions and
+These are static counts, not measured frame times. All 108 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -56,7 +56,7 @@ Verified phase rollback: `.runtime/model-quality/raccoon-before-20261116-132238/
 closure, test-object injection, save mutation or automatic save backup occurred.
 The live project remains at baseline 23726e0; this worktree is not installed.
 
-All 12 kitchen families (40 variants) are now approved. All three TV families (ten variants) are approved. Two timber-support families (eight variants) are approved. Next: the remaining 12 shisan_furnace families (42 variants), beginning with the covered bodies.
+All 12 kitchen families (40 variants) are now approved. All three TV families (ten variants) are approved. Two timber-support families (eight variants) are approved. Both covered-body families (eight variants) are approved. Next: the remaining ten shisan_furnace families (34 variants): cooking equipment and preparation carts.
 Keep all unreviewed families explicit in the shared progress ledger.
 
 Approved bathroom checkpoint: `de2b26300b5cabd9221feb1494918dec775c63cc`.
@@ -389,3 +389,37 @@ Current review summaries are synchronized here and in the pack's QUALITY.md;
 historical freezer validation figures are restored to their actual checkpoint.
 
 Approved timber-support checkpoint: `31442f5df063db1a30edbb1a7bb2f606bdf07c0a`.
+
+
+Covered-body checkpoint: eight variants across both two-cell families are
+approved. The plastic wrap has an irregular compressed body, three binding ties
+and thin pleated gathering fans, with no opaque end discs. The white cover has a
+raised head/body profile, a rectangular folded skirt, a closed underside and the
+small visible hand. Both source orientations contribute their own visible folds
+and staining; hidden cross-sections remain inferred. Low-alpha source floor
+shadows are excluded. These are static moveable decorations, not new corpse or
+character behavior.
+
+The E artwork has its raised/head end in source cell (0,0), opposite a standard
+270-degree turn of the S assembly. Its render mesh turns 90 degrees instead,
+then partitions against the original source world cells. Source Facing/grid and
+all gameplay flags remain unchanged. Regression probes protect that ordering,
+whole-assembly area conservation across both facings, grounded bases, the raised
+cloth form, rectangular foot drape and absence of a solid wrap-end disc.
+
+All four source/before/exported front/rear/side whole-assembly comparisons in
+`.runtime/model-quality/raccoon-covered-bodies-review-v2/00.png` were inspected.
+The initial export added an unnecessary atlas page; cropping each reference to
+its artwork plus eight pixels of padding restores the existing 17 pages and
+95.62 MiB four-mip texture budget. A source-pixel alignment regression protects
+the crop offsets. The final native loader passes 1,621 bindings, zero unresolved,
+309,702 triangles total and maximum 3,700. All other 1,613 OBJ vertex/normal
+streams match 31442f5. All 108 regressions and undefined-name checks pass; source
+IDs/properties remain unchanged. Static review has no remaining findings.
+In-game placement/pickup, cell assembly and measured frame times remain pending.
+
+Rollback: `.runtime/model-quality/raccoon-covered-bodies-before-20261116-095319/`
+(1,668 mod files plus seven configs SHA-verified). Live remains at 23726e0. No
+source-map, loot, gameplay, Lua, load-list, running-game or save changes occurred.
+
+Approved covered-body checkpoint: `e9c369cb60196b624f670700e72802d395fcf5c5`.

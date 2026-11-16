@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "31442f5df063db1a30edbb1a7bb2f606bdf07c0a",
+      "review_commit": "e9c369cb60196b624f670700e72802d395fcf5c5",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10466,8 +10466,11 @@
             "shisan_furnace_62",
             "shisan_furnace_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-covered-bodies-review-v2/00.png"
+          ]
         },
         "150aa3ccb6df": {
           "label": "shisan_furnace / Corpse / White cloth",
@@ -10477,8 +10480,11 @@
             "shisan_furnace_58",
             "shisan_furnace_59"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-covered-bodies-review-v2/00.png"
+          ]
         },
         "1ff37baae2f2": {
           "label": "shisan_furnace / Fence / Support",
