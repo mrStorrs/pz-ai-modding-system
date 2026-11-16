@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "132fb45b9239325c83972aa62a9c67c2596ec5a7",
+      "review_commit": "a8196867f29554c813d487bf00d30cc57ea6e60f",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12371,8 +12371,11 @@
             "shisan_kitchen_44",
             "shisan_kitchen_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-freezer-review-v2/00.png"
+          ]
         },
         "8685a5bd2faf": {
           "label": "shisan_kitchen / Seafood / Showcase1",

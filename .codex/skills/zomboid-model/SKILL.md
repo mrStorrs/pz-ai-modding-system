@@ -126,6 +126,8 @@ inspection rather than an assumed index-to-rotation rule.
   canonical end panels, arms or headboards. Preview whole assemblies as well as
   individual sections. Some depth files repeat the complete object per section;
   partition verified identical world geometry between grid cells to avoid overlap.
+  Give faces exactly on a shared cell plane one owner; inclusive clipping alone
+  can duplicate those surfaces in adjacent sections.
   Native parsing and low polygon counts do not establish good visuals or
   measured runtime performance.
   Compare source art with actual OBJ previews: empty-view checks cannot detect

@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **29/568 families and 100/1,621 variants reviewed.**
+2026-11-16. **30/568 families and 106/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-539 families and 1,521 variants are unreviewed. In-game checks remain pending.
+538 families and 1,515 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 243,810 triangles, maximum 2,962, seventeen atlas pages, 100,270,080 RGBA
+budget: 250,762 triangles, maximum 2,962, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 84 offline regressions and
+These are static counts, not measured frame times. All 90 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -55,7 +55,7 @@ Verified phase rollback: `.runtime/model-quality/raccoon-before-20261116-132238/
 closure, test-object injection, save mutation or automatic save backup occurred.
 The live project remains at baseline 23726e0; this worktree is not installed.
 
-Next: the remaining four kitchen families (14 variants), then the remaining furniture catalogue.
+Next: the remaining three kitchen families (eight variants), then the remaining furniture catalogue.
 Keep all unreviewed families explicit in the shared progress ledger.
 
 Approved bathroom checkpoint: `de2b26300b5cabd9221feb1494918dec775c63cc`.
@@ -251,3 +251,32 @@ Verified phase rollback: `.runtime/model-quality/raccoon-seafood-before-20261116
 source-map change, load-list change, game launch or save mutation occurred.
 
 Approved seafood-display checkpoint: `132fb45b9239325c83972aa62a9c67c2596ec5a7`.
+
+
+Stocked freezer checkpoint: six variants in one three-cell family are approved.
+The white grounded cabinet has a gray footer, front grille, six inset trays,
+36 raised products including open shell cavities, fine glass frames and twelve
+separate printed price boards with solid backs and stems. Visible food detail
+comes from the original art; products obscured by boards reuse visible texture
+patches of the same kind. Hidden construction is inferred. Low-alpha panes use
+the same standard PNG path as the approved seafood displays; CPU previews omit
+these panes, so actual game transparency remains pending.
+
+Both source/before/exported front/rear/side whole-assembly comparisons in
+`.runtime/model-quality/raccoon-freezer-review-v2/00.png` were inspected.
+Native loading passes 1,621 bindings with zero unresolved, unchanged source IDs
+and properties, 250,762 triangles total, maximum 2,962, and unchanged 95.62 MiB
+texture budget with four mips. All other 1,615 OBJ vertex/normal streams match
+132fb45. All 90 regressions and undefined-name checks pass. A shared divider
+fix gives faces exactly on a cell plane one owner; tests protect boundary,
+near-boundary and crossing faces, UV continuity and complete S/E freezer area.
+Open shell floors and raised menu-board bounds also have regression probes.
+No findings remain in this scoped static review. Runtime placement, container
+access, transparency and measured frame times remain pending.
+
+Verified phase rollback: `.runtime/model-quality/raccoon-freezer-before-20261116-083321/`
+(1,668 mod files plus seven configuration files verified). The partial pack is
+isolated; no live install, game launch, source-map, gameplay, load-list or save
+change occurred.
+
+Approved stocked-freezer checkpoint: `a8196867f29554c813d487bf00d30cc57ea6e60f`.

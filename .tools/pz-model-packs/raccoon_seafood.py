@@ -16,7 +16,7 @@ def canvas(source_art, index):
     return image
 
 
-def plane(mesh, points, source, images, key, back=False):
+def plane(mesh, points, source, images, key, back=False, base=None):
     projected = [
         (64 * (x - y) + 64, 224 + 32 * (x + y) - 78.383666 * z) for x, y, z in points
     ]
@@ -28,7 +28,12 @@ def plane(mesh, points, source, images, key, back=False):
         math.ceil(max(y for x, y in projected)) + 1,
     )
     if key not in images:
-        images[key] = source.crop((left, top, right, bottom))
+        pixels = source.crop((left, top, right, bottom))
+        if base is not None:
+            opaque = Image.new("RGBA", pixels.size, base + (255,))
+            opaque.alpha_composite(pixels)
+            pixels = opaque
+        images[key] = pixels
     uv = [
         ((x - left) / (right - left), (y - top) / (bottom - top)) for x, y in projected
     ]

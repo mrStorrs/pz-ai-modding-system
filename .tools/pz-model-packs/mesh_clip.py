@@ -1,4 +1,4 @@
-"""Partition repeated whole-object depth proxies between their source grid cells."""
+"""Partition whole-object meshes between their source grid cells."""
 
 import math
 from model_geometry import Mesh
@@ -81,10 +81,19 @@ def partition(mesh, props):
     for points, material, uv in mesh.faces:
         vertices = list(zip(points, uv))
         for x, y in cells:
+            if not vertices:
+                break
             dx, dy = x - gx, y - gy
             if dx or dy:
+                limit = (dx * dx + dy * dy) / 2
+                # A face on the shared plane belongs only to the lower-index cell.
+                if (x, y) < (gx, gy) and all(
+                    dx * p[0] + dy * p[1] == limit for p, u in vertices
+                ):
+                    vertices = []
+                    break
                 # Voronoi boundaries retain overhangs while assigning each surface once.
-                vertices = clip_polygon(vertices, dx, dy, (dx * dx + dy * dy) / 2)
+                vertices = clip_polygon(vertices, dx, dy, limit)
         vertices = clean_polygon(vertices)
         if len(vertices) >= 3:
             result.face([p for p, u in vertices], material, [u for p, u in vertices])
