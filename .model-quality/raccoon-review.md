@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **48/568 families and 166/1,621 variants reviewed.**
+2026-11-16. **49/568 families and 170/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-520 families and 1,455 variants are unreviewed. In-game checks remain pending.
+519 families and 1,451 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 366,462 triangles, maximum 4,164, seventeen atlas pages, 100,270,080 RGBA
+budget: 377,278 triangles, maximum 4,164, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 124 offline regressions and
+These are static counts, not measured frame times. All 128 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -520,3 +520,31 @@ Rollback: `.runtime/model-quality/raccoon-ranges-before-20261116-110805/`
 source-map, gameplay, Lua, load-list, running-game or save changes occurred.
 
 Approved commercial-range checkpoint: `5f607ad78c05a70f23dd2878ad4e9382369166c6`.
+
+
+Flip-cover oven checkpoint: all four facings of one family are approved. The
+appliance has a closed inner oven box, open doorway, five levels of rack guides,
+a wire rack, five raised controls, four separately built hob burners, an upright
+metal cover with hinge/rim, short grounded feet and a hinged framed door with
+inner panel and projecting handle. Its open rear chassis exposes the oven back,
+service housing, fasteners and two routed cables. Source steel is sampled from
+an unobstructed side panel; an initial sample containing a dark edge was replaced.
+Hidden assembly and material depth are inferred from the source art. Standard
+S/E/N/W rotations match these four references without altering source metadata.
+
+All four source/before/exported front/rear/side comparisons in
+`.runtime/model-quality/raccoon-flipcover-review-v1/00.png` were inspected.
+Native loading passes 1,621 bindings, zero unresolved, 377,278 triangles total,
+maximum 4,164 and unchanged 17-page/95.62 MiB four-mip texture budget. Each oven
+uses 2,716 triangles. The other 1,617 OBJ vertex/normal streams match 5f607ad;
+source properties, hashes, coverage and exclusions match. All 128 regressions and
+undefined-name checks pass. New probes protect the open cavity, low hinged door,
+raised cover, grounded four-facing poses and exposed rear wires. Static review
+has no remaining findings. In-game placement/pickup, stove interactions and
+measured frame times remain pending.
+
+Rollback: `.runtime/model-quality/raccoon-flipcover-before-20261116-112143/`
+(1,668 mod files plus seven configs SHA-verified). Live remains at 23726e0.
+No map, gameplay, Lua, load-list, running-game or save changes occurred.
+
+Approved flip-cover oven checkpoint: `e6029716755d6d4dc64f9acecbd5180482840b5c`.

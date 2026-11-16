@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "5f607ad78c05a70f23dd2878ad4e9382369166c6",
+      "review_commit": "e6029716755d6d4dc64f9acecbd5180482840b5c",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10619,8 +10619,11 @@
             "shisan_furnace_38",
             "shisan_furnace_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-flipcover-review-v1/00.png",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "109c57116fb2": {
           "label": "shisan_furniture_1 / Camp / fire",
