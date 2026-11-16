@@ -119,6 +119,8 @@ inspection rather than an assumed index-to-rotation rule.
   nonplanar object, so test each connected surface for two-sided rendering.
   Check that closed-shell edge faces point outward. Consistent triangle winding
   alone can pass while an entire backrest edge faces inward and disappears.
+  Triangulate concave outlines explicitly; the loader's polygon fan can reverse
+  individual triangles inside an otherwise consistently wound face.
   Packed art can be uniformly translucent; alpha below 200 is not missing art.
   Source `SpriteGridPos` values are world-oriented: undo `Facing` before choosing
   canonical end panels, arms or headboards. Preview whole assemblies as well as

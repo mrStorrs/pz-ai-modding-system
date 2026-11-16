@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "1ca6d7ad3eeee77ce3e4d2a43fbc028e35bacad4",
+      "review_commit": "96c187e9b718212e8fe41be3ebe2296d80a9b012",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10420,8 +10420,11 @@
             "shisan_bedroom_38",
             "shisan_bedroom_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-trophies-review-v2/"
+          ]
         },
         "da27fbb41d65": {
           "label": "shisan_bedroom / Wall Decoration / Deer",
@@ -10429,8 +10432,11 @@
             "shisan_bedroom_42",
             "shisan_bedroom_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-trophies-review-v2/"
+          ]
         },
         "78b90910bf73": {
           "label": "shisan_furnace / Camping / Stove",

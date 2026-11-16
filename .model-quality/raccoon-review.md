@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **19/568 families and 70/1,621 variants reviewed.**
+2026-11-16. **21/568 families and 74/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-549 families and 1,551 variants are unreviewed. In-game checks remain pending.
+547 families and 1,547 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,15 +34,15 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 222,458 triangles, maximum 1,836, seventeen atlas pages, 100,270,080 RGBA
+budget: 229,906 triangles, maximum 2,962, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 69 offline regressions and
+These are static counts, not measured frame times. All 72 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
 retain each surface once across all four facings.
 
-All source IDs/properties are unchanged. Outside the 34 bathroom and 32 rebuilt bedroom variants,
+All source IDs/properties are unchanged. Outside the 34 bathroom and 36 rebuilt bedroom variants,
 vertex/normal geometry matches the baseline. Other UVs can change when shared
 atlases repack; those families remain unreviewed. The live Workshop source was
 checked against item 3388468313: all three source texture packs and the tile
@@ -55,8 +55,7 @@ Verified phase rollback: `.runtime/model-quality/raccoon-before-20261116-132238/
 closure, test-object injection, save mutation or automatic save backup occurred.
 The live project remains at baseline 23726e0; this worktree is not installed.
 
-Next: mounted bedroom trophies, then
-the remaining furniture families.
+Next: the kitchen families, then the remaining furniture catalogue.
 Keep all unreviewed families explicit in the shared progress ledger.
 
 Approved bathroom checkpoint: `de2b26300b5cabd9221feb1494918dec775c63cc`.
@@ -118,7 +117,39 @@ laptop/bass poses. No findings remain in the scoped static review.
 
 Verified phase rollback: `.runtime/model-quality/raccoon-props-before-20261116-064016/`
 (1,668 mod files plus seven configuration files verified). This checkpoint is not
-installed. The two mounted trophy families remain unreviewed; their first direct
-geometry probes are drafts and are excluded from the generated pack and approvals.
+installed. The initial trophy probes were drafts; the approved reconstruction described
+below supersedes them.
 
 Approved small-props checkpoint: `1ca6d7ad3eeee77ce3e4d2a43fbc028e35bacad4`.
+
+
+Mounted trophy checkpoint: all four variants across two families are reviewed,
+completing all 14 bedroom families (40 variants). Heads use closed rounded
+surfaces traced from the original photographed silhouettes, retaining their
+source detail. They have modeled curved horns/branched antlers and shaped,
+beveled wooden shields. The near/far horns, antler tines and shield outlines
+follow measured source pixels. A shield bevel initially mistaken for part of a
+horn was corrected. E variants mirror the verified S geometry and winding to
+match the artwork and opposite wall, while original Facing/attachment properties
+remain unchanged. Hidden surfaces and volume are inferred from the single source
+view; these are rounded reconstructions, not recovered upstream 3D meshes.
+
+All four exported source/before/front/rear/side comparisons in
+`.runtime/model-quality/raccoon-trophies-review-v2/00.png` were inspected; this
+supersedes v1 and all direct draft probes. Full native validation passes all
+1,621 bindings, source hashes and registration checks. There are no unresolved
+entries. All other 1,617 OBJ vertex/normal streams match the small-props checkpoint;
+source IDs/properties remain unchanged. Texture memory remains 95.62 MiB with
+four mips. All 72 regressions and undefined-name checks pass. New tests protect
+closed head topology, outward shield surfaces and reflected artwork poses.
+Concave shield backs were explicitly triangulated after native winding checks
+rejected the initial polygon fan. No findings remain in this scoped static review;
+wall placement, pickup and runtime performance still require in-game checks.
+
+Verified phase rollback: `.runtime/model-quality/raccoon-trophies-before-20261116-065453/`
+(1,668 mod files plus seven configuration files verified). The live symlink still
+resolves to the baseline main project; the partial Raccoon pack is not installed.
+The current console contains baseline asset load messages, not runtime evidence
+for these worktree changes. No save or load-list changes occurred.
+
+Approved trophy checkpoint: `96c187e9b718212e8fe41be3ebe2296d80a9b012`.
