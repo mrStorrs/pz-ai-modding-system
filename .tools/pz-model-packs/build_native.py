@@ -19,6 +19,7 @@ from match_semantics import art_hash
 from pianos import make as piano_model
 from mesh_clip import world_geometry_key, partition
 from bags import make as bag_model
+from begonia_furniture import make as begonia_model
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -153,6 +154,12 @@ def build(owner, update=False, output=None):
             "native_source" not in entry for entry in prior["sprites"].values()
         ):
             raise ValueError("Preserve hand-authored source models")
+    version = "0.1.0"
+    descriptor = root / "42.22/mod.info"
+    if descriptor.exists():
+        for line in descriptor.read_text().splitlines():
+            if line.startswith("modversion="):
+                version = line.split("=", 1)[1]
     root.mkdir(exist_ok=True)
     if not (root / ".git").exists():
         subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
@@ -378,7 +385,7 @@ def build(owner, update=False, output=None):
         if art[name][1].getbbox() is None:
             unresolved[name] = "Fully transparent source artwork"
             continue
-        authored = authored_model(
+        authored = begonia_model(
             owner,
             name,
             with_grid(name, props),
@@ -386,6 +393,15 @@ def build(owner, update=False, output=None):
             art[name][1],
             solid_images,
         )
+        if authored is None:
+            authored = authored_model(
+                owner,
+                name,
+                with_grid(name, props),
+                art[name][0],
+                art[name][1],
+                solid_images,
+            )
         if authored is None and source:
             authored = bag_model(
                 owner,
@@ -772,7 +788,7 @@ def build(owner, update=False, output=None):
         }
         (staged / "coverage.json").write_text(json.dumps(metadata, indent=2) + "\n")
         (staged / "42.22/mod.info").write_text(
-            f"name=CJS {display} 3D Models\nid={modid}\ndescription=Viewpoint models using authored {display} furniture geometry.\nposter=poster.png\nauthor=CJ Storrs\nmodversion=0.1.0\nversionMin=42.22.0\nrequire=\\{owner},\\Viewpoint\n"
+            f"name=CJS {display} 3D Models\nid={modid}\ndescription=Viewpoint models using authored {display} furniture geometry.\nposter=poster.png\nauthor=CJ Storrs\nmodversion={version}\nversionMin=42.22.0\nrequire=\\{owner},\\Viewpoint\n"
         )
         if meshes:
             art[next(iter(meshes))][1].save(staged / "42.22/poster.png")

@@ -97,6 +97,12 @@ inspection rather than an assumed index-to-rotation rule.
   triangles, UVs, bounding boxes, dependency paths, and texture memory/budgets.
   `cjsGrapeseed3DModels/tests/` is a local example; inspect current APIs before
   reusing its reflective test harness.
+- Treat coverage and visual quality as separate gates. Before shipping a family,
+  compare its source art, previous model and rebuilt whole assembly from front,
+  rear and side. Preserve color/content variants even when gameplay labels are
+  identical. Never call a coarse depth proxy a finished model because it loads
+  or has no empty-view flags. Use the original three Grapeseed storage models as
+  the local baseline for solid surfaces and individually built details.
 - Inspect rendered previews, including rear and side views for volumetric
   objects. Mod-authored tile-depth boxes often depend on sprite alpha and
   are coarse occlusion proxies, not finished furniture meshes. Exporting them

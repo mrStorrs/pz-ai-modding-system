@@ -123,3 +123,11 @@ Verified mod/config rollback:
 `.runtime/grapeseed-model-expansion/preinstall-20261115-072136/`.
 No save backup or save/world binary changes. Historical source/map review remains
 in MAP_MOD_ROLLOUT.md; these asset-only packs do not alter the map-cell ledger.
+
+## Begonia quality follow-up — 2026-11-15
+
+CJ reported that bulk models fell below the original three-model quality and
+identified the portable TV. A focused 160-variant rebuild is staged in two
+isolated worktrees; live 0.1.0 packs above remain unchanged while the game runs.
+See [BEGONIA_MODEL_QUALITY.md](BEGONIA_MODEL_QUALITY.md) for exact scope,
+source/before/after previews, verification, rollback and pending runtime checks.
