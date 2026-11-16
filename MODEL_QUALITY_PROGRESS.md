@@ -24,7 +24,7 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsPertsPartyTiles3DModels | 0/8 | 0/22 | Queued | Baseline installed | pending |
 | cjsRaccoonCity3DModels | 0/568 | 0/1621 | Queued | Baseline installed | pending |
 | cjsRavenCreek3DModels | 1/1 | 4/4 | Model-complete | Yes | pending |
-| cjsRoccosTiles3DModels | 205/269 | 749/1007 | In progress | Pending update | pending |
+| cjsRoccosTiles3DModels | 226/269 | 787/1007 | In progress | Pending update | pending |
 | cjsWillowbrookBastion3DModels | 0/147 | 0/986 | Queued | Baseline installed | pending |
 
 **2/14 packs model-complete.**

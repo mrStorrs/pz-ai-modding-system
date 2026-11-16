@@ -114,6 +114,8 @@ inspection rather than an assumed index-to-rotation rule.
   Preserve usable composite source geometry; replacing a stacked-desk assembly
   with a generic table loses real parts. Thin disconnected panels can form a
   nonplanar object, so test each connected surface for two-sided rendering.
+  Check that closed-shell edge faces point outward. Consistent triangle winding
+  alone can pass while an entire backrest edge faces inward and disappears.
   Packed art can be uniformly translucent; alpha below 200 is not missing art.
   Source `SpriteGridPos` values are world-oriented: undo `Facing` before choosing
   canonical end panels, arms or headboards. Preview whole assemblies as well as

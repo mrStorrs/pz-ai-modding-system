@@ -1,6 +1,7 @@
 """Physical mouldings, planks and chipped concrete for inspected Rocco props."""
 
 import random
+from PIL import Image, ImageDraw, ImageEnhance
 from model_geometry import Mesh
 from begonia_furniture import material, chamfer, orient
 from authored_models import project_front
@@ -117,29 +118,81 @@ def make(owner, name, props, values, image, solid):
         pale = material(solid, "broken_concrete_pale", (170, 169, 153))
         rust = material(solid, "concrete_rebar", (100, 81, 54))
         rng = random.Random(392)
+        patches = []
+        for py in range(0, image.height - 12, 3):
+            for px in range(0, image.width - 12, 3):
+                patch = image.crop((px, py, px + 12, py + 12))
+                colors = list(patch.getdata())
+                if all(
+                    a > 230 and max(r, g, b) - min(r, g, b) < 45 and min(r, g, b) > 65
+                    for r, g, b, a in colors
+                ):
+                    brightness = [sum(c[:3]) / 3 for c in colors]
+                    mean = sum(brightness) / len(brightness)
+                    if 95 < mean < 175:
+                        patches.append(
+                            (sum((c - mean) ** 2 for c in brightness), patch)
+                        )
+        reference = (
+            min(patches, key=lambda p: abs(p[0] / 144 - 55))[1].resize(
+                (64, 64), Image.Resampling.BICUBIC
+            )
+            if patches
+            else None
+        )
+        for key, rgb in (
+            (stone, (151, 151, 136)),
+            (shade, (123, 124, 110)),
+            (pale, (170, 169, 153)),
+        ):
+            texture = Image.new("RGBA", (96, 96))
+            for y in range(96):
+                for x in range(96):
+                    delta = rng.randrange(-19, 20)
+                    texture.putpixel(
+                        (x, y), tuple(max(0, min(255, c + delta)) for c in rgb) + (255,)
+                    )
+            draw = ImageDraw.Draw(texture)
+            for j in range(35):
+                x, y = rng.randrange(96), rng.randrange(96)
+                draw.ellipse(
+                    (x, y, x + rng.randrange(1, 5), y + rng.randrange(1, 4)),
+                    fill=(113, 114, 103, 255),
+                )
+            solid[key] = texture
+            if reference is not None:
+                solid[key] = ImageEnhance.Brightness(reference).enhance(
+                    1.12 if key == pale else 0.88 if key == shade else 1.0
+                )
         ring = [
-            (-0.31, -0.24),
-            (-0.18, -0.33),
-            (0.24, -0.29),
-            (0.34, -0.12),
-            (0.30, 0.23),
-            (0.10, 0.32),
-            (-0.24, 0.29),
-            (-0.34, 0.06),
+            (-0.27, -0.34),
+            (0.27, -0.34),
+            (0.34, -0.27),
+            (0.34, 0.25),
+            (0.25, 0.34),
+            (-0.27, 0.34),
+            (-0.34, 0.27),
+            (-0.34, -0.27),
         ]
-        heights = [0.59, 0.68, 0.64, 0.70, 0.55, 0.68, 0.60, 0.54]
+        heights = [0.64, 0.65, 0.63, 0.60, 0.34, 0.65, 0.62, 0.64]
+        middle = [
+            (x * 0.97, y * 0.97, 0.32 + rng.uniform(-0.025, 0.025)) for x, y in ring
+        ]
+        inner = [
+            (x * 0.60, y * 0.60, 0.63 + rng.uniform(-0.015, 0.015)) for x, y in ring
+        ]
         m.face([(x, y, 0.02) for x, y in reversed(ring)], shade)
         for i, (x, y) in enumerate(ring):
             j = (i + 1) % len(ring)
             a, b = ring[j]
-            m.face(
-                [(x, y, 0.02), (a, b, 0.02), (a, b, heights[j]), (x, y, heights[i])],
-                stone if i % 3 else shade,
-            )
-            m.face(
-                [(x, y, heights[i]), (a, b, heights[j]), (0, 0, 0.64)],
-                pale if i % 2 else stone,
-            )
+            for points in (
+                [(x, y, 0.02), (a, b, 0.02), middle[j], middle[i]],
+                [middle[i], middle[j], (a, b, heights[j]), (x, y, heights[i])],
+                [(x, y, heights[i]), (a, b, heights[j]), inner[j], inner[i]],
+            ):
+                m.face(points[:3], stone if i % 3 else shade)
+                m.face([points[0], points[2], points[3]], stone if i % 3 else shade)
+            m.face([inner[i], inner[j], (0, 0, 0.64)], pale)
         for i in range(7):
             x, y = rng.uniform(-0.43, 0.43), rng.uniform(-0.40, 0.40)
             if abs(x) < 0.25 and abs(y) < 0.25:
@@ -152,6 +205,24 @@ def make(owner, name, props, values, image, solid):
             (-0.19, 0.15, 0.64),
         ):
             m.ellipsoid(x, y, z, 0.07, 0.05, 0.035, pale, 7, 2)
+        for j, (points, mat, uv) in enumerate(m.faces):
+            a = [points[1][k] - points[0][k] for k in range(3)]
+            b = [points[2][k] - points[0][k] for k in range(3)]
+            normal = (
+                a[1] * b[2] - a[2] * b[1],
+                a[2] * b[0] - a[0] * b[2],
+                a[0] * b[1] - a[1] * b[0],
+            )
+            axis = max(range(3), key=lambda k: abs(normal[k]))
+            axes = (1, 2) if axis == 0 else (0, 2) if axis == 1 else (0, 1)
+            m.faces[j] = (
+                points,
+                mat,
+                [
+                    ((p[axes[0]] + 0.45) / 0.9, (p[axes[1]] + 0.45) / 1.2)
+                    for p in points
+                ],
+            )
         m = project_front(m, name, values, image, solid)
         if index == 9:
             for x, z in ((-0.25, 0.26), (-0.10, 0.40), (0.15, 0.48)):

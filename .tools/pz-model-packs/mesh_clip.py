@@ -17,14 +17,14 @@ def world_geometry_key(data, position):
     return tuple(sorted(triangles))
 
 
-def clip_polygon(vertices, nx, ny, limit):
+def clip_polygon(vertices, nx, ny, limit, nz=0):
     if not vertices:
         return []
     result = []
     previous = vertices[-1]
-    before = nx * previous[0][0] + ny * previous[0][1] - limit
+    before = nx * previous[0][0] + ny * previous[0][1] + nz * previous[0][2] - limit
     for vertex in vertices:
-        current = nx * vertex[0][0] + ny * vertex[0][1] - limit
+        current = nx * vertex[0][0] + ny * vertex[0][1] + nz * vertex[0][2] - limit
         if (before <= 0) != (current <= 0):
             t = before / (before - current)
             result.append(

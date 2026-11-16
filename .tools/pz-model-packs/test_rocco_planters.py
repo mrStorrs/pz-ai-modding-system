@@ -3,11 +3,45 @@
 import unittest
 from PIL import Image, ImageDraw
 from model_geometry import Mesh
-from rocco_planters import make
+from rocco_planters import make, planted_cutout
 from source_foliage import make as foliage
 
 
 class RoccoPlanterTests(unittest.TestCase):
+    def test_potted_canopy_cannot_create_leaf_fragments_below_the_rim(self):
+        image = Image.new("RGBA", (64, 96), (55, 110, 45, 255))
+        mesh = foliage(
+            "pot_rim",
+            [0, 0, 64, 96, 32, 130, 128, 256],
+            image,
+            {},
+            0.4,
+            roots=(),
+            min_leaf_z=0.36,
+        )
+        self.assertTrue(mesh.faces)
+        self.assertGreaterEqual(
+            min(p[2] for ps, mat, uv in mesh.faces for p in ps), 0.36
+        )
+
+    def test_empty_reference_removes_box_but_keeps_cream_flowers(self):
+        values = [0, 0, 20, 20, 30, 140, 128, 256]
+        base = Image.new("RGBA", (20, 20))
+        ImageDraw.Draw(base).rectangle((2, 12, 18, 19), fill=(125, 90, 50, 255))
+        planted = base.copy()
+        ImageDraw.Draw(planted).ellipse((4, 2, 12, 10), fill=(150, 130, 110, 255))
+        cutout = planted_cutout(
+            {"Facing": "S", "SpriteGridPos": "0,0"},
+            values,
+            planted,
+            {"Roccos_Tiles_Plants_01_2": (values, base)},
+        )
+        self.assertEqual(cutout.getpixel((5, 16))[3], 0)
+        self.assertEqual(cutout.getpixel((8, 6)), (150, 130, 110, 255))
+        images = {}
+        mesh = foliage("cream_flowers", values, cutout, images, 0.8, pre_masked=True)
+        self.assertTrue(mesh.faces)
+
     def test_source_leaves_anchor_to_the_actual_wall_box_axis(self):
         image = Image.new("RGBA", (80, 80), (55, 110, 45, 255))
         images = {}

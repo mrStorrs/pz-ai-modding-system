@@ -6,6 +6,7 @@ import random
 from collections import deque
 from PIL import Image
 from model_geometry import Mesh
+from mesh_clip import clip_polygon, clean_polygon
 
 
 def leaf_patches(mask, occupied, limit=96, spacing=8):
@@ -135,6 +136,9 @@ def make(
     trailing=False,
     plant_axis=None,
     plant_plane=0,
+    depth_spread=0.12,
+    pre_masked=False,
+    min_leaf_z=None,
 ):
     _, _, w, h, ox, oy, ow, oh = values
     scale = 1 if (ow, oh) == (64, 128) else 2
@@ -145,7 +149,9 @@ def make(
         z = (oh - 16 * scale - oy - y) / (39.191833 * scale)
         for x in range(w):
             r, g, b, a = image.getpixel((x, y))
-            green = g > r * 0.98 and g > b * 1.08 and g > 35
+            green = (g > r * 1.08 and g > b * 1.12 and g > 35) or (
+                g > r * 0.98 and g - b > 28 and g > 70
+            )
             colorful = (
                 b > g * 1.12
                 and b > 75
@@ -160,7 +166,8 @@ def make(
                 a > 100
                 and z > -0.02
                 and (
-                    green
+                    pre_masked
+                    or green
                     or flowers
                     and z > base_z + 0.08
                     and (colorful or pale and white_flowers)
@@ -187,7 +194,7 @@ def make(
         centerpy = sum(y for x, y in pixels) / len(pixels)
         angle = math.pi / 4 + rng.uniform(-0.12, 0.12)
         nx, ny = math.cos(angle), math.sin(angle)
-        depth = depth_center + rng.uniform(-0.12, 0.12)
+        depth = depth_center + rng.uniform(-depth_spread, depth_spread)
         apparent = (oh - 16 * scale - oy - centerpy) / (39.191833 * scale)
         if not trailing:
             depth = max(depth, min(0.42, (base_z + 0.03 - apparent) / 0.8164966))
@@ -210,6 +217,14 @@ def make(
 
         points = [point(x, y) for x, y in pixels]
         uv = [((x - bx) / bw, (y - by) / bh) for x, y in pixels]
+        if min_leaf_z is not None:
+            clipped = clean_polygon(
+                clip_polygon(list(zip(points, uv)), 0, 0, -min_leaf_z, -1)
+            )
+            if len(clipped) < 3:
+                continue
+            points = [p for p, u in clipped]
+            uv = [u for p, u in clipped]
         a = [points[1][i] - points[0][i] for i in range(3)]
         b = [points[2][i] - points[0][i] for i in range(3)]
         if (a[1] * b[2] - a[2] * b[1]) * nx + (a[2] * b[0] - a[0] * b[2]) * ny < 0:

@@ -15,6 +15,7 @@ def main(
     all_models=False,
     prefix="Begonia detailed ",
     sheet_prefixes=(),
+    every_facing=False,
 ):
     coverage = json.loads((after / "coverage.json").read_text())
     groups = {}
@@ -48,7 +49,7 @@ def main(
             item[0],
         ),
     ):
-        chosen.setdefault(key[:-1], names)
+        chosen.setdefault(key if every_facing else key[:-1], names)
     report = json.loads(
         (
             Path(__file__).resolve().parents[2] / ".runtime/model-map-audit/audit.json"
@@ -131,5 +132,14 @@ if __name__ == "__main__":
     )
     parser.add_argument("--prefix", default="Begonia detailed ")
     parser.add_argument("--sheet-prefix", action="append", default=[])
+    parser.add_argument("--every-facing", action="store_true")
     args = parser.parse_args()
-    main(args.before, args.after, args.output, args.all, args.prefix, args.sheet_prefix)
+    main(
+        args.before,
+        args.after,
+        args.output,
+        args.all,
+        args.prefix,
+        args.sheet_prefix,
+        args.every_facing,
+    )

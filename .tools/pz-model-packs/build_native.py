@@ -1,6 +1,7 @@
 """Create an unlinked model project from audited native source geometry."""
 
 from pathlib import Path
+from functools import partial
 import argparse, collections, hashlib, json, math, re, shutil, subprocess, tempfile
 from validate_pack import validate
 from model_geometry import Atlas, Mesh
@@ -28,6 +29,8 @@ from rocco_planters import make as rocco_planter_model
 from rocco_windowboxes import make as rocco_windowbox_model
 from rocco_fixtures import make as rocco_fixture_model
 from rocco_displays import make as rocco_display_model
+from rocco_special_props import make as rocco_special_model
+from rocco_special_planters import make as rocco_special_planter_model
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -399,13 +402,20 @@ def build(owner, update=False, output=None):
             rocco_cabinet_model,
             rocco_crate_model,
             rocco_bathroom_model,
-            rocco_planter_model,
+            partial(rocco_planter_model, source_art=art),
             rocco_windowbox_model,
             rocco_fixture_model,
             rocco_display_model,
+            rocco_special_model,
+            rocco_special_planter_model,
         ):
             authored = reference_model(
-                owner, name, with_grid(name, props), art[name][0], art[name][1], solid_images
+                owner,
+                name,
+                with_grid(name, props),
+                art[name][0],
+                art[name][1],
+                solid_images,
             )
             if authored is not None:
                 break

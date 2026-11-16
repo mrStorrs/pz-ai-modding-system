@@ -15341,7 +15341,7 @@
     },
     "cjsRoccosTiles3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRoccosTiles3DModels",
-      "review_commit": "0a7c8ed0a3ec6366db5406a62a1369cce4d4c0fd",
+      "review_commit": "066cff4db3d89cb635412c613ec36c742901f54e",
       "installed_commit": "8a54519c2a44aa6680b4c417b43b7e061e446046",
       "runtime": "pending",
       "families": {
@@ -15766,16 +15766,22 @@
           "sprites": [
             "Roccos_Tiles_Construction_01_8"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "68a701344fc5": {
           "label": "Roccos_Tiles_Construction_01 / Rebar Large / Concrete Chunks",
           "sprites": [
             "Roccos_Tiles_Construction_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "37e46bcec965": {
           "label": "Roccos_Tiles_Construction_01 / Timber / Construction",
@@ -18107,8 +18113,11 @@
           "sprites": [
             "Roccos_Tiles_Props_02_26"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "0d9858b8b945": {
           "label": "Roccos_Tiles_Props_02 / Barrier / School Bench",
@@ -18116,8 +18125,11 @@
             "Roccos_Tiles_Props_02_30",
             "Roccos_Tiles_Props_02_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "8287e019fd59": {
           "label": "Roccos_Tiles_Props_02 / Blue / Homeless Dumpster",
@@ -18127,8 +18139,11 @@
             "Roccos_Tiles_Props_02_8",
             "Roccos_Tiles_Props_02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "38ca4130befe": {
           "label": "Roccos_Tiles_Props_02 / Broken / Shoes Shelves",
@@ -18136,8 +18151,11 @@
             "Roccos_Tiles_Props_02_28",
             "Roccos_Tiles_Props_02_29"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "fb5b79fbe653": {
           "label": "Roccos_Tiles_Props_02 / Broken Brown / Singgle Sofa",
@@ -18145,16 +18163,22 @@
             "Roccos_Tiles_Props_02_22",
             "Roccos_Tiles_Props_02_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "94051cf7a07b": {
           "label": "Roccos_Tiles_Props_02 / Broken Imekagi / HK533p",
           "sprites": [
             "Roccos_Tiles_Props_02_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "638c605eb4a8": {
           "label": "Roccos_Tiles_Props_02 / Broken Oakwood / Book Shelves",
@@ -18162,8 +18186,11 @@
             "Roccos_Tiles_Props_02_20",
             "Roccos_Tiles_Props_02_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "6ca3ee683ba9": {
           "label": "Roccos_Tiles_Props_02 / C4 / Mail Box",
@@ -18173,8 +18200,11 @@
             "Roccos_Tiles_Props_02_6",
             "Roccos_Tiles_Props_02_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "24450f8df476": {
           "label": "Roccos_Tiles_Props_02 / Cozy White / Singgle Sofa",
@@ -18182,16 +18212,22 @@
             "Roccos_Tiles_Props_02_24",
             "Roccos_Tiles_Props_02_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "75758af61081": {
           "label": "Roccos_Tiles_Props_02 / Green / Spiked Barrel",
           "sprites": [
             "Roccos_Tiles_Props_02_18"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "8304c63630ad": {
           "label": "Roccos_Tiles_Props_02 / Green Unknow / Oven",
@@ -18199,16 +18235,22 @@
             "Roccos_Tiles_Props_02_0",
             "Roccos_Tiles_Props_02_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "990ad4aea4aa": {
           "label": "Roccos_Tiles_Props_02 / Metal / Spiked Barrel",
           "sprites": [
             "Roccos_Tiles_Props_02_17"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "f0007dd64c59": {
           "label": "Roccos_Tiles_Props_02 / Orange / Homeless Dumpster",
@@ -18218,16 +18260,22 @@
             "Roccos_Tiles_Props_02_14",
             "Roccos_Tiles_Props_02_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "0efba5c7ff5a": {
           "label": "Roccos_Tiles_Props_02 / Orange / Spiked Barrel",
           "sprites": [
             "Roccos_Tiles_Props_02_16"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "1ba11a0e65a2": {
           "label": "Roccos_Tiles_Props_02 / Rat / Dead Body",
@@ -18235,24 +18283,34 @@
             "Roccos_Tiles_Props_02_2",
             "Roccos_Tiles_Props_02_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "5c58c55b4afb": {
           "label": "Roccos_Tiles_Props_02 / Stack / Dark Round Table",
           "sprites": [
             "Roccos_Tiles_Props_02_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json",
+            ".runtime/model-quality/rocco-table-native-proof.png"
+          ]
         },
         "a3064abe5e5d": {
           "label": "Roccos_Tiles_Props_02 / Stack / Oak Round Table",
           "sprites": [
             "Roccos_Tiles_Props_02_34"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "3d89d72b9226": {
           "label": "Roccos_Tiles_Props_02 / Stack / School Bench",
@@ -18260,16 +18318,22 @@
             "Roccos_Tiles_Props_02_32",
             "Roccos_Tiles_Props_02_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "5d14a3d9e7eb": {
           "label": "Roccos_Tiles_Props_02 / Yellow / Spiked Barrel",
           "sprites": [
             "Roccos_Tiles_Props_02_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md",
+            ".runtime/model-quality/rocco-remaining-review-v4/comparisons.json"
+          ]
         },
         "c2ddd9552627": {
           "label": "Roccos_Tiles_Rug_01 / Blue Diamond Pattern / Mat Rug",
