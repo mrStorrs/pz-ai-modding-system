@@ -9,6 +9,34 @@ from model_geometry import Mesh
 from mesh_clip import clip_polygon, clean_polygon
 
 
+def subtract_container(values, image, reference):
+    base_values, base_image = reference
+    canvas = Image.new("RGBA", tuple(values[-2:]))
+    canvas.alpha_composite(base_image, (base_values[4], base_values[5]))
+    cutout = image.copy()
+    for y in range(image.height):
+        for x in range(image.width):
+            color = image.getpixel((x, y))
+            base = canvas.getpixel((x + values[4], y + values[5]))
+            r, g, b, a = color
+            plant_color = (
+                g > r * 1.03
+                and g > b * 1.08
+                or b > g * 1.08
+                or min(r, g, b) > 95
+                and max(r, g, b) - min(r, g, b) < 65
+                or r > g * 1.5
+                and b > g * 0.7
+                or r > 180
+                and g > 130
+            )
+            if color[3] <= 100 or max(abs(a - b) for a, b in zip(color, base)) <= 15:
+                cutout.putpixel((x, y), (0, 0, 0, 0))
+            elif base[3] > 100 and not plant_color:
+                cutout.putpixel((x, y), (0, 0, 0, 0))
+    return cutout
+
+
 def leaf_patches(mask, occupied, limit=96, spacing=8):
     w, h = mask.size
     inside = set(occupied)
@@ -139,6 +167,7 @@ def make(
     depth_spread=0.12,
     pre_masked=False,
     min_leaf_z=None,
+    axis_spread=0.06,
 ):
     _, _, w, h, ox, oy, ow, oh = values
     scale = 1 if (ow, oh) == (64, 128) else 2
@@ -201,10 +230,10 @@ def make(
         a = ((ox + centerpx) - ow / 2) / (32 * scale)
         centerx, centery = a / 2 + depth, -a / 2 + depth
         if plant_axis == "y":
-            centery = plant_plane + rng.uniform(-0.06, 0.06)
+            centery = plant_plane + rng.uniform(-axis_spread, axis_spread)
             centerx = a + centery
         elif plant_axis == "x":
-            centerx = plant_plane + rng.uniform(-0.06, 0.06)
+            centerx = plant_plane + rng.uniform(-axis_spread, axis_spread)
             centery = centerx - a
         plane = nx * centerx + ny * centery
 
@@ -250,6 +279,7 @@ def make(
         if not canopy:
             continue
         height = max(base_z + 0.08, max(p[2] for p in canopy) * 0.70)
+        height = min(height, max(base_z + 0.02, max(p[2] for p in canopy) - 0.02))
         m.segment((rootx, rooty, base_z), (rootx, rooty, height), 0.007, stem, 6)
         for x, y, z in canopy:
             start = (rootx, rooty, max(base_z + 0.02, min(height, z - 0.10)))

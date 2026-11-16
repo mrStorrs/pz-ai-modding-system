@@ -6,8 +6,10 @@ from PIL import Image, ImageDraw
 from model_geometry import Mesh
 from begonia_furniture import material, orient
 from rocco_bathroom import connect, superellipse
-from source_foliage import make as foliage
+from source_foliage import make as foliage, subtract_container
 from authored_models import project_front
+from rocco_planter_clutter import make as discarded_contents
+from rocco_leaf_plants import make as leaf_plant
 
 
 def wood_texture(images, key):
@@ -67,7 +69,7 @@ def pot(body, radius, height, style="wood", rim=None):
     inner = [(x * 0.86, y * 0.86, z) for x, y, z in rings[-1]]
     floor = [(x, y, z - 0.045) for x, y, z in inner]
     connect(m, rings[-1], inner, rim)
-    connect(m, floor, inner, body, False)
+    connect(m, floor, inner, rim, False)
     m.face(floor, "soil")
     if style == "wood":
         for z, r in ((0.05, r0 * 1.05), (height - 0.035, rt)):
@@ -250,23 +252,51 @@ def metal_cover(mesh):
 
 
 def garden_glaze(images, key, base, ink, net=False):
-    image = Image.new("RGBA", (128, 64), base + (255,))
+    image = Image.new("RGBA", (256, 64), base + (255,))
     draw = ImageDraw.Draw(image)
     if net:
-        for x in range(-64, 192, 16):
+        for x in range(-64, 320, 16):
             draw.line([(x, 0), (x + 64, 64)], fill=ink + (255,), width=2)
             draw.line([(x, 0), (x - 64, 64)], fill=ink + (255,), width=2)
     else:
-        for y in (14, 34, 52):
-            draw.line(
-                [(x, y + (5 if x // 8 % 2 else 0)) for x in range(0, 129, 8)],
-                fill=ink + (255,),
-                width=2,
-            )
-            for x in range(4, 128, 16):
-                draw.ellipse((x - 1, y + 8, x + 1, y + 10), fill=ink + (255,))
+        for row, y in enumerate((10, 32, 54)):
+            for x in range(-12 + 12 * (row % 2), 270, 24):
+                draw.line(
+                    [(x - 10, y), (x, y - 9), (x + 10, y), (x, y + 9), (x - 10, y)],
+                    fill=ink + (255,),
+                    width=1,
+                )
+                for dx, dy in ((-3, 0), (3, 0), (0, -3), (0, 3)):
+                    draw.ellipse(
+                        (x + dx - 2, y + dy - 2, x + dx + 2, y + dy + 2),
+                        outline=ink + (255,),
+                        width=1,
+                    )
     images[key] = image
     return key
+
+
+def project_pot(mesh, name, values, image, images):
+    exterior = Mesh()
+    remaining = []
+    for face in mesh.faces:
+        ps, mat, uv = face
+        a = [ps[1][k] - ps[0][k] for k in range(3)]
+        b = [ps[2][k] - ps[0][k] for k in range(3)]
+        nx, ny, nz = (
+            a[1] * b[2] - a[2] * b[1],
+            a[2] * b[0] - a[0] * b[2],
+            a[0] * b[1] - a[1] * b[0],
+        )
+        cx, cy = sum(p[0] for p in ps) / len(ps), sum(p[1] for p in ps) / len(ps)
+        if nx * cx + ny * cy > 1e-7 and abs(nz) < math.hypot(nx, ny):
+            exterior.faces.append(face)
+        else:
+            remaining.append(face)
+    images[name] = image
+    project_front(exterior, name, values, image)
+    mesh.faces = remaining + exterior.faces
+    return mesh
 
 
 def trough(mesh, props, metal=False):
@@ -358,17 +388,7 @@ def planted_cutout(props, values, image, source_art):
     reference = (source_art or {}).get("Roccos_Tiles_Plants_01_" + str(index))
     if reference is None:
         return None
-    base_values, base_image = reference
-    canvas = Image.new("RGBA", tuple(values[-2:]))
-    canvas.alpha_composite(base_image, (base_values[4], base_values[5]))
-    cutout = image.copy()
-    for y in range(image.height):
-        for x in range(image.width):
-            color = image.getpixel((x, y))
-            base = canvas.getpixel((x + values[4], y + values[5]))
-            if color[3] <= 100 or max(abs(a - b) for a, b in zip(color, base)) <= 15:
-                cutout.putpixel((x, y), (0, 0, 0, 0))
-    return cutout
+    return subtract_container(values, image, reference)
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -386,6 +406,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     terra = material(images, "planter_terracotta", (121, 66, 39))
     ceramic = material(images, "planter_white", (190, 191, 176))
     dark = material(images, "planter_liner", (42, 68, 43))
+    if custom == "Tainted Water" and group != "Metal Planter":
+        dark = material(images, "planter_garbage_liner", (67, 78, 83))
     wood_texture(images, wood)
     if "_Plants_01_" in name:
         metal = group == "Metal Planter"
@@ -432,16 +454,12 @@ def make(owner, name, props, values, image, images, source_art=None):
             return trough(m, props), "Rocco reference empty " + (
                 "metal tub" if metal else "wood planter"
             )
-        if custom in ("Water Container", "Tainted Water") and not metal:
-            water = material(
-                images,
-                "planter_dirty_water" if custom == "Tainted Water" else "planter_water",
-                (116, 110, 76) if custom == "Tainted Water" else (130, 155, 150),
-            )
+        if custom == "Tainted Water" and not metal:
+            discarded_contents(m, images, custom)
+            return trough(m, props), "Rocco reference tarp-lined rubbish box"
+        if custom == "Water Container" and not metal:
+            water = material(images, "planter_water", (130, 155, 150))
             m.box(-0.37, 0.37, -0.37, 0.37, 0.68, 0.686, water)
-            if custom == "Tainted Water":
-                for x, y in ((-0.16, -0.12), (0.18, 0.08), (0, 0.20)):
-                    m.ellipsoid(x, y, 0.70, 0.07, 0.045, 0.025, "paper", 8, 3)
             return trough(m, props), "Rocco reference lined water container"
         if custom == "Straw" or metal and custom == "Coffin":
             rng = random.Random(71)
@@ -496,6 +514,8 @@ def make(owner, name, props, values, image, images, source_art=None):
             )
         if not metal and custom.lower() in ("hedge", "green bush", "kale"):
             planted_volume(m, custom, image, images)
+        if custom == "Trash":
+            discarded_contents(m, images, custom)
         flower = any(
             word in custom.lower()
             for word in (
@@ -532,20 +552,29 @@ def make(owner, name, props, values, image, images, source_art=None):
                 )
             )
             return world, "Rocco reference solid trimmed hedge"
-        world.add(
-            foliage(
-                name,
-                values,
-                leaf_image,
-                images,
-                base,
-                roots=() if metal and custom == "Tainted Water" else ((0, 0),),
-                flowers=flower,
-                dry="dying" in custom.lower() or custom == "weed",
-                plant_axis="y" if props.get("Facing") in ("S", "N") else "x",
-                pre_masked=cutout is not None,
-            )
+        leaves = foliage(
+            name,
+            values,
+            leaf_image,
+            images,
+            base,
+            roots=() if metal and custom == "Tainted Water" else ((0, 0),),
+            flowers=flower,
+            dry="dying" in custom.lower() or custom == "weed",
+            plant_axis="y" if props.get("Facing") in ("S", "N") else "x",
+            pre_masked=cutout is not None,
+            min_leaf_z=base - 0.04 if not metal and custom != "Trash" else None,
+            axis_spread=0.18 if not metal else 0.06,
         )
+        if not metal and "flowerbed" in custom.lower():
+            for offset in (-0.13, 0.13):
+                world.add(
+                    leaves.transformed(dy=offset)
+                    if props.get("Facing") in ("S", "N")
+                    else leaves.transformed(dx=offset)
+                )
+        else:
+            world.add(leaves)
         if custom == "Trash":
             for x, y in ((-0.2, 0.12), (0.17, -0.12)):
                 world.frustum(x, y, 0.78, 0.035, 0.035, 0.08, "metal", 10)
@@ -609,9 +638,11 @@ def make(owner, name, props, values, image, images, source_art=None):
         m = pot(
             glaze, r, h, "ceramic", material(images, "garden_rim_" + str(index), rgb)
         )
+        m = project_pot(m, name, values, image, images)
         return m, "Rocco reference decorated empty garden pot " + str(index)
     if 9 <= index <= 38:
         body, h, r, style = wood, 0.28, 0.16, "wood"
+        rim = None
         if index in (20, 26, 29, 31):
             body, h, r, style = (
                 material(images, "planter_charcoal", (83, 88, 75)),
@@ -629,7 +660,7 @@ def make(owner, name, props, values, image, images, source_art=None):
                 "ceramic",
             )
         if index == 25:
-            h, r = 0.38, 0.13
+            h, r = 0.30, 0.13
         if index in (23, 25):
             style = "plainwood"
         if index in (32, 34, 35, 36, 37):
@@ -645,6 +676,7 @@ def make(owner, name, props, values, image, images, source_art=None):
                 )
             )
             body = garden_glaze(images, name + "_glaze", *colors, net=index == 30)
+            rim = material(images, name + "_plain_glaze", colors[0])
             style = "ceramic"
             h = 0.30 if index == 30 else 0.38
             r = 0.24 if index == 30 else 0.20
@@ -652,7 +684,9 @@ def make(owner, name, props, values, image, images, source_art=None):
             m, _ = make(owner, "Roccos_Tiles_Plants_02_2", {}, values, image, images)
             h = 0.41
         else:
-            m = pot(body, r, h, style)
+            m = pot(body, r, h, style, rim)
+        if index in (30, 33, 38):
+            m = project_pot(m, name, values, image, images)
         if style == "metal":
             for sign in (-1, 1):
                 m.segment(
@@ -676,7 +710,9 @@ def make(owner, name, props, values, image, images, source_art=None):
                     steel,
                     6,
                 )
-        if index in (36, 37):
+        if index in (24, 32, 34, 35):
+            m.add(leaf_plant(index, h, images))
+        elif index in (36, 37):
             cap = material(
                 images,
                 "mushroom_brown" if index == 36 else "mushroom_ivory",

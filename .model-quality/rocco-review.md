@@ -1,7 +1,7 @@
 # Rocco reference review — in progress
 
 2026-11-16. **226/269 semantic families, 787/1,007 sprite variants reviewed.**
-Staged asset commit: `066cff4db3d89cb635412c613ec36c742901f54e`.
+Approved asset checkpoint: `066cff4db3d89cb635412c613ec36c742901f54e`.
 The earlier approved furniture checkpoint was `0a7c8ed`.
 Installed commit remains `8a54519c2a44aa6680b4c417b43b7e061e446046`.
 This checkpoint is not the completed pack and has not been installed.
@@ -84,3 +84,5 @@ trellises and straw are refined. The current 220 plant variants still need the
 final source/every-facing/whole-assembly visual gate. No live install occurred.
 Latest verified rollback: `.runtime/model-quality/rocco-special-before-20261116-100020/`
 (1,042 files, copied from `0a7c8ed`).
+
+Latest unapproved botany draft: `a3b770180a18532db9ce06551627cf146c3342eb`; see [botany review](rocco-botany-review.md).

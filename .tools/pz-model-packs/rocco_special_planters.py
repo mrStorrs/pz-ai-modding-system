@@ -7,6 +7,7 @@ from begonia_furniture import material, orient, handle
 from rocco_bathroom import connect
 from rocco_special_props import hollow_drum, tilt
 from source_foliage import make as foliage
+from authored_models import project_front
 
 
 def ring(radius, z, count=20):
@@ -68,6 +69,15 @@ def make(owner, name, props, values, image, images):
                 8,
             )
         m.torus(0, 0, 0.14, 0.18, 0.008, steel, 16, 4)
+        for sign in (-1, 1):
+            for y in (-0.06, 0.06):
+                m.segment(
+                    (sign * 0.25, y, 0.54), (sign * 0.33, y, 0.57), 0.009, steel, 6
+                )
+            m.segment(
+                (sign * 0.33, -0.06, 0.57), (sign * 0.33, 0.06, 0.57), 0.009, steel, 6
+            )
+        m = project_front(m, name, values, image)
         herb = material(images, "grill_herb_stems", (96, 107, 49))
         rng = random.Random(39)
         for j in range(110):
@@ -144,6 +154,8 @@ def make(owner, name, props, values, image, images):
                     or r > 160
                     and g > 120
                     and b < 100
+                    or min(r, g, b) > 130
+                    and max(r, g, b) - min(r, g, b) < 45
                 )
                 if not keep:
                     cutout.putpixel((x, y), (0, 0, 0, 0))
@@ -158,6 +170,8 @@ def make(owner, name, props, values, image, images):
                 plant_axis="y" if props.get("Facing") in ("S", "N") else "x",
                 plant_plane=-0.15,
                 white_flowers=False,
+                pre_masked=True,
+                min_leaf_z=0.35,
             )
         )
         return m, "Rocco reference open military flower chest"

@@ -253,14 +253,19 @@ def build(owner, update=False, output=None):
         if v is None
     }
     art = {}
+    art_needed = set(needed)
+    if owner == "Roccos_Tiles":
+        art_needed.update(
+            "Roccos_Tiles_Plants_03_" + str(i) for i in (0, 1, 4, 5, 8, 9, 12, 13)
+        )
     sources = []
     for path in roots[owner]:
         media = Path(path) / "media"
         for stem in dict.fromkeys(report["active_mods"][owner]["meta"].get("pack", [])):
             pack = media / "texturepacks" / (stem + ".pack")
             if pack.exists():
-                entries = texturepack(pack, needed)
-                art.update({n: entries[n] for n in needed if n in entries})
+                entries = texturepack(pack, art_needed)
+                art.update({n: entries[n] for n in art_needed if n in entries})
                 sources.append(
                     {
                         "path": str(pack),
@@ -403,7 +408,7 @@ def build(owner, update=False, output=None):
             rocco_crate_model,
             rocco_bathroom_model,
             partial(rocco_planter_model, source_art=art),
-            rocco_windowbox_model,
+            partial(rocco_windowbox_model, source_art=art),
             rocco_fixture_model,
             rocco_display_model,
             rocco_special_model,
