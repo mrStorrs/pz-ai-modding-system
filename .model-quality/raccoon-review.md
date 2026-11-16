@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **40/568 families and 140/1,621 variants reviewed.**
+2026-11-16. **41/568 families and 142/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-528 families and 1,481 variants are unreviewed. In-game checks remain pending.
+527 families and 1,479 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 309,702 triangles, maximum 3,700, seventeen atlas pages, 100,270,080 RGBA
+budget: 317,910 triangles, maximum 4,164, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 108 offline regressions and
+These are static counts, not measured frame times. All 113 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -56,7 +56,7 @@ Verified phase rollback: `.runtime/model-quality/raccoon-before-20261116-132238/
 closure, test-object injection, save mutation or automatic save backup occurred.
 The live project remains at baseline 23726e0; this worktree is not installed.
 
-All 12 kitchen families (40 variants) are now approved. All three TV families (ten variants) are approved. Two timber-support families (eight variants) are approved. Both covered-body families (eight variants) are approved. Next: the remaining ten shisan_furnace families (34 variants): cooking equipment and preparation carts.
+All 12 kitchen families (40 variants) are now approved. All three TV families (ten variants) are approved. Two timber-support families (eight variants) are approved. Both covered-body families (eight variants) are approved. The coffee cart (two variants) is approved. Next: nine shisan_furnace families (32 variants), starting with the grinder preparation table.
 Keep all unreviewed families explicit in the shared progress ledger.
 
 Approved bathroom checkpoint: `de2b26300b5cabd9221feb1494918dec775c63cc`.
@@ -423,3 +423,34 @@ Rollback: `.runtime/model-quality/raccoon-covered-bodies-before-20261116-095319/
 source-map, loot, gameplay, Lua, load-list, running-game or save changes occurred.
 
 Approved covered-body checkpoint: `e9c369cb60196b624f670700e72802d395fcf5c5`.
+
+
+Coffee-cart checkpoint: both variants of one family are approved. The cart has
+four red casters, round posts, an actual wire shelf, an open blue dish tub,
+source-finished steel cabinet panels and an open canister bay. The brewer has
+three carafes with hollow glass bodies, separate coffee volumes, open handles,
+lids, spouts and warming positions. Other parts include two upper blue/red tins,
+one lower tin, an open filled pail with its wire handle, white cup stacks and
+loose cups, a warmer and the hanging power lead. Label and steel samples come
+from the source art; unseen construction and occluded stack details are inferred.
+An overly tall housing and solid side-panel draft were corrected before export.
+The E footprint uses a measured render-only origin correction; source properties
+remain unchanged.
+
+Both source/before/exported front/rear/side comparisons in
+`.runtime/model-quality/raccoon-coffee-cart-review-v1/00.png` were inspected.
+Native loading passes all 1,621 bindings with zero unresolved, 317,910 triangles
+total, maximum 4,164 and unchanged 17-page/95.62 MiB four-mip texture budget. Both
+cart models use 4,164 triangles. All other 1,619 OBJ vertex/normal streams match
+e9c369c; all source IDs/properties match. All 113 regressions and undefined-name
+checks pass. New probes protect cup cavities, open carafe handles, the tub floor
+below its rim, the open canister bay/lower storage and grounded caster poses.
+Glass uses standard PNG alpha; CPU previews do not establish actual game
+transparency. Static review has no remaining findings. In-game placement/pickup,
+container access, glass appearance and measured frame times remain pending.
+
+Rollback: `.runtime/model-quality/raccoon-prep-carts-before-20261116-101642/`
+(1,668 mod files plus seven configs SHA-verified). Live remains at 23726e0. No
+source-map, gameplay, Lua, load-list, running-game or save changes occurred.
+
+Approved coffee-cart checkpoint: `dafb27dd90c369853f1399e9a29321277c43b321`.

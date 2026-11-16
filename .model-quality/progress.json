@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "e9c369cb60196b624f670700e72802d395fcf5c5",
+      "review_commit": "dafb27dd90c369853f1399e9a29321277c43b321",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10455,8 +10455,11 @@
             "shisan_furnace_13",
             "shisan_furnace_14"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-coffee-cart-review-v1/00.png"
+          ]
         },
         "41713f243b34": {
           "label": "shisan_furnace / Corpse / Body bag",
