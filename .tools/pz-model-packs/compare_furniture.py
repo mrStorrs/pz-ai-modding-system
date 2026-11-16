@@ -8,13 +8,20 @@ from preview_assembly import assemble
 from render_preview import render
 
 
-def main(before, after, output, all_models=False):
+def main(
+    before,
+    after,
+    output,
+    all_models=False,
+    prefix="Begonia detailed ",
+    sheet_prefixes=(),
+):
     coverage = json.loads((after / "coverage.json").read_text())
     groups = {}
     for name, entry in coverage["sprites"].items():
-        if not all_models and not entry.get("authored_shape", "").startswith(
-            "Begonia detailed "
-        ):
+        if sheet_prefixes and not name.startswith(tuple(sheet_prefixes)):
+            continue
+        if not all_models and not entry.get("authored_shape", "").startswith(prefix):
             continue
         p = entry["properties"]
         key = (
@@ -103,6 +110,12 @@ def main(before, after, output, all_models=False):
                 fill="white",
             )
         sheet.save(output / f"{start//5:02d}.png")
+    (output / "comparisons.json").write_text(
+        json.dumps(
+            [{"label": list(key), "sprites": names} for key, names in entries], indent=2
+        )
+        + "\n"
+    )
     print(len(entries), "family comparisons:", output)
 
 
@@ -116,5 +129,7 @@ if __name__ == "__main__":
         action="store_true",
         help="Compare every family, including models awaiting quality review",
     )
+    parser.add_argument("--prefix", default="Begonia detailed ")
+    parser.add_argument("--sheet-prefix", action="append", default=[])
     args = parser.parse_args()
-    main(args.before, args.after, args.output, args.all)
+    main(args.before, args.after, args.output, args.all, args.prefix, args.sheet_prefix)

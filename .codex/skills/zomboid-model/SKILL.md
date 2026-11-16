@@ -38,6 +38,9 @@ wall flags, `SpriteGridPos`, `Surface`, and dimensions. Match sprites to packed
 textures, including trim offsets and original image size. Produce contact sheets
 and inspect them before designing geometry. Missing pixels are a source-data
 issue; do not invent substitute art without reporting it.
+Measure the visible alpha silhouette, not just the packed rectangle: source
+sprites can contain large transparent margins. Check source pixels for each
+color variant; upstream color labels can disagree with the actual artwork.
 
 Record every requested sprite as modeled, already supported, or explicitly
 unresolved. Do not claim complete coverage from family counts alone. Separate

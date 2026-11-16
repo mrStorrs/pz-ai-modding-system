@@ -15341,7 +15341,7 @@
     },
     "cjsRoccosTiles3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRoccosTiles3DModels",
-      "review_commit": "8a54519c2a44aa6680b4c417b43b7e061e446046",
+      "review_commit": "0a7c8ed0a3ec6366db5406a62a1369cce4d4c0fd",
       "installed_commit": "8a54519c2a44aa6680b4c417b43b7e061e446046",
       "runtime": "pending",
       "families": {
@@ -15541,8 +15541,10 @@
             "Roccos_Tiles_Bathroom_2",
             "Roccos_Tiles_Bathroom_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "1aa4b6bf463f": {
           "label": "Roccos_Tiles_Bathroom / White / Squat Toilet",
@@ -15552,8 +15554,10 @@
             "Roccos_Tiles_Bathroom_6",
             "Roccos_Tiles_Bathroom_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "796b3033c0f0": {
           "label": "Roccos_Tiles_Case_01 / Black / Blue",
@@ -15719,8 +15723,10 @@
             "Roccos_Tiles_Case_02_24",
             "Roccos_Tiles_Case_02_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "dcd035d0e2a4": {
           "label": "Roccos_Tiles_Case_02 / Old Wooden / Crate",
@@ -15728,8 +15734,10 @@
             "Roccos_Tiles_Case_02_8",
             "Roccos_Tiles_Case_02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "f88803c2c293": {
           "label": "Roccos_Tiles_Case_02 / Raw / Shoe Box",
@@ -15737,8 +15745,10 @@
             "Roccos_Tiles_Case_02_2",
             "Roccos_Tiles_Case_02_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "ba923ad9c1f2": {
           "label": "Roccos_Tiles_Case_02 / White / Shoe Box",
@@ -15746,8 +15756,10 @@
             "Roccos_Tiles_Case_02_0",
             "Roccos_Tiles_Case_02_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "ffc9a4ac2908": {
           "label": "Roccos_Tiles_Construction_01 / Large / Concrete Chunks",
@@ -15771,16 +15783,20 @@
             "Roccos_Tiles_Construction_01_6",
             "Roccos_Tiles_Construction_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "8708a8b6e37f": {
           "label": "Roccos_Tiles_Construction_01 / Wooden / Cable Reel",
           "sprites": [
             "Roccos_Tiles_Construction_01_10"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "f603c0a16ebe": {
           "label": "Roccos_Tiles_Construction_01 / Wooden Door / Construction",
@@ -15788,8 +15804,10 @@
             "Roccos_Tiles_Construction_01_4",
             "Roccos_Tiles_Construction_01_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "996a2ec87142": {
           "label": "Roccos_Tiles_Construction_01 / Wooden Plank / Construction",
@@ -15797,8 +15815,10 @@
             "Roccos_Tiles_Construction_01_0",
             "Roccos_Tiles_Construction_01_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "82fc838f8139": {
           "label": "Roccos_Tiles_Construction_01 / Wooden Wall Frame / Construction",
@@ -15806,8 +15826,10 @@
             "Roccos_Tiles_Construction_01_2",
             "Roccos_Tiles_Construction_01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "47673d2c09fa": {
           "label": "Roccos_Tiles_Counters_01 / A Raw / Counter",
@@ -15817,8 +15839,10 @@
             "Roccos_Tiles_Counters_01_2",
             "Roccos_Tiles_Counters_01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "c37a484a26d4": {
           "label": "Roccos_Tiles_Counters_01 / A Raw / Wall Counter",
@@ -15828,8 +15852,10 @@
             "Roccos_Tiles_Counters_01_66",
             "Roccos_Tiles_Counters_01_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "b0b056ec33e4": {
           "label": "Roccos_Tiles_Counters_01 / A Raw Corner / Counter",
@@ -15839,8 +15865,10 @@
             "Roccos_Tiles_Counters_01_6",
             "Roccos_Tiles_Counters_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "c9f283816d38": {
           "label": "Roccos_Tiles_Counters_01 / A Raw Corner / Wall Counter",
@@ -15850,8 +15878,10 @@
             "Roccos_Tiles_Counters_01_70",
             "Roccos_Tiles_Counters_01_71"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "eddbb60a495d": {
           "label": "Roccos_Tiles_Counters_01 / B Raw / Counter",
@@ -15861,8 +15891,10 @@
             "Roccos_Tiles_Counters_01_8",
             "Roccos_Tiles_Counters_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "058bfb61a952": {
           "label": "Roccos_Tiles_Counters_01 / B Raw / Wall Counter",
@@ -15872,8 +15904,10 @@
             "Roccos_Tiles_Counters_01_74",
             "Roccos_Tiles_Counters_01_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "fe61f10c599e": {
           "label": "Roccos_Tiles_Counters_01 / B Raw Corner / Counter",
@@ -15883,8 +15917,10 @@
             "Roccos_Tiles_Counters_01_14",
             "Roccos_Tiles_Counters_01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "c2940220952a": {
           "label": "Roccos_Tiles_Counters_01 / B Raw Corner / Wall Counter",
@@ -15894,8 +15930,10 @@
             "Roccos_Tiles_Counters_01_78",
             "Roccos_Tiles_Counters_01_79"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "760f9a0ed516": {
           "label": "Roccos_Tiles_Counters_01 / C Raw / Counter",
@@ -15905,8 +15943,10 @@
             "Roccos_Tiles_Counters_01_18",
             "Roccos_Tiles_Counters_01_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "edba163b50f0": {
           "label": "Roccos_Tiles_Counters_01 / C Raw / Wall Counter",
@@ -15916,8 +15956,10 @@
             "Roccos_Tiles_Counters_01_82",
             "Roccos_Tiles_Counters_01_83"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "5343aefa079b": {
           "label": "Roccos_Tiles_Counters_01 / C Raw Corner / Counter",
@@ -15927,8 +15969,10 @@
             "Roccos_Tiles_Counters_01_22",
             "Roccos_Tiles_Counters_01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "18941c4ba5f7": {
           "label": "Roccos_Tiles_Counters_01 / D Raw / Counter",
@@ -15938,8 +15982,10 @@
             "Roccos_Tiles_Counters_01_26",
             "Roccos_Tiles_Counters_01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "b3ccff536f14": {
           "label": "Roccos_Tiles_Counters_01 / D Raw / Wall Counter",
@@ -15949,8 +15995,10 @@
             "Roccos_Tiles_Counters_01_86",
             "Roccos_Tiles_Counters_01_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "e2a50c0ead82": {
           "label": "Roccos_Tiles_Counters_01 / F Raw / Counter",
@@ -15960,8 +16008,10 @@
             "Roccos_Tiles_Counters_01_38",
             "Roccos_Tiles_Counters_01_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "3a19564e6fd2": {
           "label": "Roccos_Tiles_Counters_01 / Surface Raw / Counter",
@@ -15971,8 +16021,10 @@
             "Roccos_Tiles_Counters_01_34",
             "Roccos_Tiles_Counters_01_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "3a908eaa121c": {
           "label": "Roccos_Tiles_Counters_02 / A Brown / Counter",
@@ -15982,8 +16034,10 @@
             "Roccos_Tiles_Counters_02_2",
             "Roccos_Tiles_Counters_02_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "c104fb9d6716": {
           "label": "Roccos_Tiles_Counters_02 / A Brown / Wall Counter",
@@ -15993,8 +16047,10 @@
             "Roccos_Tiles_Counters_02_66",
             "Roccos_Tiles_Counters_02_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "9bbda202d36f": {
           "label": "Roccos_Tiles_Counters_02 / A Brown Corner / Counter",
@@ -16004,8 +16060,10 @@
             "Roccos_Tiles_Counters_02_6",
             "Roccos_Tiles_Counters_02_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "789a1dd2a078": {
           "label": "Roccos_Tiles_Counters_02 / A Brown Corner / Wall Counter",
@@ -16015,8 +16073,10 @@
             "Roccos_Tiles_Counters_02_70",
             "Roccos_Tiles_Counters_02_71"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "87d95615741d": {
           "label": "Roccos_Tiles_Counters_02 / B Brown / Counter",
@@ -16026,8 +16086,10 @@
             "Roccos_Tiles_Counters_02_8",
             "Roccos_Tiles_Counters_02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "37c6562fb77b": {
           "label": "Roccos_Tiles_Counters_02 / B Brown / Wall Counter",
@@ -16037,8 +16099,10 @@
             "Roccos_Tiles_Counters_02_74",
             "Roccos_Tiles_Counters_02_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "8144b2e2aff7": {
           "label": "Roccos_Tiles_Counters_02 / B Brown Corner / Counter",
@@ -16048,8 +16112,10 @@
             "Roccos_Tiles_Counters_02_14",
             "Roccos_Tiles_Counters_02_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "d4932750c20e": {
           "label": "Roccos_Tiles_Counters_02 / B Brown Corner / Wall Counter",
@@ -16059,8 +16125,10 @@
             "Roccos_Tiles_Counters_02_78",
             "Roccos_Tiles_Counters_02_79"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "6f8856636c09": {
           "label": "Roccos_Tiles_Counters_02 / C Brown / Counter",
@@ -16070,8 +16138,10 @@
             "Roccos_Tiles_Counters_02_18",
             "Roccos_Tiles_Counters_02_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "06a6b63d8a68": {
           "label": "Roccos_Tiles_Counters_02 / C Brown / Wall Counter",
@@ -16081,8 +16151,10 @@
             "Roccos_Tiles_Counters_02_82",
             "Roccos_Tiles_Counters_02_83"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "850d208834aa": {
           "label": "Roccos_Tiles_Counters_02 / C Brown Corner / Counter",
@@ -16092,8 +16164,10 @@
             "Roccos_Tiles_Counters_02_22",
             "Roccos_Tiles_Counters_02_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "d84643ffa83e": {
           "label": "Roccos_Tiles_Counters_02 / D Brown / Counter",
@@ -16103,8 +16177,10 @@
             "Roccos_Tiles_Counters_02_26",
             "Roccos_Tiles_Counters_02_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "f40b6dece68b": {
           "label": "Roccos_Tiles_Counters_02 / D Brown / Wall Counter",
@@ -16114,8 +16190,10 @@
             "Roccos_Tiles_Counters_02_86",
             "Roccos_Tiles_Counters_02_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "56737e27fcc7": {
           "label": "Roccos_Tiles_Counters_02 / F Brown / Counter",
@@ -16125,8 +16203,10 @@
             "Roccos_Tiles_Counters_02_38",
             "Roccos_Tiles_Counters_02_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "7f5153bffc48": {
           "label": "Roccos_Tiles_Counters_02 / Surface Brown / Counter",
@@ -16136,8 +16216,10 @@
             "Roccos_Tiles_Counters_02_34",
             "Roccos_Tiles_Counters_02_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "aaabdbb114d5": {
           "label": "Roccos_Tiles_Counters_03 / A Blue / Counter",
@@ -16147,8 +16229,10 @@
             "Roccos_Tiles_Counters_03_2",
             "Roccos_Tiles_Counters_03_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "e813bd54e5d7": {
           "label": "Roccos_Tiles_Counters_03 / A Blue / Wall Counter",
@@ -16158,8 +16242,10 @@
             "Roccos_Tiles_Counters_03_66",
             "Roccos_Tiles_Counters_03_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "54a74ee22353": {
           "label": "Roccos_Tiles_Counters_03 / B Blue / Counter",
@@ -16169,8 +16255,10 @@
             "Roccos_Tiles_Counters_03_8",
             "Roccos_Tiles_Counters_03_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "85270a43799a": {
           "label": "Roccos_Tiles_Counters_03 / B Blue Corner / Counter",
@@ -16180,8 +16268,10 @@
             "Roccos_Tiles_Counters_03_14",
             "Roccos_Tiles_Counters_03_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "381a50475b83": {
           "label": "Roccos_Tiles_Counters_03 / B Blue Corner / Wall Counter",
@@ -16191,8 +16281,10 @@
             "Roccos_Tiles_Counters_03_78",
             "Roccos_Tiles_Counters_03_79"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "34fbdb6efec6": {
           "label": "Roccos_Tiles_Counters_03 / C Blue / Counter",
@@ -16202,8 +16294,10 @@
             "Roccos_Tiles_Counters_03_18",
             "Roccos_Tiles_Counters_03_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "21dc2cb758c6": {
           "label": "Roccos_Tiles_Counters_03 / C Blue Corner / Counter",
@@ -16213,8 +16307,10 @@
             "Roccos_Tiles_Counters_03_22",
             "Roccos_Tiles_Counters_03_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "5c895ba9a9d7": {
           "label": "Roccos_Tiles_Counters_03 / D Blue / Counter",
@@ -16224,8 +16320,10 @@
             "Roccos_Tiles_Counters_03_26",
             "Roccos_Tiles_Counters_03_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "d3853559548e": {
           "label": "Roccos_Tiles_Counters_03 / E Blue / Counter",
@@ -16235,8 +16333,10 @@
             "Roccos_Tiles_Counters_03_30",
             "Roccos_Tiles_Counters_03_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "2cfc188c2975": {
           "label": "Roccos_Tiles_Counters_03 / F Blue / Counter",
@@ -16246,8 +16346,10 @@
             "Roccos_Tiles_Counters_03_38",
             "Roccos_Tiles_Counters_03_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "6fb5aef85bee": {
           "label": "Roccos_Tiles_Counters_04 / A Coffee / Counter",
@@ -16257,8 +16359,10 @@
             "Roccos_Tiles_Counters_04_2",
             "Roccos_Tiles_Counters_04_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "fd0395e6dfa9": {
           "label": "Roccos_Tiles_Counters_04 / A Coffee / Wall Counter",
@@ -16268,8 +16372,10 @@
             "Roccos_Tiles_Counters_04_66",
             "Roccos_Tiles_Counters_04_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "b2db46d3c03c": {
           "label": "Roccos_Tiles_Counters_04 / A Coffee Corner / Counter",
@@ -16279,8 +16385,10 @@
             "Roccos_Tiles_Counters_04_6",
             "Roccos_Tiles_Counters_04_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "15ea7edb25fe": {
           "label": "Roccos_Tiles_Counters_04 / A Coffee Corner / Wall Counter",
@@ -16290,8 +16398,10 @@
             "Roccos_Tiles_Counters_04_70",
             "Roccos_Tiles_Counters_04_71"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "32b30207d101": {
           "label": "Roccos_Tiles_Counters_04 / B Coffee / Counter",
@@ -16301,8 +16411,10 @@
             "Roccos_Tiles_Counters_04_8",
             "Roccos_Tiles_Counters_04_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "9e71176ee194": {
           "label": "Roccos_Tiles_Counters_04 / B Coffee Corner / Counter",
@@ -16312,8 +16424,10 @@
             "Roccos_Tiles_Counters_04_14",
             "Roccos_Tiles_Counters_04_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "f12274c883c4": {
           "label": "Roccos_Tiles_Counters_04 / C Coffee / Counter",
@@ -16323,8 +16437,10 @@
             "Roccos_Tiles_Counters_04_18",
             "Roccos_Tiles_Counters_04_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "f90101cf2dc4": {
           "label": "Roccos_Tiles_Counters_04 / C Coffee Corner / Counter",
@@ -16334,8 +16450,10 @@
             "Roccos_Tiles_Counters_04_22",
             "Roccos_Tiles_Counters_04_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "0e07e73173c6": {
           "label": "Roccos_Tiles_Counters_04 / D Coffee / Counter",
@@ -16345,8 +16463,10 @@
             "Roccos_Tiles_Counters_04_26",
             "Roccos_Tiles_Counters_04_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "cdb603028e83": {
           "label": "Roccos_Tiles_Counters_04 / D Coffee / Wall Counter",
@@ -16356,8 +16476,10 @@
             "Roccos_Tiles_Counters_04_86",
             "Roccos_Tiles_Counters_04_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "278e3b7fd63f": {
           "label": "Roccos_Tiles_Counters_04 / E Coffee / Counter",
@@ -16367,8 +16489,10 @@
             "Roccos_Tiles_Counters_04_30",
             "Roccos_Tiles_Counters_04_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "69a38d285121": {
           "label": "Roccos_Tiles_Counters_04 / F Coffee / Counter",
@@ -16378,8 +16502,10 @@
             "Roccos_Tiles_Counters_04_38",
             "Roccos_Tiles_Counters_04_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "0ca26fcc37fb": {
           "label": "Roccos_Tiles_Counters_04 / Surface Coffee / Counter",
@@ -16389,8 +16515,10 @@
             "Roccos_Tiles_Counters_04_34",
             "Roccos_Tiles_Counters_04_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "e1d43cd8c505": {
           "label": "Roccos_Tiles_Counters_05 / A Red / Wall Counter",
@@ -16400,8 +16528,10 @@
             "Roccos_Tiles_Counters_05_66",
             "Roccos_Tiles_Counters_05_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "75993d589616": {
           "label": "Roccos_Tiles_Counters_05 / A Red Corner / Counter",
@@ -16411,8 +16541,10 @@
             "Roccos_Tiles_Counters_05_6",
             "Roccos_Tiles_Counters_05_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "b7f7b760b8db": {
           "label": "Roccos_Tiles_Counters_05 / B Red / Counter",
@@ -16422,8 +16554,10 @@
             "Roccos_Tiles_Counters_05_8",
             "Roccos_Tiles_Counters_05_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "28304c16fff9": {
           "label": "Roccos_Tiles_Counters_05 / B Red / Wall Counter",
@@ -16433,8 +16567,10 @@
             "Roccos_Tiles_Counters_05_74",
             "Roccos_Tiles_Counters_05_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "d00e9ce0e559": {
           "label": "Roccos_Tiles_Counters_05 / B Red Corner / Counter",
@@ -16444,8 +16580,10 @@
             "Roccos_Tiles_Counters_05_14",
             "Roccos_Tiles_Counters_05_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "02dda9de585d": {
           "label": "Roccos_Tiles_Counters_05 / B Red Corner / Wall Counter",
@@ -16455,8 +16593,10 @@
             "Roccos_Tiles_Counters_05_78",
             "Roccos_Tiles_Counters_05_79"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "4f75cf91740b": {
           "label": "Roccos_Tiles_Counters_05 / C Red / Counter",
@@ -16466,8 +16606,10 @@
             "Roccos_Tiles_Counters_05_18",
             "Roccos_Tiles_Counters_05_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "ba1d9480a15f": {
           "label": "Roccos_Tiles_Counters_05 / C Red / Wall Counter",
@@ -16477,8 +16619,10 @@
             "Roccos_Tiles_Counters_05_82",
             "Roccos_Tiles_Counters_05_83"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "c9c13bd30c49": {
           "label": "Roccos_Tiles_Counters_05 / C Red Corner / Counter",
@@ -16488,8 +16632,10 @@
             "Roccos_Tiles_Counters_05_22",
             "Roccos_Tiles_Counters_05_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "c4c4559dbd79": {
           "label": "Roccos_Tiles_Counters_05 / D Red / Counter",
@@ -16499,8 +16645,10 @@
             "Roccos_Tiles_Counters_05_26",
             "Roccos_Tiles_Counters_05_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "e37f4f1002ee": {
           "label": "Roccos_Tiles_Counters_05 / D Red / Wall Counter",
@@ -16510,8 +16658,10 @@
             "Roccos_Tiles_Counters_05_86",
             "Roccos_Tiles_Counters_05_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "6abd6a93d458": {
           "label": "Roccos_Tiles_Counters_06 / A Green / Counter",
@@ -16521,8 +16671,10 @@
             "Roccos_Tiles_Counters_06_2",
             "Roccos_Tiles_Counters_06_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "da4f30072492": {
           "label": "Roccos_Tiles_Counters_06 / A Green / Wall Counter",
@@ -16532,8 +16684,10 @@
             "Roccos_Tiles_Counters_06_66",
             "Roccos_Tiles_Counters_06_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "05338bb25288": {
           "label": "Roccos_Tiles_Counters_06 / A Green Corner / Counter",
@@ -16543,8 +16697,10 @@
             "Roccos_Tiles_Counters_06_6",
             "Roccos_Tiles_Counters_06_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "50894170a11f": {
           "label": "Roccos_Tiles_Counters_06 / B Green / Counter",
@@ -16554,8 +16710,10 @@
             "Roccos_Tiles_Counters_06_8",
             "Roccos_Tiles_Counters_06_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "b42acc280dd7": {
           "label": "Roccos_Tiles_Counters_06 / B Green / Wall Counter",
@@ -16565,8 +16723,10 @@
             "Roccos_Tiles_Counters_06_74",
             "Roccos_Tiles_Counters_06_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "deb9468656eb": {
           "label": "Roccos_Tiles_Counters_06 / B Green Corner / Counter",
@@ -16576,8 +16736,10 @@
             "Roccos_Tiles_Counters_06_14",
             "Roccos_Tiles_Counters_06_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "20f4e7cc1d92": {
           "label": "Roccos_Tiles_Counters_06 / B Green Corner / Wall Counter",
@@ -16587,8 +16749,10 @@
             "Roccos_Tiles_Counters_06_78",
             "Roccos_Tiles_Counters_06_79"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "f5a56f314754": {
           "label": "Roccos_Tiles_Counters_06 / C Green / Counter",
@@ -16598,8 +16762,10 @@
             "Roccos_Tiles_Counters_06_18",
             "Roccos_Tiles_Counters_06_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "bbc6147d1e67": {
           "label": "Roccos_Tiles_Counters_06 / C Green / Wall Counter",
@@ -16609,8 +16775,10 @@
             "Roccos_Tiles_Counters_06_82",
             "Roccos_Tiles_Counters_06_83"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "d4254136e195": {
           "label": "Roccos_Tiles_Counters_06 / C Green Corner / Counter",
@@ -16620,8 +16788,10 @@
             "Roccos_Tiles_Counters_06_22",
             "Roccos_Tiles_Counters_06_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "dfdb39b24b09": {
           "label": "Roccos_Tiles_Counters_06 / D Green / Counter",
@@ -16631,8 +16801,10 @@
             "Roccos_Tiles_Counters_06_26",
             "Roccos_Tiles_Counters_06_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "f32e4622d3d9": {
           "label": "Roccos_Tiles_Counters_06 / D Green / Wall Counter",
@@ -16642,8 +16814,10 @@
             "Roccos_Tiles_Counters_06_86",
             "Roccos_Tiles_Counters_06_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "9631e845fd4d": {
           "label": "Roccos_Tiles_Counters_06 / E Green / Counter",
@@ -16653,8 +16827,10 @@
             "Roccos_Tiles_Counters_06_30",
             "Roccos_Tiles_Counters_06_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "729aa9c696b8": {
           "label": "Roccos_Tiles_Counters_06 / F Green / Counter",
@@ -16664,8 +16840,10 @@
             "Roccos_Tiles_Counters_06_38",
             "Roccos_Tiles_Counters_06_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "db58a14d9616": {
           "label": "Roccos_Tiles_Counters_07 / A White / Counter",
@@ -16675,8 +16853,10 @@
             "Roccos_Tiles_Counters_07_2",
             "Roccos_Tiles_Counters_07_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "99fe39ce65aa": {
           "label": "Roccos_Tiles_Counters_07 / A White / Wall Counter",
@@ -16686,8 +16866,10 @@
             "Roccos_Tiles_Counters_07_66",
             "Roccos_Tiles_Counters_07_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "7e89c6a8ef1d": {
           "label": "Roccos_Tiles_Counters_07 / A White Corner / Wall Counter",
@@ -16697,8 +16879,10 @@
             "Roccos_Tiles_Counters_07_70",
             "Roccos_Tiles_Counters_07_71"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "1350cc12a7f4": {
           "label": "Roccos_Tiles_Counters_07 / B White / Counter",
@@ -16708,8 +16892,10 @@
             "Roccos_Tiles_Counters_07_8",
             "Roccos_Tiles_Counters_07_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "dae1d17d058c": {
           "label": "Roccos_Tiles_Counters_07 / B White / Wall Counter",
@@ -16719,8 +16905,10 @@
             "Roccos_Tiles_Counters_07_74",
             "Roccos_Tiles_Counters_07_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "e5775097f660": {
           "label": "Roccos_Tiles_Counters_07 / B White Corner / Counter",
@@ -16730,8 +16918,10 @@
             "Roccos_Tiles_Counters_07_14",
             "Roccos_Tiles_Counters_07_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "405fc707348b": {
           "label": "Roccos_Tiles_Counters_07 / C White / Counter",
@@ -16741,8 +16931,10 @@
             "Roccos_Tiles_Counters_07_18",
             "Roccos_Tiles_Counters_07_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "913c19d00bfc": {
           "label": "Roccos_Tiles_Counters_07 / C White / Wall Counter",
@@ -16752,8 +16944,10 @@
             "Roccos_Tiles_Counters_07_82",
             "Roccos_Tiles_Counters_07_83"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "8fcc29c5f94c": {
           "label": "Roccos_Tiles_Counters_07 / C White Corner / Counter",
@@ -16763,8 +16957,10 @@
             "Roccos_Tiles_Counters_07_22",
             "Roccos_Tiles_Counters_07_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "424ca585a3c3": {
           "label": "Roccos_Tiles_Counters_07 / D White / Counter",
@@ -16774,8 +16970,10 @@
             "Roccos_Tiles_Counters_07_26",
             "Roccos_Tiles_Counters_07_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "b463e4512e76": {
           "label": "Roccos_Tiles_Counters_07 / D White / Wall Counter",
@@ -16785,8 +16983,10 @@
             "Roccos_Tiles_Counters_07_86",
             "Roccos_Tiles_Counters_07_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "1e85f7f02d60": {
           "label": "Roccos_Tiles_Counters_07 / F White / Counter",
@@ -16796,8 +16996,10 @@
             "Roccos_Tiles_Counters_07_38",
             "Roccos_Tiles_Counters_07_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "5839456ad190": {
           "label": "Roccos_Tiles_Desk_01 / RG Office / Desk",
@@ -16811,8 +17013,10 @@
             "Roccos_Tiles_Desk_01_6",
             "Roccos_Tiles_Desk_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "eed85ba772bd": {
           "label": "Roccos_Tiles_Fencing_02 / Grass / Metal Street Fence",
@@ -16822,8 +17026,10 @@
             "Roccos_Tiles_Fencing_02_8",
             "Roccos_Tiles_Fencing_02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "501f53447dfd": {
           "label": "Roccos_Tiles_Fencing_02 / Kentucky / Metal Street Fence",
@@ -16833,8 +17039,10 @@
             "Roccos_Tiles_Fencing_02_6",
             "Roccos_Tiles_Fencing_02_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "e312ebd4327b": {
           "label": "Roccos_Tiles_Fencing_02 / Raw / Metal Street Fence",
@@ -16844,8 +17052,10 @@
             "Roccos_Tiles_Fencing_02_2",
             "Roccos_Tiles_Fencing_02_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "1b8cf2c9eadf": {
           "label": "Roccos_Tiles_Fencing_02 / Wake / Metal Street Fence",
@@ -16855,8 +17065,10 @@
             "Roccos_Tiles_Fencing_02_14",
             "Roccos_Tiles_Fencing_02_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "e0c2e6797d41": {
           "label": "Roccos_Tiles_Locker_01 / 12 slots / Bank Locker",
@@ -16866,8 +17078,10 @@
             "Roccos_Tiles_Locker_01_122",
             "Roccos_Tiles_Locker_01_123"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "840c0403ff8d": {
           "label": "Roccos_Tiles_Locker_01 / 16 Slots / Mail Locker",
@@ -16877,8 +17091,10 @@
             "Roccos_Tiles_Locker_01_126",
             "Roccos_Tiles_Locker_01_127"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "bc4d7ecc7419": {
           "label": "Roccos_Tiles_Locker_01 / Black / Military Small Locker",
@@ -16888,8 +17104,10 @@
             "Roccos_Tiles_Locker_01_14",
             "Roccos_Tiles_Locker_01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "96d8be4642fb": {
           "label": "Roccos_Tiles_Locker_01 / Blue / 4 Doors Locker",
@@ -16899,8 +17117,10 @@
             "Roccos_Tiles_Locker_01_54",
             "Roccos_Tiles_Locker_01_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "2a71d8cf2dfd": {
           "label": "Roccos_Tiles_Locker_01 / Blue / Industry Locker",
@@ -16910,8 +17130,10 @@
             "Roccos_Tiles_Locker_01_46",
             "Roccos_Tiles_Locker_01_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "6b585893ba05": {
           "label": "Roccos_Tiles_Locker_01 / Blue / Military Small Locker",
@@ -16921,8 +17143,10 @@
             "Roccos_Tiles_Locker_01_6",
             "Roccos_Tiles_Locker_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "e53aaa28b59b": {
           "label": "Roccos_Tiles_Locker_01 / Brown / Industry Locker",
@@ -16932,8 +17156,10 @@
             "Roccos_Tiles_Locker_01_38",
             "Roccos_Tiles_Locker_01_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "f06c36f80087": {
           "label": "Roccos_Tiles_Locker_01 / Brown / Military Small Locker",
@@ -16943,8 +17169,10 @@
             "Roccos_Tiles_Locker_01_8",
             "Roccos_Tiles_Locker_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "afc5aa9b6748": {
           "label": "Roccos_Tiles_Locker_01 / Green / 4 Doors Locker",
@@ -16954,8 +17182,10 @@
             "Roccos_Tiles_Locker_01_62",
             "Roccos_Tiles_Locker_01_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "ba4146b62011": {
           "label": "Roccos_Tiles_Locker_01 / Green / Military Small Locker",
@@ -16965,8 +17195,10 @@
             "Roccos_Tiles_Locker_01_2",
             "Roccos_Tiles_Locker_01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "da62ab30a3a0": {
           "label": "Roccos_Tiles_Locker_01 / Red / 4 Doors Locker",
@@ -16976,8 +17208,10 @@
             "Roccos_Tiles_Locker_01_50",
             "Roccos_Tiles_Locker_01_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "19400ef6dc8f": {
           "label": "Roccos_Tiles_Locker_01 / Red / Industry Locker",
@@ -16987,8 +17221,10 @@
             "Roccos_Tiles_Locker_01_42",
             "Roccos_Tiles_Locker_01_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "1dd78a33c6f8": {
           "label": "Roccos_Tiles_Locker_01 / Silvery / Industry Locker",
@@ -16998,8 +17234,10 @@
             "Roccos_Tiles_Locker_01_34",
             "Roccos_Tiles_Locker_01_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "2cf09fe5e0da": {
           "label": "Roccos_Tiles_Locker_01 / Yellow / 4 Doors Locker",
@@ -17009,8 +17247,10 @@
             "Roccos_Tiles_Locker_01_58",
             "Roccos_Tiles_Locker_01_59"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "5997eac5d4d3": {
           "label": "Roccos_Tiles_Office_01 / A Blue / Filing Cabinet",
@@ -17020,8 +17260,10 @@
             "Roccos_Tiles_Office_01_8",
             "Roccos_Tiles_Office_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "c590cf98f402": {
           "label": "Roccos_Tiles_Office_01 / A Red / Filing Cabinet",
@@ -17031,8 +17273,10 @@
             "Roccos_Tiles_Office_01_14",
             "Roccos_Tiles_Office_01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "9b5a3b244603": {
           "label": "Roccos_Tiles_Office_01 / A Silvery / Filing Cabinet",
@@ -17042,8 +17286,10 @@
             "Roccos_Tiles_Office_01_6",
             "Roccos_Tiles_Office_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "0a24f12bb492": {
           "label": "Roccos_Tiles_Office_01 / A Yellow / Filing Cabinet",
@@ -17053,8 +17299,10 @@
             "Roccos_Tiles_Office_01_2",
             "Roccos_Tiles_Office_01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "5048e6a9b27e": {
           "label": "Roccos_Tiles_Office_01 / B Blue / Filing Cabinet",
@@ -17064,8 +17312,10 @@
             "Roccos_Tiles_Office_01_26",
             "Roccos_Tiles_Office_01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "6347aafeb881": {
           "label": "Roccos_Tiles_Office_01 / B Red / Filing Cabinet",
@@ -17075,8 +17325,10 @@
             "Roccos_Tiles_Office_01_30",
             "Roccos_Tiles_Office_01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "647727775db4": {
           "label": "Roccos_Tiles_Office_01 / B Silvery / Filing Cabinet",
@@ -17086,8 +17338,10 @@
             "Roccos_Tiles_Office_01_22",
             "Roccos_Tiles_Office_01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "dfdb798ba4fb": {
           "label": "Roccos_Tiles_Office_01 / B Yellow / Filing Cabinet",
@@ -17097,8 +17351,10 @@
             "Roccos_Tiles_Office_01_18",
             "Roccos_Tiles_Office_01_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "a94a9a304f07": {
           "label": "Roccos_Tiles_Office_01 / C Blue / Filing Cabinet",
@@ -17108,8 +17364,10 @@
             "Roccos_Tiles_Office_01_42",
             "Roccos_Tiles_Office_01_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "4337dc774b60": {
           "label": "Roccos_Tiles_Office_01 / C Red / Filing Cabinet",
@@ -17119,8 +17377,10 @@
             "Roccos_Tiles_Office_01_46",
             "Roccos_Tiles_Office_01_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "1c4a42a456ef": {
           "label": "Roccos_Tiles_Office_01 / C Silvery / Filing Cabinet",
@@ -17130,8 +17390,10 @@
             "Roccos_Tiles_Office_01_38",
             "Roccos_Tiles_Office_01_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "5e0fddde04ee": {
           "label": "Roccos_Tiles_Office_01 / C Yellow / Filing Cabinet",
@@ -17141,8 +17403,10 @@
             "Roccos_Tiles_Office_01_34",
             "Roccos_Tiles_Office_01_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "cf6c860373d6": {
           "label": "Roccos_Tiles_Office_01 / Rolling / Office Whiteboard",
@@ -17152,8 +17416,10 @@
             "Roccos_Tiles_Office_01_50",
             "Roccos_Tiles_Office_01_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "e39682e1dca0": {
           "label": "Roccos_Tiles_Plants_01 / Metal Planter / Coffin",
@@ -17681,16 +17947,20 @@
           "sprites": [
             "Roccos_Tiles_Poster_01_0"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "0887d658266d": {
           "label": "Roccos_Tiles_Poster_01 / portrait / Skeleton",
           "sprites": [
             "Roccos_Tiles_Poster_01_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "4292728a468d": {
           "label": "Roccos_Tiles_Poster_02 / Poster / Bakery Menu",
@@ -17698,8 +17968,10 @@
             "Roccos_Tiles_Poster_02_0",
             "Roccos_Tiles_Poster_02_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "fd5f2f6a00e0": {
           "label": "Roccos_Tiles_Poster_02 / Poster / Bakery1",
@@ -17707,8 +17979,10 @@
             "Roccos_Tiles_Poster_02_2",
             "Roccos_Tiles_Poster_02_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "efed10f61b3f": {
           "label": "Roccos_Tiles_Poster_02 / Poster / Florist1",
@@ -17716,8 +17990,10 @@
             "Roccos_Tiles_Poster_02_4",
             "Roccos_Tiles_Poster_02_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "2c4bd6cf3c96": {
           "label": "Roccos_Tiles_Poster_02 / Poster / Florist2",
@@ -17725,8 +18001,10 @@
             "Roccos_Tiles_Poster_02_6",
             "Roccos_Tiles_Poster_02_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "9ef356fd6fd5": {
           "label": "Roccos_Tiles_Props_01 / Blue / Casino Slots",
@@ -17734,8 +18012,10 @@
             "Roccos_Tiles_Props_01_4",
             "Roccos_Tiles_Props_01_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "0a434fee37fa": {
           "label": "Roccos_Tiles_Props_01 / Green / Casino Slots",
@@ -17743,8 +18023,10 @@
             "Roccos_Tiles_Props_01_0",
             "Roccos_Tiles_Props_01_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "cc1aaa4a5f92": {
           "label": "Roccos_Tiles_Props_01 / Metal / Radiator",
@@ -17754,8 +18036,10 @@
             "Roccos_Tiles_Props_01_46",
             "Roccos_Tiles_Props_01_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "95fa357d9f85": {
           "label": "Roccos_Tiles_Props_01 / New / Folding Step Ladder",
@@ -17765,8 +18049,10 @@
             "Roccos_Tiles_Props_01_22",
             "Roccos_Tiles_Props_01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "6ee21c894f2a": {
           "label": "Roccos_Tiles_Props_01 / Old / Folding Step Ladder",
@@ -17776,8 +18062,10 @@
             "Roccos_Tiles_Props_01_18",
             "Roccos_Tiles_Props_01_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "f9fea604e860": {
           "label": "Roccos_Tiles_Props_01 / Purple / Casino Slots",
@@ -17785,8 +18073,10 @@
             "Roccos_Tiles_Props_01_12",
             "Roccos_Tiles_Props_01_13"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "c8c82cb025ae": {
           "label": "Roccos_Tiles_Props_01 / White / Radiator",
@@ -17796,8 +18086,10 @@
             "Roccos_Tiles_Props_01_42",
             "Roccos_Tiles_Props_01_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "8c46ebd51803": {
           "label": "Roccos_Tiles_Props_01 / Yellow / Casino Slots",
@@ -17805,8 +18097,10 @@
             "Roccos_Tiles_Props_01_8",
             "Roccos_Tiles_Props_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "b1aa32916f97": {
           "label": "Roccos_Tiles_Props_02 / Dynamite Barrel",
@@ -17985,8 +18279,10 @@
             "Roccos_Tiles_Rug_01_14",
             "Roccos_Tiles_Rug_01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "1803f82e1243": {
           "label": "Roccos_Tiles_Rug_01 / New Diamond Pattern / Mat Rug",
@@ -17996,8 +18292,10 @@
             "Roccos_Tiles_Rug_01_2",
             "Roccos_Tiles_Rug_01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "8d99d828ab4a": {
           "label": "Roccos_Tiles_Rug_01 / Old Diamond Pattern / Mat Rug",
@@ -18007,8 +18305,10 @@
             "Roccos_Tiles_Rug_01_6",
             "Roccos_Tiles_Rug_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "405878e28366": {
           "label": "Roccos_Tiles_Rug_01 / YGR Diamond Pattern / Mat Rug",
@@ -18018,8 +18318,10 @@
             "Roccos_Tiles_Rug_01_8",
             "Roccos_Tiles_Rug_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "57e665710b4b": {
           "label": "Roccos_Tiles_Shelf_01 / Large Metal Blue / Modern Shelves",
@@ -18029,8 +18331,10 @@
             "Roccos_Tiles_Shelf_01_18",
             "Roccos_Tiles_Shelf_01_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "2d6bc7b21737": {
           "label": "Roccos_Tiles_Shelf_01 / Large Metal Green / Modern Shelves",
@@ -18040,8 +18344,10 @@
             "Roccos_Tiles_Shelf_01_8",
             "Roccos_Tiles_Shelf_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "77f5101f899b": {
           "label": "Roccos_Tiles_Shelf_01 / Large Metal Red / Modern Shelves",
@@ -18051,8 +18357,10 @@
             "Roccos_Tiles_Shelf_01_6",
             "Roccos_Tiles_Shelf_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "f78ba89e46c6": {
           "label": "Roccos_Tiles_Shelf_01 / Large Metal White / Modern Shelves",
@@ -18062,8 +18370,10 @@
             "Roccos_Tiles_Shelf_01_14",
             "Roccos_Tiles_Shelf_01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "c2fd80651677": {
           "label": "Roccos_Tiles_Shelf_01 / Large Metal Yellow / Modern Shelves",
@@ -18073,8 +18383,10 @@
             "Roccos_Tiles_Shelf_01_2",
             "Roccos_Tiles_Shelf_01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "2c981e38ea9b": {
           "label": "Roccos_Tiles_Shelf_01 / Small Metal Blue / Modern Shelves",
@@ -18082,8 +18394,10 @@
             "Roccos_Tiles_Shelf_01_28",
             "Roccos_Tiles_Shelf_01_29"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "1900c74600ef": {
           "label": "Roccos_Tiles_Shelf_01 / Small Metal Green / Modern Shelves",
@@ -18091,8 +18405,10 @@
             "Roccos_Tiles_Shelf_01_24",
             "Roccos_Tiles_Shelf_01_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "f2db4805a264": {
           "label": "Roccos_Tiles_Shelf_01 / Small Metal Red / Modern Shelves",
@@ -18100,8 +18416,10 @@
             "Roccos_Tiles_Shelf_01_22",
             "Roccos_Tiles_Shelf_01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "a081a0118209": {
           "label": "Roccos_Tiles_Shelf_01 / Small Metal White / Modern Shelves",
@@ -18109,8 +18427,10 @@
             "Roccos_Tiles_Shelf_01_26",
             "Roccos_Tiles_Shelf_01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "365a696d367e": {
           "label": "Roccos_Tiles_Shelf_01 / Small Metal Yellow / Modern Shelves",
@@ -18118,8 +18438,10 @@
             "Roccos_Tiles_Shelf_01_20",
             "Roccos_Tiles_Shelf_01_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "b64513628745": {
           "label": "Roccos_Tiles_StoreCounters_01 / A Blue / Store Counter",
@@ -18129,8 +18451,10 @@
             "Roccos_Tiles_StoreCounters_01_26",
             "Roccos_Tiles_StoreCounters_01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "d63d5013cbc0": {
           "label": "Roccos_Tiles_StoreCounters_01 / A Blue Corner / Store Counter",
@@ -18140,8 +18464,10 @@
             "Roccos_Tiles_StoreCounters_01_30",
             "Roccos_Tiles_StoreCounters_01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "d4c0ccf70873": {
           "label": "Roccos_Tiles_StoreCounters_01 / A Green / Store Counter",
@@ -18151,8 +18477,10 @@
             "Roccos_Tiles_StoreCounters_01_18",
             "Roccos_Tiles_StoreCounters_01_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "eb9b5d2a3097": {
           "label": "Roccos_Tiles_StoreCounters_01 / A Green Corner / Store Counter",
@@ -18162,8 +18490,10 @@
             "Roccos_Tiles_StoreCounters_01_22",
             "Roccos_Tiles_StoreCounters_01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "3debe5c181a4": {
           "label": "Roccos_Tiles_StoreCounters_01 / A Raw / Store Counter",
@@ -18173,8 +18503,10 @@
             "Roccos_Tiles_StoreCounters_01_2",
             "Roccos_Tiles_StoreCounters_01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "4fe9260d2cff": {
           "label": "Roccos_Tiles_StoreCounters_01 / A Raw Corner / Store Counter",
@@ -18184,8 +18516,10 @@
             "Roccos_Tiles_StoreCounters_01_6",
             "Roccos_Tiles_StoreCounters_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "922cf3ddc515": {
           "label": "Roccos_Tiles_StoreCounters_01 / A White / Store Counter",
@@ -18195,8 +18529,10 @@
             "Roccos_Tiles_StoreCounters_01_8",
             "Roccos_Tiles_StoreCounters_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "54fd75152fc8": {
           "label": "Roccos_Tiles_StoreCounters_01 / A White Corner / Store Counter",
@@ -18206,8 +18542,10 @@
             "Roccos_Tiles_StoreCounters_01_14",
             "Roccos_Tiles_StoreCounters_01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "d22b39c39177": {
           "label": "Roccos_Tiles_Store_01 / 2 Floor / Little Metal Shelves",
@@ -18215,8 +18553,10 @@
             "Roccos_Tiles_Store_01_10",
             "Roccos_Tiles_Store_01_11"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "10a122db0e5a": {
           "label": "Roccos_Tiles_Store_01 / 3 Floor / Little Metal Shelves",
@@ -18224,8 +18564,10 @@
             "Roccos_Tiles_Store_01_8",
             "Roccos_Tiles_Store_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "69a4406fee96": {
           "label": "Roccos_Tiles_Store_01 / 3 Floor Veg / Wooden Shelves",
@@ -18235,8 +18577,10 @@
             "Roccos_Tiles_Store_01_14",
             "Roccos_Tiles_Store_01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "b014488cca7d": {
           "label": "Roccos_Tiles_Store_01 / Store Green / Metal Shelves",
@@ -18246,8 +18590,10 @@
             "Roccos_Tiles_Store_01_6",
             "Roccos_Tiles_Store_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "446db4df331a": {
           "label": "Roccos_Tiles_Store_01 / Store Red / Metal Shelves",
@@ -18257,8 +18603,10 @@
             "Roccos_Tiles_Store_01_2",
             "Roccos_Tiles_Store_01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "3377b3a09ba8": {
           "label": "Roccos_Tiles_StoryProps_01 / Dont steal / Store Sign",
@@ -18266,8 +18614,10 @@
             "Roccos_Tiles_StoryProps_01_0",
             "Roccos_Tiles_StoryProps_01_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/rocco-review.md"
+          ]
         },
         "4426cfe16aec": {
           "label": "Roccos_Tiles_Television_01 / Portable Dark / Television",

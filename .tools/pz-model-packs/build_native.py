@@ -21,6 +21,13 @@ from mesh_clip import world_geometry_key, partition
 from bags import make as bag_model
 from begonia_furniture import make as begonia_model
 from liuding_props import make as liuding_model
+from rocco_cabinets import make as rocco_cabinet_model
+from rocco_crates import make as rocco_crate_model
+from rocco_bathroom import make as rocco_bathroom_model
+from rocco_planters import make as rocco_planter_model
+from rocco_windowboxes import make as rocco_windowbox_model
+from rocco_fixtures import make as rocco_fixture_model
+from rocco_displays import make as rocco_display_model
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -386,14 +393,22 @@ def build(owner, update=False, output=None):
         if art[name][1].getbbox() is None:
             unresolved[name] = "Fully transparent source artwork"
             continue
-        authored = liuding_model(
-            owner,
-            name,
-            with_grid(name, props),
-            art[name][0],
-            art[name][1],
-            solid_images,
-        )
+        authored = None
+        for reference_model in (
+            liuding_model,
+            rocco_cabinet_model,
+            rocco_crate_model,
+            rocco_bathroom_model,
+            rocco_planter_model,
+            rocco_windowbox_model,
+            rocco_fixture_model,
+            rocco_display_model,
+        ):
+            authored = reference_model(
+                owner, name, with_grid(name, props), art[name][0], art[name][1], solid_images
+            )
+            if authored is not None:
+                break
         if authored is None:
             authored = begonia_model(
                 owner,
@@ -718,6 +733,7 @@ def build(owner, update=False, output=None):
                                 "menu board",
                                 "wall light",
                                 "neon",
+                                "casino slots",
                                 "photo",
                             )
                         )
@@ -832,6 +848,7 @@ Catalogue: {len(meshes)} models, {len(supported)} already-supported floor varian
 {len(out_of_scope)} explicit non-furniture/unreferenced exclusions, {len(unresolved)} unresolved.
 See coverage.json for every sprite, source hashes, exclusions and mesh provenance.
 {'This pack remains work in progress until unresolved entries are handled.' if unresolved else 'All in-scope entries in this audited catalogue are accounted for.'}
+{'Visual approval is tracked separately in [QUALITY.md](QUALITY.md).' if (root / 'QUALITY.md').exists() else 'Catalogue coverage does not establish reference fidelity; separate visual review is required.'}
 
 Original artwork and authored geometry belong to the source creators. Usable
 native geometry is retained; missing or coarse shapes receive low-poly furniture

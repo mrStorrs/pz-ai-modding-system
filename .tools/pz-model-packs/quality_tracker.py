@@ -116,7 +116,7 @@ def render():
         "",
         f'**{complete}/{len(data["packs"])} packs model-complete.**',
         "",
-        "Current order: finish LiuDing, then Rocco (Begonia), followed by Raccoon City,",
+        "Current pack: Rocco (Begonia), followed by Raccoon City,",
         "HavenFall, Estate 39, Community, Willowbrook, Cathaya, Constown, Grapeseed",
         "expansion, Perts, Erika and Melos. Raven Creek is checked separately as a small",
         "sign-only pack. Keep the original three Grapeseed models unchanged.",
@@ -132,9 +132,9 @@ def render():
         "",
         "## Current evidence",
         "",
-        "- [Begonia first pass](BEGONIA_MODEL_QUALITY.md): 160 variants rebuilt and",
-        "  reviewed; both packs still have other families to finish.",
-        "- Root tools/quality rules: `c3b3513`; staged LiuDing `5bd74c2`, Rocco `8a54519`.",
+        "- [LiuDing review](.model-quality/liuding-review.md): all 232 variants model-complete.",
+        "- [Rocco review](.model-quality/rocco-review.md): exact approved families and remaining work.",
+        "- [Begonia first pass](BEGONIA_MODEL_QUALITY.md): original 160-variant review and install history.",
         "- Initial installed payload and pack inventory: [rollout](MODEL_MOD_ROLLOUT.md).",
     ]
     REPORT.write_text("\n".join(text) + "\n")

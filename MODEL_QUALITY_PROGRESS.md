@@ -24,12 +24,12 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsPertsPartyTiles3DModels | 0/8 | 0/22 | Queued | Baseline installed | pending |
 | cjsRaccoonCity3DModels | 0/568 | 0/1621 | Queued | Baseline installed | pending |
 | cjsRavenCreek3DModels | 1/1 | 4/4 | Model-complete | Yes | pending |
-| cjsRoccosTiles3DModels | 30/269 | 100/1007 | In progress | Yes | pending |
+| cjsRoccosTiles3DModels | 205/269 | 749/1007 | In progress | Pending update | pending |
 | cjsWillowbrookBastion3DModels | 0/147 | 0/986 | Queued | Baseline installed | pending |
 
 **2/14 packs model-complete.**
 
-Current order: finish LiuDing, then Rocco (Begonia), followed by Raccoon City,
+Current pack: Rocco (Begonia), followed by Raccoon City,
 HavenFall, Estate 39, Community, Willowbrook, Cathaya, Constown, Grapeseed
 expansion, Perts, Erika and Melos. Raven Creek is checked separately as a small
 sign-only pack. Keep the original three Grapeseed models unchanged.
@@ -45,7 +45,7 @@ only task files locally, and do not push.
 
 ## Current evidence
 
-- [Begonia first pass](BEGONIA_MODEL_QUALITY.md): 160 variants rebuilt and
-  reviewed; both packs still have other families to finish.
-- Root tools/quality rules: `c3b3513`; staged LiuDing `5bd74c2`, Rocco `8a54519`.
+- [LiuDing review](.model-quality/liuding-review.md): all 232 variants model-complete.
+- [Rocco review](.model-quality/rocco-review.md): exact approved families and remaining work.
+- [Begonia first pass](BEGONIA_MODEL_QUALITY.md): original 160-variant review and install history.
 - Initial installed payload and pack inventory: [rollout](MODEL_MOD_ROLLOUT.md).
