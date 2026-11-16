@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **26/568 families and 94/1,621 variants reviewed.**
+2026-11-16. **29/568 families and 100/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-542 families and 1,527 variants are unreviewed. In-game checks remain pending.
+539 families and 1,521 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 242,714 triangles, maximum 2,962, seventeen atlas pages, 100,270,080 RGBA
+budget: 243,810 triangles, maximum 2,962, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 79 offline regressions and
+These are static counts, not measured frame times. All 84 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -55,7 +55,7 @@ Verified phase rollback: `.runtime/model-quality/raccoon-before-20261116-132238/
 closure, test-object injection, save mutation or automatic save backup occurred.
 The live project remains at baseline 23726e0; this worktree is not installed.
 
-Next: the remaining seven kitchen families (20 variants), then the remaining furniture catalogue.
+Next: the remaining four kitchen families (14 variants), then the remaining furniture catalogue.
 Keep all unreviewed families explicit in the shared progress ledger.
 
 Approved bathroom checkpoint: `de2b26300b5cabd9221feb1494918dec775c63cc`.
@@ -215,3 +215,39 @@ Verified phase rollback: `.runtime/model-quality/raccoon-tables-before-20261116-
 remains isolated. No save, source map, gameplay, loot or load-list changes occurred.
 
 Approved kitchen-table checkpoint: `ab1e78337efa7db014d22a105dc79a277f9c4a6f`.
+
+
+Seafood display checkpoint: six variants across three families are approved.
+The stepped display has a tiled base, a lower pool, a real wooden ledge, red cap
+and fine glass frames. Its E pose needs a -0.15 Y origin correction: measured
+source ground corners project to (76.8,246.4) for S and (51.2,246.4) for E,
+matching the artwork within a source pixel. Gameplay Facing/attachment data stays
+unchanged. The blue-water displays have panelled white cabinets, black rims,
+separate lower liquid surfaces, glass frames and the original yellow label.
+Showcase2/3 artwork and trim are byte-identical in both facings; they share the
+same authored construction. An offline guard rejects future source-art drift
+rather than silently reusing the model.
+
+All six source/before/exported front/rear/side comparisons in
+`.runtime/model-quality/raccoon-seafood-review-v2/` were inspected across both
+pages. This supersedes v1, which exposed the incorrect E origin and baked
+reflections rotating onto foreground glass. Glass now uses low-alpha tinted
+panes instead of painted scene reflections. Current CPU previews alpha-test
+those panes; actual in-game transparency still needs verification. Water and
+wood retain matching source-derived detail. Hidden surfaces are inferred.
+The active Viewpoint shader resources were inspected before choosing standard
+PNG alpha; no shader, renderer or gameplay API was changed.
+
+Native loading passes all 1,621 model/binding pairs, zero unresolved and unchanged
+source IDs/properties. All other 1,615 OBJ vertex/normal streams match the table
+checkpoint. Texture memory remains 95.62 MiB with four mips. All 84 regressions
+and undefined-name checks pass, including stepped heights, open water surfaces,
+correct floor origins, low-alpha glass and negative source-variant drift checks.
+Static review has no remaining findings; runtime placement, transparency,
+container interaction and measured frame times remain pending.
+
+Verified phase rollback: `.runtime/model-quality/raccoon-seafood-before-20261116-075409/`
+(1,668 mod files plus seven configuration files verified). No live install,
+source-map change, load-list change, game launch or save mutation occurred.
+
+Approved seafood-display checkpoint: `132fb45b9239325c83972aa62a9c67c2596ec5a7`.

@@ -38,6 +38,7 @@ from raccoon_bass import make as raccoon_bass_model
 from raccoon_trophies import make as raccoon_trophy_model
 from raccoon_kitchen import make as raccoon_kitchen_model
 from raccoon_kitchen_tables import make as raccoon_kitchen_table_model
+from raccoon_seafood import make as raccoon_seafood_model
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -427,6 +428,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_trophy_model, source_art=art),
             partial(raccoon_kitchen_model, source_art=art),
             partial(raccoon_kitchen_table_model, source_art=art),
+            partial(raccoon_seafood_model, source_art=art),
         ):
             authored = reference_model(
                 owner,

@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "ab1e78337efa7db014d22a105dc79a277f9c4a6f",
+      "review_commit": "132fb45b9239325c83972aa62a9c67c2596ec5a7",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12380,8 +12380,11 @@
             "shisan_kitchen_36",
             "shisan_kitchen_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-seafood-review-v2/"
+          ]
         },
         "808302a4dc20": {
           "label": "shisan_kitchen / Seafood / Showcase2",
@@ -12389,8 +12392,11 @@
             "shisan_kitchen_48",
             "shisan_kitchen_49"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-seafood-review-v2/"
+          ]
         },
         "edfa195a0dad": {
           "label": "shisan_kitchen / Seafood / Showcase3",
@@ -12398,8 +12404,11 @@
             "shisan_kitchen_52",
             "shisan_kitchen_53"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-seafood-review-v2/"
+          ]
         },
         "3acaa0d084cb": {
           "label": "shisan_livingroom / Art / Painting",
