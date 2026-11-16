@@ -5,9 +5,9 @@ The parent owns every finishing change, correction, final source/assembly review
 Drafts are never sent back to agents for fixes. Agents may receive a different new family after handoff.
 
 A draft is not a completed model. Only parent-approved commits enter [the completion ledger](MODEL_QUALITY_PROGRESS.md).
-Draft backlog is bounded to one batch; pause new assignments when finishing becomes the bottleneck.
+Continuous workflow: after reviewing and finishing a handoff, immediately assign a different family to that released builder. Checkpoints do not stop the work.
 
-## Current batch: Raccoon City 01
+## Rolling family assignments: Raccoon City
 
 | Initial builder | Family | Variants | Status | Artifacts | Parent approval |
 |---|---|---:|---|---|---|
@@ -20,6 +20,10 @@ Draft backlog is bounded to one batch; pause new assignments when finishing beco
 | /root/wardrobe5 | shisan_furniture_1 / Luxury / Wardrobe5 | 6 | Parent finishing | [wardrobe5](.runtime/model-quality/agent-batch-01/wardrobe5/REPORT.md) | Pending |
 | /root/indoor_bin | shisan_furniture_2 / Bin / IndoorBin | 2 | Approved / committed | [indoor_bin](.runtime/model-quality/agent-batch-01/indoor_bin/REPORT.md) | 2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1 |
 | /root/metal_ladder | shisan_furniture_2 / Metal / Ladder | 2 | Approved / committed | [metal_ladder](.runtime/model-quality/agent-batch-01/metal_ladder/REPORT.md) | 2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1 |
+| /root/frozen_display | shisan_furniture_2 / Bin / SlumsBin1 | 4 | Building initial draft | [slums_bin](.runtime/model-quality/agent-rolling/slums_bin/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_2 / Bin / StreetBin2 | 2 | Building initial draft | [street_bin](.runtime/model-quality/agent-rolling/street_bin/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_furniture_2 / Fire Fighting / Cabinet | 2 | Building initial draft | [fire_cabinet](.runtime/model-quality/agent-rolling/fire_cabinet/REPORT.md) | Pending |
+| /root/vending_machine | shisan_furniture_2 / Fuel Station / New | 2 | Building initial draft | [fuel_new](.runtime/model-quality/agent-rolling/fuel_new/REPORT.md) | Pending |
 
 ## Pending parent findings
 
