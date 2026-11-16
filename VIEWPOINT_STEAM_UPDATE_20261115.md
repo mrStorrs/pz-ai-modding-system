@@ -13,3 +13,7 @@ No blocking findings in the installation review. Existing CJS compatibility chec
 Existing test limitation: Visceral's upstream five-argument Iris hook differs from this release's four-argument Iris hook; the active default graphics pack is unaffected. No new workaround was added. Latest pre-update console was inspected; it cannot validate the new release. No game or existing save was launched for testing. Restart and confirm first-person driving, vegetation, furniture and gore rendering in game.
 
 Existing tweaks and their built artifacts remain unchanged. No per-frame code or configuration changes were introduced.
+
+## Author signature removal
+
+At the user's request, removed only `42/media/java/client/Viewpoint.jar.zbs` after ZombieBuddy displayed an Invalid author signature in the supplied screenshot. The Steam JAR and all remaining 49 upstream files are unchanged and match Workshop by SHA-256. No author metadata field exists. The original signature and fresh saves/configuration backup are preserved at `.runtime/viewpoint-signature-removal/20261115-185624`; all 6,791 copied files were hash verified. Review found no other payload change. Restart required to verify the approval dialog now treats Viewpoint as unsigned and allows manual approval.
