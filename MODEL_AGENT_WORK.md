@@ -11,19 +11,19 @@ Draft backlog is bounded to one batch; pause new assignments when finishing beco
 
 | Initial builder | Family | Variants | Status | Artifacts | Parent approval |
 |---|---|---:|---|---|---|
-| /root/frozen_display | shisan_furniture_1 / FrozenTheme / Freezer | 6 | Building initial draft | [frozen_display](.runtime/model-quality/agent-batch-01/frozen_display/REPORT.md) | Pending |
-| /root/vending_machine | shisan_furniture_1 / Vending / Machine | 2 | Building initial draft | [vending_machine](.runtime/model-quality/agent-batch-01/vending_machine/REPORT.md) | Pending |
-| /root/luxury_bed | shisan_furniture_1 / Luxury / Bed1 | 8 | Building initial draft | [luxury_bed](.runtime/model-quality/agent-batch-01/luxury_bed/REPORT.md) | Pending |
-| /root/wardrobe1 | shisan_furniture_1 / Luxury / Wardrobe1 | 6 | Building initial draft | [wardrobe1](.runtime/model-quality/agent-batch-01/wardrobe1/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_furniture_1 / Luxury / Wardrobe3 | 4 | Building initial draft | [wardrobe3](.runtime/model-quality/agent-batch-01/wardrobe3/REPORT.md) | Pending |
-| /root/wardrobe4 | shisan_furniture_1 / Luxury / Wardrobe4 | 4 | Building initial draft | [wardrobe4](.runtime/model-quality/agent-batch-01/wardrobe4/REPORT.md) | Pending |
-| /root/wardrobe5 | shisan_furniture_1 / Luxury / Wardrobe5 | 6 | Building initial draft | [wardrobe5](.runtime/model-quality/agent-batch-01/wardrobe5/REPORT.md) | Pending |
-| /root/indoor_bin | shisan_furniture_2 / Bin / IndoorBin | 2 | Building initial draft | [indoor_bin](.runtime/model-quality/agent-batch-01/indoor_bin/REPORT.md) | Pending |
-| /root/metal_ladder | shisan_furniture_2 / Metal / Ladder | 2 | Building initial draft | [metal_ladder](.runtime/model-quality/agent-batch-01/metal_ladder/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_1 / FrozenTheme / Freezer | 6 | Ready for parent review | [frozen_display](.runtime/model-quality/agent-batch-01/frozen_display/REPORT.md) | Pending |
+| /root/vending_machine | shisan_furniture_1 / Vending / Machine | 2 | Ready for parent review | [vending_machine](.runtime/model-quality/agent-batch-01/vending_machine/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_furniture_1 / Luxury / Bed1 | 8 | Ready for parent review | [luxury_bed](.runtime/model-quality/agent-batch-01/luxury_bed/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_furniture_1 / Luxury / Wardrobe1 | 6 | Ready for parent review | [wardrobe1](.runtime/model-quality/agent-batch-01/wardrobe1/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_furniture_1 / Luxury / Wardrobe3 | 4 | Ready for parent review | [wardrobe3](.runtime/model-quality/agent-batch-01/wardrobe3/REPORT.md) | Pending |
+| /root/wardrobe4 | shisan_furniture_1 / Luxury / Wardrobe4 | 4 | Ready for parent review | [wardrobe4](.runtime/model-quality/agent-batch-01/wardrobe4/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_furniture_1 / Luxury / Wardrobe5 | 6 | Ready for parent review | [wardrobe5](.runtime/model-quality/agent-batch-01/wardrobe5/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_2 / Bin / IndoorBin | 2 | Ready for parent review | [indoor_bin](.runtime/model-quality/agent-batch-01/indoor_bin/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_furniture_2 / Metal / Ladder | 2 | Ready for parent review | [metal_ladder](.runtime/model-quality/agent-batch-01/metal_ladder/REPORT.md) | Pending |
 
 ## Parent finishing queue
 
-- **Four refrigeration families** — finishing; `.tools/pz-model-packs/raccoon_refrigeration.py`.
+- **Four refrigeration families** — Approved / committed; `.tools/pz-model-packs/raccoon_refrigeration.py`.
 - **Woodiness / Bookshelf2 (Luna trial)** — finishing; `.runtime/model-quality/luna-ornate-bookcase-trial-20261116-202044/`.
 
 ## Gate before approval

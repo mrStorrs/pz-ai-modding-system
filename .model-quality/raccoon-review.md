@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **58/568 families and 198/1,621 variants reviewed.**
+2026-11-16. **62/568 families and 212/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-510 families and 1,423 variants are unreviewed. In-game checks remain pending.
+506 families and 1,409 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 402,630 triangles, maximum 4,912, seventeen atlas pages, 100,270,080 RGBA
+budget: 406,990 triangles, maximum 4,912, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 144 offline regressions and
+These are static counts, not measured frame times. All 149 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -669,3 +669,40 @@ preserved under `instructions/`). No map, gameplay, Lua, load-list, running-game
 or save changes occurred.
 
 Approved trolley/bookcase/camp-pot checkpoint: `10cd8f53ac43e33bd2d5baf6722fdb634827a56b`.
+
+
+Refrigeration checkpoint: fourteen sprites of four families are approved after
+parent finishing. Cooler and Fresh cases have rounded grounded bodies, real
+recessed four-section basins, inner walls, glass perimeter panels, raised corner
+posts, tubular rims and distinct source labels; Fresh also retains its small
+price cards. The supermarket case has a deep well under four sloping frosted
+sliding panes, actual lid tracks, framed ends, grilles and control patches. The
+upright refrigerator has separate door/header volumes, a projecting handle,
+raised vent slats, casters and source fruit magnets/stickers on the correct front
+and side. Unseen backs are closed and inferred. Labels and decorative graphics
+use source photos on appropriate flat surfaces, not substitutes for case volume.
+A trim-boundary fallback that skewed the first fridge graphic was replaced by
+explicit checked projection UVs; initial lid appearance and track widths were
+matched against the supplied views before native export.
+
+All eight source/before/exported front/rear/side comparisons in
+`.runtime/model-quality/raccoon-refrigeration-review-v1/00.png` and `01.png`
+were inspected. Native loading passes 1,621 bindings, zero unresolved, 406,990
+triangles total, maximum 4,912 and unchanged 17-page/95.62 MiB four-mip texture
+budget. All other 1,607 OBJ vertex/normal streams match 10cd8f5; source properties,
+hashes, coverage and exclusions match. All 149 regressions and undefined-name
+checks pass. New probes protect whole-case partitioning, open low basins, real
+wells beneath closed frosted panes, boundary-safe source graphics and grounded
+casters/projecting handles. Static review has no remaining findings. In-game
+placement/pickup, container interactions, multi-cell assembly, glass appearance
+and measured frame times remain pending. CPU preview alpha is not game-alpha
+proof. No live assets, Lua, gameplay, map, load-list or save changes occurred.
+
+Rollback: `.runtime/model-quality/raccoon-refrigeration-before-20261116-120813/`
+and fresh authorized-batch rollback
+`.runtime/model-quality/raccoon-agent-batch-before-20261116-125106/`
+(each 1,668 mod files plus seven configs SHA-verified). Live remains 23726e0.
+Parallel initial drafts are tracked separately in `MODEL_AGENT_WORK.md`; those
+families are not approved until the parent finishes and validates them.
+
+Approved refrigeration checkpoint: `08f80827c14c224d4dddcb036013b37467b5fa69`.

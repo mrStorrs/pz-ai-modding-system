@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "10cd8f53ac43e33bd2d5baf6722fdb634827a56b",
+      "review_commit": "08f80827c14c224d4dddcb036013b37467b5fa69",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10647,8 +10647,11 @@
             "shisan_furniture_1_68",
             "shisan_furniture_1_69"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-refrigeration-review-v1/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "6a83c5186082": {
           "label": "shisan_furniture_1 / Fresh / Freezer",
@@ -10658,8 +10661,11 @@
             "shisan_furniture_1_76",
             "shisan_furniture_1_77"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-refrigeration-review-v1/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "6885e4c4a6de": {
           "label": "shisan_furniture_1 / FrozenTheme / Freezer",
@@ -10695,8 +10701,11 @@
             "shisan_furniture_1_118",
             "shisan_furniture_1_119"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-refrigeration-review-v1/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "8e055355b47e": {
           "label": "shisan_furniture_1 / Luxury / Wardrobe1",
@@ -10833,8 +10842,11 @@
             "shisan_furniture_1_96",
             "shisan_furniture_1_97"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-refrigeration-review-v1/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "99bbccc77eea": {
           "label": "shisan_furniture_1 / Vending / Machine",

@@ -18,7 +18,7 @@
         "shisan_furniture_1_90"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building initial draft",
+      "status": "Ready for parent review",
       "artifacts": ".runtime/model-quality/agent-batch-01/frozen_display",
       "parent_findings": [],
       "approved_commit": null
@@ -31,7 +31,7 @@
         "shisan_furniture_1_94"
       ],
       "agent": "/root/vending_machine",
-      "status": "Building initial draft",
+      "status": "Ready for parent review",
       "artifacts": ".runtime/model-quality/agent-batch-01/vending_machine",
       "parent_findings": [],
       "approved_commit": null
@@ -50,7 +50,7 @@
         "shisan_furniture_1_7"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Building initial draft",
+      "status": "Ready for parent review",
       "artifacts": ".runtime/model-quality/agent-batch-01/luxury_bed",
       "parent_findings": [],
       "approved_commit": null
@@ -67,7 +67,7 @@
         "shisan_furniture_1_26"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Building initial draft",
+      "status": "Ready for parent review",
       "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe1",
       "parent_findings": [],
       "approved_commit": null
@@ -82,7 +82,7 @@
         "shisan_furniture_1_47"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Building initial draft",
+      "status": "Ready for parent review",
       "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe3",
       "parent_findings": [],
       "approved_commit": null
@@ -97,7 +97,7 @@
         "shisan_furniture_1_107"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Building initial draft",
+      "status": "Ready for parent review",
       "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe4",
       "parent_findings": [],
       "approved_commit": null
@@ -114,7 +114,7 @@
         "shisan_furniture_1_117"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Building initial draft",
+      "status": "Ready for parent review",
       "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe5",
       "parent_findings": [],
       "approved_commit": null
@@ -127,7 +127,7 @@
         "shisan_furniture_2_79"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Building initial draft",
+      "status": "Ready for parent review",
       "artifacts": ".runtime/model-quality/agent-batch-01/indoor_bin",
       "parent_findings": [],
       "approved_commit": null
@@ -140,7 +140,7 @@
         "shisan_furniture_2_103"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Building initial draft",
+      "status": "Ready for parent review",
       "artifacts": ".runtime/model-quality/agent-batch-01/metal_ladder",
       "parent_findings": [],
       "approved_commit": null
@@ -149,8 +149,9 @@
   "parent_queue": [
     {
       "family": "Four refrigeration families",
-      "status": "finishing",
-      "artifacts": ".tools/pz-model-packs/raccoon_refrigeration.py"
+      "status": "Approved / committed",
+      "artifacts": ".tools/pz-model-packs/raccoon_refrigeration.py",
+      "approved_commit": "08f80827c14c224d4dddcb036013b37467b5fa69"
     },
     {
       "family": "Woodiness / Bookshelf2 (Luna trial)",
