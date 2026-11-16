@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **33/568 families and 114/1,621 variants reviewed.**
+2026-11-16. **36/568 families and 124/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-535 families and 1,507 variants are unreviewed. In-game checks remain pending.
+532 families and 1,497 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 274,954 triangles, maximum 3,660, seventeen atlas pages, 100,270,080 RGBA
+budget: 279,658 triangles, maximum 3,660, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 94 offline regressions and
+These are static counts, not measured frame times. All 99 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -55,7 +55,7 @@ Verified phase rollback: `.runtime/model-quality/raccoon-before-20261116-132238/
 closure, test-object injection, save mutation or automatic save backup occurred.
 The live project remains at baseline 23726e0; this worktree is not installed.
 
-All 12 kitchen families (40 variants) are now approved. Next: the three TV families (ten variants), then the remaining furniture catalogue.
+All 12 kitchen families (40 variants) are now approved. All three TV families (ten variants) are approved. Next: the 14 shisan_furnace families (50 variants), beginning with the tire-filled timber supports.
 Keep all unreviewed families explicit in the shared progress ledger.
 
 Approved bathroom checkpoint: `de2b26300b5cabd9221feb1494918dec775c63cc`.
@@ -265,7 +265,7 @@ these panes, so actual game transparency remains pending.
 Both source/before/exported front/rear/side whole-assembly comparisons in
 `.runtime/model-quality/raccoon-freezer-review-v2/00.png` were inspected.
 Native loading passes 1,621 bindings with zero unresolved, unchanged source IDs
-and properties, 274,954 triangles total, maximum 3,660, and unchanged 95.62 MiB
+and properties, 279,658 triangles total, maximum 3,660, and unchanged 95.62 MiB
 texture budget with four mips. All other 1,615 OBJ vertex/normal streams match
 132fb45. All 90 regressions and undefined-name checks pass. A shared divider
 fix gives faces exactly on a cell plane one owner; tests protect boundary,
@@ -314,3 +314,40 @@ cannot validate these isolated edits. Live remains at 23726e0. No source map,
 load-list, loot, gameplay, save or running-game changes occurred.
 
 Approved kitchen-props checkpoint: `525046c9f9961e5f0e7eaedf93fdd5c6df3319d1`.
+
+
+TV checkpoint: ten variants across all three shisan_tv families are approved.
+The luxury wall screen is a thin panel with a small rear housing. The bar TV has
+beveled corners, a pitched screen, a reinforced source-textured rear shell,
+actual ribs/fasteners, pivot bearing, articulated arm, wall plate and a visible
+red cable loop. Source rear poses require different panel/arm positions relative
+to their wall plates; render-only pose corrections retain the attached wall
+plane and all source properties. Measured plate-foot projections stay within
+3.2 source pixels in all four facings. S/E cable visibility is reviewed from the
+actual exported assets; a ray regression protects its reference-facing opening.
+
+The antique CRT has a source-derived wood finish, chrome bezel, a genuinely
+curved screen, raised controls, two outward-facing side handles and two separate
+tapered rear lobes. Screen/control colors come from the source S artwork; back
+construction follows the supplied N/W art. Hidden details are inferred. An
+inward handle-face draft and source-edge contamination in the wood texture were
+corrected before native export. Source TV state, CustomItem, IsoTelevision,
+wall/tabletop and signal flags remain unchanged.
+
+All ten source/before/exported front/rear/side comparisons across both pages of
+`.runtime/model-quality/raccoon-tv-review-v2/` were inspected. Discovery includes
+the complete source TV sheet and both baseline comparison pages. Native Viewpoint
+loading passes all 1,621 bindings with zero unresolved, 279,658 triangles total,
+maximum 3,660, and unchanged 95.62 MiB texture budget with four mips. All other
+1,611 OBJ vertex/normal streams match 525046c; all source IDs/properties match.
+All 99 regressions and undefined-name checks pass, including thin screen depth,
+CRT screen curvature, separate rear lobes, grounded tabletop poses, both handle
+normals, measured mount feet and cable visibility. Static review has no remaining
+findings. In-game placement/pickup, wall alignment, TV interaction/on-off display
+and measured frame times remain pending; existing console logs cover the baseline.
+
+Rollback: `.runtime/model-quality/raccoon-tv-before-20261116-091733/`
+(1,668 mod files plus seven configs SHA-verified). Work remains isolated and live
+stays at 23726e0. No source-map, gameplay, Lua, load-list or save changes occurred.
+
+Approved TV checkpoint: `b2392c812551cee155dad287a8096c459a8415cd`.

@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "525046c9f9961e5f0e7eaedf93fdd5c6df3319d1",
+      "review_commit": "b2392c812551cee155dad287a8096c459a8415cd",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -15110,8 +15110,11 @@
             "shisan_tv_6",
             "shisan_tv_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-tv-review-v2/"
+          ]
         },
         "5dfef1bf68bc": {
           "label": "shisan_tv / Bar / WallMounted TV",
@@ -15121,8 +15124,11 @@
             "shisan_tv_72",
             "shisan_tv_73"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-tv-review-v2/"
+          ]
         },
         "b4e58ebc3840": {
           "label": "shisan_tv / Luxury / Television1",
@@ -15130,8 +15136,11 @@
             "shisan_tv_0",
             "shisan_tv_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-tv-review-v2/"
+          ]
         },
         "67a66112cf7f": {
           "label": "shisan_wasteland / Rock1",
