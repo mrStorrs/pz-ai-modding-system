@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "e6029716755d6d4dc64f9acecbd5180482840b5c",
+      "review_commit": "97984628d93f2f5410284e8d4154d9ba25ed45d0",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10446,8 +10446,11 @@
             "shisan_furnace_90",
             "shisan_furnace_91"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-camping-review-v5/00.png",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "2a6210d68755": {
           "label": "shisan_furnace / Coffee / Table1",

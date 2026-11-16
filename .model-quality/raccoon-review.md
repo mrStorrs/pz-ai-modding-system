@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **49/568 families and 170/1,621 variants reviewed.**
+2026-11-16. **50/568 families and 174/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-519 families and 1,451 variants are unreviewed. In-game checks remain pending.
+518 families and 1,447 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 377,278 triangles, maximum 4,164, seventeen atlas pages, 100,270,080 RGBA
+budget: 393,462 triangles, maximum 4,912, seventeen atlas pages, 100,270,080 RGBA
 bytes with four mip levels (95.62 MiB), unchanged from the baseline texture budget.
-These are static counts, not measured frame times. All 128 offline regressions and
+These are static counts, not measured frame times. All 133 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -548,3 +548,45 @@ Rollback: `.runtime/model-quality/raccoon-flipcover-before-20261116-112143/`
 No map, gameplay, Lua, load-list, running-game or save changes occurred.
 
 Approved flip-cover oven checkpoint: `e6029716755d6d4dc64f9acecbd5180482840b5c`.
+
+
+Camping cooking-station checkpoint: the four sprites of this two-cell family
+are approved. Both facings preserve the raised metal hood with rounded end caps,
+handle/hinges, elevated warming rack with burger stack and two buns, loaded main
+grill, glowing coal surface, cutting board, cucumber, sliced food, green stalks,
+knife and five-slot knife block. Other pieces include two side tables, a lidded
+pot, folded hanging towel, two bottles, an open stemmed goblet, condiment jars,
+plated food, hanging utensils, lower pot/canister, plate stacks, stocked crates,
+sloped front hatches, empty tray frames and grounded caster supports. Source
+patches supply steel and steak detail; hidden construction and food depth are
+inferred. Actual food-shaped meshes sit above separate grate bars. Buried coal
+sides and excessive radial subdivisions were removed to keep each section below
+5,000 triangles. Initial inward hood caps, low warming rack and shallow main
+cooking area were corrected. Glass alpha uses the existing RGB-material helper
+followed by an explicit alpha assignment; the failed draft was never promoted.
+
+Both complete source/before/exported front/rear/side comparisons in
+`.runtime/model-quality/raccoon-camping-review-v5/00.png` were inspected.
+Native loading passes all 1,621 bindings, zero unresolved, 393,462 triangles total,
+maximum 4,912 and unchanged 17-page/95.62 MiB four-mip texture budget. The other
+1,617 OBJ vertex/normal streams match e602971; source IDs/properties, hashes,
+coverage and exclusions match. All 133 regressions and undefined-name checks
+pass. Probes protect two-facing whole-station partitioning, grounded support,
+outward hood end caps, open lower storage, both side tables and the goblet bowl.
+Static review has no remaining findings. In-game placement/pickup, stove and
+container interaction, two-cell assembly, glass alpha and measured frame times
+remain pending. All 14 shisan_furnace families and 50 sprites are now approved;
+the remaining 518 Raccoon families retain their unreviewed status.
+
+Rollback: `.runtime/model-quality/raccoon-camping-before-20261116-112547/`
+(1,668 mod files plus seven configs SHA-verified). Live remains at 23726e0.
+No map, gameplay, Lua, load-list, running-game or save changes occurred.
+
+The next source sheet, shisan_furniture_1, has been inspected in full:
+`.runtime/model-quality/raccoon-furniture1-source/000.png` through `003.png`
+(40 assemblies) and `raccoon-furniture1-baseline/00.png` through `07.png`
+(40 complete before/exported comparisons). This is discovery evidence only.
+Notable baseline problems include duplicated shelf parts, block-shaped medical
+beds, wooden substitutes for metal road barriers and sliced bed/wardrobe forms.
+
+Approved camping-station checkpoint: `97984628d93f2f5410284e8d4154d9ba25ed45d0`.
