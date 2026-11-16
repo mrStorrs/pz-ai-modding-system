@@ -22,7 +22,7 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsLiuDingTiles3DModels | 50/50 | 232/232 | Model-complete | Yes | pending |
 | cjsMelosTilesForMiles3DModels | 0/50 | 0/479 | Queued | Baseline installed | pending |
 | cjsPertsPartyTiles3DModels | 0/8 | 0/22 | Queued | Baseline installed | pending |
-| cjsRaccoonCity3DModels | 0/568 | 0/1621 | Queued | Baseline installed | pending |
+| cjsRaccoonCity3DModels | 7/568 | 34/1621 | In progress | Pending update | pending |
 | cjsRavenCreek3DModels | 1/1 | 4/4 | Model-complete | Yes | pending |
 | cjsRoccosTiles3DModels | 269/269 | 1007/1007 | Model-complete | Yes | pending |
 | cjsWillowbrookBastion3DModels | 0/147 | 0/986 | Queued | Baseline installed | pending |
@@ -46,6 +46,7 @@ only task files locally, and do not push.
 ## Current evidence
 
 - [LiuDing review](.model-quality/liuding-review.md): all 232 variants model-complete.
-- [Rocco review](.model-quality/rocco-review.md): exact approved families and remaining work.
+- [Rocco review](.model-quality/rocco-review.md): all 1,007 variants model-complete.
+- [Raccoon review](.model-quality/raccoon-review.md): approved checkpoints and remaining work.
 - [Begonia first pass](BEGONIA_MODEL_QUALITY.md): original 160-variant review and install history.
 - Initial installed payload and pack inventory: [rollout](MODEL_MOD_ROLLOUT.md).

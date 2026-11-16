@@ -133,7 +133,8 @@ def render():
         "## Current evidence",
         "",
         "- [LiuDing review](.model-quality/liuding-review.md): all 232 variants model-complete.",
-        "- [Rocco review](.model-quality/rocco-review.md): exact approved families and remaining work.",
+        "- [Rocco review](.model-quality/rocco-review.md): all 1,007 variants model-complete.",
+        "- [Raccoon review](.model-quality/raccoon-review.md): approved checkpoints and remaining work.",
         "- [Begonia first pass](BEGONIA_MODEL_QUALITY.md): original 160-variant review and install history.",
         "- Initial installed payload and pack inventory: [rollout](MODEL_MOD_ROLLOUT.md).",
     ]

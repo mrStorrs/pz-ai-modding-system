@@ -9714,8 +9714,8 @@
       }
     },
     "cjsRaccoonCity3DModels": {
-      "source": "cjsRaccoonCity3DModels",
-      "review_commit": "23726e06bacf0c773764fc506a784925538de032",
+      "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
+      "review_commit": "de2b26300b5cabd9221feb1494918dec775c63cc",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10163,8 +10163,10 @@
             "shisan_bathroom_18",
             "shisan_bathroom_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "8e262cf5f8d7": {
           "label": "shisan_bathroom / Fancy / Toilet",
@@ -10178,8 +10180,10 @@
             "shisan_bathroom_30",
             "shisan_bathroom_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "b6ec66e6b8c3": {
           "label": "shisan_bathroom / Luxury / Bathtub",
@@ -10193,8 +10197,10 @@
             "shisan_bathroom_8",
             "shisan_bathroom_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "b3c1563e9b96": {
           "label": "shisan_bathroom / Luxury / Partition",
@@ -10202,8 +10208,10 @@
             "shisan_bathroom_22",
             "shisan_bathroom_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "8124f5fcba9d": {
           "label": "shisan_bathroom / Luxury / Tissue1",
@@ -10213,8 +10221,10 @@
             "shisan_bathroom_34",
             "shisan_bathroom_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "e33d12feca6b": {
           "label": "shisan_bathroom / Luxury / Urinal1",
@@ -10222,8 +10232,10 @@
             "shisan_bathroom_20",
             "shisan_bathroom_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "14d22500292c": {
           "label": "shisan_bathroom / Luxury / Wash Basin1",
@@ -10235,8 +10247,10 @@
             "shisan_bathroom_4",
             "shisan_bathroom_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "ad02e739ee7e": {
           "label": "shisan_bedroom / Guitar",
