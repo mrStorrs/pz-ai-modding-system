@@ -1,0 +1,161 @@
+{
+  "thread_limit": 10,
+  "build_slots": 9,
+  "finishing_owner": "parent",
+  "fixes_returned_to_agents": false,
+  "batch": "01",
+  "pack": "cjsRaccoonCity3DModels",
+  "assignments": [
+    {
+      "slug": "frozen_display",
+      "family": "shisan_furniture_1 / FrozenTheme / Freezer",
+      "sprites": [
+        "shisan_furniture_1_80",
+        "shisan_furniture_1_81",
+        "shisan_furniture_1_82",
+        "shisan_furniture_1_88",
+        "shisan_furniture_1_89",
+        "shisan_furniture_1_90"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-batch-01/frozen_display",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "vending_machine",
+      "family": "shisan_furniture_1 / Vending / Machine",
+      "sprites": [
+        "shisan_furniture_1_86",
+        "shisan_furniture_1_94"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-batch-01/vending_machine",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "luxury_bed",
+      "family": "shisan_furniture_1 / Luxury / Bed1",
+      "sprites": [
+        "shisan_furniture_1_0",
+        "shisan_furniture_1_1",
+        "shisan_furniture_1_2",
+        "shisan_furniture_1_3",
+        "shisan_furniture_1_4",
+        "shisan_furniture_1_5",
+        "shisan_furniture_1_6",
+        "shisan_furniture_1_7"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-batch-01/luxury_bed",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "wardrobe1",
+      "family": "shisan_furniture_1 / Luxury / Wardrobe1",
+      "sprites": [
+        "shisan_furniture_1_16",
+        "shisan_furniture_1_17",
+        "shisan_furniture_1_18",
+        "shisan_furniture_1_24",
+        "shisan_furniture_1_25",
+        "shisan_furniture_1_26"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "wardrobe3",
+      "family": "shisan_furniture_1 / Luxury / Wardrobe3",
+      "sprites": [
+        "shisan_furniture_1_38",
+        "shisan_furniture_1_39",
+        "shisan_furniture_1_46",
+        "shisan_furniture_1_47"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe3",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "wardrobe4",
+      "family": "shisan_furniture_1 / Luxury / Wardrobe4",
+      "sprites": [
+        "shisan_furniture_1_104",
+        "shisan_furniture_1_105",
+        "shisan_furniture_1_106",
+        "shisan_furniture_1_107"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe4",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "wardrobe5",
+      "family": "shisan_furniture_1 / Luxury / Wardrobe5",
+      "sprites": [
+        "shisan_furniture_1_112",
+        "shisan_furniture_1_113",
+        "shisan_furniture_1_114",
+        "shisan_furniture_1_115",
+        "shisan_furniture_1_116",
+        "shisan_furniture_1_117"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe5",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "indoor_bin",
+      "family": "shisan_furniture_2 / Bin / IndoorBin",
+      "sprites": [
+        "shisan_furniture_2_78",
+        "shisan_furniture_2_79"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-batch-01/indoor_bin",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "metal_ladder",
+      "family": "shisan_furniture_2 / Metal / Ladder",
+      "sprites": [
+        "shisan_furniture_2_102",
+        "shisan_furniture_2_103"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-batch-01/metal_ladder",
+      "parent_findings": [],
+      "approved_commit": null
+    }
+  ],
+  "parent_queue": [
+    {
+      "family": "Four refrigeration families",
+      "status": "finishing",
+      "artifacts": ".tools/pz-model-packs/raccoon_refrigeration.py"
+    },
+    {
+      "family": "Woodiness / Bookshelf2 (Luna trial)",
+      "status": "finishing",
+      "artifacts": ".runtime/model-quality/luna-ornate-bookcase-trial-20261116-202044/"
+    }
+  ]
+}
