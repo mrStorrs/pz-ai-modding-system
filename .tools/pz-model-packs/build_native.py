@@ -239,6 +239,7 @@ from raccoon_kfc_poster4 import make as raccoon_kfc_poster4_model
 from raccoon_kfc_logo import make as raccoon_kfc_logo_model
 from raccoon_institute_doctor import make as raccoon_institute_doctor_model
 from raccoon_institute_nurse import make as raccoon_institute_nurse_model
+from raccoon_piano_white import make as raccoon_piano_white_model
 from furniture_scope import reason as scope_reason
 from display_props import make as display_model
 from clutter_hulls import make as clutter_model
@@ -817,6 +818,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_kfc_logo_model, source_art=art),
             partial(raccoon_institute_doctor_model, source_art=art),
             partial(raccoon_institute_nurse_model, source_art=art),
+            partial(raccoon_piano_white_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(

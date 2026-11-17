@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **241/568 families and 781/1,621 variants reviewed.**
+2026-11-17. **242/568 families and 793/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-327 families and 840 variants are not yet completed. In-game checks remain pending.
+326 families and 828 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,234,202 triangles, maximum 4,986, 19 atlas pages, 151,797,760 RGBA
+budget: 1,249,516 triangles, maximum 4,986, 19 atlas pages, 151,797,760 RGBA
 bytes with four mip levels (144.77 MiB).
-These are static counts, not measured frame times. All 304 offline regressions and
+These are static counts, not measured frame times. All 306 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -3069,3 +3069,17 @@ Rollback `.runtime/model-quality/raccoon-refined-advertising-lettering-clinician
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-advertising-lettering-clinicians integration: `b65ba766d7be926545ecb52d1ff01fea064c56c4`.
+
+
+White Piano family/twelve original multi-cell sprites independently reviewed after parent finishing. Native12/17346,max2629; two whole actual source/before/front/rear/side views and all12 individual front/rear/side sections inspected. Parent restricted white finish recovery seeds to the real raised-lid footprint so unrelated white keyboard pixels cannot form false stripes; shared measured lid outlines/poses keep mask and physical geometry coherent. Correct observed E top/S underside finishes are mapped through each authored hinge pose, preserving known opposite-side appearance. Parent removed front-photo imprints from concealed leg/stretcher faces, retaining physical ivory/gold finish, and constrained new smooth normals to outward facet agreement after a caught native winding failure. Two regressions protect lid-only sampling and original trim offsets; native check was never bypassed. Final refactor OBJ/PNG/MTL bytes equal reviewed v6. All actual face coordinates match the initial native candidate; only materials/UV/normals changed, preserving source-pose geometry and ownership. Fresh actual-export localUV/source/cold-warm-reverse/shared-normal/gap/finite/positive signed volume and oriented area-flux checks pass. All88 keys(A0-C8),52 white/36 black top columns and exact top areas are verified from actual exported geometry; no duplicate world triangles, floor0 and exact assigned leg/score/lid strips pass. Source S/E lid/case outlines intentionally retain the two different photographed poses. Original score/filigree, ornate knee mounts, cabriole legs, scalloped stretcher/pedals and white/gold source finishes remain. Unseen support backs/undersides are inferred clean ivory/gold; microfiligree, refraction and photographic lighting are limited by the source/triangle budget. No runtime placement/pickup/lighting or measured frame-time claim. Cammy remains unapproved parent work; KFC K is independently approved but pending a later integration and is not credited here.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,249,516
+triangles, max 4,986, 19 pages and 144.77 MiB four-mip RGBA.
+All 306 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-white-piano-geometry-delta.json` verifies all 1,605 outside-target
+vertex/normal streams and source metadata against b65ba766d7be926545ecb52d1ff01fea064c56c4. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-white-piano-before-20261117-131442/` contains 1,670 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-white-piano integration: `fbfc794d6407b109e1004056c8a50c4462528af8`.

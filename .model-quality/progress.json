@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4",
+      "review_commit": "fbfc794d6407b109e1004056c8a50c4462528af8",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -14055,8 +14055,18 @@
             "shisan_otherfurniture_84",
             "shisan_otherfurniture_85"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/piano-white-parent/final-v7",
+            ".runtime/model-quality/piano-white-parent/finish-v6-validation.log",
+            ".runtime/model-quality/piano-white-parent/assembly-checks.json",
+            ".runtime/model-quality/piano-white-parent/finish-v6-geometry-proof.json",
+            ".runtime/model-quality/piano-white-parent/finish-v6-sections-0.png",
+            ".runtime/model-quality/piano-white-parent/finish-v6-sections-1.png",
+            ".runtime/model-quality/raccoon-refined-white-piano-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-white-piano-geometry-delta.json"
+          ],
+          "review_commit": "fbfc794d6407b109e1004056c8a50c4462528af8"
         },
         "5c71114d5bf4": {
           "label": "shisan_otherfurniture / Sword / Rack",

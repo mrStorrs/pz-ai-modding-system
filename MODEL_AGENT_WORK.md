@@ -166,7 +166,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/frozen_display | Obstacle / Prohibit | 2 | Approved / committed | [obstacle_prohibit](.runtime/model-quality/agent-rolling/obstacle_prohibit/REPORT.md) | 996ee431c79796d9433cbdd2a87de734932c4ed7 |
 | /root/wardrobe5 | ResidentEvil / Easel | 2 | Approved / committed | [resident_evil_easel](.runtime/model-quality/agent-rolling/resident_evil_easel/REPORT.md) | 996ee431c79796d9433cbdd2a87de734932c4ed7 |
 | /root/wardrobe4 | Luxury / Pendant3 | 1 | Approved / committed | [luxury_pendant3](.runtime/model-quality/agent-rolling/luxury_pendant3/REPORT.md) | ab1e9ce7b52e846332794fbb56186db859167fe1 |
-| /root/metal_ladder | Piano / White | 12 | Parent finishing / not approved | [piano_white](.runtime/model-quality/agent-rolling/piano_white/REPORT.md) | Pending |
+| /root/metal_ladder | Piano / White | 12 | Approved / committed | [piano_white](.runtime/model-quality/agent-rolling/piano_white/REPORT.md) | fbfc794d6407b109e1004056c8a50c4462528af8 |
 | /root/wardrobe5 | Luxury / Pendant4 | 1 | Approved / committed | [luxury_pendant4](.runtime/model-quality/agent-rolling/luxury_pendant4/REPORT.md) | 83845e0b95092481e563401a5f968c2d45da00d3 |
 | /root/luxury_bed | Luxury / Couch3 | 8 | Approved / committed | [luxury_couch3](.runtime/model-quality/agent-rolling/luxury_couch3/REPORT.md) | 70d95b3244039df7a439f3f44ba3b054a264c11a |
 | /root/frozen_display | Obstacle / Wooden Fence1 | 2 | Approved / committed | [obstacle_wooden_fence1](.runtime/model-quality/agent-rolling/obstacle_wooden_fence1/REPORT.md) | ab1e9ce7b52e846332794fbb56186db859167fe1 |
@@ -192,7 +192,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/indoor_bin | KFC / Poster2 | 2 | Approved / committed | [kfc_poster2](.runtime/model-quality/agent-rolling/kfc_poster2/REPORT.md) | b65ba766d7be926545ecb52d1ff01fea064c56c4 |
 | /root/luxury_bed | KFC / Sign2 | 3 | Refining / reference matching | [kfc_sign2](.runtime/model-quality/agent-rolling/kfc_sign2/REPORT.md) | Pending |
 | /root/frozen_display | KFC / Logo | 2 | Approved / committed | [kfc_logo](.runtime/model-quality/agent-rolling/kfc_logo/REPORT.md) | b65ba766d7be926545ecb52d1ff01fea064c56c4 |
-| /root/metal_ladder | KFC / K | 3 | Refining / reference matching | [kfc_k](.runtime/model-quality/agent-rolling/kfc_k/REPORT.md) | Pending |
+| /root/metal_ladder | KFC / K | 3 | Parent finishing / approved awaiting integration | [kfc_k](.runtime/model-quality/agent-rolling/kfc_k/REPORT.md) | Pending |
 | /root/vending_machine | KFC / Poster4 | 1 | Approved / committed | [kfc_poster4](.runtime/model-quality/agent-rolling/kfc_poster4/REPORT.md) | b65ba766d7be926545ecb52d1ff01fea064c56c4 |
 | /root/wardrobe4 | KFC / Product Display2 | 1 | Approved / committed | [kfc_product_display2](.runtime/model-quality/agent-rolling/kfc_product_display2/REPORT.md) | b65ba766d7be926545ecb52d1ff01fea064c56c4 |
 | /root/wardrobe3 | Arcade / Machine1 | 4 | Refining / reference matching | [bar_arcade_machine1](.runtime/model-quality/agent-rolling/bar_arcade_machine1/REPORT.md) | Pending |
@@ -201,6 +201,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/frozen_display | Bar / Counter3 | 4 | Refining / reference matching | [bar_counter3](.runtime/model-quality/agent-rolling/bar_counter3/REPORT.md) | Pending |
 | /root/indoor_bin | Bar / Corner Counter2 | 4 | Refining / reference matching | [bar_corner_counter2](.runtime/model-quality/agent-rolling/bar_corner_counter2/REPORT.md) | Pending |
 | /root/vending_machine | Bar / Couch | 4 | Refining / reference matching | [bar_couch](.runtime/model-quality/agent-rolling/bar_couch/REPORT.md) | Pending |
+| /root/metal_ladder | Bar / Corner Counter1 | 4 | Refining / reference matching | [bar_corner_counter1](.runtime/model-quality/agent-rolling/bar_corner_counter1/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -210,9 +211,9 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **Four refrigeration families** — Approved / committed; `.tools/pz-model-packs/raccoon_refrigeration.py`.
 - **Woodiness / Bookshelf2 (Luna trial)** — Approved / committed; `.runtime/model-quality/luna-ornate-bookcase-trial-20261116-202044/`.
 - **Bar / Cammy White** — Parent finishing / not approved: lap anatomy and material segmentation; `.runtime/model-quality/bar-cammy-white-parent/`.
-- **institute_doctor** — Approved awaiting integration; parent final corrections and fresh validation complete; `.runtime/model-quality/institute-doctor-parent`.
-- **piano_white** — Parent finishing / not approved; `.runtime/model-quality/piano-white-parent`.
-- **institute_nurse** — Approved awaiting integration; parent final corrections and fresh validation complete; `.runtime/model-quality/institute-nurse-parent`.
+- **institute_doctor** — Approved / committed; `.runtime/model-quality/institute-doctor-parent`.
+- **piano_white** — Approved / committed; `.runtime/model-quality/piano-white-parent`.
+- **institute_nurse** — Approved / committed; `.runtime/model-quality/institute-nurse-parent`.
 
 ## Gate before immediate reassignment
 
