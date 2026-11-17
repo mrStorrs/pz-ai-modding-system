@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **158/568 families and 529/1,621 variants reviewed.**
+2026-11-17. **159/568 families and 531/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-410 families and 1,092 variants are unreviewed. In-game checks remain pending.
+409 families and 1,090 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 848,125 triangles, maximum 4,912, 17 atlas pages, 122,552,320 RGBA
-bytes with four mip levels (116.88 MiB).
-These are static counts, not measured frame times. All 264 offline regressions and
+budget: 856,457 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
+bytes with four mip levels (119.53 MiB).
+These are static counts, not measured frame times. All 266 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2314,3 +2314,18 @@ Rollback `.runtime/model-quality/raccoon-vending5-before-20261117-033929/` conta
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved vending5 integration: `a13a492f0e618b25dda4edd21e616c8847465a6d`.
+
+
+One Pepsi glass-door merchandiser family/two facings passed parent review; builder immediately moved to Guitar Amplifier. Parent restored the missed fourth can row/fifth shelf level, filled observed layered stock depth using detailed front cans and cheaper closed rear cans (112 modeled cans plus four lower bottles; exact depth quantity remains inferred). Original Pepsi globe/wordmark and source white label detail replace generic bands while observed blue/green/red/yellow groups remain. Parent removed advertisement contamination from the rear paint, used clean sampled cyan, rebuilt the lower bottle shoulder/neck/cap into one connected closed profile without internal caps and fitted both original alpha silhouettes/anchors. Both independent portrait/straw/can side ads, actual header, mounted pull, finite door and physical lower louvers preserved. Exact native2/8356, all actual-export front/rear/side plus alpha-aware views pass independently and in shared atlas; floorZ0, source bounds, zero duplicates, glassalpha28, true cavity and supported stock verified. Regressions protect drink shell closure and shelf contact. Ads retain full source detail; final pack18 pages/119.53125MiB four-mip RGBA is a static budget, with no runtime frame-time claim. Fine label identities/glare and rear surfaces are approximations; actual in-game placement/pickup/glass sorting pending.
+
+Full native loading passes 1,621 bindings, zero unresolved, 856,457
+triangles, max 4,912, 18 pages and 119.53 MiB four-mip RGBA.
+All 266 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-vending6-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against a13a492. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-vending6-before-20261117-035320/` contains 1,670 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved vending6 integration: `b59059c54544d9ea34a9f5d86efefb334e3f7cef`.
