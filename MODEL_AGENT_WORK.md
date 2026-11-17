@@ -138,9 +138,11 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/indoor_bin | shisan_furniture_5 / Sculpture / People1 | 2 | Draft ready / parent review | [sculpture_people1](.runtime/model-quality/agent-rolling/sculpture_people1/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_5 / Sculpture / People2 | 2 | Draft ready / parent review | [sculpture_people2](.runtime/model-quality/agent-rolling/sculpture_people2/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_3 / Wooden / Tool table | 4 | Draft ready / parent review | [wooden_tool_table](.runtime/model-quality/agent-rolling/wooden_tool_table/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_bar / Bar / Table1 | 4 | Draft ready / parent review | [bar_table1](.runtime/model-quality/agent-rolling/bar_table1/REPORT.md) | Pending |
-| /root/wardrobe1 | shisan_bar / Bar / Table2 | 4 | Draft ready / parent review | [bar_table2](.runtime/model-quality/agent-rolling/bar_table2/REPORT.md) | Pending |
-| /root/metal_ladder | shisan_bar / Speaker / Cabinet | 2 | Building initial draft | [bar_speaker_cabinet](.runtime/model-quality/agent-rolling/bar_speaker_cabinet/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_bar / Bar / Table1 | 4 | Approved / committed | [bar_table1](.runtime/model-quality/agent-rolling/bar_table1/REPORT.md) | 5b6df80a0c651f05ed498b3e33ca1599f9ac85e1 |
+| /root/wardrobe1 | shisan_bar / Bar / Table2 | 4 | Approved / awaiting integration | [bar_table2](.runtime/model-quality/agent-rolling/bar_table2/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_bar / Speaker / Cabinet | 2 | Draft ready / parent review | [bar_speaker_cabinet](.runtime/model-quality/agent-rolling/bar_speaker_cabinet/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_kfc / KFC / Chair | 4 | Building initial draft | [kfc_chair](.runtime/model-quality/agent-rolling/kfc_chair/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_kfc / KFC / Table1 | 4 | Building initial draft | [kfc_table1](.runtime/model-quality/agent-rolling/kfc_table1/REPORT.md) | Pending |
 
 ## Pending parent findings
 

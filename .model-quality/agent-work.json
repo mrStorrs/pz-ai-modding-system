@@ -2031,10 +2031,12 @@
         "shisan_bar_99"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Draft ready / parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_table1",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent recovered clean full teal finish per facing with paper/card masking, removed photographic alpha-margin contamination, reduced print oversampling and seated magazine/newspaper/packet. Native4/932, all actual views, positive closed top/papers/tent, floor0/no dup/source/cache integrity pass."
+      ],
+      "approved_commit": "5b6df80a0c651f05ed498b3e33ca1599f9ac85e1"
     },
     {
       "slug": "bar_table2",
@@ -2046,9 +2048,11 @@
         "shisan_bar_103"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Draft ready / parent review",
+      "status": "Approved / awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_table2",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent retained independently observed printed top layouts and source-derived slab bounds, reduced oversampled top textures to128x80 and required complete original facings. Native4/632, all actual views, positive closed volume each facing, floor0/no dup/clear under-table ray/cache/source integrity passed."
+      ],
       "approved_commit": null
     },
     {
@@ -2059,8 +2063,38 @@
         "shisan_bar_85"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Building initial draft",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_speaker_cabinet",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "kfc_chair",
+      "family": "shisan_kfc / KFC / Chair",
+      "sprites": [
+        "shisan_kfc_28",
+        "shisan_kfc_29",
+        "shisan_kfc_30",
+        "shisan_kfc_31"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/kfc_chair",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "kfc_table1",
+      "family": "shisan_kfc / KFC / Table1",
+      "sprites": [
+        "shisan_kfc_24",
+        "shisan_kfc_25",
+        "shisan_kfc_26",
+        "shisan_kfc_27"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/kfc_table1",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -2080,11 +2114,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve motorcycle arcade with grounded round tire and source-aligned simulator committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "4a7ac3b41565e5c679c28be9846c69f9eccf4e62",
-    "last_approved_asset_commit": "4a7ac3b41565e5c679c28be9846c69f9eccf4e62",
-    "visual_evidence": ".runtime/model-quality/raccoon-arcade-machine4-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-arcade-machine4-v1-build.log"
+    "status": "Approve oval teal coffee table with source finish and seated printed contents committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "5b6df80a0c651f05ed498b3e33ca1599f9ac85e1",
+    "last_approved_asset_commit": "5b6df80a0c651f05ed498b3e33ca1599f9ac85e1",
+    "visual_evidence": ".runtime/model-quality/raccoon-bar-table1-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-bar-table1-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

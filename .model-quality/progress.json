@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "4a7ac3b41565e5c679c28be9846c69f9eccf4e62",
+      "review_commit": "5b6df80a0c651f05ed498b3e33ca1599f9ac85e1",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -9839,8 +9839,14 @@
             "shisan_bar_98",
             "shisan_bar_99"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-table1-parent/second-v2",
+            ".runtime/model-quality/bar-table1-parent/probes.json",
+            ".runtime/model-quality/raccoon-bar-table1-pack-review-v1",
+            ".runtime/model-quality/raccoon-bar-table1-geometry-delta.json"
+          ],
+          "review_commit": "5b6df80a0c651f05ed498b3e33ca1599f9ac85e1"
         },
         "7565340bd9bb": {
           "label": "shisan_bar / Bar / Table2",

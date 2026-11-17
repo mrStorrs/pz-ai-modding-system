@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **183/568 families and 599/1,621 variants reviewed.**
+2026-11-17. **184/568 families and 603/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-385 families and 1,022 variants are not yet completed. In-game checks remain pending.
+384 families and 1,018 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 954,025 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 954,813 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
 These are static counts, not measured frame times. All 294 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2691,3 +2691,17 @@ Rollback `.runtime/model-quality/raccoon-arcade-machine4-before-20261117-074458/
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved arcade-machine4 integration: `4a7ac3b41565e5c679c28be9846c69f9eccf4e62`.
+
+
+One BarTable1 family/four sprites passed parent finishing; builder immediately moved to KFC Chair. Oval low teal table retains open angular metal base, actual newspaper/magazine and folded red-white tabletop tent. Original S/E content layouts and observed tent faces preserved. Parent recovered each full source teal finish with printed items explicitly masked out before hidden-field continuation, removing photo/edge contamination and retaining genuine broad reflections. Printed textures reduced to source resolution, E paper crop corrected to stay within opaque original art, and magazine/newspaper/tent seated on real surface. Exact native4/932, every actual-export whole front/rear/side, positive closed top0.0517861/tent0.00076375/paper volumes, floorZ0/zero duplicates, content contactZ0.53 and cold/warm/source integrity pass. Full native1617/954813 and294 regressions pass;1613 outside-target vertex/normal streams/source metadata unchanged. Four excluded variants unchanged. Base topology, hidden tabletop under papers and fine metal wear inferred; runtime placement/pickup/surface behavior and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 954,813
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 294 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-bar-table1-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against 4a7ac3b. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-bar-table1-before-20261117-075351/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved bar-table1 integration: `5b6df80a0c651f05ed498b3e33ca1599f9ac85e1`.
