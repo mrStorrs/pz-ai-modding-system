@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **185/568 families and 607/1,621 variants reviewed.**
+2026-11-17. **186/568 families and 611/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-383 families and 1,014 variants are not yet completed. In-game checks remain pending.
+382 families and 1,010 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 955,301 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 959,357 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
-These are static counts, not measured frame times. All 294 offline regressions and
+These are static counts, not measured frame times. All 295 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2719,3 +2719,17 @@ Rollback `.runtime/model-quality/raccoon-bar-table2-before-20261117-075822/` con
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved bar-table2 integration: `6e5cb1cc8eb461d2a3c4a968b36bb0e9d6dc5140`.
+
+
+One Wooden Tool Table family/four sprites passed parent finishing; builder immediately moved to KFC Table2. Full two-bay timber bench retains pegboard/hanging and loose tools, red wheeled seven-drawer chest, open blue shelf, real jaw-gap vise/spindle, tape roll and mounted twin-tube work light. Parent fit whole source proportions/anchors while keeping casters circular, sampled full original top-plank and separate vertical-post grain, brightened source pegboard/tube finish and removed the tape rolls internal sector caps by rebuilding one closed annulus. Exact native4/4200, both actual-export whole front/rear/side views, positive closed tape volume0.000252, clear tape bore to tabletop and vise gap to lower body, open right bay, floorZ0/no duplicates, circular caster dimensions and cold/warm/source integrity pass. New regression protects closed outward tape roll with no internal caps. Full native1617/959357 and295 regressions pass;1613 outside-target vertex/normal streams/source metadata unchanged. Four excluded variants unchanged. Fine tools/pegboard wear, rear drawer finish and hidden support details inferred; runtime placement/container/bench surface/pickup/lighting and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 959,357
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 295 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-wooden-tool-table-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against 6e5cb1c. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-wooden-tool-table-before-20261117-081704/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved wooden-tool-table integration: `aa2932f17b0b9b4af0aa1bb02c1b7d46b7c8a0f5`.

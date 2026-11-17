@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "6e5cb1cc8eb461d2a3c4a968b36bb0e9d6dc5140",
+      "review_commit": "aa2932f17b0b9b4af0aa1bb02c1b7d46b7c8a0f5",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11618,8 +11618,14 @@
             "shisan_furniture_3_46",
             "shisan_furniture_3_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/wooden-tool-table-parent/final-v4",
+            ".runtime/model-quality/wooden-tool-table-parent/probes.json",
+            ".runtime/model-quality/raccoon-wooden-tool-table-pack-review-v1",
+            ".runtime/model-quality/raccoon-wooden-tool-table-geometry-delta.json"
+          ],
+          "review_commit": "aa2932f17b0b9b4af0aa1bb02c1b7d46b7c8a0f5"
         },
         "421f6cda3100": {
           "label": "shisan_furniture_4 / Birdcage3",

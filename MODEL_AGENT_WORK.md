@@ -137,12 +137,13 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/vending_machine | shisan_furniture_5 / Sculpture / Knight2 | 2 | Draft ready / parent review | [sculpture_knight2](.runtime/model-quality/agent-rolling/sculpture_knight2/REPORT.md) | Pending |
 | /root/indoor_bin | shisan_furniture_5 / Sculpture / People1 | 2 | Draft ready / parent review | [sculpture_people1](.runtime/model-quality/agent-rolling/sculpture_people1/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_5 / Sculpture / People2 | 2 | Draft ready / parent review | [sculpture_people2](.runtime/model-quality/agent-rolling/sculpture_people2/REPORT.md) | Pending |
-| /root/frozen_display | shisan_furniture_3 / Wooden / Tool table | 4 | Draft ready / parent review | [wooden_tool_table](.runtime/model-quality/agent-rolling/wooden_tool_table/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_3 / Wooden / Tool table | 4 | Approved / committed | [wooden_tool_table](.runtime/model-quality/agent-rolling/wooden_tool_table/REPORT.md) | aa2932f17b0b9b4af0aa1bb02c1b7d46b7c8a0f5 |
 | /root/wardrobe3 | shisan_bar / Bar / Table1 | 4 | Approved / committed | [bar_table1](.runtime/model-quality/agent-rolling/bar_table1/REPORT.md) | 5b6df80a0c651f05ed498b3e33ca1599f9ac85e1 |
 | /root/wardrobe1 | shisan_bar / Bar / Table2 | 4 | Approved / committed | [bar_table2](.runtime/model-quality/agent-rolling/bar_table2/REPORT.md) | 6e5cb1cc8eb461d2a3c4a968b36bb0e9d6dc5140 |
 | /root/metal_ladder | shisan_bar / Speaker / Cabinet | 2 | Draft ready / parent review | [bar_speaker_cabinet](.runtime/model-quality/agent-rolling/bar_speaker_cabinet/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_kfc / KFC / Chair | 4 | Building initial draft | [kfc_chair](.runtime/model-quality/agent-rolling/kfc_chair/REPORT.md) | Pending |
-| /root/wardrobe1 | shisan_kfc / KFC / Table1 | 4 | Building initial draft | [kfc_table1](.runtime/model-quality/agent-rolling/kfc_table1/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_kfc / KFC / Chair | 4 | Draft ready / parent review | [kfc_chair](.runtime/model-quality/agent-rolling/kfc_chair/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_kfc / KFC / Table1 | 4 | Draft ready / parent review | [kfc_table1](.runtime/model-quality/agent-rolling/kfc_table1/REPORT.md) | Pending |
+| /root/frozen_display | shisan_kfc / KFC / Table2 | 2 | Building initial draft | [kfc_table2](.runtime/model-quality/agent-rolling/kfc_table2/REPORT.md) | Pending |
 
 ## Pending parent findings
 

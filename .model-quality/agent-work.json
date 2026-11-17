@@ -2016,10 +2016,12 @@
         "shisan_furniture_3_47"
       ],
       "agent": "/root/frozen_display",
-      "status": "Draft ready / parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wooden_tool_table",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent source-fitted complete bench while preserving round grounded casters; separate real top-plank/post grain and brighter pegboard/light finish, rebuilt tape as one closed annulus removing internal faces. Native4/4200; all actual views, tape/jaw/open-bay rays, circular casters, floor0/no dup/cache/source integrity pass."
+      ],
+      "approved_commit": "aa2932f17b0b9b4af0aa1bb02c1b7d46b7c8a0f5"
     },
     {
       "slug": "bar_table1",
@@ -2078,7 +2080,7 @@
         "shisan_kfc_31"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Building initial draft",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_chair",
       "parent_findings": [],
       "approved_commit": null
@@ -2093,8 +2095,21 @@
         "shisan_kfc_27"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Building initial draft",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_table1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "kfc_table2",
+      "family": "shisan_kfc / KFC / Table2",
+      "sprites": [
+        "shisan_kfc_22",
+        "shisan_kfc_23"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/kfc_table2",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -2114,11 +2129,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve distressed printed table with open twin-pedestal base committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "6e5cb1cc8eb461d2a3c4a968b36bb0e9d6dc5140",
-    "last_approved_asset_commit": "6e5cb1cc8eb461d2a3c4a968b36bb0e9d6dc5140",
-    "visual_evidence": ".runtime/model-quality/raccoon-bar-table2-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-bar-table2-v1-build.log"
+    "status": "Approve source-fitted tool workbench with complete hardware and real tape bore committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "aa2932f17b0b9b4af0aa1bb02c1b7d46b7c8a0f5",
+    "last_approved_asset_commit": "aa2932f17b0b9b4af0aa1bb02c1b7d46b7c8a0f5",
+    "visual_evidence": ".runtime/model-quality/raccoon-wooden-tool-table-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-wooden-tool-table-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
