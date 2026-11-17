@@ -108,6 +108,7 @@ Run only the probes relevant to the changed files and user request.
 - For `media/scripts/*.txt`, validate the exact item, recipe, or block changed. Broad greps can false-pass when helper items share values.
 - Check B42 script compatibility for recipe syntax, result references, categories, tags, display names, and item inheritance.
 - Verify icon/model/texturepack references against actual files or pack contents.
+- For generated `.tiles`, validate each tileset number is 1–512 (not zero-based), as well as count limits. Run the active engine's property-string and tile loaders headlessly and assert expected sprite/grid counts; a custom parser round trip alone can accept engine-invalid data.
 - After broadening a feature, grep stale nouns in tooltips, context labels, debug labels, translations, and docs.
 
 ## Findings Format
