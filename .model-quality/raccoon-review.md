@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **136/568 families and 460/1,621 variants reviewed.**
+2026-11-16. **137/568 families and 461/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-432 families and 1,161 variants are unreviewed. In-game checks remain pending.
+431 families and 1,160 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 723,797 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 728,285 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 238 offline regressions and
+These are static counts, not measured frame times. All 240 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1943,3 +1943,32 @@ Rollback `.runtime/model-quality/raccoon-stack-tire1-before-20261116-230745/` co
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved stack-tire1 integration: `d741a58c1397b78f8c52024a6e6ddc3fd7986461`.
+
+
+One Stack Tire2 family/sprite integrated after individual parent approval and
+immediate reassignment to Special Tire10. Parent corrected the high inner bead,
+recessed rusty dish, pale rim width and overdeep/occluded center plate, while
+retaining the actual axle and five lug openings. Rust now maps continuously
+rather than repeating per tiny face. Source wear stays on observed rubber;
+hidden rubber is inferred clean. Silent finish fallback was removed. Removing
+unseen inferred lower steel rims allowed smoother casings while reducing4936
+to4872 triangles. All six real annular casings and swept closed lugs remain.
+Independent exact-one native4872 and source-before/actual-export front/rear/side
+review passed at stack-tire2-parent/final-v4. Width19..111px matches source;
+top76.12px matches76px. FloorZ0 and actual rim-centered through-bore ray pass.
+Both handed tread prototypes have paired directed edges and positive signed
+volume, protecting against inside-out closed shells; new regressions cover that
+and the grounded source-sized open stack. Final shared-atlas views inspected.
+Unseen wear, hidden wheel internals and exact tiny hole outlines remain inferred.
+
+Full native loading passes 1,621 bindings, zero unresolved, 728,285
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 240 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-stack-tire2-geometry-delta.json` verifies all 1,620 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against d741a58. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-stack-tire2-before-20261116-231920/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved stack-tire2 integration: `d5b3511232889037ee659aa24126c1a6bb22ecf6`.

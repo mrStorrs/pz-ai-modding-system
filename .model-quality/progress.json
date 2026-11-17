@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "d741a58c1397b78f8c52024a6e6ddc3fd7986461",
+      "review_commit": "d5b3511232889037ee659aa24126c1a6bb22ecf6",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12036,8 +12036,13 @@
           "sprites": [
             "shisan_furniture_4_17"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/stack-tire2-parent/final-v4",
+            ".runtime/model-quality/raccoon-stack-tire2-pack-review-v1",
+            ".runtime/model-quality/raccoon-stack-tire2-geometry-delta.json"
+          ],
+          "review_commit": "d5b3511232889037ee659aa24126c1a6bb22ecf6"
         },
         "60788c1c5b32": {
           "label": "shisan_furniture_4 / Stack / Tire3",

@@ -78,7 +78,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe3 | shisan_furniture_4 / Specially / Alternator | 2 | Approved / committed | [special_alternator](.runtime/model-quality/agent-rolling/special_alternator/REPORT.md) | 743c7b907eb47df9d1f28775992c9b1eece3b2b6 |
 | /root/wardrobe1 | shisan_furniture_4 / Steel / Column | 2 | Approved / committed | [steel_column](.runtime/model-quality/agent-rolling/steel_column/REPORT.md) | 65fee5332887ec8daa02083753f290fef8e1b7d1 |
 | /root/wardrobe4 | shisan_furniture_4 / Stack / Tire1 | 1 | Approved / committed | [stack_tire1](.runtime/model-quality/agent-rolling/stack_tire1/REPORT.md) | d741a58c1397b78f8c52024a6e6ddc3fd7986461 |
-| /root/wardrobe5 | shisan_furniture_4 / Stack / Tire2 | 1 | Building initial draft | [stack_tire2](.runtime/model-quality/agent-rolling/stack_tire2/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_furniture_4 / Stack / Tire2 | 1 | Approved / committed | [stack_tire2](.runtime/model-quality/agent-rolling/stack_tire2/REPORT.md) | d5b3511232889037ee659aa24126c1a6bb22ecf6 |
 | /root/indoor_bin | shisan_furniture_4 / Stack / Tire3 | 1 | Approved / committed | [stack_tire3](.runtime/model-quality/agent-rolling/stack_tire3/REPORT.md) | 8e47be44d85f8dbe0aac57bca0aa53f2ceaba314 |
 | /root/luxury_bed | shisan_furniture_4 / Stack / Tire4 | 1 | Approved / committed | [stack_tire4](.runtime/model-quality/agent-rolling/stack_tire4/REPORT.md) | cae7139efaa54a540e7fd16f9d664ee6c70e31dd |
 | /root/wardrobe1 | shisan_furniture_4 / Metal / Tool Box2 | 2 | Approved / committed | [tool_box2](.runtime/model-quality/agent-rolling/tool_box2/REPORT.md) | 4f783ffe44ae331409013492b50d2b7250698b1e |
@@ -93,6 +93,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/metal_ladder | shisan_furniture_4 / Lizard / tank | 2 | Building initial draft | [lizard_tank](.runtime/model-quality/agent-rolling/lizard_tank/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_furniture_4 / Fish / Tank4 | 2 | Building initial draft | [luxury_fish_tank4](.runtime/model-quality/agent-rolling/luxury_fish_tank4/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_furniture_4 / Video / Shelves1 | 8 | Building initial draft | [video_shelves1](.runtime/model-quality/agent-rolling/video_shelves1/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_furniture_4 / Specially / Tire10 | 2 | Building initial draft | [special_tire10](.runtime/model-quality/agent-rolling/special_tire10/REPORT.md) | Pending |
 
 ## Pending parent findings
 
