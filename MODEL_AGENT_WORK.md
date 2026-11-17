@@ -84,13 +84,14 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe1 | shisan_furniture_4 / Metal / Tool Box2 | 2 | Approved / committed | [tool_box2](.runtime/model-quality/agent-rolling/tool_box2/REPORT.md) | 4f783ffe44ae331409013492b50d2b7250698b1e |
 | /root/frozen_display | shisan_furniture_4 / Model / Ship1 | 2 | Building initial draft | [model_ship1](.runtime/model-quality/agent-rolling/model_ship1/REPORT.md) | Pending |
 | /root/vending_machine | shisan_furniture_4 / Model / Ship2 | 2 | Building initial draft | [model_ship2](.runtime/model-quality/agent-rolling/model_ship2/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_furniture_4 / Gun / Exhibition | 4 | Building initial draft | [gun_exhibition](.runtime/model-quality/agent-rolling/gun_exhibition/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_furniture_4 / Gun / Exhibition | 4 | Approved / committed | [gun_exhibition](.runtime/model-quality/agent-rolling/gun_exhibition/REPORT.md) | 3992b0e826ddb9c2555714a5439f6731dba8aa92 |
 | /root/luxury_bed | shisan_furniture_4 / Solar / Panels1 | 2 | Approved / committed | [solar_panel1](.runtime/model-quality/agent-rolling/solar_panel1/REPORT.md) | d92face8293a81005eb5b84f30fc33a1a7170759 |
 | /root/metal_ladder | shisan_furniture_4 / Solar / Panels2 | 4 | Approved / committed | [solar_panel2](.runtime/model-quality/agent-rolling/solar_panel2/REPORT.md) | cb8e53488da4aad986b6b738630204da9d674191 |
 | /root/indoor_bin | shisan_furniture_4 / Bird / cage1 | 2 | Building initial draft | [bird_cage1](.runtime/model-quality/agent-rolling/bird_cage1/REPORT.md) | Pending |
 | /root/luxury_bed | shisan_furniture_4 / Luxury / Fish Tank1 | 4 | Building initial draft | [luxury_fish_tank1](.runtime/model-quality/agent-rolling/luxury_fish_tank1/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_furniture_4 / Fish / Tank2 | 2 | Building initial draft | [luxury_fish_tank2](.runtime/model-quality/agent-rolling/luxury_fish_tank2/REPORT.md) | Pending |
 | /root/metal_ladder | shisan_furniture_4 / Lizard / tank | 2 | Building initial draft | [lizard_tank](.runtime/model-quality/agent-rolling/lizard_tank/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_furniture_4 / Fish / Tank4 | 2 | Building initial draft | [luxury_fish_tank4](.runtime/model-quality/agent-rolling/luxury_fish_tank4/REPORT.md) | Pending |
 
 ## Pending parent findings
 

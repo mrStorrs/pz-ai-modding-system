@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **134/568 families and 455/1,621 variants reviewed.**
+2026-11-16. **135/568 families and 459/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-434 families and 1,166 variants are unreviewed. In-game checks remain pending.
+433 families and 1,162 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 718,257 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 719,081 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 236 offline regressions and
+These are static counts, not measured frame times. All 237 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1886,3 +1886,33 @@ Rollback `.runtime/model-quality/raccoon-solar-panel2-before-20261116-225346/` c
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved solar-panel2 integration: `cb8e53488da4aad986b6b738630204da9d674191`.
+
+
+One Gun Exhibition family/four facings integrated after individual parent
+approval and immediate reassignment to Luxury Fish Tank4. Actual reference is
+empty: a black plinth with original faint green emblem, finite clear framed
+case and an inclined white perforated insert. Tiny board perforations remain
+source surface detail to keep geometry bounded; no displayed guns are invented.
+Parent removed138-alpha source border pixels from the board crop, corrected
+source width/height and silver trim. All four bases remainZ0 and glass alpha70
+is retained. Rear finish/hardware are inferred from the limited source views.
+Independent exact-four native1208 and all actual-export source/before/front/
+rear/side comparisons passed at gun-case-parent/final-v2. Separate per-pixel
+sorted alpha-aware actual-export front/rear/side sheets were inspected for all
+four facings, both independently and after shared-atlas promotion. These are
+supplementary optical checks, not game-runtime proof. Opaque upper-interior rays
+remain clear while the lower plinth is solid; new regression protects that
+empty transparent interior and original alpha. Final shared standard rows and
+`raccoon-gun-case-pack-review-v1/alpha-aware.png` were inspected.
+
+Full native loading passes 1,621 bindings, zero unresolved, 719,081
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 237 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-gun-case-geometry-delta.json` verifies all 1,617 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against cb8e534. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-gun-case-before-20261116-230036/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved gun-case integration: `3992b0e826ddb9c2555714a5439f6731dba8aa92`.
