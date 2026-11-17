@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **173/568 families and 569/1,621 variants reviewed.**
+2026-11-17. **174/568 families and 571/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-395 families and 1,052 variants are not yet completed. In-game checks remain pending.
+394 families and 1,050 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 919,819 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 926,867 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
-These are static counts, not measured frame times. All 284 offline regressions and
+These are static counts, not measured frame times. All 285 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2551,3 +2551,17 @@ Rollback `.runtime/model-quality/raccoon-black-kick-drum-before-20261117-060848/
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved black-kick-drum integration: `601ee226037474f2f4d3236634d6bef86a6dcad9`.
+
+
+One snare/cymbal family/two facings passed parent review; builder immediately moved to Industrial ConcreteCasing. Parent joined the snare shell and heads into one closed body, seated its lever, refined the curved bronze source finish and original maker ink while masking foreground clutch pixels, and retained two physical grounded tripods and boom counterweight. Smoothed finite shell and metal surfaces use source-resolution textures. Exact native2/7408, actual-export front/rear/side views, positive closed snare volume0.0271493373 and cymbal volume0.0025785030, six ground contacts, floorZ0 and zero duplicates pass. Shared native1617/926867 and285 offline regressions pass; all1615 outside-target vertex/normal streams and source metadata unchanged. Four excluded variants remain excluded. Fine fittings and hidden finish inferred; in-game placement/pickup, lighting and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 926,867
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 285 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-black-snare-drum-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against 601ee22. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-black-snare-drum-before-20261117-062430/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved black-snare-drum integration: `68a91d909511a3e15d03ba43bacb3e3d0cf21d42`.

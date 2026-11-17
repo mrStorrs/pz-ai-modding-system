@@ -1764,12 +1764,12 @@
         "shisan_furniture_5_74"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Approved / parent finished; integration pending",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/black_snare_drum",
       "parent_findings": [
         "Parent joined snare/head into one closed shell, removed internal caps, seated side mechanism, restored original cymbal paint/mark while excluding source clutch, reduced texture interpolation and angular oversampling, smoothed plate/shell/metal and calibrated original cap centers without floor shadows. Native2/7408, all actual views, closed shell/plate and both grounded tripod proofs pass."
       ],
-      "approved_commit": null
+      "approved_commit": "68a91d909511a3e15d03ba43bacb3e3d0cf21d42"
     },
     {
       "slug": "bar_cammy_white",
@@ -1938,11 +1938,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve three-drum bass assembly with grounded rear hoop and front spurs committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "601ee226037474f2f4d3236634d6bef86a6dcad9",
-    "last_approved_asset_commit": "601ee226037474f2f4d3236634d6bef86a6dcad9",
-    "visual_evidence": ".runtime/model-quality/raccoon-black-kick-drum-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-black-kick-drum-v1-build.log"
+    "status": "Approve snare and cymbal with closed shell and original bronze finish committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "68a91d909511a3e15d03ba43bacb3e3d0cf21d42",
+    "last_approved_asset_commit": "68a91d909511a3e15d03ba43bacb3e3d0cf21d42",
+    "visual_evidence": ".runtime/model-quality/raccoon-black-snare-drum-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-black-snare-drum-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

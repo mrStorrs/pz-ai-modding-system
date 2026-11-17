@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "601ee226037474f2f4d3236634d6bef86a6dcad9",
+      "review_commit": "68a91d909511a3e15d03ba43bacb3e3d0cf21d42",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12471,8 +12471,14 @@
             "shisan_furniture_5_66",
             "shisan_furniture_5_74"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/black-snare-drum-parent/final-v2",
+            ".runtime/model-quality/black-snare-drum-parent/probes.json",
+            ".runtime/model-quality/raccoon-black-snare-drum-pack-review-v1",
+            ".runtime/model-quality/raccoon-black-snare-drum-geometry-delta.json"
+          ],
+          "review_commit": "68a91d909511a3e15d03ba43bacb3e3d0cf21d42"
         },
         "b4f1508f5905": {
           "label": "shisan_furniture_5 / Colorful / Balloon1",
