@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "b6e1dcc4943e1196fa6975c9a67c729d1596d5bf",
+      "review_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12877,8 +12877,22 @@
             "shisan_kfc_6",
             "shisan_kfc_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-product-display1-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster3-parent/first-v1",
+            ".runtime/model-quality/kfc-poster4-parent/first-v1",
+            ".runtime/model-quality/kfc-logo-parent/first-v1",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4-checks.json",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2-checks.json",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-geometry-delta.json"
+          ],
+          "review_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4"
         },
         "181644095354": {
           "label": "shisan_kfc / KFC / poster1",
@@ -12908,8 +12922,22 @@
             "shisan_kfc_18",
             "shisan_kfc_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-product-display1-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster3-parent/first-v1",
+            ".runtime/model-quality/kfc-poster4-parent/first-v1",
+            ".runtime/model-quality/kfc-logo-parent/first-v1",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4-checks.json",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2-checks.json",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-geometry-delta.json"
+          ],
+          "review_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4"
         },
         "9bb796ee87fc": {
           "label": "shisan_kfc / KFC / poster3",
@@ -12917,16 +12945,44 @@
             "shisan_kfc_20",
             "shisan_kfc_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-product-display1-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster3-parent/first-v1",
+            ".runtime/model-quality/kfc-poster4-parent/first-v1",
+            ".runtime/model-quality/kfc-logo-parent/first-v1",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4-checks.json",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2-checks.json",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-geometry-delta.json"
+          ],
+          "review_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4"
         },
         "f8a1f06cccbc": {
           "label": "shisan_kfc / KFC / poster4",
           "sprites": [
             "shisan_kfc_11"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-product-display1-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster3-parent/first-v1",
+            ".runtime/model-quality/kfc-poster4-parent/first-v1",
+            ".runtime/model-quality/kfc-logo-parent/first-v1",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4-checks.json",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2-checks.json",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-geometry-delta.json"
+          ],
+          "review_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4"
         },
         "4160a5c0d0dd": {
           "label": "shisan_kfc / Photo / Wall",
@@ -12957,16 +13013,44 @@
           "sprites": [
             "shisan_kfc_40"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-product-display1-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster3-parent/first-v1",
+            ".runtime/model-quality/kfc-poster4-parent/first-v1",
+            ".runtime/model-quality/kfc-logo-parent/first-v1",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4-checks.json",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2-checks.json",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-geometry-delta.json"
+          ],
+          "review_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4"
         },
         "c0facea68792": {
           "label": "shisan_kfc / Product / Display2",
           "sprites": [
             "shisan_kfc_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-product-display1-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster3-parent/first-v1",
+            ".runtime/model-quality/kfc-poster4-parent/first-v1",
+            ".runtime/model-quality/kfc-logo-parent/first-v1",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4-checks.json",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2-checks.json",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-geometry-delta.json"
+          ],
+          "review_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4"
         },
         "639439ebe3c2": {
           "label": "shisan_kfc / Product / Display3",
@@ -13590,8 +13674,22 @@
             "shisan_otherfurniture_50",
             "shisan_otherfurniture_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-product-display1-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster3-parent/first-v1",
+            ".runtime/model-quality/kfc-poster4-parent/first-v1",
+            ".runtime/model-quality/kfc-logo-parent/first-v1",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4-checks.json",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2-checks.json",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-geometry-delta.json"
+          ],
+          "review_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4"
         },
         "e36b6b6efb39": {
           "label": "shisan_otherfurniture / Institute / Nurse",
@@ -13601,8 +13699,22 @@
             "shisan_otherfurniture_54",
             "shisan_otherfurniture_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-product-display1-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster2-parent/first-v1",
+            ".runtime/model-quality/kfc-poster3-parent/first-v1",
+            ".runtime/model-quality/kfc-poster4-parent/first-v1",
+            ".runtime/model-quality/kfc-logo-parent/first-v1",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2",
+            ".runtime/model-quality/institute-doctor-parent/finish-v4-checks.json",
+            ".runtime/model-quality/institute-nurse-parent/finish-v2-checks.json",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-geometry-delta.json"
+          ],
+          "review_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4"
         },
         "759811c2bfc2": {
           "label": "shisan_otherfurniture / Luxury / Floor Lamp1",

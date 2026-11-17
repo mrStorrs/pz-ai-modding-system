@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **233/568 families and 764/1,621 variants reviewed.**
+2026-11-17. **241/568 families and 781/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-335 families and 857 variants are not yet completed. In-game checks remain pending.
+327 families and 840 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,210,026 triangles, maximum 4,986, 19 atlas pages, 151,797,760 RGBA
+budget: 1,234,202 triangles, maximum 4,986, 19 atlas pages, 151,797,760 RGBA
 bytes with four mip levels (144.77 MiB).
-These are static counts, not measured frame times. All 303 offline regressions and
+These are static counts, not measured frame times. All 304 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -3055,3 +3055,17 @@ Rollback `.runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-f
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-mounted-prints-shelves-plants-fences-swords integration: `b6e1dcc4943e1196fa6975c9a67c729d1596d5bf`.
+
+
+Eight families/seventeen original sprites independently reviewed after builder refinement. Product Display1 and Display2 are distinct original blue food-ad and pale illustrated-menu art in finite black annular frames/inset boards; native1/44 each, two closed positive parts each, exact wallX−.5 and observed height2.39144, original content/width differences and source/localUV/cache pass. Poster2 and Poster3 preserve the original yellow and blue meal-ad facings/lettering on finite wall-contact panels; native2/24 each, original fixed bounds, closed positive volume/rear−.5/source/cache/localUV pass. Poster4 native1/148 retains three original print fields in one finite closed recessed dark panel, real frame/dividers, actual print/frame/rear X rays and wall−.5 pass. Logo native2/5768 is three individual finite ivory serif letters per facing, original pixel contours and actual letter openings, paired directed edges, positive components, actual wall−.5 and empty-cell rays/source/cache/localUV pass. For unchanged artwork candidates parent fresh native OBJ/MTL/PNG bytes equal the checked builder exports; actual all-facing source/before/front/rear/side and fixed overlays inspected. Doctor native4/11240: parent removed hidden upper-arm skin hulls, shortened/aligned neck to the independently lowered head, excluded skin pixels from cap finish, and reduced/buried sleeve roots. Fresh exact serialized closed-positive/component/floor/gap/localUV/source/cache and fixed overlays pass; new regression checks exposed arm skin begins below the covered shoulder in all four poses. Nurse native4/9832: parent reduced/buried high sleeve roots into torso; fresh50 closed positive parts/facing, two sole contacts, actual leg/armpit gaps, serialized20 neck vertices inside collar and35/76 covered arm-edge samples inside actual sleeve envelopes/bore pass. Known gray fabric, cap/mask/gloves/shoes/relaxed arms retained. Parent inspected all actual clinician views and fixed source overlays after correction; builders immediately received different families without returning fixes. Tiny lettering remains original raster content; hidden substrate/fasteners and clinician sleeve interiors/face/shoe treads are inferred. Source lighting and finite polygon resolution limit exact photographic reproduction from novel views. No runtime placement/lighting or measured frame-time claim. Cammy and White Piano remain unapproved parent work, not credited here.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,234,202
+triangles, max 4,986, 19 pages and 144.77 MiB four-mip RGBA.
+All 304 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-advertising-lettering-clinicians-geometry-delta.json` verifies all 1,600 outside-target
+vertex/normal streams and source metadata against b6e1dcc4943e1196fa6975c9a67c729d1596d5bf. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-before-20261117-130742/` contains 1,670 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-advertising-lettering-clinicians integration: `b65ba766d7be926545ecb52d1ff01fea064c56c4`.

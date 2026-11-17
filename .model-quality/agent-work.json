@@ -2717,12 +2717,12 @@
         "shisan_otherfurniture_51"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Parent finishing / not approved",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/institute_doctor",
       "parent_findings": [
-        "Parent owns final correction; no completion credit. Covered anatomy protrudes at collar/shoulders; parent is correcting neck/sleeve containment."
+        "Parent removed concealed shoulder skin, shortened/aligned neck to shifted head, guarded cap colors and reduced/buried sleeve roots; actual finish-v4 native4/11240/source overlays/all views plus fresh closed/source/cache/localUV/floor/gap checks pass. No hidden upper-arm hull remains."
       ],
-      "approved_commit": null,
+      "approved_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4",
       "refinement_owner": "/root/wardrobe1",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -2874,10 +2874,12 @@
         "shisan_otherfurniture_55"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/institute_nurse",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent reduced and buried high sleeve roots to join torso naturally; actual finish-v2 native4/9832/source overlays/all views and fresh50 closed positive parts/facing/serialized collar and sleeve root+covered-edge containment/gap/floor/source/cache/localUV pass."
+      ],
+      "approved_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4",
       "refinement_owner": "/root/wardrobe1",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -2907,12 +2909,12 @@
         "shisan_kfc_40"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_product_display1",
       "parent_findings": [
         "Parent fresh native1/44, actual front/rear/side, original print and source-projection evidence inspected; exact candidate OBJ/MTL/PNG identity, two closed positive parts, exact wall plane\u2212.5/source/cache/localUV pass. No correction needed."
       ],
-      "approved_commit": null,
+      "approved_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4",
       "refinement_owner": "/root/wardrobe4",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -2924,12 +2926,12 @@
         "shisan_kfc_21"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_poster3",
       "parent_findings": [
         "Independent native2/24, actual all-facing views/original artwork and exact candidate export byte identity inspected. Correct wall\u2212.5, closed positive panels/no dup/source/cache/localUV pass. No final correction needed."
       ],
-      "approved_commit": null,
+      "approved_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4",
       "refinement_owner": "/root/wardrobe3",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -2957,10 +2959,12 @@
         "shisan_kfc_19"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_poster2",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Independent fresh native, actual every-facing front/rear/side/original artwork and exact candidate export byte identity pass. Actual wall\u2212.5/closed positive parts/localUV/source/cache/recess proofs inspected; no final correction needed."
+      ],
+      "approved_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4",
       "refinement_owner": "/root/indoor_bin",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -2988,10 +2992,12 @@
         "shisan_kfc_7"
       ],
       "agent": "/root/frozen_display",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_logo",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent fresh native2/5768, actual all-facing views and exact candidate export byte identity inspected. Three closed positive finite serif letters/facing, wall\u2212.5, real empty letter cells/source/cache/localUV pass. No final correction needed; source pixel contour limits documented."
+      ],
+      "approved_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4",
       "refinement_owner": "/root/frozen_display",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3018,10 +3024,12 @@
         "shisan_kfc_11"
       ],
       "agent": "/root/vending_machine",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_poster4",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Independent fresh native, actual every-facing front/rear/side/original artwork and exact candidate export byte identity pass. Actual wall\u2212.5/closed positive parts/localUV/source/cache/recess proofs inspected; no final correction needed."
+      ],
+      "approved_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4",
       "refinement_owner": "/root/vending_machine",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3032,10 +3040,12 @@
         "shisan_kfc_41"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_product_display2",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent fresh native1/44, actual all views/original menu/width differences inspected; exact candidate export byte identity and two closed positive parts/wall/source/cache/localUV pass. No final correction needed."
+      ],
+      "approved_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4",
       "refinement_owner": "/root/wardrobe4",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3054,6 +3064,91 @@
       "parent_findings": [],
       "approved_commit": null,
       "refinement_owner": "/root/wardrobe3",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "bar_counter1",
+      "family": "Bar / Counter1",
+      "sprites": [
+        "shisan_bar_1",
+        "shisan_bar_9",
+        "shisan_bar_17",
+        "shisan_bar_25"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_counter1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe4",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "bar_counter2",
+      "family": "Bar / Counter2",
+      "sprites": [
+        "shisan_bar_2",
+        "shisan_bar_10",
+        "shisan_bar_18",
+        "shisan_bar_26"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_counter2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe1",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "bar_counter3",
+      "family": "Bar / Counter3",
+      "sprites": [
+        "shisan_bar_3",
+        "shisan_bar_11",
+        "shisan_bar_19",
+        "shisan_bar_27"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_counter3",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/frozen_display",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "bar_corner_counter2",
+      "family": "Bar / Corner Counter2",
+      "sprites": [
+        "shisan_bar_4",
+        "shisan_bar_12",
+        "shisan_bar_20",
+        "shisan_bar_28"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_corner_counter2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/indoor_bin",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "bar_couch",
+      "family": "Bar / Couch",
+      "sprites": [
+        "shisan_bar_104",
+        "shisan_bar_105",
+        "shisan_bar_106",
+        "shisan_bar_107"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_couch",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/vending_machine",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     }
   ],
@@ -3077,21 +3172,26 @@
     },
     {
       "family": "institute_doctor",
-      "status": "Parent finishing / not approved",
+      "status": "Approved awaiting integration; parent final corrections and fresh validation complete",
       "artifacts": ".runtime/model-quality/institute-doctor-parent"
     },
     {
       "family": "piano_white",
       "status": "Parent finishing / not approved",
       "artifacts": ".runtime/model-quality/piano-white-parent"
+    },
+    {
+      "family": "institute_nurse",
+      "status": "Approved awaiting integration; parent final corrections and fresh validation complete",
+      "artifacts": ".runtime/model-quality/institute-nurse-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve refined wall prints plant shelving barriers and sword rack committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "b6e1dcc4943e1196fa6975c9a67c729d1596d5bf",
-    "last_approved_asset_commit": "b6e1dcc4943e1196fa6975c9a67c729d1596d5bf",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-v1-build.log"
+    "status": "Approve refined KFC printed displays relief logo and clinician models committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4",
+    "last_approved_asset_commit": "b65ba766d7be926545ecb52d1ff01fea064c56c4",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-advertising-lettering-clinicians-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

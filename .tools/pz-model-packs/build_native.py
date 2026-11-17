@@ -231,6 +231,14 @@ from raccoon_kfc_shop_shelves import make as raccoon_kfc_shop_shelves_model
 from raccoon_obstacle_wooden_fence2 import make as raccoon_obstacle_wooden_fence2_model
 from raccoon_kfc_photo_wall import make as raccoon_kfc_photo_wall_model
 from raccoon_sword_rack import make as raccoon_sword_rack_model
+from raccoon_kfc_product_display1 import make as raccoon_kfc_product_display1_model
+from raccoon_kfc_product_display2 import make as raccoon_kfc_product_display2_model
+from raccoon_kfc_poster2 import make as raccoon_kfc_poster2_model
+from raccoon_kfc_poster3 import make as raccoon_kfc_poster3_model
+from raccoon_kfc_poster4 import make as raccoon_kfc_poster4_model
+from raccoon_kfc_logo import make as raccoon_kfc_logo_model
+from raccoon_institute_doctor import make as raccoon_institute_doctor_model
+from raccoon_institute_nurse import make as raccoon_institute_nurse_model
 from furniture_scope import reason as scope_reason
 from display_props import make as display_model
 from clutter_hulls import make as clutter_model
@@ -801,6 +809,14 @@ def build(owner, update=False, output=None):
             partial(raccoon_obstacle_wooden_fence2_model, source_art=art),
             partial(raccoon_kfc_photo_wall_model, source_art=art),
             partial(raccoon_sword_rack_model, source_art=art),
+            partial(raccoon_kfc_product_display1_model, source_art=art),
+            partial(raccoon_kfc_product_display2_model, source_art=art),
+            partial(raccoon_kfc_poster2_model, source_art=art),
+            partial(raccoon_kfc_poster3_model, source_art=art),
+            partial(raccoon_kfc_poster4_model, source_art=art),
+            partial(raccoon_kfc_logo_model, source_art=art),
+            partial(raccoon_institute_doctor_model, source_art=art),
+            partial(raccoon_institute_nurse_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(
