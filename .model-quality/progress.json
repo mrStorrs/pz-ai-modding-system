@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "089950cec4614d129c72359ec2bd02844634163d",
+      "review_commit": "5d6f5ccc6cdce00c90d0462e9b82a9050df631e4",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10695,8 +10695,12 @@
             "shisan_furniture_1_6",
             "shisan_furniture_1_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-cloth-books-review-v1/",
+            ".runtime/model-quality/raccoon-bed-veneer-final-review/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "1efc395ac68a": {
           "label": "shisan_furniture_1 / Luxury / Freezer1",
@@ -10734,8 +10738,12 @@
             "shisan_furniture_1_46",
             "shisan_furniture_1_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-cloth-books-review-v1/",
+            ".runtime/model-quality/raccoon-bed-veneer-final-review/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "0442ca104031": {
           "label": "shisan_furniture_1 / Luxury / Wardrobe4",
@@ -11015,8 +11023,12 @@
             "shisan_furniture_2_126",
             "shisan_furniture_2_127"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-cloth-books-review-v1/",
+            ".runtime/model-quality/raccoon-bed-veneer-final-review/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "be4a42f2a54c": {
           "label": "shisan_furniture_2 / Metal / Ladder",

@@ -3,6 +3,8 @@
 import math
 from PIL import Image
 from model_geometry import Mesh
+from silhouette_volume import panel
+from PIL import ImageFilter
 from begonia_furniture import orient
 
 NAMES = {f"shisan_furniture_1_{i}" for i in (38, 39, 46, 47)}
@@ -26,7 +28,24 @@ def box(m, x0, x1, y0, y1, z0, z1, key):
     m.box(x0, x1, y0, y1, z0, z1, key)
     for i in range(start, len(m.faces)):
         ps, k, uv = m.faces[i]
-        m.faces[i] = (ps, k, [(0, 1), (1, 1), (1, 0), (0, 0)])
+        a = [ps[1][j] - ps[0][j] for j in range(3)]
+        b = [ps[2][j] - ps[0][j] for j in range(3)]
+        normal = (
+            a[1] * b[2] - a[2] * b[1],
+            a[2] * b[0] - a[0] * b[2],
+            a[0] * b[1] - a[1] * b[0],
+        )
+        axis = max(range(3), key=lambda j: abs(normal[j]))
+        uaxis, vaxis = (0, 1) if axis == 2 else (1, 2) if axis == 0 else (0, 2)
+        lo = min(p[uaxis] for p in ps)
+        span = max(p[uaxis] for p in ps) - lo
+        bottom = min(p[vaxis] for p in ps)
+        height = max(p[vaxis] for p in ps) - bottom
+        m.faces[i] = (
+            ps,
+            k,
+            [((p[uaxis] - lo) / span, 1 - (p[vaxis] - bottom) / height) for p in ps],
+        )
 
 
 def loft(m, rings, key, caps=True):
@@ -96,7 +115,7 @@ def whole(images, source_art):
     rose = tex(images, "lace", (219, 174, 194))
     ivory = tex(images, "edge", (207, 202, 184))
     m = Mesh()
-    box(m, -0.43, 1.43, -0.31, -0.255, 0.02, 1.79, marble)
+    box(m, -0.43, 1.43, -0.31, -0.255, 0.02, 1.79, ivory)
     for x in (-0.43, 1.365):
         box(m, x, x + 0.065, -0.255, 0.40, 0.02, 1.79, marble)
     box(m, -0.43, 1.43, -0.255, 0.40, 0.015, 0.09, marble)
@@ -133,6 +152,15 @@ def whole(images, source_art):
                 ]
             )
         loft(m, rings, silk)
+        collar = Mesh()
+        collar.torus(0, 0, 0, 0.105, 0.008, rose, 20, 4)
+        for points, mat, uv in collar.faces:
+            m.face(
+                [(px + x, py * 0.4 + 0.08, pz + 1.475) for px, py, pz in points],
+                mat,
+                uv,
+            )
+
         trim = []
         for z, w, d in [(0.095, 0.205, 0.125), (0.15, 0.196, 0.114)]:
             trim.append(
@@ -184,15 +212,63 @@ def whole(images, source_art):
             m.face(p[::-1] if rev else p, gold)
     for x, z in [(-0.49, 1.87), (1.49, 1.87)]:
         box(m, x - 0.001, x + 0.001, -0.37, 0.46, z - 0.04, z, gold)
-    for sign in (-1, 1):
-        for j in range(16):
-            t = j / 15 * math.pi * 1.65
-            x = 0.5 + sign * (0.035 + 0.045 * t)
-            z = 1.98 + 0.09 * math.sin(t) + 0.035 * t
-            m.ellipsoid(x, 0.465, z, 0.021, 0.022, 0.025, gold, 6, 4)
-        for x in (0.5 + sign * 0.25, 0.5 + sign * 0.37):
-            m.ellipsoid(x, 0.462, 1.92, 0.045, 0.018, 0.03, gold, 8, 4)
-    m.ellipsoid(0.5, 0.465, 2.03, 0.045, 0.028, 0.09, gold, 8, 4)
+    crest_key = PREFIX + "source_crest"
+    if crest_key not in images:
+        art = Image.new("RGBA", (256, 320))
+        for index, gx in ((38, 0), (39, 1)):
+            values, pixels = source_art[f"shisan_furniture_1_{index}"]
+            art.alpha_composite(pixels, (values[4] + 64 * gx, values[5] + 32 * gx))
+        crest = Image.new("RGBA", art.size)
+        mask = Image.new("L", art.size)
+        for py in range(75, 150):
+            for px in range(30, 140):
+                x = (px - 64) / 64 + 0.475
+                z = (224 + 32 * (x + 0.475) - py) / 78.383666
+                r, g, b, a = art.getpixel((px, py))
+                if (
+                    0.05 < x < 1.15
+                    and 1.83 < z < 2.2
+                    and a > 150
+                    and r > g * 1.06
+                    and g > b * 1.25
+                    and g > 80
+                ):
+                    mask.putpixel((px, py), 255)
+        mask = mask.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
+        remaining = {
+            (x, y)
+            for y in range(mask.height)
+            for x in range(mask.width)
+            if mask.getpixel((x, y))
+        }
+        while remaining:
+            seed = remaining.pop()
+            group = {seed}
+            stack = [seed]
+            while stack:
+                x, y = stack.pop()
+                for neighbor in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                    if neighbor in remaining:
+                        remaining.remove(neighbor)
+                        group.add(neighbor)
+                        stack.append(neighbor)
+            if len(group) < 12:
+                for point in group:
+                    mask.putpixel(point, 0)
+
+        crest.paste(art, (0, 0))
+        crest.putalpha(mask)
+        images[crest_key] = crest
+    relief, _, _, _ = panel(
+        crest_key,
+        [0, 0, 256, 320, 0, 0, 128, 256],
+        images[crest_key],
+        tex(images, "crest_edge", (167, 137, 61)),
+        0.018,
+        (1, 0),
+        0.475,
+    )
+    m.add(relief)
     return m
 
 

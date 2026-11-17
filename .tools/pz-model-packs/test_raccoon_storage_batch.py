@@ -83,6 +83,9 @@ class StorageBatchTests(unittest.TestCase):
 
     def test_draped_wardrobe_has_connected_curved_front_fascia(self):
         m = draped.whole({}, art())
+        m.faces = [
+            f for f in m.faces if not f[1].endswith(("_source_crest", "_crest_edge"))
+        ]
         self.assertAlmostEqual(2 - first_surface(m, (0.5, 2, 1.90), (0, -1, 0)), 0.46)
 
     def test_ivory_cap_rises_smoothly_without_floating_cornice_rows(self):
@@ -93,9 +96,21 @@ class StorageBatchTests(unittest.TestCase):
         for z in (2.607, 2.647):
             self.assertLess(first_surface(m, (-0.3, 2, z), (0, -1, 0)), 2)
 
+    def test_pillow_seam_closes_every_edge(self):
+        from collections import Counter
+
+        m = Mesh()
+        bed.pillow(m, 0, 0, 0, 1, 1, 0.2, "cloth")
+        edges = Counter()
+        for points, c, u in m.faces:
+            for a, b in zip(points, points[1:] + points[:1]):
+                edges[tuple(sorted((a, b)))] += 1
+        self.assertTrue(edges)
+        self.assertEqual(set(edges.values()), {2})
+
     def test_pillows_have_a_rounded_crown_and_usable_volume(self):
         m = Mesh()
-        bed.cushion(m, 0, 0, 0, 1, 1, 0.2, "cloth")
+        bed.pillow(m, 0, 0, 0, 1, 1, 0.2, "cloth")
         center = 1 - first_surface(m, (0, 0, 1), (0, 0, -1))
         edge = 1 - first_surface(m, (0.48, 0, 1), (0, 0, -1))
         self.assertGreater(center, edge)

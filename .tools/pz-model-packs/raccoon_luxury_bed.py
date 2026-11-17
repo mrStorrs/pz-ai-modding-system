@@ -26,18 +26,16 @@ def finish(images, source_art):
             canvas.alpha_composite(
                 im, (192 + 64 * (gx - gy) + values[4], 32 * (gx + gy) + values[5])
             )
-        tex = Image.new("RGBA", (192, 48))
-        for py in range(48):
-            for px in range(192):
-                x = -0.40 + 1.8 * px / 191
-                z = 1.17 + 0.10 * py / 47
-                sx = round(256 + 64 * (x + 0.48))
-                sy = round(224 + 32 * (x - 0.48) - 78.383666 * z)
-                c = canvas.getpixel((sx, sy))
-                if c[3] < 128 or not (c[0] > c[1] > c[2]):
-                    c = (116, 92, 62, 255)
-                tex.putpixel((px, 47 - py), c[:3] + (255,))
-        images[key] = tex
+        tex = canvas.transform(
+            (192, 24),
+            Image.Transform.QUAD,
+            (258, 129, 258, 134, 377, 193, 377, 188),
+            Image.Resampling.BICUBIC,
+        )
+        opaque = Image.new("RGBA", tex.size, (116, 92, 62, 255))
+        opaque.alpha_composite(tex)
+        tex = opaque
+        images[key] = tex.transpose(Image.Transpose.ROTATE_90)
     else:
         key = material(images, "raccoon_luxury_bed_oak", (116, 92, 62))
     return key
@@ -81,6 +79,40 @@ def cushion(m, x, y, z, w, d, h, key, tilt=0):
     m.add(part)
 
 
+def pillow(m, x, y, z, w, d, h, key, tilt=0):
+    if w > 1:
+        return cushion(m, x, y, z, w, d, h, key, tilt)
+    if key.endswith("_ivory"):
+        key = "raccoon_luxury_bed_pillow_linen"
+
+    def point(i, j, upper):
+        u, v = i / 8 * 2 - 1, j / 8 * 2 - 1
+        dome = (max(0, 1 - u * u) * max(0, 1 - v * v)) ** 0.55
+        crease = (
+            0.035
+            * dome
+            * math.sin((u - v) * 16)
+            * math.exp(-(((abs(u + v) - 1.35) / 0.22) ** 2))
+        )
+        zz = h * (0.28 + (0.72 * dome + crease if upper else -0.25 * dome))
+        px = x + u * w * 0.5
+        py = y + v * d * 0.5
+        pz = z + zz
+        c, s = math.cos(tilt), math.sin(tilt)
+        return (px, y + (py - y) * c - (pz - z) * s, z + (py - y) * s + (pz - z) * c)
+
+    for upper in (False, True):
+        for j in range(8):
+            for i in range(8):
+                ids = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
+                if not upper:
+                    ids.reverse()
+                points = [point(a, b, upper) for a, b in ids]
+                uv = [(a / 8, b / 8) for a, b in ids]
+                m.face(points[:3], key, uv[:3])
+                m.face([points[0], points[2], points[3]], key, [uv[0], uv[2], uv[3]])
+
+
 def duvet(m, key):
     xs = [-0.48, -0.41, -0.20, 0.12, 0.48, 0.82, 1.15, 1.41, 1.48]
     ys = [-0.32, -0.18, 0.10, 0.40, 0.65, 0.92, 1.15, 1.37, 1.52]
@@ -114,6 +146,18 @@ def duvet(m, key):
 def whole(images, source_art):
     m = Mesh()
     wood = finish(images, source_art)
+    pillow_key = "raccoon_luxury_bed_pillow_linen"
+    if pillow_key not in images:
+        canvas = Image.new("RGBA", (512, 400))
+        for index, (gx, gy) in {4: (0, 1), 5: (0, 0), 6: (1, 1), 7: (1, 0)}.items():
+            values, pixels = source_art[f"shisan_furniture_1_{index}"]
+            canvas.alpha_composite(
+                pixels, (192 + 64 * (gx - gy) + values[4], 32 * (gx + gy) + values[5])
+            )
+        images[pillow_key] = canvas.crop((258, 187, 275, 204)).resize(
+            (64, 64), Image.Resampling.BICUBIC
+        )
+        images[pillow_key].putalpha(255)
     white = material(images, "raccoon_luxury_bed_ivory", (222, 223, 215))
     edge = material(images, "raccoon_luxury_bed_linen_edge", (193, 195, 185))
     dark = material(images, "raccoon_luxury_bed_runner", (48, 47, 40))
@@ -155,8 +199,6 @@ def whole(images, source_art):
                     edge if k else white,
                 )
     m.box(-0.48, 1.48, -0.49, -0.435, 0.06, 1.33, wood)
-    for z in (0.35, 0.60, 0.85, 1.10):
-        m.box(-0.48, 1.48, -0.496, -0.49, z, z + 0.008, shadow)
     cushion(m, 0.5, 0.50, 0.33, 1.89, 1.88, 0.22, white)
     xs, ys, top = duvet(m, white)
     # Runner follows the blanket crown and drops over each side.
@@ -190,13 +232,13 @@ def whole(images, source_art):
         m.face(ps if i == 0 else ps[::-1], dark)
     # Layered pillow volumes retain the source's white edging and dark upright pair.
     for x in (-0.14, 1.14):
-        cushion(m, x, -0.16, 0.64, 0.60, 0.40, 0.15, white)
-        cushion(m, x, -0.19, 0.77, 0.57, 0.34, 0.14, white)
+        pillow(m, x, -0.16, 0.64, 0.60, 0.40, 0.15, white)
+        pillow(m, x, -0.19, 0.77, 0.57, 0.34, 0.14, white)
     for x in (0.18, 0.81):
-        cushion(m, x, -0.27, 0.95, 0.64, 0.62, 0.17, white, -1.05)
-        cushion(m, x, -0.253, 0.960, 0.59, 0.57, 0.18, dark, -1.05)
+        pillow(m, x, -0.27, 0.95, 0.64, 0.62, 0.17, white, -1.05)
+        pillow(m, x, -0.253, 0.960, 0.59, 0.57, 0.18, dark, -1.05)
     for x in (0.24, 0.78):
-        cushion(m, x, 0.04, 0.82, 0.60, 0.55, 0.16, white, -0.75)
+        pillow(m, x, 0.04, 0.82, 0.60, 0.55, 0.16, white, -0.75)
     for key in (wood, white, edge, dark, paper, shadow):
         planar_uv(m, key, 0.3)
     return m

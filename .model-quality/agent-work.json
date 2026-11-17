@@ -50,13 +50,13 @@
         "shisan_furniture_1_7"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Parent finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-batch-01/luxury_bed",
       "parent_findings": [
         "Parent reshaped pillow volumes and poses; cloth creases/corners and the headboard veneer still need closer source matching.",
         "Platform storage and blanket geometry pass structural checks; native loading is not final visual approval."
       ],
-      "approved_commit": null
+      "approved_commit": "5d6f5ccc6cdce00c90d0462e9b82a9050df631e4"
     },
     {
       "slug": "wardrobe1",
@@ -85,12 +85,12 @@
         "shisan_furniture_1_47"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Parent finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe3",
       "parent_findings": [
         "Parent closed the gap below the curved crown; source gold crest, carved finish, silk folds and curtain gathering remain too simplified."
       ],
-      "approved_commit": null
+      "approved_commit": "5d6f5ccc6cdce00c90d0462e9b82a9050df631e4"
     },
     {
       "slug": "wardrobe4",
@@ -232,11 +232,65 @@
         "shisan_furniture_2_127"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/metal_bookshelf",
       "parent_findings": [
         "Introduce the small source book leans while preserving grounded volumes and the E green variant."
       ],
+      "approved_commit": "5d6f5ccc6cdce00c90d0462e9b82a9050df631e4"
+    },
+    {
+      "slug": "military_crate2",
+      "family": "shisan_furniture_2 / Military / Crate2",
+      "sprites": [
+        "shisan_furniture_2_80",
+        "shisan_furniture_2_81",
+        "shisan_furniture_2_82",
+        "shisan_furniture_2_83"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/military_crate2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "military_crate1",
+      "family": "shisan_furniture_2 / Military / Crate1",
+      "sprites": [
+        "shisan_furniture_2_88",
+        "shisan_furniture_2_89"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/military_crate1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "gun_locker1",
+      "family": "shisan_furniture_2 / Military / GunLocker1",
+      "sprites": [
+        "shisan_furniture_2_90",
+        "shisan_furniture_2_91"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/gun_locker1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "fuel_old",
+      "family": "shisan_furniture_2 / Fuel Station / Old",
+      "sprites": [
+        "shisan_furniture_2_100",
+        "shisan_furniture_2_101"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/fuel_old",
+      "parent_findings": [],
       "approved_commit": null
     }
   ],
@@ -255,11 +309,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Four original storage families and metal bookshelf need parent finishing; rolling replacements continue",
+    "status": "Wardrobe4/5 and four military/fuel handoffs awaiting parent finishing; rolling replacements continue",
     "visual_evidence": ".runtime/model-quality/raccoon-storage-parent-review-v2",
     "native_log": ".runtime/model-quality/raccoon-storage-parent-v2-build.log",
     "asset_commit": "40686e5624c3427764fed948b75fe25fb5b1b528",
-    "last_approved_asset_commit": "089950cec4614d129c72359ec2bd02844634163d"
+    "last_approved_asset_commit": "5d6f5ccc6cdce00c90d0462e9b82a9050df631e4"
   },
   "workflow": "rolling: parent reviews, finishes and fixes each handoff, then immediately assigns a different family to the released builder",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

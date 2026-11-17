@@ -139,7 +139,8 @@ inspection rather than an assumed index-to-rotation rule.
   a wrong object type, floating floor furniture or a missing composite part.
   Gameplay names can be misleading (a lamp holder may be a table). Keep original
   properties intact and record render-only interpretation separately. Run
-  undefined-name checks on offline generators as well as complete native builds.
+  undefined-name and used-before-assignment checks (Ruff F821/F823) on offline
+  generators as well as complete native builds; loop variables can shadow helpers.
   `WallObject` describes placement, not planar geometry: mounted cabinets and
   toilets still need volume. Restrict special-case geometry to verified sprites;
   generic decoration names can cover bottles, clocks and figures in one sheet.

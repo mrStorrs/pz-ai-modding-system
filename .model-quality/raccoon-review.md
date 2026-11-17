@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **72/568 families and 242/1,621 variants reviewed.**
+2026-11-16. **75/568 families and 258/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-496 families and 1,379 variants are unreviewed. In-game checks remain pending.
+493 families and 1,363 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 467,591 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 469,879 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
-These are static counts, not measured frame times. All 169 offline regressions and
+These are static counts, not measured frame times. All 172 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -869,3 +869,41 @@ load-list or save changes; live remains23726e0. Builders receive different new
 families after parent approval; checkpoints do not stop the rolling work.
 
 Approved rolling outdoor checkpoint: `089950cec4614d129c72359ec2bd02844634163d`.
+
+
+Cloth/ornament/book-rack checkpoint: three families/sixteen sprites are approved.
+Parent replaced Luxury Bed1's padded-block pillows with watertight domed cloth
+volumes, pinched seams and pointed corners, matching the source layered white/
+dark grouping. Pillows retain explicit UVs with sampled linen folds. The open
+platform storage, individual linens/books, mattress, draped duvet/runner and
+headboard remain volumetric; source veneer is rectified and aligned horizontally
+and the invented dark rear plank gaps are removed. Wardrobe3 retains its closed
+curved canopy/fascia, gathered curtains and three finite pink dresses with lace
+hems/collars. Parent replaced the generic floating dot-scroll crest with a
+source-isolated gold cutout extruded as actual raised filigree, removed small
+isolated mask noise, corrected vertical panel UVs and gave the unseen back an
+inferred plain ivory finish. The metal bookshelf has four real book rows, five
+shelf decks, extended angle posts/end braces and open rear. Parent introduced
+small grounded rigid book leans and preserved the source E green end-volume.
+
+All six source/before/exported front/rear/side whole-assembly comparisons across
+both pages of `.runtime/model-quality/raccoon-cloth-books-review-v1/` were
+inspected. `.runtime/model-quality/raccoon-bed-veneer-final-review/00.png`
+supersedes the bed's veneer direction and both final facings were inspected.
+Native loading passes1,621 bindings, zero unresolved,469,879 triangles total,
+max4,912 and unchanged17-page/106.25MiB four-mip texture budget. All other1,605
+OBJ vertex/normal streams match089950c; source properties, hashes, catalogue and
+exclusions match. All172 regressions pass, protecting exclusive cell ownership,
+open bays, connected canopy, watertight pillow seams, grounded leaning books
+and the green E variant. Undefined-name and used-before-assignment checks pass.
+The model skill now calls for RuffF821/F823: a loop variable shadowing the
+material helper was caught and fixed during this pass. No remaining static
+findings for these three families. Placement/pickup, storage/bed interaction,
+multi-cell assembly, camera appearance and measured frame times remain pending.
+
+Rollback: `.runtime/model-quality/raccoon-cloth-books-before-20261116-161830/`
+(1,668 mod files plus seven configs SHA-verified at089950c). No live, map, Lua,
+load-list or save changes. Live remains23726e0. Wardrobe4/5 remain explicitly
+unapproved; their parent fixes continue while released builders get new families.
+
+Approved cloth/ornament/book-rack checkpoint: `5d6f5ccc6cdce00c90d0462e9b82a9050df631e4`.
