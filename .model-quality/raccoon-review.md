@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **101/568 families and 346/1,621 variants reviewed.**
+2026-11-16. **105/568 families and 354/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-467 families and 1,275 variants are unreviewed. In-game checks remain pending.
+463 families and 1,267 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 529,343 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 537,471 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
-These are static counts, not measured frame times. All 204 offline regressions and
+These are static counts, not measured frame times. All 207 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1244,3 +1244,33 @@ Rollback: `.runtime/model-quality/raccoon-bookstore-before-20261116-192917/`
 load-list or save changes; live remains23726e0.
 
 Approved individual Bookstore integration: `6bea4429918b1186469f0327cb800366a2c30653`.
+
+
+Four individually approved hazard gun-case families integrated: Random Gun,
+Rifle, Shotgun and Sniper Rifle, eight sprites. Source artwork is byte-identical
+per facing; aliases validate identity and preserve separate source IDs/properties.
+Parent reconciled the initial drafts into the actual empty inclined wooden rack,
+low forward storage cavity, triangular cheeks, drilled holder rail, worn green
+paint, warning/stencil graphics and physical handles on both ends. Printed handles
+were removed beneath real fittings. Hidden rear construction and exact hole count
+are inferred. Every family received separate parent source/before/exported
+front/rear/side and native approval with immediate builder reassignment, before
+shared integration. Evidence: `.runtime/model-quality/hazard-case-parent/`
+random-final-v2, rifle-final-v1, shotgun-final-v1 and sniper-final-v1.
+
+All eight final shared-atlas comparisons in
+`.runtime/model-quality/raccoon-hazard-cases-pack-review-v1/` were inspected.
+Native loading passes1,621 bindings, zero unresolved,537,471 triangles,max4,912,
+17 atlas pages/106.25MiB four-mip budget. All207 regression tests and RuffF821/F823
+pass, including new real cavity, inclined back/holder opening and alias-drift
+regressions. Delta receipt `raccoon-hazard-cases-geometry-delta.json` verifies
+all1,613 other vertex/normal streams unchanged against6bea442, original source
+properties/hashes/catalogue/exclusions unchanged. No remaining static findings.
+In-game placement/pickup, storage access, appearance and measured frame times
+remain pending. No runtime Lua or gameplay changes.
+
+Rollback: `.runtime/model-quality/raccoon-hazard-cases-before-20261116-200235/`
+(1,668 mod files plus seven configs SHA-verified at6bea442). No live, map,
+load-list or save changes; live remains23726e0.
+
+Approved hazard-case integration: `56503fc0a25eaadf523db1ba41044583fc22095b`.

@@ -613,10 +613,10 @@
         "shisan_furniture_3_93"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/random_gun_case",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "56503fc0a25eaadf523db1ba41044583fc22095b",
       "parent_evidence": ".runtime/model-quality/hazard-case-parent/random-final-v2",
       "approval_note": "Parent reconciled ramp/slatted/holder geometry and both source side paints, removed printed handles under physical hardware; both native/exported views plus cavity/ramp/actual-hole/floor probes passed. Builder immediately reassigned."
     },
@@ -628,10 +628,10 @@
         "shisan_furniture_3_81"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/rifle_gun_case",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "56503fc0a25eaadf523db1ba41044583fc22095b",
       "parent_evidence": ".runtime/model-quality/hazard-case-parent/rifle-final-v1",
       "approval_note": "Source S/E artwork verified identical to parent-finished primary rack; separate native/exported two-facing review passed. Exact IDs/properties remain separate. Builder immediately reassigned."
     },
@@ -643,10 +643,10 @@
         "shisan_furniture_3_89"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/shotgun_gun_case",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "56503fc0a25eaadf523db1ba41044583fc22095b",
       "parent_evidence": ".runtime/model-quality/hazard-case-parent/shotgun-final-v1",
       "approval_note": "Source identity and separate two-facing actual-export/native review passed against parent-finished rack. Builder immediately reassigned; separate IDs/properties preserved."
     },
@@ -673,10 +673,10 @@
         "shisan_furniture_3_85"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/sniper_gun_case",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "56503fc0a25eaadf523db1ba41044583fc22095b",
       "parent_evidence": ".runtime/model-quality/hazard-case-parent/sniper-final-v1",
       "approval_note": "Separate exact2 native/exported review and source identity checks passed against parent-finished construction. Builder immediately reassigned; source IDs/properties remain separate."
     },
@@ -711,10 +711,12 @@
         "shisan_furniture_3_7"
       ],
       "agent": "/root/frozen_display",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/vegetable_rack1",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/vegetable1-parent/final-v1",
+      "approval_note": "Parent broadened timber, smoothed and irregularized produce; exact8 native, four separately rendered whole poses including absent-Facing pair4/5, zero duplicate/floor probes pass. Builder immediately reassigned. Species/hidden construction inferred."
     },
     {
       "slug": "vegetable_rack2",
@@ -830,8 +832,20 @@
         "shisan_furniture_4_67"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/birdcage3",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "fish_tank5",
+      "family": "shisan_furniture_4 / Fish Tank5",
+      "sprites": [
+        "shisan_furniture_4_31"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/fish_tank5",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -851,9 +865,9 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Tool table1 individually approved and builder immediately reassigned; parent next reviews Vegetable Rack1",
-    "asset_commit": "6bea4429918b1186469f0327cb800366a2c30653",
-    "last_approved_asset_commit": "6bea4429918b1186469f0327cb800366a2c30653",
+    "status": "Vegetable Rack1 individually approved; builder immediately reassigned to Fish Tank5. Parent reviewing Vegetable Rack2 while hazard cases integrate.",
+    "asset_commit": "56503fc0a25eaadf523db1ba41044583fc22095b",
+    "last_approved_asset_commit": "56503fc0a25eaadf523db1ba41044583fc22095b",
     "visual_evidence": ".runtime/model-quality/raccoon-timber-records-review-v1",
     "native_log": ".runtime/model-quality/raccoon-timber-records-v1-build.log"
   },

@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "6bea4429918b1186469f0327cb800366a2c30653",
+      "review_commit": "56503fc0a25eaadf523db1ba41044583fc22095b",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11336,8 +11336,13 @@
             "shisan_furniture_3_92",
             "shisan_furniture_3_93"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/hazard-case-parent",
+            ".runtime/model-quality/raccoon-hazard-cases-pack-review-v1",
+            ".runtime/model-quality/raccoon-hazard-cases-geometry-delta.json"
+          ],
+          "review_commit": "56503fc0a25eaadf523db1ba41044583fc22095b"
         },
         "eec912e7a8ab": {
           "label": "shisan_furniture_3 / Gun Case / - Rifle",
@@ -11345,8 +11350,13 @@
             "shisan_furniture_3_80",
             "shisan_furniture_3_81"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/hazard-case-parent",
+            ".runtime/model-quality/raccoon-hazard-cases-pack-review-v1",
+            ".runtime/model-quality/raccoon-hazard-cases-geometry-delta.json"
+          ],
+          "review_commit": "56503fc0a25eaadf523db1ba41044583fc22095b"
         },
         "b848625bd40e": {
           "label": "shisan_furniture_3 / Gun Case / - Shotgun",
@@ -11354,8 +11364,13 @@
             "shisan_furniture_3_88",
             "shisan_furniture_3_89"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/hazard-case-parent",
+            ".runtime/model-quality/raccoon-hazard-cases-pack-review-v1",
+            ".runtime/model-quality/raccoon-hazard-cases-geometry-delta.json"
+          ],
+          "review_commit": "56503fc0a25eaadf523db1ba41044583fc22095b"
         },
         "d4d99fe52352": {
           "label": "shisan_furniture_3 / Gun Case / - Sniper Rifle",
@@ -11363,8 +11378,13 @@
             "shisan_furniture_3_84",
             "shisan_furniture_3_85"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/hazard-case-parent",
+            ".runtime/model-quality/raccoon-hazard-cases-pack-review-v1",
+            ".runtime/model-quality/raccoon-hazard-cases-geometry-delta.json"
+          ],
+          "review_commit": "56503fc0a25eaadf523db1ba41044583fc22095b"
         },
         "54506112a9a8": {
           "label": "shisan_furniture_3 / KunKun / Garage Kit",
