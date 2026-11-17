@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **141/568 families and 475/1,621 variants reviewed.**
+2026-11-17. **142/568 families and 477/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-427 families and 1,146 variants are unreviewed. In-game checks remain pending.
+426 families and 1,144 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 745,429 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 752,253 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 245 offline regressions and
+These are static counts, not measured frame times. All 246 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2059,3 +2059,18 @@ Rollback `.runtime/model-quality/raccoon-video-shelves1-before-20261117-001339/`
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved video-shelves1 integration: `b0fd37f3eb32e78cc31cc2bb04a5d52ff930270c`.
+
+
+One Special Tire10 family/two facings passed parent review and its builder immediately moved to StreetBin4. Parent rounded tread cross-sections with actual closed bevels and preserved the rounded annular body, broad hooked tread, rusty deep-dish front rim, pale lip and center/lug openings. Observed source wear is mapped onto real visible casing/tread and front rim. Alpha-edge samples fade into clean inferred rubber instead of stretching bands beyond the source silhouette; front rim markings never paint reverse-facing dish surfaces. Exact native2/7208 and both actual-export front/rear/side reviews passed independently and after integration. Both floorZ0 and open axle bores verified; a regression checks closed paired directed tread shells with positive signed volume for both handed pads. The small original per-facing scale difference remains to preserve source bounds. Concealed rear finish and tread wear are inferred; rear deliberately lacks copied front markings.
+
+Full native loading passes 1,621 bindings, zero unresolved, 752,253
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 246 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-special-tire10-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against b0fd37f. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-special-tire10-before-20261117-001958/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved special-tire10 integration: `3673849f4d3f112256217fabd2678ca1b6b639e5`.

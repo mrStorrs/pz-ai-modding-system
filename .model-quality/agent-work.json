@@ -1308,10 +1308,12 @@
         "shisan_furniture_4_81"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/special_tire10",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent rounded tread pad cross-sections with closed bevels, restored observed source wear on real visible casing/tread and front rim, removed stretched edge-band extrapolation and prevented rim paint on reverse-facing dish surfaces. Exact native2/7208 and both actual-export front/rear/side passed. Closed paired/directed tread shells have positive volume; both floorZ0/open axle bores verified. Small original per-facing scale difference retained."
+      ],
+      "approved_commit": "3673849f4d3f112256217fabd2678ca1b6b639e5"
     },
     {
       "slug": "the_ring",
@@ -1364,8 +1366,21 @@
         "shisan_furniture_4_93"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/street_bin3",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "street_bin4",
+      "family": "shisan_furniture_4 / Bin / StreetBin4",
+      "sprites": [
+        "shisan_furniture_4_94",
+        "shisan_furniture_4_95"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/street_bin4",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1385,11 +1400,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve curved media shelving with continuous wood grain and exclusive split surfaces committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "b0fd37f3eb32e78cc31cc2bb04a5d52ff930270c",
-    "last_approved_asset_commit": "b0fd37f3eb32e78cc31cc2bb04a5d52ff930270c",
-    "visual_evidence": ".runtime/model-quality/raccoon-video-shelves1-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-video-shelves1-v1-build.log"
+    "status": "Approve upright tractor wheel with beveled tread and source wear committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "3673849f4d3f112256217fabd2678ca1b6b639e5",
+    "last_approved_asset_commit": "3673849f4d3f112256217fabd2678ca1b6b639e5",
+    "visual_evidence": ".runtime/model-quality/raccoon-special-tire10-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-special-tire10-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
