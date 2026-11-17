@@ -846,10 +846,10 @@
         "shisan_furniture_4_67"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/birdcage3",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "dd8b79549e8ee963b45ae810f7c1c1afaf3902f3",
       "parent_evidence": ".runtime/model-quality/birdcage-parent/final-v1",
       "approval_note": "Parent raised/enlarged pale feed cup to reference and attached its bracket, smoothed dome rib segments and lightened wire edges. Native exact1, source-before-front-rear-side views and open-wire/base probes pass; builder immediately reassigned. Wire count/tiny bird features inferred; tabletop runtime pending."
     },
@@ -860,10 +860,12 @@
         "shisan_furniture_4_31"
       ],
       "agent": "/root/frozen_display",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/fish_tank5",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "dd8b79549e8ee963b45ae810f7c1c1afaf3902f3",
+      "parent_evidence": ".runtime/model-quality/fishtank5-parent/final-v3",
+      "approval_note": "Parent densified rooted foliage, enlarged pale rock, brightened water/leaf palette, added actual-source-colored variable-alpha glazing reflections with continuous cylindrical UVs, and fit3px source anchor. Exact1 native and actual alpha-aware source-before-front-rear-side review plus leaf containment/root/floor/alpha probes pass; builder immediately reassigned. Reflection layout/hidden contents inferred; runtime sorting pending."
     },
     {
       "slug": "gun_shop_sign1",
@@ -958,7 +960,7 @@
         "shisan_furniture_4_24"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/tire9",
       "parent_findings": [],
       "approved_commit": null
@@ -973,8 +975,23 @@
         "shisan_furniture_4_3"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/tire_machine",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "car_drawing_board",
+      "family": "shisan_furniture_4 / Drawing Board / Car",
+      "sprites": [
+        "shisan_furniture_4_4",
+        "shisan_furniture_4_5",
+        "shisan_furniture_4_6",
+        "shisan_furniture_4_7"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/car_drawing_board",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -994,11 +1011,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Birdcage3 individually approved; builder immediately reassigned to Tire Machine. Parent next reviews Fish Tank5.",
-    "asset_commit": "0e15c7f93be7cc4ea4daa5128fe6c34d9848145d",
-    "last_approved_asset_commit": "0e15c7f93be7cc4ea4daa5128fe6c34d9848145d",
-    "visual_evidence": ".runtime/model-quality/raccoon-figure-display-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-figure-display-v1-build.log"
+    "status": "Fish Tank5 individually approved; builder immediately reassigned to Car Drawing Board. Parent reviews gun-shop sign join next; figure/display committed.",
+    "asset_commit": "dd8b79549e8ee963b45ae810f7c1c1afaf3902f3",
+    "last_approved_asset_commit": "dd8b79549e8ee963b45ae810f7c1c1afaf3902f3",
+    "visual_evidence": ".runtime/model-quality/raccoon-cage-aquarium-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-cage-aquarium-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

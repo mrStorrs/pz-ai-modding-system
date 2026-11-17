@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **115/568 families and 406/1,621 variants reviewed.**
+2026-11-16. **117/568 families and 408/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-453 families and 1,215 variants are unreviewed. In-game checks remain pending.
+451 families and 1,213 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 639,861 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 645,845 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
-These are static counts, not measured frame times. All 214 offline regressions and
+These are static counts, not measured frame times. All 216 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1443,3 +1443,40 @@ Rollback: `.runtime/model-quality/raccoon-figure-display-before-20261116-202711/
 load-list or save changes; live remains23726e0.
 
 Approved figure/display integration: `0e15c7f93be7cc4ea4daa5128fe6c34d9848145d`.
+
+
+Two independently approved single-sprite families integrated: Birdcage3 and
+Fish Tank5. The tabletop cage has real open silver wires, segmented round dome,
+blue/yellow bird, perch, hanging eye and feed cup. Parent raised/enlarged the
+pale cup to source height and attached its bracket, smoothed dome ribs and
+lightened edge metal. Tabletop flags remain unchanged; no table invented.
+The floor-standing column aquarium retains heavy octagonal hood/base and actual
+glazing/water, gravel, rocks, rooted leaves and six fish. Parent added denser
+foliage, enlarged the pale rock, brightened leaf/water colors, source-colored
+variable-alpha glass reflections with continuous cylindrical UVs, and fitted
+the3px source anchor. Reflection pattern, exact wire count/tiny bird details,
+fish poses and concealed structure remain inferred.
+
+Independent exact native and actual-export source-before-front/rear/side checks
+passed at birdcage-parent/final-v1 and fishtank5-parent/final-v3 under
+`.runtime/model-quality/`; builders immediately received different new families.
+Open-wire/base and rooted-leaf containment/glazing-alpha probes pass. Both final
+shared-atlas views plus the aquarium's alpha-aware front/rear/side views in
+`.runtime/model-quality/raccoon-cage-aquarium-pack-review-v1/` were inspected.
+Low-alpha geometry is intentionally absent in threshold previews; blended
+previews show the actual exported glass. Runtime sorting remains pending.
+
+Full native loading passes1,621 bindings, zero unresolved,645,845 triangles,
+max4,912 and unchanged17-page/106.25MiB four-mip budget. All216 offline regressions
+and RuffF821/F823 pass, including new open-wire and rooted/contained-leaf tests.
+Delta receipt `raccoon-cage-aquarium-geometry-delta.json` verifies all1,619 other
+vertex/normal streams unchanged against0e15c7f, original source properties/hashes/
+catalogue/exclusions unchanged. No remaining static findings. In-game tabletop
+snapping, placement/pickup, transparency, camera appearance and measured frame
+times remain pending. No runtime Lua/gameplay changes.
+
+Rollback: `.runtime/model-quality/raccoon-cage-aquarium-before-20261116-203336/`
+(1,668 mod files plus seven configs SHA-verified at0e15c7f). No live, map,
+load-list or save changes; live remains23726e0.
+
+Approved cage/aquarium integration: `dd8b79549e8ee963b45ae810f7c1c1afaf3902f3`.

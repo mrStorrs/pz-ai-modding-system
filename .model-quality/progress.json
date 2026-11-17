@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "0e15c7f93be7cc4ea4daa5128fe6c34d9848145d",
+      "review_commit": "dd8b79549e8ee963b45ae810f7c1c1afaf3902f3",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11606,16 +11606,24 @@
           "sprites": [
             "shisan_furniture_4_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-cage-aquarium-pack-review-v1",
+            ".runtime/model-quality/raccoon-cage-aquarium-geometry-delta.json"
+          ],
+          "review_commit": "dd8b79549e8ee963b45ae810f7c1c1afaf3902f3"
         },
         "01f9c87adadf": {
           "label": "shisan_furniture_4 / Fish Tank5",
           "sprites": [
             "shisan_furniture_4_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-cage-aquarium-pack-review-v1",
+            ".runtime/model-quality/raccoon-cage-aquarium-geometry-delta.json"
+          ],
+          "review_commit": "dd8b79549e8ee963b45ae810f7c1c1afaf3902f3"
         },
         "bb7d5717c8e2": {
           "label": "shisan_furniture_4 / Tire5",
