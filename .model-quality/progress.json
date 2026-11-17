@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "6882db291fb689b1f2e1f37482cfdc143db50575",
+      "review_commit": "dc0f274f116857f0867cf46d7f904ecb39af5d81",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12597,8 +12597,14 @@
             "shisan_furniture_5_14",
             "shisan_furniture_5_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/wood-bookshelf5-parent/second-v2",
+            ".runtime/model-quality/wood-bookshelf5-parent/probes.json",
+            ".runtime/model-quality/raccoon-wood-bookshelf5-pack-review-v1",
+            ".runtime/model-quality/raccoon-wood-bookshelf5-geometry-delta.json"
+          ],
+          "review_commit": "dc0f274f116857f0867cf46d7f904ecb39af5d81"
         },
         "f7d2fde76e6c": {
           "label": "shisan_kfc / KFC / - K",

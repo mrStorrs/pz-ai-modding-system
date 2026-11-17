@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **161/568 families and 537/1,621 variants reviewed.**
+2026-11-17. **162/568 families and 541/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-407 families and 1,084 variants are unreviewed. In-game checks remain pending.
+406 families and 1,080 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 872,357 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
+budget: 872,277 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
 bytes with four mip levels (119.53 MiB).
 These are static counts, not measured frame times. All 270 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2374,3 +2374,18 @@ Rollback `.runtime/model-quality/raccoon-wood-bookshelf3-before-20261117-044242/
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved wood-bookshelf3 integration: `6882db291fb689b1f2e1f37482cfdc143db50575`.
+
+
+One empty honey-wood inclined literature display family/four sprites across S/E two-cell assemblies passed parent review; builder immediately moved to Black HiHat. Parent removed scratch export/dependency code, enforced alpha>=240 on solid source finish crops before opacity, adjusted sampled wood brightness and shaded the observed underside/recess, fitted each whole original source silhouette/anchor before exclusive grid partition. Actual two sloped finite trays, retaining lips, lower fascia and shaped end/rear supports retained, without invented books or upright shelf substitution. Exact native4/448, all whole actual-export front/rear/side views pass independently and in shared atlas. Both224-triangle assemblies have zero duplicates and floorZ0; whole source bounds within1e-5pixel, actual sloped tray top and open recess to rear panel verified. All270 existing offline regressions and full native1621/872277 pass. Narrow end-grain and hidden rear finish remain approximations; in-game two-cell placement/pickup/storage and runtime performance pending.
+
+Full native loading passes 1,621 bindings, zero unresolved, 872,277
+triangles, max 4,912, 18 pages and 119.53 MiB four-mip RGBA.
+All 270 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-wood-bookshelf5-geometry-delta.json` verifies all 1,617 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 6882db2. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-wood-bookshelf5-before-20261117-044537/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved wood-bookshelf5 integration: `dc0f274f116857f0867cf46d7f904ecb39af5d81`.

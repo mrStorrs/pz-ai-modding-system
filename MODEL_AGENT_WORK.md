@@ -109,15 +109,15 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/frozen_display | shisan_furniture_5 / Vending / Machine6 | 2 | Approved / committed | [vending_machine6](.runtime/model-quality/agent-rolling/vending_machine6/REPORT.md) | b59059c54544d9ea34a9f5d86efefb334e3f7cef |
 | /root/luxury_bed | shisan_furniture_5 / Vending / Machine7 | 2 | Approved / committed | [vending_machine7](.runtime/model-quality/agent-rolling/vending_machine7/REPORT.md) | d70bd5069954e08ac12db88562ddcdfd6a0ecca8 |
 | /root/wardrobe1 | shisan_furniture_5 / Woodiness / Bookshelf3 | 4 | Approved / committed | [wood_bookshelf3](.runtime/model-quality/agent-rolling/wood_bookshelf3/REPORT.md) | 6882db291fb689b1f2e1f37482cfdc143db50575 |
-| /root/metal_ladder | shisan_furniture_5 / Woodiness / Bookshelf5 | 4 | Approved / parent finished; integration pending | [wood_bookshelf5](.runtime/model-quality/agent-rolling/wood_bookshelf5/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_furniture_5 / Woodiness / Bookshelf5 | 4 | Approved / committed | [wood_bookshelf5](.runtime/model-quality/agent-rolling/wood_bookshelf5/REPORT.md) | dc0f274f116857f0867cf46d7f904ecb39af5d81 |
 | /root/vending_machine | shisan_furniture_5 / Backpack / Shelves | 4 | Draft ready / awaiting parent review | [backpack_shelves](.runtime/model-quality/agent-rolling/backpack_shelves/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_furniture_5 / Colorful / Balloon1 | 2 | Draft ready / awaiting parent review | [colorful_balloon1](.runtime/model-quality/agent-rolling/colorful_balloon1/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_5 / Military / Crate8 | 4 | Draft ready / awaiting parent review | [military_crate8](.runtime/model-quality/agent-rolling/military_crate8/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_furniture_5 / Bar / Stool | 4 | Draft ready / awaiting parent review | [bar_stool](.runtime/model-quality/agent-rolling/bar_stool/REPORT.md) | Pending |
-| /root/indoor_bin | shisan_furniture_5 / Woodiness / Bookshelf4 | 2 | Draft ready / awaiting parent review | [wood_bookshelf4](.runtime/model-quality/agent-rolling/wood_bookshelf4/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_5 / Woodiness / Bookshelf4 | 2 | Parent review / finishing | [wood_bookshelf4](.runtime/model-quality/agent-rolling/wood_bookshelf4/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_5 / BlackGuitar / Amplifier | 2 | Draft ready / awaiting parent review | [guitar_amplifier](.runtime/model-quality/agent-rolling/guitar_amplifier/REPORT.md) | Pending |
 | /root/luxury_bed | shisan_furniture_5 / Black / Drum Stool | 2 | Draft ready / awaiting parent review | [black_drum_stool](.runtime/model-quality/agent-rolling/black_drum_stool/REPORT.md) | Pending |
-| /root/wardrobe1 | shisan_furniture_5 / BlackFloorTom / Drum | 2 | Building initial draft | [black_floor_tom](.runtime/model-quality/agent-rolling/black_floor_tom/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_furniture_5 / BlackFloorTom / Drum | 2 | Draft ready / awaiting parent review | [black_floor_tom](.runtime/model-quality/agent-rolling/black_floor_tom/REPORT.md) | Pending |
 | /root/metal_ladder | shisan_furniture_5 / BlackHi / Hat | 2 | Building initial draft | [black_hi_hat](.runtime/model-quality/agent-rolling/black_hi_hat/REPORT.md) | Pending |
 
 ## Pending parent findings

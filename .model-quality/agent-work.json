@@ -1578,12 +1578,12 @@
         "shisan_furniture_5_15"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Approved / parent finished; integration pending",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wood_bookshelf5",
       "parent_findings": [
         "Parent enforced opaque finish margins, removed scratch dependencies, brightened actual sampled honey wood, shaded observed recess/undersides, and fitted whole S/E source bounds before exclusive grid partition. Native4/448; all whole views, zero duplicate assembly, Z0/cavity/sloped-tray probes pass."
       ],
-      "approved_commit": null
+      "approved_commit": "dc0f274f116857f0867cf46d7f904ecb39af5d81"
     },
     {
       "slug": "backpack_shelves",
@@ -1651,7 +1651,7 @@
         "shisan_furniture_5_21"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/wood_bookshelf4",
       "parent_findings": [],
       "approved_commit": null
@@ -1690,7 +1690,7 @@
         "shisan_furniture_5_75"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/black_floor_tom",
       "parent_findings": [],
       "approved_commit": null
@@ -1724,11 +1724,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve ornate ivory bookcase with recessed shelves and grounded curved trim committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "6882db291fb689b1f2e1f37482cfdc143db50575",
-    "last_approved_asset_commit": "6882db291fb689b1f2e1f37482cfdc143db50575",
-    "visual_evidence": ".runtime/model-quality/raccoon-wood-bookshelf3-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-wood-bookshelf3-v1-build.log"
+    "status": "Approve two-tier inclined literature rack with exclusive whole-assembly partition committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "dc0f274f116857f0867cf46d7f904ecb39af5d81",
+    "last_approved_asset_commit": "dc0f274f116857f0867cf46d7f904ecb39af5d81",
+    "visual_evidence": ".runtime/model-quality/raccoon-wood-bookshelf5-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-wood-bookshelf5-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
