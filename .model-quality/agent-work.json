@@ -3264,9 +3264,11 @@
         "shisan_bar_35"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_e1",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent fresh native4/9072, exact tested OBJ/MTL/PNG and current generator verified. Actual both whole assemblies and all4 individual source/before/front/rear/side views inspected.117 closed positive parts/whole, no duplicate/unmatched/nonmanifold edges after clip subdivision, floor0/area conservation and actual pan recess/mug mouth/pump/slab/tread-bracket-body contacts/source/cache/localUV pass. Original artwork/three beer engines/six mugs/bottle and source-specific ownership retained. Physical structural world-grid seam differs from original painter masks; quantified whole IoU .939/.948 and individual .804/.902/.905/.861; alternate screen cut worsened3of4. No final correction needed."
+      ],
       "approved_commit": null,
       "refinement_owner": "/root/wardrobe4",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
@@ -3315,10 +3317,12 @@
         "shisan_bar_39"
       ],
       "agent": "/root/frozen_display",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_n2",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent fresh native2/2884 and exact tested OBJ/MTL/PNG bytes independently verified. Actual whole/both sections source-before/front/rear/side/fixed overlays inspected.103 closed positive authored shells, assembled paired oriented edges/no duplicates/degens/zero area loss, actual floor0/raised cantilever-rail-body-seat contacts, wells/stem-vessel/rim/horizontal item support and annular ashtray rays/source/cache/localUV/unit normals pass. Original appliance/control art and per-cell contents retained; no final correction needed."
+      ],
+      "approved_commit": "d19ee9e4d4ebb34581d1a9fbfc4ad87bce9de80e",
       "refinement_owner": "/root/frozen_display",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3330,9 +3334,11 @@
         "shisan_bar_43"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_s1",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent fresh native2/2956, exact tested OBJ/MTL/PNG bytes and current generator independently verified. Actual whole and both section original/before/front/rear/side plus alpha-aware glass inspected.86 closed positive outward components, zero duplicates, area/volume partition error below2e-7/5e-8, actual floor0/body-slab/elevated annular stool base and tread-cabinet overlaps/base apertures/C spaces/open tumbler/dish rays/source/cache/localUV/unit normals pass. Original contents/graphics and worn cushions retained; no final correction needed."
+      ],
       "approved_commit": null,
       "refinement_owner": "/root/wardrobe1",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
@@ -3375,12 +3381,12 @@
         "shisan_bar_41"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_w1",
       "parent_findings": [
         "Parent fresh native2/3798 and exact tested OBJ/MTL/PNG bytes independently verified. Actual correct-source-order whole, both sections front/rear/side and alpha-aware glass views inspected.146 closed positive raw parts, balanced assembled directed edges/no duplicates/partition volume error -2.51e-8, actual four raised cantilever/case anchors and seat mounts,12 real open mug mouths/two ashtray recesses/trough/floor/source/cache/localUV pass. Perpendicular source geometry preserves original FacingN/grid40(0,1)/41(0,0). No final correction needed."
       ],
-      "approved_commit": null,
+      "approved_commit": "d19ee9e4d4ebb34581d1a9fbfc4ad87bce9de80e",
       "refinement_owner": "/root/metal_ladder",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3424,6 +3430,48 @@
       "parent_findings": [],
       "approved_commit": null,
       "refinement_owner": "/root/metal_ladder",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "bar_middle_counter_en",
+      "family": "Bar / Middle Counter EN",
+      "sprites": [
+        "shisan_bar_15"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_en",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/frozen_display",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "bar_middle_counter_es",
+      "family": "Bar / Middle Counter ES",
+      "sprites": [
+        "shisan_bar_21"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_es",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe1",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "bar_middle_counter_wn",
+      "family": "Bar / Middle Counter WN",
+      "sprites": [
+        "shisan_bar_13"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_wn",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe4",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     }
   ],
@@ -3471,11 +3519,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve refined corner bar keg and tripod speaker families committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2",
-    "last_approved_asset_commit": "c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-corner-keg-counter-speaker-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-corner-keg-counter-speaker-v1-build.log"
+    "status": "Approve refined two-cell service bars N2 and W1 committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "d19ee9e4d4ebb34581d1a9fbfc4ad87bce9de80e",
+    "last_approved_asset_commit": "d19ee9e4d4ebb34581d1a9fbfc4ad87bce9de80e",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-joined-counter-n2-w1-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-joined-counter-n2-w1-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **257/568 families and 842/1,621 variants reviewed.**
+2026-11-17. **259/568 families and 846/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-311 families and 779 variants are not yet completed. In-game checks remain pending.
+309 families and 775 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,317,944 triangles, maximum 4,986, 19 atlas pages, 157,368,320 RGBA
+budget: 1,324,482 triangles, maximum 4,986, 19 atlas pages, 157,368,320 RGBA
 bytes with four mip levels (150.08 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3125,3 +3125,17 @@ Rollback `.runtime/model-quality/raccoon-refined-corner-keg-counter-speaker-befo
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-corner-keg-counter-speaker integration: `c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2`.
+
+
+Two self-refined families/four original variants independently reviewed by parent. Bar / Middle Counter N2: Parent fresh native2/2884 and exact tested OBJ/MTL/PNG bytes independently verified. Actual whole/both sections source-before/front/rear/side/fixed overlays inspected.103 closed positive authored shells, assembled paired oriented edges/no duplicates/degens/zero area loss, actual floor0/raised cantilever-rail-body-seat contacts, wells/stem-vessel/rim/horizontal item support and annular ashtray rays/source/cache/localUV/unit normals pass. Original appliance/control art and per-cell contents retained; no final correction needed. Bar / Middle Counter W1: Parent fresh native2/3798 and exact tested OBJ/MTL/PNG bytes independently verified. Actual correct-source-order whole, both sections front/rear/side and alpha-aware glass views inspected.146 closed positive raw parts, balanced assembled directed edges/no duplicates/partition volume error -2.51e-8, actual four raised cantilever/case anchors and seat mounts,12 real open mug mouths/two ashtray recesses/trough/floor/source/cache/localUV pass. Perpendicular source geometry preserves original FacingN/grid40(0,1)/41(0,0). No final correction needed. Parent removed scratch workspace-discovery/sys.path setup from the promoted W1 generator; standard helper imports retain identical models. Source painter order regression fixes the shared review source column. Both builders immediately assigned different families after review, independent of pack integration. Unobserved rear joinery/finishes, tiny-item function and glass optical properties remain conservative inferences. No runtime or measured frame-time claim. Cammy remains unapproved parent finishing and is not credited.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,324,482
+triangles, max 4,986, 19 pages and 150.08 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-joined-counter-n2-w1-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-joined-counter-n2-w1-before-20261117-141951/` contains 1,670 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-joined-counter-n2-w1 integration: `d19ee9e4d4ebb34581d1a9fbfc4ad87bce9de80e`.

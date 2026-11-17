@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2",
+      "review_commit": "d19ee9e4d4ebb34581d1a9fbfc4ad87bce9de80e",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10005,8 +10005,14 @@
             "shisan_bar_38",
             "shisan_bar_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-n2-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-w1-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-joined-counter-n2-w1-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-joined-counter-n2-w1-geometry-delta.json"
+          ],
+          "review_commit": "d19ee9e4d4ebb34581d1a9fbfc4ad87bce9de80e"
         },
         "95adf6994c49": {
           "label": "shisan_bar / Bar Middle / Counter N3",
@@ -10065,8 +10071,14 @@
             "shisan_bar_40",
             "shisan_bar_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-n2-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-w1-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-joined-counter-n2-w1-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-joined-counter-n2-w1-geometry-delta.json"
+          ],
+          "review_commit": "d19ee9e4d4ebb34581d1a9fbfc4ad87bce9de80e"
         },
         "5bd3c515b32c": {
           "label": "shisan_bar / Bar Middle / Counter WN",
