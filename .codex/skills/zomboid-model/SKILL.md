@@ -137,6 +137,12 @@ inspection rather than an assumed index-to-rotation rule.
   mapping them onto underlying surfaces. Exclude transparent margins from solid
   finish crops before forcing opacity; otherwise transparent RGB turns into
   painted black seams.
+  For cylindrical source finishes, project visible paint onto the actual profile
+  and fit radius, height and anchor to the alpha silhouette. Do not mirror labels
+  onto hidden sides or search sideways through transparent pixels: both fold
+  paint bands around the rear. Continue a clean label-free paint field across a
+  periodic seam. Infer empty-container depth from the visible inner floor and
+  sample inner paint only where that surface is visible through the opening.
   Native parsing and low polygon counts do not establish good visuals or
   measured runtime performance.
   Compare source art with actual OBJ previews: empty-view checks cannot detect

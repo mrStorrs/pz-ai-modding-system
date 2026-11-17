@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "56503fc0a25eaadf523db1ba41044583fc22095b",
+      "review_commit": "75572cb60b43d90ce0710acf80ff13ea5b338615",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11309,8 +11309,13 @@
             "shisan_furniture_3_56",
             "shisan_furniture_3_57"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/drum-parent/final-v2",
+            ".runtime/model-quality/raccoon-metal-drum-pack-review-v1",
+            ".runtime/model-quality/raccoon-metal-drum-geometry-delta.json"
+          ],
+          "review_commit": "75572cb60b43d90ce0710acf80ff13ea5b338615"
         },
         "592d46414247": {
           "label": "shisan_furniture_3 / BookStore / Bookshelf",

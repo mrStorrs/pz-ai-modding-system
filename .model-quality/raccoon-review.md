@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **105/568 families and 354/1,621 variants reviewed.**
+2026-11-16. **106/568 families and 364/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-463 families and 1,267 variants are unreviewed. In-game checks remain pending.
+462 families and 1,257 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 537,471 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 542,261 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
-These are static counts, not measured frame times. All 207 offline regressions and
+These are static counts, not measured frame times. All 210 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1274,3 +1274,33 @@ Rollback: `.runtime/model-quality/raccoon-hazard-cases-before-20261116-200235/`
 load-list or save changes; live remains23726e0.
 
 Approved hazard-case integration: `56503fc0a25eaadf523db1ba41044583fc22095b`.
+
+
+Individual Metal Drum checkpoint: one family/ten variants approved. Parent
+reworked all five empty/full finish pairs against their actual silhouettes,
+anchors, hoops, rolled rims, inner floors and liquid art. Removed mirrored rear
+paint folds and repeated rear stencils; clean source paint continues across
+periodic seams. Yellow/red and orange/white bands remain continuous, source labels
+remain on the observed front. Empty floors follow visible source depth; hidden
+paint/depth are inferred. Rounded cross-sections stay in object space.
+
+All ten native/exported source/before/front/rear/side comparisons and projection,
+ground, seam and stencil probes passed at
+`.runtime/model-quality/drum-parent/final-v2/`; builder immediately reassigned.
+All ten final shared-atlas comparisons in
+`.runtime/model-quality/raccoon-metal-drum-pack-review-v1/` were inspected.
+Native loading passes1,621 bindings, zero unresolved,542,261 triangles,max4,912,
+17 atlas pages/106.25MiB four-mip budget. All210 regression tests and RuffF821/F823
+pass, including new source-width/ground, empty/full surface and periodic paint
+regressions. Delta receipt `raccoon-metal-drum-geometry-delta.json` verifies
+all1,611 other vertex/normal streams unchanged against56503fc, original source
+properties/hashes/catalogue/exclusions unchanged. No remaining static findings.
+In-game placement/pickup, container use, lighting and measured frame times remain
+pending. No runtime Lua/gameplay changes. Cylinder finishing guidance recorded
+in the model skill to prevent repeated projection errors.
+
+Rollback: `.runtime/model-quality/raccoon-metal-drum-before-20261116-200558/`
+(1,668 mod files plus seven configs SHA-verified at56503fc). No live, map,
+load-list or save changes; live remains23726e0.
+
+Approved individual Metal Drum integration: `75572cb60b43d90ce0710acf80ff13ea5b338615`.

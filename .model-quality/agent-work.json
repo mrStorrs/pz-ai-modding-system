@@ -579,10 +579,10 @@
         "shisan_furniture_3_57"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/metal_drum",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "75572cb60b43d90ce0710acf80ff13ea5b338615",
       "parent_evidence": ".runtime/model-quality/drum-parent/final-v2",
       "approval_note": "Parent removed mirrored rear paint folds/repeated stencils, matched per-finish dimensions/anchors, source rims and visible inner floors; all10 native/export views, projection/ground/budget/periodicity/stencil probes pass. Builder immediately reassigned. Hidden paint/depth inferred."
     },
@@ -728,10 +728,12 @@
         "shisan_furniture_3_9"
       ],
       "agent": "/root/vending_machine",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/vegetable_rack2",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/vegetable2-parent/final-v2",
+      "approval_note": "Parent widened trestles, built separate planks, tilted complete bread basket, matched two broad scored loaves and added knife blade. Exact4 native and both whole actual-export views, floor/duplicate probes pass. Builder immediately reassigned. Fine stock/folds inferred."
     },
     {
       "slug": "vegetable_rack3",
@@ -743,10 +745,12 @@
         "shisan_furniture_3_15"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/vegetable_rack3",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/vegetable3-parent/final-v1",
+      "approval_note": "Parent rounded upright bottles to10 sides, replaced full blue wraps with source-sided cream/blue labels and checked opaque timber crop. Exact4 native, both whole actual-export views and duplicate/floor probes pass. Builder immediately reassigned. Tiny label text/stock counts inferred."
     },
     {
       "slug": "navy_seals_plane",
@@ -848,6 +852,44 @@
       "artifacts": ".runtime/model-quality/agent-rolling/fish_tank5",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "gun_shop_sign1",
+      "family": "shisan_furniture_3 / GunShopSign1",
+      "sprites": [
+        "shisan_furniture_3_112",
+        "shisan_furniture_3_113",
+        "shisan_furniture_3_114",
+        "shisan_furniture_3_115",
+        "shisan_furniture_3_120",
+        "shisan_furniture_3_121",
+        "shisan_furniture_3_122",
+        "shisan_furniture_3_123"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/gun_shop_sign1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "gun_shop_sign2",
+      "family": "shisan_furniture_3 / GunShopSign2",
+      "sprites": [
+        "shisan_furniture_3_116",
+        "shisan_furniture_3_117",
+        "shisan_furniture_3_118",
+        "shisan_furniture_3_119",
+        "shisan_furniture_3_124",
+        "shisan_furniture_3_125",
+        "shisan_furniture_3_126",
+        "shisan_furniture_3_127"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/gun_shop_sign2",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -865,9 +907,9 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Vegetable Rack1 individually approved; builder immediately reassigned to Fish Tank5. Parent reviewing Vegetable Rack2 while hazard cases integrate.",
-    "asset_commit": "56503fc0a25eaadf523db1ba41044583fc22095b",
-    "last_approved_asset_commit": "56503fc0a25eaadf523db1ba41044583fc22095b",
+    "status": "Vegetable Rack3 individually approved; builder immediately reassigned to GunShopSign2. Parent next reviews Navy insignia.",
+    "asset_commit": "75572cb60b43d90ce0710acf80ff13ea5b338615",
+    "last_approved_asset_commit": "75572cb60b43d90ce0710acf80ff13ea5b338615",
     "visual_evidence": ".runtime/model-quality/raccoon-timber-records-review-v1",
     "native_log": ".runtime/model-quality/raccoon-timber-records-v1-build.log"
   },
