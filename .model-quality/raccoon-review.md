@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **219/568 families and 722/1,621 variants reviewed.**
+2026-11-17. **225/568 families and 737/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-349 families and 899 variants are not yet completed. In-game checks remain pending.
+343 families and 884 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,152,164 triangles, maximum 4,986, 18 atlas pages, 140,656,640 RGBA
-bytes with four mip levels (134.14 MiB).
+budget: 1,190,256 triangles, maximum 4,986, 18 atlas pages, 139,264,000 RGBA
+bytes with four mip levels (132.81 MiB).
 These are static counts, not measured frame times. All 301 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3027,3 +3027,17 @@ Rollback `.runtime/model-quality/raccoon-refined-lab-bench-shade-fence-alias-bef
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-lab-bench-shade-fence-alias integration: `ab1e9ce7b52e846332794fbb56186db859167fe1`.
+
+
+Six individually self-refined families/fifteen original sprites passed independent parent review without final corrections. Couch3 is a two-cell cognac chaise/divan with high headboard, low rear rail, pale frame/feet and three supported loose cushions; native8/19536,max3260,11 closed positive parts,194 shared vertices normaldelta0, floor0 and zero duplicates/T-junctions/source/localUV/cache pass. All four whole and eight actual section views inspected. Art Painting is a finite floor-leaning white/black frame around each original monochrome architectural photo, not assumed wall art; native2/72, one closed positive frame/back/print volume per facing, exact rear floor contact and fresh parent fixed-source projections pass. Plant2 is the original broadleaf arrangement with37 finite attached blades/petioles, real trunk/soil/beige cylindrical planter and four grounded legs; native1/3860,85 closed positive shells with paired directed edges,32 floor vertices, opaque original local leaf fields/source/localUV/cache pass. Fixed-source comparison resolved the misleading independently fitted thumbnail density difference; no generic foliage substitution. Tea native1/3480 has one hollow pear-shaped pouring vessel, four handleless cups and a finite tray; six positive closed parts, five actual mouth rays reach inner floors, exact vessel/tray seating and cup spacing pass. Wall Lamp3 native2/8580 is the original ornate gilt sconce with a3mm hollow translucent ivory globe/open neck and cream lower light assembly;33 positive closed shells/facing, exact wall planes−.5, native smooth normals, opaque metal/62alpha glass, source/cache and independently viewed alpha-aware actual exports pass. Pendant1 native1/3692 is the source blue-crystal two-basket hanging fixture with gold rims/cap, actual ceiling anchor2.5 and lower drop1.297;43 positive closed parts, no duplicate/open edges, original glass/opaque-metal distinction and separate alpha-aware actual views/source/localUV/cache pass. Every source/before/actual front/rear/side was inspected; each builder immediately received a different family after its own review. Hidden backs/leaf undersides/routing, concealed crystal attachments/refraction and subpixel details remain inferred or simplified from the original rasters. Runtime placement/pickup/seating/container/lighting/alpha and measured frame times pending. Cammy remains unapproved; separately discovered Mural Scenery wall-anchor correction is pending its own integration and not counted here.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,190,256
+triangles, max 4,986, 18 pages and 132.81 MiB four-mip RGBA.
+All 301 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-lounge-frames-foliage-ceramics-glass-geometry-delta.json` verifies all 1,602 outside-target
+vertex/normal streams and source metadata against ab1e9ce. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-lounge-frames-foliage-ceramics-glass-before-20261117-120127/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-lounge-frames-foliage-ceramics-glass integration: `70d95b3244039df7a439f3f44ba3b054a264c11a`.

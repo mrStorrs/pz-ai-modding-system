@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "ab1e9ce7b52e846332794fbb56186db859167fe1",
+      "review_commit": "70d95b3244039df7a439f3f44ba3b054a264c11a",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -13159,16 +13159,48 @@
             "shisan_livingroom_30",
             "shisan_livingroom_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/luxury-couch3-parent/first-v1",
+            ".runtime/model-quality/art-painting-parent/first-v1",
+            ".runtime/model-quality/decoration-plant2-parent/first-v1",
+            ".runtime/model-quality/decoration-tea-parent/first-v1",
+            ".runtime/model-quality/luxury-wall-lamp3-parent/first-v1",
+            ".runtime/model-quality/luxury-pendant1-parent/first-v1",
+            ".runtime/model-quality/luxury-couch3-parent/validation.json",
+            ".runtime/model-quality/art-painting-parent/validation.json",
+            ".runtime/model-quality/decoration-plant2-parent/geometry-check.json",
+            ".runtime/model-quality/decoration-tea-parent/geometry-checks.json",
+            ".runtime/model-quality/luxury-wall-lamp3-parent/validation.json",
+            ".runtime/model-quality/luxury-pendant1-parent/validation.json",
+            ".runtime/model-quality/raccoon-refined-lounge-frames-foliage-ceramics-glass-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-lounge-frames-foliage-ceramics-glass-geometry-delta.json"
+          ],
+          "review_commit": "70d95b3244039df7a439f3f44ba3b054a264c11a"
         },
         "40c98a64f2fe": {
           "label": "shisan_livingroom / Decoration / Tea",
           "sprites": [
             "shisan_livingroom_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/luxury-couch3-parent/first-v1",
+            ".runtime/model-quality/art-painting-parent/first-v1",
+            ".runtime/model-quality/decoration-plant2-parent/first-v1",
+            ".runtime/model-quality/decoration-tea-parent/first-v1",
+            ".runtime/model-quality/luxury-wall-lamp3-parent/first-v1",
+            ".runtime/model-quality/luxury-pendant1-parent/first-v1",
+            ".runtime/model-quality/luxury-couch3-parent/validation.json",
+            ".runtime/model-quality/art-painting-parent/validation.json",
+            ".runtime/model-quality/decoration-plant2-parent/geometry-check.json",
+            ".runtime/model-quality/decoration-tea-parent/geometry-checks.json",
+            ".runtime/model-quality/luxury-wall-lamp3-parent/validation.json",
+            ".runtime/model-quality/luxury-pendant1-parent/validation.json",
+            ".runtime/model-quality/raccoon-refined-lounge-frames-foliage-ceramics-glass-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-lounge-frames-foliage-ceramics-glass-geometry-delta.json"
+          ],
+          "review_commit": "70d95b3244039df7a439f3f44ba3b054a264c11a"
         },
         "307b5fd2ecc1": {
           "label": "shisan_livingroom / Eecorate / Plant1",
@@ -13183,8 +13215,24 @@
           "sprites": [
             "shisan_livingroom_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/luxury-couch3-parent/first-v1",
+            ".runtime/model-quality/art-painting-parent/first-v1",
+            ".runtime/model-quality/decoration-plant2-parent/first-v1",
+            ".runtime/model-quality/decoration-tea-parent/first-v1",
+            ".runtime/model-quality/luxury-wall-lamp3-parent/first-v1",
+            ".runtime/model-quality/luxury-pendant1-parent/first-v1",
+            ".runtime/model-quality/luxury-couch3-parent/validation.json",
+            ".runtime/model-quality/art-painting-parent/validation.json",
+            ".runtime/model-quality/decoration-plant2-parent/geometry-check.json",
+            ".runtime/model-quality/decoration-tea-parent/geometry-checks.json",
+            ".runtime/model-quality/luxury-wall-lamp3-parent/validation.json",
+            ".runtime/model-quality/luxury-pendant1-parent/validation.json",
+            ".runtime/model-quality/raccoon-refined-lounge-frames-foliage-ceramics-glass-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-lounge-frames-foliage-ceramics-glass-geometry-delta.json"
+          ],
+          "review_commit": "70d95b3244039df7a439f3f44ba3b054a264c11a"
         },
         "4ffdd9f04e37": {
           "label": "shisan_livingroom / Luxury / Couch1",
@@ -13249,8 +13297,24 @@
             "shisan_livingroom_46",
             "shisan_livingroom_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/luxury-couch3-parent/first-v1",
+            ".runtime/model-quality/art-painting-parent/first-v1",
+            ".runtime/model-quality/decoration-plant2-parent/first-v1",
+            ".runtime/model-quality/decoration-tea-parent/first-v1",
+            ".runtime/model-quality/luxury-wall-lamp3-parent/first-v1",
+            ".runtime/model-quality/luxury-pendant1-parent/first-v1",
+            ".runtime/model-quality/luxury-couch3-parent/validation.json",
+            ".runtime/model-quality/art-painting-parent/validation.json",
+            ".runtime/model-quality/decoration-plant2-parent/geometry-check.json",
+            ".runtime/model-quality/decoration-tea-parent/geometry-checks.json",
+            ".runtime/model-quality/luxury-wall-lamp3-parent/validation.json",
+            ".runtime/model-quality/luxury-pendant1-parent/validation.json",
+            ".runtime/model-quality/raccoon-refined-lounge-frames-foliage-ceramics-glass-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-lounge-frames-foliage-ceramics-glass-geometry-delta.json"
+          ],
+          "review_commit": "70d95b3244039df7a439f3f44ba3b054a264c11a"
         },
         "087132d9b297": {
           "label": "shisan_livingroom / Luxury / Desk Lamp Holder",
@@ -13481,8 +13545,24 @@
           "sprites": [
             "shisan_otherfurniture_104"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/luxury-couch3-parent/first-v1",
+            ".runtime/model-quality/art-painting-parent/first-v1",
+            ".runtime/model-quality/decoration-plant2-parent/first-v1",
+            ".runtime/model-quality/decoration-tea-parent/first-v1",
+            ".runtime/model-quality/luxury-wall-lamp3-parent/first-v1",
+            ".runtime/model-quality/luxury-pendant1-parent/first-v1",
+            ".runtime/model-quality/luxury-couch3-parent/validation.json",
+            ".runtime/model-quality/art-painting-parent/validation.json",
+            ".runtime/model-quality/decoration-plant2-parent/geometry-check.json",
+            ".runtime/model-quality/decoration-tea-parent/geometry-checks.json",
+            ".runtime/model-quality/luxury-wall-lamp3-parent/validation.json",
+            ".runtime/model-quality/luxury-pendant1-parent/validation.json",
+            ".runtime/model-quality/raccoon-refined-lounge-frames-foliage-ceramics-glass-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-lounge-frames-foliage-ceramics-glass-geometry-delta.json"
+          ],
+          "review_commit": "70d95b3244039df7a439f3f44ba3b054a264c11a"
         },
         "cee3b4ae501e": {
           "label": "shisan_otherfurniture / Luxury / Pendant3",
@@ -13550,8 +13630,24 @@
             "shisan_otherfurniture_102",
             "shisan_otherfurniture_103"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/luxury-couch3-parent/first-v1",
+            ".runtime/model-quality/art-painting-parent/first-v1",
+            ".runtime/model-quality/decoration-plant2-parent/first-v1",
+            ".runtime/model-quality/decoration-tea-parent/first-v1",
+            ".runtime/model-quality/luxury-wall-lamp3-parent/first-v1",
+            ".runtime/model-quality/luxury-pendant1-parent/first-v1",
+            ".runtime/model-quality/luxury-couch3-parent/validation.json",
+            ".runtime/model-quality/art-painting-parent/validation.json",
+            ".runtime/model-quality/decoration-plant2-parent/geometry-check.json",
+            ".runtime/model-quality/decoration-tea-parent/geometry-checks.json",
+            ".runtime/model-quality/luxury-wall-lamp3-parent/validation.json",
+            ".runtime/model-quality/luxury-pendant1-parent/validation.json",
+            ".runtime/model-quality/raccoon-refined-lounge-frames-foliage-ceramics-glass-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-lounge-frames-foliage-ceramics-glass-geometry-delta.json"
+          ],
+          "review_commit": "70d95b3244039df7a439f3f44ba3b054a264c11a"
         },
         "19734a3bbda4": {
           "label": "shisan_otherfurniture / Medical / Shelves2",

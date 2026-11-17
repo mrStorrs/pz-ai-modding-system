@@ -166,20 +166,26 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/frozen_display | Obstacle / Prohibit | 2 | Approved / committed | [obstacle_prohibit](.runtime/model-quality/agent-rolling/obstacle_prohibit/REPORT.md) | 996ee431c79796d9433cbdd2a87de734932c4ed7 |
 | /root/wardrobe5 | ResidentEvil / Easel | 2 | Approved / committed | [resident_evil_easel](.runtime/model-quality/agent-rolling/resident_evil_easel/REPORT.md) | 996ee431c79796d9433cbdd2a87de734932c4ed7 |
 | /root/wardrobe4 | Luxury / Pendant3 | 1 | Approved / committed | [luxury_pendant3](.runtime/model-quality/agent-rolling/luxury_pendant3/REPORT.md) | ab1e9ce7b52e846332794fbb56186db859167fe1 |
-| /root/metal_ladder | Piano / White | 12 | Refining / reference matching | [piano_white](.runtime/model-quality/agent-rolling/piano_white/REPORT.md) | Pending |
+| /root/metal_ladder | Piano / White | 12 | Parent finishing / not approved | [piano_white](.runtime/model-quality/agent-rolling/piano_white/REPORT.md) | Pending |
 | /root/wardrobe5 | Luxury / Pendant4 | 1 | Approved / committed | [luxury_pendant4](.runtime/model-quality/agent-rolling/luxury_pendant4/REPORT.md) | 83845e0b95092481e563401a5f968c2d45da00d3 |
-| /root/luxury_bed | Luxury / Couch3 | 8 | Refining / reference matching | [luxury_couch3](.runtime/model-quality/agent-rolling/luxury_couch3/REPORT.md) | Pending |
+| /root/luxury_bed | Luxury / Couch3 | 8 | Approved / committed | [luxury_couch3](.runtime/model-quality/agent-rolling/luxury_couch3/REPORT.md) | 70d95b3244039df7a439f3f44ba3b054a264c11a |
 | /root/frozen_display | Obstacle / Wooden Fence1 | 2 | Approved / committed | [obstacle_wooden_fence1](.runtime/model-quality/agent-rolling/obstacle_wooden_fence1/REPORT.md) | ab1e9ce7b52e846332794fbb56186db859167fe1 |
-| /root/indoor_bin | Decoration / Tea | 1 | Approved / integration pending | [decoration_tea](.runtime/model-quality/agent-rolling/decoration_tea/REPORT.md) | Pending |
-| /root/wardrobe3 | Luxury / Wall Lamp3 | 2 | Approved / integration pending | [luxury_wall_lamp3](.runtime/model-quality/agent-rolling/luxury_wall_lamp3/REPORT.md) | Pending |
+| /root/indoor_bin | Decoration / Tea | 1 | Approved / committed | [decoration_tea](.runtime/model-quality/agent-rolling/decoration_tea/REPORT.md) | 70d95b3244039df7a439f3f44ba3b054a264c11a |
+| /root/wardrobe3 | Luxury / Wall Lamp3 | 2 | Approved / committed | [luxury_wall_lamp3](.runtime/model-quality/agent-rolling/luxury_wall_lamp3/REPORT.md) | 70d95b3244039df7a439f3f44ba3b054a264c11a |
 | /root/wardrobe5 | Luxury / Pendant5 | 1 | Approved / committed | [luxury_pendant5](.runtime/model-quality/agent-rolling/luxury_pendant5/REPORT.md) | ab1e9ce7b52e846332794fbb56186db859167fe1 |
-| /root/wardrobe5 | Eecorate / Plant2 | 1 | Refining / reference matching | [decoration_plant2](.runtime/model-quality/agent-rolling/decoration_plant2/REPORT.md) | Pending |
+| /root/wardrobe5 | Eecorate / Plant2 | 1 | Approved / committed | [decoration_plant2](.runtime/model-quality/agent-rolling/decoration_plant2/REPORT.md) | 70d95b3244039df7a439f3f44ba3b054a264c11a |
 | /root/vending_machine | Sword / Rack | 8 | Refining / reference matching | [sword_rack](.runtime/model-quality/agent-rolling/sword_rack/REPORT.md) | Pending |
-| /root/wardrobe1 | Institute / Doctor | 4 | Refining / reference matching | [institute_doctor](.runtime/model-quality/agent-rolling/institute_doctor/REPORT.md) | Pending |
-| /root/wardrobe4 | Luxury / Pendant1 | 1 | Refining / reference matching | [luxury_pendant1](.runtime/model-quality/agent-rolling/luxury_pendant1/REPORT.md) | Pending |
+| /root/wardrobe1 | Institute / Doctor | 4 | Parent finishing / not approved | [institute_doctor](.runtime/model-quality/agent-rolling/institute_doctor/REPORT.md) | Pending |
+| /root/wardrobe4 | Luxury / Pendant1 | 1 | Approved / committed | [luxury_pendant1](.runtime/model-quality/agent-rolling/luxury_pendant1/REPORT.md) | 70d95b3244039df7a439f3f44ba3b054a264c11a |
 | /root/frozen_display | Obstacle / Wooden Fence2 | 4 | Refining / reference matching | [obstacle_wooden_fence2](.runtime/model-quality/agent-rolling/obstacle_wooden_fence2/REPORT.md) | Pending |
 | /root/indoor_bin | Eecorate / Plant1 | 1 | Refining / reference matching | [decoration_plant1](.runtime/model-quality/agent-rolling/decoration_plant1/REPORT.md) | Pending |
-| /root/wardrobe3 | Art / Painting | 2 | Refining / reference matching | [art_painting](.runtime/model-quality/agent-rolling/art_painting/REPORT.md) | Pending |
+| /root/wardrobe3 | Art / Painting | 2 | Approved / committed | [art_painting](.runtime/model-quality/agent-rolling/art_painting/REPORT.md) | 70d95b3244039df7a439f3f44ba3b054a264c11a |
+| /root/wardrobe5 | Mural / Poster | 2 | Refining / reference matching | [mural_poster](.runtime/model-quality/agent-rolling/mural_poster/REPORT.md) | Pending |
+| /root/wardrobe4 | Mural / Scenery | 2 | Refining / reference matching | [mural_scenery](.runtime/model-quality/agent-rolling/mural_scenery/REPORT.md) | Pending |
+| /root/luxury_bed | Shop / Shelves | 4 | Refining / reference matching | [kfc_shop_shelves](.runtime/model-quality/agent-rolling/kfc_shop_shelves/REPORT.md) | Pending |
+| /root/wardrobe3 | KFC / poster1 | 2 | Refining / reference matching | [kfc_poster1](.runtime/model-quality/agent-rolling/kfc_poster1/REPORT.md) | Pending |
+| /root/wardrobe1 | Institute / Nurse | 4 | Refining / reference matching | [institute_nurse](.runtime/model-quality/agent-rolling/institute_nurse/REPORT.md) | Pending |
+| /root/metal_ladder | Photo / Wall | 4 | Refining / reference matching | [kfc_photo_wall](.runtime/model-quality/agent-rolling/kfc_photo_wall/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -189,6 +195,8 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **Four refrigeration families** — Approved / committed; `.tools/pz-model-packs/raccoon_refrigeration.py`.
 - **Woodiness / Bookshelf2 (Luna trial)** — Approved / committed; `.runtime/model-quality/luna-ornate-bookcase-trial-20261116-202044/`.
 - **Bar / Cammy White** — Parent finishing / not approved: lap anatomy and material segmentation; `.runtime/model-quality/bar-cammy-white-parent/`.
+- **institute_doctor** — Parent finishing / not approved; `.runtime/model-quality/institute-doctor-parent`.
+- **piano_white** — Parent finishing / not approved; `.runtime/model-quality/piano-white-parent`.
 
 ## Gate before immediate reassignment
 
