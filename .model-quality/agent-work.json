@@ -1468,10 +1468,12 @@
         "shisan_furniture_4_121"
       ],
       "agent": "/root/frozen_display",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/humanoid_target",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent corrected inward-facing thickness edges on both steel plates, verified the torso/head separately as closed directed outward shells, retained faint original impact marks, tightened stand-finish alpha rejection, corrected silver tone and fitted each source silhouette/anchor. Exact native2/532, both actual-export front/rear/side and floor/zero-duplicate/open-stand/solid-chest/source-bound probes passed."
+      ],
+      "approved_commit": "3bd62758ccb00355db03110ef6f70ab9e4af6a4b"
     },
     {
       "slug": "knight_sculpture",
@@ -1498,8 +1500,21 @@
         "shisan_furniture_5_1"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/vending_machine5",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "vending_machine6",
+      "family": "shisan_furniture_5 / Vending / Machine6",
+      "sprites": [
+        "shisan_furniture_5_2",
+        "shisan_furniture_5_3"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/vending_machine6",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1519,11 +1534,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve padded fishing recliner with attached frame and seated pocket contents committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "c160c736304d9dec6a2924c84e5361601232a7ab",
-    "last_approved_asset_commit": "c160c736304d9dec6a2924c84e5361601232a7ab",
-    "visual_evidence": ".runtime/model-quality/raccoon-fishing-chair-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-fishing-chair-v1-build.log"
+    "status": "Approve finite shooting target with outward plate edges and original impact marks committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "3bd62758ccb00355db03110ef6f70ab9e4af6a4b",
+    "last_approved_asset_commit": "3bd62758ccb00355db03110ef6f70ab9e4af6a4b",
+    "visual_evidence": ".runtime/model-quality/raccoon-humanoid-target-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-humanoid-target-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

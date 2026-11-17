@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "c160c736304d9dec6a2924c84e5361601232a7ab",
+      "review_commit": "3bd62758ccb00355db03110ef6f70ab9e4af6a4b",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11894,8 +11894,14 @@
             "shisan_furniture_4_120",
             "shisan_furniture_4_121"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/humanoid-target-parent/final-v3",
+            ".runtime/model-quality/humanoid-target-parent/probes.json",
+            ".runtime/model-quality/raccoon-humanoid-target-pack-review-v1",
+            ".runtime/model-quality/raccoon-humanoid-target-geometry-delta.json"
+          ],
+          "review_commit": "3bd62758ccb00355db03110ef6f70ab9e4af6a4b"
         },
         "6ef988bd61b3": {
           "label": "shisan_furniture_4 / Lizard / tank",

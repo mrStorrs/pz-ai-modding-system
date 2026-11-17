@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **149/568 families and 495/1,621 variants reviewed.**
+2026-11-17. **150/568 families and 497/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-419 families and 1,126 variants are unreviewed. In-game checks remain pending.
+418 families and 1,124 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 784,725 triangles, maximum 4,912, seventeen atlas pages, 122,552,320 RGBA
+budget: 784,073 triangles, maximum 4,912, seventeen atlas pages, 122,552,320 RGBA
 bytes with four mip levels (116.88 MiB).
-These are static counts, not measured frame times. All 252 offline regressions and
+These are static counts, not measured frame times. All 253 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2179,3 +2179,18 @@ Rollback `.runtime/model-quality/raccoon-fishing-chair-before-20261117-011826/` 
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved fishing-chair integration: `c160c736304d9dec6a2924c84e5361601232a7ab`.
+
+
+One Humanoid Target family/two facings passed parent review, and its builder immediately moved to Vending Machine6. This is a finite steel shooting-target cutout, not a person. Parent corrected inward-facing thickness edges on both concave torso/neck and round head plates, retained fainter original rings/crosshair/impact pixels, tightened stand-finish alpha rejection, corrected silver tone and fitted source width/height/anchors. Real twin rectangular uprights, open stand/crossbars/T-feet and inferred rear mounts remain; markings are front-only. Exact native2/532 and both actual-export front/rear/side passed independently and after shared integration. Zero duplicates, floorZ0, open lower stand, solid chest and source bounds verified. Torso and head independently have closed paired directed edges and positive volumes0.010199/0.00109454; regression prevents inward plate-edge winding. Fine impact antialiasing, outline details and hidden mounts remain approximate. No gameplay/target behavior was added.
+
+Full native loading passes 1,621 bindings, zero unresolved, 784,073
+triangles, max 4,912, seventeen pages and 116.88 MiB four-mip RGBA.
+All 253 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-humanoid-target-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against c160c73. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-humanoid-target-before-20261117-012531/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved humanoid-target integration: `3bd62758ccb00355db03110ef6f70ab9e4af6a4b`.
