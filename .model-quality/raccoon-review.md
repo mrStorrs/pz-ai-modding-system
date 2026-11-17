@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **189/568 families and 625/1,621 variants reviewed.**
+2026-11-17. **190/568 families and 629/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-379 families and 996 variants are not yet completed. In-game checks remain pending.
+378 families and 992 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 971,165 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 971,285 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
 These are static counts, not measured frame times. All 297 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2775,3 +2775,17 @@ Rollback `.runtime/model-quality/raccoon-kfc-table2-before-20261117-085420/` con
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved kfc-table2 integration: `f896a4bddb2d7ca135de282cfe7d9864f19b2c66`.
+
+
+One KFC Table1 family/four source cells passed parent finishing; builder immediately moved to Luxury Tea Table1. Two empty rectangular pale timber dining-table orientations retain each original grain layout and four real tapered/splayed square wooden legs under a finite thin top. Parent required all original sources and removed invented leg-finish fallback. Exact native4/136, both actual exported whole front/rear/side rows and all original source cells pass. Closed outward leg volume0.00175526, both assemblies68 triangles/no duplicates/floor0/open under-table centre, cold/warm/source integrity pass. Full native1617/971285 and297 regressions pass;1613 outside-target vertex/normal streams/source metadata and four exclusions unchanged. Fine cut-edge finish, underside and exact splay inferred from limited original perspectives. Runtime two-cell placement/surface/pickup and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 971,285
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 297 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-kfc-table1-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against f896a4b. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-kfc-table1-before-20261117-085804/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved kfc-table1 integration: `0c7e4f6645d04f636703ae67c944a103faf17003`.

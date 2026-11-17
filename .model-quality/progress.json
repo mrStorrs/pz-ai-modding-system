@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "f896a4bddb2d7ca135de282cfe7d9864f19b2c66",
+      "review_commit": "0c7e4f6645d04f636703ae67c944a103faf17003",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12815,8 +12815,14 @@
             "shisan_kfc_26",
             "shisan_kfc_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-table1-parent/first-v1",
+            ".runtime/model-quality/kfc-table1-parent/probes.json",
+            ".runtime/model-quality/raccoon-kfc-table1-pack-review-v1",
+            ".runtime/model-quality/raccoon-kfc-table1-geometry-delta.json"
+          ],
+          "review_commit": "0c7e4f6645d04f636703ae67c944a103faf17003"
         },
         "5956e3a3681c": {
           "label": "shisan_kfc / KFC / Table2",

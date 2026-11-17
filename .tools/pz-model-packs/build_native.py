@@ -180,6 +180,7 @@ from raccoon_wooden_tool_table import make as raccoon_wooden_tool_table_model
 from raccoon_arcade_machine1 import make as raccoon_arcade_machine1_model
 from raccoon_kfc_chair import make as raccoon_kfc_chair_model
 from raccoon_kfc_table2 import make as raccoon_kfc_table2_model
+from raccoon_kfc_table1 import make as raccoon_kfc_table1_model
 from raccoon_knight_sculpture import (
     make as raccoon_knight_sculpture_model,
     ATTRIBUTION_FILES as raccoon_knight_attributions,
@@ -713,6 +714,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_arcade_machine1_model, source_art=art),
             partial(raccoon_kfc_chair_model, source_art=art),
             partial(raccoon_kfc_table2_model, source_art=art),
+            partial(raccoon_kfc_table1_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(
