@@ -1355,10 +1355,12 @@
         "shisan_furniture_4_91"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/morgue_corpse_bag",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent deepened gathered end creases and recessed cap folds, fitted source whole-assembly silhouettes, restored observed wrap detail on actual visible surfaces, rectified original rusted blue-gray lower shelf after removing its photographed upright, corrected frame tones and removed scratch exporter. Exact native4/5200 and both actual-export whole front/rear/side passed. Each assembly2600, zero duplicates, floorZ0, partition area preserved; all15 undertray rays clear and wrap shell closed/directed/outward positive volume. E90/source metadata retained."
+      ],
+      "approved_commit": "a2f3407dc056148424fd5fcd0a84d38af44d8212"
     },
     {
       "slug": "street_bin3",
@@ -1394,8 +1396,23 @@
         "shisan_furniture_4_97"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/street_bin5",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "fishing_chair",
+      "family": "shisan_furniture_4 / Fishing Guy / Chair",
+      "sprites": [
+        "shisan_furniture_4_98",
+        "shisan_furniture_4_99",
+        "shisan_furniture_4_100",
+        "shisan_furniture_4_101"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/fishing_chair",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1415,11 +1432,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve hollow roofed well with source-sized posed figure and continuous garment finish committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "72b4b1f2d02e208dbf11fd3882e5a9e07c538ff7",
-    "last_approved_asset_commit": "72b4b1f2d02e208dbf11fd3882e5a9e07c538ff7",
-    "visual_evidence": ".runtime/model-quality/raccoon-the-ring-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-the-ring-v1-build.log"
+    "status": "Approve wrapped morgue cart with gathered folds and source rust finish committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "a2f3407dc056148424fd5fcd0a84d38af44d8212",
+    "last_approved_asset_commit": "a2f3407dc056148424fd5fcd0a84d38af44d8212",
+    "visual_evidence": ".runtime/model-quality/raccoon-morgue-bag-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-morgue-bag-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "72b4b1f2d02e208dbf11fd3882e5a9e07c538ff7",
+      "review_commit": "a2f3407dc056148424fd5fcd0a84d38af44d8212",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11964,8 +11964,14 @@
             "shisan_furniture_4_90",
             "shisan_furniture_4_91"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/morgue-bag-parent/final-v6",
+            ".runtime/model-quality/morgue-bag-parent/probes.json",
+            ".runtime/model-quality/raccoon-morgue-bag-pack-review-v1",
+            ".runtime/model-quality/raccoon-morgue-bag-geometry-delta.json"
+          ],
+          "review_commit": "a2f3407dc056148424fd5fcd0a84d38af44d8212"
         },
         "c27fc366f9fa": {
           "label": "shisan_furniture_4 / Sculpture / Knight",

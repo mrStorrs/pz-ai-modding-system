@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **143/568 families and 479/1,621 variants reviewed.**
+2026-11-17. **144/568 families and 483/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-425 families and 1,142 variants are unreviewed. In-game checks remain pending.
+424 families and 1,138 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 756,853 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
-bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 247 offline regressions and
+budget: 761,909 triangles, maximum 4,912, seventeen atlas pages, 122,552,320 RGBA
+bytes with four mip levels (116.88 MiB).
+These are static counts, not measured frame times. All 248 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2089,3 +2089,18 @@ Rollback `.runtime/model-quality/raccoon-the-ring-before-20261117-002641/` conta
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved the-ring integration: `72b4b1f2d02e208dbf11fd3882e5a9e07c538ff7`.
+
+
+One Morgue bed / Wrap Corpse Bag family/four variants passed parent review, followed immediately by assigning its builder Fishing Guy Chair. Parent deepened actual gathered-end creases, recessed the wrap end caps, fitted source whole-object width/height/anchors and projected observed wrap detail onto real visible fabric. The source blue-gray rusted lower shelf was rectified after removing its photographed upright beneath the real frame; metal tones were corrected. Scratch exporter and unused shelf texture were removed. Original cart, tray, lower shelf, braces, straps and four real casters remain; no anatomy was invented. Exact native4/5200 and both actual-export whole front/rear/side reviews passed independently and after integration. Every assembly2600, zero duplicates, floorZ0, partition area within0.000001 and all15 undertray rays clear. Wrapped shell closed/paired/directed with positive signed volume0.096012; regression protects end caps. Source E90 interpretation retained without changing original grid/facing properties. Concealed wrinkles, rust continuation and cart construction remain approximate.
+
+Full native loading passes 1,621 bindings, zero unresolved, 761,909
+triangles, max 4,912, seventeen pages and 116.88 MiB four-mip RGBA.
+All 248 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-morgue-bag-geometry-delta.json` verifies all 1,617 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 72b4b1f. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-morgue-bag-before-20261117-003335/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved morgue-bag integration: `a2f3407dc056148424fd5fcd0a84d38af44d8212`.
