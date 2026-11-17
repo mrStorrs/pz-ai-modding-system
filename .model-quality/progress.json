@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "91b5ed018310a14c4546baf549004da78a571a12",
+      "review_commit": "c49871831f42cf3ca46f3fcd89a06232102601f6",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -9990,16 +9990,32 @@
           "sprites": [
             "shisan_bar_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-wn-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-ws-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-en-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-es-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-four-counter-end-profiles-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-four-counter-end-profiles-geometry-delta.json"
+          ],
+          "review_commit": "c49871831f42cf3ca46f3fcd89a06232102601f6"
         },
         "24aadac65942": {
           "label": "shisan_bar / Bar Middle / Counter ES",
           "sprites": [
             "shisan_bar_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-wn-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-ws-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-en-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-es-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-four-counter-end-profiles-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-four-counter-end-profiles-geometry-delta.json"
+          ],
+          "review_commit": "c49871831f42cf3ca46f3fcd89a06232102601f6"
         },
         "58880f7e56dd": {
           "label": "shisan_bar / Bar Middle / Counter N1",
@@ -10139,16 +10155,32 @@
           "sprites": [
             "shisan_bar_13"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-wn-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-ws-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-en-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-es-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-four-counter-end-profiles-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-four-counter-end-profiles-geometry-delta.json"
+          ],
+          "review_commit": "c49871831f42cf3ca46f3fcd89a06232102601f6"
         },
         "796584cba1eb": {
           "label": "shisan_bar / Bar Middle / Counter WS",
           "sprites": [
             "shisan_bar_14"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-wn-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-ws-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-en-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-es-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-four-counter-end-profiles-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-four-counter-end-profiles-geometry-delta.json"
+          ],
+          "review_commit": "c49871831f42cf3ca46f3fcd89a06232102601f6"
         },
         "7c6860bb8490": {
           "label": "shisan_bar / BarMetal / Bucket",

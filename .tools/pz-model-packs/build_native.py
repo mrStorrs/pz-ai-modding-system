@@ -263,6 +263,10 @@ from raccoon_bar_middle_counter_s3 import make as raccoon_bar_middle_counter_s3_
 from raccoon_bar_middle_counter_s4 import make as raccoon_bar_middle_counter_s4_model
 from raccoon_bar_crane import make as raccoon_bar_crane_model
 from raccoon_bar_middle_counter_n3 import make as raccoon_bar_middle_counter_n3_model
+from raccoon_bar_middle_counter_wn import make as raccoon_bar_middle_counter_wn_model
+from raccoon_bar_middle_counter_ws import make as raccoon_bar_middle_counter_ws_model
+from raccoon_bar_middle_counter_en import make as raccoon_bar_middle_counter_en_model
+from raccoon_bar_middle_counter_es import make as raccoon_bar_middle_counter_es_model
 from furniture_scope import reason as scope_reason
 from display_props import make as display_model
 from clutter_hulls import make as clutter_model
@@ -865,6 +869,10 @@ def build(owner, update=False, output=None):
             partial(raccoon_bar_middle_counter_s4_model, source_art=art),
             partial(raccoon_bar_crane_model, source_art=art),
             partial(raccoon_bar_middle_counter_n3_model, source_art=art),
+            partial(raccoon_bar_middle_counter_wn_model, source_art=art),
+            partial(raccoon_bar_middle_counter_ws_model, source_art=art),
+            partial(raccoon_bar_middle_counter_en_model, source_art=art),
+            partial(raccoon_bar_middle_counter_es_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(

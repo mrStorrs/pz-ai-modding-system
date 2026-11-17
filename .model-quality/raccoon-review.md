@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **265/568 families and 858/1,621 variants reviewed.**
+2026-11-17. **269/568 families and 862/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-303 families and 763 variants are not yet completed. In-game checks remain pending.
+299 families and 759 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,349,360 triangles, maximum 4,986, 20 atlas pages, 174,080,000 RGBA
+budget: 1,353,068 triangles, maximum 4,986, 20 atlas pages, 174,080,000 RGBA
 bytes with four mip levels (166.02 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3167,3 +3167,17 @@ Rollback `.runtime/model-quality/raccoon-refined-supported-sculptures-and-servic
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-supported-sculptures-and-service-cabinet integration: `91b5ed018310a14c4546baf549004da78a571a12`.
+
+
+Four self-refined families/four original variants independently reviewed by parent without final corrections. Bar / Middle Counter EN: Parent fresh native1/128 and exact tested OBJ/MTL/PNG/current generator verified. Actual source-before/front/rear/side and fixed source evidence inspected.4 closed positive parts/no duplicates/degens/uncancelled edges, actual floor0, cheek-top inside cap with .004 overlap, plate-joint-cheek overlap .20..235/open undercap/source/cache/localUV/opaque pass. Empty source end-cap/raised silver plate preserved. Original left crop obscures broad inclined cheek extent; finite constant-width hidden completion and reverse paint explicitly inferred. No final correction needed. Bar / Middle Counter ES: Parent fresh native1/3020 and exact tested OBJ/MTL/PNG/current generator verified. Actual source-before/front/rear/side/fixed-source evidence inspected.13 closed positive outward parts/no duplicates/localUV/unit normals/cache/source/metadata/floor0 pass. Actual component-isolated plinth-plate-pedestal-slab and bottle/ashtray contacts, real ashtray cavity/four finite backed plate dimples verified. Source gold bottle labels/rounded cap/edge wear retained. Hidden broad grounded lower plinth and rear depth explicitly inferred from one source; no invented stools/neighbor contents. No final correction needed. Bar / Middle Counter WN: Parent fresh native1/336 and exact tested OBJ/MTL/PNG/current generator verified. Actual source-before/front/rear/side/fixed source evidence inspected.20 positive closed parts, no duplicates/unmatched/nonmanifold edges/floor0/source/cache/localUV/opaque checks; actual body-rim-wood/footplate-body/rib-plate/mat-wood contacts pass. Original cap print/black mat and source-shaped chamfer retained. Narrow dark source extension below243 inferred floor shadow; hidden rear purple inferred. No final correction needed. Bar / Middle Counter WS: Parent fresh native1/368 and exact tested OBJ/MTL/PNG/current generator verified. Actual original-before/front/rear/side and fixed-source views inspected. Four closed positive raw/actual parts, no duplicates, actual post floor0/post-body .045/shelf-body full .032/slab-body .002 overlap/open underside/source/cache/localUV/unit normals/opaque/source metadata pass. Original colored top graphics, source-handed taper/chamfer and raised silver foot shelf retained; hidden faces inferred, IoU .8924 with exact source bounds. No final correction needed. All exact tested export bytes, original IDs/properties/sourceRGBA and actual original/before/front/rear/side/fixed-source/support evidence independently inspected. Each builder immediately received a different Product Display family before integration. Hidden/cropped support completion, unseen rear paint and original shadow interpretation remain explicit source constraints. No runtime or measured performance claims. Cammy remains unapproved parent anatomy/material work and is not credited.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,353,068
+triangles, max 4,986, 20 pages and 166.02 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-four-counter-end-profiles-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against 91b5ed018310a14c4546baf549004da78a571a12. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-four-counter-end-profiles-before-20261117-144307/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-four-counter-end-profiles integration: `c49871831f42cf3ca46f3fcd89a06232102601f6`.
