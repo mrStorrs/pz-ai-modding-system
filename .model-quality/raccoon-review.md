@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **172/568 families and 567/1,621 variants reviewed.**
+2026-11-17. **173/568 families and 569/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-396 families and 1,054 variants are not yet completed. In-game checks remain pending.
+395 families and 1,052 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 912,607 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 919,819 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
-These are static counts, not measured frame times. All 283 offline regressions and
+These are static counts, not measured frame times. All 284 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2537,3 +2537,17 @@ Rollback `.runtime/model-quality/raccoon-black-ride-cymbal-before-20261117-05545
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved black-ride-cymbal integration: `0ff62717c10215b7b2d4e0cf6e533b1452cc135a`.
+
+
+One black kick-drum family/two facings passed parent review; builder immediately moved to Industrial Cement. Actual source assembly contains a bass drum plus two mounted rack toms; no absent pedal invented. Parent tilted the bass drum5 degrees and refined lug phase so its real rear hoop and both front spur feet share Z0, seated the lower trim and refined tom/head angles. Original crown-like head motif remains on its actual head plane; source-resolution texture replaces excess interpolation. Parent replaced tiny pale head-ring toruses with printed surface annuli and improved the main circular outline, removing unnecessary triangles. Smooth shell and shared metal finish preserve actual cylindrical volume and mounted fittings. Exact native2/7804, all actual-export front/rear/side views, floorZ0, zero duplicates, three positive closed drum volumes and rear-hoop/spur ground contact verified. Regression protects that support. Full native1617/919819 and284 offline regressions pass. Fine head motif, clamp/rod phases and hidden rear finish remain approximations; in-game placement/pickup and frame-time measurements pending. Existing four-variant exclusion unchanged.
+
+Full native loading passes 1,617 bindings, zero unresolved, 919,819
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 284 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-black-kick-drum-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against 0ff6271. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-black-kick-drum-before-20261117-060848/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved black-kick-drum integration: `601ee226037474f2f4d3236634d6bef86a6dcad9`.

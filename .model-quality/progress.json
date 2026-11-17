@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "0ff62717c10215b7b2d4e0cf6e533b1452cc135a",
+      "review_commit": "601ee226037474f2f4d3236634d6bef86a6dcad9",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12441,8 +12441,14 @@
             "shisan_furniture_5_65",
             "shisan_furniture_5_73"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/black-kick-drum-parent/final-v3",
+            ".runtime/model-quality/black-kick-drum-parent/probes.json",
+            ".runtime/model-quality/raccoon-black-kick-drum-pack-review-v1",
+            ".runtime/model-quality/raccoon-black-kick-drum-geometry-delta.json"
+          ],
+          "review_commit": "601ee226037474f2f4d3236634d6bef86a6dcad9"
         },
         "9ffd3c1764ef": {
           "label": "shisan_furniture_5 / BlackRide / Cymbal",

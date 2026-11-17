@@ -1734,10 +1734,12 @@
         "shisan_furniture_5_73"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/black_kick_drum",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent grounded rear hoop and both spurs with a 5-degree bass-drum tilt, refined lug phase/tom angles, seated lower trim, replaced tiny white toruses with finite-surface ink rings, restored source-resolution motif and smoothed shell/metal. Native2/7804, both actual views, three closed drum bodies, zero duplicates/floor and rear-hoop/spur contact proofs pass."
+      ],
+      "approved_commit": "601ee226037474f2f4d3236634d6bef86a6dcad9"
     },
     {
       "slug": "black_ride_cymbal",
@@ -1762,9 +1764,11 @@
         "shisan_furniture_5_74"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / parent finished; integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/black_snare_drum",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent joined snare/head into one closed shell, removed internal caps, seated side mechanism, restored original cymbal paint/mark while excluding source clutch, reduced texture interpolation and angular oversampling, smoothed plate/shell/metal and calibrated original cap centers without floor shadows. Native2/7408, all actual views, closed shell/plate and both grounded tripod proofs pass."
+      ],
       "approved_commit": null
     },
     {
@@ -1886,8 +1890,35 @@
         "shisan_furniture_5_107"
       ],
       "agent": "/root/vending_machine",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/industrial_plank",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "industrial_cement",
+      "family": "shisan_furniture_5 / Industrial / Cement",
+      "sprites": [
+        "shisan_furniture_5_108",
+        "shisan_furniture_5_109",
+        "shisan_furniture_5_110",
+        "shisan_furniture_5_111"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Draft ready / awaiting parent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/industrial_cement",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "industrial_concrete_casing",
+      "family": "shisan_furniture_5 / Industrial / ConcreteCasing",
+      "sprites": [
+        "shisan_furniture_5_112"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/industrial_concrete_casing",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1907,11 +1938,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve ride cymbal with source tilt, original mark and connected tilted mount committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "0ff62717c10215b7b2d4e0cf6e533b1452cc135a",
-    "last_approved_asset_commit": "0ff62717c10215b7b2d4e0cf6e533b1452cc135a",
-    "visual_evidence": ".runtime/model-quality/raccoon-black-ride-cymbal-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-black-ride-cymbal-v1-build.log"
+    "status": "Approve three-drum bass assembly with grounded rear hoop and front spurs committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "601ee226037474f2f4d3236634d6bef86a6dcad9",
+    "last_approved_asset_commit": "601ee226037474f2f4d3236634d6bef86a6dcad9",
+    "visual_evidence": ".runtime/model-quality/raccoon-black-kick-drum-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-black-kick-drum-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
