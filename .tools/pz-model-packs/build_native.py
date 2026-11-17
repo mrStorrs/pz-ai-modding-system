@@ -163,6 +163,7 @@ from raccoon_black_hi_hat import make as raccoon_black_hi_hat_model
 from raccoon_black_ride_cymbal import make as raccoon_black_ride_cymbal_model
 from raccoon_black_kick_drum import make as raccoon_black_kick_drum_model
 from raccoon_black_snare_drum import make as raccoon_black_snare_drum_model
+from raccoon_industrial_concrete_casing import make as raccoon_industrial_concrete_casing_model
 from raccoon_knight_sculpture import (
     make as raccoon_knight_sculpture_model,
     ATTRIBUTION_FILES as raccoon_knight_attributions,
@@ -681,6 +682,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_black_ride_cymbal_model, source_art=art),
             partial(raccoon_black_kick_drum_model, source_art=art),
             partial(raccoon_black_snare_drum_model, source_art=art),
+            partial(raccoon_industrial_concrete_casing_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(

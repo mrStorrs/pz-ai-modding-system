@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **174/568 families and 571/1,621 variants reviewed.**
+2026-11-17. **175/568 families and 572/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-394 families and 1,050 variants are not yet completed. In-game checks remain pending.
+393 families and 1,049 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 926,867 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 927,939 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
 These are static counts, not measured frame times. All 285 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2565,3 +2565,17 @@ Rollback `.runtime/model-quality/raccoon-black-snare-drum-before-20261117-062430
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved black-snare-drum integration: `68a91d909511a3e15d03ba43bacb3e3d0cf21d42`.
+
+
+One Industrial ConcreteCasing family/one sprite passed parent review; builder immediately moved to Industrial WoodCore. Actual object is an open precast concrete ring with beveled rim and four embedded rusty U-shaped lifting eyes. Parent replaced repeated finish bands with clean original-source cylindrical paint fields, removed baked lighting gradients while retaining aggregate, added planar annular UVs and reduced64 to40 smooth sides. Exact native1/1200 and actual-export front/rear/side views pass. Export probe verifies unobstructed center bore, paired closed edges,40 outward outer walls/40 inward inner walls and floorZ0. Shared native1617/927939 and285 regressions pass; all1616 outside-target vertex/normal streams and original source metadata unchanged. Four excluded variants remain excluded. Bore depth, wall thickness and hidden finish inferred; runtime pickup/placement and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 927,939
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 285 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-industrial-concrete-casing-geometry-delta.json` verifies all 1,616 outside-target
+vertex/normal streams and source metadata against 68a91d9. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-industrial-concrete-casing-before-20261117-063936/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved industrial-concrete-casing integration: `1a149530393f19255059f11a76e26c6a3c7c9591`.

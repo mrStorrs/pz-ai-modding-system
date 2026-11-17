@@ -1917,8 +1917,22 @@
         "shisan_furniture_5_112"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Building initial draft",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/industrial_concrete_casing",
+      "parent_findings": [
+        "Parent replaced repeating finish bands with source-projected clean cylindrical fields, planar rim UVs and40-sided smooth ring; exact native1/1200, all actual views and closed outward/inner bore probes passed."
+      ],
+      "approved_commit": "1a149530393f19255059f11a76e26c6a3c7c9591"
+    },
+    {
+      "slug": "industrial_wood_core",
+      "family": "shisan_furniture_5 / Industrial / WoodCore",
+      "sprites": [
+        "shisan_furniture_5_113"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/industrial_wood_core",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1938,11 +1952,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve snare and cymbal with closed shell and original bronze finish committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "68a91d909511a3e15d03ba43bacb3e3d0cf21d42",
-    "last_approved_asset_commit": "68a91d909511a3e15d03ba43bacb3e3d0cf21d42",
-    "visual_evidence": ".runtime/model-quality/raccoon-black-snare-drum-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-black-snare-drum-v1-build.log"
+    "status": "Approve open concrete casing with original projected aggregate and lifting eyes committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "1a149530393f19255059f11a76e26c6a3c7c9591",
+    "last_approved_asset_commit": "1a149530393f19255059f11a76e26c6a3c7c9591",
+    "visual_evidence": ".runtime/model-quality/raccoon-industrial-concrete-casing-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-industrial-concrete-casing-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

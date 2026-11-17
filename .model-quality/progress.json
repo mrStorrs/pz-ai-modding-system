@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "68a91d909511a3e15d03ba43bacb3e3d0cf21d42",
+      "review_commit": "1a149530393f19255059f11a76e26c6a3c7c9591",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12523,8 +12523,14 @@
           "sprites": [
             "shisan_furniture_5_112"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/industrial-concrete-casing-parent/first-v1",
+            ".runtime/model-quality/industrial-concrete-casing-parent/geometry-check.json",
+            ".runtime/model-quality/raccoon-industrial-concrete-casing-pack-review-v1",
+            ".runtime/model-quality/raccoon-industrial-concrete-casing-geometry-delta.json"
+          ],
+          "review_commit": "1a149530393f19255059f11a76e26c6a3c7c9591"
         },
         "64c26cd17f67": {
           "label": "shisan_furniture_5 / Industrial / Plank",
