@@ -1937,10 +1937,12 @@
         "shisan_furniture_5_113"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Draft ready / parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/industrial_wood_core",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent aligned four real plank seam cuts to original seams, reduced48 to32 circumference/24 collar sides and source96x96 cap field, removed artificial seam retouch bands and sampled actual curved stave grain. Native1/3088, all actual views, paired closed edges and open axle/floor0 passed."
+      ],
+      "approved_commit": "878afff8cc0c796ed1f211fe1c86f6bb8d0a9a52"
     },
     {
       "slug": "industrial_casing",
@@ -1982,6 +1984,19 @@
       "artifacts": ".runtime/model-quality/agent-rolling/sculpture_people1",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "sculpture_people2",
+      "family": "shisan_furniture_5 / Sculpture / People2",
+      "sprites": [
+        "shisan_furniture_5_60",
+        "shisan_furniture_5_61"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/sculpture_people2",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -1999,11 +2014,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve printed cement sacks on chipped blue pallet with open fork slots committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "9a14b1146827c75ec4151cccddd2ef9449e61fa2",
-    "last_approved_asset_commit": "9a14b1146827c75ec4151cccddd2ef9449e61fa2",
-    "visual_evidence": ".runtime/model-quality/raccoon-industrial-cement-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-industrial-cement-v1-build.log"
+    "status": "Approve empty cable spool with original plank seams and curved stave grain committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "878afff8cc0c796ed1f211fe1c86f6bb8d0a9a52",
+    "last_approved_asset_commit": "878afff8cc0c796ed1f211fe1c86f6bb8d0a9a52",
+    "visual_evidence": ".runtime/model-quality/raccoon-industrial-wood-core-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-industrial-wood-core-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

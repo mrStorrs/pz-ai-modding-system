@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "9a14b1146827c75ec4151cccddd2ef9449e61fa2",
+      "review_commit": "878afff8cc0c796ed1f211fe1c86f6bb8d0a9a52",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12566,8 +12566,14 @@
           "sprites": [
             "shisan_furniture_5_113"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/industrial-wood-core-parent/final-v2",
+            ".runtime/model-quality/industrial-wood-core-parent/geometry-check.json",
+            ".runtime/model-quality/raccoon-industrial-wood-core-pack-review-v1",
+            ".runtime/model-quality/raccoon-industrial-wood-core-geometry-delta.json"
+          ],
+          "review_commit": "878afff8cc0c796ed1f211fe1c86f6bb8d0a9a52"
         },
         "d74b597237d0": {
           "label": "shisan_furniture_5 / Military / Crate8",

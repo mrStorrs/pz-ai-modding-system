@@ -167,6 +167,7 @@ from raccoon_industrial_concrete_casing import make as raccoon_industrial_concre
 from raccoon_arcade_machine5 import make as raccoon_arcade_machine5_model
 from raccoon_industrial_plank import make as raccoon_industrial_plank_model
 from raccoon_industrial_cement import make as raccoon_industrial_cement_model
+from raccoon_industrial_wood_core import make as raccoon_industrial_wood_core_model
 from raccoon_knight_sculpture import (
     make as raccoon_knight_sculpture_model,
     ATTRIBUTION_FILES as raccoon_knight_attributions,
@@ -689,6 +690,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_arcade_machine5_model, source_art=art),
             partial(raccoon_industrial_plank_model, source_art=art),
             partial(raccoon_industrial_cement_model, source_art=art),
+            partial(raccoon_industrial_wood_core_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(

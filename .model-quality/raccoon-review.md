@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **178/568 families and 582/1,621 variants reviewed.**
+2026-11-17. **179/568 families and 583/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-390 families and 1,039 variants are not yet completed. In-game checks remain pending.
+389 families and 1,038 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 939,509 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 942,433 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
 These are static counts, not measured frame times. All 288 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2621,3 +2621,17 @@ Rollback `.runtime/model-quality/raccoon-industrial-cement-before-20261117-06591
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved industrial-cement integration: `9a14b1146827c75ec4151cccddd2ef9449e61fa2`.
+
+
+One Industrial WoodCore family/one sprite passed parent finishing; builder immediately moved to Sculpture People2. Actual reference is an empty wooden cable spool, with crossed planked flanges, separate barrel staves, metal-lined axle opening and four upper fasteners. Parent aligned four seam cuts with original plank boundaries, removed artificial sampled seam-retouch bands, reduced48 to32 circumference and24 collar sides, reduced cap paint192 to96 pixels and projected original curved stave grain with baked shading reduced. Photographed fittings are removed from underlying wood and supplied by actual hardware. Exact native1/3088 versus draft4224, actual-export front/rear/side, clear vertical axle ray, every geometric edge paired and floorZ0 pass. Full native1617/942433 and288 regressions pass;1616 outside-target vertex/normal streams/source metadata unchanged. Four excluded variants unchanged. Barrel underside, hidden interior and fine wear inferred; runtime placement/stacking/pickup and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 942,433
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 288 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-industrial-wood-core-geometry-delta.json` verifies all 1,616 outside-target
+vertex/normal streams and source metadata against 9a14b11. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-industrial-wood-core-before-20261117-070338/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved industrial-wood-core integration: `878afff8cc0c796ed1f211fe1c86f6bb8d0a9a52`.
