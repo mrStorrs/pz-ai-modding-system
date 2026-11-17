@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **167/568 families and 557/1,621 variants reviewed.**
+2026-11-17. **168/568 families and 559/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-401 families and 1,064 variants are not yet completed. In-game checks remain pending.
+400 families and 1,062 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 896,267 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
-bytes with four mip levels (119.53 MiB).
-These are static counts, not measured frame times. All 275 offline regressions and
+budget: 897,047 triangles, maximum 4,912, 18 atlas pages, 130,908,160 RGBA
+bytes with four mip levels (124.84 MiB).
+These are static counts, not measured frame times. All 276 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2464,3 +2464,18 @@ Rollback `.runtime/model-quality/raccoon-guitar-amplifier-before-20261117-051345
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved guitar-amplifier integration: `dbe20434df73822709d43b63d410ac4a68e9dc49`.
+
+
+One black drum throne family/two facings passed parent review; builder immediately moved to Arcade Machine1. Parent restored the original full mottled seat-cap field rather than stretching a small patch, improved the round padded outline and reused smooth shared offline metal finish on chrome legs/stem. Actual three-leg folding tripod, attached braces, rubber feet and height clamp preserved; the original cast shadow is not a solid disc/base, and original physical anchors/scale retained instead of fitting shadow pixels. Exact native2/1204, all actual-export front/rear/side views pass independently and in shared atlas; floorZ0, zero duplicates, positive closed seat volume0.0214838 and true opening between legs verified. Regression prevents a source shadow from filling that floor opening. Full native1621/897047 and all276 offline regressions pass. Fine upholstery wear/chrome and inferred toe orientation remain approximate; in-game placement/pickup and frame times pending.
+
+Full native loading passes 1,621 bindings, zero unresolved, 897,047
+triangles, max 4,912, 18 pages and 124.84 MiB four-mip RGBA.
+All 276 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-black-drum-stool-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against dbe2043. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-black-drum-stool-before-20261117-051924/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved black-drum-stool integration: `15d63d7b622d01d19a9f686b0138f93eecf04bea`.

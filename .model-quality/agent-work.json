@@ -1687,10 +1687,12 @@
         "shisan_furniture_5_77"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/black_drum_stool",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent restored full original mottled seat-cap finish instead of enlarging a small crop, improved circle outline and applied shared smooth metal finish. Native2/1204, both actual front/rear/side, zero duplicates/floor and closed seat/open tripod probes pass. Source shadow excluded; physical scale/anchors retained."
+      ],
+      "approved_commit": "15d63d7b622d01d19a9f686b0138f93eecf04bea"
     },
     {
       "slug": "black_floor_tom",
@@ -1700,9 +1702,11 @@
         "shisan_furniture_5_75"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / parent finished; integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/black_floor_tom",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent joined the head and shell into one closed body without redundant membrane underside, refined metal finish and calibrated each original head center instead of fitting cast shadows. Native2/3000; all views, floor/duplicates and closed positive body/hoop probes pass."
+      ],
       "approved_commit": null
     },
     {
@@ -1801,6 +1805,40 @@
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine5",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "arcade_machine1",
+      "family": "shisan_furniture_5 / Arcade / Machine1",
+      "sprites": [
+        "shisan_furniture_5_80",
+        "shisan_furniture_5_81",
+        "shisan_furniture_5_82",
+        "shisan_furniture_5_83",
+        "shisan_furniture_5_84",
+        "shisan_furniture_5_85",
+        "shisan_furniture_5_86",
+        "shisan_furniture_5_87"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "arcade_machine2",
+      "family": "shisan_furniture_5 / Arcade / Machine2",
+      "sprites": [
+        "shisan_furniture_5_88",
+        "shisan_furniture_5_89",
+        "shisan_furniture_5_90",
+        "shisan_furniture_5_91"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine2",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -1818,11 +1856,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve slant-cab amplifier stack with original script and recessed carry grips committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "dbe20434df73822709d43b63d410ac4a68e9dc49",
-    "last_approved_asset_commit": "dbe20434df73822709d43b63d410ac4a68e9dc49",
-    "visual_evidence": ".runtime/model-quality/raccoon-guitar-amplifier-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-guitar-amplifier-v1-build.log"
+    "status": "Approve open-tripod drum throne with original full seat-cap finish committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "15d63d7b622d01d19a9f686b0138f93eecf04bea",
+    "last_approved_asset_commit": "15d63d7b622d01d19a9f686b0138f93eecf04bea",
+    "visual_evidence": ".runtime/model-quality/raccoon-black-drum-stool-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-black-drum-stool-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "dbe20434df73822709d43b63d410ac4a68e9dc49",
+      "review_commit": "15d63d7b622d01d19a9f686b0138f93eecf04bea",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12381,8 +12381,14 @@
             "shisan_furniture_5_69",
             "shisan_furniture_5_77"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/black-drum-stool-parent/second-v2",
+            ".runtime/model-quality/black-drum-stool-parent/probes.json",
+            ".runtime/model-quality/raccoon-black-drum-stool-pack-review-v1",
+            ".runtime/model-quality/raccoon-black-drum-stool-geometry-delta.json"
+          ],
+          "review_commit": "15d63d7b622d01d19a9f686b0138f93eecf04bea"
         },
         "7120023e4282": {
           "label": "shisan_furniture_5 / BlackFloorTom / Drum",
