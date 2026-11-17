@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **99/568 families and 338/1,621 variants reviewed.**
+2026-11-16. **100/568 families and 340/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-469 families and 1,283 variants are unreviewed. In-game checks remain pending.
+468 families and 1,281 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 527,327 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 528,391 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
 These are static counts, not measured frame times. All 204 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -1188,3 +1188,34 @@ load-list or save changes; live remains23726e0. Builder reassignment occurred
 before pack integration; other families continue independently.
 
 Approved individual Medicine integration: `36bc9c04f4ba8142d5a2b2a26f56906c65e41b6d`.
+
+
+Individual TreasureBox checkpoint: one family/two sprites approved. The actual
+open dark wooden chest retains its hollow body, padded satin floor, thick
+vaulted hinged lid, original lining/fold artwork, brass edging/straps, clasp and
+physical drop handle. Parent attached front hardware/straps to the shell and
+removed translucent cloth crop fringes before opacity. The source rear/lid
+construction is inferred; fine textile folds remain source finish on real
+padded/lid volumes. No contents invented.
+
+The builder was immediately reassigned after its own two-facing actual exported
+source/before/front/rear/side review and native pass2 bindings/1,192 triangles at
+`.runtime/model-quality/treasure-parent/final-v1/`; both views were inspected.
+Open-cushion ray, floorZ0 and solid-finish opacity probes passed. Both final
+shared-atlas views in `.runtime/model-quality/raccoon-treasure-pack-review-v1/00.png`
+were inspected. Full native loading passes1,621 bindings, zero unresolved,528,391
+triangles, max4,912 and unchanged17-page/106.25MiB four-mip budget. All other
+1,619 OBJ vertex/normal streams match36bc9c0; original source properties/hashes/
+catalogue/exclusions match. RuffF821/F823 passes; the existing204 regression
+checkpoint remains green and relevant new cavity/floor/opacity probes pass. No
+remaining static findings. In-game placement/pickup, storage access, camera
+appearance and measured frame times remain pending. No runtime Lua/game behavior
+added.
+
+Rollback: `.runtime/model-quality/raccoon-treasure-before-20261116-190116/`
+(1,668 mod files plus seven configs SHA-verified at36bc9c0). No live, map,
+load-list or save changes; live remains23726e0. Parent family approval/reassignment
+is independent of pack integration; Bookstore, gun-case families and Metal Drum
+have individual evidence and receive completion credit only after integration.
+
+Approved individual Treasure integration: `a2ff1880f352860076787a126e7840581c4b025e`.

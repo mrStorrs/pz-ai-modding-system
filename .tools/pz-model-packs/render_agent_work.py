@@ -39,13 +39,13 @@ for a in data["parent_queue"]:
     lines.append(f"- **{a['family']}** — {a['status']}; `{a['artifacts']}`.")
 lines += [
     "",
-    "## Gate before approval",
+    "## Gate before immediate reassignment",
     "",
     "- Compare all supplied art variants and assembled source/before/exported front, rear and side views.",
     "- Fix source fidelity, geometry, UVs, winding, floor/grid alignment, overlapping faces and budgets inline.",
-    "- Run relevant offline checks and the installed native Viewpoint loader; record remaining in-game checks separately.",
-    "- Commit approved assets and generators locally, then update the completion ledger with exact sprite coverage.",
-    "- Install only a complete reviewed pack with the game closed and fresh verified rollback.",
+    "- Run family-only native loading and relevant offline probes; record remaining in-game checks separately.",
+    "- Immediately give that builder a DIFFERENT family after parent approval; do not wait for other handoffs or a shared pack rebuild.",
+    "- Integration is separate: validate the full shared pack and exported atlas views, commit approved assets/generators, then credit exact sprite coverage. Install only a complete reviewed pack with the game closed and fresh verified rollback.",
     "",
     "Starting checkpoint: Raccoon City 58/568 families, 198/1,621 variants; 3/14 packs complete.",
     "The approved Raccoon asset worktree begins at `10cd8f5`; live remains at `23726e0`.",

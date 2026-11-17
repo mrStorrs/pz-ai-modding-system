@@ -556,10 +556,10 @@
         "shisan_furniture_2_119"
       ],
       "agent": "/root/vending_machine",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wood_treasure_box",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "a2ff1880f352860076787a126e7840581c4b025e",
       "parent_evidence": ".runtime/model-quality/treasure-parent/final-v1",
       "approval_note": "Parent attached front hardware, removed satin alpha fringe, inspected both actual exported/native views and open-cushion/floor/opaque-finish probes; builder immediately reassigned."
     },
@@ -579,10 +579,12 @@
         "shisan_furniture_3_57"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/metal_drum",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/drum-parent/final-v2",
+      "approval_note": "Parent removed mirrored rear paint folds/repeated stencils, matched per-finish dimensions/anchors, source rims and visible inner floors; all10 native/export views, projection/ground/budget/periodicity/stencil probes pass. Builder immediately reassigned. Hidden paint/depth inferred."
     },
     {
       "slug": "bookstore_bookshelf",
@@ -641,10 +643,12 @@
         "shisan_furniture_3_89"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/shotgun_gun_case",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/hazard-case-parent/shotgun-final-v1",
+      "approval_note": "Source identity and separate two-facing actual-export/native review passed against parent-finished rack. Builder immediately reassigned; separate IDs/properties preserved."
     },
     {
       "slug": "medicine_cabinet",
@@ -669,10 +673,12 @@
         "shisan_furniture_3_85"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/sniper_gun_case",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/hazard-case-parent/sniper-final-v1",
+      "approval_note": "Separate exact2 native/exported review and source identity checks passed against parent-finished construction. Builder immediately reassigned; source IDs/properties remain separate."
     },
     {
       "slug": "metal_tool_table",
@@ -750,7 +756,7 @@
         "shisan_furniture_3_63"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/navy_seals_plane",
       "parent_findings": [],
       "approved_commit": null
@@ -767,8 +773,51 @@
         "shisan_furniture_3_74"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/navy_seals_plaque1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "navy_seals_plaque2",
+      "family": "shisan_furniture_3 / Navy Seals / Plaque2",
+      "sprites": [
+        "shisan_furniture_3_67",
+        "shisan_furniture_3_68",
+        "shisan_furniture_3_75",
+        "shisan_furniture_3_76"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/navy_seals_plaque2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "kunkun_garage_kit",
+      "family": "shisan_furniture_3 / KunKun / Garage Kit",
+      "sprites": [
+        "shisan_furniture_3_69",
+        "shisan_furniture_3_70"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/kunkun_garage_kit",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "ammo_exhibition",
+      "family": "shisan_furniture_4 / Ammo / Exhibition",
+      "sprites": [
+        "shisan_furniture_4_32",
+        "shisan_furniture_4_33",
+        "shisan_furniture_4_34",
+        "shisan_furniture_4_35"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/ammo_exhibition",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -788,9 +837,9 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Medicine independently integrated/committed; Treasure and Bookstore awaiting integration; gun-case reviews/reassignments continue individually",
-    "asset_commit": "36bc9c04f4ba8142d5a2b2a26f56906c65e41b6d",
-    "last_approved_asset_commit": "36bc9c04f4ba8142d5a2b2a26f56906c65e41b6d",
+    "status": "Treasure independently integrated/committed; parent finishes Tool table1 while Bookstore/gun/drum integrations proceed individually",
+    "asset_commit": "a2ff1880f352860076787a126e7840581c4b025e",
+    "last_approved_asset_commit": "a2ff1880f352860076787a126e7840581c4b025e",
     "visual_evidence": ".runtime/model-quality/raccoon-timber-records-review-v1",
     "native_log": ".runtime/model-quality/raccoon-timber-records-v1-build.log"
   },

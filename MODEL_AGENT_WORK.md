@@ -46,20 +46,23 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/frozen_display | shisan_furniture_2 / Office / Filing Cabinet | 8 | Approved / committed | [office_filing_cabinet](.runtime/model-quality/agent-rolling/office_filing_cabinet/REPORT.md) | a69117aeda07ee769c5d7c2ebac0b56d69f21ec8 |
 | /root/indoor_bin | shisan_furniture_2 / SolidWood / Crate7 | 4 | Approved / committed | [solid_wood_crate7](.runtime/model-quality/agent-rolling/solid_wood_crate7/REPORT.md) | a69117aeda07ee769c5d7c2ebac0b56d69f21ec8 |
 | /root/metal_ladder | shisan_furniture_2 / Military / Searchlight | 4 | Approved / committed | [military_searchlight](.runtime/model-quality/agent-rolling/military_searchlight/REPORT.md) | a864e413787c7147df46f9dd1d18f4d243adbb44 |
-| /root/vending_machine | shisan_furniture_2 / SolidWood / TreasureBox | 2 | Approved / pending integration | [wood_treasure_box](.runtime/model-quality/agent-rolling/wood_treasure_box/REPORT.md) | Pending |
-| /root/luxury_bed | shisan_furniture_3 / Metal Drum | 10 | Parent review / finishing | [metal_drum](.runtime/model-quality/agent-rolling/metal_drum/REPORT.md) | Pending |
+| /root/vending_machine | shisan_furniture_2 / SolidWood / TreasureBox | 2 | Approved / committed | [wood_treasure_box](.runtime/model-quality/agent-rolling/wood_treasure_box/REPORT.md) | a2ff1880f352860076787a126e7840581c4b025e |
+| /root/luxury_bed | shisan_furniture_3 / Metal Drum | 10 | Approved / pending integration | [metal_drum](.runtime/model-quality/agent-rolling/metal_drum/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_furniture_3 / BookStore / Bookshelf | 6 | Approved / pending integration | [bookstore_bookshelf](.runtime/model-quality/agent-rolling/bookstore_bookshelf/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_furniture_3 / Gun Case / - Random Gun | 2 | Approved / pending integration | [random_gun_case](.runtime/model-quality/agent-rolling/random_gun_case/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_furniture_3 / Gun Case / - Rifle | 2 | Approved / pending integration | [rifle_gun_case](.runtime/model-quality/agent-rolling/rifle_gun_case/REPORT.md) | Pending |
-| /root/wardrobe5 | shisan_furniture_3 / Gun Case / - Shotgun | 2 | Parent review / finishing | [shotgun_gun_case](.runtime/model-quality/agent-rolling/shotgun_gun_case/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_furniture_3 / Gun Case / - Shotgun | 2 | Approved / pending integration | [shotgun_gun_case](.runtime/model-quality/agent-rolling/shotgun_gun_case/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_3 / Medicine / Cabinet | 2 | Approved / committed | [medicine_cabinet](.runtime/model-quality/agent-rolling/medicine_cabinet/REPORT.md) | 36bc9c04f4ba8142d5a2b2a26f56906c65e41b6d |
-| /root/indoor_bin | shisan_furniture_3 / Gun Case / - Sniper Rifle | 2 | Parent review / finishing | [sniper_gun_case](.runtime/model-quality/agent-rolling/sniper_gun_case/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_3 / Gun Case / - Sniper Rifle | 2 | Approved / pending integration | [sniper_gun_case](.runtime/model-quality/agent-rolling/sniper_gun_case/REPORT.md) | Pending |
 | /root/metal_ladder | shisan_furniture_3 / Metal / Tool table1 | 4 | Parent review / finishing | [metal_tool_table](.runtime/model-quality/agent-rolling/metal_tool_table/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_3 / Vegetable / Rack1 | 8 | Parent review / finishing | [vegetable_rack1](.runtime/model-quality/agent-rolling/vegetable_rack1/REPORT.md) | Pending |
 | /root/vending_machine | shisan_furniture_3 / Vegetable / Rack2 | 4 | Parent review / finishing | [vegetable_rack2](.runtime/model-quality/agent-rolling/vegetable_rack2/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_furniture_3 / Vegetable / Rack3 | 4 | Parent review / finishing | [vegetable_rack3](.runtime/model-quality/agent-rolling/vegetable_rack3/REPORT.md) | Pending |
-| /root/wardrobe1 | shisan_furniture_3 / Navy Seals / Plane | 6 | Building initial draft | [navy_seals_plane](.runtime/model-quality/agent-rolling/navy_seals_plane/REPORT.md) | Pending |
-| /root/wardrobe4 | shisan_furniture_3 / Navy Seals / Plaque1 | 6 | Building initial draft | [navy_seals_plaque1](.runtime/model-quality/agent-rolling/navy_seals_plaque1/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_furniture_3 / Navy Seals / Plane | 6 | Parent review / finishing | [navy_seals_plane](.runtime/model-quality/agent-rolling/navy_seals_plane/REPORT.md) | Pending |
+| /root/wardrobe4 | shisan_furniture_3 / Navy Seals / Plaque1 | 6 | Parent review / finishing | [navy_seals_plaque1](.runtime/model-quality/agent-rolling/navy_seals_plaque1/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_furniture_3 / Navy Seals / Plaque2 | 4 | Parent review / finishing | [navy_seals_plaque2](.runtime/model-quality/agent-rolling/navy_seals_plaque2/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_3 / KunKun / Garage Kit | 2 | Parent review / finishing | [kunkun_garage_kit](.runtime/model-quality/agent-rolling/kunkun_garage_kit/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_furniture_4 / Ammo / Exhibition | 4 | Building initial draft | [ammo_exhibition](.runtime/model-quality/agent-rolling/ammo_exhibition/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -69,13 +72,13 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **Four refrigeration families** — Approved / committed; `.tools/pz-model-packs/raccoon_refrigeration.py`.
 - **Woodiness / Bookshelf2 (Luna trial)** — Approved / committed; `.runtime/model-quality/luna-ornate-bookcase-trial-20261116-202044/`.
 
-## Gate before approval
+## Gate before immediate reassignment
 
 - Compare all supplied art variants and assembled source/before/exported front, rear and side views.
 - Fix source fidelity, geometry, UVs, winding, floor/grid alignment, overlapping faces and budgets inline.
-- Run relevant offline checks and the installed native Viewpoint loader; record remaining in-game checks separately.
-- Commit approved assets and generators locally, then update the completion ledger with exact sprite coverage.
-- Install only a complete reviewed pack with the game closed and fresh verified rollback.
+- Run family-only native loading and relevant offline probes; record remaining in-game checks separately.
+- Immediately give that builder a DIFFERENT family after parent approval; do not wait for other handoffs or a shared pack rebuild.
+- Integration is separate: validate the full shared pack and exported atlas views, commit approved assets/generators, then credit exact sprite coverage. Install only a complete reviewed pack with the game closed and fresh verified rollback.
 
 Starting checkpoint: Raccoon City 58/568 families, 198/1,621 variants; 3/14 packs complete.
 The approved Raccoon asset worktree begins at `10cd8f5`; live remains at `23726e0`.

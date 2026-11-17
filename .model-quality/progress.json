@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "36bc9c04f4ba8142d5a2b2a26f56906c65e41b6d",
+      "review_commit": "a2ff1880f352860076787a126e7840581c4b025e",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11288,8 +11288,12 @@
             "shisan_furniture_2_118",
             "shisan_furniture_2_119"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/treasure-parent/final-v1",
+            ".runtime/model-quality/raccoon-treasure-pack-review-v1"
+          ]
         },
         "e1ac97152b1d": {
           "label": "shisan_furniture_3 / Metal Drum",
