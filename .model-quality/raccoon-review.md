@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **135/568 families and 459/1,621 variants reviewed.**
+2026-11-16. **136/568 families and 460/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-433 families and 1,162 variants are unreviewed. In-game checks remain pending.
+432 families and 1,161 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 719,081 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 723,797 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 237 offline regressions and
+These are static counts, not measured frame times. All 238 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1916,3 +1916,30 @@ Rollback `.runtime/model-quality/raccoon-gun-case-before-20261116-230036/` conta
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved gun-case integration: `3992b0e826ddb9c2555714a5439f6731dba8aa92`.
+
+
+One Stack Tire1 family/sprite integrated after individual approval and immediate
+reassignment to Video Shelves1. Actual source is seven slightly offset flat
+wheels. Parent strengthened broad curved tread relief and upper shoulders,
+rebalanced casing/rim segments to stay4908 triangles, corrected source height/
+width/anchor, raised the overdeep hub floor and restored the worn pale rim.
+Observed rubber wear excludes foreground metal; unseen rear rubber uses a clean
+inferred finish. Hidden lower wheel interiors remain hollow without invented
+concealed detail. Fine unseen wear and exact buried geometry remain inferred.
+Independent exact-one native4908 and all source-before/actual-export front/rear/
+side views passed at stack-tire1-parent/final-v3. FloorZ0 and through-bore rays
+passed; source-projected20..113px width matches exactly and57.65px top matches
+original58px. Final shared-atlas views were inspected. New regression protects
+source scale, grounding and open axle through the seven-wheel stack.
+
+Full native loading passes 1,621 bindings, zero unresolved, 723,797
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 238 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-stack-tire1-geometry-delta.json` verifies all 1,620 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 3992b0e. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-stack-tire1-before-20261116-230745/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved stack-tire1 integration: `d741a58c1397b78f8c52024a6e6ddc3fd7986461`.
