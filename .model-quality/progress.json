@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "a7171bd9fccf43c3edb3b6317121031ba9e813c8",
+      "review_commit": "2cffbc43e8fb91ed051d8c1e08e1c634937cd0ee",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11690,8 +11690,13 @@
           "sprites": [
             "shisan_furniture_4_24"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/tire9-parent/final-v2",
+            ".runtime/model-quality/raccoon-tire9-pack-review-v1",
+            ".runtime/model-quality/raccoon-tire9-geometry-delta.json"
+          ],
+          "review_commit": "2cffbc43e8fb91ed051d8c1e08e1c634937cd0ee"
         },
         "402bb37468e8": {
           "label": "shisan_furniture_4 / Ammo / Exhibition",
