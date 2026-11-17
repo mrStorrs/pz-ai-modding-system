@@ -147,7 +147,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luxury_bed | shisan_livingroom / Luxury / TV Cabinet | 6 | Building initial draft | [luxury_tv_cabinet](.runtime/model-quality/agent-rolling/luxury_tv_cabinet/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_livingroom / Luxury / Desk Lamp Holder | 2 | Approved / committed | [luxury_desk_lamp_holder](.runtime/model-quality/agent-rolling/luxury_desk_lamp_holder/REPORT.md) | ec8f320c49209210cd2c9b20bc7b964640d8c88b |
 | /root/frozen_display | shisan_livingroom / Luxury / Table Lamp1 | 2 | Approved / committed | [luxury_table_lamp1](.runtime/model-quality/agent-rolling/luxury_table_lamp1/REPORT.md) | ba270f543c6234cdf14b55549239ad12ed6f8db1 |
-| /root/wardrobe1 | shisan_livingroom / Luxury / Tea Table1 | 3 | Approved / parent finishing complete; integration pending | [luxury_tea_table1](.runtime/model-quality/agent-rolling/luxury_tea_table1/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_livingroom / Luxury / Tea Table1 | 3 | Approved / committed | [luxury_tea_table1](.runtime/model-quality/agent-rolling/luxury_tea_table1/REPORT.md) | 08bdbcd6d6fbefe86303c300861e990807489af8 |
 | /root/metal_ladder | shisan_otherfurniture / Piano / Black | 12 | Building / initial draft | [piano_black](.runtime/model-quality/agent-rolling/piano_black/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_otherfurniture / Piano / Chair1 | 2 | Building / initial draft | [piano_chair1](.runtime/model-quality/agent-rolling/piano_chair1/REPORT.md) | Pending |
 | /root/frozen_display | shisan_otherfurniture / Luxury / Floor Lamp1 | 1 | Building / initial draft | [luxury_floor_lamp1](.runtime/model-quality/agent-rolling/luxury_floor_lamp1/REPORT.md) | Pending |

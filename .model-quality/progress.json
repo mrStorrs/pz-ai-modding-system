@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "ba270f543c6234cdf14b55549239ad12ed6f8db1",
+      "review_commit": "08bdbcd6d6fbefe86303c300861e990807489af8",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -13263,8 +13263,14 @@
             "shisan_livingroom_6",
             "shisan_livingroom_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/luxury-tea-table1-parent/first-v1",
+            ".runtime/model-quality/luxury-tea-table1-parent/probes.json",
+            ".runtime/model-quality/raccoon-luxury-tea-table1-pack-review-v1",
+            ".runtime/model-quality/raccoon-luxury-tea-table1-geometry-delta.json"
+          ],
+          "review_commit": "08bdbcd6d6fbefe86303c300861e990807489af8"
         },
         "d91d91f7e15c": {
           "label": "shisan_livingroom / Mural / Poster",

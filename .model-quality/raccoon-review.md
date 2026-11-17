@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **193/568 families and 635/1,621 variants reviewed.**
+2026-11-17. **194/568 families and 638/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-375 families and 986 variants are not yet completed. In-game checks remain pending.
+374 families and 983 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 980,901 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 983,013 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
 These are static counts, not measured frame times. All 297 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2831,3 +2831,17 @@ Rollback `.runtime/model-quality/raccoon-luxury-table-lamp1-before-20261117-0907
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved luxury-table-lamp1 integration: `ba270f543c6234cdf14b55549239ad12ed6f8db1`.
+
+
+One Luxury Tea Table1 family/three standalone original variants passed parent finishing; builder immediately moved to Medical Shelves2. Three distinct observed tables: thin circular marble cap on crossed black wire frames; blue-gray inset top with pale thick rim and crossed pale wire frames; blue-gray inset top on real64-flute cylindrical drum. Parent removed dark rim/shadow contamination from original cap sampling and retained actual cap colors. Exact native3/2292 and all three actual exported front/rear/side rows pass. Closed outward disc/rim/drum volumes0.0156631/0.0108063/0.386596, real open wire-frame bays, floor0/no duplicates and cold/warm/source integrity pass. Full native1617/983013 and297 regressions pass;1614 outside-target vertex/normal streams/source metadata and four exclusions unchanged. Fine marble antialiasing, blue rim/reflection samples, hidden undersides and exact wire anchors inferred. Runtime surface/placement/pickup and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 983,013
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 297 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-luxury-tea-table1-geometry-delta.json` verifies all 1,614 outside-target
+vertex/normal streams and source metadata against ba270f5. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-luxury-tea-table1-before-20261117-091259/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved luxury-tea-table1 integration: `08bdbcd6d6fbefe86303c300861e990807489af8`.
