@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "78ea5b44d5ca8a0bad07b7ff18c0075c6b0d0481",
+      "review_commit": "0ff62717c10215b7b2d4e0cf6e533b1452cc135a",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12450,8 +12450,14 @@
             "shisan_furniture_5_64",
             "shisan_furniture_5_72"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/black-ride-cymbal-parent/final-v2",
+            ".runtime/model-quality/black-ride-cymbal-parent/probes.json",
+            ".runtime/model-quality/raccoon-black-ride-cymbal-pack-review-v1",
+            ".runtime/model-quality/raccoon-black-ride-cymbal-geometry-delta.json"
+          ],
+          "review_commit": "0ff62717c10215b7b2d4e0cf6e533b1452cc135a"
         },
         "03101e11b2f2": {
           "label": "shisan_furniture_5 / BlackSnare / Drum",

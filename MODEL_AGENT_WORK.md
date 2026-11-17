@@ -120,7 +120,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe1 | shisan_furniture_5 / BlackFloorTom / Drum | 2 | Approved / committed | [black_floor_tom](.runtime/model-quality/agent-rolling/black_floor_tom/REPORT.md) | 9fd5acf5ad211df88db1b0af52aa5f814c7239c2 |
 | /root/metal_ladder | shisan_furniture_5 / BlackHi / Hat | 2 | Approved / committed | [black_hi_hat](.runtime/model-quality/agent-rolling/black_hi_hat/REPORT.md) | 78ea5b44d5ca8a0bad07b7ff18c0075c6b0d0481 |
 | /root/indoor_bin | shisan_furniture_5 / BlackKick / Drum | 2 | Draft ready / awaiting parent review | [black_kick_drum](.runtime/model-quality/agent-rolling/black_kick_drum/REPORT.md) | Pending |
-| /root/vending_machine | shisan_furniture_5 / BlackRide / Cymbal | 2 | Approved / parent finished; integration pending | [black_ride_cymbal](.runtime/model-quality/agent-rolling/black_ride_cymbal/REPORT.md) | Pending |
+| /root/vending_machine | shisan_furniture_5 / BlackRide / Cymbal | 2 | Approved / committed | [black_ride_cymbal](.runtime/model-quality/agent-rolling/black_ride_cymbal/REPORT.md) | 0ff62717c10215b7b2d4e0cf6e533b1452cc135a |
 | /root/wardrobe5 | shisan_furniture_5 / BlackSnare / Drum | 2 | Draft ready / awaiting parent review | [black_snare_drum](.runtime/model-quality/agent-rolling/black_snare_drum/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_furniture_5 / Bar / Cammy White | 4 | Draft ready / awaiting parent review | [bar_cammy_white](.runtime/model-quality/agent-rolling/bar_cammy_white/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_5 / Bar / Kitagawa | 4 | Excluded / sexualized depiction of minor; no model draft | [bar_kitagawa](.runtime/model-quality/agent-rolling/bar_kitagawa/REPORT.md) | Pending |

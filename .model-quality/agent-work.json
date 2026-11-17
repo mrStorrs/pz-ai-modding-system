@@ -1747,12 +1747,12 @@
         "shisan_furniture_5_72"
       ],
       "agent": "/root/vending_machine",
-      "status": "Approved / parent finished; integration pending",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/black_ride_cymbal",
       "parent_findings": [
         "Parent corrected two-axis plate tilt and source-facing centers, retained original label in a source-resolution finish without nearest-color spreading, enabled smooth cymbal normals/shared metal and added missing tilted support stud between stand and bell. Native2/3440, both actual views, floor/duplicates and closed plate/support-cross-section probes pass."
       ],
-      "approved_commit": null
+      "approved_commit": "0ff62717c10215b7b2d4e0cf6e533b1452cc135a"
     },
     {
       "slug": "black_snare_drum",
@@ -1907,11 +1907,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve connected hi-hat pedal and enforce four-variant figure exclusion committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "78ea5b44d5ca8a0bad07b7ff18c0075c6b0d0481",
-    "last_approved_asset_commit": "78ea5b44d5ca8a0bad07b7ff18c0075c6b0d0481",
-    "visual_evidence": ".runtime/model-quality/raccoon-black-hi-hat-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-black-hi-hat-v1-build.log"
+    "status": "Approve ride cymbal with source tilt, original mark and connected tilted mount committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "0ff62717c10215b7b2d4e0cf6e533b1452cc135a",
+    "last_approved_asset_commit": "0ff62717c10215b7b2d4e0cf6e533b1452cc135a",
+    "visual_evidence": ".runtime/model-quality/raccoon-black-ride-cymbal-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-black-ride-cymbal-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

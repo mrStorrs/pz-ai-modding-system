@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **171/568 families and 565/1,621 variants reviewed.**
+2026-11-17. **172/568 families and 567/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-397 families and 1,056 variants are not yet completed. In-game checks remain pending.
+396 families and 1,054 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 909,447 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 912,607 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
-These are static counts, not measured frame times. All 282 offline regressions and
+These are static counts, not measured frame times. All 283 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2523,3 +2523,17 @@ Rollback `.runtime/model-quality/raccoon-black-hi-hat-before-20261117-054206/` c
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved black-hi-hat integration: `78ea5b44d5ca8a0bad07b7ff18c0075c6b0d0481`.
+
+
+One bronze ride cymbal family/two facings passed parent review; builder immediately moved to Industrial Plank. Parent corrected source plate tilt to9/5 degrees on two axes, calibrated each original bronze-plate center without fitting cast shadows, preserved original maker mark at genuine source resolution96square and removed nearest-color spreading through transparent margins. Actual finite formed bell/top/underside/rim use opt-in smooth normals; shared offline metal refines stand hardware. Parent added the missing tilted stud connecting the stand to the bell/felt/wingnut (the draft had a gap). Original diagonal boom/counterweight, adjustable collars, braced tripod and rubber sleeves retained. Exact native2/3440, actual-export front/rear/side views, floorZ0, zero duplicates, positive closed cymbal-shell volume and stud cross-section contact verified. Regression protects that mount. Full native1617/912607 and283 offline regressions pass. Fine knurling, static shine and hidden finish are approximate; runtime placement/pickup and frame times pending. Existing four-variant Kitagawa exclusion remains enforced and unchanged.
+
+Full native loading passes 1,617 bindings, zero unresolved, 912,607
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 283 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-black-ride-cymbal-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against 78ea5b4. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-black-ride-cymbal-before-20261117-055459/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved black-ride-cymbal integration: `0ff62717c10215b7b2d4e0cf6e533b1452cc135a`.
