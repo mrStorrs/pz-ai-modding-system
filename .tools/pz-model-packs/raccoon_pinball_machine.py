@@ -370,7 +370,7 @@ COLORS = {
 
 def materials(images, src, m, name):
     prefix = P + name + "_"
-    if prefix + "field_body" in images:
+    if prefix + "field_case" in images:
         return
     shades, labels = raster(m)
     for kind, base in COLORS.items():

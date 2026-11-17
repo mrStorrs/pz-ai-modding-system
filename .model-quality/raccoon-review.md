@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **284/568 families and 891/1,621 variants reviewed.**
+2026-11-17. **286/568 families and 897/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-284 families and 730 variants are not yet completed. In-game checks remain pending.
+282 families and 724 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,395,520 triangles, maximum 4,986, 20 atlas pages, 174,080,000 RGBA
-bytes with four mip levels (166.02 MiB).
+budget: 1,409,868 triangles, maximum 4,986, 21 atlas pages, 178,954,240 RGBA
+bytes with four mip levels (170.66 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3223,3 +3223,17 @@ Rollback `.runtime/model-quality/raccoon-refined-pachinko-bird-open-rack-before-
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-pachinko-bird-open-rack integration: `bcf7257bd680921e225d4f129d64a414a7383686`.
+
+
+Two self-refined families/six original sprites independently parent reviewed. Vending Machine4: original selection photographs and weathered cabinet/header/two known side finishes retained, finite recessed selection/payment fixtures and real rounded pickup cup air space/solid back,14 exposed shallow keypad caps and real embedded adverts/header. Parent fresh native2/1544 and exact OBJ/MTL/PNG/generator identity; actual both facings front/rear/side and fixed-scale source overlays inspected. Parent reran serialized23 closed positive components/no duplicate or unpaired edges,23 strict interior witness links connect every part to housing, actual pickup air/solidback and four floorvertices/.588area/floor0/source-cache-localUV/reverse pass. Fixed source .9870/.9887 with boundswithin .25pixel. Stocked Metal Kitchen Rack: parent fresh native4/13308,max4000 and exacttested OBJ/MTL/PNG/generator identity; both whole/all4sections actualfront-rear-side and fixed overlays inspected. Actual5decks/fourposts/real upper endgrids/lower solidends, nine finite bottles/curved cookware/attached utensils/stripedstacks/dishes/realtray with3labelled cans. Original each-facing visible bowl pose retained where source S exterior/E interior differ, no invented shared contents pose. Parent reran actual109closedpositive authoredparts/eachwhole/no duplicates/unitnormals/localUV/source/cold-warm/opaque; all five deck-post joints/fourfloorfeet/grid-rootroof andpan-stem-grip/scoop-handle/tray-cans actualcontacts, clear grid/bay/bowl mouths/cavity rays and exclusivepartition areaerror<2e-8 pass. Fixedwhole source .9450/.9528, mean roof/end luma within.34/255, measured label pixelerror documented. Source bottles/utensil identities/hidden rear and exact tray depth inferred. Parent also corrected a read-only-discovered offline Pachinko finish cache guard from nonexistent field_body to field_case, verifying actual reused image identities and unchanged output; no asset geometry change. All builders handed nextdifferent family immediately; Cammy/Searchlight unapproved parentfinal queue. No new gameplay/lighting/runtime scans or measured performance claim.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,409,868
+triangles, max 4,986, 21 pages and 170.66 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-vending-and-stocked-kitchen-rack-geometry-delta.json` verifies all 1,611 outside-target
+vertex/normal streams and source metadata against bcf7257bd680921e225d4f129d64a414a7383686. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-vending-and-stocked-kitchen-rack-before-20261117-154016/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-vending-and-stocked-kitchen-rack integration: `69439d651409f6cbd335b6864254d487b24c6006`.

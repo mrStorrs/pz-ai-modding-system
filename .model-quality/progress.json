@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "bcf7257bd680921e225d4f129d64a414a7383686",
+      "review_commit": "69439d651409f6cbd335b6864254d487b24c6006",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10457,8 +10457,14 @@
             "shisan_bar_54",
             "shisan_bar_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/vending-machine4-parent/first-v1",
+            ".runtime/model-quality/metal-kitchen-rack-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-vending-and-stocked-kitchen-rack-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-vending-and-stocked-kitchen-rack-geometry-delta.json"
+          ],
+          "review_commit": "69439d651409f6cbd335b6864254d487b24c6006"
         },
         "e68d4543ec1d": {
           "label": "shisan_bar / Pinball / Machine",
@@ -11931,8 +11937,14 @@
             "shisan_furniture_3_22",
             "shisan_furniture_3_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/vending-machine4-parent/first-v1",
+            ".runtime/model-quality/metal-kitchen-rack-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-vending-and-stocked-kitchen-rack-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-vending-and-stocked-kitchen-rack-geometry-delta.json"
+          ],
+          "review_commit": "69439d651409f6cbd335b6864254d487b24c6006"
         },
         "20d7c30ac610": {
           "label": "shisan_furniture_3 / Wooden / Tool table",

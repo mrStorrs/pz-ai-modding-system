@@ -3630,10 +3630,10 @@
         "shisan_bar_117"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent finishing / unapproved cap and small contour refinement",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/industrial_searchlight",
       "parent_findings": [
-        "Parent fresh native1/4456/exact tested exports/currentgenerator and actual allviews/fixed source inspected. Correct real twin columns/gaps/three-leg source support and66closedpositiveparts/58joint probes/source/cache/localUV pass. Parent retains exclusive top cap/header silhouette and small collar/brace contour final refinement; source .81462 IoU reflects remaining visible mismatch. Not approved or credited."
+        "Parent final angular header/topmetal/bands preserve round tubes/stand. Fresh native1/3824, actual allviews/fixed source and source-cache-localUV/66positiveclosed parts pass;58actual overlap witnesses connect all66parts to ground, true openings/threefeet/supporttriangle. No remaining static finding; original bakedshadow/antialias/thin support contour differences explicit."
       ],
       "approved_commit": null,
       "refinement_owner": "/root/wardrobe4",
@@ -3757,10 +3757,12 @@
         "shisan_bar_55"
       ],
       "agent": "/root/frozen_display",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/metal_kitchen_rack",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent fresh native4/13308; exact tested OBJ/MTL/PNG/gen identity; both whole/all4 sections actual allviews and fixed overlays inspected. Parent actual joint/109-positiveparts/open-grid-bay-bowl/support/partition/source-cache-localUV probes pass."
+      ],
+      "approved_commit": "69439d651409f6cbd335b6864254d487b24c6006",
       "refinement_owner": "/root/frozen_display",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3838,12 +3840,12 @@
         "shisan_furniture_3_23"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/vending_machine4",
       "parent_findings": [
         "Parent fresh native2/1544; exact tested exports/generator identity; all actual/fixed source views inspected; reran actual23-positive-parts/23-joint graph/pickup-air/solid-back/floor/localUV/source/cache probes. No remaining static finding."
       ],
-      "approved_commit": null,
+      "approved_commit": "69439d651409f6cbd335b6864254d487b24c6006",
       "refinement_owner": "/root/wardrobe5",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3869,9 +3871,11 @@
         "shisan_plant_40"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/plant3",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent fresh native1/3650 and exact tested exports/generator; actual front/rear/side/fixed source inspected, reran32positiveclosed/31actualsupport/openpot-source-cache-localUV probes pass."
+      ],
       "approved_commit": null,
       "refinement_owner": "/root/wardrobe3",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
@@ -3909,6 +3913,18 @@
       "agent": "/root/frozen_display",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/plant6",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "plant7",
+      "family": "shisan_plant / Eecorate / Plant7",
+      "sprites": [
+        "shisan_plant_44"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/plant7",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -3975,7 +3991,7 @@
     },
     {
       "family": "industrial_searchlight",
-      "status": "Parent finishing / not approved: cap/header and small contours",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/industrial-searchlight-parent"
     },
     {
@@ -3986,21 +4002,28 @@
     },
     {
       "family": "vending_machine4",
-      "status": "Parent finishing / approved awaiting integration",
-      "artifacts": ".runtime/model-quality/vending-machine4-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/vending-machine4-parent",
+      "approved_commit": "69439d651409f6cbd335b6864254d487b24c6006"
     },
     {
       "family": "metal_kitchen_rack",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/metal-kitchen-rack-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/metal-kitchen-rack-parent",
+      "approved_commit": "69439d651409f6cbd335b6864254d487b24c6006"
+    },
+    {
+      "family": "plant3",
+      "status": "Parent finishing / approved awaiting integration",
+      "artifacts": ".runtime/model-quality/plant3-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve refined pachinko bird sculpture and open metal rack committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "bcf7257bd680921e225d4f129d64a414a7383686",
-    "last_approved_asset_commit": "bcf7257bd680921e225d4f129d64a414a7383686",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-pachinko-bird-open-rack-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-pachinko-bird-open-rack-v1-build.log"
+    "status": "Approve refined vending cabinet and stocked kitchen rack committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "69439d651409f6cbd335b6864254d487b24c6006",
+    "last_approved_asset_commit": "69439d651409f6cbd335b6864254d487b24c6006",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-vending-and-stocked-kitchen-rack-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-vending-and-stocked-kitchen-rack-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",
