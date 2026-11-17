@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "a864e413787c7147df46f9dd1d18f4d243adbb44",
+      "review_commit": "36bc9c04f4ba8142d5a2b2a26f56906c65e41b6d",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11372,8 +11372,12 @@
             "shisan_furniture_3_30",
             "shisan_furniture_3_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/medicine-parent/final-v1",
+            ".runtime/model-quality/raccoon-medicine-pack-review-v1"
+          ]
         },
         "08264ccf454a": {
           "label": "shisan_furniture_3 / Metal / Tool table1",

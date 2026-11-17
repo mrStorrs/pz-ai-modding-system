@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **98/568 families and 336/1,621 variants reviewed.**
+2026-11-16. **99/568 families and 338/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-470 families and 1,285 variants are unreviewed. In-game checks remain pending.
+469 families and 1,283 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 526,463 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 527,327 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
 These are static counts, not measured frame times. All 204 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -1159,3 +1159,32 @@ never gates reassignment. Medicine Cabinet and TreasureBox have separate final
 family approval evidence but receive completion credit only when committed.
 
 Approved individual Searchlight integration: `a864e413787c7147df46f9dd1d18f4d243adbb44`.
+
+
+Individual Medicine Cabinet checkpoint: one family/two sprites approved. The
+empty ivory cupboard retains separate lower doors/pulls, actual upper storage
+volume, two glass shelves plus floor, upper glazing/pulls, toe plinth and both
+source faded red markings. Parent attached shelf pegs to the carcass and reduced
+excessive shelf opacity; final Viewpoint glass blending remains a runtime check.
+Original dirty paint and source-specific emblems are retained. No medicines or
+bottles invented. Hidden rear construction and glass treatment are inferred.
+
+The builder was immediately reassigned after its own family-only final exported
+source/before/front/rear/side review and native pass2 bindings/888 triangles at
+`.runtime/model-quality/medicine-parent/final-v1/`; both views were inspected.
+Empty-bay ray probes and floorZ0 passed. Both final shared-atlas views in
+`.runtime/model-quality/raccoon-medicine-pack-review-v1/00.png` were inspected.
+Full native loading passes1,621 bindings, zero unresolved,527,327 triangles,
+max4,912 and unchanged17-page/106.25MiB four-mip budget. All other1,619 OBJ
+vertex/normal streams matcha864e41; source properties/hashes/catalogue/exclusions
+match. RuffF821/F823 passes; the existing204 regression checkpoint remains
+green and relevant new empty-bay/floor probes pass. No remaining static findings.
+In-game placement/pickup, storage access, glass appearance and measured frame
+times remain pending. No runtime Lua/game behavior added.
+
+Rollback: `.runtime/model-quality/raccoon-medicine-before-20261116-183435/`
+(1,668 mod files plus seven configs SHA-verified ata864e41). No live, map,
+load-list or save changes; live remains23726e0. Builder reassignment occurred
+before pack integration; other families continue independently.
+
+Approved individual Medicine integration: `36bc9c04f4ba8142d5a2b2a26f56906c65e41b6d`.

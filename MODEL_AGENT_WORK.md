@@ -48,15 +48,18 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/metal_ladder | shisan_furniture_2 / Military / Searchlight | 4 | Approved / committed | [military_searchlight](.runtime/model-quality/agent-rolling/military_searchlight/REPORT.md) | a864e413787c7147df46f9dd1d18f4d243adbb44 |
 | /root/vending_machine | shisan_furniture_2 / SolidWood / TreasureBox | 2 | Approved / pending integration | [wood_treasure_box](.runtime/model-quality/agent-rolling/wood_treasure_box/REPORT.md) | Pending |
 | /root/luxury_bed | shisan_furniture_3 / Metal Drum | 10 | Parent review / finishing | [metal_drum](.runtime/model-quality/agent-rolling/metal_drum/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_furniture_3 / BookStore / Bookshelf | 6 | Parent review / finishing | [bookstore_bookshelf](.runtime/model-quality/agent-rolling/bookstore_bookshelf/REPORT.md) | Pending |
-| /root/wardrobe1 | shisan_furniture_3 / Gun Case / - Random Gun | 2 | Parent review / finishing | [random_gun_case](.runtime/model-quality/agent-rolling/random_gun_case/REPORT.md) | Pending |
-| /root/wardrobe4 | shisan_furniture_3 / Gun Case / - Rifle | 2 | Parent review / finishing | [rifle_gun_case](.runtime/model-quality/agent-rolling/rifle_gun_case/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_furniture_3 / BookStore / Bookshelf | 6 | Approved / pending integration | [bookstore_bookshelf](.runtime/model-quality/agent-rolling/bookstore_bookshelf/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_furniture_3 / Gun Case / - Random Gun | 2 | Approved / pending integration | [random_gun_case](.runtime/model-quality/agent-rolling/random_gun_case/REPORT.md) | Pending |
+| /root/wardrobe4 | shisan_furniture_3 / Gun Case / - Rifle | 2 | Approved / pending integration | [rifle_gun_case](.runtime/model-quality/agent-rolling/rifle_gun_case/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_3 / Gun Case / - Shotgun | 2 | Parent review / finishing | [shotgun_gun_case](.runtime/model-quality/agent-rolling/shotgun_gun_case/REPORT.md) | Pending |
-| /root/frozen_display | shisan_furniture_3 / Medicine / Cabinet | 2 | Approved / pending integration | [medicine_cabinet](.runtime/model-quality/agent-rolling/medicine_cabinet/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_3 / Medicine / Cabinet | 2 | Approved / committed | [medicine_cabinet](.runtime/model-quality/agent-rolling/medicine_cabinet/REPORT.md) | 36bc9c04f4ba8142d5a2b2a26f56906c65e41b6d |
 | /root/indoor_bin | shisan_furniture_3 / Gun Case / - Sniper Rifle | 2 | Parent review / finishing | [sniper_gun_case](.runtime/model-quality/agent-rolling/sniper_gun_case/REPORT.md) | Pending |
 | /root/metal_ladder | shisan_furniture_3 / Metal / Tool table1 | 4 | Parent review / finishing | [metal_tool_table](.runtime/model-quality/agent-rolling/metal_tool_table/REPORT.md) | Pending |
-| /root/frozen_display | shisan_furniture_3 / Vegetable / Rack1 | 8 | Building initial draft | [vegetable_rack1](.runtime/model-quality/agent-rolling/vegetable_rack1/REPORT.md) | Pending |
-| /root/vending_machine | shisan_furniture_3 / Vegetable / Rack2 | 4 | Building initial draft | [vegetable_rack2](.runtime/model-quality/agent-rolling/vegetable_rack2/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_3 / Vegetable / Rack1 | 8 | Parent review / finishing | [vegetable_rack1](.runtime/model-quality/agent-rolling/vegetable_rack1/REPORT.md) | Pending |
+| /root/vending_machine | shisan_furniture_3 / Vegetable / Rack2 | 4 | Parent review / finishing | [vegetable_rack2](.runtime/model-quality/agent-rolling/vegetable_rack2/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_furniture_3 / Vegetable / Rack3 | 4 | Parent review / finishing | [vegetable_rack3](.runtime/model-quality/agent-rolling/vegetable_rack3/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_furniture_3 / Navy Seals / Plane | 6 | Building initial draft | [navy_seals_plane](.runtime/model-quality/agent-rolling/navy_seals_plane/REPORT.md) | Pending |
+| /root/wardrobe4 | shisan_furniture_3 / Navy Seals / Plaque1 | 6 | Building initial draft | [navy_seals_plaque1](.runtime/model-quality/agent-rolling/navy_seals_plaque1/REPORT.md) | Pending |
 
 ## Pending parent findings
 
