@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **129/568 families and 442/1,621 variants reviewed.**
+2026-11-16. **130/568 families and 446/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-439 families and 1,179 variants are unreviewed. In-game checks remain pending.
+438 families and 1,175 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 705,201 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 708,937 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 232 offline regressions and
+These are static counts, not measured frame times. All 233 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1748,3 +1748,31 @@ Rollback `.runtime/model-quality/raccoon-stack-tire4-before-20261116-221316/` co
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved stack-tire4 integration: `cae7139efaa54a540e7fd16f9d664ee6c70e31dd`.
+
+
+One Tire Machine family/four sprites integrated after individual parent approval
+and immediate reassignment to Solar Panel2. The two-cell changer retains an empty
+clamp turntable, tall rear post, swing arm, threaded shaft/tool, cabinet, feet,
+regulator/hoses, pedals and pneumatic bead-breaker. Parent replaced the incorrect
+E reflection with a real90-degree rotation: source E exposes the opposite rusty
+side and bead-breaker. The original brand plate and CE artwork replace drawn
+substitutes, with CE confined to its one real panel. Cabinet and post/rust fields
+use separate alpha-checked source regions. Scratch exporting code was removed.
+Independent exact-four native4008 and both complete S/E source-before/actual-
+export front/rear/side views passed at tire-machine-parent/final-v4. Both2004-
+triangle assemblies have zero duplicate triangles and floorZ0; mechanism-side
+probe and regression catch the former reflection error. Final shared-atlas
+views were inspected. Exact hidden hydraulic details, some worn-paint coverage,
+thread pitch and small control graphics remain simplified/inferred.
+
+Full native loading passes 1,621 bindings, zero unresolved, 708,937
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 233 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-tire-machine-geometry-delta.json` verifies all 1,617 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against cae7139. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-tire-machine-before-20261116-222015/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved tire-machine integration: `6d019f9c7ad0d0220949e70673f8971cb3f8f262`.

@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "cae7139efaa54a540e7fd16f9d664ee6c70e31dd",
+      "review_commit": "6d019f9c7ad0d0220949e70673f8971cb3f8f262",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11757,8 +11757,13 @@
             "shisan_furniture_4_2",
             "shisan_furniture_4_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/tire-machine-parent/final-v4",
+            ".runtime/model-quality/raccoon-tire-machine-pack-review-v1",
+            ".runtime/model-quality/raccoon-tire-machine-geometry-delta.json"
+          ],
+          "review_commit": "6d019f9c7ad0d0220949e70673f8971cb3f8f262"
         },
         "d707962a0101": {
           "label": "shisan_furniture_4 / Drawing Board / Car",

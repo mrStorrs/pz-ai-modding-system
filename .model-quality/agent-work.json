@@ -989,10 +989,12 @@
         "shisan_furniture_4_3"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/tire_machine",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent replaced scratch-only exporter, restored original brand and single-face CE artwork, separated cabinet/post/rust finishes with alpha checks, and corrected E reflection to actual90-degree rotation exposing the bead-breaker. Exact native4/4008 and both whole actual-export front/rear/side reviews passed. Both assemblies have zero duplicate triangles and floor Z0; source-exposed E mechanism verified."
+      ],
+      "approved_commit": "6d019f9c7ad0d0220949e70673f8971cb3f8f262"
     },
     {
       "slug": "car_drawing_board",
@@ -1174,6 +1176,21 @@
       "artifacts": ".runtime/model-quality/agent-rolling/solar_panel1",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "solar_panel2",
+      "family": "shisan_furniture_4 / Solar / Panels2",
+      "sprites": [
+        "shisan_furniture_4_50",
+        "shisan_furniture_4_51",
+        "shisan_furniture_4_52",
+        "shisan_furniture_4_53"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/solar_panel2",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -1191,11 +1208,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve four-wheel off-road stack with source wear committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "cae7139efaa54a540e7fd16f9d664ee6c70e31dd",
-    "last_approved_asset_commit": "cae7139efaa54a540e7fd16f9d664ee6c70e31dd",
-    "visual_evidence": ".runtime/model-quality/raccoon-stack-tire4-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-stack-tire4-v1-build.log"
+    "status": "Approve two-cell tire changer with correct exposed machinery committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "6d019f9c7ad0d0220949e70673f8971cb3f8f262",
+    "last_approved_asset_commit": "6d019f9c7ad0d0220949e70673f8971cb3f8f262",
+    "visual_evidence": ".runtime/model-quality/raccoon-tire-machine-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-tire-machine-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
