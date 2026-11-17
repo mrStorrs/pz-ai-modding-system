@@ -20,10 +20,11 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe5 | shisan_furniture_1 / Luxury / Wardrobe5 | 6 | Parent finishing | [wardrobe5](.runtime/model-quality/agent-batch-01/wardrobe5/REPORT.md) | Pending |
 | /root/indoor_bin | shisan_furniture_2 / Bin / IndoorBin | 2 | Approved / committed | [indoor_bin](.runtime/model-quality/agent-batch-01/indoor_bin/REPORT.md) | 2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1 |
 | /root/metal_ladder | shisan_furniture_2 / Metal / Ladder | 2 | Approved / committed | [metal_ladder](.runtime/model-quality/agent-batch-01/metal_ladder/REPORT.md) | 2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1 |
-| /root/frozen_display | shisan_furniture_2 / Bin / SlumsBin1 | 4 | Parent review / finishing | [slums_bin](.runtime/model-quality/agent-rolling/slums_bin/REPORT.md) | Pending |
-| /root/indoor_bin | shisan_furniture_2 / Bin / StreetBin2 | 2 | Parent review / finishing | [street_bin](.runtime/model-quality/agent-rolling/street_bin/REPORT.md) | Pending |
-| /root/metal_ladder | shisan_furniture_2 / Fire Fighting / Cabinet | 2 | Parent review / finishing | [fire_cabinet](.runtime/model-quality/agent-rolling/fire_cabinet/REPORT.md) | Pending |
-| /root/vending_machine | shisan_furniture_2 / Fuel Station / New | 2 | Parent review / finishing | [fuel_new](.runtime/model-quality/agent-rolling/fuel_new/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_2 / Bin / SlumsBin1 | 4 | Approved / committed | [slums_bin](.runtime/model-quality/agent-rolling/slums_bin/REPORT.md) | 089950cec4614d129c72359ec2bd02844634163d |
+| /root/indoor_bin | shisan_furniture_2 / Bin / StreetBin2 | 2 | Approved / committed | [street_bin](.runtime/model-quality/agent-rolling/street_bin/REPORT.md) | 089950cec4614d129c72359ec2bd02844634163d |
+| /root/metal_ladder | shisan_furniture_2 / Fire Fighting / Cabinet | 2 | Approved / committed | [fire_cabinet](.runtime/model-quality/agent-rolling/fire_cabinet/REPORT.md) | 089950cec4614d129c72359ec2bd02844634163d |
+| /root/vending_machine | shisan_furniture_2 / Fuel Station / New | 2 | Approved / committed | [fuel_new](.runtime/model-quality/agent-rolling/fuel_new/REPORT.md) | 089950cec4614d129c72359ec2bd02844634163d |
+| /root/wardrobe1 | shisan_furniture_2 / Metal / Bookshelf | 4 | Parent review / finishing | [metal_bookshelf](.runtime/model-quality/agent-rolling/metal_bookshelf/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -34,6 +35,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **wardrobe4**: Initial rounded cap was too domed; revised to a raised flat center with rolled shoulders. Recheck the exported silhouette and clothing depth/readability.
 - **wardrobe5**: Parent removed the unsafe id(images) global mesh cache and gave hanging clothes rounded finite profiles.
 - **wardrobe5**: Source-specific fabric folds, fuller storage contents and interior shading still need refinement in both content variants.
+- **metal_bookshelf**: Introduce the small source book leans while preserving grounded volumes and the E green variant.
 
 ## Parent finishing queue
 

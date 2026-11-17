@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **68/568 families and 232/1,621 variants reviewed.**
+2026-11-16. **72/568 families and 242/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-500 families and 1,389 variants are unreviewed. In-game checks remain pending.
+496 families and 1,379 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 454,967 triangles, maximum 4,912, seventeen atlas pages, 105,840,640 RGBA
-bytes with four mip levels (100.94 MiB).
-These are static counts, not measured frame times. All 164 offline regressions and
+budget: 467,591 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+bytes with four mip levels (106.25 MiB).
+These are static counts, not measured frame times. All 169 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -831,3 +831,41 @@ Rollback: `.runtime/model-quality/raccoon-rolling-before-20261116-155346/`
 load-list changes. Live remains23726e0. Work continues across checkpoints.
 
 Approved walnut wardrobe checkpoint: `18f52fff5c775af7e5629a2b26ece8f772697c09`.
+
+
+Rolling outdoor checkpoint: four families/ten sprites are approved after parent
+review and finishing. The rusty Slums dumpster has one hollow two-cell shell,
+actual broken-end holes/bent fragments, two sloping lids and geometric hinges/
+handles. Parent masked printed hardware beneath the actual fixtures, checked
+exclusive cell ownership and the E artwork's reversed damaged end. The green
+Street dumpster has finite sloped lip/lid/ribs, fork recesses, a tied bag and
+source litter; parent added grounded casters and diagonal front braces. The
+fire cabinet has three actual extinguishers, wrapped original labels, coiled
+hose, hanging lines/nozzle, silver frame and isolated fireman sticker. Parent
+grounded bottles on the base, supported roll/pipe fixtures, calibrated worn
+red finishes and rectified the source roof without transparent-crop black edges.
+The modern fuel pump has ribbed supports, recessed display/payment controls,
+individual colored nozzle grips and hanging hoses; parent softened its canopy
+bevel. Back surfaces and concealed supports are inferred; no runtime Lua added.
+
+All eight source/before/exported front/rear/side comparisons across both pages
+of `.runtime/model-quality/raccoon-rolling-outdoors-review-v3/` were inspected;
+`.runtime/model-quality/raccoon-fire-roof-final-review/00.png` supersedes the two
+fire-cabinet roof views and was inspected. Native loading passes1,621 bindings,
+zero unresolved,467,591 triangles total, max4,912. Seventeen atlas pages use
+111,411,200 RGBA bytes/106.25MiB with four mips (+5.31MiB). All other1,611
+OBJ vertex/normal streams match18f52ff; original source properties, hashes,
+catalogue and exclusions match. All169 regressions and undefined-name checks
+pass; final material-only revisions retain the geometry and repeat the native
+loader. New probes cover two-cell ownership, actual torn holes, grounded
+casters/bottles, closed cabinet rear and recessed fuel display/pose area.
+No remaining static findings for these four families. In-game placement/pickup,
+container access, multi-cell assembly, glazing and measured frame times remain
+pending. Native validation is not runtime proof.
+
+Rollback: `.runtime/model-quality/raccoon-rolling-before-20261116-155346/`
+(1,668 mod files plus seven configs SHA-verified). No live, map, gameplay,
+load-list or save changes; live remains23726e0. Builders receive different new
+families after parent approval; checkpoints do not stop the rolling work.
+
+Approved rolling outdoor checkpoint: `089950cec4614d129c72359ec2bd02844634163d`.

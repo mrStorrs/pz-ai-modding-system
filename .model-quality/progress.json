@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "18f52fff5c775af7e5629a2b26ece8f772697c09",
+      "review_commit": "089950cec4614d129c72359ec2bd02844634163d",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10912,8 +10912,12 @@
             "shisan_furniture_2_74",
             "shisan_furniture_2_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-rolling-outdoors-review-v3/",
+            ".runtime/model-quality/raccoon-fire-roof-final-review/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "710dd2bcb95f": {
           "label": "shisan_furniture_2 / Bin / StreetBin2",
@@ -10921,8 +10925,12 @@
             "shisan_furniture_2_76",
             "shisan_furniture_2_77"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-rolling-outdoors-review-v3/",
+            ".runtime/model-quality/raccoon-fire-roof-final-review/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "697b3405cba0": {
           "label": "shisan_furniture_2 / Cyberpunk / Crate4",
@@ -10948,8 +10956,12 @@
             "shisan_furniture_2_42",
             "shisan_furniture_2_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-rolling-outdoors-review-v3/",
+            ".runtime/model-quality/raccoon-fire-roof-final-review/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "f3eea5f8cc89": {
           "label": "shisan_furniture_2 / Fuel Station / New",
@@ -10957,8 +10969,12 @@
             "shisan_furniture_2_94",
             "shisan_furniture_2_95"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-rolling-outdoors-review-v3/",
+            ".runtime/model-quality/raccoon-fire-roof-final-review/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "eaf7c1406662": {
           "label": "shisan_furniture_2 / Fuel Station / Old",

@@ -170,10 +170,12 @@
         "shisan_furniture_2_75"
       ],
       "agent": "/root/frozen_display",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/slums_bin",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent removed duplicate printed hardware beneath geometric lid hinges/handles; checked the handed damaged E end."
+      ],
+      "approved_commit": "089950cec4614d129c72359ec2bd02844634163d"
     },
     {
       "slug": "street_bin",
@@ -183,10 +185,12 @@
         "shisan_furniture_2_77"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/street_bin",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent added actual grounded casters and diagonal front braces."
+      ],
+      "approved_commit": "089950cec4614d129c72359ec2bd02844634163d"
     },
     {
       "slug": "fire_cabinet",
@@ -196,10 +200,12 @@
         "shisan_furniture_2_43"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/fire_cabinet",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent grounded extinguishers, supported hose roll/nozzle and rectified actual labels and roof wear; removed transparent-crop black border."
+      ],
+      "approved_commit": "089950cec4614d129c72359ec2bd02844634163d"
     },
     {
       "slug": "fuel_new",
@@ -209,9 +215,28 @@
         "shisan_furniture_2_95"
       ],
       "agent": "/root/vending_machine",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/fuel_new",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent softened canopy bevel and reviewed actual recessed controls/nozzles/hoses."
+      ],
+      "approved_commit": "089950cec4614d129c72359ec2bd02844634163d"
+    },
+    {
+      "slug": "metal_bookshelf",
+      "family": "shisan_furniture_2 / Metal / Bookshelf",
+      "sprites": [
+        "shisan_furniture_2_124",
+        "shisan_furniture_2_125",
+        "shisan_furniture_2_126",
+        "shisan_furniture_2_127"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/metal_bookshelf",
+      "parent_findings": [
+        "Introduce the small source book leans while preserving grounded volumes and the E green variant."
+      ],
       "approved_commit": null
     }
   ],
@@ -230,11 +255,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Four original storage families plus four new handoffs awaiting parent finishing",
+    "status": "Four original storage families and metal bookshelf need parent finishing; rolling replacements continue",
     "visual_evidence": ".runtime/model-quality/raccoon-storage-parent-review-v2",
     "native_log": ".runtime/model-quality/raccoon-storage-parent-v2-build.log",
     "asset_commit": "40686e5624c3427764fed948b75fe25fb5b1b528",
-    "last_approved_asset_commit": "18f52fff5c775af7e5629a2b26ece8f772697c09"
+    "last_approved_asset_commit": "089950cec4614d129c72359ec2bd02844634163d"
   },
   "workflow": "rolling: parent reviews, finishes and fixes each handoff, then immediately assigns a different family to the released builder",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
