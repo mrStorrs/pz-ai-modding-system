@@ -204,6 +204,8 @@ from raccoon_medical_shelves2 import make as raccoon_medical_shelves2_model
 from raccoon_sculpture_people1 import make as raccoon_sculpture_people1_model
 from raccoon_medical_shelves3 import make as raccoon_medical_shelves3_model
 from raccoon_oxygen_tube import make as raccoon_oxygen_tube_model
+from raccoon_sculpture_people2 import make as raccoon_sculpture_people2_model
+from raccoon_obstacle_construction import make as raccoon_obstacle_construction_model
 from furniture_scope import reason as scope_reason
 from display_props import make as display_model
 from clutter_hulls import make as clutter_model
@@ -747,6 +749,8 @@ def build(owner, update=False, output=None):
             partial(raccoon_sculpture_people1_model, source_art=art),
             partial(raccoon_medical_shelves3_model, source_art=art),
             partial(raccoon_oxygen_tube_model, source_art=art),
+            partial(raccoon_sculpture_people2_model, source_art=art),
+            partial(raccoon_obstacle_construction_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(

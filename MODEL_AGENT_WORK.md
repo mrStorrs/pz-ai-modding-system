@@ -122,7 +122,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/indoor_bin | shisan_furniture_5 / BlackKick / Drum | 2 | Approved / committed | [black_kick_drum](.runtime/model-quality/agent-rolling/black_kick_drum/REPORT.md) | 601ee226037474f2f4d3236634d6bef86a6dcad9 |
 | /root/vending_machine | shisan_furniture_5 / BlackRide / Cymbal | 2 | Approved / committed | [black_ride_cymbal](.runtime/model-quality/agent-rolling/black_ride_cymbal/REPORT.md) | 0ff62717c10215b7b2d4e0cf6e533b1452cc135a |
 | /root/wardrobe5 | shisan_furniture_5 / BlackSnare / Drum | 2 | Approved / committed | [black_snare_drum](.runtime/model-quality/agent-rolling/black_snare_drum/REPORT.md) | 68a91d909511a3e15d03ba43bacb3e3d0cf21d42 |
-| /root/wardrobe4 | shisan_furniture_5 / Bar / Cammy White | 4 | Refining / reference matching | [bar_cammy_white](.runtime/model-quality/agent-rolling/bar_cammy_white/REPORT.md) | Pending |
+| /root/wardrobe4 | shisan_furniture_5 / Bar / Cammy White | 4 | Parent finishing / not approved | [bar_cammy_white](.runtime/model-quality/agent-rolling/bar_cammy_white/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_5 / Bar / Kitagawa | 4 | Excluded / sexualized depiction of minor; no model draft | [bar_kitagawa](.runtime/model-quality/agent-rolling/bar_kitagawa/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_5 / Arcade / Machine5 | 2 | Approved / committed | [arcade_machine5](.runtime/model-quality/agent-rolling/arcade_machine5/REPORT.md) | 4671d16b0a8962e17edf3f02dc234f6205d5937d |
 | /root/luxury_bed | shisan_furniture_5 / Arcade / Machine1 | 8 | Approved / committed | [arcade_machine1](.runtime/model-quality/agent-rolling/arcade_machine1/REPORT.md) | 21fd39a2dfe7e7a8cd794c6e9987bbbd61a10001 |
@@ -136,7 +136,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/frozen_display | shisan_furniture_5 / Industrial / Casing | 4 | Approved / committed | [industrial_casing](.runtime/model-quality/agent-rolling/industrial_casing/REPORT.md) | cb09066fef408b5ee05374bcc7d966dad333824f |
 | /root/vending_machine | shisan_furniture_5 / Sculpture / Knight2 | 2 | Approved / committed | [sculpture_knight2](.runtime/model-quality/agent-rolling/sculpture_knight2/REPORT.md) | c54661480fe1a6146e3aeabe99fbce52536a2950 |
 | /root/indoor_bin | shisan_furniture_5 / Sculpture / People1 | 2 | Approved / committed | [sculpture_people1](.runtime/model-quality/agent-rolling/sculpture_people1/REPORT.md) | 0ff3d03f5322b3c1c93b6864efeff8999a9441bc |
-| /root/wardrobe5 | shisan_furniture_5 / Sculpture / People2 | 2 | Approved / integration pending | [sculpture_people2](.runtime/model-quality/agent-rolling/sculpture_people2/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_furniture_5 / Sculpture / People2 | 2 | Approved / committed | [sculpture_people2](.runtime/model-quality/agent-rolling/sculpture_people2/REPORT.md) | a22af7416246ac6001df6b0d2acf0a6fd3b2f531 |
 | /root/frozen_display | shisan_furniture_3 / Wooden / Tool table | 4 | Approved / committed | [wooden_tool_table](.runtime/model-quality/agent-rolling/wooden_tool_table/REPORT.md) | aa2932f17b0b9b4af0aa1bb02c1b7d46b7c8a0f5 |
 | /root/wardrobe3 | shisan_bar / Bar / Table1 | 4 | Approved / committed | [bar_table1](.runtime/model-quality/agent-rolling/bar_table1/REPORT.md) | 5b6df80a0c651f05ed498b3e33ca1599f9ac85e1 |
 | /root/wardrobe1 | shisan_bar / Bar / Table2 | 4 | Approved / committed | [bar_table2](.runtime/model-quality/agent-rolling/bar_table2/REPORT.md) | 6e5cb1cc8eb461d2a3c4a968b36bb0e9d6dc5140 |
@@ -148,7 +148,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe3 | shisan_livingroom / Luxury / Desk Lamp Holder | 2 | Approved / committed | [luxury_desk_lamp_holder](.runtime/model-quality/agent-rolling/luxury_desk_lamp_holder/REPORT.md) | ec8f320c49209210cd2c9b20bc7b964640d8c88b |
 | /root/frozen_display | shisan_livingroom / Luxury / Table Lamp1 | 2 | Approved / committed | [luxury_table_lamp1](.runtime/model-quality/agent-rolling/luxury_table_lamp1/REPORT.md) | ba270f543c6234cdf14b55549239ad12ed6f8db1 |
 | /root/wardrobe1 | shisan_livingroom / Luxury / Tea Table1 | 3 | Approved / committed | [luxury_tea_table1](.runtime/model-quality/agent-rolling/luxury_tea_table1/REPORT.md) | 08bdbcd6d6fbefe86303c300861e990807489af8 |
-| /root/metal_ladder | shisan_otherfurniture / Piano / Black | 12 | Refining / reference matching | [piano_black](.runtime/model-quality/agent-rolling/piano_black/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_otherfurniture / Piano / Black | 12 | Approved / integration pending | [piano_black](.runtime/model-quality/agent-rolling/piano_black/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_otherfurniture / Piano / Chair1 | 2 | Approved / committed | [piano_chair1](.runtime/model-quality/agent-rolling/piano_chair1/REPORT.md) | 8d13623558be9d4ec076db948ac4cf68c356b7bf |
 | /root/frozen_display | shisan_otherfurniture / Luxury / Floor Lamp1 | 1 | Approved / committed | [luxury_floor_lamp1](.runtime/model-quality/agent-rolling/luxury_floor_lamp1/REPORT.md) | dfa72e2dadf565fa554253b24f5517188c15c576 |
 | /root/wardrobe1 | shisan_otherfurniture / Medical / Shelves2 | 2 | Approved / committed | [medical_shelves2](.runtime/model-quality/agent-rolling/medical_shelves2/REPORT.md) | 58a3dc30edf1d08ce10638ce3fe483fcdaf101c3 |
@@ -157,7 +157,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/frozen_display | shisan_otherfurniture / Tool / Box | 2 | Approved / committed | [tool_box](.runtime/model-quality/agent-rolling/tool_box/REPORT.md) | 7a418236bfb67be83f38f98b56dbe07c49dcfdc7 |
 | /root/vending_machine | shisan_otherfurniture / Medical / Shelves3 | 2 | Approved / committed | [medical_shelves3](.runtime/model-quality/agent-rolling/medical_shelves3/REPORT.md) | 0ff3d03f5322b3c1c93b6864efeff8999a9441bc |
 | /root/frozen_display | shisan_otherfurniture / Tool / Shelves | 2 | Approved / committed | [tool_shelves](.runtime/model-quality/agent-rolling/tool_shelves/REPORT.md) | 58a3dc30edf1d08ce10638ce3fe483fcdaf101c3 |
-| /root/frozen_display | shisan_otherfurniture / Obstacle / Construction | 2 | Approved / integration pending | [obstacle_construction](.runtime/model-quality/agent-rolling/obstacle_construction/REPORT.md) | Pending |
+| /root/frozen_display | shisan_otherfurniture / Obstacle / Construction | 2 | Approved / committed | [obstacle_construction](.runtime/model-quality/agent-rolling/obstacle_construction/REPORT.md) | a22af7416246ac6001df6b0d2acf0a6fd3b2f531 |
 | /root/luxury_bed | shisan_livingroom / Luxury / Couch2 | 12 | Refining / reference matching | [luxury_couch2](.runtime/model-quality/agent-rolling/luxury_couch2/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_otherfurniture / Vaccine Institute / Research Platform | 12 | Refining / reference matching | [research_platform](.runtime/model-quality/agent-rolling/research_platform/REPORT.md) | Pending |
 | /root/indoor_bin | shisan_otherfurniture / Decoration / Microscope | 2 | Refining / reference matching | [microscope](.runtime/model-quality/agent-rolling/microscope/REPORT.md) | Pending |
@@ -165,6 +165,8 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe3 | Luxury / Wall Lamp1 | 2 | Refining / reference matching | [luxury_wall_lamp1](.runtime/model-quality/agent-rolling/luxury_wall_lamp1/REPORT.md) | Pending |
 | /root/frozen_display | Obstacle / Prohibit | 2 | Refining / reference matching | [obstacle_prohibit](.runtime/model-quality/agent-rolling/obstacle_prohibit/REPORT.md) | Pending |
 | /root/wardrobe5 | ResidentEvil / Easel | 2 | Refining / reference matching | [resident_evil_easel](.runtime/model-quality/agent-rolling/resident_evil_easel/REPORT.md) | Pending |
+| /root/wardrobe4 | Luxury / Pendant3 | 1 | Refining / reference matching | [luxury_pendant3](.runtime/model-quality/agent-rolling/luxury_pendant3/REPORT.md) | Pending |
+| /root/metal_ladder | Piano / White | 12 | Refining / reference matching | [piano_white](.runtime/model-quality/agent-rolling/piano_white/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -173,6 +175,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 
 - **Four refrigeration families** — Approved / committed; `.tools/pz-model-packs/raccoon_refrigeration.py`.
 - **Woodiness / Bookshelf2 (Luna trial)** — Approved / committed; `.runtime/model-quality/luna-ornate-bookcase-trial-20261116-202044/`.
+- **Bar / Cammy White** — Parent finishing / not approved: lap anatomy and material segmentation; `.runtime/model-quality/bar-cammy-white-parent/`.
 
 ## Gate before immediate reassignment
 

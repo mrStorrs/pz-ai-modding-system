@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **205/568 families and 665/1,621 variants reviewed.**
+2026-11-17. **207/568 families and 669/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-363 families and 956 variants are not yet completed. In-game checks remain pending.
+361 families and 952 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,042,013 triangles, maximum 4,938, 18 atlas pages, 140,656,640 RGBA
+budget: 1,052,469 triangles, maximum 4,984, 18 atlas pages, 140,656,640 RGBA
 bytes with four mip levels (134.14 MiB).
 These are static counts, not measured frame times. All 301 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2943,3 +2943,17 @@ Rollback `.runtime/model-quality/raccoon-refined-sculpture-medical-oxygen-before
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-sculpture-medical-oxygen integration: `0ff3d03f5322b3c1c93b6864efeff8999a9441bc`.
+
+
+Two independently self-refined families/four sprites passed parent final review. Construction barrier native2/1416 has five red/white slats, sloped shoulders, original sign pixels, two mounted round lamps, coupling nubs and two dark feet. All six serialized gap rays are clear; post/slat/rail thickness, both true floor contacts,21 closed positive parts/facing, directed-edge cancellation/no duplicates, opaque paints/localUV/cold-warm/source checks pass. No parent correction needed. Thin1–3px antialiased source members make raw silhouette IoU.65/.58; symmetric two-pixel coverage is98.7–99.2%S/97.6–98.2%E, and fixed-scale overlays/actual views were inspected. People2 native2/9968 is a pale carved woman with corset, puffed sleeves, layered asymmetric drapery, tilted flower/ribbon hat, actual fingers and stemmed goblet. Builder refined through seven evidence iterations to fixed-scale silhouette IoU.8823S/.8655E. Parent prevented source projections on unseen rear stone facets; no anatomy rebuild. Both serialized figures have zero unpaired/multiply-owned geometric edges, floor0, valid localUV/opaque materials, unchanged source and cold/warm/reverse-order outputs. Each builder immediately received a different family after individual approval. Every actual front/rear/side was independently inspected. Original unreadable tiny sign text is retained, concealed couplers and rear carving/hat underside are inferred; subpixel facial/lace/finger detail and baked lighting remain simplified. In-game placement/pickup/lighting and measured frame times remain pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,052,469
+triangles, max 4,984, 18 pages and 134.14 MiB four-mip RGBA.
+All 301 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-barrier-gowned-sculpture-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against 0ff3d03. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-barrier-gowned-sculpture-before-20261117-110144/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-barrier-gowned-sculpture integration: `a22af7416246ac6001df6b0d2acf0a6fd3b2f531`.

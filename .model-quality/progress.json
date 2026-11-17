@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "0ff3d03f5322b3c1c93b6864efeff8999a9441bc",
+      "review_commit": "a22af7416246ac6001df6b0d2acf0a6fd3b2f531",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12687,8 +12687,17 @@
             "shisan_furniture_5_60",
             "shisan_furniture_5_61"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/obstacle-construction-parent/first-v1",
+            ".runtime/model-quality/obstacle-construction-parent/checks.json",
+            ".runtime/model-quality/sculpture-people2-parent/finished-v2",
+            ".runtime/model-quality/sculpture-people2-parent/geometry-check.json",
+            ".runtime/model-quality/sculpture-people2-parent/consistency-check.json",
+            ".runtime/model-quality/raccoon-refined-barrier-gowned-sculpture-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-barrier-gowned-sculpture-geometry-delta.json"
+          ],
+          "review_commit": "a22af7416246ac6001df6b0d2acf0a6fd3b2f531"
         },
         "24b594c04753": {
           "label": "shisan_furniture_5 / Vending / Machine5",
@@ -13508,8 +13517,17 @@
             "shisan_otherfurniture_24",
             "shisan_otherfurniture_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/obstacle-construction-parent/first-v1",
+            ".runtime/model-quality/obstacle-construction-parent/checks.json",
+            ".runtime/model-quality/sculpture-people2-parent/finished-v2",
+            ".runtime/model-quality/sculpture-people2-parent/geometry-check.json",
+            ".runtime/model-quality/sculpture-people2-parent/consistency-check.json",
+            ".runtime/model-quality/raccoon-refined-barrier-gowned-sculpture-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-barrier-gowned-sculpture-geometry-delta.json"
+          ],
+          "review_commit": "a22af7416246ac6001df6b0d2acf0a6fd3b2f531"
         },
         "ac78147dde22": {
           "label": "shisan_otherfurniture / Obstacle / Prohibit",

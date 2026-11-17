@@ -6,7 +6,7 @@ Updated by CJ's instruction on 2026-11-17: keep nine builders plus the parent. B
 
 - Each builder owns only its assigned scratch directory. You are not alone; preserve other edits. Read your TASK.md for exact sprites and responsibility.
 - Iterate on your own family through modeling, actual export, visual comparison and correction. The parent remains the final reviewer, final fixer, integrator and committer. No production/worktree/live/save/config/Git changes, desktop/game launch, or subagents.
-- Keep all nine builder lanes available. Each family moves independently; no full-batch waits. Following final parent approval, that builder immediately receives a different family, independently of pack integration.
+- Keep all nine builder lanes available. Each family moves independently; no full-batch waits. After independent review, a builder immediately receives a different family when the result is approved or the parent takes exclusive ownership of remaining final work. An unapproved parent-finishing family stays in the parent queue and is never counted complete; pack integration does not gate handoffs.
 - Drafts and self-refined candidates are not counted complete. Only parent-reviewed, verified local commits enter the completion ledger. No final-review fixes are delegated back to builders; the parent owns that last pass.
 
 ## Refinement loop
