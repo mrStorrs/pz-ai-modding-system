@@ -182,6 +182,7 @@ from raccoon_kfc_chair import make as raccoon_kfc_chair_model
 from raccoon_kfc_table2 import make as raccoon_kfc_table2_model
 from raccoon_kfc_table1 import make as raccoon_kfc_table1_model
 from raccoon_bar_speaker_cabinet import make as raccoon_bar_speaker_cabinet_model
+from raccoon_luxury_table_lamp1 import make as raccoon_luxury_table_lamp1_model
 from raccoon_luxury_desk_lamp_holder import (
     make as raccoon_luxury_desk_lamp_holder_model,
 )
@@ -721,6 +722,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_kfc_table1_model, source_art=art),
             partial(raccoon_bar_speaker_cabinet_model, source_art=art),
             partial(raccoon_luxury_desk_lamp_holder_model, source_art=art),
+            partial(raccoon_luxury_table_lamp1_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(

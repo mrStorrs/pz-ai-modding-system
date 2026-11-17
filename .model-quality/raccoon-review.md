@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **192/568 families and 633/1,621 variants reviewed.**
+2026-11-17. **193/568 families and 635/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-376 families and 988 variants are not yet completed. In-game checks remain pending.
+375 families and 986 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 978,805 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 980,901 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
 These are static counts, not measured frame times. All 297 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2817,3 +2817,17 @@ Rollback `.runtime/model-quality/raccoon-luxury-desk-lamp-holder-before-20261117
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved luxury-desk-lamp-holder integration: `ec8f320c49209210cd2c9b20bc7b964640d8c88b`.
+
+
+One Luxury Table Lamp1 family/two facings passed parent finishing; builder immediately moved to Luxury Floor Lamp1. Original ivory cylindrical drum shade replaces generic tapered lamp; real closed inner/outer wall and rims, twelve rods around supported central stem/collars, turned round foot, three radial shade supports and thin inset pale diffuser. Parent restored original drum height, changed one unsupported crossbar to three radial supports, kept source-resolution finishes and corrected metal crop to reject translucent pixels. Exact native2/2328 and both actual exported front/rear/side views pass. Closed outward shade/base volumes0.0117113/0.00239592; ray confirms inset diffuserZ1.241, floor0/no duplicates and cold/warm/source integrity pass. Full native1617/980901 and297 regressions pass;1615 outside-target vertex/normal streams/source metadata and four exclusions unchanged. Diffuser/radial supports and rod-versus-fluted-solid interpretation inferred. Original tabletop/light properties unchanged; no runtime code. Runtime placement/surface/pickup/light appearance and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 980,901
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 297 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-luxury-table-lamp1-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against ec8f320. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-luxury-table-lamp1-before-20261117-090716/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved luxury-table-lamp1 integration: `ba270f543c6234cdf14b55549239ad12ed6f8db1`.

@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "ec8f320c49209210cd2c9b20bc7b964640d8c88b",
+      "review_commit": "ba270f543c6234cdf14b55549239ad12ed6f8db1",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -13247,8 +13247,14 @@
             "shisan_livingroom_14",
             "shisan_livingroom_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/luxury-table-lamp1-parent/first-v1",
+            ".runtime/model-quality/luxury-table-lamp1-parent/probes.json",
+            ".runtime/model-quality/raccoon-luxury-table-lamp1-pack-review-v1",
+            ".runtime/model-quality/raccoon-luxury-table-lamp1-geometry-delta.json"
+          ],
+          "review_commit": "ba270f543c6234cdf14b55549239ad12ed6f8db1"
         },
         "9a1b88e62469": {
           "label": "shisan_livingroom / Luxury / Tea Table1",
