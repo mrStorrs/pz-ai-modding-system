@@ -916,12 +916,12 @@
         "shisan_furniture_4_20"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/tire5",
-      "parent_findings": [
-        "Initial tread count too dense/skinny; parent reconstructing broader curved lobes, smaller bore, visible bolt marks and source wear. Current scratch tire5-parent/final-v4 awaits inspection; not approved."
-      ],
-      "approved_commit": null
+      "parent_findings": [],
+      "approved_commit": "cdc6b44c99b22bc8130b7c918942d7da90faaf23",
+      "parent_evidence": ".runtime/model-quality/tire5-parent/final-v8",
+      "approval_note": "Parent rebuilt16 broad curved closed tread lobes/wheel, reduced source-sized bore, raised five sloped bolt marks, fit source width/anchor and sampled rust/wear. Metal/occluded pixels excluded from observed rubber projection; hidden rear inferred. Exact1 native4908, source-before-front-rear-side and all48 closed/oriented tread/bore/floor probes pass. Builder immediately reassigned. Parent final calibration matches137px source top; clean rubber fills masked metal without streaks. All48 tread volumes positive."
     },
     {
       "slug": "tire6",
@@ -930,10 +930,12 @@
         "shisan_furniture_4_21"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/tire6",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/tire6-parent/final-v4",
+      "approval_note": "Parent rebuilt16 broad curved tread lobes/wheel, raised shallow rim floor/hub/bolt marks, matched worn bead and fitted source anchor. Source wear excludes metal/case foreground streaks using clean fill; rear inferred. Native exact1/4228, actual source-before-front-rear-side review and bore/ground/metal-mask probes pass; builder immediately reassigned. Parent final source-scale height calibration passed."
     },
     {
       "slug": "tire7",
@@ -1024,8 +1026,33 @@
         "shisan_furniture_4_13"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/special_alternator",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "steel_column",
+      "family": "shisan_furniture_4 / Steel / Column",
+      "sprites": [
+        "shisan_furniture_4_14",
+        "shisan_furniture_4_15"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/steel_column",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "stack_tire1",
+      "family": "shisan_furniture_4 / Stack / Tire1",
+      "sprites": [
+        "shisan_furniture_4_16"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/stack_tire1",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1045,11 +1072,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Gun-shop families committed; their builders already on toolbox and generator. Parent finishing Tire5, then individual tire family queue.",
-    "asset_commit": "b8faaf24e31199a95d1835ea5224ec8df36cd55d",
-    "last_approved_asset_commit": "b8faaf24e31199a95d1835ea5224ec8df36cd55d",
-    "visual_evidence": ".runtime/model-quality/raccoon-gun-shop-signs-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-gun-shop-signs-v1-build.log"
+    "status": "Tire5 committed after final source-scale/native review; parent finishing Tire7 contact and preparing already-approved Tire6 integration.",
+    "asset_commit": "cdc6b44c99b22bc8130b7c918942d7da90faaf23",
+    "last_approved_asset_commit": "cdc6b44c99b22bc8130b7c918942d7da90faaf23",
+    "visual_evidence": ".runtime/model-quality/raccoon-tire5-pack-review-v3",
+    "native_log": ".runtime/model-quality/raccoon-tire5-v3-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
