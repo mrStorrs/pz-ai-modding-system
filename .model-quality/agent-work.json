@@ -3630,12 +3630,12 @@
         "shisan_bar_117"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/industrial_searchlight",
       "parent_findings": [
         "Parent final angular header/topmetal/bands preserve round tubes/stand. Fresh native1/3824, actual allviews/fixed source and source-cache-localUV/66positiveclosed parts pass;58actual overlap witnesses connect all66parts to ground, true openings/threefeet/supporttriangle. No remaining static finding; original bakedshadow/antialias/thin support contour differences explicit."
       ],
-      "approved_commit": null,
+      "approved_commit": "fdc115f5b9228117a8759fd0c2f411cf98696818",
       "refinement_owner": "/root/wardrobe4",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3857,7 +3857,7 @@
         "shisan_metalfence_2"
       ],
       "agent": "/root/vending_machine",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wire_mesh_restricted2",
       "parent_findings": [],
       "approved_commit": null,
@@ -3871,12 +3871,12 @@
         "shisan_plant_40"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/plant3",
       "parent_findings": [
         "Parent fresh native1/3650 and exact tested exports/generator; actual front/rear/side/fixed source inspected, reran32positiveclosed/31actualsupport/openpot-source-cache-localUV probes pass."
       ],
-      "approved_commit": null,
+      "approved_commit": "fdc115f5b9228117a8759fd0c2f411cf98696818",
       "refinement_owner": "/root/wardrobe3",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3925,6 +3925,18 @@
       "agent": "/root/wardrobe3",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/plant7",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "plant8",
+      "family": "shisan_plant / Eecorate / Plant8",
+      "sprites": [
+        "shisan_plant_45"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/plant8",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -3991,8 +4003,9 @@
     },
     {
       "family": "industrial_searchlight",
-      "status": "Parent finishing / approved awaiting integration",
-      "artifacts": ".runtime/model-quality/industrial-searchlight-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/industrial-searchlight-parent",
+      "approved_commit": "fdc115f5b9228117a8759fd0c2f411cf98696818"
     },
     {
       "family": "metal_low_rack",
@@ -4014,16 +4027,22 @@
     },
     {
       "family": "plant3",
-      "status": "Parent finishing / approved awaiting integration",
-      "artifacts": ".runtime/model-quality/plant3-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/plant3-parent",
+      "approved_commit": "fdc115f5b9228117a8759fd0c2f411cf98696818"
+    },
+    {
+      "family": "wire_mesh_restricted2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wire-mesh-restricted2-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve refined vending cabinet and stocked kitchen rack committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "69439d651409f6cbd335b6864254d487b24c6006",
-    "last_approved_asset_commit": "69439d651409f6cbd335b6864254d487b24c6006",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-vending-and-stocked-kitchen-rack-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-vending-and-stocked-kitchen-rack-v1-build.log"
+    "status": "Approve supported strap-leaf plant and angular work-light tower committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "fdc115f5b9228117a8759fd0c2f411cf98696818",
+    "last_approved_asset_commit": "fdc115f5b9228117a8759fd0c2f411cf98696818",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-strap-leaf-plant-and-work-light-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-strap-leaf-plant-and-work-light-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

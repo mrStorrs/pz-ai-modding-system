@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "69439d651409f6cbd335b6864254d487b24c6006",
+      "review_commit": "fdc115f5b9228117a8759fd0c2f411cf98696818",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10368,8 +10368,14 @@
           "sprites": [
             "shisan_bar_117"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/plant3-parent/first-v1",
+            ".runtime/model-quality/industrial-searchlight-parent/angular-v3",
+            ".runtime/model-quality/raccoon-refined-strap-leaf-plant-and-work-light-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-strap-leaf-plant-and-work-light-geometry-delta.json"
+          ],
+          "review_commit": "fdc115f5b9228117a8759fd0c2f411cf98696818"
         },
         "ed504f43c0e4": {
           "label": "shisan_bar / Juke / Box",
@@ -14690,8 +14696,14 @@
           "sprites": [
             "shisan_plant_40"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/plant3-parent/first-v1",
+            ".runtime/model-quality/industrial-searchlight-parent/angular-v3",
+            ".runtime/model-quality/raccoon-refined-strap-leaf-plant-and-work-light-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-strap-leaf-plant-and-work-light-geometry-delta.json"
+          ],
+          "review_commit": "fdc115f5b9228117a8759fd0c2f411cf98696818"
         },
         "d5971cf62e57": {
           "label": "shisan_plant / Eecorate / Plant4",

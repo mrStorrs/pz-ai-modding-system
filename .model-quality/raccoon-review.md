@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **286/568 families and 897/1,621 variants reviewed.**
+2026-11-17. **288/568 families and 899/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-282 families and 724 variants are not yet completed. In-game checks remain pending.
+280 families and 722 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,409,868 triangles, maximum 4,986, 21 atlas pages, 178,954,240 RGBA
+budget: 1,417,062 triangles, maximum 4,986, 21 atlas pages, 178,954,240 RGBA
 bytes with four mip levels (170.66 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3237,3 +3237,17 @@ Rollback `.runtime/model-quality/raccoon-refined-vending-and-stocked-kitchen-rac
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-vending-and-stocked-kitchen-rack integration: `69439d651409f6cbd335b6864254d487b24c6006`.
+
+
+Two source-refined families/two original sprites independently parent reviewed. Plant3: glossy strap leaves and tall ribbed beige open cylindrical pot/dark soil,15 finite folded tapered blades and15 actual supported petioles, pale highlights correctly preserved rather than invented flowers. Parent fresh native1/3650/exacttested OBJ/MTL/PNG/currentgenerator identity, actualfront-rear-side/fixedfocus inspected; parent reran32positiveclosedparts/no duplicate/floor0/localUV/source-coldwarm/opaque and31 actual leaf-petiole/soil/pot-floor volume joints plus real pot mouth/soil-floor rays. Own physical-footprint paint recovery, measured589claypixels gain1.25 mean93.37→116.66 vsoriginal117.63/zero clipping/normals intact/noemission. Fixed boundswithin1pixel; baked source castshadow/foliage antialias limits rawalphaIoU.6656. Work-light tower: two separate finite frosted columns/open longitudinal gaps with jointed yellowtripod/redcollars/cable/realstand openings. Parent personally replaced overlyround topcap/header/threebands with finite angular source-fit housing, nestedtopmetal avoids4coincident edges, adjusted lowerhousing reach to keeptrue tube-overlap; round tube/legcrosssections and stand unchanged. Freshnative1/3824, actualallviews/fixedsource inspected; improvedsourceIoU .81462→.82088. Parent actual audit66positiveclosedparts/no duplicate/floor0/sourcecachelocalUV;58 actual strict interior-joint witnesses linkALL66parts to onegroundedgraph,3feet/loadwithinsupporttriangle and3real opening rays pass. Namedheaderjoint witnesses remeasured onactualnewgeometry, preservingstrictintersection tests. Source thinstructure/antialias/bakedshadow/unknown rear and tiny crosssection details explicit; no runtime lighting change or measuredgame performance claim. Builders immediately assignednewdifferentfamilies; Cammyremainsparentfinalqueue/unapproved/uncredited.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,417,062
+triangles, max 4,986, 21 pages and 170.66 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-strap-leaf-plant-and-work-light-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against 69439d651409f6cbd335b6864254d487b24c6006. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-strap-leaf-plant-and-work-light-before-20261117-154702/` contains 1,674 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-strap-leaf-plant-and-work-light integration: `fdc115f5b9228117a8759fd0c2f411cf98696818`.
