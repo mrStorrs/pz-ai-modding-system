@@ -14,16 +14,16 @@ assert data["finishing_owner"] == "parent" and data["fixes_returned_to_agents"] 
 lines = [
     "# Model agent work tracker",
     "",
-    "User-authorized workflow: at most nine initial-build agents plus the parent (ten active threads total).",
-    "The parent owns every finishing change, correction, final source/assembly review, validation, integration and commit.",
-    "Drafts are never sent back to agents for fixes. Agents may receive a different new family after handoff.",
+    "User-authorized workflow: at most nine builders/refiners plus the parent (ten active threads total).",
+    "Builders iteratively refine to the reference before handoff. The parent owns final independent review, final fixes, integration and commit.",
+    "Builder refinement follows [the current contract](.model-quality/BUILDER_CONTRACT.md). Final-review fixes stay with the parent.",
     "",
     "A draft is not a completed model. Only parent-approved commits enter [the completion ledger](MODEL_QUALITY_PROGRESS.md).",
     "Continuous workflow: after reviewing and finishing a handoff, immediately assign a different family to that released builder. Checkpoints do not stop the work.",
     "",
     "## Rolling family assignments: Raccoon City",
     "",
-    "| Initial builder | Family | Variants | Status | Artifacts | Parent approval |",
+    "| Builder / refiner | Family | Variants | Status | Artifacts | Parent approval |",
     "|---|---|---:|---|---|---|",
 ]
 seen = set()
@@ -45,6 +45,7 @@ lines += [
     "",
     "## Gate before immediate reassignment",
     "",
+    "- Builders must iterate actual-export/source comparisons and resolve visible mismatches before handoff.",
     "- Compare all supplied art variants and assembled source/before/exported front, rear and side views.",
     "- Fix source fidelity, geometry, UVs, winding, floor/grid alignment, overlapping faces and budgets inline.",
     "- Run family-only native loading and relevant offline probes; record remaining in-game checks separately.",

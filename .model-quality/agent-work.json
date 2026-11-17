@@ -1781,10 +1781,12 @@
         "shisan_furniture_5_35"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Draft ready / parent review",
+      "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_cammy_white",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe4",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
     {
       "slug": "bar_kitagawa",
@@ -1977,10 +1979,10 @@
         "shisan_furniture_5_57"
       ],
       "agent": "/root/vending_machine",
-      "status": "Parent finishing / anatomy and likeness",
+      "status": "Approved / parent finishing complete; integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/sculpture_knight2",
       "parent_findings": [
-        "Parent replaced invented shield with observed puffed sleeves, joined horse body/neck/head, corrected pale surface and per-facing plinth, added facial relief. Native fifth-v5 passes but anatomical silhouette/joint transitions need further parent work before approval; not credited complete."
+        "Parent removed invented shield for source puffed sleeves, rebuilt continuous horse anatomy, joined main figure into one closed connected1950-triangle body, corrected pale stone/fine source wear and per-facing plinth finish, calibrated figure against both original silhouettes while preserving round plinth. Exact native2/9876, actual all views, source geometry hash guard, closed positive body/floor/circular base/no duplicate/source probes pass; face/garment carving remains simplified."
       ],
       "approved_commit": null
     },
@@ -1992,10 +1994,12 @@
         "shisan_furniture_5_59"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Draft ready / parent review",
+      "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/sculpture_people1",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "refinement_owner": "/root/indoor_bin",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
     {
       "slug": "sculpture_people2",
@@ -2005,10 +2009,12 @@
         "shisan_furniture_5_61"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Draft ready / parent review",
+      "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/sculpture_people2",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe5",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
     {
       "slug": "wooden_tool_table",
@@ -2208,10 +2214,12 @@
         "shisan_otherfurniture_69"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Draft ready / parent review",
+      "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/piano_black",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "refinement_owner": "/root/metal_ladder",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
     {
       "slug": "piano_chair1",
@@ -2250,10 +2258,12 @@
         "shisan_otherfurniture_39"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Draft ready / parent review",
+      "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/medical_shelves2",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe1",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
     {
       "slug": "luxury_couch1",
@@ -2265,10 +2275,12 @@
         "shisan_livingroom_19"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Building / initial draft",
+      "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_couch1",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "refinement_owner": "/root/luxury_bed",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
     {
       "slug": "oxygen_tube",
@@ -2278,10 +2290,12 @@
         "shisan_otherfurniture_31"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Building / initial draft",
+      "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/oxygen_tube",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe3",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
     {
       "slug": "tool_box",
@@ -2291,10 +2305,27 @@
         "shisan_otherfurniture_87"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building / initial draft",
+      "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/tool_box",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "refinement_owner": "/root/frozen_display",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "medical_shelves3",
+      "family": "shisan_otherfurniture / Medical / Shelves3",
+      "sprites": [
+        "shisan_otherfurniture_28",
+        "shisan_otherfurniture_29"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/medical_shelves3",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/vending_machine",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     }
   ],
   "parent_queue": [
@@ -2318,6 +2349,9 @@
     "visual_evidence": ".runtime/model-quality/raccoon-luxury-floor-lamp1-pack-review-v1",
     "native_log": ".runtime/model-quality/raccoon-luxury-floor-lamp1-v1-build.log"
   },
-  "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
-  "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
+  "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
+  "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",
+  "builder_responsibility": "Build and iteratively refine against original references before final handoff",
+  "handoff_contract": ".model-quality/BUILDER_CONTRACT.md",
+  "workflow_updated_by": "CJ: agents refine until matched; retain threads, 2026-11-17"
 }

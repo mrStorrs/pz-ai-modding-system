@@ -1,15 +1,15 @@
 # Model agent work tracker
 
-User-authorized workflow: at most nine initial-build agents plus the parent (ten active threads total).
-The parent owns every finishing change, correction, final source/assembly review, validation, integration and commit.
-Drafts are never sent back to agents for fixes. Agents may receive a different new family after handoff.
+User-authorized workflow: at most nine builders/refiners plus the parent (ten active threads total).
+Builders iteratively refine to the reference before handoff. The parent owns final independent review, final fixes, integration and commit.
+Builder refinement follows [the current contract](.model-quality/BUILDER_CONTRACT.md). Final-review fixes stay with the parent.
 
 A draft is not a completed model. Only parent-approved commits enter [the completion ledger](MODEL_QUALITY_PROGRESS.md).
 Continuous workflow: after reviewing and finishing a handoff, immediately assign a different family to that released builder. Checkpoints do not stop the work.
 
 ## Rolling family assignments: Raccoon City
 
-| Initial builder | Family | Variants | Status | Artifacts | Parent approval |
+| Builder / refiner | Family | Variants | Status | Artifacts | Parent approval |
 |---|---|---:|---|---|---|
 | /root/frozen_display | shisan_furniture_1 / FrozenTheme / Freezer | 6 | Approved / committed | [frozen_display](.runtime/model-quality/agent-batch-01/frozen_display/REPORT.md) | 1f7bedf8cf34f3b8786ca2894040492c0efb5cff |
 | /root/vending_machine | shisan_furniture_1 / Vending / Machine | 2 | Approved / committed | [vending_machine](.runtime/model-quality/agent-batch-01/vending_machine/REPORT.md) | 1f7bedf8cf34f3b8786ca2894040492c0efb5cff |
@@ -122,7 +122,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/indoor_bin | shisan_furniture_5 / BlackKick / Drum | 2 | Approved / committed | [black_kick_drum](.runtime/model-quality/agent-rolling/black_kick_drum/REPORT.md) | 601ee226037474f2f4d3236634d6bef86a6dcad9 |
 | /root/vending_machine | shisan_furniture_5 / BlackRide / Cymbal | 2 | Approved / committed | [black_ride_cymbal](.runtime/model-quality/agent-rolling/black_ride_cymbal/REPORT.md) | 0ff62717c10215b7b2d4e0cf6e533b1452cc135a |
 | /root/wardrobe5 | shisan_furniture_5 / BlackSnare / Drum | 2 | Approved / committed | [black_snare_drum](.runtime/model-quality/agent-rolling/black_snare_drum/REPORT.md) | 68a91d909511a3e15d03ba43bacb3e3d0cf21d42 |
-| /root/wardrobe4 | shisan_furniture_5 / Bar / Cammy White | 4 | Draft ready / parent review | [bar_cammy_white](.runtime/model-quality/agent-rolling/bar_cammy_white/REPORT.md) | Pending |
+| /root/wardrobe4 | shisan_furniture_5 / Bar / Cammy White | 4 | Refining / reference matching | [bar_cammy_white](.runtime/model-quality/agent-rolling/bar_cammy_white/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_5 / Bar / Kitagawa | 4 | Excluded / sexualized depiction of minor; no model draft | [bar_kitagawa](.runtime/model-quality/agent-rolling/bar_kitagawa/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_5 / Arcade / Machine5 | 2 | Approved / committed | [arcade_machine5](.runtime/model-quality/agent-rolling/arcade_machine5/REPORT.md) | 4671d16b0a8962e17edf3f02dc234f6205d5937d |
 | /root/luxury_bed | shisan_furniture_5 / Arcade / Machine1 | 8 | Approved / committed | [arcade_machine1](.runtime/model-quality/agent-rolling/arcade_machine1/REPORT.md) | 21fd39a2dfe7e7a8cd794c6e9987bbbd61a10001 |
@@ -134,9 +134,9 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe5 | shisan_furniture_5 / Industrial / ConcreteCasing | 1 | Approved / committed | [industrial_concrete_casing](.runtime/model-quality/agent-rolling/industrial_concrete_casing/REPORT.md) | 1a149530393f19255059f11a76e26c6a3c7c9591 |
 | /root/wardrobe5 | shisan_furniture_5 / Industrial / WoodCore | 1 | Approved / committed | [industrial_wood_core](.runtime/model-quality/agent-rolling/industrial_wood_core/REPORT.md) | 878afff8cc0c796ed1f211fe1c86f6bb8d0a9a52 |
 | /root/frozen_display | shisan_furniture_5 / Industrial / Casing | 4 | Approved / committed | [industrial_casing](.runtime/model-quality/agent-rolling/industrial_casing/REPORT.md) | cb09066fef408b5ee05374bcc7d966dad333824f |
-| /root/vending_machine | shisan_furniture_5 / Sculpture / Knight2 | 2 | Parent finishing / anatomy and likeness | [sculpture_knight2](.runtime/model-quality/agent-rolling/sculpture_knight2/REPORT.md) | Pending |
-| /root/indoor_bin | shisan_furniture_5 / Sculpture / People1 | 2 | Draft ready / parent review | [sculpture_people1](.runtime/model-quality/agent-rolling/sculpture_people1/REPORT.md) | Pending |
-| /root/wardrobe5 | shisan_furniture_5 / Sculpture / People2 | 2 | Draft ready / parent review | [sculpture_people2](.runtime/model-quality/agent-rolling/sculpture_people2/REPORT.md) | Pending |
+| /root/vending_machine | shisan_furniture_5 / Sculpture / Knight2 | 2 | Approved / parent finishing complete; integration pending | [sculpture_knight2](.runtime/model-quality/agent-rolling/sculpture_knight2/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_5 / Sculpture / People1 | 2 | Refining / reference matching | [sculpture_people1](.runtime/model-quality/agent-rolling/sculpture_people1/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_furniture_5 / Sculpture / People2 | 2 | Refining / reference matching | [sculpture_people2](.runtime/model-quality/agent-rolling/sculpture_people2/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_3 / Wooden / Tool table | 4 | Approved / committed | [wooden_tool_table](.runtime/model-quality/agent-rolling/wooden_tool_table/REPORT.md) | aa2932f17b0b9b4af0aa1bb02c1b7d46b7c8a0f5 |
 | /root/wardrobe3 | shisan_bar / Bar / Table1 | 4 | Approved / committed | [bar_table1](.runtime/model-quality/agent-rolling/bar_table1/REPORT.md) | 5b6df80a0c651f05ed498b3e33ca1599f9ac85e1 |
 | /root/wardrobe1 | shisan_bar / Bar / Table2 | 4 | Approved / committed | [bar_table2](.runtime/model-quality/agent-rolling/bar_table2/REPORT.md) | 6e5cb1cc8eb461d2a3c4a968b36bb0e9d6dc5140 |
@@ -148,17 +148,17 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe3 | shisan_livingroom / Luxury / Desk Lamp Holder | 2 | Approved / committed | [luxury_desk_lamp_holder](.runtime/model-quality/agent-rolling/luxury_desk_lamp_holder/REPORT.md) | ec8f320c49209210cd2c9b20bc7b964640d8c88b |
 | /root/frozen_display | shisan_livingroom / Luxury / Table Lamp1 | 2 | Approved / committed | [luxury_table_lamp1](.runtime/model-quality/agent-rolling/luxury_table_lamp1/REPORT.md) | ba270f543c6234cdf14b55549239ad12ed6f8db1 |
 | /root/wardrobe1 | shisan_livingroom / Luxury / Tea Table1 | 3 | Approved / committed | [luxury_tea_table1](.runtime/model-quality/agent-rolling/luxury_tea_table1/REPORT.md) | 08bdbcd6d6fbefe86303c300861e990807489af8 |
-| /root/metal_ladder | shisan_otherfurniture / Piano / Black | 12 | Draft ready / parent review | [piano_black](.runtime/model-quality/agent-rolling/piano_black/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_otherfurniture / Piano / Black | 12 | Refining / reference matching | [piano_black](.runtime/model-quality/agent-rolling/piano_black/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_otherfurniture / Piano / Chair1 | 2 | Approved / committed | [piano_chair1](.runtime/model-quality/agent-rolling/piano_chair1/REPORT.md) | 8d13623558be9d4ec076db948ac4cf68c356b7bf |
 | /root/frozen_display | shisan_otherfurniture / Luxury / Floor Lamp1 | 1 | Approved / committed | [luxury_floor_lamp1](.runtime/model-quality/agent-rolling/luxury_floor_lamp1/REPORT.md) | dfa72e2dadf565fa554253b24f5517188c15c576 |
-| /root/wardrobe1 | shisan_otherfurniture / Medical / Shelves2 | 2 | Draft ready / parent review | [medical_shelves2](.runtime/model-quality/agent-rolling/medical_shelves2/REPORT.md) | Pending |
-| /root/luxury_bed | shisan_livingroom / Luxury / Couch1 | 4 | Building / initial draft | [luxury_couch1](.runtime/model-quality/agent-rolling/luxury_couch1/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_otherfurniture / Oxygen / Tube | 2 | Building / initial draft | [oxygen_tube](.runtime/model-quality/agent-rolling/oxygen_tube/REPORT.md) | Pending |
-| /root/frozen_display | shisan_otherfurniture / Tool / Box | 2 | Building / initial draft | [tool_box](.runtime/model-quality/agent-rolling/tool_box/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_otherfurniture / Medical / Shelves2 | 2 | Refining / reference matching | [medical_shelves2](.runtime/model-quality/agent-rolling/medical_shelves2/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_livingroom / Luxury / Couch1 | 4 | Refining / reference matching | [luxury_couch1](.runtime/model-quality/agent-rolling/luxury_couch1/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_otherfurniture / Oxygen / Tube | 2 | Refining / reference matching | [oxygen_tube](.runtime/model-quality/agent-rolling/oxygen_tube/REPORT.md) | Pending |
+| /root/frozen_display | shisan_otherfurniture / Tool / Box | 2 | Refining / reference matching | [tool_box](.runtime/model-quality/agent-rolling/tool_box/REPORT.md) | Pending |
+| /root/vending_machine | shisan_otherfurniture / Medical / Shelves3 | 2 | Refining / reference matching | [medical_shelves3](.runtime/model-quality/agent-rolling/medical_shelves3/REPORT.md) | Pending |
 
 ## Pending parent findings
 
-- **sculpture_knight2**: Parent replaced invented shield with observed puffed sleeves, joined horse body/neck/head, corrected pale surface and per-facing plinth, added facial relief. Native fifth-v5 passes but anatomical silhouette/joint transitions need further parent work before approval; not credited complete.
 
 ## Parent finishing queue
 
@@ -167,6 +167,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 
 ## Gate before immediate reassignment
 
+- Builders must iterate actual-export/source comparisons and resolve visible mismatches before handoff.
 - Compare all supplied art variants and assembled source/before/exported front, rear and side views.
 - Fix source fidelity, geometry, UVs, winding, floor/grid alignment, overlapping faces and budgets inline.
 - Run family-only native loading and relevant offline probes; record remaining in-game checks separately.

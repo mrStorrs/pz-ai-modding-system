@@ -1,0 +1,21 @@
+# Builder refinement contract
+
+Updated by CJ's instruction on 2026-11-17: keep nine builders plus the parent. Builders now build AND refine each assigned family against the original reference before final handoff. This supersedes earlier initial-draft-only instructions in task files and conversation history.
+
+## Ownership and rolling delivery
+
+- Each builder owns only its assigned scratch directory. You are not alone; preserve other edits. Read your TASK.md for exact sprites and responsibility.
+- Iterate on your own family through modeling, actual export, visual comparison and correction. The parent remains the final reviewer, final fixer, integrator and committer. No production/worktree/live/save/config/Git changes, desktop/game launch, or subagents.
+- Keep all nine builder lanes available. Each family moves independently; no full-batch waits. Following final parent approval, that builder immediately receives a different family, independently of pack integration.
+- Drafts and self-refined candidates are not counted complete. Only parent-reviewed, verified local commits enter the completion ledger. No final-review fixes are delegated back to builders; the parent owns that last pass.
+
+## Refinement loop
+
+1. Inspect every original source facing/content variant and complete metadata. Make a checklist of visible silhouette, dimensions, pose, supports/openings, contents, colors and defining details. Names can be misleading.
+2. Build real finite reference-shaped geometry and original sampled finishes. Preserve known opposite-side details and actual content variants. Do not replace observable shapes with generic blocks, mannequins or a photo on a depth box.
+3. Export the actual OBJ/MTL/PNG/bindings. Compare every facing and full multi-cell assembly with original art and installed-before models, including front, rear and side views. Use fixed-scale source-projection overlays to verify anchors and proportions; independently fitted thumbnails can hide errors.
+4. Inspect your rendered images yourself, identify the largest visible differences, then correct them and regenerate. Repeat until no obvious fixable reference mismatch remains in shape, pose, color, placement, contents or finish. Do not hand off a first draft with a list of anatomy, fit, UV or material fixes for the parent. Prioritize source-visible improvements over polishing unobservable details.
+5. Validate the final serialized exports: exact sprites and properties, native loader, local material UV bounds before atlas packing, finite outward faces/normals, real openings, closed volumes where appropriate, no duplicate surfaces, grounded supports, exclusive grid ownership, cold/warm consistency and unchanged source images. Keep <=5000 triangles per sprite and modest source-resolution textures.
+6. Hand over a self-refined candidate with source/actual-export comparisons, fixed-scale overlays, a short record of discrepancies corrected, counts and checks, and remaining evidence-based limitations. Distinguish inferred hidden details and genuinely unresolved source ambiguity from fixable unfinished work. If matching is blocked, report what you attempted and the concrete constraint; do not claim a match or bypass a check.
+
+The parent independently verifies the result and personally applies remaining final touches. Static/native validity does not establish measured game performance or in-game behavior.
