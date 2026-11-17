@@ -108,7 +108,9 @@ inspection rather than an assumed index-to-rotation rule.
 - Treat coverage and visual quality as separate gates. Before shipping a family,
   compare its source art, previous model and rebuilt whole assembly from front,
   rear and side. Preserve color/content variants even when gameplay labels are
-  identical. Never call a coarse depth proxy a finished model because it loads
+  identical. Use other source facings to recover observed side finishes before
+  treating an opposite surface as hidden or painting it plain.
+  Never call a coarse depth proxy a finished model because it loads
   or has no empty-view flags. Use the original three Grapeseed storage models as
   the local baseline for solid surfaces and individually built details.
 - Inspect rendered previews, including rear and side views for volumetric

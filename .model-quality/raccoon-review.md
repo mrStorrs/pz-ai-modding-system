@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **180/568 families and 587/1,621 variants reviewed.**
+2026-11-17. **181/568 families and 591/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-388 families and 1,034 variants are not yet completed. In-game checks remain pending.
+387 families and 1,030 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 945,953 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 947,401 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
-These are static counts, not measured frame times. All 289 offline regressions and
+These are static counts, not measured frame times. All 290 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2649,3 +2649,17 @@ Rollback `.runtime/model-quality/raccoon-industrial-casing-before-20261117-07085
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved industrial-casing integration: `cb09066fef408b5ee05374bcc7d966dad333824f`.
+
+
+One ArcadeMachine3 family/four sprites passed parent finishing; builder immediately moved to Bar Table1. Original SILENT SCOPE X graphics remain on the actual concave cabinet and separate rifle pedestal. Parent refined chamfered pedestal/connected red rails, scoped controller casting with physical lens/muzzle, attached support rails and thin warning-edge paint instead of raised checkerboard strips. Both original facings now supply the observed opposite-side cabinet and pedestal illustrations; genuinely unseen rear remains plain. Unused art margins cropped with stable UV remapping and source pixels intact. Exact native4/1784, both actual-export whole front/rear/side views, closed concave cabinet volume1.382125, floorZ0/zero duplicates, partition area error<1e-7 and cold/warm cache/source integrity pass. Regression protects cached crop UVs/both livery sources. Modeling skill updated to recover known sides from other facings, validated. Full native1617/947401 and290 regressions pass;1613 outside-target vertex/normal streams and source metadata unchanged. Four excluded variants unchanged. Fine receiver/cast hardware and unseen rear inferred; runtime assembly/placement/pickup/camera and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 947,401
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 290 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-arcade-machine3-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against cb09066. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-arcade-machine3-before-20261117-071621/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved arcade-machine3 integration: `d883fa13fd60b693136b4138e6bded32897406d4`.

@@ -1847,9 +1847,11 @@
         "shisan_furniture_5_91"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Draft ready / parent review",
+      "status": "Approved / awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine2",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent added both observed livery sides with correct monitor occlusion ray, aligned arch/wall interfaces and20-side rounded outline, added sloping seat back/yoke grips/chassis fittings and source-resolution badge. Native4/2192, all actual views, footwell ray .71m to actual inner back, floor0/zero dup/area/cache/source integrity passed."
+      ],
       "approved_commit": null
     },
     {
@@ -1862,10 +1864,12 @@
         "shisan_furniture_5_95"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Draft ready / parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine3",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent chamfered pedestal deck/red rails, refined scoped rifle casting/muzzle/lens, replaced raised checkerboard with thin warning-edge marks and connected guard supports, cropped unused source graphic margins preserving cold/warm builds. Native4/1784, all actual views, closed concave cabinet volume, floor0/zero dup/partition area/cache/source integrity pass."
+      ],
+      "approved_commit": "d883fa13fd60b693136b4138e6bded32897406d4"
     },
     {
       "slug": "arcade_machine4",
@@ -1982,7 +1986,7 @@
         "shisan_furniture_5_59"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Building initial draft",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/sculpture_people1",
       "parent_findings": [],
       "approved_commit": null
@@ -1995,7 +1999,7 @@
         "shisan_furniture_5_61"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Building initial draft",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/sculpture_people2",
       "parent_findings": [],
       "approved_commit": null
@@ -2010,8 +2014,38 @@
         "shisan_furniture_3_47"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building initial draft",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wooden_tool_table",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "bar_table1",
+      "family": "shisan_bar / Bar / Table1",
+      "sprites": [
+        "shisan_bar_96",
+        "shisan_bar_97",
+        "shisan_bar_98",
+        "shisan_bar_99"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Draft ready / parent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_table1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "bar_table2",
+      "family": "shisan_bar / Bar / Table2",
+      "sprites": [
+        "shisan_bar_100",
+        "shisan_bar_101",
+        "shisan_bar_102",
+        "shisan_bar_103"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_table2",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -2031,11 +2065,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve hollow concrete pipe stack with original curved weathering committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "cb09066fef408b5ee05374bcc7d966dad333824f",
-    "last_approved_asset_commit": "cb09066fef408b5ee05374bcc7d966dad333824f",
-    "visual_evidence": ".runtime/model-quality/raccoon-industrial-casing-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-industrial-casing-v1-build.log"
+    "status": "Approve Silent Scope arcade with both illustrated sides and refined rifle pedestal committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "d883fa13fd60b693136b4138e6bded32897406d4",
+    "last_approved_asset_commit": "d883fa13fd60b693136b4138e6bded32897406d4",
+    "visual_evidence": ".runtime/model-quality/raccoon-arcade-machine3-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-arcade-machine3-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
