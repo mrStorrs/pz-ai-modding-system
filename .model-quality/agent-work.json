@@ -1265,10 +1265,12 @@
         "shisan_furniture_4_63"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/lizard_tank",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent replaced coarse branch rods with curved closed driftwood, corrected rock/wood finishes and glass enclosure, supported all four feet, seated latch flush and aligned vent height to source. Native two models/9372 triangles; source bounds, containment and zero duplicate probes pass. All actual-export front/rear/side and alpha-aware views personally inspected."
+      ],
+      "approved_commit": "1ea42b7b37e89ea37b4282efbb7e547249f5613b"
     },
     {
       "slug": "luxury_fish_tank4",
@@ -1346,7 +1348,7 @@
         "shisan_furniture_4_87"
       ],
       "agent": "/root/vending_machine",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/morgue_white_cloth",
       "parent_findings": [],
       "approved_commit": null
@@ -1491,7 +1493,7 @@
         "shisan_furniture_4_127"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/knight_sculpture",
       "parent_findings": [],
       "approved_commit": null
@@ -1545,8 +1547,23 @@
         "shisan_furniture_5_11"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wood_bookshelf3",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "wood_bookshelf5",
+      "family": "shisan_furniture_5 / Woodiness / Bookshelf5",
+      "sprites": [
+        "shisan_furniture_5_12",
+        "shisan_furniture_5_13",
+        "shisan_furniture_5_14",
+        "shisan_furniture_5_15"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/wood_bookshelf5",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1566,11 +1583,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve bow-front aquarium with irregular source-finished coral reef committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "556ce6abfd574542e2d30f1b632ff21dea115759",
-    "last_approved_asset_commit": "556ce6abfd574542e2d30f1b632ff21dea115759",
-    "visual_evidence": ".runtime/model-quality/raccoon-luxury-tank2-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-luxury-tank2-v1-build.log"
+    "status": "Approve lizard vivarium with supported curved perch and source-aligned hardware committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "1ea42b7b37e89ea37b4282efbb7e547249f5613b",
+    "last_approved_asset_commit": "1ea42b7b37e89ea37b4282efbb7e547249f5613b",
+    "visual_evidence": ".runtime/model-quality/raccoon-lizard-tank-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-lizard-tank-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

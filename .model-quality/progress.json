@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "556ce6abfd574542e2d30f1b632ff21dea115759",
+      "review_commit": "1ea42b7b37e89ea37b4282efbb7e547249f5613b",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11915,8 +11915,14 @@
             "shisan_furniture_4_62",
             "shisan_furniture_4_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/lizard-tank-parent/fifth-v5",
+            ".runtime/model-quality/lizard-tank-parent/probes.json",
+            ".runtime/model-quality/raccoon-lizard-tank-pack-review-v1",
+            ".runtime/model-quality/raccoon-lizard-tank-geometry-delta.json"
+          ],
+          "review_commit": "1ea42b7b37e89ea37b4282efbb7e547249f5613b"
         },
         "904ce57e9a3e": {
           "label": "shisan_furniture_4 / Luxury / Fish Tank1",
