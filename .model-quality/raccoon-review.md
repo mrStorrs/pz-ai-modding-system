@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **144/568 families and 483/1,621 variants reviewed.**
+2026-11-17. **145/568 families and 485/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-424 families and 1,138 variants are unreviewed. In-game checks remain pending.
+423 families and 1,136 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 761,909 triangles, maximum 4,912, seventeen atlas pages, 122,552,320 RGBA
+budget: 766,213 triangles, maximum 4,912, seventeen atlas pages, 122,552,320 RGBA
 bytes with four mip levels (116.88 MiB).
-These are static counts, not measured frame times. All 248 offline regressions and
+These are static counts, not measured frame times. All 250 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2104,3 +2104,18 @@ Rollback `.runtime/model-quality/raccoon-morgue-bag-before-20261117-003335/` con
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved morgue-bag integration: `a2f3407dc056148424fd5fcd0a84d38af44d8212`.
+
+
+One Fish Tank4 family/two facings depicts a dry reptile terrarium, not an aquarium. After individual parent approval its builder immediately moved to Fishing Rod. Parent added curved tapered knotted driftwood, fuller lizard body/head, a finite crest and curled tail near the sand. Four feet now contact actual perch surfaces at about2mm center clearance rather than floating. Parent rectified the full source hood, replaced the wall crop containing a foreground rock, mapped source stone continuously instead of repeating per facet, and fitted both source silhouettes/anchors. Sand, varied rocks, shallow dish, glass and original tabletop flags remain. Exact native2/4704 and all actual-export front/rear/side, including alpha-aware glass, passed independently and after integration. All contents stay inside the glass/hood, localbaseZ0 and alpha34 verified; two regressions protect containment and actual foot support. Reptile anatomy, wood knots, concealed finish and glass tint remain approximate. No invented water/fish or runtime behavior.
+
+Full native loading passes 1,621 bindings, zero unresolved, 766,213
+triangles, max 4,912, seventeen pages and 116.88 MiB four-mip RGBA.
+All 250 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-luxury-tank4-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against a2f3407. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-luxury-tank4-before-20261117-004724/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved luxury-tank4 integration: `6d8b4a87531e20694694ae61871ad17a7d073d07`.

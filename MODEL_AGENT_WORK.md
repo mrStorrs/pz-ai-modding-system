@@ -91,7 +91,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luxury_bed | shisan_furniture_4 / Luxury / Fish Tank1 | 4 | Draft ready / awaiting parent review | [luxury_fish_tank1](.runtime/model-quality/agent-rolling/luxury_fish_tank1/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_furniture_4 / Fish / Tank2 | 2 | Draft ready / awaiting parent review | [luxury_fish_tank2](.runtime/model-quality/agent-rolling/luxury_fish_tank2/REPORT.md) | Pending |
 | /root/metal_ladder | shisan_furniture_4 / Lizard / tank | 2 | Draft ready / awaiting parent review | [lizard_tank](.runtime/model-quality/agent-rolling/lizard_tank/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_furniture_4 / Fish / Tank4 | 2 | Draft ready / awaiting parent review | [luxury_fish_tank4](.runtime/model-quality/agent-rolling/luxury_fish_tank4/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_furniture_4 / Fish / Tank4 | 2 | Approved / committed | [luxury_fish_tank4](.runtime/model-quality/agent-rolling/luxury_fish_tank4/REPORT.md) | 6d8b4a87531e20694694ae61871ad17a7d073d07 |
 | /root/wardrobe4 | shisan_furniture_4 / Video / Shelves1 | 8 | Approved / committed | [video_shelves1](.runtime/model-quality/agent-rolling/video_shelves1/REPORT.md) | b0fd37f3eb32e78cc31cc2bb04a5d52ff930270c |
 | /root/wardrobe5 | shisan_furniture_4 / Specially / Tire10 | 2 | Approved / committed | [special_tire10](.runtime/model-quality/agent-rolling/special_tire10/REPORT.md) | 3673849f4d3f112256217fabd2678ca1b6b639e5 |
 | /root/frozen_display | shisan_furniture_4 / The / Ring | 2 | Approved / committed | [the_ring](.runtime/model-quality/agent-rolling/the_ring/REPORT.md) | 72b4b1f2d02e208dbf11fd3882e5a9e07c538ff7 |
@@ -100,7 +100,8 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe4 | shisan_furniture_4 / Bin / StreetBin3 | 2 | Draft ready / awaiting parent review | [street_bin3](.runtime/model-quality/agent-rolling/street_bin3/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_4 / Bin / StreetBin4 | 2 | Draft ready / awaiting parent review | [street_bin4](.runtime/model-quality/agent-rolling/street_bin4/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_4 / Bin / StreetBin5 | 2 | Draft ready / awaiting parent review | [street_bin5](.runtime/model-quality/agent-rolling/street_bin5/REPORT.md) | Pending |
-| /root/indoor_bin | shisan_furniture_4 / Fishing Guy / Chair | 4 | Building initial draft | [fishing_chair](.runtime/model-quality/agent-rolling/fishing_chair/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_4 / Fishing Guy / Chair | 4 | Draft ready / awaiting parent review | [fishing_chair](.runtime/model-quality/agent-rolling/fishing_chair/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_furniture_4 / Fishing Guy / Fishing Rod | 8 | Building initial draft | [fishing_rod](.runtime/model-quality/agent-rolling/fishing_rod/REPORT.md) | Pending |
 
 ## Pending parent findings
 

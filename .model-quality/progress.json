@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "a2f3407dc056148424fd5fcd0a84d38af44d8212",
+      "review_commit": "6d8b4a87531e20694694ae61871ad17a7d073d07",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11802,8 +11802,14 @@
             "shisan_furniture_4_64",
             "shisan_furniture_4_65"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/luxury-tank4-parent/final-v7",
+            ".runtime/model-quality/luxury-tank4-parent/probes.json",
+            ".runtime/model-quality/raccoon-luxury-tank4-pack-review-v1",
+            ".runtime/model-quality/raccoon-luxury-tank4-geometry-delta.json"
+          ],
+          "review_commit": "6d8b4a87531e20694694ae61871ad17a7d073d07"
         },
         "44b82323f515": {
           "label": "shisan_furniture_4 / Fishing Guy / Chair",

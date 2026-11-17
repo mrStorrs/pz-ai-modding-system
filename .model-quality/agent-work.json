@@ -1274,10 +1274,12 @@
         "shisan_furniture_4_65"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_fish_tank4",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent built curved tapered knotted driftwood, fuller lizard body/head and real finite crest, supported all four feet on measured actual perch surfaces and lowered curled tail toward sand. Rectified full original hood, replaced wall crop containing a foreground rock, mapped stone finish continuously and fitted source silhouettes/anchors. Exact native2/4704, both actual-export front/rear/side including alpha-aware glass passed. All contents contained, localbaseZ0, alpha34 and all four foot contact gaps about2mm verified."
+      ],
+      "approved_commit": "6d8b4a87531e20694694ae61871ad17a7d073d07"
     },
     {
       "slug": "video_shelves1",
@@ -1411,8 +1413,27 @@
         "shisan_furniture_4_101"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/fishing_chair",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "fishing_rod",
+      "family": "shisan_furniture_4 / Fishing Guy / Fishing Rod",
+      "sprites": [
+        "shisan_furniture_4_104",
+        "shisan_furniture_4_105",
+        "shisan_furniture_4_106",
+        "shisan_furniture_4_107",
+        "shisan_furniture_4_108",
+        "shisan_furniture_4_109",
+        "shisan_furniture_4_110",
+        "shisan_furniture_4_111"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/fishing_rod",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1432,11 +1453,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve wrapped morgue cart with gathered folds and source rust finish committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "a2f3407dc056148424fd5fcd0a84d38af44d8212",
-    "last_approved_asset_commit": "a2f3407dc056148424fd5fcd0a84d38af44d8212",
-    "visual_evidence": ".runtime/model-quality/raccoon-morgue-bag-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-morgue-bag-v1-build.log"
+    "status": "Approve dry terrarium with supported reptile and curved knotted driftwood committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "6d8b4a87531e20694694ae61871ad17a7d073d07",
+    "last_approved_asset_commit": "6d8b4a87531e20694694ae61871ad17a7d073d07",
+    "visual_evidence": ".runtime/model-quality/raccoon-luxury-tank4-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-luxury-tank4-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
