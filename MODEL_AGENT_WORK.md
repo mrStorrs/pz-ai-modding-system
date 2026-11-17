@@ -99,10 +99,11 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/indoor_bin | shisan_furniture_4 / Morgue bed / Wrap Corpse Bag | 4 | Approved / committed | [morgue_corpse_bag](.runtime/model-quality/agent-rolling/morgue_corpse_bag/REPORT.md) | a2f3407dc056148424fd5fcd0a84d38af44d8212 |
 | /root/wardrobe4 | shisan_furniture_4 / Bin / StreetBin3 | 2 | Draft ready / awaiting parent review | [street_bin3](.runtime/model-quality/agent-rolling/street_bin3/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_4 / Bin / StreetBin4 | 2 | Approved / committed | [street_bin4](.runtime/model-quality/agent-rolling/street_bin4/REPORT.md) | 9d500470922af789dcc443379a145f0427909263 |
-| /root/frozen_display | shisan_furniture_4 / Bin / StreetBin5 | 2 | Draft ready / awaiting parent review | [street_bin5](.runtime/model-quality/agent-rolling/street_bin5/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_4 / Bin / StreetBin5 | 2 | Approved / committed | [street_bin5](.runtime/model-quality/agent-rolling/street_bin5/REPORT.md) | a330e76be28099ee87ce37f3ba5984e6e3448aa1 |
 | /root/indoor_bin | shisan_furniture_4 / Fishing Guy / Chair | 4 | Draft ready / awaiting parent review | [fishing_chair](.runtime/model-quality/agent-rolling/fishing_chair/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_furniture_4 / Fishing Guy / Fishing Rod | 8 | Draft ready / awaiting parent review | [fishing_rod](.runtime/model-quality/agent-rolling/fishing_rod/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_4 / Fishing Guy / Shelf | 4 | Building initial draft | [fishing_shelf](.runtime/model-quality/agent-rolling/fishing_shelf/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_4 / Humanoid / Target | 2 | Building initial draft | [humanoid_target](.runtime/model-quality/agent-rolling/humanoid_target/REPORT.md) | Pending |
 
 ## Pending parent findings
 

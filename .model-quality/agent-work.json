@@ -1400,10 +1400,12 @@
         "shisan_furniture_4_97"
       ],
       "agent": "/root/frozen_display",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/street_bin5",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent lowered oversized lid rails and pyramid, fitted both source silhouettes/anchors, preserved source white stencil alpha and seated the stencil on the actual sloping body, added observed faint lower-edge wear and tightened clean-paint alpha rejection. Exact native2/1280 and both actual-export front/rear/side passed. Zero duplicates, floorZ0, closed-lid ray and source bounds verified."
+      ],
+      "approved_commit": "a330e76be28099ee87ce37f3ba5984e6e3448aa1"
     },
     {
       "slug": "fishing_chair",
@@ -1453,6 +1455,19 @@
       "artifacts": ".runtime/model-quality/agent-rolling/fishing_shelf",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "humanoid_target",
+      "family": "shisan_furniture_4 / Humanoid / Target",
+      "sprites": [
+        "shisan_furniture_4_120",
+        "shisan_furniture_4_121"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/humanoid_target",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -1470,11 +1485,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve rounded blue wheelie bin with molded lid and original paint wear committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "9d500470922af789dcc443379a145f0427909263",
-    "last_approved_asset_commit": "9d500470922af789dcc443379a145f0427909263",
-    "visual_evidence": ".runtime/model-quality/raccoon-street-bin4-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-street-bin4-v1-build.log"
+    "status": "Approve dark wheelie bin with source-sized lid and seated original stencil committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "a330e76be28099ee87ce37f3ba5984e6e3448aa1",
+    "last_approved_asset_commit": "a330e76be28099ee87ce37f3ba5984e6e3448aa1",
+    "visual_evidence": ".runtime/model-quality/raccoon-street-bin5-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-street-bin5-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

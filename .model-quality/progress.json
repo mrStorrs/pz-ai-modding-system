@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "9d500470922af789dcc443379a145f0427909263",
+      "review_commit": "a330e76be28099ee87ce37f3ba5984e6e3448aa1",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11743,8 +11743,14 @@
             "shisan_furniture_4_96",
             "shisan_furniture_4_97"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/street-bin5-parent/final-v4",
+            ".runtime/model-quality/street-bin5-parent/probes.json",
+            ".runtime/model-quality/raccoon-street-bin5-pack-review-v1",
+            ".runtime/model-quality/raccoon-street-bin5-geometry-delta.json"
+          ],
+          "review_commit": "a330e76be28099ee87ce37f3ba5984e6e3448aa1"
         },
         "7ea2d755c9c3": {
           "label": "shisan_furniture_4 / Bird / cage1",
