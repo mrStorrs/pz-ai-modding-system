@@ -1120,9 +1120,11 @@
         "shisan_furniture_4_26"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Building initial draft",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/tool_box2",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent added original lower side scuffs without repeating handle pixels, dark real handle mounts and corrected source horizontal anchors. Exact native2/1840, both actual-export front/rear/side and grounding/source-height/open handle-grip probes passed."
+      ],
       "approved_commit": null
     },
     {
@@ -1174,12 +1176,12 @@
         "shisan_furniture_4_49"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/solar_panel1",
       "parent_findings": [
         "Parent corrected E high-edge height by scaling the connected structure vertically, matched warm aluminum/stand tones, and verified both grounded open supports. Exact native2/556, all actual-export front/rear/side, source height and stand-aperture probes passed."
       ],
-      "approved_commit": null
+      "approved_commit": "d92face8293a81005eb5b84f30fc33a1a7170759"
     },
     {
       "slug": "solar_panel2",
@@ -1223,6 +1225,19 @@
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_fish_tank1",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "luxury_fish_tank2",
+      "family": "shisan_furniture_4 / Fish / Tank2",
+      "sprites": [
+        "shisan_furniture_4_60",
+        "shisan_furniture_4_61"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/luxury_fish_tank2",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -1240,11 +1255,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve five-wheel stack with broad tread and source-sized rim committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "8e47be44d85f8dbe0aac57bca0aa53f2ceaba314",
-    "last_approved_asset_commit": "8e47be44d85f8dbe0aac57bca0aa53f2ceaba314",
-    "visual_evidence": ".runtime/model-quality/raccoon-stack-tire3-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-stack-tire3-v1-build.log"
+    "status": "Approve tilted source solar panels and open supports committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "d92face8293a81005eb5b84f30fc33a1a7170759",
+    "last_approved_asset_commit": "d92face8293a81005eb5b84f30fc33a1a7170759",
+    "visual_evidence": ".runtime/model-quality/raccoon-solar-panel1-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-solar-panel1-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

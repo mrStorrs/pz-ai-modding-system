@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **131/568 families and 447/1,621 variants reviewed.**
+2026-11-16. **132/568 families and 449/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-437 families and 1,174 variants are unreviewed. In-game checks remain pending.
+436 families and 1,172 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 713,181 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 713,649 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 234 offline regressions and
+These are static counts, not measured frame times. All 235 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1802,3 +1802,30 @@ Rollback `.runtime/model-quality/raccoon-stack-tire3-before-20261116-222712/` co
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved stack-tire3 integration: `8e47be44d85f8dbe0aac57bca0aa53f2ceaba314`.
+
+
+One Solar Panel1 family/two facings integrated after individual parent approval
+and immediate reassignment to Luxury Fish Tank1. A finite framed/backed sloping
+panel retains original rectified photovoltaic cell art on a real open triangular
+stand with rear posts, front brackets, ground rails, feet and crossbrace. Parent
+corrected E high-edge height while keeping supports connected and grounded, and
+matched warmer aluminum and worn stand tones. Original properties are intact.
+Independent exact-two native556 and all source-before/actual-export front/rear/
+side reviews passed at `.runtime/model-quality/solar-panel1-parent/final-v1/`.
+Projected high edges122.58/119.03px match source122/119px; both floorZ0 and open
+stand probes passed. New regression verifies open stand apertures and actual
+solid panel backing from below. Both final shared-atlas rows were inspected.
+Fine grid softness from original oblique pixels and hidden rear hardware remain
+limitations; unseen backside construction is inferred.
+
+Full native loading passes 1,621 bindings, zero unresolved, 713,649
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 235 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-solar-panel1-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 8e47be4. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-solar-panel1-before-20261116-223047/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved solar-panel1 integration: `d92face8293a81005eb5b84f30fc33a1a7170759`.
