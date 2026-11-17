@@ -65,18 +65,21 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luxury_bed | shisan_furniture_4 / Ammo / Exhibition | 4 | Approved / committed | [ammo_exhibition](.runtime/model-quality/agent-rolling/ammo_exhibition/REPORT.md) | 0e15c7f93be7cc4ea4daa5128fe6c34d9848145d |
 | /root/metal_ladder | shisan_furniture_4 / Birdcage3 | 1 | Approved / committed | [birdcage3](.runtime/model-quality/agent-rolling/birdcage3/REPORT.md) | dd8b79549e8ee963b45ae810f7c1c1afaf3902f3 |
 | /root/frozen_display | shisan_furniture_4 / Fish Tank5 | 1 | Approved / committed | [fish_tank5](.runtime/model-quality/agent-rolling/fish_tank5/REPORT.md) | dd8b79549e8ee963b45ae810f7c1c1afaf3902f3 |
-| /root/vending_machine | shisan_furniture_3 / GunShopSign1 | 8 | Parent review / finishing | [gun_shop_sign1](.runtime/model-quality/agent-rolling/gun_shop_sign1/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_furniture_3 / GunShopSign2 | 8 | Parent review / finishing | [gun_shop_sign2](.runtime/model-quality/agent-rolling/gun_shop_sign2/REPORT.md) | Pending |
+| /root/vending_machine | shisan_furniture_3 / Patriot / Gun Shop Sign1 | 8 | Approved / committed | [gun_shop_sign1](.runtime/model-quality/agent-rolling/gun_shop_sign1/REPORT.md) | b8faaf24e31199a95d1835ea5224ec8df36cd55d |
+| /root/wardrobe3 | shisan_furniture_3 / Patriot / Gun Shop Sign2 | 8 | Approved / committed | [gun_shop_sign2](.runtime/model-quality/agent-rolling/gun_shop_sign2/REPORT.md) | b8faaf24e31199a95d1835ea5224ec8df36cd55d |
 | /root/wardrobe1 | shisan_furniture_4 / Tire5 | 1 | Parent review / finishing | [tire5](.runtime/model-quality/agent-rolling/tire5/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_furniture_4 / Tire6 | 1 | Parent review / finishing | [tire6](.runtime/model-quality/agent-rolling/tire6/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_4 / Tire7 | 1 | Parent review / finishing | [tire7](.runtime/model-quality/agent-rolling/tire7/REPORT.md) | Pending |
 | /root/indoor_bin | shisan_furniture_4 / Tire8 | 1 | Parent review / finishing | [tire8](.runtime/model-quality/agent-rolling/tire8/REPORT.md) | Pending |
 | /root/luxury_bed | shisan_furniture_4 / Tire9 | 1 | Parent review / finishing | [tire9](.runtime/model-quality/agent-rolling/tire9/REPORT.md) | Pending |
 | /root/metal_ladder | shisan_furniture_4 / Dilapidated / Tire Machine | 4 | Parent review / finishing | [tire_machine](.runtime/model-quality/agent-rolling/tire_machine/REPORT.md) | Pending |
-| /root/frozen_display | shisan_furniture_4 / Drawing Board / Car | 4 | Building initial draft | [car_drawing_board](.runtime/model-quality/agent-rolling/car_drawing_board/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_4 / Drawing Board / Car | 4 | Parent review / finishing | [car_drawing_board](.runtime/model-quality/agent-rolling/car_drawing_board/REPORT.md) | Pending |
+| /root/vending_machine | shisan_furniture_4 / Metal / Tool Box1 | 4 | Parent review / finishing | [metal_tool_box1](.runtime/model-quality/agent-rolling/metal_tool_box1/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_furniture_4 / Specially / Alternator | 2 | Building initial draft | [special_alternator](.runtime/model-quality/agent-rolling/special_alternator/REPORT.md) | Pending |
 
 ## Pending parent findings
 
+- **tire5**: Initial tread count too dense/skinny; parent reconstructing broader curved lobes, smaller bore, visible bolt marks and source wear. Current scratch tire5-parent/final-v4 awaits inspection; not approved.
 
 ## Parent finishing queue
 

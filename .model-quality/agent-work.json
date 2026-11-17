@@ -869,7 +869,7 @@
     },
     {
       "slug": "gun_shop_sign1",
-      "family": "shisan_furniture_3 / GunShopSign1",
+      "family": "shisan_furniture_3 / Patriot / Gun Shop Sign1",
       "sprites": [
         "shisan_furniture_3_112",
         "shisan_furniture_3_113",
@@ -881,14 +881,16 @@
         "shisan_furniture_3_123"
       ],
       "agent": "/root/vending_machine",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/gun_shop_sign1",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "b8faaf24e31199a95d1835ea5224ec8df36cd55d",
+      "parent_evidence": ".runtime/model-quality/gun-sign-parent/sign1-final-v5",
+      "approval_note": "Parent refined1px contour, removed internal join cap, reconstructed source-projected three rail heights/deeper braces and concealed left rail behind logo. Eight native exports, both own whole actual source-before-front-rear-side views and no duplicate/ground/open-join probes pass; builder immediately reassigned. Shared complete sign integration still pending; hidden frame inferred."
     },
     {
       "slug": "gun_shop_sign2",
-      "family": "shisan_furniture_3 / GunShopSign2",
+      "family": "shisan_furniture_3 / Patriot / Gun Shop Sign2",
       "sprites": [
         "shisan_furniture_3_116",
         "shisan_furniture_3_117",
@@ -900,10 +902,12 @@
         "shisan_furniture_3_127"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/gun_shop_sign2",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "b8faaf24e31199a95d1835ea5224ec8df36cd55d",
+      "parent_evidence": ".runtime/model-quality/gun-sign-parent/sign2-final-v1",
+      "approval_note": "Parent restored26px source overhang/final letter, refined1px contours, removed printed rear stand and join cap, reconstructed source-derived brace depth/position and matching rails. Exact8 native, own2 complete facing views and joined8-cell S/E source-before-front-rear-side/no-duplicate/floor/overhang probes pass; builder immediately reassigned. Hidden frame inferred."
     },
     {
       "slug": "tire5",
@@ -914,7 +918,9 @@
       "agent": "/root/wardrobe1",
       "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/tire5",
-      "parent_findings": [],
+      "parent_findings": [
+        "Initial tread count too dense/skinny; parent reconstructing broader curved lobes, smaller bore, visible bolt marks and source wear. Current scratch tire5-parent/final-v4 awaits inspection; not approved."
+      ],
       "approved_commit": null
     },
     {
@@ -990,8 +996,36 @@
         "shisan_furniture_4_7"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/car_drawing_board",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "metal_tool_box1",
+      "family": "shisan_furniture_4 / Metal / Tool Box1",
+      "sprites": [
+        "shisan_furniture_4_8",
+        "shisan_furniture_4_9",
+        "shisan_furniture_4_10",
+        "shisan_furniture_4_11"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/metal_tool_box1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "special_alternator",
+      "family": "shisan_furniture_4 / Specially / Alternator",
+      "sprites": [
+        "shisan_furniture_4_12",
+        "shisan_furniture_4_13"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/special_alternator",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1011,11 +1045,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Fish Tank5 individually approved; builder immediately reassigned to Car Drawing Board. Parent reviews gun-shop sign join next; figure/display committed.",
-    "asset_commit": "dd8b79549e8ee963b45ae810f7c1c1afaf3902f3",
-    "last_approved_asset_commit": "dd8b79549e8ee963b45ae810f7c1c1afaf3902f3",
-    "visual_evidence": ".runtime/model-quality/raccoon-cage-aquarium-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-cage-aquarium-v1-build.log"
+    "status": "Gun-shop families committed; their builders already on toolbox and generator. Parent finishing Tire5, then individual tire family queue.",
+    "asset_commit": "b8faaf24e31199a95d1835ea5224ec8df36cd55d",
+    "last_approved_asset_commit": "b8faaf24e31199a95d1835ea5224ec8df36cd55d",
+    "visual_evidence": ".runtime/model-quality/raccoon-gun-shop-signs-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-gun-shop-signs-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **117/568 families and 408/1,621 variants reviewed.**
+2026-11-16. **119/568 families and 424/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-451 families and 1,213 variants are unreviewed. In-game checks remain pending.
+449 families and 1,197 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 645,845 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 672,357 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
-These are static counts, not measured frame times. All 216 offline regressions and
+These are static counts, not measured frame times. All 217 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1480,3 +1480,39 @@ Rollback: `.runtime/model-quality/raccoon-cage-aquarium-before-20261116-203336/`
 load-list or save changes; live remains23726e0.
 
 Approved cage/aquarium integration: `dd8b79549e8ee963b45ae810f7c1c1afaf3902f3`.
+
+
+Two individually approved Patriot Gun Shop Sign families integrated, sixteen
+sprites. Together they form one eight-cell freestanding cutout PATRIOT/GUNSHOP
+sign with original round rifle emblem and distressed yellow lettering. Parent
+refined contours to1px, removed internal join caps, corrected three rear rail
+heights/deeper braces from original projection, and concealed the left rear
+rail behind the emblem. Sign2's last source crop is90px wide, exceeding the
+assumed64px cell width: parent restored the26px overhang/final letter, removed
+its flattened rear brace pixels, then reconstructed that true end stand in
+depth. Original source properties/grid groups remain unchanged. Hidden metal
+backs, source-facing light differences and bracket details are inferred.
+
+Every family passed its own exact-eight native and complete S/E source-before/
+actual-export front/rear/side review, then its builder immediately received a
+different family. Independent evidence under`.runtime/model-quality/`:
+ gun-sign-parent/sign1-final-v5 and gun-sign-parent/sign2-final-v1. The joined
+eight-cell sign in gun-sign-parent/final-combined-review passed both full facing
+comparisons and no-duplicate/floorZ0 probes. Open seam and restored overhang
+probes pass. All four own-family final shared-atlas views and both joined views
+at`.runtime/model-quality/raccoon-gun-shop-signs-pack-review-v1/` were inspected.
+
+Full native loading passes1,621 bindings, zero unresolved,672,357 triangles,
+max4,912 and unchanged17-page/106.25MiB four-mip budget. All217 offline regressions
+and RuffF821/F823 pass, including a new last-tile overhang regression. Delta
+receipt `raccoon-gun-shop-signs-geometry-delta.json` verifies all1,605 other
+vertex/normal streams unchanged againstdd8b795, original source properties/
+hashes/catalogue/exclusions unchanged. No remaining static findings. In-game
+full assembly, placement/pickup, camera appearance and measured frame times
+remain pending. No runtime Lua/gameplay changes.
+
+Rollback: `.runtime/model-quality/raccoon-gun-shop-signs-before-20261116-204532/`
+(1,668 mod files plus seven configs SHA-verified atdd8b795). No live, map,
+load-list or save changes; live remains23726e0.
+
+Approved Patriot sign integration: `b8faaf24e31199a95d1835ea5224ec8df36cd55d`.

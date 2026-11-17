@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "dd8b79549e8ee963b45ae810f7c1c1afaf3902f3",
+      "review_commit": "b8faaf24e31199a95d1835ea5224ec8df36cd55d",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11494,8 +11494,12 @@
             "shisan_furniture_3_122",
             "shisan_furniture_3_123"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-gun-shop-signs-pack-review-v1",
+            ".runtime/model-quality/raccoon-gun-shop-signs-geometry-delta.json"
+          ],
+          "review_commit": "b8faaf24e31199a95d1835ea5224ec8df36cd55d"
         },
         "85a054b8fdfe": {
           "label": "shisan_furniture_3 / Patriot / Gun Shop Sign2",
@@ -11509,8 +11513,12 @@
             "shisan_furniture_3_126",
             "shisan_furniture_3_127"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-gun-shop-signs-pack-review-v1",
+            ".runtime/model-quality/raccoon-gun-shop-signs-geometry-delta.json"
+          ],
+          "review_commit": "b8faaf24e31199a95d1835ea5224ec8df36cd55d"
         },
         "e66a00fdb661": {
           "label": "shisan_furniture_3 / Vegetable / Rack1",
