@@ -944,10 +944,10 @@
         "shisan_furniture_4_22"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/tire7",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "fa5dc1b3573233f1c76bb3d3735ef552606875a3",
       "parent_evidence": ".runtime/model-quality/tire7-parent/final-v2",
       "approval_note": "Parent rebuilt broad closed curved tread, source-consistent tyre width, raised metal seat/perforated plate, strict original finish sampling and source wear with both rim masks. Upper30degree wheel rests1.3mm above lower shoulder; both bores open. Native exact1/4504, actual source-before-front-rear-side and contact/bore/ground probes pass. Builder immediately reassigned; rear wear/hidden details inferred."
     },
@@ -958,9 +958,11 @@
         "shisan_furniture_4_23"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/tire8",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent replaced block treads with closed curved lobes, raised rim floor, fitted recessed rim position and source wear; exact native 4808 triangles and actual-export front/rear/side passed. Both bores clear and contact gap 1.06mm."
+      ],
       "approved_commit": null
     },
     {
@@ -1069,6 +1071,18 @@
       "artifacts": ".runtime/model-quality/agent-rolling/stack_tire2",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "stack_tire3",
+      "family": "shisan_furniture_4 / Stack / Tire3",
+      "sprites": [
+        "shisan_furniture_4_18"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/stack_tire3",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -1086,11 +1100,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Tire6 committed; Tire7 individually approved and builder reassigned. Tire8 parent finishing continues with continuous individual handoffs.",
-    "asset_commit": "4e14522c97531dddce7ba313cf10753497a63392",
-    "last_approved_asset_commit": "4e14522c97531dddce7ba313cf10753497a63392",
-    "visual_evidence": ".runtime/model-quality/raccoon-tire6-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-tire6-v1-build.log"
+    "status": "Tire7 committed; rolling parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "fa5dc1b3573233f1c76bb3d3735ef552606875a3",
+    "last_approved_asset_commit": "fa5dc1b3573233f1c76bb3d3735ef552606875a3",
+    "visual_evidence": ".runtime/model-quality/raccoon-tire7-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-tire7-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

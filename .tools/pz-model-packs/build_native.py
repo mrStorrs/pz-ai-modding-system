@@ -111,6 +111,7 @@ from raccoon_gun_shop_sign1 import make as raccoon_gun_shop_sign1_model
 from raccoon_gun_shop_sign2 import make as raccoon_gun_shop_sign2_model
 from raccoon_offroad_tire5 import make as raccoon_offroad_tire5_model
 from raccoon_offroad_tire6 import make as raccoon_offroad_tire6_model
+from raccoon_offroad_tire7 import make as raccoon_offroad_tire7_model
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -573,6 +574,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_gun_shop_sign2_model, source_art=art),
             partial(raccoon_offroad_tire5_model, source_art=art),
             partial(raccoon_offroad_tire6_model, source_art=art),
+            partial(raccoon_offroad_tire7_model, source_art=art),
         ):
             authored = reference_model(
                 owner,
