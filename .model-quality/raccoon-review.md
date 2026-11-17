@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **133/568 families and 451/1,621 variants reviewed.**
+2026-11-16. **134/568 families and 455/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-435 families and 1,170 variants are unreviewed. In-game checks remain pending.
+434 families and 1,166 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 715,465 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 718,257 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 235 offline regressions and
+These are static counts, not measured frame times. All 236 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1857,3 +1857,32 @@ Rollback `.runtime/model-quality/raccoon-tool-box2-before-20261116-223641/` cont
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved tool-box2 integration: `4f783ffe44ae331409013492b50d2b7250698b1e`.
+
+
+One Solar Panel2 family/four sprites integrated after separate individual parent
+approval and immediate reassignment to Lizard Tank. The two-cell object has one
+six-by-ten source-faced panel, finite backing/frame, open green braced stand,
+closed horizontal tank, rounded caps, retaining rings, saddles and pipe. Parent
+restored observed tank patina and distinct original cap markings, removed source
+strap paint beneath separate retaining geometry, and inset the cell crop away
+from169-alpha edge pixels. Scratch exporter/path injection were removed. Hidden
+rear patina, some stand fittings and fine pipe details remain inferred.
+Independent exact-four native2968 and both complete source-before/actual-export
+front/rear/side views passed at solar-panel2-parent/final-v5. Each assembly1484
+triangles, zero duplicate world triangles, floorZ0 and clear stand aperture were
+verified. New regression protects exclusive partition, open support and finite
+panel backing. Both final shared-atlas rows inspected. An elevated rear view can
+see a thin strip of the actual PV face at this shallow angle; its physical rear
+backing is present and verified.
+
+Full native loading passes 1,621 bindings, zero unresolved, 718,257
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 236 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-solar-panel2-geometry-delta.json` verifies all 1,617 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 4f783ff. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-solar-panel2-before-20261116-225346/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved solar-panel2 integration: `cb8e53488da4aad986b6b738630204da9d674191`.

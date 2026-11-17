@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "4f783ffe44ae331409013492b50d2b7250698b1e",
+      "review_commit": "cb8e53488da4aad986b6b738630204da9d674191",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11982,8 +11982,13 @@
             "shisan_furniture_4_52",
             "shisan_furniture_4_53"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/solar-panel2-parent/final-v5",
+            ".runtime/model-quality/raccoon-solar-panel2-pack-review-v1",
+            ".runtime/model-quality/raccoon-solar-panel2-geometry-delta.json"
+          ],
+          "review_commit": "cb8e53488da4aad986b6b738630204da9d674191"
         },
         "ef3cd790e339": {
           "label": "shisan_furniture_4 / Specially / Alternator",
