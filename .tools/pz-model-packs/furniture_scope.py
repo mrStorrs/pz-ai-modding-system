@@ -1,4 +1,4 @@
-"""Explicit non-furniture exclusions verified from source contact sheets."""
+"""Explicit catalogue exclusions verified from source contact sheets."""
 
 
 def reason(owner, name, props, referenced=True):
@@ -13,6 +13,8 @@ def reason(owner, name, props, referenced=True):
     if owner == "Willowbrook Bastion!" and name.startswith("ZDMotorcycles01_"):
         return "Full-size motorcycle display; outside placeable-furniture scope"
     if owner == "RaccoonCityB42":
+        if name in {f"shisan_furniture_5_{i}" for i in range(36, 40)}:
+            return "Named minor in sexualized source depiction; excluded from model generation and bindings"
         if group == "Plant" and custom in ("Big Tree1", "Crooked Neck Tree"):
             return "Full-size landscape tree/root sections; outside placeable-furniture scope"
         if (

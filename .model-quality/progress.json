@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "5c6880502e8164219bc8ec75ff19bb58b0d81044",
+      "review_commit": "78ea5b44d5ca8a0bad07b7ff18c0075c6b0d0481",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12426,8 +12426,14 @@
             "shisan_furniture_5_68",
             "shisan_furniture_5_76"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/black-hi-hat-parent/first-v1",
+            ".runtime/model-quality/black-hi-hat-parent/probes.json",
+            ".runtime/model-quality/raccoon-black-hi-hat-pack-review-v1",
+            ".runtime/model-quality/raccoon-black-hi-hat-geometry-delta.json"
+          ],
+          "review_commit": "78ea5b44d5ca8a0bad07b7ff18c0075c6b0d0481"
         },
         "bfb6b583e7bb": {
           "label": "shisan_furniture_5 / BlackKick / Drum",

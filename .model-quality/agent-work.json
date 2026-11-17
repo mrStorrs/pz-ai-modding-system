@@ -1719,12 +1719,12 @@
         "shisan_furniture_5_76"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Approved / parent finished; integration pending",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/black_hi_hat",
       "parent_findings": [
         "Parent connected footboard/rails to actual fulcrum and heel, removed fallback mirroring and alpha-edge contamination, cropped unused source margins with exact UV remap, smoothed actual cymbal shells and refined metal finish. Native2/3592; all views, floor/duplicates, closed plates and pedal-contact probes pass."
       ],
-      "approved_commit": null
+      "approved_commit": "78ea5b44d5ca8a0bad07b7ff18c0075c6b0d0481"
     },
     {
       "slug": "black_kick_drum",
@@ -1747,9 +1747,11 @@
         "shisan_furniture_5_72"
       ],
       "agent": "/root/vending_machine",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / parent finished; integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/black_ride_cymbal",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent corrected two-axis plate tilt and source-facing centers, retained original label in a source-resolution finish without nearest-color spreading, enabled smooth cymbal normals/shared metal and added missing tilted support stud between stand and bell. Native2/3440, both actual views, floor/duplicates and closed plate/support-cross-section probes pass."
+      ],
       "approved_commit": null
     },
     {
@@ -1854,7 +1856,7 @@
         "shisan_furniture_5_95"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine3",
       "parent_findings": [],
       "approved_commit": null
@@ -1869,8 +1871,23 @@
         "shisan_furniture_5_99"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine4",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "industrial_plank",
+      "family": "shisan_furniture_5 / Industrial / Plank",
+      "sprites": [
+        "shisan_furniture_5_104",
+        "shisan_furniture_5_105",
+        "shisan_furniture_5_106",
+        "shisan_furniture_5_107"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/industrial_plank",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1890,11 +1907,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve eleven-balloon arrangements with source colors and optional smooth OBJ normals committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "5c6880502e8164219bc8ec75ff19bb58b0d81044",
-    "last_approved_asset_commit": "5c6880502e8164219bc8ec75ff19bb58b0d81044",
-    "visual_evidence": ".runtime/model-quality/raccoon-colorful-balloon1-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-colorful-balloon1-v1-build.log"
+    "status": "Approve connected hi-hat pedal and enforce four-variant figure exclusion committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "78ea5b44d5ca8a0bad07b7ff18c0075c6b0d0481",
+    "last_approved_asset_commit": "78ea5b44d5ca8a0bad07b7ff18c0075c6b0d0481",
+    "visual_evidence": ".runtime/model-quality/raccoon-black-hi-hat-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-black-hi-hat-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

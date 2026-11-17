@@ -159,6 +159,7 @@ from raccoon_guitar_amplifier import make as raccoon_guitar_amplifier_model
 from raccoon_black_drum_stool import make as raccoon_black_drum_stool_model
 from raccoon_black_floor_tom import make as raccoon_black_floor_tom_model
 from raccoon_colorful_balloon1 import make as raccoon_colorful_balloon1_model
+from raccoon_black_hi_hat import make as raccoon_black_hi_hat_model
 from raccoon_knight_sculpture import (
     make as raccoon_knight_sculpture_model,
     ATTRIBUTION_FILES as raccoon_knight_attributions,
@@ -673,6 +674,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_black_drum_stool_model, source_art=art),
             partial(raccoon_black_floor_tom_model, source_art=art),
             partial(raccoon_colorful_balloon1_model, source_art=art),
+            partial(raccoon_black_hi_hat_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(
@@ -1124,10 +1126,11 @@ Separate Viewpoint model pack for {owner}. Requires that source mod and Viewpoin
 No map payloads, save data, collision, containers or loot are changed.
 
 Catalogue: {len(meshes)} models, {len(supported)} already-supported floor variants,
-{len(out_of_scope)} explicit non-furniture/unreferenced exclusions, {len(unresolved)} unresolved.
+{len(out_of_scope)} explicit catalogue exclusions, {len(unresolved)} unresolved.
 See coverage.json for every sprite, source hashes, exclusions and mesh provenance.
 {'The equestrian sculpture uses adapted licensed scan geometry; see [attribution and license](42.22/media/models/knight_sculpture.NOTICE.md) and its accompanying provenance record.' if owner == 'RaccoonCityB42' else ''}
 {'This pack remains work in progress until unresolved entries are handled.' if unresolved else 'All in-scope entries in this audited catalogue are accounted for.'}
+{'The four Kitagawa figure variants are intentionally omitted; see coverage.json for the recorded exclusion.' if owner == 'RaccoonCityB42' else ''}
 {'Visual approval is tracked separately in [QUALITY.md](QUALITY.md).' if (root / 'QUALITY.md').exists() else 'Catalogue coverage does not establish reference fidelity; separate visual review is required.'}
 
 Original artwork and authored geometry belong to the source creators. Usable

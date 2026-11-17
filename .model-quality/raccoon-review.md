@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **170/568 families and 563/1,621 variants reviewed.**
+2026-11-17. **171/568 families and 565/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-398 families and 1,058 variants are not yet completed. In-game checks remain pending.
+397 families and 1,056 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 907,975 triangles, maximum 4,912, 18 atlas pages, 130,908,160 RGBA
-bytes with four mip levels (124.84 MiB).
-These are static counts, not measured frame times. All 280 offline regressions and
+budget: 909,447 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+bytes with four mip levels (123.52 MiB).
+These are static counts, not measured frame times. All 282 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2509,3 +2509,17 @@ Rollback `.runtime/model-quality/raccoon-colorful-balloon1-before-20261117-05361
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved colorful-balloon1 integration: `5c6880502e8164219bc8ec75ff19bb58b0d81044`.
+
+
+One paired hi-hat family/two facings passed parent review; builder immediately moved to Arcade Machine4. Parent connected previously detached footboard/rails to the actual fulcrum/heel, removed fallback source mirroring and alpha-edge contamination, cropped unused source margins with an exact UV remap, smoothed finite cymbal shells and refined metal finish. Original printed cymbal art, paired closed thin shells/bells, clutch, stem and tripod/braces preserved. Exact native2/3592 and all actual-export front/rear/side views pass; floorZ0, no duplicates, positive closed paired-shell volume and footboard at the fulcrum verified. Pedal regression detects the original gap. Explicit generation exclusion now omits Kitagawa36..39, their four OBJ files/bindings and associated unused atlas art; these variants remain blocked, not completed, in the original1621-variant ledger. Regression restricts the exclusion to exactly those source-owner/IDs. Full native1617/909447 and282 regressions pass. Delta confirms1615 remaining outside-family geometry streams and source metadata unchanged, with only the four explicit scope exclusions added. Additional fresh SHA rollback for that scope correction: .runtime/model-quality/raccoon-kitagawa-exclusion-before-20261117-054904/ (1672 files/seven configs). Native binding total is1617 after the exclusion; no live/source/save changes. Fine pedal mechanics, hidden plate finish and static reflections remain approximate; actual placement/pickup and runtime performance pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 909,447
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 282 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-black-hi-hat-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against 5c68805. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-black-hi-hat-before-20261117-054206/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved black-hi-hat integration: `78ea5b44d5ca8a0bad07b7ff18c0075c6b0d0481`.
