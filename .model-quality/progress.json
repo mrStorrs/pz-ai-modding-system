@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "4671d16b0a8962e17edf3f02dc234f6205d5937d",
+      "review_commit": "4a943311541874169b4792415e6bf687324bde7a",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12546,8 +12546,14 @@
             "shisan_furniture_5_106",
             "shisan_furniture_5_107"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/industrial-plank-parent/final-v2",
+            ".runtime/model-quality/industrial-plank-parent/probes.json",
+            ".runtime/model-quality/raccoon-industrial-plank-pack-review-v1",
+            ".runtime/model-quality/raccoon-industrial-plank-geometry-delta.json"
+          ],
+          "review_commit": "4a943311541874169b4792415e6bf687324bde7a"
         },
         "83abe0e68791": {
           "label": "shisan_furniture_5 / Industrial / WoodCore",

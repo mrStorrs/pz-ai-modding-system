@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **176/568 families and 574/1,621 variants reviewed.**
+2026-11-17. **177/568 families and 578/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-392 families and 1,047 variants are not yet completed. In-game checks remain pending.
+391 families and 1,043 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 935,629 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 937,189 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
 These are static counts, not measured frame times. All 287 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2593,3 +2593,17 @@ Rollback `.runtime/model-quality/raccoon-arcade-machine5-before-20261117-064644/
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved arcade-machine5 integration: `4671d16b0a8962e17edf3f02dc234f6205d5937d`.
+
+
+One Industrial Plank family/four sprites passed parent finishing; builder immediately moved to Sculpture Knight2. Source shows broad rough timber planks stacked without an extra frame, with hammer/screwdriver and a gray hardware block at one end. Parent revised broad board widths, sampled original clean full-length grain and real end grain without photographed seams or tools, reduced excess texture interpolation, and fit each whole facing to the original source anchor before exclusive two-cell partition. Actual source E90 tool placement preserved. Exact native4/1992, both complete actual-export front/rear/side views, positive closed bevel-board volume0.016780236, floorZ0, zero assembly duplicates and tool end in the correct positive-axis cell pass. Full native1617/937189 and287 regressions pass;1613 outside-target vertex/normal streams and source metadata unchanged. Four excluded variants unchanged. Hidden board count/irregularities and gray block function inferred; in-game cell seams, pickup and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 937,189
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 287 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-industrial-plank-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against 4671d16. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-industrial-plank-before-20261117-065156/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved industrial-plank integration: `4a943311541874169b4792415e6bf687324bde7a`.

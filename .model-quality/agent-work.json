@@ -1892,12 +1892,12 @@
         "shisan_furniture_5_107"
       ],
       "agent": "/root/vending_machine",
-      "status": "Approved / awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/industrial_plank",
       "parent_findings": [
         "Parent source-matched four broad top boards, sampled clean full-length original grain/end grain, reduced oversampling and fit whole assemblies before exclusive partition. Native4/1992; both whole actual views, closed board, floor0/zero duplicates and correct E90 tool-end probes passed."
       ],
-      "approved_commit": null
+      "approved_commit": "4a943311541874169b4792415e6bf687324bde7a"
     },
     {
       "slug": "industrial_cement",
@@ -1984,11 +1984,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve twin-gun arcade with sculpted housings and robot crest committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "4671d16b0a8962e17edf3f02dc234f6205d5937d",
-    "last_approved_asset_commit": "4671d16b0a8962e17edf3f02dc234f6205d5937d",
-    "visual_evidence": ".runtime/model-quality/raccoon-arcade-machine5-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-arcade-machine5-v1-build.log"
+    "status": "Approve staggered timber stack with original grain and correctly placed tools committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "4a943311541874169b4792415e6bf687324bde7a",
+    "last_approved_asset_commit": "4a943311541874169b4792415e6bf687324bde7a",
+    "visual_evidence": ".runtime/model-quality/raccoon-industrial-plank-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-industrial-plank-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
