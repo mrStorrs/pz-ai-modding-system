@@ -150,10 +150,11 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe1 | shisan_livingroom / Luxury / Tea Table1 | 3 | Approved / committed | [luxury_tea_table1](.runtime/model-quality/agent-rolling/luxury_tea_table1/REPORT.md) | 08bdbcd6d6fbefe86303c300861e990807489af8 |
 | /root/metal_ladder | shisan_otherfurniture / Piano / Black | 12 | Draft ready / parent review | [piano_black](.runtime/model-quality/agent-rolling/piano_black/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_otherfurniture / Piano / Chair1 | 2 | Approved / committed | [piano_chair1](.runtime/model-quality/agent-rolling/piano_chair1/REPORT.md) | 8d13623558be9d4ec076db948ac4cf68c356b7bf |
-| /root/frozen_display | shisan_otherfurniture / Luxury / Floor Lamp1 | 1 | Draft ready / parent review | [luxury_floor_lamp1](.runtime/model-quality/agent-rolling/luxury_floor_lamp1/REPORT.md) | Pending |
+| /root/frozen_display | shisan_otherfurniture / Luxury / Floor Lamp1 | 1 | Approved / committed | [luxury_floor_lamp1](.runtime/model-quality/agent-rolling/luxury_floor_lamp1/REPORT.md) | dfa72e2dadf565fa554253b24f5517188c15c576 |
 | /root/wardrobe1 | shisan_otherfurniture / Medical / Shelves2 | 2 | Draft ready / parent review | [medical_shelves2](.runtime/model-quality/agent-rolling/medical_shelves2/REPORT.md) | Pending |
 | /root/luxury_bed | shisan_livingroom / Luxury / Couch1 | 4 | Building / initial draft | [luxury_couch1](.runtime/model-quality/agent-rolling/luxury_couch1/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_otherfurniture / Oxygen / Tube | 2 | Building / initial draft | [oxygen_tube](.runtime/model-quality/agent-rolling/oxygen_tube/REPORT.md) | Pending |
+| /root/frozen_display | shisan_otherfurniture / Tool / Box | 2 | Building / initial draft | [tool_box](.runtime/model-quality/agent-rolling/tool_box/REPORT.md) | Pending |
 
 ## Pending parent findings
 

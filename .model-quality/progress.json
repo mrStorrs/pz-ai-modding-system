@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "8d13623558be9d4ec076db948ac4cf68c356b7bf",
+      "review_commit": "dfa72e2dadf565fa554253b24f5517188c15c576",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -13386,8 +13386,14 @@
           "sprites": [
             "shisan_otherfurniture_107"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/luxury-floor-lamp1-parent/second-v2",
+            ".runtime/model-quality/luxury-floor-lamp1-parent/probes.json",
+            ".runtime/model-quality/raccoon-luxury-floor-lamp1-pack-review-v1",
+            ".runtime/model-quality/raccoon-luxury-floor-lamp1-geometry-delta.json"
+          ],
+          "review_commit": "dfa72e2dadf565fa554253b24f5517188c15c576"
         },
         "e0807489c5d3": {
           "label": "shisan_otherfurniture / Luxury / Pendant1",

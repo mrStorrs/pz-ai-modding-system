@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **196/568 families and 646/1,621 variants reviewed.**
+2026-11-17. **197/568 families and 647/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-372 families and 975 variants are not yet completed. In-game checks remain pending.
+371 families and 974 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 994,365 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 998,361 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
 These are static counts, not measured frame times. All 297 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2873,3 +2873,17 @@ Rollback `.runtime/model-quality/raccoon-piano-chair1-before-20261117-092711/` c
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved piano-chair1 integration: `8d13623558be9d4ec076db948ac4cf68c356b7bf`.
+
+
+One Luxury Floor Lamp1 family/one sprite passed parent finishing; builder immediately moved to Tool Box. Actual source is an ornate brass candelabrum with14 visible pale tips, interpreted as8 outer lower and6 inner raised lights. Real curved closed arms attach to the turned main stem, each supports a finite cup/candle sleeve/ivory tip; elaborate finite turned pedestal reaches floor0. Parent removed exaggerated repeated source-metal bands with per-channel contrast normalization preserving original gold hue. Exact native1/4544 and actual exported source/before/front/rear/side pass. Closed outward swept-arm volume0.000190825, no duplicate actual triangles/floor0 and cold/warm/source integrity pass. Full native1617/998361 and297 regressions pass;1616 outside-target vertex/normal streams/source metadata and four exclusions unchanged. Exact tier routing/filigree and physical ivory tips inferred from softly translucent source glow; no runtime light code added and original light properties unchanged. Runtime placement/pickup/light appearance and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 998,361
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 297 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-luxury-floor-lamp1-geometry-delta.json` verifies all 1,616 outside-target
+vertex/normal streams and source metadata against 8d13623. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-luxury-floor-lamp1-before-20261117-093414/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved luxury-floor-lamp1 integration: `dfa72e2dadf565fa554253b24f5517188c15c576`.
