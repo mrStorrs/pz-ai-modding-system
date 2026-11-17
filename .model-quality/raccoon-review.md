@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **191/568 families and 631/1,621 variants reviewed.**
+2026-11-17. **192/568 families and 633/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-377 families and 990 variants are not yet completed. In-game checks remain pending.
+376 families and 988 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 978,877 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 978,805 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
 These are static counts, not measured frame times. All 297 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2803,3 +2803,17 @@ Rollback `.runtime/model-quality/raccoon-bar-speaker-cabinet-before-20261117-090
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved bar-speaker-cabinet integration: `90b199287d57b02f9dd195f689da14c5d91719f3`.
+
+
+One Luxury Desk Lamp Holder family/two facings passed parent finishing; despite the source label this is a tall hexagonal two-tier side table and standing gold/black triangle-art picture frame. Builder immediately moved to Piano Chair1. Parent brightened original cream frame finish, widened shelf rims and reduced source/art texture oversampling. Six finite legs support two real dark hexagonal shelves; the tilted frame retains original art and a finite standing easel. Exact native2/328 and both actual exported front/rear/side views pass. Closed outward upper/lower shelf volumes0.021894/0.025543 and frame/easel0.002949, clear storage bay, all feet floor0/no duplicates and cold/warm/source integrity pass. Full native1617/978805 and297 regressions pass;1615 outside-target vertex/normal streams/source metadata and four exclusions unchanged. Hidden frame rear/easel, precise trim reflectance and shelf undersides inferred. Runtime placement/surface/pickup and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 978,805
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 297 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-luxury-desk-lamp-holder-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against 90b1992. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-luxury-desk-lamp-holder-before-20261117-090409/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved luxury-desk-lamp-holder integration: `ec8f320c49209210cd2c9b20bc7b964640d8c88b`.

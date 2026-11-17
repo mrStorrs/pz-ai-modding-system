@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "90b199287d57b02f9dd195f689da14c5d91719f3",
+      "review_commit": "ec8f320c49209210cd2c9b20bc7b964640d8c88b",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -13211,8 +13211,14 @@
             "shisan_livingroom_12",
             "shisan_livingroom_13"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/luxury-desk-lamp-holder-parent/first-v1",
+            ".runtime/model-quality/luxury-desk-lamp-holder-parent/probes.json",
+            ".runtime/model-quality/raccoon-luxury-desk-lamp-holder-pack-review-v1",
+            ".runtime/model-quality/raccoon-luxury-desk-lamp-holder-geometry-delta.json"
+          ],
+          "review_commit": "ec8f320c49209210cd2c9b20bc7b964640d8c88b"
         },
         "069651ec6d6f": {
           "label": "shisan_livingroom / Luxury / Pendant5",
