@@ -112,7 +112,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/metal_ladder | shisan_furniture_5 / Woodiness / Bookshelf5 | 4 | Approved / committed | [wood_bookshelf5](.runtime/model-quality/agent-rolling/wood_bookshelf5/REPORT.md) | dc0f274f116857f0867cf46d7f904ecb39af5d81 |
 | /root/vending_machine | shisan_furniture_5 / Backpack / Shelves | 4 | Approved / committed | [backpack_shelves](.runtime/model-quality/agent-rolling/backpack_shelves/REPORT.md) | 833d7c05d000362418ef13fdd9236e333a04cb0a |
 | /root/wardrobe3 | shisan_furniture_5 / Colorful / Balloon1 | 2 | Draft ready / awaiting parent review | [colorful_balloon1](.runtime/model-quality/agent-rolling/colorful_balloon1/REPORT.md) | Pending |
-| /root/wardrobe5 | shisan_furniture_5 / Military / Crate8 | 4 | Approved / parent finished; integration pending | [military_crate8](.runtime/model-quality/agent-rolling/military_crate8/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_furniture_5 / Military / Crate8 | 4 | Approved / committed | [military_crate8](.runtime/model-quality/agent-rolling/military_crate8/REPORT.md) | 1c3f484f1b9ab278f9e95aba3e37a77ab40489c3 |
 | /root/wardrobe4 | shisan_furniture_5 / Bar / Stool | 4 | Draft ready / awaiting parent review | [bar_stool](.runtime/model-quality/agent-rolling/bar_stool/REPORT.md) | Pending |
 | /root/indoor_bin | shisan_furniture_5 / Woodiness / Bookshelf4 | 2 | Approved / committed | [wood_bookshelf4](.runtime/model-quality/agent-rolling/wood_bookshelf4/REPORT.md) | 2b05c40b0225894f1bbffd94020355e2d0c6a0ee |
 | /root/frozen_display | shisan_furniture_5 / BlackGuitar / Amplifier | 2 | Draft ready / awaiting parent review | [guitar_amplifier](.runtime/model-quality/agent-rolling/guitar_amplifier/REPORT.md) | Pending |

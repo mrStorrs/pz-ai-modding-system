@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **164/568 families and 547/1,621 variants reviewed.**
+2026-11-17. **165/568 families and 551/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-404 families and 1,074 variants are unreviewed. In-game checks remain pending.
+403 families and 1,070 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 886,683 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
+budget: 888,803 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
 bytes with four mip levels (119.53 MiB).
-These are static counts, not measured frame times. All 272 offline regressions and
+These are static counts, not measured frame times. All 273 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2419,3 +2419,18 @@ Rollback `.runtime/model-quality/raccoon-backpack-shelves-before-20261117-045849
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved backpack-shelves integration: `833d7c05d000362418ef13fdd9236e333a04cb0a`.
+
+
+One closed green plank ammunition crate family/four facings passed parent review; builder immediately moved to BlackSnare Drum. Parent softened real raised battens, seated the right-hand recess border, fitted each actual alpha silhouette/anchor and retained real source resolution without unnecessary texture interpolation. Original pale lid stencil, five lid planks, three side plank bands and both finite carry recesses retained; no external hinges/latches/contents invented. Corrected UV cardinality for eight-vertex bevel caps before approval; regression prevents malformed native OBJ UV indices. Exact native4/2160, all actual-export front/rear/side views pass independently and in shared atlas; original bounds/floorZ0, zero duplicates, left/right recessed handhold rays and all face UV counts verified. Full native1621/888803 and all273 offline regressions pass. Fine chipped corners, narrow grain samples and hidden underside remain approximations; runtime stacking/pickup/container behavior and frame times pending.
+
+Full native loading passes 1,621 bindings, zero unresolved, 888,803
+triangles, max 4,912, 18 pages and 119.53 MiB four-mip RGBA.
+All 273 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-military-crate8-geometry-delta.json` verifies all 1,617 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 833d7c0. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-military-crate8-before-20261117-050211/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved military-crate8 integration: `1c3f484f1b9ab278f9e95aba3e37a77ab40489c3`.

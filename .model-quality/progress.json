@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "833d7c05d000362418ef13fdd9236e333a04cb0a",
+      "review_commit": "1c3f484f1b9ab278f9e95aba3e37a77ab40489c3",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12495,8 +12495,14 @@
             "shisan_furniture_5_26",
             "shisan_furniture_5_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/military-crate8-parent/second-v2",
+            ".runtime/model-quality/military-crate8-parent/probes.json",
+            ".runtime/model-quality/raccoon-military-crate8-pack-review-v1",
+            ".runtime/model-quality/raccoon-military-crate8-geometry-delta.json"
+          ],
+          "review_commit": "1c3f484f1b9ab278f9e95aba3e37a77ab40489c3"
         },
         "92656586ab53": {
           "label": "shisan_furniture_5 / Sculpture / Knight2",
