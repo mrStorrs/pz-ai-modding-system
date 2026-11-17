@@ -3213,9 +3213,11 @@
         "shisan_bar_31"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_crane",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent fresh native finish-v2 2/9442 (4530/4912), actual both front/rear/side and new fixed-source overlays inspected. Independent Boolean contact audit caught4/2 disconnected solids in builder exports. Parent personally translated raised arm/hand, fine tip and other upper core along source camera rays to join them without shearing cross-sections; removed2 tiny redundant body-ROI islands already carried by arm. Final actual serialized Boolean union yields exactly1 floor-connected solid per variant, positive volume .0695826/.0266926.22/7 closed outward raw shells, zero unpaired/multiple/duplicate edges/faces, finite floor contact, source/cache/localUV and all21 original-finish footprint checks pass. Whole fixed IoU .86137/.93200 and source anchors retained; hidden rear/slender membrane depth remains inferred. No edits returned to builder."
+      ],
       "approved_commit": null,
       "refinement_owner": "/root/wardrobe5",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
@@ -3264,12 +3266,12 @@
         "shisan_bar_35"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_e1",
       "parent_findings": [
         "Parent fresh native4/9072, exact tested OBJ/MTL/PNG and current generator verified. Actual both whole assemblies and all4 individual source/before/front/rear/side views inspected.117 closed positive parts/whole, no duplicate/unmatched/nonmanifold edges after clip subdivision, floor0/area conservation and actual pan recess/mug mouth/pump/slab/tread-bracket-body contacts/source/cache/localUV pass. Original artwork/three beer engines/six mugs/bottle and source-specific ownership retained. Physical structural world-grid seam differs from original painter masks; quantified whole IoU .939/.948 and individual .804/.902/.905/.861; alternate screen cut worsened3of4. No final correction needed."
       ],
-      "approved_commit": null,
+      "approved_commit": "57bc1c3883bdbd2612baf8bd444b1aab5a26d379",
       "refinement_owner": "/root/wardrobe4",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3334,12 +3336,12 @@
         "shisan_bar_43"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_s1",
       "parent_findings": [
         "Parent fresh native2/2956, exact tested OBJ/MTL/PNG bytes and current generator independently verified. Actual whole and both section original/before/front/rear/side plus alpha-aware glass inspected.86 closed positive outward components, zero duplicates, area/volume partition error below2e-7/5e-8, actual floor0/body-slab/elevated annular stool base and tread-cabinet overlaps/base apertures/C spaces/open tumbler/dish rays/source/cache/localUV/unit normals pass. Original contents/graphics and worn cushions retained; no final correction needed."
       ],
-      "approved_commit": null,
+      "approved_commit": "57bc1c3883bdbd2612baf8bd444b1aab5a26d379",
       "refinement_owner": "/root/wardrobe1",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3366,10 +3368,12 @@
         "shisan_bar_47"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_s3",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent fresh native2/2512 and exact tested OBJ/MTL/PNG/current generator verified. Actual whole/both sections original-before/front/rear/side, alpha-aware and fixed projection inspected.20 closed positive raw/actual parts, no duplicate geometry, area conservation2.132e-7, actual beam-end recesses .095/open vessel floor/closed bottle/seat-arm-beam-body-rail overlap, air below raised seats/floor0/source/cache/localUV/unit normals pass. Original graphics/wear/irregular mats/printed marks retained; hidden rear inferred. No final correction needed."
+      ],
+      "approved_commit": "57bc1c3883bdbd2612baf8bd444b1aab5a26d379",
       "refinement_owner": "/root/indoor_bin",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3397,9 +3401,11 @@
         "shisan_bar_22"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_n3",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent fresh native1/1340 and actual original-before/front/rear/side plus alpha-aware views inspected. Current generator/OBJ/atlas RGBA identical; MTL only names atlas differently/adds default d1.51 closed positive parts, floor0/no duplicates/actual open bay/two glass mouths/floors/raised tread-body overlap/source/cache/localUV/unit normals pass. Source-specific shallow raked back and booklet/packets retained. Circular-section bottle leans forward to preserve observed cap with actual base shelf contact, <=.100mm header overlap and >=26.89mm neck/slab clearance; inferred depth explicitly documented. No final correction needed."
+      ],
       "approved_commit": null,
       "refinement_owner": "/root/luxury_bed",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
@@ -3425,10 +3431,12 @@
         "shisan_bar_29"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_s4",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent fresh native1/452 and exact tested OBJ/MTL/PNG/current generator verified. Actual original-before/front/rear/side and fixed source evidence inspected.27 closed positive shells, no duplicates, floor0/actual two tread mounts embedded in sloped case and rail overlap/ashtray .014 recess/slab seating/source/cache/localUV/unit normals pass. Original mint-white-yellow marks and both graphics retained; no invented stool/service bay/Facing/Grid. No final correction needed."
+      ],
+      "approved_commit": "57bc1c3883bdbd2612baf8bd444b1aab5a26d379",
       "refinement_owner": "/root/metal_ladder",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3473,6 +3481,65 @@
       "approved_commit": null,
       "refinement_owner": "/root/wardrobe4",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "bar_middle_counter_ws",
+      "family": "Bar / Middle Counter WS",
+      "sprites": [
+        "shisan_bar_14"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_ws",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/indoor_bin",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "casino_logo",
+      "family": "Casino / logo",
+      "sprites": [
+        "shisan_bar_108",
+        "shisan_bar_109",
+        "shisan_bar_110",
+        "shisan_bar_111"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/casino_logo",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe5",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "bar_robot",
+      "family": "Bar / Robot",
+      "sprites": [
+        "shisan_bar_7"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_robot",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/metal_ladder",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "kfc_product_display3",
+      "family": "KFC / Product Display3",
+      "sprites": [
+        "shisan_kfc_42"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/kfc_product_display3",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/luxury_bed",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     }
   ],
   "parent_queue": [
@@ -3516,14 +3583,19 @@
       "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/kfc-sign1-parent",
       "approved_commit": "0407d04bc0dd8374e9d24160962fe0c80d23d805"
+    },
+    {
+      "family": "bar_crane",
+      "status": "Parent finishing / approved awaiting integration: all actual sculpture parts connected",
+      "artifacts": ".runtime/model-quality/bar-crane-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve refined two-cell service bars N2 and W1 committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "d19ee9e4d4ebb34581d1a9fbfc4ad87bce9de80e",
-    "last_approved_asset_commit": "d19ee9e4d4ebb34581d1a9fbfc4ad87bce9de80e",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-joined-counter-n2-w1-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-joined-counter-n2-w1-v1-build.log"
+    "status": "Approve original beer taps raised cantilever bars and single counter committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "57bc1c3883bdbd2612baf8bd444b1aab5a26d379",
+    "last_approved_asset_commit": "57bc1c3883bdbd2612baf8bd444b1aab5a26d379",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-service-taps-raised-seats-counter-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-service-taps-raised-seats-counter-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

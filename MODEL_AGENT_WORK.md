@@ -203,23 +203,27 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/vending_machine | Bar / Couch | 4 | Approved / committed | [bar_couch](.runtime/model-quality/agent-rolling/bar_couch/REPORT.md) | 2462f7519e9901dfb590a22450c71e8eb37e5eec |
 | /root/metal_ladder | Bar / Corner Counter1 | 4 | Approved / committed | [bar_corner_counter1](.runtime/model-quality/agent-rolling/bar_corner_counter1/REPORT.md) | 0407d04bc0dd8374e9d24160962fe0c80d23d805 |
 | /root/frozen_display | DJ / Audio1 | 2 | Approved / committed | [dj_audio1](.runtime/model-quality/agent-rolling/dj_audio1/REPORT.md) | 0407d04bc0dd8374e9d24160962fe0c80d23d805 |
-| /root/wardrobe5 | Crane | 2 | Refining / reference matching | [bar_crane](.runtime/model-quality/agent-rolling/bar_crane/REPORT.md) | Pending |
+| /root/wardrobe5 | Crane | 2 | Parent finishing / approved awaiting integration | [bar_crane](.runtime/model-quality/agent-rolling/bar_crane/REPORT.md) | Pending |
 | /root/wardrobe3 | DJ / Controller | 2 | Approved / committed | [dj_controller](.runtime/model-quality/agent-rolling/dj_controller/REPORT.md) | 0407d04bc0dd8374e9d24160962fe0c80d23d805 |
 | /root/vending_machine | DJ / Audio2 | 2 | Approved / committed | [dj_audio2](.runtime/model-quality/agent-rolling/dj_audio2/REPORT.md) | c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2 |
-| /root/wardrobe4 | Bar / Middle Counter E1 | 4 | Parent finishing / approved awaiting integration | [bar_middle_counter_e1](.runtime/model-quality/agent-rolling/bar_middle_counter_e1/REPORT.md) | Pending |
+| /root/wardrobe4 | Bar / Middle Counter E1 | 4 | Approved / committed | [bar_middle_counter_e1](.runtime/model-quality/agent-rolling/bar_middle_counter_e1/REPORT.md) | 57bc1c3883bdbd2612baf8bd444b1aab5a26d379 |
 | /root/luxury_bed | BarMetal / Bucket | 4 | Approved / committed | [bar_metal_bucket](.runtime/model-quality/agent-rolling/bar_metal_bucket/REPORT.md) | c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2 |
 | /root/metal_ladder | Bar / Middle Counter N1 | 2 | Approved / committed | [bar_middle_counter_n1](.runtime/model-quality/agent-rolling/bar_middle_counter_n1/REPORT.md) | c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2 |
 | /root/frozen_display | Bar / Middle Counter N2 | 2 | Approved / committed | [bar_middle_counter_n2](.runtime/model-quality/agent-rolling/bar_middle_counter_n2/REPORT.md) | d19ee9e4d4ebb34581d1a9fbfc4ad87bce9de80e |
-| /root/wardrobe1 | Bar / Middle Counter S1 | 2 | Parent finishing / approved awaiting integration | [bar_middle_counter_s1](.runtime/model-quality/agent-rolling/bar_middle_counter_s1/REPORT.md) | Pending |
+| /root/wardrobe1 | Bar / Middle Counter S1 | 2 | Approved / committed | [bar_middle_counter_s1](.runtime/model-quality/agent-rolling/bar_middle_counter_s1/REPORT.md) | 57bc1c3883bdbd2612baf8bd444b1aab5a26d379 |
 | /root/wardrobe3 | Bar / Middle Counter S2 | 2 | Refining / reference matching | [bar_middle_counter_s2](.runtime/model-quality/agent-rolling/bar_middle_counter_s2/REPORT.md) | Pending |
-| /root/indoor_bin | Bar / Middle Counter S3 | 2 | Refining / reference matching | [bar_middle_counter_s3](.runtime/model-quality/agent-rolling/bar_middle_counter_s3/REPORT.md) | Pending |
+| /root/indoor_bin | Bar / Middle Counter S3 | 2 | Approved / committed | [bar_middle_counter_s3](.runtime/model-quality/agent-rolling/bar_middle_counter_s3/REPORT.md) | 57bc1c3883bdbd2612baf8bd444b1aab5a26d379 |
 | /root/metal_ladder | Bar / Middle Counter W1 | 2 | Approved / committed | [bar_middle_counter_w1](.runtime/model-quality/agent-rolling/bar_middle_counter_w1/REPORT.md) | d19ee9e4d4ebb34581d1a9fbfc4ad87bce9de80e |
-| /root/luxury_bed | Bar / Middle Counter N3 | 1 | Refining / reference matching | [bar_middle_counter_n3](.runtime/model-quality/agent-rolling/bar_middle_counter_n3/REPORT.md) | Pending |
+| /root/luxury_bed | Bar / Middle Counter N3 | 1 | Parent finishing / approved awaiting integration | [bar_middle_counter_n3](.runtime/model-quality/agent-rolling/bar_middle_counter_n3/REPORT.md) | Pending |
 | /root/vending_machine | Bar / Middle Counter N4 | 1 | Refining / reference matching | [bar_middle_counter_n4](.runtime/model-quality/agent-rolling/bar_middle_counter_n4/REPORT.md) | Pending |
-| /root/metal_ladder | Bar / Middle Counter S4 | 1 | Refining / reference matching | [bar_middle_counter_s4](.runtime/model-quality/agent-rolling/bar_middle_counter_s4/REPORT.md) | Pending |
+| /root/metal_ladder | Bar / Middle Counter S4 | 1 | Approved / committed | [bar_middle_counter_s4](.runtime/model-quality/agent-rolling/bar_middle_counter_s4/REPORT.md) | 57bc1c3883bdbd2612baf8bd444b1aab5a26d379 |
 | /root/frozen_display | Bar / Middle Counter EN | 1 | Refining / reference matching | [bar_middle_counter_en](.runtime/model-quality/agent-rolling/bar_middle_counter_en/REPORT.md) | Pending |
 | /root/wardrobe1 | Bar / Middle Counter ES | 1 | Refining / reference matching | [bar_middle_counter_es](.runtime/model-quality/agent-rolling/bar_middle_counter_es/REPORT.md) | Pending |
 | /root/wardrobe4 | Bar / Middle Counter WN | 1 | Refining / reference matching | [bar_middle_counter_wn](.runtime/model-quality/agent-rolling/bar_middle_counter_wn/REPORT.md) | Pending |
+| /root/indoor_bin | Bar / Middle Counter WS | 1 | Refining / reference matching | [bar_middle_counter_ws](.runtime/model-quality/agent-rolling/bar_middle_counter_ws/REPORT.md) | Pending |
+| /root/wardrobe5 | Casino / logo | 4 | Refining / reference matching | [casino_logo](.runtime/model-quality/agent-rolling/casino_logo/REPORT.md) | Pending |
+| /root/metal_ladder | Bar / Robot | 1 | Refining / reference matching | [bar_robot](.runtime/model-quality/agent-rolling/bar_robot/REPORT.md) | Pending |
+| /root/luxury_bed | KFC / Product Display3 | 1 | Refining / reference matching | [kfc_product_display3](.runtime/model-quality/agent-rolling/kfc_product_display3/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -233,6 +237,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **piano_white** — Approved / committed; `.runtime/model-quality/piano-white-parent`.
 - **institute_nurse** — Approved / committed; `.runtime/model-quality/institute-nurse-parent`.
 - **kfc_sign1** — Approved / committed; `.runtime/model-quality/kfc-sign1-parent`.
+- **bar_crane** — Parent finishing / approved awaiting integration: all actual sculpture parts connected; `.runtime/model-quality/bar-crane-parent`.
 
 ## Gate before immediate reassignment
 

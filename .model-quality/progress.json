@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "d19ee9e4d4ebb34581d1a9fbfc4ad87bce9de80e",
+      "review_commit": "57bc1c3883bdbd2612baf8bd444b1aab5a26d379",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -9963,8 +9963,16 @@
             "shisan_bar_34",
             "shisan_bar_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-s1-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-e1-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-s3-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-s4-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-service-taps-raised-seats-counter-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-service-taps-raised-seats-counter-geometry-delta.json"
+          ],
+          "review_commit": "57bc1c3883bdbd2612baf8bd444b1aab5a26d379"
         },
         "71161d823dc7": {
           "label": "shisan_bar / Bar Middle / Counter EN",
@@ -10036,8 +10044,16 @@
             "shisan_bar_42",
             "shisan_bar_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-s1-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-e1-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-s3-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-s4-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-service-taps-raised-seats-counter-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-service-taps-raised-seats-counter-geometry-delta.json"
+          ],
+          "review_commit": "57bc1c3883bdbd2612baf8bd444b1aab5a26d379"
         },
         "b531ea79c1ae": {
           "label": "shisan_bar / Bar Middle / Counter S2",
@@ -10054,16 +10070,32 @@
             "shisan_bar_46",
             "shisan_bar_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-s1-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-e1-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-s3-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-s4-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-service-taps-raised-seats-counter-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-service-taps-raised-seats-counter-geometry-delta.json"
+          ],
+          "review_commit": "57bc1c3883bdbd2612baf8bd444b1aab5a26d379"
         },
         "335ceccbc31b": {
           "label": "shisan_bar / Bar Middle / Counter S4",
           "sprites": [
             "shisan_bar_29"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-s1-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-e1-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-s3-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-s4-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-service-taps-raised-seats-counter-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-service-taps-raised-seats-counter-geometry-delta.json"
+          ],
+          "review_commit": "57bc1c3883bdbd2612baf8bd444b1aab5a26d379"
         },
         "7cf4e6cef22e": {
           "label": "shisan_bar / Bar Middle / Counter W1",

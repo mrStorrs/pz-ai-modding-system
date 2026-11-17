@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **259/568 families and 846/1,621 variants reviewed.**
+2026-11-17. **263/568 families and 855/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-309 families and 775 variants are not yet completed. In-game checks remain pending.
+305 families and 766 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,324,482 triangles, maximum 4,986, 19 atlas pages, 157,368,320 RGBA
+budget: 1,339,150 triangles, maximum 4,986, 19 atlas pages, 157,368,320 RGBA
 bytes with four mip levels (150.08 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3139,3 +3139,17 @@ Rollback `.runtime/model-quality/raccoon-refined-joined-counter-n2-w1-before-202
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-joined-counter-n2-w1 integration: `d19ee9e4d4ebb34581d1a9fbfc4ad87bce9de80e`.
+
+
+Four self-refined families/nine original variants independently reviewed by parent. Bar / Middle Counter E1: Parent fresh native4/9072, exact tested OBJ/MTL/PNG and current generator verified. Actual both whole assemblies and all4 individual source/before/front/rear/side views inspected.117 closed positive parts/whole, no duplicate/unmatched/nonmanifold edges after clip subdivision, floor0/area conservation and actual pan recess/mug mouth/pump/slab/tread-bracket-body contacts/source/cache/localUV pass. Original artwork/three beer engines/six mugs/bottle and source-specific ownership retained. Physical structural world-grid seam differs from original painter masks; quantified whole IoU .939/.948 and individual .804/.902/.905/.861; alternate screen cut worsened3of4. No final correction needed. Bar / Middle Counter S1: Parent fresh native2/2956, exact tested OBJ/MTL/PNG bytes and current generator independently verified. Actual whole and both section original/before/front/rear/side plus alpha-aware glass inspected.86 closed positive outward components, zero duplicates, area/volume partition error below2e-7/5e-8, actual floor0/body-slab/elevated annular stool base and tread-cabinet overlaps/base apertures/C spaces/open tumbler/dish rays/source/cache/localUV/unit normals pass. Original contents/graphics and worn cushions retained; no final correction needed. Bar / Middle Counter S3: Parent fresh native2/2512 and exact tested OBJ/MTL/PNG/current generator verified. Actual whole/both sections original-before/front/rear/side, alpha-aware and fixed projection inspected.20 closed positive raw/actual parts, no duplicate geometry, area conservation2.132e-7, actual beam-end recesses .095/open vessel floor/closed bottle/seat-arm-beam-body-rail overlap, air below raised seats/floor0/source/cache/localUV/unit normals pass. Original graphics/wear/irregular mats/printed marks retained; hidden rear inferred. No final correction needed. Bar / Middle Counter S4: Parent fresh native1/452 and exact tested OBJ/MTL/PNG/current generator verified. Actual original-before/front/rear/side and fixed source evidence inspected.27 closed positive shells, no duplicates, floor0/actual two tread mounts embedded in sloped case and rail overlap/ashtray .014 recess/slab seating/source/cache/localUV/unit normals pass. Original mint-white-yellow marks and both graphics retained; no invented stool/service bay/Facing/Grid. No final correction needed. Parent removed scratch workspace-discovery/sys.path setup from promoted S4; standard helper imports retain identical models. All builders immediately assigned different families independently of pack integration. E1 physical structural seams differ from original painter masks; exact known contents, source art and whole closure preserved rather than duplicate geometry. Tiny chrome/glass optical appearance and unseen rear construction remain limited by source evidence. No runtime placement or measured performance claim. Cammy and Crane remain unapproved parent finishing and are not credited.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,339,150
+triangles, max 4,986, 19 pages and 150.08 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-service-taps-raised-seats-counter-geometry-delta.json` verifies all 1,608 outside-target
+vertex/normal streams and source metadata against d19ee9e4d4ebb34581d1a9fbfc4ad87bce9de80e. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-service-taps-raised-seats-counter-before-20261117-142858/` contains 1,670 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-service-taps-raised-seats-counter integration: `57bc1c3883bdbd2612baf8bd444b1aab5a26d379`.
