@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **126/568 families and 435/1,621 variants reviewed.**
+2026-11-16. **127/568 families and 439/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-442 families and 1,186 variants are unreviewed. In-game checks remain pending.
+441 families and 1,182 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 692,809 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 696,585 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 229 offline regressions and
+These are static counts, not measured frame times. All 230 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1669,3 +1669,29 @@ Rollback `.runtime/model-quality/raccoon-steel-board-before-20261116-220050/` co
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved steel-board integration: `65fee5332887ec8daa02083753f290fef8e1b7d1`.
+
+
+One Tool Box1 family/four facings integrated after individual parent approval and
+immediate reassignment to Model Ship2. The rolling chest has two extended empty
+trays with finite walls/floors and exposed slides, four other closed drawers,
+separate silver pulls, a side push handle and four grounded casters. Parent
+removed scratch exporting code, corrected up-to15px source anchor errors and
+fitted per-facing source proportions while excluding the small ground shadow.
+Original properties remain unchanged. Open-tray ray probes reach both floors,
+all four bases stay atZ0 and measured source bounds match their supplied art.
+Independent exact-four native3824 and actual-export front/rear/side reviews
+passed at `.runtime/model-quality/tool-box-parent/final-v1/`; all four final
+shared-atlas rows were inspected. New regression protects both empty drawers.
+Hidden internal slides and fine folded-edge/caster hardware remain inferred.
+
+Full native loading passes 1,621 bindings, zero unresolved, 696,585
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 230 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-tool-box-geometry-delta.json` verifies all 1,617 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 65fee53. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-tool-box-before-20261116-220459/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved tool-box integration: `339f4d447aee1ea6b312b8338d5f9ffa5c97af97`.

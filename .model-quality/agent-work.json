@@ -1021,12 +1021,12 @@
         "shisan_furniture_4_11"
       ],
       "agent": "/root/vending_machine",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/metal_tool_box1",
       "parent_findings": [
         "Parent removed standalone scratch exporter from promotable module and calibrated source-sized geometry/anchors for every facing, retaining floor Z0. Exact native4/3824, all actual-export front/rear/side views, both empty drawer openings and source-projection probes passed."
       ],
-      "approved_commit": null
+      "approved_commit": "339f4d447aee1ea6b312b8338d5f9ffa5c97af97"
     },
     {
       "slug": "special_alternator",
@@ -1159,11 +1159,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve reference steel columns and continuous car chalkboard committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "65fee5332887ec8daa02083753f290fef8e1b7d1",
-    "last_approved_asset_commit": "65fee5332887ec8daa02083753f290fef8e1b7d1",
-    "visual_evidence": ".runtime/model-quality/raccoon-steel-board-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-steel-board-v1-build.log"
+    "status": "Approve source-aligned open-drawer rolling tool cabinet committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "339f4d447aee1ea6b312b8338d5f9ffa5c97af97",
+    "last_approved_asset_commit": "339f4d447aee1ea6b312b8338d5f9ffa5c97af97",
+    "visual_evidence": ".runtime/model-quality/raccoon-tool-box-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-tool-box-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

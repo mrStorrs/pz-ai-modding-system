@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "65fee5332887ec8daa02083753f290fef8e1b7d1",
+      "review_commit": "339f4d447aee1ea6b312b8338d5f9ffa5c97af97",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11880,8 +11880,13 @@
             "shisan_furniture_4_8",
             "shisan_furniture_4_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/tool-box-parent/final-v1",
+            ".runtime/model-quality/raccoon-tool-box-pack-review-v1",
+            ".runtime/model-quality/raccoon-tool-box-geometry-delta.json"
+          ],
+          "review_commit": "339f4d447aee1ea6b312b8338d5f9ffa5c97af97"
         },
         "6a18e84dbda8": {
           "label": "shisan_furniture_4 / Metal / Tool Box2",

@@ -74,7 +74,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luxury_bed | shisan_furniture_4 / Tire9 | 1 | Approved / committed | [tire9](.runtime/model-quality/agent-rolling/tire9/REPORT.md) | 2cffbc43e8fb91ed051d8c1e08e1c634937cd0ee |
 | /root/metal_ladder | shisan_furniture_4 / Dilapidated / Tire Machine | 4 | Parent review / finishing | [tire_machine](.runtime/model-quality/agent-rolling/tire_machine/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_4 / Drawing Board / Car | 4 | Approved / committed | [car_drawing_board](.runtime/model-quality/agent-rolling/car_drawing_board/REPORT.md) | 65fee5332887ec8daa02083753f290fef8e1b7d1 |
-| /root/vending_machine | shisan_furniture_4 / Metal / Tool Box1 | 4 | Approved / pending integration | [metal_tool_box1](.runtime/model-quality/agent-rolling/metal_tool_box1/REPORT.md) | Pending |
+| /root/vending_machine | shisan_furniture_4 / Metal / Tool Box1 | 4 | Approved / committed | [metal_tool_box1](.runtime/model-quality/agent-rolling/metal_tool_box1/REPORT.md) | 339f4d447aee1ea6b312b8338d5f9ffa5c97af97 |
 | /root/wardrobe3 | shisan_furniture_4 / Specially / Alternator | 2 | Parent review / finishing | [special_alternator](.runtime/model-quality/agent-rolling/special_alternator/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_furniture_4 / Steel / Column | 2 | Approved / committed | [steel_column](.runtime/model-quality/agent-rolling/steel_column/REPORT.md) | 65fee5332887ec8daa02083753f290fef8e1b7d1 |
 | /root/wardrobe4 | shisan_furniture_4 / Stack / Tire1 | 1 | Parent review / finishing | [stack_tire1](.runtime/model-quality/agent-rolling/stack_tire1/REPORT.md) | Pending |
