@@ -1881,10 +1881,12 @@
         "shisan_furniture_5_99"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Draft ready / parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine4",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent corrected diagonal simulator anchor/body height, grounded circular tire+treads and axle support, fuller closed fairing/molded tank with actual fuel cap, separate source-metal footboards and complete-component source cell ownership. Cabinet/fairing inward edge faces fixed. Real both-side paint/cutout sign backing/cropped source graphics retained. Native4/5104, all actual views, closed cabinet/tire volumes, floor0/no dup/cache/source integrity passed."
+      ],
+      "approved_commit": "4a7ac3b41565e5c679c28be9846c69f9eccf4e62"
     },
     {
       "slug": "industrial_plank",
@@ -2044,8 +2046,21 @@
         "shisan_bar_103"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Building initial draft",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_table2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "bar_speaker_cabinet",
+      "family": "shisan_bar / Speaker / Cabinet",
+      "sprites": [
+        "shisan_bar_84",
+        "shisan_bar_85"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_speaker_cabinet",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -2065,11 +2080,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve military flight arcade with open entry and both observed body sides committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "97122e871c4d8ccc8c5be2865b9f05f7d40a60cc",
-    "last_approved_asset_commit": "97122e871c4d8ccc8c5be2865b9f05f7d40a60cc",
-    "visual_evidence": ".runtime/model-quality/raccoon-arcade-machine2-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-arcade-machine2-v1-build.log"
+    "status": "Approve motorcycle arcade with grounded round tire and source-aligned simulator committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "4a7ac3b41565e5c679c28be9846c69f9eccf4e62",
+    "last_approved_asset_commit": "4a7ac3b41565e5c679c28be9846c69f9eccf4e62",
+    "visual_evidence": ".runtime/model-quality/raccoon-arcade-machine4-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-arcade-machine4-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

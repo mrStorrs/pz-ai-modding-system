@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **182/568 families and 595/1,621 variants reviewed.**
+2026-11-17. **183/568 families and 599/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-386 families and 1,026 variants are not yet completed. In-game checks remain pending.
+385 families and 1,022 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 949,257 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 954,025 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
-These are static counts, not measured frame times. All 292 offline regressions and
+These are static counts, not measured frame times. All 294 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2677,3 +2677,17 @@ Rollback `.runtime/model-quality/raccoon-arcade-machine2-before-20261117-072500/
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved arcade-machine2 integration: `97122e871c4d8ccc8c5be2865b9f05f7d40a60cc`.
+
+
+One ArcadeMachine4 family/four sprites passed parent finishing; builder immediately moved to Bar Speaker Cabinet. Parent corrected the simulator diagonal source anchor/body height while preserving a truly round rear tire, grounded tire treads and cabinet, aligned axle attachment, replaced oversized full floor slab with source-metal side footboards, built fuller faired body/molded tank and original fuel-cap graphic/finite fitting. Both observed body and cabinet livery sides remain on real surfaces. Cutout marquee has matching masked rear; small photo fields are cropped/source-resolution. Each original cell owns its complete cabinet or simulator component including overhangs, avoiding sliced tank/cabinet mismatch; all faces have one owner. Parent corrected inward cabinet/fairing edge faces detected by closure/winding probes. Exact native4/5104, every actual-export whole front/rear/side, positive closed cabinet0.940764/tire0.03494057 volumes, both components floorZ0/zero duplicates/cold-warm/source integrity pass. Two regressions protect outward cabinet and circular grounded tread. Full native1617/954025 and294 regressions pass;1613 outside-target vertex/normal streams/source metadata unchanged. Four excluded variants unchanged. Fine fairing casting, hidden engine/supports and tire tread detail inferred; runtime placement/pickup/camera and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 954,025
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 294 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-arcade-machine4-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against 97122e8. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-arcade-machine4-before-20261117-074458/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved arcade-machine4 integration: `4a7ac3b41565e5c679c28be9846c69f9eccf4e62`.
