@@ -3534,10 +3534,12 @@
         "shisan_bar_7"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_robot",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent fresh native1/3688 and exact tested OBJ/MTL/PNG/currentgenerator verified. Actual source-before/front/rear/side/fixed-source evidence inspected.92 closed positive outward parts/no duplicates/floor0/source/cache/localUV/opaque pass; actual one physical graph of92parts/186 contact witnesses,20 named anatomical joints/two positive sole floorareas/open pincer ray/bottle contacts six grip-arm components pass. Real gold-black bartender robot/turned visor+red sensor/pale harness/checkered finite apron/green bottle/heel housings match source; no generic photo mannequin. Original goodBed/bed metadata remains. Thin articulated silhouette IoU .83477 with source boundswithin1pixel; hidden back/joint depths and tiny engravings inferred. No final correction needed."
+      ],
+      "approved_commit": "0cca8a1a2f5b0feb3bb2a75db025882750c9254b",
       "refinement_owner": "/root/metal_ladder",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3628,9 +3630,11 @@
         "shisan_bar_117"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / unapproved cap and small contour refinement",
       "artifacts": ".runtime/model-quality/agent-rolling/industrial_searchlight",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent fresh native1/4456/exact tested exports/currentgenerator and actual allviews/fixed source inspected. Correct real twin columns/gaps/three-leg source support and66closedpositiveparts/58joint probes/source/cache/localUV pass. Parent retains exclusive top cap/header silhouette and small collar/brace contour final refinement; source .81462 IoU reflects remaining visible mismatch. Not approved or credited."
+      ],
       "approved_commit": null,
       "refinement_owner": "/root/wardrobe4",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
@@ -3643,10 +3647,12 @@
         "shisan_bar_6"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/decorative_light",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent fresh native2/7592, exact tested OBJ/MTL/PNG/currentgenerator verified. Actual both source-before/front/rear/side/fixed-source inspected. Actual object is thick weathered marquee A, real triangular aperture/lower foot notch, gold backing and161/139 finite domed bulbs, source-specific S/E outline/side wear retained.163/141 closed positive parts/no duplicates/floor0/source/cache/localUV pass; each actual bulb center has backing triangle/cap seating, backing-shell .002 embed and real aperture/notch rays pass. Source baked glow/shadow and aliasing limit fixed IoU .9059/.8672; no new emission/runtime light, original Radius4/R240G240B26 preserved. Hidden rear finish inferred. No final correction needed."
+      ],
+      "approved_commit": "0cca8a1a2f5b0feb3bb2a75db025882750c9254b",
       "refinement_owner": "/root/wardrobe3",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3660,10 +3666,12 @@
         "shisan_bar_83"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/juke_box",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent fresh native4/3886, exact tested OBJ/MTL/PNG/currentgenerator verified. Actual both whole/all4 sections source-before/front/rear/side/fixedsource and registered vent closeup inspected. Each assembled facing11 closed positive components/no duplicate/unpaired/multiple edges/11 real staggered vent holes;16 actual interior-overlap links connect all components to housing, actual plinth floor0/area .9983/area-volume partition conservation/source-cache-localUV and eight physical finish seed domains pass. Original leaning magenta electronic jukebox, recessed album/control display, lettering/wear, folded lifting loop and both known sticker/warning sides retained. Source ownership piecewise cap/front/base cuts no internalcaps, whole IoU .9712/.9700; unknown rear/loopcrosssection inferred. No final correction needed."
+      ],
+      "approved_commit": "0cca8a1a2f5b0feb3bb2a75db025882750c9254b",
       "refinement_owner": "/root/wardrobe5",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3728,12 +3736,12 @@
         "shisan_bar_61"
       ],
       "agent": "/root/vending_machine",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/metal_stove1",
       "parent_findings": [
         "Parent fresh native2/1032, exact tested OBJ/MTL/PNG/currentgenerator verified. Actual both source-before/front/rear/side/fixed source inspected.35 closed positive parts/facing/no duplicates/source/cache/reverse/localUV/normal/metadata pass; actual48 positive-interior joints/facing connect every component to floor, vent clear to recessed back and empty griddle probes pass. Source-specific shared rigid S/E cooker, eighteen real vent slats/three controls/empty cooking deck/three tapered splash rims, observed opposite-side grime retained. Source IoU .9815/.9879; hidden rear plain metal inferred. No final correction needed."
       ],
-      "approved_commit": null,
+      "approved_commit": "0cca8a1a2f5b0feb3bb2a75db025882750c9254b",
       "refinement_owner": "/root/vending_machine",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3762,8 +3770,87 @@
         "shisan_bar_87"
       ],
       "agent": "/root/vending_machine",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/pinball_machine",
+      "parent_findings": [
+        "Parent fresh native2/1040, exact tested OBJ/MTL/PNG/currentgenerator verified. Actual both source-before/front/rear/side/fixed-source evidence inspected. True object upright PACHINKO cabinet with finite R ornament/real bowl+lower opening, sloped controls/three buttons/payment housing, actual long frontslot/recessed backwall/display .006 behindbezel/raised sideplates and both known side graphics retained.29 closed positive components/facing/no duplicates/localUV/source/cache/reverse/metadata pass;63 actual positive-interior joints/facing connect all to floor, both Rfeet inroof and genuine opening/recess probes pass. Source IoU .9559/.9593, tiny R/trim raster limits and hidden rear inferred. No final correction needed."
+      ],
+      "approved_commit": null,
+      "refinement_owner": "/root/vending_machine",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "decoration_crane",
+      "family": "Decoration / Crane",
+      "sprites": [
+        "shisan_bar_70",
+        "shisan_bar_71"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/decoration_crane",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe3",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "vending_machine2",
+      "family": "Vending / Machine2",
+      "sprites": [
+        "shisan_furniture_3_16",
+        "shisan_furniture_3_17",
+        "shisan_furniture_3_18",
+        "shisan_furniture_3_19"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/vending_machine2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/metal_ladder",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "vending_machine3",
+      "family": "Vending / Machine3",
+      "sprites": [
+        "shisan_furniture_3_20",
+        "shisan_furniture_3_21"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/vending_machine3",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe4",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "vending_machine4",
+      "family": "Vending / Machine4",
+      "sprites": [
+        "shisan_furniture_3_22",
+        "shisan_furniture_3_23"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/vending_machine4",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe5",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "wire_mesh_restricted2",
+      "family": "Wire Mesh / Restricted2",
+      "sprites": [
+        "shisan_metalfence_1",
+        "shisan_metalfence_2"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wire_mesh_restricted2",
       "parent_findings": [],
       "approved_commit": null,
       "refinement_owner": "/root/vending_machine",
@@ -3829,14 +3916,19 @@
       "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/kfc-product-display6-parent",
       "approved_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff"
+    },
+    {
+      "family": "industrial_searchlight",
+      "status": "Parent finishing / not approved: cap/header and small contours",
+      "artifacts": ".runtime/model-quality/industrial-searchlight-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine casino crest original menus and remaining service bars committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff",
-    "last_approved_asset_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-v1-build.log"
+    "status": "Approve grounded marquee griddle bartender robot and electronic jukebox committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "0cca8a1a2f5b0feb3bb2a75db025882750c9254b",
+    "last_approved_asset_commit": "0cca8a1a2f5b0feb3bb2a75db025882750c9254b",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-grounded-marquee-and-griddle-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-grounded-marquee-and-griddle-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

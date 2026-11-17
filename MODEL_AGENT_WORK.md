@@ -222,21 +222,26 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe4 | Bar / Middle Counter WN | 1 | Approved / committed | [bar_middle_counter_wn](.runtime/model-quality/agent-rolling/bar_middle_counter_wn/REPORT.md) | c49871831f42cf3ca46f3fcd89a06232102601f6 |
 | /root/indoor_bin | Bar / Middle Counter WS | 1 | Approved / committed | [bar_middle_counter_ws](.runtime/model-quality/agent-rolling/bar_middle_counter_ws/REPORT.md) | c49871831f42cf3ca46f3fcd89a06232102601f6 |
 | /root/wardrobe5 | Casino / logo | 4 | Approved / committed | [casino_logo](.runtime/model-quality/agent-rolling/casino_logo/REPORT.md) | 7d29a8c0600f3283ac22cc0010c595669b0ad7ff |
-| /root/metal_ladder | Bar / Robot | 1 | Refining / reference matching | [bar_robot](.runtime/model-quality/agent-rolling/bar_robot/REPORT.md) | Pending |
+| /root/metal_ladder | Bar / Robot | 1 | Approved / committed | [bar_robot](.runtime/model-quality/agent-rolling/bar_robot/REPORT.md) | 0cca8a1a2f5b0feb3bb2a75db025882750c9254b |
 | /root/luxury_bed | KFC / Product Display3 | 1 | Approved / committed | [kfc_product_display3](.runtime/model-quality/agent-rolling/kfc_product_display3/REPORT.md) | 7d29a8c0600f3283ac22cc0010c595669b0ad7ff |
 | /root/wardrobe4 | KFC / Product Display4 | 1 | Approved / committed | [kfc_product_display4](.runtime/model-quality/agent-rolling/kfc_product_display4/REPORT.md) | 7d29a8c0600f3283ac22cc0010c595669b0ad7ff |
 | /root/indoor_bin | KFC / Product Display5 | 1 | Approved / committed | [kfc_product_display5](.runtime/model-quality/agent-rolling/kfc_product_display5/REPORT.md) | 7d29a8c0600f3283ac22cc0010c595669b0ad7ff |
 | /root/frozen_display | KFC / Product Display6 | 1 | Approved / committed | [kfc_product_display6](.runtime/model-quality/agent-rolling/kfc_product_display6/REPORT.md) | 7d29a8c0600f3283ac22cc0010c595669b0ad7ff |
 | /root/wardrobe1 | KFC / Product Display7 | 1 | Approved / committed | [kfc_product_display7](.runtime/model-quality/agent-rolling/kfc_product_display7/REPORT.md) | 7d29a8c0600f3283ac22cc0010c595669b0ad7ff |
-| /root/wardrobe4 | Industrial / Searchlight | 1 | Refining / reference matching | [industrial_searchlight](.runtime/model-quality/agent-rolling/industrial_searchlight/REPORT.md) | Pending |
-| /root/wardrobe3 | Decorative / Light | 2 | Refining / reference matching | [decorative_light](.runtime/model-quality/agent-rolling/decorative_light/REPORT.md) | Pending |
-| /root/wardrobe5 | Juke / Box | 4 | Refining / reference matching | [juke_box](.runtime/model-quality/agent-rolling/juke_box/REPORT.md) | Pending |
+| /root/wardrobe4 | Industrial / Searchlight | 1 | Parent finishing / unapproved cap and small contour refinement | [industrial_searchlight](.runtime/model-quality/agent-rolling/industrial_searchlight/REPORT.md) | Pending |
+| /root/wardrobe3 | Decorative / Light | 2 | Approved / committed | [decorative_light](.runtime/model-quality/agent-rolling/decorative_light/REPORT.md) | 0cca8a1a2f5b0feb3bb2a75db025882750c9254b |
+| /root/wardrobe5 | Juke / Box | 4 | Approved / committed | [juke_box](.runtime/model-quality/agent-rolling/juke_box/REPORT.md) | 0cca8a1a2f5b0feb3bb2a75db025882750c9254b |
 | /root/luxury_bed | Kitchen / Rack | 4 | Refining / reference matching | [kitchen_rack](.runtime/model-quality/agent-rolling/kitchen_rack/REPORT.md) | Pending |
 | /root/wardrobe1 | Metal / Locker | 6 | Refining / reference matching | [metal_locker](.runtime/model-quality/agent-rolling/metal_locker/REPORT.md) | Pending |
 | /root/indoor_bin | Metal / LowRack | 4 | Refining / reference matching | [metal_low_rack](.runtime/model-quality/agent-rolling/metal_low_rack/REPORT.md) | Pending |
-| /root/vending_machine | Metal / Stove1 | 2 | Parent finishing / approved awaiting integration | [metal_stove1](.runtime/model-quality/agent-rolling/metal_stove1/REPORT.md) | Pending |
+| /root/vending_machine | Metal / Stove1 | 2 | Approved / committed | [metal_stove1](.runtime/model-quality/agent-rolling/metal_stove1/REPORT.md) | 0cca8a1a2f5b0feb3bb2a75db025882750c9254b |
 | /root/frozen_display | Metal / kitchenRack | 4 | Refining / reference matching | [metal_kitchen_rack](.runtime/model-quality/agent-rolling/metal_kitchen_rack/REPORT.md) | Pending |
-| /root/vending_machine | Pinball / Machine | 2 | Refining / reference matching | [pinball_machine](.runtime/model-quality/agent-rolling/pinball_machine/REPORT.md) | Pending |
+| /root/vending_machine | Pinball / Machine | 2 | Parent finishing / approved awaiting integration | [pinball_machine](.runtime/model-quality/agent-rolling/pinball_machine/REPORT.md) | Pending |
+| /root/wardrobe3 | Decoration / Crane | 2 | Refining / reference matching | [decoration_crane](.runtime/model-quality/agent-rolling/decoration_crane/REPORT.md) | Pending |
+| /root/metal_ladder | Vending / Machine2 | 4 | Refining / reference matching | [vending_machine2](.runtime/model-quality/agent-rolling/vending_machine2/REPORT.md) | Pending |
+| /root/wardrobe4 | Vending / Machine3 | 2 | Refining / reference matching | [vending_machine3](.runtime/model-quality/agent-rolling/vending_machine3/REPORT.md) | Pending |
+| /root/wardrobe5 | Vending / Machine4 | 2 | Refining / reference matching | [vending_machine4](.runtime/model-quality/agent-rolling/vending_machine4/REPORT.md) | Pending |
+| /root/vending_machine | Wire Mesh / Restricted2 | 2 | Refining / reference matching | [wire_mesh_restricted2](.runtime/model-quality/agent-rolling/wire_mesh_restricted2/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -253,6 +258,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **bar_crane** — Approved / committed; `.runtime/model-quality/bar-crane-parent`.
 - **kfc_product_display7** — Approved / committed; `.runtime/model-quality/kfc-product-display7-parent`.
 - **kfc_product_display6** — Approved / committed; `.runtime/model-quality/kfc-product-display6-parent`.
+- **industrial_searchlight** — Parent finishing / not approved: cap/header and small contours; `.runtime/model-quality/industrial-searchlight-parent`.
 
 ## Gate before immediate reassignment
 

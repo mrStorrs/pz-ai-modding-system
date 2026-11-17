@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **277/568 families and 874/1,621 variants reviewed.**
+2026-11-17. **281/568 families and 883/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-291 families and 747 variants are not yet completed. In-game checks remain pending.
+287 families and 738 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,367,362 triangles, maximum 4,986, 20 atlas pages, 174,080,000 RGBA
+budget: 1,382,800 triangles, maximum 4,986, 20 atlas pages, 174,080,000 RGBA
 bytes with four mip levels (166.02 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3195,3 +3195,17 @@ Rollback `.runtime/model-quality/raccoon-refined-casino-counters-framed-advertis
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-casino-counters-framed-advertisements integration: `7d29a8c0600f3283ac22cc0010c595669b0ad7ff`.
+
+
+Four independently self-refined and parent-reviewed families/nine original variants. Bar / Robot: Parent fresh native1/3688 and exact tested OBJ/MTL/PNG/currentgenerator verified. Actual source-before/front/rear/side/fixed-source evidence inspected.92 closed positive outward parts/no duplicates/floor0/source/cache/localUV/opaque pass; actual one physical graph of92parts/186 contact witnesses,20 named anatomical joints/two positive sole floorareas/open pincer ray/bottle contacts six grip-arm components pass. Real gold-black bartender robot/turned visor+red sensor/pale harness/checkered finite apron/green bottle/heel housings match source; no generic photo mannequin. Original goodBed/bed metadata remains. Thin articulated silhouette IoU .83477 with source boundswithin1pixel; hidden back/joint depths and tiny engravings inferred. No final correction needed. Decorative / Light: Parent fresh native2/7592, exact tested OBJ/MTL/PNG/currentgenerator verified. Actual both source-before/front/rear/side/fixed-source inspected. Actual object is thick weathered marquee A, real triangular aperture/lower foot notch, gold backing and161/139 finite domed bulbs, source-specific S/E outline/side wear retained.163/141 closed positive parts/no duplicates/floor0/source/cache/localUV pass; each actual bulb center has backing triangle/cap seating, backing-shell .002 embed and real aperture/notch rays pass. Source baked glow/shadow and aliasing limit fixed IoU .9059/.8672; no new emission/runtime light, original Radius4/R240G240B26 preserved. Hidden rear finish inferred. No final correction needed. Juke / Box: Parent fresh native4/3886, exact tested OBJ/MTL/PNG/currentgenerator verified. Actual both whole/all4 sections source-before/front/rear/side/fixedsource and registered vent closeup inspected. Each assembled facing11 closed positive components/no duplicate/unpaired/multiple edges/11 real staggered vent holes;16 actual interior-overlap links connect all components to housing, actual plinth floor0/area .9983/area-volume partition conservation/source-cache-localUV and eight physical finish seed domains pass. Original leaning magenta electronic jukebox, recessed album/control display, lettering/wear, folded lifting loop and both known sticker/warning sides retained. Source ownership piecewise cap/front/base cuts no internalcaps, whole IoU .9712/.9700; unknown rear/loopcrosssection inferred. No final correction needed. Metal / Stove1: Parent fresh native2/1032, exact tested OBJ/MTL/PNG/currentgenerator verified. Actual both source-before/front/rear/side/fixed source inspected.35 closed positive parts/facing/no duplicates/source/cache/reverse/localUV/normal/metadata pass; actual48 positive-interior joints/facing connect every component to floor, vent clear to recessed back and empty griddle probes pass. Source-specific shared rigid S/E cooker, eighteen real vent slats/three controls/empty cooking deck/three tapered splash rims, observed opposite-side grime retained. Source IoU .9815/.9879; hidden rear plain metal inferred. No final correction needed. Parent removed scratch workspace-discovery/sys.path setup from promoted Robot; standard helper imports retain identical models. Every original/before/actual front-rear-side and fixed-source comparison, whole and individual pieces where relevant, tested native export identity/source/cache/localUV and actual intended support proofs reviewed. All builders immediately received different individual families before shared integration. Native geometry and all original metadata preserved; no new light, stove or robot behavior. Inferred unseen rear/joint internals, baked source glow/shadow/antialias and fine engraving limits remain explicit, with no runtime/performance claim. Cammy and Searchlight remain unapproved parent final fixes and are not credited.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,382,800
+triangles, max 4,986, 20 pages and 166.02 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-grounded-marquee-and-griddle-geometry-delta.json` verifies all 1,608 outside-target
+vertex/normal streams and source metadata against 7d29a8c0600f3283ac22cc0010c595669b0ad7ff. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-grounded-marquee-and-griddle-before-20261117-151117/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-grounded-marquee-and-griddle integration: `0cca8a1a2f5b0feb3bb2a75db025882750c9254b`.

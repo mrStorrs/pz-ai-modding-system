@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff",
+      "review_commit": "0cca8a1a2f5b0feb3bb2a75db025882750c9254b",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -9887,8 +9887,16 @@
           "sprites": [
             "shisan_bar_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/decorative-light-parent/first-v1",
+            ".runtime/model-quality/metal-stove1-parent/first-v1",
+            ".runtime/model-quality/bar-robot-parent/first-v1",
+            ".runtime/model-quality/juke-box-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-grounded-marquee-and-griddle-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-grounded-marquee-and-griddle-geometry-delta.json"
+          ],
+          "review_commit": "0cca8a1a2f5b0feb3bb2a75db025882750c9254b"
         },
         "f3c99d1a9017": {
           "label": "shisan_bar / Bar / Table1",
@@ -10337,8 +10345,16 @@
             "shisan_bar_5",
             "shisan_bar_6"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/decorative-light-parent/first-v1",
+            ".runtime/model-quality/metal-stove1-parent/first-v1",
+            ".runtime/model-quality/bar-robot-parent/first-v1",
+            ".runtime/model-quality/juke-box-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-grounded-marquee-and-griddle-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-grounded-marquee-and-griddle-geometry-delta.json"
+          ],
+          "review_commit": "0cca8a1a2f5b0feb3bb2a75db025882750c9254b"
         },
         "b321a1b460e1": {
           "label": "shisan_bar / Industrial / Searchlight",
@@ -10356,8 +10372,16 @@
             "shisan_bar_82",
             "shisan_bar_83"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/decorative-light-parent/first-v1",
+            ".runtime/model-quality/metal-stove1-parent/first-v1",
+            ".runtime/model-quality/bar-robot-parent/first-v1",
+            ".runtime/model-quality/juke-box-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-grounded-marquee-and-griddle-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-grounded-marquee-and-griddle-geometry-delta.json"
+          ],
+          "review_commit": "0cca8a1a2f5b0feb3bb2a75db025882750c9254b"
         },
         "1cba55396187": {
           "label": "shisan_bar / Kitchen / Rack",
@@ -10400,8 +10424,16 @@
             "shisan_bar_60",
             "shisan_bar_61"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/decorative-light-parent/first-v1",
+            ".runtime/model-quality/metal-stove1-parent/first-v1",
+            ".runtime/model-quality/bar-robot-parent/first-v1",
+            ".runtime/model-quality/juke-box-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-grounded-marquee-and-griddle-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-grounded-marquee-and-griddle-geometry-delta.json"
+          ],
+          "review_commit": "0cca8a1a2f5b0feb3bb2a75db025882750c9254b"
         },
         "3f5dba5d2680": {
           "label": "shisan_bar / Metal / kitchenRack",
