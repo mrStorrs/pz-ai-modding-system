@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **137/568 families and 461/1,621 variants reviewed.**
+2026-11-16. **138/568 families and 463/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-431 families and 1,160 variants are unreviewed. In-game checks remain pending.
+430 families and 1,158 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 728,285 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 732,525 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 240 offline regressions and
+These are static counts, not measured frame times. All 241 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1972,3 +1972,31 @@ Rollback `.runtime/model-quality/raccoon-stack-tire2-before-20261116-231920/` co
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved stack-tire2 integration: `d5b3511232889037ee659aa24126c1a6bb22ecf6`.
+
+
+One Model Ship1 family/two facings integrated after individual parent approval
+and immediate reassignment to The Ring. Parent increased finite cloth resolution
+and billow, narrowed the source's long thin fore jibs, added stern gallery/window
+and trim detail plus rope ladders, and seated broader gray hull bands on the real
+lofted section widths. Actual hull/deck, three masts, six square courses, fore/
+aft triangular cloth, bowsprit, rigging and small supported lanterns remain real
+geometry. Source wood/linen finishes are retained. Both source silhouettes and
+anchors were fitted; keel stays locallyZ0 with original tabletop flags intact.
+Independent exact-two native4376 and both actual-export source/before/front/
+rear/side reviews passed at ship1-parent/final-v2. Finite square cloth has paired
+directed edges and positive volume; new regression protects square/triangular
+cloth from inside-out closed shells. Both source bounding boxes match at pixel
+scale and both final shared-atlas rows were inspected. Tiny historical ornament,
+exact rigging routes and hidden stern/hull detail remain simplified/inferred.
+
+Full native loading passes 1,621 bindings, zero unresolved, 732,525
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 241 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-ship1-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against d5b3511. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-ship1-before-20261116-233057/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved ship1 integration: `6ddf43f5e7fc583f96e29761724e9eb3061351a8`.

@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "d5b3511232889037ee659aa24126c1a6bb22ecf6",
+      "review_commit": "6ddf43f5e7fc583f96e29761724e9eb3061351a8",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11918,8 +11918,13 @@
             "shisan_furniture_4_27",
             "shisan_furniture_4_28"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/ship1-parent/final-v2",
+            ".runtime/model-quality/raccoon-ship1-pack-review-v1",
+            ".runtime/model-quality/raccoon-ship1-geometry-delta.json"
+          ],
+          "review_commit": "6ddf43f5e7fc583f96e29761724e9eb3061351a8"
         },
         "7a7e8a284c00": {
           "label": "shisan_furniture_4 / Model / Ship2",
