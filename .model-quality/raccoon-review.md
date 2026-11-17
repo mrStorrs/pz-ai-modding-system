@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **208/568 families and 681/1,621 variants reviewed.**
+2026-11-17. **211/568 families and 697/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-360 families and 940 variants are not yet completed. In-game checks remain pending.
+357 families and 924 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,059,689 triangles, maximum 4,984, 18 atlas pages, 140,656,640 RGBA
+budget: 1,088,257 triangles, maximum 4,984, 18 atlas pages, 140,656,640 RGBA
 bytes with four mip levels (134.14 MiB).
 These are static counts, not measured frame times. All 301 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2971,3 +2971,17 @@ Rollback `.runtime/model-quality/raccoon-refined-black-piano-before-20261117-110
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-black-piano integration: `1e4bec9c83bdb05378a5093e46b3b8339ec9602b`.
+
+
+Three separately self-refined families/sixteen sprites passed independent parent final review without correction. Couch2 is a three-cell asymmetric cognac sofa with two backed seats, left arm, unbacked end extension, pale frame/grounded feet and original brown/sage/blush loose cushions. Builder refined twelve checkpoints including pillow occlusion/position, seat finishes and flat foot caps. Native12/27904,max3300; parent inspected all four actual whole front/rear/side views and twelve section comparisons. Independent18 closed positive parts, true floor0, zero assembly duplicate faces/T-junctions, exact surface-area preservation and254 shared cut vertices with normaldelta0/source/localUV/cache checks pass. Easel has three real grounded legs, leaning finite original horror painting, clipped printed note, tray/mast/rails/hinge/spreader; native2/664,13 closed positive components/facing, zero duplicate/unpaired/multiply-owned edges and24 floor vertices; fixed silhouette overlap.8752/.8766. Obstacle Prohibit is a folding timber A-frame with three signed boards, one mounted round lamp, four splayed legs and real spreaders; native2/792,15 closed positive parts/facing, actual front-gap/underboard/A-side rays, board thickness and four foot contacts pass. Source letters retained as tiny pixels, not invented text. Every released builder immediately began another family before pack integration. Hidden sofa underside/joinery, easel rear board and coupler/lamp hardware remain inferred; subpixel printed signs and baked lighting constrain detail. Cammy remains unapproved in the parent finishing queue and receives no completion credit. Runtime seating/placement/pickup/lighting and measured frame times remain pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,088,257
+triangles, max 4,984, 18 pages and 134.14 MiB four-mip RGBA.
+All 301 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-sofa-easel-barricade-geometry-delta.json` verifies all 1,601 outside-target
+vertex/normal streams and source metadata against 1e4bec9. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-sofa-easel-barricade-before-20261117-111122/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-sofa-easel-barricade integration: `996ee431c79796d9433cbdd2a87de734932c4ed7`.

@@ -158,13 +158,13 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/vending_machine | shisan_otherfurniture / Medical / Shelves3 | 2 | Approved / committed | [medical_shelves3](.runtime/model-quality/agent-rolling/medical_shelves3/REPORT.md) | 0ff3d03f5322b3c1c93b6864efeff8999a9441bc |
 | /root/frozen_display | shisan_otherfurniture / Tool / Shelves | 2 | Approved / committed | [tool_shelves](.runtime/model-quality/agent-rolling/tool_shelves/REPORT.md) | 58a3dc30edf1d08ce10638ce3fe483fcdaf101c3 |
 | /root/frozen_display | shisan_otherfurniture / Obstacle / Construction | 2 | Approved / committed | [obstacle_construction](.runtime/model-quality/agent-rolling/obstacle_construction/REPORT.md) | a22af7416246ac6001df6b0d2acf0a6fd3b2f531 |
-| /root/luxury_bed | shisan_livingroom / Luxury / Couch2 | 12 | Approved / integration pending | [luxury_couch2](.runtime/model-quality/agent-rolling/luxury_couch2/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_livingroom / Luxury / Couch2 | 12 | Approved / committed | [luxury_couch2](.runtime/model-quality/agent-rolling/luxury_couch2/REPORT.md) | 996ee431c79796d9433cbdd2a87de734932c4ed7 |
 | /root/wardrobe1 | shisan_otherfurniture / Vaccine Institute / Research Platform | 12 | Refining / reference matching | [research_platform](.runtime/model-quality/agent-rolling/research_platform/REPORT.md) | Pending |
 | /root/indoor_bin | shisan_otherfurniture / Decoration / Microscope | 2 | Refining / reference matching | [microscope](.runtime/model-quality/agent-rolling/microscope/REPORT.md) | Pending |
 | /root/vending_machine | Tool / Table | 4 | Refining / reference matching | [tool_table](.runtime/model-quality/agent-rolling/tool_table/REPORT.md) | Pending |
 | /root/wardrobe3 | Luxury / Wall Lamp1 | 2 | Refining / reference matching | [luxury_wall_lamp1](.runtime/model-quality/agent-rolling/luxury_wall_lamp1/REPORT.md) | Pending |
-| /root/frozen_display | Obstacle / Prohibit | 2 | Approved / integration pending | [obstacle_prohibit](.runtime/model-quality/agent-rolling/obstacle_prohibit/REPORT.md) | Pending |
-| /root/wardrobe5 | ResidentEvil / Easel | 2 | Approved / integration pending | [resident_evil_easel](.runtime/model-quality/agent-rolling/resident_evil_easel/REPORT.md) | Pending |
+| /root/frozen_display | Obstacle / Prohibit | 2 | Approved / committed | [obstacle_prohibit](.runtime/model-quality/agent-rolling/obstacle_prohibit/REPORT.md) | 996ee431c79796d9433cbdd2a87de734932c4ed7 |
+| /root/wardrobe5 | ResidentEvil / Easel | 2 | Approved / committed | [resident_evil_easel](.runtime/model-quality/agent-rolling/resident_evil_easel/REPORT.md) | 996ee431c79796d9433cbdd2a87de734932c4ed7 |
 | /root/wardrobe4 | Luxury / Pendant3 | 1 | Refining / reference matching | [luxury_pendant3](.runtime/model-quality/agent-rolling/luxury_pendant3/REPORT.md) | Pending |
 | /root/metal_ladder | Piano / White | 12 | Refining / reference matching | [piano_white](.runtime/model-quality/agent-rolling/piano_white/REPORT.md) | Pending |
 | /root/wardrobe5 | Luxury / Pendant4 | 1 | Refining / reference matching | [luxury_pendant4](.runtime/model-quality/agent-rolling/luxury_pendant4/REPORT.md) | Pending |

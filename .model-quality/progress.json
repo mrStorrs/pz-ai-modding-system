@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "1e4bec9c83bdb05378a5093e46b3b8339ec9602b",
+      "review_commit": "996ee431c79796d9433cbdd2a87de734932c4ed7",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -13223,8 +13223,19 @@
             "shisan_livingroom_36",
             "shisan_livingroom_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/agent-rolling/luxury_couch2/REPORT.md",
+            ".runtime/model-quality/luxury-couch2-parent/first-v1",
+            ".runtime/model-quality/luxury-couch2-parent/validation.json",
+            ".runtime/model-quality/resident-evil-easel-parent/first-v1",
+            ".runtime/model-quality/resident-evil-easel-parent/geometry-check.json",
+            ".runtime/model-quality/obstacle-prohibit-parent/first-v1",
+            ".runtime/model-quality/obstacle-prohibit-parent/checks.json",
+            ".runtime/model-quality/raccoon-refined-sofa-easel-barricade-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-sofa-easel-barricade-geometry-delta.json"
+          ],
+          "review_commit": "996ee431c79796d9433cbdd2a87de734932c4ed7"
         },
         "7766f1d91cd7": {
           "label": "shisan_livingroom / Luxury / Couch3",
@@ -13338,8 +13349,19 @@
             "shisan_livingroom_58",
             "shisan_livingroom_59"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/agent-rolling/luxury_couch2/REPORT.md",
+            ".runtime/model-quality/luxury-couch2-parent/first-v1",
+            ".runtime/model-quality/luxury-couch2-parent/validation.json",
+            ".runtime/model-quality/resident-evil-easel-parent/first-v1",
+            ".runtime/model-quality/resident-evil-easel-parent/geometry-check.json",
+            ".runtime/model-quality/obstacle-prohibit-parent/first-v1",
+            ".runtime/model-quality/obstacle-prohibit-parent/checks.json",
+            ".runtime/model-quality/raccoon-refined-sofa-easel-barricade-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-sofa-easel-barricade-geometry-delta.json"
+          ],
+          "review_commit": "996ee431c79796d9433cbdd2a87de734932c4ed7"
         },
         "56586ea9c8e9": {
           "label": "shisan_metalfence / Ming Chu / Billboard",
@@ -13535,8 +13557,19 @@
             "shisan_otherfurniture_22",
             "shisan_otherfurniture_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/agent-rolling/luxury_couch2/REPORT.md",
+            ".runtime/model-quality/luxury-couch2-parent/first-v1",
+            ".runtime/model-quality/luxury-couch2-parent/validation.json",
+            ".runtime/model-quality/resident-evil-easel-parent/first-v1",
+            ".runtime/model-quality/resident-evil-easel-parent/geometry-check.json",
+            ".runtime/model-quality/obstacle-prohibit-parent/first-v1",
+            ".runtime/model-quality/obstacle-prohibit-parent/checks.json",
+            ".runtime/model-quality/raccoon-refined-sofa-easel-barricade-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-sofa-easel-barricade-geometry-delta.json"
+          ],
+          "review_commit": "996ee431c79796d9433cbdd2a87de734932c4ed7"
         },
         "99ecd7a3469d": {
           "label": "shisan_otherfurniture / Obstacle / Wooden Fence1",
