@@ -238,16 +238,17 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/frozen_display | Metal / kitchenRack | 4 | Approved / committed | [metal_kitchen_rack](.runtime/model-quality/agent-rolling/metal_kitchen_rack/REPORT.md) | 69439d651409f6cbd335b6864254d487b24c6006 |
 | /root/vending_machine | Pinball / Machine | 2 | Approved / committed | [pinball_machine](.runtime/model-quality/agent-rolling/pinball_machine/REPORT.md) | bcf7257bd680921e225d4f129d64a414a7383686 |
 | /root/wardrobe3 | Decoration / Crane | 2 | Approved / committed | [decoration_crane](.runtime/model-quality/agent-rolling/decoration_crane/REPORT.md) | bcf7257bd680921e225d4f129d64a414a7383686 |
-| /root/metal_ladder | Vending / Machine2 | 4 | Refining / reference matching | [vending_machine2](.runtime/model-quality/agent-rolling/vending_machine2/REPORT.md) | Pending |
+| /root/metal_ladder | Vending / Machine2 | 4 | Parent finishing / independent review | [vending_machine2](.runtime/model-quality/agent-rolling/vending_machine2/REPORT.md) | Pending |
 | /root/wardrobe4 | Vending / Machine3 | 2 | Refining / reference matching | [vending_machine3](.runtime/model-quality/agent-rolling/vending_machine3/REPORT.md) | Pending |
 | /root/wardrobe5 | Vending / Machine4 | 2 | Approved / committed | [vending_machine4](.runtime/model-quality/agent-rolling/vending_machine4/REPORT.md) | 69439d651409f6cbd335b6864254d487b24c6006 |
-| /root/vending_machine | Wire Mesh / Restricted2 | 2 | Parent finishing / independent review | [wire_mesh_restricted2](.runtime/model-quality/agent-rolling/wire_mesh_restricted2/REPORT.md) | Pending |
+| /root/vending_machine | Wire Mesh / Restricted2 | 2 | Approved / committed | [wire_mesh_restricted2](.runtime/model-quality/agent-rolling/wire_mesh_restricted2/REPORT.md) | 67017bbb4e2e4464ba7596fa570d4a5bd3a4d27f |
 | /root/wardrobe3 | Eecorate / Plant3 | 1 | Approved / committed | [plant3](.runtime/model-quality/agent-rolling/plant3/REPORT.md) | fdc115f5b9228117a8759fd0c2f411cf98696818 |
 | /root/indoor_bin | shisan_plant / Eecorate / Plant4 | 1 | Refining / reference matching | [plant4](.runtime/model-quality/agent-rolling/plant4/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_plant / Eecorate / Plant5 | 1 | Refining / reference matching | [plant5](.runtime/model-quality/agent-rolling/plant5/REPORT.md) | Pending |
 | /root/frozen_display | shisan_plant / Eecorate / Plant6 | 1 | Refining / reference matching | [plant6](.runtime/model-quality/agent-rolling/plant6/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_plant / Eecorate / Plant7 | 1 | Refining / reference matching | [plant7](.runtime/model-quality/agent-rolling/plant7/REPORT.md) | Pending |
 | /root/vending_machine | shisan_plant / Eecorate / Plant8 | 1 | Refining / reference matching | [plant8](.runtime/model-quality/agent-rolling/plant8/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_plant / Eecorate / Plant9 | 1 | Refining / reference matching | [plant9](.runtime/model-quality/agent-rolling/plant9/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -269,7 +270,8 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **vending_machine4** — Approved / committed; `.runtime/model-quality/vending-machine4-parent`.
 - **metal_kitchen_rack** — Approved / committed; `.runtime/model-quality/metal-kitchen-rack-parent`.
 - **plant3** — Approved / committed; `.runtime/model-quality/plant3-parent`.
-- **wire_mesh_restricted2** — Parent finishing / independent review; `.runtime/model-quality/wire-mesh-restricted2-parent`.
+- **wire_mesh_restricted2** — Approved / committed; `.runtime/model-quality/wire-mesh-restricted2-parent`.
+- **vending_machine2** — Parent finishing / independent review; `.runtime/model-quality/vending-machine2-parent`.
 
 ## Gate before immediate reassignment
 

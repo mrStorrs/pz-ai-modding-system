@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **288/568 families and 899/1,621 variants reviewed.**
+2026-11-17. **289/568 families and 901/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-280 families and 722 variants are not yet completed. In-game checks remain pending.
+279 families and 720 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,417,062 triangles, maximum 4,986, 21 atlas pages, 178,954,240 RGBA
+budget: 1,422,626 triangles, maximum 4,986, 21 atlas pages, 178,954,240 RGBA
 bytes with four mip levels (170.66 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3251,3 +3251,17 @@ Rollback `.runtime/model-quality/raccoon-refined-strap-leaf-plant-and-work-light
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-strap-leaf-plant-and-work-light integration: `fdc115f5b9228117a8759fd0c2f411cf98696818`.
+
+
+One source-refined family/two original sprites independently parent-reviewed. Wire Mesh Restricted2: real two-sided tapered weathered concrete barrier, finite yellow-black hazardplate, upright rusty pin and actual chain-link field/flat barbedupperband, sourceoppositeEweavedirection retained. Builder corrected initialcoil interpretation toobservedflatupperband, realtwomounttabs ratherthaninventedbackposts, genuineopenwiregaps. Parentfresh native2/5584(2792each), exacttestedOBJ/MTL/PNG/currentgeneratoridentity; actualbothfront/rear/side andfixed-scale originalsource inspected. Parentreran actual232positiveclosedprimitives/226weldedgroups/facing,zero duplicate or unpairededges,842strict positiveinteriorjoints perfacing connect everyprimitive topositive-area floor0; eachmounttab independently plate/concrete and pin/concrete witnesses pass. Actual21mainfield+16upperband airrays perfacing pass. LocalUV/unitnormals/opaque/coldwarm/reverse/sourcehashes/originalprops/alteredsource-rejection andactualexistingmaterialobjects reused pass. EnvelopeIoU .9924/.9759 withboundswithin1sourcepixel; rawpixelmask .6857/.6400 honestlylower becauseoriginalstrokealpha~140/antialiasphase differsfromfiniteopaquesubpixelwires. Hiddenrearpaint/mountcrosssection/finetwistedjunctions conservative, sourceartuntouched. Builderimmediately movedPlant8;parentonlyfinalreviewfixes. No new runtimecode/lighting or measuredgame-performanceclaim.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,422,626
+triangles, max 4,986, 21 pages and 170.66 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-supported-chain-link-barrier-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against fdc115f5b9228117a8759fd0c2f411cf98696818. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-supported-chain-link-barrier-before-20261117-155458/` contains 1,674 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-supported-chain-link-barrier integration: `67017bbb4e2e4464ba7596fa570d4a5bd3a4d27f`.

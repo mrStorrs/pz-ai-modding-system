@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "fdc115f5b9228117a8759fd0c2f411cf98696818",
+      "review_commit": "67017bbb4e2e4464ba7596fa570d4a5bd3a4d27f",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -14100,8 +14100,13 @@
             "shisan_metalfence_1",
             "shisan_metalfence_2"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/wire-mesh-restricted2-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-supported-chain-link-barrier-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-supported-chain-link-barrier-geometry-delta.json"
+          ],
+          "review_commit": "67017bbb4e2e4464ba7596fa570d4a5bd3a4d27f"
         },
         "b9e29b50abac": {
           "label": "shisan_otherfurniture / Decoration / Microscope",

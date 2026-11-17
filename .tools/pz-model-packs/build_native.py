@@ -285,6 +285,7 @@ from raccoon_pinball_machine import make as raccoon_pinball_machine_model
 from raccoon_metal_kitchen_rack import make as raccoon_metal_kitchen_rack_model
 from raccoon_vending_machine4 import make as raccoon_vending_machine4_model
 from raccoon_industrial_searchlight import make as raccoon_industrial_searchlight_model
+from raccoon_wire_mesh_restricted2 import make as raccoon_wire_mesh_restricted2_model
 from raccoon_plant3 import make as raccoon_plant3_model
 from furniture_scope import reason as scope_reason
 from display_props import make as display_model
@@ -910,6 +911,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_metal_kitchen_rack_model, source_art=art),
             partial(raccoon_vending_machine4_model, source_art=art),
             partial(raccoon_industrial_searchlight_model, source_art=art),
+            partial(raccoon_wire_mesh_restricted2_model, source_art=art),
             partial(raccoon_plant3_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
