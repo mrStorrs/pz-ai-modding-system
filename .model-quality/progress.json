@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "11e2cc5388b834df4f71fc8ba14b6c623a895b19",
+      "review_commit": "b0fd37f3eb32e78cc31cc2bb04a5d52ff930270c",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12121,8 +12121,14 @@
             "shisan_furniture_4_78",
             "shisan_furniture_4_79"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/video-shelves1-parent/final-v2",
+            ".runtime/model-quality/video-shelves1-parent/probes.json",
+            ".runtime/model-quality/raccoon-video-shelves1-pack-review-v1",
+            ".runtime/model-quality/raccoon-video-shelves1-geometry-delta.json"
+          ],
+          "review_commit": "b0fd37f3eb32e78cc31cc2bb04a5d52ff930270c"
         },
         "01d32b7b8d18": {
           "label": "shisan_furniture_5 / Arcade / Machine1",

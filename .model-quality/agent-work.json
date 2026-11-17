@@ -1293,10 +1293,12 @@
         "shisan_furniture_4_79"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/video_shelves1",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent rectified continuous rear-plane vertical wood and source top-board grain, excluded transparent edges and removed repetitive per-segment wood scaling. Exact native8/3912 and all four actual-export front/rear/side whole assemblies passed. Every assembly978 triangles, zero duplicates, Z0 and preserved surface area; seven recessed bays and real shelf decks ray-tested."
+      ],
+      "approved_commit": "b0fd37f3eb32e78cc31cc2bb04a5d52ff930270c"
     },
     {
       "slug": "special_tire10",
@@ -1353,6 +1355,19 @@
       "artifacts": ".runtime/model-quality/agent-rolling/morgue_corpse_bag",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "street_bin3",
+      "family": "shisan_furniture_4 / Bin / StreetBin3",
+      "sprites": [
+        "shisan_furniture_4_92",
+        "shisan_furniture_4_93"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/street_bin3",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -1370,11 +1385,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve source-matched tabletop bird cage with mounted carry loop and seated perches committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "11e2cc5388b834df4f71fc8ba14b6c623a895b19",
-    "last_approved_asset_commit": "11e2cc5388b834df4f71fc8ba14b6c623a895b19",
-    "visual_evidence": ".runtime/model-quality/raccoon-bird-cage1-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-bird-cage1-v1-build.log"
+    "status": "Approve curved media shelving with continuous wood grain and exclusive split surfaces committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "b0fd37f3eb32e78cc31cc2bb04a5d52ff930270c",
+    "last_approved_asset_commit": "b0fd37f3eb32e78cc31cc2bb04a5d52ff930270c",
+    "visual_evidence": ".runtime/model-quality/raccoon-video-shelves1-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-video-shelves1-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **140/568 families and 467/1,621 variants reviewed.**
+2026-11-17. **141/568 families and 475/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-428 families and 1,154 variants are unreviewed. In-game checks remain pending.
+427 families and 1,146 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 742,285 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 745,429 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 243 offline regressions and
+These are static counts, not measured frame times. All 245 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2044,3 +2044,18 @@ Rollback `.runtime/model-quality/raccoon-bird-cage1-before-20261116-235443/` con
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved bird-cage1 integration: `11e2cc5388b834df4f71fc8ba14b6c623a895b19`.
+
+
+One Video Shelves1 family/eight variants passed individual parent review, followed immediately by assigning its builder StreetBin3. Parent rectified the original blank rear plane and top board separately, corrected grain direction/scale, mapped wood continuously over full height instead of repeating each segment, rejected transparent crop edges and adjusted source lighting. The empty two-column display retains seven shallow open bays per column, four closed lower drawers and oval pulls, real curved side caps and a full solid back. Exact native8/3912 and all four source/before/actual-export whole front/rear/side comparisons passed independently and after full integration. Every assembly has978 triangles, zero duplicate triangles, floorZ0 and partition surface area within0.000001 of the whole. Ray probes confirm seven recessed openings above real shelf decks. Two regressions protect openings and exclusive split ownership. Fine handle shapes, board-specific grain and concealed construction remain inferred.
+
+Full native loading passes 1,621 bindings, zero unresolved, 745,429
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 245 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-video-shelves1-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 11e2cc5. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-video-shelves1-before-20261117-001339/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved video-shelves1 integration: `b0fd37f3eb32e78cc31cc2bb04a5d52ff930270c`.
