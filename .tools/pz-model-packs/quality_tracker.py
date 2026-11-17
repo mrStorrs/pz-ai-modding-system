@@ -138,6 +138,18 @@ def render():
         "- [Begonia first pass](BEGONIA_MODEL_QUALITY.md): original 160-variant review and install history.",
         "- Initial installed payload and pack inventory: [rollout](MODEL_MOD_ROLLOUT.md).",
     ]
+    blocked = [
+        (mod, family)
+        for mod, pack in data["packs"].items()
+        for family in pack["families"].values()
+        if family["status"] == "blocked"
+    ]
+    if blocked:
+        text += ["", "## Unresolved exclusions", ""]
+        for mod, family in blocked:
+            text.append(
+                f"- {mod}: **{family['label']}** ({len(family['sprites'])} variants). {family['blocker']} This is not counted as completed."
+            )
     REPORT.write_text("\n".join(text) + "\n")
 
 

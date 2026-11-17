@@ -3,7 +3,11 @@ import json
 
 root = Path(__file__).resolve().parents[2]
 data = json.loads((root / ".model-quality/agent-work.json").read_text())
-pending = [a for a in data["assignments"] if not a["status"].startswith("Approved")]
+pending = [
+    a
+    for a in data["assignments"]
+    if not a["status"].startswith(("Approved", "Excluded"))
+]
 assert data["thread_limit"] <= 10 and len(pending) <= data["build_slots"] <= 9
 assert len({a["agent"] for a in pending}) == len(pending)
 assert data["finishing_owner"] == "parent" and data["fixes_returned_to_agents"] is False
@@ -31,7 +35,7 @@ for a in data["assignments"]:
     )
 lines += ["", "## Pending parent findings", ""]
 for a in data["assignments"]:
-    if not a["status"].startswith("Approved"):
+    if not a["status"].startswith(("Approved", "Excluded")):
         for finding in a.get("parent_findings", []):
             lines.append(f"- **{a['slug']}**: {finding}")
 lines += ["", "## Parent finishing queue", ""]

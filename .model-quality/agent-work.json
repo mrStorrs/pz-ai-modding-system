@@ -1672,12 +1672,12 @@
         "shisan_furniture_5_71"
       ],
       "agent": "/root/frozen_display",
-      "status": "Approved / parent finished; integration pending",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/guitar_amplifier",
       "parent_findings": [
         "Parent softened head edges, restored observed tiny roof nub, tightened gold control-strip proportions, enforced source opacity and fitted both original bounds. Native2/1000; all actual views, zero duplicates, recessed carry-grip vs solid side-wall probes pass. Original tabletop metadata untouched."
       ],
-      "approved_commit": null
+      "approved_commit": "dbe20434df73822709d43b63d410ac4a68e9dc49"
     },
     {
       "slug": "black_drum_stool",
@@ -1767,7 +1767,7 @@
         "shisan_furniture_5_35"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_cammy_white",
       "parent_findings": [],
       "approved_commit": null
@@ -1782,8 +1782,23 @@
         "shisan_furniture_5_39"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building initial draft",
+      "status": "Excluded / sexualized depiction of minor; no model draft",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_kitagawa",
+      "parent_findings": [
+        "Named minor Kitagawa Marin depicted in sexualized underwear. Do not reproduce; no model/source/live changes."
+      ],
+      "approved_commit": null
+    },
+    {
+      "slug": "arcade_machine5",
+      "family": "shisan_furniture_5 / Arcade / Machine5",
+      "sprites": [
+        "shisan_furniture_5_78",
+        "shisan_furniture_5_79"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine5",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1803,11 +1818,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve teal pedestal stool with source cushion wear and smoothly finished metal committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "577c89fc55ba884eb403bbfd97deaf20ce750c2d",
-    "last_approved_asset_commit": "577c89fc55ba884eb403bbfd97deaf20ce750c2d",
-    "visual_evidence": ".runtime/model-quality/raccoon-bar-stool-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-bar-stool-v1-build.log"
+    "status": "Approve slant-cab amplifier stack with original script and recessed carry grips committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "dbe20434df73822709d43b63d410ac4a68e9dc49",
+    "last_approved_asset_commit": "dbe20434df73822709d43b63d410ac4a68e9dc49",
+    "visual_evidence": ".runtime/model-quality/raccoon-guitar-amplifier-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-guitar-amplifier-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **166/568 families and 555/1,621 variants reviewed.**
+2026-11-17. **167/568 families and 557/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-402 families and 1,066 variants are unreviewed. In-game checks remain pending.
+401 families and 1,064 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 895,491 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
+budget: 896,267 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
 bytes with four mip levels (119.53 MiB).
-These are static counts, not measured frame times. All 274 offline regressions and
+These are static counts, not measured frame times. All 275 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2449,3 +2449,18 @@ Rollback `.runtime/model-quality/raccoon-bar-stool-before-20261117-050828/` cont
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved bar-stool integration: `577c89fc55ba884eb403bbfd97deaf20ce750c2d`.
+
+
+One compact guitar amplifier family/two facings passed parent review; builder immediately moved to a different family, then Arcade Machine5 after Kitagawa exclusion. Parent softened the actual head edges, restored observed tiny rear roof nub without inferring a new mechanism, tightened gold control-strip proportions and fitted original alpha bounds. Original white script logos and cleaned gold finish retained with physical controls, inset slanted cloth grille/piping and genuine recessed side grips. Exact native2/1000 and all actual-export front/rear/side views pass; original bounds, localZ0, zero duplicates and both handle/case-wall rays verified; original tabletop flags unchanged and no stand added. Regression protects25mm actual handle recesses. Full native1621/896267 and275 offline regressions pass. Fine knobs/source scripts and hidden rear are approximations; runtime tabletop placement/pickup and frame times pending. The separate Kitagawa family is explicitly blocked as a sexualized depiction of a named minor, unchanged and not counted completed; trackers retain the exclusion while its builder continues other furniture.
+
+Full native loading passes 1,621 bindings, zero unresolved, 896,267
+triangles, max 4,912, 18 pages and 119.53 MiB four-mip RGBA.
+All 275 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-guitar-amplifier-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 577c89f. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-guitar-amplifier-before-20261117-051345/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved guitar-amplifier integration: `dbe20434df73822709d43b63d410ac4a68e9dc49`.

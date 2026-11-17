@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "577c89fc55ba884eb403bbfd97deaf20ce750c2d",
+      "review_commit": "dbe20434df73822709d43b63d410ac4a68e9dc49",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12319,8 +12319,11 @@
             "shisan_furniture_5_38",
             "shisan_furniture_5_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "blocked",
+          "evidence": [
+            ".runtime/model-quality/agent-rolling/bar_kitagawa/REPORT.md"
+          ],
+          "blocker": "Cannot reproduce sexualized depiction of named minor; source and existing assets unchanged."
         },
         "1efd187a9f2f": {
           "label": "shisan_furniture_5 / Bar / Lazuli",
@@ -12396,8 +12399,14 @@
             "shisan_furniture_5_70",
             "shisan_furniture_5_71"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/guitar-amplifier-parent/first-v1",
+            ".runtime/model-quality/guitar-amplifier-parent/probes.json",
+            ".runtime/model-quality/raccoon-guitar-amplifier-pack-review-v1",
+            ".runtime/model-quality/raccoon-guitar-amplifier-geometry-delta.json"
+          ],
+          "review_commit": "dbe20434df73822709d43b63d410ac4a68e9dc49"
         },
         "9d81b08b7503": {
           "label": "shisan_furniture_5 / BlackHi / Hat",
