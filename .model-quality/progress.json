@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "d70bd5069954e08ac12db88562ddcdfd6a0ecca8",
+      "review_commit": "6882db291fb689b1f2e1f37482cfdc143db50575",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12571,8 +12571,14 @@
             "shisan_furniture_5_8",
             "shisan_furniture_5_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/wood-bookshelf3-parent/final-v3",
+            ".runtime/model-quality/wood-bookshelf3-parent/probes.json",
+            ".runtime/model-quality/raccoon-wood-bookshelf3-pack-review-v1",
+            ".runtime/model-quality/raccoon-wood-bookshelf3-geometry-delta.json"
+          ],
+          "review_commit": "6882db291fb689b1f2e1f37482cfdc143db50575"
         },
         "9286608079ef": {
           "label": "shisan_furniture_5 / Woodiness / Bookshelf4",

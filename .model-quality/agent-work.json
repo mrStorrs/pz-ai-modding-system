@@ -1561,10 +1561,12 @@
         "shisan_furniture_5_11"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wood_bookshelf3",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent reduced excessive case depth, added source-sampled recessed shelf shading, grounded crown rails and lower bead trim, fitted all four original bounds. Independent native4/6816, all views, cavity, closed shaped trim/feet and zero-duplicate probes pass."
+      ],
+      "approved_commit": "6882db291fb689b1f2e1f37482cfdc143db50575"
     },
     {
       "slug": "wood_bookshelf5",
@@ -1576,9 +1578,11 @@
         "shisan_furniture_5_15"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / parent finished; integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/wood_bookshelf5",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent enforced opaque finish margins, removed scratch dependencies, brightened actual sampled honey wood, shaded observed recess/undersides, and fitted whole S/E source bounds before exclusive grid partition. Native4/448; all whole views, zero duplicate assembly, Z0/cavity/sloped-tray probes pass."
+      ],
       "approved_commit": null
     },
     {
@@ -1673,8 +1677,34 @@
         "shisan_furniture_5_77"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/black_drum_stool",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "black_floor_tom",
+      "family": "shisan_furniture_5 / BlackFloorTom / Drum",
+      "sprites": [
+        "shisan_furniture_5_67",
+        "shisan_furniture_5_75"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/black_floor_tom",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "black_hi_hat",
+      "family": "shisan_furniture_5 / BlackHi / Hat",
+      "sprites": [
+        "shisan_furniture_5_68",
+        "shisan_furniture_5_76"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/black_hi_hat",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1694,11 +1724,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve Fanta merchandiser with four stocked tiers and conformal source labels committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "d70bd5069954e08ac12db88562ddcdfd6a0ecca8",
-    "last_approved_asset_commit": "d70bd5069954e08ac12db88562ddcdfd6a0ecca8",
-    "visual_evidence": ".runtime/model-quality/raccoon-vending7-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-vending7-v1-build.log"
+    "status": "Approve ornate ivory bookcase with recessed shelves and grounded curved trim committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "6882db291fb689b1f2e1f37482cfdc143db50575",
+    "last_approved_asset_commit": "6882db291fb689b1f2e1f37482cfdc143db50575",
+    "visual_evidence": ".runtime/model-quality/raccoon-wood-bookshelf3-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-wood-bookshelf3-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

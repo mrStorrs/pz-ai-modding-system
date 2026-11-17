@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **160/568 families and 533/1,621 variants reviewed.**
+2026-11-17. **161/568 families and 537/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-408 families and 1,088 variants are unreviewed. In-game checks remain pending.
+407 families and 1,084 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 866,069 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
+budget: 872,357 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
 bytes with four mip levels (119.53 MiB).
-These are static counts, not measured frame times. All 269 offline regressions and
+These are static counts, not measured frame times. All 270 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2359,3 +2359,18 @@ Rollback `.runtime/model-quality/raccoon-vending7-before-20261117-043817/` conta
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved vending7 integration: `d70bd5069954e08ac12db88562ddcdfd6a0ecca8`.
+
+
+One empty ornate ivory bookcase family/four facings passed parent review; builder immediately reassigned to BlackFloorTom Drum. Parent reduced excessive depth so five bays read as openings, applied source-sampled dark-to-light recessed shelf shading, attached previously floating crown end rails and lower bead trim, and fitted each original alpha silhouette/anchor. Actual curved crown, scalloped shelf-end trim, four cabriole feet and plain rear remain finite geometry; original ivory grain and dark interior sampled separately. Exact native4/6816 and all actual-export front/rear/side views pass independently and in shared atlas; floorZ0, zero duplicates, original bounds, actual recessed back and closed outward positive-volume foot/shaped trim verified. All270 regressions and full native1621/872357 pass. Carving and hidden finish are approximations; runtime placement/pickup and frame-time measurements pending.
+
+Full native loading passes 1,621 bindings, zero unresolved, 872,357
+triangles, max 4,912, 18 pages and 119.53 MiB four-mip RGBA.
+All 270 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-wood-bookshelf3-geometry-delta.json` verifies all 1,617 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against d70bd50. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-wood-bookshelf3-before-20261117-044242/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved wood-bookshelf3 integration: `6882db291fb689b1f2e1f37482cfdc143db50575`.
