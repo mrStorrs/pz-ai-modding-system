@@ -114,11 +114,12 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe3 | shisan_furniture_5 / Colorful / Balloon1 | 2 | Draft ready / awaiting parent review | [colorful_balloon1](.runtime/model-quality/agent-rolling/colorful_balloon1/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_5 / Military / Crate8 | 4 | Draft ready / awaiting parent review | [military_crate8](.runtime/model-quality/agent-rolling/military_crate8/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_furniture_5 / Bar / Stool | 4 | Draft ready / awaiting parent review | [bar_stool](.runtime/model-quality/agent-rolling/bar_stool/REPORT.md) | Pending |
-| /root/indoor_bin | shisan_furniture_5 / Woodiness / Bookshelf4 | 2 | Parent review / finishing | [wood_bookshelf4](.runtime/model-quality/agent-rolling/wood_bookshelf4/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_5 / Woodiness / Bookshelf4 | 2 | Approved / committed | [wood_bookshelf4](.runtime/model-quality/agent-rolling/wood_bookshelf4/REPORT.md) | 2b05c40b0225894f1bbffd94020355e2d0c6a0ee |
 | /root/frozen_display | shisan_furniture_5 / BlackGuitar / Amplifier | 2 | Draft ready / awaiting parent review | [guitar_amplifier](.runtime/model-quality/agent-rolling/guitar_amplifier/REPORT.md) | Pending |
 | /root/luxury_bed | shisan_furniture_5 / Black / Drum Stool | 2 | Draft ready / awaiting parent review | [black_drum_stool](.runtime/model-quality/agent-rolling/black_drum_stool/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_furniture_5 / BlackFloorTom / Drum | 2 | Draft ready / awaiting parent review | [black_floor_tom](.runtime/model-quality/agent-rolling/black_floor_tom/REPORT.md) | Pending |
-| /root/metal_ladder | shisan_furniture_5 / BlackHi / Hat | 2 | Building initial draft | [black_hi_hat](.runtime/model-quality/agent-rolling/black_hi_hat/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_furniture_5 / BlackHi / Hat | 2 | Draft ready / awaiting parent review | [black_hi_hat](.runtime/model-quality/agent-rolling/black_hi_hat/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_5 / BlackKick / Drum | 2 | Building initial draft | [black_kick_drum](.runtime/model-quality/agent-rolling/black_kick_drum/REPORT.md) | Pending |
 
 ## Pending parent findings
 

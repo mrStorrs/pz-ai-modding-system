@@ -1651,10 +1651,12 @@
         "shisan_furniture_5_21"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wood_bookshelf4",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent replaced overlapping beveled outer panels with one closed chamfered case ring (27 duplicate triangles removed), removed floating inner liner, sampled real shaded shelf finish, brought stock forward, seated all stacks/books and fitted both original silhouettes. Native2/3896 plus actual front/rear/side/alpha views and cavity/shelf/support/closed-case probes pass."
+      ],
+      "approved_commit": "2b05c40b0225894f1bbffd94020355e2d0c6a0ee"
     },
     {
       "slug": "guitar_amplifier",
@@ -1703,8 +1705,21 @@
         "shisan_furniture_5_76"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/black_hi_hat",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "black_kick_drum",
+      "family": "shisan_furniture_5 / BlackKick / Drum",
+      "sprites": [
+        "shisan_furniture_5_65",
+        "shisan_furniture_5_73"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/black_kick_drum",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1724,11 +1739,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve two-tier inclined literature rack with exclusive whole-assembly partition committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "dc0f274f116857f0867cf46d7f904ecb39af5d81",
-    "last_approved_asset_commit": "dc0f274f116857f0867cf46d7f904ecb39af5d81",
-    "visual_evidence": ".runtime/model-quality/raccoon-wood-bookshelf5-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-wood-bookshelf5-v1-build.log"
+    "status": "Approve glazed oak bookcase with supported asymmetric contents and continuous case shell committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "2b05c40b0225894f1bbffd94020355e2d0c6a0ee",
+    "last_approved_asset_commit": "2b05c40b0225894f1bbffd94020355e2d0c6a0ee",
+    "visual_evidence": ".runtime/model-quality/raccoon-wood-bookshelf4-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-wood-bookshelf4-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

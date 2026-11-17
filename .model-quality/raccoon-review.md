@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **162/568 families and 541/1,621 variants reviewed.**
+2026-11-17. **163/568 families and 543/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-406 families and 1,080 variants are unreviewed. In-game checks remain pending.
+405 families and 1,078 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 872,277 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
+budget: 875,909 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
 bytes with four mip levels (119.53 MiB).
-These are static counts, not measured frame times. All 270 offline regressions and
+These are static counts, not measured frame times. All 271 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2389,3 +2389,18 @@ Rollback `.runtime/model-quality/raccoon-wood-bookshelf5-before-20261117-044537/
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved wood-bookshelf5 integration: `dc0f274f116857f0867cf46d7f904ecb39af5d81`.
+
+
+One light oak glazed two-door bookcase family/two facings passed parent review; builder immediately moved to BlackKick Drum. Parent rebuilt the outer case as one finite closed chamfered ring instead of overlapping beveled panels (27 duplicate triangles removed), recolored the actual inner back face instead of floating a liner, sampled genuine shaded shelf wood and moved observed asymmetric stock forward. All standing books, stacked books/containers and beige object now contact their shelves. Both original alpha silhouettes/anchors fitted; separate doors/glass/pulls and five bays preserved. Original finish textures resized to retain actual source pixel detail without redundant interpolation. Independent native2/3896, all actual-export front/rear/side and alpha-aware views pass; floorZ0, original bounds, zero duplicates, recessed back/shelf rays and positive closed case volume0.0928714 verified. All271 regressions plus full native1621/875909 pass. Fine book covers/counts/carving, glass glare and hidden rear finish remain approximations; runtime placement/pickup/glass sorting and frame times pending.
+
+Full native loading passes 1,621 bindings, zero unresolved, 875,909
+triangles, max 4,912, 18 pages and 119.53 MiB four-mip RGBA.
+All 271 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-wood-bookshelf4-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against dc0f274. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-wood-bookshelf4-before-20261117-045135/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved wood-bookshelf4 integration: `2b05c40b0225894f1bbffd94020355e2d0c6a0ee`.
