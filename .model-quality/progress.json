@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "fbfc794d6407b109e1004056c8a50c4462528af8",
+      "review_commit": "2462f7519e9901dfb590a22450c71e8eb37e5eec",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -9776,8 +9776,17 @@
             "shisan_bar_90",
             "shisan_bar_91"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-k-parent/first-v1",
+            ".runtime/model-quality/bar-counter1-parent/first-v1",
+            ".runtime/model-quality/bar-counter3-parent/first-v1",
+            ".runtime/model-quality/bar-arcade-machine1-parent/first-v1",
+            ".runtime/model-quality/bar-couch-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-bar-cabinets-booth-arcade-glyphs-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-bar-cabinets-booth-arcade-glyphs-geometry-delta.json"
+          ],
+          "review_commit": "2462f7519e9901dfb590a22450c71e8eb37e5eec"
         },
         "eba8d2f9ee4e": {
           "label": "shisan_bar / Bar / Couch",
@@ -9787,8 +9796,17 @@
             "shisan_bar_106",
             "shisan_bar_107"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-k-parent/first-v1",
+            ".runtime/model-quality/bar-counter1-parent/first-v1",
+            ".runtime/model-quality/bar-counter3-parent/first-v1",
+            ".runtime/model-quality/bar-arcade-machine1-parent/first-v1",
+            ".runtime/model-quality/bar-couch-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-bar-cabinets-booth-arcade-glyphs-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-bar-cabinets-booth-arcade-glyphs-geometry-delta.json"
+          ],
+          "review_commit": "2462f7519e9901dfb590a22450c71e8eb37e5eec"
         },
         "4f9a50a970dc": {
           "label": "shisan_bar / Bar / Counter1",
@@ -9798,8 +9816,17 @@
             "shisan_bar_25",
             "shisan_bar_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-k-parent/first-v1",
+            ".runtime/model-quality/bar-counter1-parent/first-v1",
+            ".runtime/model-quality/bar-counter3-parent/first-v1",
+            ".runtime/model-quality/bar-arcade-machine1-parent/first-v1",
+            ".runtime/model-quality/bar-couch-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-bar-cabinets-booth-arcade-glyphs-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-bar-cabinets-booth-arcade-glyphs-geometry-delta.json"
+          ],
+          "review_commit": "2462f7519e9901dfb590a22450c71e8eb37e5eec"
         },
         "d18cb8d4cd08": {
           "label": "shisan_bar / Bar / Counter2",
@@ -9820,8 +9847,17 @@
             "shisan_bar_27",
             "shisan_bar_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-k-parent/first-v1",
+            ".runtime/model-quality/bar-counter1-parent/first-v1",
+            ".runtime/model-quality/bar-counter3-parent/first-v1",
+            ".runtime/model-quality/bar-arcade-machine1-parent/first-v1",
+            ".runtime/model-quality/bar-couch-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-bar-cabinets-booth-arcade-glyphs-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-bar-cabinets-booth-arcade-glyphs-geometry-delta.json"
+          ],
+          "review_commit": "2462f7519e9901dfb590a22450c71e8eb37e5eec"
         },
         "2d0cc68d13d0": {
           "label": "shisan_bar / Bar / Robot",
@@ -12799,8 +12835,17 @@
             "shisan_kfc_8",
             "shisan_kfc_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-k-parent/first-v1",
+            ".runtime/model-quality/bar-counter1-parent/first-v1",
+            ".runtime/model-quality/bar-counter3-parent/first-v1",
+            ".runtime/model-quality/bar-arcade-machine1-parent/first-v1",
+            ".runtime/model-quality/bar-couch-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-bar-cabinets-booth-arcade-glyphs-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-bar-cabinets-booth-arcade-glyphs-geometry-delta.json"
+          ],
+          "review_commit": "2462f7519e9901dfb590a22450c71e8eb37e5eec"
         },
         "c68ddd579e0c": {
           "label": "shisan_kfc / KFC / Chair",

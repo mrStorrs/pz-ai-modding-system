@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **242/568 families and 793/1,621 variants reviewed.**
+2026-11-17. **247/568 families and 812/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-326 families and 828 variants are not yet completed. In-game checks remain pending.
+321 families and 809 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,249,516 triangles, maximum 4,986, 19 atlas pages, 151,797,760 RGBA
-bytes with four mip levels (144.77 MiB).
+budget: 1,277,164 triangles, maximum 4,986, 19 atlas pages, 157,368,320 RGBA
+bytes with four mip levels (150.08 MiB).
 These are static counts, not measured frame times. All 306 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3083,3 +3083,17 @@ Rollback `.runtime/model-quality/raccoon-refined-white-piano-before-20261117-131
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-white-piano integration: `fbfc794d6407b109e1004056c8a50c4462528af8`.
+
+
+Five independently self-refined families/nineteen original sprites passed parent review without final corrections. KFC K native3/1676 preserves the original three Chinese channel-letter glyphs and nine true counters, seven closed positive front regions and six narrow source-constrained rear structural links; actual counter rays/floor0/source/localUV/cache pass. Floor placement follows non-wall metadata/visible baseline; unseen linking and architectural context remain explicitly inferred. Counter1 native4/8288,max2072 has tapered purple body, beveled tan slab, original cyan graphic, actual upper service recess/lower panel, supported opaque ribbed tread, three original bottles(one lying), amber drink and ashtray.52 closed positive components/facing, actual bay/stile recess.0892, bracket/tread/slab/floor/support/object seating/open-drink-rim rays and exact source metadata/lighting/cache/localUV pass. Counter3 native4/4992 has shared counter-height/slab dimensions, original decal and original per-facing bottle/can/ashtray layouts, real upper service bay/lower door/hinges/step with raised posts;58 closed positive authored solids and52 positive connected components/facing, no duplicates/degens/uncancelled edges, actual bowl/recess/door/slab/floor/contact/source/cache/localUV pass. Arcade Machine1 native4/5568 has original four-view blue/green cabinet/stripes/marquee/screen art, a true recessed monitor, sloped joystick/buttons/ring panel, actual open equipment bay/case/red cable, rear carry pockets/vent and supported base;39 positive closed parts/facing, real recess/opening/contact/source/cache/localUV pass. Bar Couch native4/7952 is the source armless charcoal vinyl booth with raked back, rounded seat/back pads, real head channel, worn gray ends/black rear and dark plinth; one coherent canonical geometry with observed anchors/finish fields, four closed positive parts/facing, actual floor and support overlaps.020/.00250/.03554/head-channel depth.01717/source/cache/localUV pass. Parent fresh exact-family native OBJ/MTL/PNG bytes equal every tested builder candidate; all original facings and actual source/before/front/rear/side inspected, plus fixed source evidence/actual closed-support probes. Builders were immediately individually assigned different families; no final fixes returned. Hidden cabinet depth, bottle circumference, source-resolution tiny labels and unseen letter supports remain inferred or simplified from source. No in-game placement/pickup/lighting or measured frame-time claim. Sign1/2 combined join remains pending separate parent verification, and Cammy remains unapproved; neither credited here.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,277,164
+triangles, max 4,986, 19 pages and 150.08 MiB four-mip RGBA.
+All 306 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-bar-cabinets-booth-arcade-glyphs-geometry-delta.json` verifies all 1,598 outside-target
+vertex/normal streams and source metadata against fbfc794d6407b109e1004056c8a50c4462528af8. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-bar-cabinets-booth-arcade-glyphs-before-20261117-133427/` contains 1,670 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-bar-cabinets-booth-arcade-glyphs integration: `2462f7519e9901dfb590a22450c71e8eb37e5eec`.
