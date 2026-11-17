@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "6d8b4a87531e20694694ae61871ad17a7d073d07",
+      "review_commit": "9d500470922af789dcc443379a145f0427909263",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11728,8 +11728,14 @@
             "shisan_furniture_4_94",
             "shisan_furniture_4_95"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/street-bin4-parent/final-v5",
+            ".runtime/model-quality/street-bin4-parent/probes.json",
+            ".runtime/model-quality/raccoon-street-bin4-pack-review-v1",
+            ".runtime/model-quality/raccoon-street-bin4-geometry-delta.json"
+          ],
+          "review_commit": "9d500470922af789dcc443379a145f0427909263"
         },
         "8f10d0ae8ae8": {
           "label": "shisan_furniture_4 / Bin / StreetBin5",

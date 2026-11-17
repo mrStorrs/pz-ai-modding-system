@@ -1385,10 +1385,12 @@
         "shisan_furniture_4_95"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/street_bin4",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent rounded body/lid corners, built shallow twin lid panels/center channel/perimeter bead, restored original blue wear with separate sticker fields, unbaked source lighting and added source wheel finish/pale tread edge. Exact native2/3592, both actual-export front/rear/side, zero duplicates, floorZ0 and actual cup-to-lid contact passed. No invented contents; cup and distinct source wear retained."
+      ],
+      "approved_commit": "9d500470922af789dcc443379a145f0427909263"
     },
     {
       "slug": "street_bin5",
@@ -1432,8 +1434,23 @@
         "shisan_furniture_4_111"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/fishing_rod",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "fishing_shelf",
+      "family": "shisan_furniture_4 / Fishing Guy / Shelf",
+      "sprites": [
+        "shisan_furniture_4_112",
+        "shisan_furniture_4_113",
+        "shisan_furniture_4_114",
+        "shisan_furniture_4_115"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/fishing_shelf",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1453,11 +1470,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve dry terrarium with supported reptile and curved knotted driftwood committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "6d8b4a87531e20694694ae61871ad17a7d073d07",
-    "last_approved_asset_commit": "6d8b4a87531e20694694ae61871ad17a7d073d07",
-    "visual_evidence": ".runtime/model-quality/raccoon-luxury-tank4-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-luxury-tank4-v1-build.log"
+    "status": "Approve rounded blue wheelie bin with molded lid and original paint wear committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "9d500470922af789dcc443379a145f0427909263",
+    "last_approved_asset_commit": "9d500470922af789dcc443379a145f0427909263",
+    "visual_evidence": ".runtime/model-quality/raccoon-street-bin4-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-street-bin4-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
