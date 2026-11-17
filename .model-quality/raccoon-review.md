@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **88/568 families and 300/1,621 variants reviewed.**
+2026-11-16. **95/568 families and 320/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-480 families and 1,321 variants are unreviewed. In-game checks remain pending.
+473 families and 1,301 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 504,419 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 510,823 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
-These are static counts, not measured frame times. All 191 offline regressions and
+These are static counts, not measured frame times. All 196 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1045,3 +1045,46 @@ load-list or save changes; live remains23726e0. Three released builders now
 start different shelving, filing-cabinet and timber-case families.
 
 Approved cargo-case checkpoint: `56e936b99f350f0bcb815025271437d470ba17a9`.
+
+
+Supermarket checkpoint: seven families/twenty sprites approved. The three-bay
+low metal run is built once per facing and exclusively partitioned; its source
+S/E wear and whole-assembly placement are retained. Parent removed unsafe mesh
+caches and excluded alpha margins before sampling opaque shelf/cap finishes.
+The BULK FOODS rack retains curved side cheeks, isolated original lettering,
+five sloping trays, retaining lips and closed weathered backing; parent narrowed
+backing samples to remove unintended alpha holes and restricted art reads to
+the four relevant references. All racks remain empty as in the original art.
+
+Parent verified exact source-pixel/trim identity for Shelves3/4 and Shelves5/6/7.
+Separate IDs/properties remain intact while each group shares finished geometry;
+explicit source-drift guards reject future mismatches. Shelves3/4 use the
+reference-scaled ladder frame, real two-cubby timber base, three display levels,
+source wood/header and thin open welded rear grid. Parent reduced excessive
+back detail from3,638 to902 triangles per variant. Shelves5/6/7 use the correct
+solid dark backing, four gray decks, attached wedge supports, price-tab/amber
+fascia prints and original header at measured rear-cell placement. Parent fixed
+faint price strips and rejected mismatched draft heights/mesh backs. Tiny label
+print and hidden construction are simplified/inferred. No stocked items invented.
+
+All sixteen source/before/actual exported front/rear/side comparisons across four
+pages of `.runtime/model-quality/raccoon-shelving-seven-review-v2/` were inspected,
+including both complete three-cell runs. Native loading passes1,621 bindings,
+zero unresolved,510,823 triangles, max4,912 and unchanged17-page/106.25MiB
+four-mip RGBA budget. All other1,601 OBJ vertex/normal streams match56e936b;
+original source properties, hashes, catalogue and exclusions match. All196
+regressions pass; the final two alias bindings repeat all five relevant shelf
+probes and the full native loader. RuffF821/F823 passes. New probes cover no
+duplicated world triangles/whole-run dimensions, independent-build materials,
+source-identical geometry/drift rejection, actual open cubbies and fascia-only
+price prints/open shelf bays. No remaining static findings. In-game placement,
+pickup, storage access, cell alignment/camera appearance and measured frame times
+remain pending. No runtime Lua/game behavior added.
+
+Rollback: `.runtime/model-quality/raccoon-shelving-six-before-20261116-175112/`
+(1,668 mod files plus seven configs SHA-verified at56e936b), created before all
+seven families changed. No live, map, load-list or save changes; live remains
+23726e0. Seven released builders now start different initial families; parent
+continues timber-case and office-cabinet finishing.
+
+Approved seven-shelf checkpoint: `e9fd8d92308128994b6c3cfe062e9586f43353c7`.

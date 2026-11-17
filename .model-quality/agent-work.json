@@ -399,10 +399,10 @@
         "shisan_furniture_2_10"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/supermarket_shelves1",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "e9fd8d92308128994b6c3cfe062e9586f43353c7"
     },
     {
       "slug": "supermarket_shelves2",
@@ -414,10 +414,10 @@
         "shisan_furniture_2_21"
       ],
       "agent": "/root/vending_machine",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/supermarket_shelves2",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "e9fd8d92308128994b6c3cfe062e9586f43353c7"
     },
     {
       "slug": "cyber_crate5",
@@ -440,10 +440,10 @@
         "shisan_furniture_2_7"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/supermarket_shelves3",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "e9fd8d92308128994b6c3cfe062e9586f43353c7"
     },
     {
       "slug": "supermarket_shelves4",
@@ -453,10 +453,10 @@
         "shisan_furniture_2_25"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/supermarket_shelves4",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "e9fd8d92308128994b6c3cfe062e9586f43353c7"
     },
     {
       "slug": "supermarket_shelves5",
@@ -466,10 +466,10 @@
         "shisan_furniture_2_29"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/supermarket_shelves5",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "e9fd8d92308128994b6c3cfe062e9586f43353c7"
     },
     {
       "slug": "supermarket_shelves6",
@@ -479,10 +479,10 @@
         "shisan_furniture_2_33"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/supermarket_shelves6",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "e9fd8d92308128994b6c3cfe062e9586f43353c7"
     },
     {
       "slug": "supermarket_shelves7",
@@ -492,10 +492,10 @@
         "shisan_furniture_2_37"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Building initial draft",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/supermarket_shelves7",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "e9fd8d92308128994b6c3cfe062e9586f43353c7"
     },
     {
       "slug": "office_filing_cabinet",
@@ -526,8 +526,113 @@
         "shisan_furniture_2_117"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/solid_wood_crate7",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "military_searchlight",
+      "family": "shisan_furniture_2 / Military / Searchlight",
+      "sprites": [
+        "shisan_furniture_2_104",
+        "shisan_furniture_2_105",
+        "shisan_furniture_2_106",
+        "shisan_furniture_2_107"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/military_searchlight",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "wood_treasure_box",
+      "family": "shisan_furniture_2 / SolidWood / TreasureBox",
+      "sprites": [
+        "shisan_furniture_2_118",
+        "shisan_furniture_2_119"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/wood_treasure_box",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "metal_drum",
+      "family": "shisan_furniture_3 / Metal Drum",
+      "sprites": [
+        "shisan_furniture_3_48",
+        "shisan_furniture_3_49",
+        "shisan_furniture_3_50",
+        "shisan_furniture_3_51",
+        "shisan_furniture_3_52",
+        "shisan_furniture_3_53",
+        "shisan_furniture_3_54",
+        "shisan_furniture_3_55",
+        "shisan_furniture_3_56",
+        "shisan_furniture_3_57"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/metal_drum",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "bookstore_bookshelf",
+      "family": "shisan_furniture_3 / BookStore / Bookshelf",
+      "sprites": [
+        "shisan_furniture_3_24",
+        "shisan_furniture_3_25",
+        "shisan_furniture_3_26",
+        "shisan_furniture_3_32",
+        "shisan_furniture_3_33",
+        "shisan_furniture_3_34"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/bookstore_bookshelf",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "random_gun_case",
+      "family": "shisan_furniture_3 / Gun Case / - Random Gun",
+      "sprites": [
+        "shisan_furniture_3_92",
+        "shisan_furniture_3_93"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/random_gun_case",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "rifle_gun_case",
+      "family": "shisan_furniture_3 / Gun Case / - Rifle",
+      "sprites": [
+        "shisan_furniture_3_80",
+        "shisan_furniture_3_81"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/rifle_gun_case",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "shotgun_gun_case",
+      "family": "shisan_furniture_3 / Gun Case / - Shotgun",
+      "sprites": [
+        "shisan_furniture_3_88",
+        "shisan_furniture_3_89"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/shotgun_gun_case",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -547,11 +652,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Three cargo cases committed; six returned shelving families in parent finishing and three builders active",
-    "asset_commit": "56e936b99f350f0bcb815025271437d470ba17a9",
-    "last_approved_asset_commit": "56e936b99f350f0bcb815025271437d470ba17a9",
-    "visual_evidence": ".runtime/model-quality/raccoon-cargo-cases-review-v2",
-    "native_log": ".runtime/model-quality/raccoon-cargo-cases-v2-build.log"
+    "status": "Seven shelving families committed; parent finishing timber case/office cabinet while seven builders work",
+    "asset_commit": "e9fd8d92308128994b6c3cfe062e9586f43353c7",
+    "last_approved_asset_commit": "e9fd8d92308128994b6c3cfe062e9586f43353c7",
+    "visual_evidence": ".runtime/model-quality/raccoon-shelving-seven-review-v2",
+    "native_log": ".runtime/model-quality/raccoon-shelving-seven-v2-build.log"
   },
   "workflow": "rolling: parent reviews, finishes and fixes each handoff, then immediately assigns a different family to the released builder",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

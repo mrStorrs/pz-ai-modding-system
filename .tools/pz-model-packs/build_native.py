@@ -82,6 +82,11 @@ from raccoon_magazine_sexy import make as raccoon_magazine_sexy_model
 from raccoon_military_crate3 import make as raccoon_military_crate3_model
 from raccoon_cyber_crate4 import make as raccoon_cyber_crate4_model
 from raccoon_cyber_crate5 import make as raccoon_cyber_crate5_model
+from raccoon_supermarket_shelves1 import make as raccoon_supermarket_shelves1_model
+from raccoon_supermarket_shelves2 import make as raccoon_supermarket_shelves2_model
+from raccoon_supermarket_shelves3 import make as raccoon_supermarket_shelves3_model
+from raccoon_supermarket_shelves5 import make as raccoon_supermarket_shelves5_model
+from raccoon_shelving_aliases import make as raccoon_shelving_aliases_model
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -515,6 +520,11 @@ def build(owner, update=False, output=None):
             partial(raccoon_military_crate3_model, source_art=art),
             partial(raccoon_cyber_crate4_model, source_art=art),
             partial(raccoon_cyber_crate5_model, source_art=art),
+            partial(raccoon_supermarket_shelves1_model, source_art=art),
+            partial(raccoon_supermarket_shelves2_model, source_art=art),
+            partial(raccoon_supermarket_shelves3_model, source_art=art),
+            partial(raccoon_supermarket_shelves5_model, source_art=art),
+            partial(raccoon_shelving_aliases_model, source_art=art),
         ):
             authored = reference_model(
                 owner,

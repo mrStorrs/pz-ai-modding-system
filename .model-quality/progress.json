@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "56e936b99f350f0bcb815025271437d470ba17a9",
+      "review_commit": "e9fd8d92308128994b6c3cfe062e9586f43353c7",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11152,8 +11152,11 @@
             "shisan_furniture_2_8",
             "shisan_furniture_2_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-shelving-seven-review-v2"
+          ]
         },
         "6a6084f417f0": {
           "label": "shisan_furniture_2 / Modern / Supermarket Shelves2",
@@ -11163,8 +11166,11 @@
             "shisan_furniture_2_20",
             "shisan_furniture_2_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-shelving-seven-review-v2"
+          ]
         },
         "93d6550db95a": {
           "label": "shisan_furniture_2 / Modern / Supermarket Shelves3",
@@ -11172,8 +11178,11 @@
             "shisan_furniture_2_6",
             "shisan_furniture_2_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-shelving-seven-review-v2"
+          ]
         },
         "08e54fbda9ad": {
           "label": "shisan_furniture_2 / Modern / Supermarket Shelves4",
@@ -11181,8 +11190,11 @@
             "shisan_furniture_2_24",
             "shisan_furniture_2_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-shelving-seven-review-v2"
+          ]
         },
         "dd349d9330b7": {
           "label": "shisan_furniture_2 / Modern / Supermarket Shelves5",
@@ -11190,8 +11202,11 @@
             "shisan_furniture_2_28",
             "shisan_furniture_2_29"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-shelving-seven-review-v2"
+          ]
         },
         "b876f1182cb9": {
           "label": "shisan_furniture_2 / Modern / Supermarket Shelves6",
@@ -11199,8 +11214,11 @@
             "shisan_furniture_2_32",
             "shisan_furniture_2_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-shelving-seven-review-v2"
+          ]
         },
         "2acca075fc35": {
           "label": "shisan_furniture_2 / Modern / Supermarket Shelves7",
@@ -11208,8 +11226,11 @@
             "shisan_furniture_2_36",
             "shisan_furniture_2_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-shelving-seven-review-v2"
+          ]
         },
         "19ff55775495": {
           "label": "shisan_furniture_2 / Newspaper / Shelf",
