@@ -1994,7 +1994,7 @@
         "shisan_furniture_5_59"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Refining / reference matching",
+      "status": "Self-refined candidate / parent final review",
       "artifacts": ".runtime/model-quality/agent-rolling/sculpture_people1",
       "parent_findings": [],
       "approved_commit": null,
@@ -2009,7 +2009,7 @@
         "shisan_furniture_5_61"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Refining / reference matching",
+      "status": "Self-refined candidate / parent final review",
       "artifacts": ".runtime/model-quality/agent-rolling/sculpture_people2",
       "parent_findings": [],
       "approved_commit": null,
@@ -2258,7 +2258,7 @@
         "shisan_otherfurniture_39"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Refining / reference matching",
+      "status": "Self-refined candidate / parent final review",
       "artifacts": ".runtime/model-quality/agent-rolling/medical_shelves2",
       "parent_findings": [],
       "approved_commit": null,
@@ -2275,7 +2275,7 @@
         "shisan_livingroom_19"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Refining / reference matching",
+      "status": "Self-refined candidate / parent final review",
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_couch1",
       "parent_findings": [],
       "approved_commit": null,
@@ -2290,7 +2290,7 @@
         "shisan_otherfurniture_31"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Refining / reference matching",
+      "status": "Self-refined candidate / parent final review",
       "artifacts": ".runtime/model-quality/agent-rolling/oxygen_tube",
       "parent_findings": [],
       "approved_commit": null,
@@ -2305,10 +2305,12 @@
         "shisan_otherfurniture_87"
       ],
       "agent": "/root/frozen_display",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/tool_box",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Builder self-refined measured lid fit, source-traced finite tools and actual three-pocket tray; parent independently reviewed both actual facing views/native/closed components/cavity rays/source integrity and composited eight cutout paint faces over matching opaque wood. No geometry rework required in parent final pass."
+      ],
+      "approved_commit": "7a418236bfb67be83f38f98b56dbe07c49dcfdc7",
       "refinement_owner": "/root/frozen_display",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -2320,11 +2322,26 @@
         "shisan_otherfurniture_29"
       ],
       "agent": "/root/vending_machine",
-      "status": "Refining / reference matching",
+      "status": "Self-refined candidate / parent final review",
       "artifacts": ".runtime/model-quality/agent-rolling/medical_shelves3",
       "parent_findings": [],
       "approved_commit": null,
       "refinement_owner": "/root/vending_machine",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "tool_shelves",
+      "family": "shisan_otherfurniture / Tool / Shelves",
+      "sprites": [
+        "shisan_otherfurniture_70",
+        "shisan_otherfurniture_71"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Self-refined candidate / parent final review",
+      "artifacts": ".runtime/model-quality/agent-rolling/tool_shelves",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/frozen_display",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     }
   ],
@@ -2343,11 +2360,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve calibrated rearing cavalry sculpture with unified anatomy and source wear committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "c54661480fe1a6146e3aeabe99fbce52536a2950",
-    "last_approved_asset_commit": "c54661480fe1a6146e3aeabe99fbce52536a2950",
-    "visual_evidence": ".runtime/model-quality/raccoon-sculpture-knight2-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-sculpture-knight2-v1-build.log"
+    "status": "Approve source-fitted open tool chest and finite mounted tools committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "7a418236bfb67be83f38f98b56dbe07c49dcfdc7",
+    "last_approved_asset_commit": "7a418236bfb67be83f38f98b56dbe07c49dcfdc7",
+    "visual_evidence": ".runtime/model-quality/raccoon-tool-box-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-tool-box-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

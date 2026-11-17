@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "c54661480fe1a6146e3aeabe99fbce52536a2950",
+      "review_commit": "7a418236bfb67be83f38f98b56dbe07c49dcfdc7",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -13598,8 +13598,16 @@
             "shisan_otherfurniture_86",
             "shisan_otherfurniture_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/agent-rolling/tool_box/REPORT.md",
+            ".runtime/model-quality/agent-rolling/tool_box/fixed-overlays.png",
+            ".runtime/model-quality/tool-box-parent/final-v4",
+            ".runtime/model-quality/tool-box-parent/probes.json",
+            ".runtime/model-quality/raccoon-tool-box-pack-review-v1",
+            ".runtime/model-quality/raccoon-tool-box-geometry-delta.json"
+          ],
+          "review_commit": "7a418236bfb67be83f38f98b56dbe07c49dcfdc7"
         },
         "4369dbd80007": {
           "label": "shisan_otherfurniture / Tool / Shelves",

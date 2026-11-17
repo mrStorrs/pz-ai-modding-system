@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **198/568 families and 649/1,621 variants reviewed.**
+2026-11-17. **199/568 families and 651/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-370 families and 972 variants are not yet completed. In-game checks remain pending.
+369 families and 970 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,006,837 triangles, maximum 4,938, 18 atlas pages, 129,515,520 RGBA
-bytes with four mip levels (123.52 MiB).
+budget: 1,011,437 triangles, maximum 4,938, 18 atlas pages, 135,086,080 RGBA
+bytes with four mip levels (128.83 MiB).
 These are static counts, not measured frame times. All 301 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -2901,3 +2901,17 @@ Rollback `.runtime/model-quality/raccoon-sculpture-knight2-before-20261117-09424
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved sculpture-knight2 integration: `c54661480fe1a6146e3aeabe99fbce52536a2950`.
+
+
+One Tool Box family/two facings passed builder self-refinement and parent final review. Builder corrected measured lid position, replaced generic tools with finite original metal contours, traced real tray tools and three actual pockets, and refined hardware/both observed wood sides. Parent independently checked both actual front/rear/side views, native loading,60 positive closed components/facing and real tray/plier-jaw openings; geometry needed no parent rebuild. Parent finishing composited eight cutout-painted faces over matching opaque wood and cropped unused source fields with remapped UVs. Builder immediately moved to Tool Shelves before shared integration. Exact native2/4624, no duplicate/degenerate/uncancelled faces, floor0, local UV/cold-warm/source integrity and three empty-well/jaw-gap rays toZ0.456 below rim0.505 pass. Full native1617/1011437,max4938 and301 regressions pass;1615 outside-target vertex/normal streams/source metadata and four exclusions unchanged. Tiny tool identities/source-density stepped contours, unseen rear lid/lower contents and subpixel filigree remain inferred or simplified. Runtime container/placement/pickup and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,011,437
+triangles, max 4,938, 18 pages and 128.83 MiB four-mip RGBA.
+All 301 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-tool-box-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against c546614. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-tool-box-before-20261117-102234/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved tool-box integration: `7a418236bfb67be83f38f98b56dbe07c49dcfdc7`.
