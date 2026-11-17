@@ -3141,12 +3141,12 @@
         "shisan_bar_28"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_corner_counter2",
       "parent_findings": [
         "Parent fresh exact native, actual all-facing whole/section source/before/front/rear/side and exact tested export byte identity inspected. Closed positive parts/partition conservation/no duplicates/source/cache/localUV and actual floor/support/opening probes pass; no final correction needed. Source silhouettes and inferred hidden details documented."
       ],
-      "approved_commit": null,
+      "approved_commit": "c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2",
       "refinement_owner": "/root/indoor_bin",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3245,10 +3245,12 @@
         "shisan_bar_125"
       ],
       "agent": "/root/vending_machine",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/dj_audio2",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent fresh native2/3404, both actual source/before/front/rear/side and identical current generator inspected.18 closed positive parts/facing, actual handle cavities/grip contacts, three grounded feet/brace joints and pole/cabinet overlap; canonical facing/source/cache/localUV pass. Original covered PA grille retained; no correction needed."
+      ],
+      "approved_commit": "c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2",
       "refinement_owner": "/root/vending_machine",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3279,10 +3281,12 @@
         "shisan_bar_95"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_metal_bucket",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent fresh native4/11376 and all4 actual source/before/front/rear/side inspected. Current generator/OBJ bytes and atlas RGBA identical to tested candidate; MTL only adds explicit default d1 and names its atlas differently. Four positive closed parts/facing, actual pierced guard-slot/deck/bung/overlap/floor/source/cache/localUV/periodic opaque wraps pass. All originals share front pose; neutral unseen rear steel inferred. No correction needed."
+      ],
+      "approved_commit": "c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2",
       "refinement_owner": "/root/luxury_bed",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3294,12 +3298,12 @@
         "shisan_bar_37"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_n1",
       "parent_findings": [
         "Parent fresh exact native, actual all-facing whole/section source/before/front/rear/side and exact tested export byte identity inspected. Closed positive parts/partition conservation/no duplicates/source/cache/localUV and actual floor/support/opening probes pass; no final correction needed. Source silhouettes and inferred hidden details documented."
       ],
-      "approved_commit": null,
+      "approved_commit": "c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2",
       "refinement_owner": "/root/metal_ladder",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3371,8 +3375,52 @@
         "shisan_bar_41"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_w1",
+      "parent_findings": [
+        "Parent fresh native2/3798 and exact tested OBJ/MTL/PNG bytes independently verified. Actual correct-source-order whole, both sections front/rear/side and alpha-aware glass views inspected.146 closed positive raw parts, balanced assembled directed edges/no duplicates/partition volume error -2.51e-8, actual four raised cantilever/case anchors and seat mounts,12 real open mug mouths/two ashtray recesses/trough/floor/source/cache/localUV pass. Perpendicular source geometry preserves original FacingN/grid40(0,1)/41(0,0). No final correction needed."
+      ],
+      "approved_commit": null,
+      "refinement_owner": "/root/metal_ladder",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "bar_middle_counter_n3",
+      "family": "Bar / Middle Counter N3",
+      "sprites": [
+        "shisan_bar_22"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_n3",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/luxury_bed",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "bar_middle_counter_n4",
+      "family": "Bar / Middle Counter N4",
+      "sprites": [
+        "shisan_bar_23"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_n4",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/vending_machine",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "bar_middle_counter_s4",
+      "family": "Bar / Middle Counter S4",
+      "sprites": [
+        "shisan_bar_29"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_s4",
       "parent_findings": [],
       "approved_commit": null,
       "refinement_owner": "/root/metal_ladder",
@@ -3423,11 +3471,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve continuous six-cell fascia corner counter and DJ furniture committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "0407d04bc0dd8374e9d24160962fe0c80d23d805",
-    "last_approved_asset_commit": "0407d04bc0dd8374e9d24160962fe0c80d23d805",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-v1-build.log"
+    "status": "Approve refined corner bar keg and tripod speaker families committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2",
+    "last_approved_asset_commit": "c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-corner-keg-counter-speaker-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-corner-keg-counter-speaker-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

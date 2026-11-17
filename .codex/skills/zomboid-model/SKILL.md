@@ -137,6 +137,8 @@ inspection rather than an assumed index-to-rotation rule.
   canonical end panels, arms or headboards. Preview whole assemblies as well as
   individual sections. Some depth files repeat the complete object per section;
   partition verified identical world geometry between grid cells to avoid overlap.
+  Composite original grid sprites back-to-front by world grid depth (gx+gy), rather than numeric sprite IDs,
+  to preserve source occlusion.
   Give faces exactly on a shared cell plane one owner; inclusive clipping alone
   can duplicate those surfaces in adjacent sections.
   For rounded surfaces, use opt-in smooth vertex normals after geometry edits;

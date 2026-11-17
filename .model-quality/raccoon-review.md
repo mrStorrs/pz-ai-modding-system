@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **253/568 families and 830/1,621 variants reviewed.**
+2026-11-17. **257/568 families and 842/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-315 families and 791 variants are not yet completed. In-game checks remain pending.
+311 families and 779 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,300,222 triangles, maximum 4,986, 19 atlas pages, 157,368,320 RGBA
+budget: 1,317,944 triangles, maximum 4,986, 19 atlas pages, 157,368,320 RGBA
 bytes with four mip levels (150.08 MiB).
-These are static counts, not measured frame times. All 308 offline regressions and
+These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -3111,3 +3111,17 @@ Rollback `.runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-before-
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-joined-fascia-bar-audio integration: `0407d04bc0dd8374e9d24160962fe0c80d23d805`.
+
+
+Four self-refined families/twelve original variants independently reviewed by parent. Bar / Corner Counter2: Parent fresh exact native, actual all-facing whole/section source/before/front/rear/side and exact tested export byte identity inspected. Closed positive parts/partition conservation/no duplicates/source/cache/localUV and actual floor/support/opening probes pass; no final correction needed. Source silhouettes and inferred hidden details documented. DJ / Audio2: Parent fresh native2/3404, both actual source/before/front/rear/side and identical current generator inspected.18 closed positive parts/facing, actual handle cavities/grip contacts, three grounded feet/brace joints and pole/cabinet overlap; canonical facing/source/cache/localUV pass. Original covered PA grille retained; no correction needed. BarMetal / Bucket: Parent fresh native4/11376 and all4 actual source/before/front/rear/side inspected. Current generator/OBJ bytes and atlas RGBA identical to tested candidate; MTL only adds explicit default d1 and names its atlas differently. Four positive closed parts/facing, actual pierced guard-slot/deck/bung/overlap/floor/source/cache/localUV/periodic opaque wraps pass. All originals share front pose; neutral unseen rear steel inferred. No correction needed. Bar / Middle Counter N1: Parent fresh exact native, actual all-facing whole/section source/before/front/rear/side and exact tested export byte identity inspected. Closed positive parts/partition conservation/no duplicates/source/cache/localUV and actual floor/support/opening probes pass; no final correction needed. Source silhouettes and inferred hidden details documented. All supplied actual original/front/rear/side and fixed-scale source comparisons inspected; MiddleCounterN1 whole and both individual sections inspected. Original IDs/properties/source RGBA retained. Builders immediately assigned different families after individual reviews. Inferred unobserved rear internals/joinery and tiny source antialiasing remain limited by artwork; no runtime placement or measured performance claims. Cammy remains unapproved parent finishing and is not credited. Parent also corrected source review painter order to world grid depth gx+gy instead of arbitrary sprite numeric order. A regression protects reversed IDs and negative grid positions;308 existing tests plus the new review regression pass. No asset geometry changes from this tool correction.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,317,944
+triangles, max 4,986, 19 pages and 150.08 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-corner-keg-counter-speaker-geometry-delta.json` verifies all 1,605 outside-target
+vertex/normal streams and source metadata against 0407d04bc0dd8374e9d24160962fe0c80d23d805. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-corner-keg-counter-speaker-before-20261117-141258/` contains 1,670 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-corner-keg-counter-speaker integration: `c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2`.

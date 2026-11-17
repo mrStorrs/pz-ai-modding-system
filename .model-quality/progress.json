@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "0407d04bc0dd8374e9d24160962fe0c80d23d805",
+      "review_commit": "c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -9944,8 +9944,16 @@
             "shisan_bar_28",
             "shisan_bar_4"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-corner-counter2-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-n1-parent/first-v1",
+            ".runtime/model-quality/bar-metal-bucket-parent/first-v1",
+            ".runtime/model-quality/dj-audio2-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-corner-keg-counter-speaker-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-corner-keg-counter-speaker-geometry-delta.json"
+          ],
+          "review_commit": "c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2"
         },
         "fe84ce28e4e1": {
           "label": "shisan_bar / Bar Middle / Counter E1",
@@ -9980,8 +9988,16 @@
             "shisan_bar_36",
             "shisan_bar_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-corner-counter2-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-n1-parent/first-v1",
+            ".runtime/model-quality/bar-metal-bucket-parent/first-v1",
+            ".runtime/model-quality/dj-audio2-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-corner-keg-counter-speaker-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-corner-keg-counter-speaker-geometry-delta.json"
+          ],
+          "review_commit": "c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2"
         },
         "18f3a88b48cc": {
           "label": "shisan_bar / Bar Middle / Counter N2",
@@ -10076,8 +10092,16 @@
             "shisan_bar_94",
             "shisan_bar_95"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-corner-counter2-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-n1-parent/first-v1",
+            ".runtime/model-quality/bar-metal-bucket-parent/first-v1",
+            ".runtime/model-quality/dj-audio2-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-corner-keg-counter-speaker-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-corner-keg-counter-speaker-geometry-delta.json"
+          ],
+          "review_commit": "c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2"
         },
         "15afa8e8c344": {
           "label": "shisan_bar / Casino / logo",
@@ -10117,8 +10141,16 @@
             "shisan_bar_122",
             "shisan_bar_125"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-corner-counter2-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-n1-parent/first-v1",
+            ".runtime/model-quality/bar-metal-bucket-parent/first-v1",
+            ".runtime/model-quality/dj-audio2-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-corner-keg-counter-speaker-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-corner-keg-counter-speaker-geometry-delta.json"
+          ],
+          "review_commit": "c7ad57dabc9cfd5876cb5abe37e8cec5f33311c2"
         },
         "1dc1fdbc625d": {
           "label": "shisan_bar / DJ / Controller",

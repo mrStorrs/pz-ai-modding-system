@@ -8,6 +8,16 @@ from preview_assembly import assemble
 from render_preview import render
 
 
+def source_painter_order(names, sprites):
+    def depth(name):
+        gx, gy = map(
+            int, sprites[name]["properties"].get("SpriteGridPos", "0,0").split(",")
+        )
+        return gx + gy, gx, gy, name
+
+    return sorted(names, key=depth)
+
+
 def main(
     before,
     after,
@@ -72,7 +82,7 @@ def main(
         for i, (key, names) in enumerate(entries[start : start + 5]):
             y = i * 250
             source = Image.new("RGBA", (1600, 1600))
-            for name in names:
+            for name in source_painter_order(names, coverage["sprites"]):
                 values, im = art[name]
                 p = coverage["sprites"][name]["properties"]
                 gx, gy = map(int, p.get("SpriteGridPos", "0,0").split(","))
