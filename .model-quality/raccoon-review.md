@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **159/568 families and 531/1,621 variants reviewed.**
+2026-11-17. **160/568 families and 533/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-409 families and 1,090 variants are unreviewed. In-game checks remain pending.
+408 families and 1,088 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 856,473 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
+budget: 866,069 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
 bytes with four mip levels (119.53 MiB).
-These are static counts, not measured frame times. All 267 offline regressions and
+These are static counts, not measured frame times. All 269 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2344,3 +2344,18 @@ Rollback `.runtime/model-quality/raccoon-vending5-label-wrap-before-20261117-042
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved vending5-label-wrap integration: `6ff63b57875ccad11553f1063c82fa305d1f8a04`.
+
+
+One Fanta glass-door merchandiser family/two facings passed parent review; builder immediately moved to Black Drum Stool before shared integration. Parent added original source-sampled paper labels following actual bottle/can facets with correct reading direction and sub-mm clearance, removed redundant collinear body rings, restored orange header surround, excluded source-alpha edges from opaque side art and used a clean dark rear/cavity finish. Four source tiers retained with28 detailed front products and28 simpler closed rear products; hidden stock depth and rear finish are inferred. Both original side illustrations/headers and source roof colors preserved. Exact independent native2/9620, all actual-export front/rear/side/alpha-aware views and probes pass; original bounds/floorZ0, no duplicates, closed outward positive-volume drink shells, shelf contact, glassalpha36 and true rear cavity verified. All269 regressions plus full native1621/866069 pass;119.53125MiB four-mip RGBA/static budget. In-game placement/pickup/glass sorting and frame times remain pending.
+
+Full native loading passes 1,621 bindings, zero unresolved, 866,069
+triangles, max 4,912, 18 pages and 119.53 MiB four-mip RGBA.
+All 269 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-vending7-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 6ff63b5. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-vending7-before-20261117-043817/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved vending7 integration: `d70bd5069954e08ac12db88562ddcdfd6a0ecca8`.

@@ -1544,12 +1544,12 @@
         "shisan_furniture_5_5"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Approved / parent finished; integration pending",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/vending_machine7",
       "parent_findings": [
         "Parent rebuilt conformal source labels, restored orange header surround, cleaned side art margins/rear finish, simplified hidden stock. Native 2/9620; all views and closed-shell/cavity/support/label probes pass."
       ],
-      "approved_commit": null
+      "approved_commit": "d70bd5069954e08ac12db88562ddcdfd6a0ecca8"
     },
     {
       "slug": "wood_bookshelf3",
@@ -1561,7 +1561,7 @@
         "shisan_furniture_5_11"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/wood_bookshelf3",
       "parent_findings": [],
       "approved_commit": null
@@ -1694,11 +1694,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Fit Coca-Cola can labels to curved shells and preserve source reading direction committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "6ff63b57875ccad11553f1063c82fa305d1f8a04",
-    "last_approved_asset_commit": "6ff63b57875ccad11553f1063c82fa305d1f8a04",
-    "visual_evidence": ".runtime/model-quality/raccoon-vending5-label-wrap-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-vending5-label-wrap-v1-build.log"
+    "status": "Approve Fanta merchandiser with four stocked tiers and conformal source labels committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "d70bd5069954e08ac12db88562ddcdfd6a0ecca8",
+    "last_approved_asset_commit": "d70bd5069954e08ac12db88562ddcdfd6a0ecca8",
+    "visual_evidence": ".runtime/model-quality/raccoon-vending7-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-vending7-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
