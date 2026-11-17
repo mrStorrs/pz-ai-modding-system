@@ -1036,10 +1036,12 @@
         "shisan_furniture_4_13"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/special_alternator",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent corrected transparent rust/control crops, fitted source size/anchors, moved starter axis to source-visible side and added lower engine ribs. Exact native2/5452 and both actual-export front/rear/side reviews passed; floor/source silhouette/opaque finishes verified."
+      ],
+      "approved_commit": "743c7b907eb47df9d1f28775992c9b1eece3b2b6"
     },
     {
       "slug": "steel_column",
@@ -1099,9 +1101,11 @@
         "shisan_furniture_4_19"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Building initial draft",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/stack_tire4",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent projected observed rubber wear excluding foreground metal, corrected worn rim lip and axle bore. Native1/4220, source-before/actual-export front-rear-side, source silhouette, floor and bore-through-stack passed. Four closely contacting wheels retained."
+      ],
       "approved_commit": null
     },
     {
@@ -1142,6 +1146,34 @@
       "artifacts": ".runtime/model-quality/agent-rolling/model_ship2",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "gun_exhibition",
+      "family": "shisan_furniture_4 / Gun / Exhibition",
+      "sprites": [
+        "shisan_furniture_4_36",
+        "shisan_furniture_4_37",
+        "shisan_furniture_4_38",
+        "shisan_furniture_4_39"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/gun_exhibition",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "solar_panel1",
+      "family": "shisan_furniture_4 / Solar / Panels1",
+      "sprites": [
+        "shisan_furniture_4_48",
+        "shisan_furniture_4_49"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/solar_panel1",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -1159,11 +1191,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve source-aligned open-drawer rolling tool cabinet committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "339f4d447aee1ea6b312b8338d5f9ffa5c97af97",
-    "last_approved_asset_commit": "339f4d447aee1ea6b312b8338d5f9ffa5c97af97",
-    "visual_evidence": ".runtime/model-quality/raccoon-tool-box-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-tool-box-v1-build.log"
+    "status": "Approve reference-sized portable generator with exposed engine committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "743c7b907eb47df9d1f28775992c9b1eece3b2b6",
+    "last_approved_asset_commit": "743c7b907eb47df9d1f28775992c9b1eece3b2b6",
+    "visual_evidence": ".runtime/model-quality/raccoon-generator-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-generator-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

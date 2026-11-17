@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **127/568 families and 439/1,621 variants reviewed.**
+2026-11-16. **128/568 families and 441/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-441 families and 1,182 variants are unreviewed. In-game checks remain pending.
+440 families and 1,180 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 696,585 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 701,749 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 230 offline regressions and
+These are static counts, not measured frame times. All 231 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1695,3 +1695,31 @@ Rollback `.runtime/model-quality/raccoon-tool-box-before-20261116-220459/` conta
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved tool-box integration: `339f4d447aee1ea6b312b8338d5f9ffa5c97af97`.
+
+
+One portable-generator family/two facings integrated after separate individual
+approval and immediate reassignment to Gun Exhibition. Actual source is a petrol
+generator despite the Alternator label. It retains a rounded tubular yellow cage,
+ribbed tank/cap, printed control plate and geometric knobs, exposed engine,
+source-facing round starter cover, lower engine ribs, grille, rusty platform,
+two rear wheels and front feet. Parent replaced rust/control crops containing
+alpha1/0 pixels with verified opaque interior regions, corrected the starter
+axis and fitted originally oversized geometry to each source silhouette/anchor.
+Both floors remainZ0; original properties are unchanged. Hidden cast-engine
+internals, fine cage chips and rear details remain inferred.
+Independent exact-two native5452 and every source-before/actual-export front/
+rear/side review passed at `.runtime/model-quality/generator-parent/final-v2/`.
+Opaque finish/source silhouette/floor probes and starter-direction regression
+pass. Both shared-atlas rows were inspected.
+
+Full native loading passes 1,621 bindings, zero unresolved, 701,749
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 231 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-generator-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 339f4d4. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-generator-before-20261116-221047/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved generator integration: `743c7b907eb47df9d1f28775992c9b1eece3b2b6`.
