@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "6ddf43f5e7fc583f96e29761724e9eb3061351a8",
+      "review_commit": "5a505486bd1b0651c575e57aff476483e6a52aff",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11932,8 +11932,13 @@
             "shisan_furniture_4_29",
             "shisan_furniture_4_30"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/ship2-parent/final-v3",
+            ".runtime/model-quality/raccoon-ship2-pack-review-v1",
+            ".runtime/model-quality/raccoon-ship2-geometry-delta.json"
+          ],
+          "review_commit": "5a505486bd1b0651c575e57aff476483e6a52aff"
         },
         "0c44631acfc7": {
           "label": "shisan_furniture_4 / Morgue bed / White cloth",

@@ -1154,10 +1154,12 @@
         "shisan_furniture_4_30"
       ],
       "agent": "/root/vending_machine",
-      "status": "Building initial draft",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/model_ship2",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent rounded raised bow/stern keel sections, mapped hull wood continuously, increased finite sail billow/resolution with smooth source finishes and added actual yard-to-cloth bindings. Both source silhouettes/anchors fitted with local keel Z0 and original tabletop flags. Exact native2/5264, actual-export front/rear/side and closed directed outward cloth/pose probes passed."
+      ],
+      "approved_commit": "5a505486bd1b0651c575e57aff476483e6a52aff"
     },
     {
       "slug": "gun_exhibition",
@@ -1216,9 +1218,11 @@
         "shisan_furniture_4_55"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Building initial draft",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/bird_cage1",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent matched source translucent gray side coverage with faint layers over separate finer darker wire, restored roof finish/molding and vertical mounted carry loop, seated perches at actual wire coordinates and fitted both source poses. Exact native2/5744, actual-export standard/alpha-aware front/rear/side and floor/tabletop/source bounds/open opaque grid rays passed."
+      ],
       "approved_commit": null
     },
     {
@@ -1231,7 +1235,7 @@
         "shisan_furniture_4_59"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_fish_tank1",
       "parent_findings": [],
       "approved_commit": null
@@ -1244,7 +1248,7 @@
         "shisan_furniture_4_61"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_fish_tank2",
       "parent_findings": [],
       "approved_commit": null
@@ -1257,7 +1261,7 @@
         "shisan_furniture_4_63"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/lizard_tank",
       "parent_findings": [],
       "approved_commit": null
@@ -1270,7 +1274,7 @@
         "shisan_furniture_4_65"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_fish_tank4",
       "parent_findings": [],
       "approved_commit": null
@@ -1289,7 +1293,7 @@
         "shisan_furniture_4_79"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/video_shelves1",
       "parent_findings": [],
       "approved_commit": null
@@ -1302,7 +1306,7 @@
         "shisan_furniture_4_81"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/special_tire10",
       "parent_findings": [],
       "approved_commit": null
@@ -1315,8 +1319,38 @@
         "shisan_furniture_4_83"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/the_ring",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "morgue_white_cloth",
+      "family": "shisan_furniture_4 / Morgue bed / White cloth",
+      "sprites": [
+        "shisan_furniture_4_84",
+        "shisan_furniture_4_85",
+        "shisan_furniture_4_86",
+        "shisan_furniture_4_87"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Draft ready / awaiting parent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/morgue_white_cloth",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "morgue_corpse_bag",
+      "family": "shisan_furniture_4 / Morgue bed / Wrap Corpse Bag",
+      "sprites": [
+        "shisan_furniture_4_88",
+        "shisan_furniture_4_89",
+        "shisan_furniture_4_90",
+        "shisan_furniture_4_91"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/morgue_corpse_bag",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1336,11 +1370,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve square-rigged tabletop ship with billowing cloth and stern gallery committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "6ddf43f5e7fc583f96e29761724e9eb3061351a8",
-    "last_approved_asset_commit": "6ddf43f5e7fc583f96e29761724e9eb3061351a8",
-    "visual_evidence": ".runtime/model-quality/raccoon-ship1-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-ship1-v1-build.log"
+    "status": "Approve rounded tabletop ship with finite billowing sails and yard ties committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "5a505486bd1b0651c575e57aff476483e6a52aff",
+    "last_approved_asset_commit": "5a505486bd1b0651c575e57aff476483e6a52aff",
+    "visual_evidence": ".runtime/model-quality/raccoon-ship2-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-ship2-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
