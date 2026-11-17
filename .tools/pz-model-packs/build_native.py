@@ -213,6 +213,10 @@ from raccoon_obstacle_prohibit import make as raccoon_obstacle_prohibit_model
 from raccoon_microscope import make as raccoon_microscope_model
 from raccoon_luxury_wall_lamp1 import make as raccoon_luxury_wall_lamp1_model
 from raccoon_luxury_pendant4 import make as raccoon_luxury_pendant4_model
+from raccoon_tool_table import make as raccoon_tool_table_model
+from raccoon_research_platform import make as raccoon_research_platform_model
+from raccoon_luxury_pendant3 import make as raccoon_luxury_pendant3_model
+from raccoon_obstacle_wooden_fence1 import make as raccoon_obstacle_wooden_fence1_model
 from furniture_scope import reason as scope_reason
 from display_props import make as display_model
 from clutter_hulls import make as clutter_model
@@ -765,6 +769,10 @@ def build(owner, update=False, output=None):
             partial(raccoon_microscope_model, source_art=art),
             partial(raccoon_luxury_wall_lamp1_model, source_art=art),
             partial(raccoon_luxury_pendant4_model, source_art=art),
+            partial(raccoon_tool_table_model, source_art=art),
+            partial(raccoon_research_platform_model, source_art=art),
+            partial(raccoon_luxury_pendant3_model, source_art=art),
+            partial(raccoon_obstacle_wooden_fence1_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(

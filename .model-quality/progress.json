@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "83845e0b95092481e563401a5f968c2d45da00d3",
+      "review_commit": "ab1e9ce7b52e846332794fbb56186db859167fe1",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -13272,8 +13272,23 @@
           "sprites": [
             "shisan_livingroom_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/tool-table-parent/finish-v2",
+            ".runtime/model-quality/tool-table-parent/validation.json",
+            ".runtime/model-quality/research-platform-parent/first-v1",
+            ".runtime/model-quality/research-platform-parent/geometry-audit.json",
+            ".runtime/model-quality/research-platform-parent/export-checks.json",
+            ".runtime/model-quality/luxury-pendant3-parent/first-v1",
+            ".runtime/model-quality/luxury-pendant3-parent/validation.json",
+            ".runtime/model-quality/obstacle-wooden-fence1-parent/finish-v2",
+            ".runtime/model-quality/obstacle-wooden-fence1-parent/checks.json",
+            ".runtime/model-quality/luxury-pendant5-parent/identity-checks.json",
+            ".runtime/model-quality/shared-chandelier-parent-review",
+            ".runtime/model-quality/raccoon-refined-lab-bench-shade-fence-alias-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-lab-bench-shade-fence-alias-geometry-delta.json"
+          ],
+          "review_commit": "ab1e9ce7b52e846332794fbb56186db859167fe1"
         },
         "a3dd7963ee66": {
           "label": "shisan_livingroom / Luxury / TV Cabinet",
@@ -13474,8 +13489,23 @@
           "sprites": [
             "shisan_otherfurniture_106"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/tool-table-parent/finish-v2",
+            ".runtime/model-quality/tool-table-parent/validation.json",
+            ".runtime/model-quality/research-platform-parent/first-v1",
+            ".runtime/model-quality/research-platform-parent/geometry-audit.json",
+            ".runtime/model-quality/research-platform-parent/export-checks.json",
+            ".runtime/model-quality/luxury-pendant3-parent/first-v1",
+            ".runtime/model-quality/luxury-pendant3-parent/validation.json",
+            ".runtime/model-quality/obstacle-wooden-fence1-parent/finish-v2",
+            ".runtime/model-quality/obstacle-wooden-fence1-parent/checks.json",
+            ".runtime/model-quality/luxury-pendant5-parent/identity-checks.json",
+            ".runtime/model-quality/shared-chandelier-parent-review",
+            ".runtime/model-quality/raccoon-refined-lab-bench-shade-fence-alias-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-lab-bench-shade-fence-alias-geometry-delta.json"
+          ],
+          "review_commit": "ab1e9ce7b52e846332794fbb56186db859167fe1"
         },
         "30b163e39700": {
           "label": "shisan_otherfurniture / Luxury / Pendant4",
@@ -13605,8 +13635,23 @@
             "shisan_otherfurniture_16",
             "shisan_otherfurniture_17"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/tool-table-parent/finish-v2",
+            ".runtime/model-quality/tool-table-parent/validation.json",
+            ".runtime/model-quality/research-platform-parent/first-v1",
+            ".runtime/model-quality/research-platform-parent/geometry-audit.json",
+            ".runtime/model-quality/research-platform-parent/export-checks.json",
+            ".runtime/model-quality/luxury-pendant3-parent/first-v1",
+            ".runtime/model-quality/luxury-pendant3-parent/validation.json",
+            ".runtime/model-quality/obstacle-wooden-fence1-parent/finish-v2",
+            ".runtime/model-quality/obstacle-wooden-fence1-parent/checks.json",
+            ".runtime/model-quality/luxury-pendant5-parent/identity-checks.json",
+            ".runtime/model-quality/shared-chandelier-parent-review",
+            ".runtime/model-quality/raccoon-refined-lab-bench-shade-fence-alias-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-lab-bench-shade-fence-alias-geometry-delta.json"
+          ],
+          "review_commit": "ab1e9ce7b52e846332794fbb56186db859167fe1"
         },
         "11d013da5e54": {
           "label": "shisan_otherfurniture / Obstacle / Wooden Fence2",
@@ -13773,8 +13818,23 @@
             "shisan_otherfurniture_90",
             "shisan_otherfurniture_91"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/tool-table-parent/finish-v2",
+            ".runtime/model-quality/tool-table-parent/validation.json",
+            ".runtime/model-quality/research-platform-parent/first-v1",
+            ".runtime/model-quality/research-platform-parent/geometry-audit.json",
+            ".runtime/model-quality/research-platform-parent/export-checks.json",
+            ".runtime/model-quality/luxury-pendant3-parent/first-v1",
+            ".runtime/model-quality/luxury-pendant3-parent/validation.json",
+            ".runtime/model-quality/obstacle-wooden-fence1-parent/finish-v2",
+            ".runtime/model-quality/obstacle-wooden-fence1-parent/checks.json",
+            ".runtime/model-quality/luxury-pendant5-parent/identity-checks.json",
+            ".runtime/model-quality/shared-chandelier-parent-review",
+            ".runtime/model-quality/raccoon-refined-lab-bench-shade-fence-alias-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-lab-bench-shade-fence-alias-geometry-delta.json"
+          ],
+          "review_commit": "ab1e9ce7b52e846332794fbb56186db859167fe1"
         },
         "f3c32c62745e": {
           "label": "shisan_otherfurniture / Vaccine Institute / Research Platform",
@@ -13792,8 +13852,23 @@
             "shisan_otherfurniture_44",
             "shisan_otherfurniture_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/tool-table-parent/finish-v2",
+            ".runtime/model-quality/tool-table-parent/validation.json",
+            ".runtime/model-quality/research-platform-parent/first-v1",
+            ".runtime/model-quality/research-platform-parent/geometry-audit.json",
+            ".runtime/model-quality/research-platform-parent/export-checks.json",
+            ".runtime/model-quality/luxury-pendant3-parent/first-v1",
+            ".runtime/model-quality/luxury-pendant3-parent/validation.json",
+            ".runtime/model-quality/obstacle-wooden-fence1-parent/finish-v2",
+            ".runtime/model-quality/obstacle-wooden-fence1-parent/checks.json",
+            ".runtime/model-quality/luxury-pendant5-parent/identity-checks.json",
+            ".runtime/model-quality/shared-chandelier-parent-review",
+            ".runtime/model-quality/raccoon-refined-lab-bench-shade-fence-alias-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-lab-bench-shade-fence-alias-geometry-delta.json"
+          ],
+          "review_commit": "ab1e9ce7b52e846332794fbb56186db859167fe1"
         },
         "29e36e122660": {
           "label": "shisan_plant / Fallen Leaves",

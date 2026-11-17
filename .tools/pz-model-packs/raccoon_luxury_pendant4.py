@@ -1,17 +1,18 @@
 """Finite twelve-light brass chandelier matched to original Pendant4 artwork."""
 
 import math
+import hashlib
 from PIL import Image
 from model_geometry import Mesh
 
-NAMES = {"shisan_otherfurniture_114"}
+NAMES = {"shisan_otherfurniture_114", "shisan_livingroom_39"}
+SOURCE_RGBA = "911574ca94627298502a06f24d8c969eea6bd04b9daf2b20d2b8806f177c5f70"
 PREFIX = "luxury_pendant4_"
 
 
-def materials(images, art):
+def materials(images, im):
     if PREFIX + "gold" in images:
         return
-    im = art["shisan_otherfurniture_114"][1]
     for key, box, gain in (
         ("gold", (33, 128, 37, 131), 1.20),
         ("dark", (50, 125, 54, 129), 1.20),
@@ -151,7 +152,11 @@ def make(owner, name, props, values, image, images, source_art=None):
         return None
     if source_art is None:
         raise ValueError("Pendant4 requires original source_art")
-    materials(images, source_art)
+    if hashlib.sha256(image.convert("RGBA").tobytes()).hexdigest() != SOURCE_RGBA:
+        raise ValueError(
+            "Shared Pendant4/Pendant5 source changed; refit the chandelier"
+        )
+    materials(images, image)
     m = Mesh()
     gold = PREFIX + "gold"
     bright = PREFIX + "bright"

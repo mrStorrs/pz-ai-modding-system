@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **214/568 families and 702/1,621 variants reviewed.**
+2026-11-17. **219/568 families and 722/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-354 families and 919 variants are not yet completed. In-game checks remain pending.
+349 families and 899 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,104,783 triangles, maximum 4,986, 18 atlas pages, 140,656,640 RGBA
+budget: 1,152,164 triangles, maximum 4,986, 18 atlas pages, 140,656,640 RGBA
 bytes with four mip levels (134.14 MiB).
 These are static counts, not measured frame times. All 301 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3013,3 +3013,17 @@ Rollback `.runtime/model-quality/raccoon-refined-floral-wall-chandelier-before-2
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-floral-wall-chandelier integration: `83845e0b95092481e563401a5f968c2d45da00d3`.
+
+
+Five separately self-refined families/twenty original sprites passed independent parent final review. Tool Table is a two-cell timber workbench with one consistent opposite-view layout of books/bottles/toolbox/hanging tools, finite tabletop hand tools, middle stored implements, open crate/cans/blue bin/handled jug. Native4/12928; real bowl/crate cavities/jug handle/hacksaw gaps, finite outward primitives, zero sprite/whole duplicates, floor/source/localUV/cache pass. Parent changed broad timber from crate paint to restrained original post grain; all4 vertex/normal streams unchanged. Research Platform has a rounded recessed plinth/walkway/raised examination bed, source-shaped clinical patient/harness, two original medical displays, articulated manipulator/scanner/slotted fins/probes with real bores, console/ports. Native12/26755,278S/281E positive closed parts, exact original articulated poses and source UI retained. Parent inspected both whole and all12 sections; actual channel/walkway/under-bed/fin-slot/nozzle rays, area conservation1.46e-6/volume1.26e-8, exclusive grid ownership/floor/source/localUV/cache pass; no final correction. Pendant3 native1/3088 has true open tapered black drum shade/double gold rims, source-profile asymmetric curls and finial;25 positive closed components/no duplicate/open edges, source-ceiling linkZ2.5 and actual mouth/source-fit bounds pass, silhouette.8946. Wooden Fence1 native2/1896 has8 leaning sharpened stakes,2 end props/rails/raised spreaders/ties,16 positive closed components,7 actual stake-gap/side-void rays and10 true floor contacts. Parent shortened pale cut length.115→.085 and used the full original cut-color sample mean. Thin-AA raw overlap is reported descriptively; all actual/fixed views inspected. Pendant5 livingroom39 sourceRGBA/trim and parent OBJ/MTL/PNG were independently proved byte-identical to approved114, exact39 metadata preserved. Production reuses the same generator/materials with an explicit originalRGBA guard, avoiding redundant textures/code; native2/9972 identity review passes. Every builder received a different family immediately after individual review, independently of this shared integration. Hidden anatomy/joinery/wiring/undersides and subpixel signs/filigree remain inferred or simplified from available source; runtime placement/pickup/containers/lighting/alpha and measured frame times pending. Cammy remains unapproved and uncounted.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,152,164
+triangles, max 4,986, 18 pages and 134.14 MiB four-mip RGBA.
+All 301 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-lab-bench-shade-fence-alias-geometry-delta.json` verifies all 1,597 outside-target
+vertex/normal streams and source metadata against 83845e0. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-lab-bench-shade-fence-alias-before-20261117-113427/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-lab-bench-shade-fence-alias integration: `ab1e9ce7b52e846332794fbb56186db859167fe1`.
