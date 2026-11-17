@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **186/568 families and 611/1,621 variants reviewed.**
+2026-11-17. **187/568 families and 619/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-382 families and 1,010 variants are not yet completed. In-game checks remain pending.
+381 families and 1,002 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 959,357 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 965,229 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
-These are static counts, not measured frame times. All 295 offline regressions and
+These are static counts, not measured frame times. All 296 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2733,3 +2733,17 @@ Rollback `.runtime/model-quality/raccoon-wooden-tool-table-before-20261117-08170
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved wooden-tool-table integration: `aa2932f17b0b9b4af0aa1bb02c1b7d46b7c8a0f5`.
+
+
+One Arcade Machine1 family/eight sprites passed parent finishing; builder immediately moved to Luxury TV Cabinet. Twin seated driving cabinet retains both stepped molded monitor pods, concave ribbed seat backs, source screen/header/notice artwork, pedal stations, speakers and miniature figures. Parent restored source yellow/orange finishes, closed shaped monitor/seat shells, mounted speaker cones, connected steering shafts through the console and into hubs, seated pedals and added service/coin hardware and figure limbs. Exact native8/6544 and actual exported whole front/rear/side both facings pass. Closed monitor pod volume0.1218315 and seat back0.029068, both steering columns penetrate console0.007956m and overlap hubs0.010m; source origins, floor0, no duplicate faces, cold/warm and source integrity pass. The original painted two-dimensional cell cuts differ from physical three-dimensional cell slices: original origins and exclusive surface ownership are preserved, with complete whole assemblies checked. Source-depth feature matching is approximate. Full native1617/965229 and296 regressions pass;1609 outside-target vertex/normal streams/source metadata unchanged, including four exclusions. Fine screen art, figurine anatomy and hidden service hardware simplified/inferred. Runtime seating, placement, pickup and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 965,229
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 296 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-arcade-machine1-geometry-delta.json` verifies all 1,609 outside-target
+vertex/normal streams and source metadata against aa2932f. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-arcade-machine1-before-20261117-083804/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved arcade-machine1 integration: `21fd39a2dfe7e7a8cd794c6e9987bbbd61a10001`.

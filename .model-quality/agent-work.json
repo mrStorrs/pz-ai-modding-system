@@ -1832,10 +1832,12 @@
         "shisan_furniture_5_87"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Draft ready / parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine1",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent verified screen/label depth against both source views, refined closed molded monitor pods/seats/ribs, source colors, speaker cones, physical steering columns/pedals/coin panel/tiny display figures and source-resolution graphics. Native8/6544, actual both-facing whole views, closed pod/concave seat back, columns embedded, floor0/no dup/cache/source integrity pass. Physical 3D cell cuts differ from source 2D paint cuts; whole origins preserved."
+      ],
+      "approved_commit": "21fd39a2dfe7e7a8cd794c6e9987bbbd61a10001"
     },
     {
       "slug": "arcade_machine2",
@@ -2080,9 +2082,11 @@
         "shisan_kfc_31"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Draft ready / parent review",
+      "status": "Approved / parent finishing complete; integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_chair",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent reshaped shell, replaced point-contact cushion with supported closed flat underside, restored source-resolution cream/orange finishes and checked all four actual facings/native/probes."
+      ],
       "approved_commit": null
     },
     {
@@ -2108,8 +2112,38 @@
         "shisan_kfc_23"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building initial draft",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_table2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "luxury_tv_cabinet",
+      "family": "shisan_livingroom / Luxury / TV Cabinet",
+      "sprites": [
+        "shisan_livingroom_0",
+        "shisan_livingroom_1",
+        "shisan_livingroom_2",
+        "shisan_livingroom_3",
+        "shisan_livingroom_4",
+        "shisan_livingroom_5"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/luxury_tv_cabinet",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "luxury_desk_lamp_holder",
+      "family": "shisan_livingroom / Luxury / Desk Lamp Holder",
+      "sprites": [
+        "shisan_livingroom_12",
+        "shisan_livingroom_13"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Building / initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/luxury_desk_lamp_holder",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -2129,11 +2163,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve source-fitted tool workbench with complete hardware and real tape bore committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "aa2932f17b0b9b4af0aa1bb02c1b7d46b7c8a0f5",
-    "last_approved_asset_commit": "aa2932f17b0b9b4af0aa1bb02c1b7d46b7c8a0f5",
-    "visual_evidence": ".runtime/model-quality/raccoon-wooden-tool-table-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-wooden-tool-table-v1-build.log"
+    "status": "Approve twin seated arcade with shaped monitor pods and supported steering controls committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "21fd39a2dfe7e7a8cd794c6e9987bbbd61a10001",
+    "last_approved_asset_commit": "21fd39a2dfe7e7a8cd794c6e9987bbbd61a10001",
+    "visual_evidence": ".runtime/model-quality/raccoon-arcade-machine1-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-arcade-machine1-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

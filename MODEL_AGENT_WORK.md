@@ -125,7 +125,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe4 | shisan_furniture_5 / Bar / Cammy White | 4 | Draft ready / parent review | [bar_cammy_white](.runtime/model-quality/agent-rolling/bar_cammy_white/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_5 / Bar / Kitagawa | 4 | Excluded / sexualized depiction of minor; no model draft | [bar_kitagawa](.runtime/model-quality/agent-rolling/bar_kitagawa/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_5 / Arcade / Machine5 | 2 | Approved / committed | [arcade_machine5](.runtime/model-quality/agent-rolling/arcade_machine5/REPORT.md) | 4671d16b0a8962e17edf3f02dc234f6205d5937d |
-| /root/luxury_bed | shisan_furniture_5 / Arcade / Machine1 | 8 | Draft ready / parent review | [arcade_machine1](.runtime/model-quality/agent-rolling/arcade_machine1/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_furniture_5 / Arcade / Machine1 | 8 | Approved / committed | [arcade_machine1](.runtime/model-quality/agent-rolling/arcade_machine1/REPORT.md) | 21fd39a2dfe7e7a8cd794c6e9987bbbd61a10001 |
 | /root/wardrobe1 | shisan_furniture_5 / Arcade / Machine2 | 4 | Approved / committed | [arcade_machine2](.runtime/model-quality/agent-rolling/arcade_machine2/REPORT.md) | 97122e871c4d8ccc8c5be2865b9f05f7d40a60cc |
 | /root/wardrobe3 | shisan_furniture_5 / Arcade / Machine3 | 4 | Approved / committed | [arcade_machine3](.runtime/model-quality/agent-rolling/arcade_machine3/REPORT.md) | d883fa13fd60b693136b4138e6bded32897406d4 |
 | /root/metal_ladder | shisan_furniture_5 / Arcade / Machine4 | 4 | Approved / committed | [arcade_machine4](.runtime/model-quality/agent-rolling/arcade_machine4/REPORT.md) | 4a7ac3b41565e5c679c28be9846c69f9eccf4e62 |
@@ -141,9 +141,11 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe3 | shisan_bar / Bar / Table1 | 4 | Approved / committed | [bar_table1](.runtime/model-quality/agent-rolling/bar_table1/REPORT.md) | 5b6df80a0c651f05ed498b3e33ca1599f9ac85e1 |
 | /root/wardrobe1 | shisan_bar / Bar / Table2 | 4 | Approved / committed | [bar_table2](.runtime/model-quality/agent-rolling/bar_table2/REPORT.md) | 6e5cb1cc8eb461d2a3c4a968b36bb0e9d6dc5140 |
 | /root/metal_ladder | shisan_bar / Speaker / Cabinet | 2 | Draft ready / parent review | [bar_speaker_cabinet](.runtime/model-quality/agent-rolling/bar_speaker_cabinet/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_kfc / KFC / Chair | 4 | Draft ready / parent review | [kfc_chair](.runtime/model-quality/agent-rolling/kfc_chair/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_kfc / KFC / Chair | 4 | Approved / parent finishing complete; integration pending | [kfc_chair](.runtime/model-quality/agent-rolling/kfc_chair/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_kfc / KFC / Table1 | 4 | Draft ready / parent review | [kfc_table1](.runtime/model-quality/agent-rolling/kfc_table1/REPORT.md) | Pending |
-| /root/frozen_display | shisan_kfc / KFC / Table2 | 2 | Building initial draft | [kfc_table2](.runtime/model-quality/agent-rolling/kfc_table2/REPORT.md) | Pending |
+| /root/frozen_display | shisan_kfc / KFC / Table2 | 2 | Draft ready / parent review | [kfc_table2](.runtime/model-quality/agent-rolling/kfc_table2/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_livingroom / Luxury / TV Cabinet | 6 | Building initial draft | [luxury_tv_cabinet](.runtime/model-quality/agent-rolling/luxury_tv_cabinet/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_livingroom / Luxury / Desk Lamp Holder | 2 | Building / initial draft | [luxury_desk_lamp_holder](.runtime/model-quality/agent-rolling/luxury_desk_lamp_holder/REPORT.md) | Pending |
 
 ## Pending parent findings
 
