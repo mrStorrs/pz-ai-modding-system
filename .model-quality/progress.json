@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "a22af7416246ac6001df6b0d2acf0a6fd3b2f531",
+      "review_commit": "1e4bec9c83bdb05378a5093e46b3b8339ec9602b",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -13608,8 +13608,16 @@
             "shisan_otherfurniture_68",
             "shisan_otherfurniture_69"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/agent-rolling/piano_black/REPORT.md",
+            ".runtime/model-quality/agent-rolling/piano_black/iterations/final-independent",
+            ".runtime/model-quality/piano-black-parent/first-v1",
+            ".runtime/model-quality/piano-black-parent/assembly-checks.json",
+            ".runtime/model-quality/raccoon-refined-black-piano-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-black-piano-geometry-delta.json"
+          ],
+          "review_commit": "1e4bec9c83bdb05378a5093e46b3b8339ec9602b"
         },
         "5e66fb5862b9": {
           "label": "shisan_otherfurniture / Piano / Chair1",

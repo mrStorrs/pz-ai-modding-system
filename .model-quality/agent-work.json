@@ -2220,12 +2220,12 @@
         "shisan_otherfurniture_69"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Approved / integration pending",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/piano_black",
       "parent_findings": [
         "Parent native12/9252, both actual whole front/rear/side and all12 source/export section views pass. Independent52-white/36-black key pattern/top-area, caster59/60 ownership, zero assembly duplicates/floor/source/cold-warm/localUV checks pass. No final correction needed."
       ],
-      "approved_commit": null,
+      "approved_commit": "1e4bec9c83bdb05378a5093e46b3b8339ec9602b",
       "refinement_owner": "/root/metal_ladder",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -2397,9 +2397,11 @@
         "shisan_livingroom_37"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Refining / reference matching",
+      "status": "Approved / integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_couch2",
-      "parent_findings": [],
+      "parent_findings": [
+        "Independent parent native/actual all-facing whole and section views, closed positive volumes, original source/properties, localUV/cold-warm and floor/partition/opening probes passed; no final correction needed."
+      ],
       "approved_commit": null,
       "refinement_owner": "/root/luxury_bed",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
@@ -2484,9 +2486,11 @@
         "shisan_otherfurniture_23"
       ],
       "agent": "/root/frozen_display",
-      "status": "Refining / reference matching",
+      "status": "Approved / integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/obstacle_prohibit",
-      "parent_findings": [],
+      "parent_findings": [
+        "Independent parent native/actual all-facing whole and section views, closed positive volumes, original source/properties, localUV/cold-warm and floor/partition/opening probes passed; no final correction needed."
+      ],
       "approved_commit": null,
       "refinement_owner": "/root/frozen_display",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
@@ -2499,9 +2503,11 @@
         "shisan_livingroom_59"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Refining / reference matching",
+      "status": "Approved / integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/resident_evil_easel",
-      "parent_findings": [],
+      "parent_findings": [
+        "Independent native2/664, all-facing actual views,13 closed positive components/facing, no duplicate/unpaired/multiple edges, three grounded feet, source/localUV/cold-warm pass. No final correction needed."
+      ],
       "approved_commit": null,
       "refinement_owner": "/root/wardrobe5",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
@@ -2544,6 +2550,56 @@
       "approved_commit": null,
       "refinement_owner": "/root/metal_ladder",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "luxury_pendant4",
+      "family": "Luxury / Pendant4",
+      "sprites": [
+        "shisan_otherfurniture_114"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/luxury_pendant4",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe5",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "luxury_couch3",
+      "family": "Luxury / Couch3",
+      "sprites": [
+        "shisan_livingroom_40",
+        "shisan_livingroom_41",
+        "shisan_livingroom_42",
+        "shisan_livingroom_43",
+        "shisan_livingroom_44",
+        "shisan_livingroom_45",
+        "shisan_livingroom_46",
+        "shisan_livingroom_47"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/luxury_couch3",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/luxury_bed",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "obstacle_wooden_fence1",
+      "family": "Obstacle / Wooden Fence1",
+      "sprites": [
+        "shisan_otherfurniture_16",
+        "shisan_otherfurniture_17"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/obstacle_wooden_fence1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/frozen_display",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     }
   ],
   "parent_queue": [
@@ -2566,11 +2622,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve refined open construction barrier and carved woman sculpture committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "a22af7416246ac6001df6b0d2acf0a6fd3b2f531",
-    "last_approved_asset_commit": "a22af7416246ac6001df6b0d2acf0a6fd3b2f531",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-barrier-gowned-sculpture-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-barrier-gowned-sculpture-v1-build.log"
+    "status": "Approve source-refined grand piano and exact eighty-eight-key geometry committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "1e4bec9c83bdb05378a5093e46b3b8339ec9602b",
+    "last_approved_asset_commit": "1e4bec9c83bdb05378a5093e46b3b8339ec9602b",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-black-piano-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-black-piano-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

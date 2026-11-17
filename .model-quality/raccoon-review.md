@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **207/568 families and 669/1,621 variants reviewed.**
+2026-11-17. **208/568 families and 681/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-361 families and 952 variants are not yet completed. In-game checks remain pending.
+360 families and 940 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,052,469 triangles, maximum 4,984, 18 atlas pages, 140,656,640 RGBA
+budget: 1,059,689 triangles, maximum 4,984, 18 atlas pages, 140,656,640 RGBA
 bytes with four mip levels (134.14 MiB).
 These are static counts, not measured frame times. All 301 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2957,3 +2957,17 @@ Rollback `.runtime/model-quality/raccoon-refined-barrier-gowned-sculpture-before
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-barrier-gowned-sculpture integration: `a22af7416246ac6001df6b0d2acf0a6fd3b2f531`.
+
+
+Black Piano family/twelve original sections passed builder15-iteration refinement and independent parent final review without correction. Recovered curved black grand case with true hollow finite rim, measured37.312-degree raised lid/hinges/stay, both observed orange/gold cast-plate finishes, music desk/folding wings, exact52-white/36-black A0–C8 keys, three tapered legs/double gold casters and three-pedal lyre. Whole geometry is exclusively partitioned into six source-grid cells per facing; original59/60 rear caster ownership restored. Fixed-scale silhouette overlap improved.7144/.7737 to.8976/.9281. Native12/9252,max1586; parent inspected both actual whole front/rear/side views and every actual source/export section. Independent serialized/key-top region/area/pattern checks verify88 real keys, zero assembly duplicates, true floor0 and finite nondegenerate outward geometry; source/localUV/cold-warm/reverse generation pass. The released builder immediately began the different ornate White Piano family before integration. Original facing-specific case/feet/keyboard poses remain as authored; hidden joinery/socket/caster depth inferred. Original fine strings/cast relief remain pixels on the real plate rather than invented microscopic geometry. Runtime placement/pickup/multi-piece camera appearance and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,059,689
+triangles, max 4,984, 18 pages and 134.14 MiB four-mip RGBA.
+All 301 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-black-piano-geometry-delta.json` verifies all 1,605 outside-target
+vertex/normal streams and source metadata against a22af74. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-black-piano-before-20261117-110623/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-black-piano integration: `1e4bec9c83bdb05378a5093e46b3b8339ec9602b`.
