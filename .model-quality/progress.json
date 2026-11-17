@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "0c7e4f6645d04f636703ae67c944a103faf17003",
+      "review_commit": "90b199287d57b02f9dd195f689da14c5d91719f3",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10164,8 +10164,14 @@
             "shisan_bar_84",
             "shisan_bar_85"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-speaker-cabinet-parent/second-v2",
+            ".runtime/model-quality/bar-speaker-cabinet-parent/probes.json",
+            ".runtime/model-quality/raccoon-bar-speaker-cabinet-pack-review-v1",
+            ".runtime/model-quality/raccoon-bar-speaker-cabinet-geometry-delta.json"
+          ],
+          "review_commit": "90b199287d57b02f9dd195f689da14c5d91719f3"
         },
         "6ce66c096316": {
           "label": "shisan_bathroom / Deluxe / Shower",

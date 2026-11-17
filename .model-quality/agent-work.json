@@ -2067,12 +2067,12 @@
         "shisan_bar_85"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Approved / parent finishing complete; integration pending",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_speaker_cabinet",
       "parent_findings": [
         "Parent restored both observed worn side panels and top finish, moved E compact cabinet behind tall cabinet, reduced driver tessellation/source image sizes, checked both actual whole views, closed outward drivers and true horn/handle recesses."
       ],
-      "approved_commit": null
+      "approved_commit": "90b199287d57b02f9dd195f689da14c5d91719f3"
     },
     {
       "slug": "kfc_chair",
@@ -2148,9 +2148,11 @@
         "shisan_livingroom_13"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Building / initial draft",
+      "status": "Approved / parent finishing complete; integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_desk_lamp_holder",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent brightened source cream frame, widened shelf rim and reduced sampled texture sizes; both actual facing views, positive closed shelf/frame/easel volumes, open storage bay, no duplicates/floor0/source integrity pass."
+      ],
       "approved_commit": null
     },
     {
@@ -2202,6 +2204,19 @@
       "artifacts": ".runtime/model-quality/agent-rolling/piano_black",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "piano_chair1",
+      "family": "shisan_otherfurniture / Piano / Chair1",
+      "sprites": [
+        "shisan_otherfurniture_62",
+        "shisan_otherfurniture_63"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Building / initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/piano_chair1",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -2219,11 +2234,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve pale dining table with four splayed timber legs and original grain variants committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "0c7e4f6645d04f636703ae67c944a103faf17003",
-    "last_approved_asset_commit": "0c7e4f6645d04f636703ae67c944a103faf17003",
-    "visual_evidence": ".runtime/model-quality/raccoon-kfc-table1-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-kfc-table1-v1-build.log"
+    "status": "Approve worn speaker pair with actual recessed drivers and recovered side finishes committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "90b199287d57b02f9dd195f689da14c5d91719f3",
+    "last_approved_asset_commit": "90b199287d57b02f9dd195f689da14c5d91719f3",
+    "visual_evidence": ".runtime/model-quality/raccoon-bar-speaker-cabinet-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-bar-speaker-cabinet-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

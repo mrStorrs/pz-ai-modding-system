@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **190/568 families and 629/1,621 variants reviewed.**
+2026-11-17. **191/568 families and 631/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-378 families and 992 variants are not yet completed. In-game checks remain pending.
+377 families and 990 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 971,285 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 978,877 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
 These are static counts, not measured frame times. All 297 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2789,3 +2789,17 @@ Rollback `.runtime/model-quality/raccoon-kfc-table1-before-20261117-085804/` con
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved kfc-table1 integration: `0c7e4f6645d04f636703ae67c944a103faf17003`.
+
+
+One Bar Speaker Cabinet family/two facings passed parent finishing; builder immediately moved to Black Piano. Tall dual-woofer cabinet retains actual open baffles, recessed horn and structural carry pockets beside a separate small single-woofer cabinet. Parent recovered original top and both observed worn side fields, removed original handle ink where real pockets replace it, continued finish behind occlusion, reduced driver32 to24 sectors and source image oversampling, and shifted E small cabinet behind the tall one to match its narrower original grouping. Exact native2/7816 and both actual exported front/rear/side rows pass. Driver shells have paired outward edges/positive combined volume0.0250896; real side-pocket depth0.027m and horn depth0.083m, no duplicate actual faces/floor0 and cold/warm/source integrity pass. Full native1617/978877 and297 regressions pass;1615 outside-target vertex/normal streams/source metadata and four exclusions unchanged. Original photo lighting, small box reused cone finish, precise relative pose and hidden cabinet details remain approximations. Runtime placement/pickup and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 978,877
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 297 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-bar-speaker-cabinet-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against 0c7e4f6. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-bar-speaker-cabinet-before-20261117-090121/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved bar-speaker-cabinet integration: `90b199287d57b02f9dd195f689da14c5d91719f3`.

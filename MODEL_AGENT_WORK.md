@@ -140,15 +140,16 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/frozen_display | shisan_furniture_3 / Wooden / Tool table | 4 | Approved / committed | [wooden_tool_table](.runtime/model-quality/agent-rolling/wooden_tool_table/REPORT.md) | aa2932f17b0b9b4af0aa1bb02c1b7d46b7c8a0f5 |
 | /root/wardrobe3 | shisan_bar / Bar / Table1 | 4 | Approved / committed | [bar_table1](.runtime/model-quality/agent-rolling/bar_table1/REPORT.md) | 5b6df80a0c651f05ed498b3e33ca1599f9ac85e1 |
 | /root/wardrobe1 | shisan_bar / Bar / Table2 | 4 | Approved / committed | [bar_table2](.runtime/model-quality/agent-rolling/bar_table2/REPORT.md) | 6e5cb1cc8eb461d2a3c4a968b36bb0e9d6dc5140 |
-| /root/metal_ladder | shisan_bar / Speaker / Cabinet | 2 | Approved / parent finishing complete; integration pending | [bar_speaker_cabinet](.runtime/model-quality/agent-rolling/bar_speaker_cabinet/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_bar / Speaker / Cabinet | 2 | Approved / committed | [bar_speaker_cabinet](.runtime/model-quality/agent-rolling/bar_speaker_cabinet/REPORT.md) | 90b199287d57b02f9dd195f689da14c5d91719f3 |
 | /root/wardrobe3 | shisan_kfc / KFC / Chair | 4 | Approved / committed | [kfc_chair](.runtime/model-quality/agent-rolling/kfc_chair/REPORT.md) | f0cf4a8cce38a7412aa26299a68b88646572a9cc |
 | /root/wardrobe1 | shisan_kfc / KFC / Table1 | 4 | Approved / committed | [kfc_table1](.runtime/model-quality/agent-rolling/kfc_table1/REPORT.md) | 0c7e4f6645d04f636703ae67c944a103faf17003 |
 | /root/frozen_display | shisan_kfc / KFC / Table2 | 2 | Approved / committed | [kfc_table2](.runtime/model-quality/agent-rolling/kfc_table2/REPORT.md) | f896a4bddb2d7ca135de282cfe7d9864f19b2c66 |
 | /root/luxury_bed | shisan_livingroom / Luxury / TV Cabinet | 6 | Building initial draft | [luxury_tv_cabinet](.runtime/model-quality/agent-rolling/luxury_tv_cabinet/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_livingroom / Luxury / Desk Lamp Holder | 2 | Building / initial draft | [luxury_desk_lamp_holder](.runtime/model-quality/agent-rolling/luxury_desk_lamp_holder/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_livingroom / Luxury / Desk Lamp Holder | 2 | Approved / parent finishing complete; integration pending | [luxury_desk_lamp_holder](.runtime/model-quality/agent-rolling/luxury_desk_lamp_holder/REPORT.md) | Pending |
 | /root/frozen_display | shisan_livingroom / Luxury / Table Lamp1 | 2 | Building / initial draft | [luxury_table_lamp1](.runtime/model-quality/agent-rolling/luxury_table_lamp1/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_livingroom / Luxury / Tea Table1 | 3 | Building / initial draft | [luxury_tea_table1](.runtime/model-quality/agent-rolling/luxury_tea_table1/REPORT.md) | Pending |
 | /root/metal_ladder | shisan_otherfurniture / Piano / Black | 12 | Building / initial draft | [piano_black](.runtime/model-quality/agent-rolling/piano_black/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_otherfurniture / Piano / Chair1 | 2 | Building / initial draft | [piano_chair1](.runtime/model-quality/agent-rolling/piano_chair1/REPORT.md) | Pending |
 
 ## Pending parent findings
 
