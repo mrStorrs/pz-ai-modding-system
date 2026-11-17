@@ -1235,10 +1235,12 @@
         "shisan_furniture_4_59"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_fish_tank1",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent added source-derived gray rear coverage (backing material inferred), denser curved ribbons/floating leaves concentrated at ends, finer sampled substrate, source-toned rocks/wood and visible angelfish markings. Built continuous tapered curved driftwood with substrate supports, added hood mounts, corrected hood brightness and darkened actual hollow tube interior. Exact native4/10644 and both actual-export whole front/rear/side including alpha-aware glass passed. Each assembly5322, no duplicates, localbaseZ0, all contents contained, source bounds exact and partition area preserved. Leaf/ribbon/wood/tube closed directed outward proofs and open tube bore passed. Fine naturalism and backing material remain approximate."
+      ],
+      "approved_commit": "73a2628f0aaf1067027ce1a8de5c1fc6c04e11fa"
     },
     {
       "slug": "luxury_fish_tank2",
@@ -1513,8 +1515,21 @@
         "shisan_furniture_5_3"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/vending_machine6",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "vending_machine7",
+      "family": "shisan_furniture_5 / Vending / Machine7",
+      "sprites": [
+        "shisan_furniture_5_4",
+        "shisan_furniture_5_5"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/vending_machine7",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1534,11 +1549,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve finite shooting target with outward plate edges and original impact marks committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "3bd62758ccb00355db03110ef6f70ab9e4af6a4b",
-    "last_approved_asset_commit": "3bd62758ccb00355db03110ef6f70ab9e4af6a4b",
-    "visual_evidence": ".runtime/model-quality/raccoon-humanoid-target-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-humanoid-target-v1-build.log"
+    "status": "Approve planted aquarium with curved supported roots and contained aquascape committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "73a2628f0aaf1067027ce1a8de5c1fc6c04e11fa",
+    "last_approved_asset_commit": "73a2628f0aaf1067027ce1a8de5c1fc6c04e11fa",
+    "visual_evidence": ".runtime/model-quality/raccoon-luxury-tank1-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-luxury-tank1-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

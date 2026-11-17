@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **150/568 families and 497/1,621 variants reviewed.**
+2026-11-17. **151/568 families and 501/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-418 families and 1,124 variants are unreviewed. In-game checks remain pending.
+417 families and 1,120 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 784,073 triangles, maximum 4,912, seventeen atlas pages, 122,552,320 RGBA
+budget: 793,917 triangles, maximum 4,912, seventeen atlas pages, 122,552,320 RGBA
 bytes with four mip levels (116.88 MiB).
-These are static counts, not measured frame times. All 253 offline regressions and
+These are static counts, not measured frame times. All 254 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2194,3 +2194,18 @@ Rollback `.runtime/model-quality/raccoon-humanoid-target-before-20261117-012531/
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved humanoid-target integration: `3bd62758ccb00355db03110ef6f70ab9e4af6a4b`.
+
+
+One Luxury Fish Tank1 family/four variants passed parent review; its builder immediately moved to Vending Machine7. Parent restored broad source-derived gray rear coverage, interpreted as a thin backing; its exact material is inferred from flat gray coverage, not confirmed. Denser curved plant ribbons/floating leaves are concentrated at the ends, preserving a clearer central view of two observed fish. Added source-toned/finer substrate, rock and wood finishes, angelfish markings, continuous tapered curved driftwood with substrate supports, physical hood mounts, corrected hood brightness and a darker hollow tube interior. Thin rounded base, real glass/water, source tube/shell ornament and original tabletop flags remain. Exact native4/10644 and both whole actual-export front/rear/side plus alpha-aware glass passed independently and after integration. Each assembly5322, zero duplicates, localbaseZ0, all contents contained, exact source bounds and partition area within0.000004 verified. Leaf/ribbon/root/tube closed paired directed outward surfaces and open tube bore verified; regression protects organic shell geometry. Fine botanical/anatomical detail, natural wear, backing material and runtime transparency remain approximations/pending runtime checks. No extra occupants or floor cabinet invented.
+
+Full native loading passes 1,621 bindings, zero unresolved, 793,917
+triangles, max 4,912, seventeen pages and 116.88 MiB four-mip RGBA.
+All 254 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-luxury-tank1-geometry-delta.json` verifies all 1,617 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 3bd6275. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-luxury-tank1-before-20261117-014513/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved luxury-tank1 integration: `73a2628f0aaf1067027ce1a8de5c1fc6c04e11fa`.
