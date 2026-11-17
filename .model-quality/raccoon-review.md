@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **95/568 families and 320/1,621 variants reviewed.**
+2026-11-16. **97/568 families and 332/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-473 families and 1,301 variants are unreviewed. In-game checks remain pending.
+471 families and 1,289 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 510,823 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 522,287 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
-These are static counts, not measured frame times. All 196 offline regressions and
+These are static counts, not measured frame times. All 201 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1088,3 +1088,40 @@ seven families changed. No live, map, load-list or save changes; live remains
 continues timber-case and office-cabinet finishing.
 
 Approved seven-shelf checkpoint: `e9fd8d92308128994b6c3cfe062e9586f43353c7`.
+
+
+Timber/records checkpoint: two families/twelve sprites approved. Timber Crate7
+has closed individual long boards/upright ends, sealed plank lid/floor, corner
+stiles, framing rails and raised lid battens. Parent corrected its excessive
+length/narrow depth using the original100x90-pixel projected silhouette, and
+rectified larger source grain fields continuously across boards instead of
+stretching/repeating a complete patch on every thin plank. All four supplied
+positions/poses remain distinct. Fine chips and hidden underside are simplified.
+The two-cell records cabinet has actual upper shelf contents, open lower-left
+paper/book pile, closed lower-right sliding door, tracks/pulls, right upper
+glazing/frame and plain seamed rear. Parent grounded every record/stack and the
+loose sheet, replaced solid binder cover blocks with separate covers around
+visible page edges, shaded the inner backing and attached glass/pulls to their
+mounts. Hidden front contents remain present when turning N/W rear sprites.
+Exact small record counts/wear and glass interpretation remain inferred.
+
+All eight source/before/actual exported front/rear/side comparisons across both
+pages of `.runtime/model-quality/raccoon-timber-records-review-v1/` were inspected,
+including all four complete cabinet assemblies. Native loading passes1,621
+bindings, zero unresolved,522,287 triangles, max4,912 and unchanged17-page/
+106.25MiB four-mip RGBA budget. All other1,609 OBJ vertex/normal streams match
+e9fd8d9; original source properties, hashes, catalogue and exclusions match.
+All201 regressions and RuffF821/F823 pass. New checks protect exposed binder
+pages, grounded records/paper, pane/frame attachment, exclusive cabinet sections
+with preserved whole surface area in every facing, and measured crate projection.
+No remaining static findings. In-game placement/pickup, storage access, cell
+alignment, glass blending/camera appearance and measured frame times remain
+pending. No runtime Lua/game behavior added.
+
+Rollback: `.runtime/model-quality/raccoon-timber-records-before-20261116-180531/`
+(1,668 mod files plus seven configs SHA-verified ate9fd8d9). No live, map,
+load-list or save changes; live remains23726e0 and its direct-child symlink
+resolves to the unchanged project main. Two released builders start different
+medicine-cabinet and remaining gun-case families.
+
+Approved timber/records checkpoint: `a69117aeda07ee769c5d7c2ebac0b56d69f21ec8`.

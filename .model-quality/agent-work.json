@@ -511,10 +511,10 @@
         "shisan_furniture_2_123"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building initial draft",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/office_filing_cabinet",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "a69117aeda07ee769c5d7c2ebac0b56d69f21ec8"
     },
     {
       "slug": "solid_wood_crate7",
@@ -526,10 +526,10 @@
         "shisan_furniture_2_117"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/solid_wood_crate7",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "a69117aeda07ee769c5d7c2ebac0b56d69f21ec8"
     },
     {
       "slug": "military_searchlight",
@@ -541,7 +541,7 @@
         "shisan_furniture_2_107"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/military_searchlight",
       "parent_findings": [],
       "approved_commit": null
@@ -554,7 +554,7 @@
         "shisan_furniture_2_119"
       ],
       "agent": "/root/vending_machine",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/wood_treasure_box",
       "parent_findings": [],
       "approved_commit": null
@@ -575,7 +575,7 @@
         "shisan_furniture_3_57"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/metal_drum",
       "parent_findings": [],
       "approved_commit": null
@@ -592,7 +592,7 @@
         "shisan_furniture_3_34"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/bookstore_bookshelf",
       "parent_findings": [],
       "approved_commit": null
@@ -605,7 +605,7 @@
         "shisan_furniture_3_93"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/random_gun_case",
       "parent_findings": [],
       "approved_commit": null
@@ -618,7 +618,7 @@
         "shisan_furniture_3_81"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/rifle_gun_case",
       "parent_findings": [],
       "approved_commit": null
@@ -631,8 +631,34 @@
         "shisan_furniture_3_89"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/shotgun_gun_case",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "medicine_cabinet",
+      "family": "shisan_furniture_3 / Medicine / Cabinet",
+      "sprites": [
+        "shisan_furniture_3_30",
+        "shisan_furniture_3_31"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/medicine_cabinet",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "sniper_gun_case",
+      "family": "shisan_furniture_3 / Gun Case / - Sniper Rifle",
+      "sprites": [
+        "shisan_furniture_3_84",
+        "shisan_furniture_3_85"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/sniper_gun_case",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -652,11 +678,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Seven shelving families committed; parent finishing timber case/office cabinet while seven builders work",
-    "asset_commit": "e9fd8d92308128994b6c3cfe062e9586f43353c7",
-    "last_approved_asset_commit": "e9fd8d92308128994b6c3cfe062e9586f43353c7",
-    "visual_evidence": ".runtime/model-quality/raccoon-shelving-seven-review-v2",
-    "native_log": ".runtime/model-quality/raccoon-shelving-seven-v2-build.log"
+    "status": "Timber/records committed; nine next-family handoffs in parent review/finishing",
+    "asset_commit": "a69117aeda07ee769c5d7c2ebac0b56d69f21ec8",
+    "last_approved_asset_commit": "a69117aeda07ee769c5d7c2ebac0b56d69f21ec8",
+    "visual_evidence": ".runtime/model-quality/raccoon-timber-records-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-timber-records-v1-build.log"
   },
   "workflow": "rolling: parent reviews, finishes and fixes each handoff, then immediately assigns a different family to the released builder",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

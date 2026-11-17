@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "e9fd8d92308128994b6c3cfe062e9586f43353c7",
+      "review_commit": "a69117aeda07ee769c5d7c2ebac0b56d69f21ec8",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11258,8 +11258,11 @@
             "shisan_furniture_2_46",
             "shisan_furniture_2_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-timber-records-review-v1"
+          ]
         },
         "913f7108b787": {
           "label": "shisan_furniture_2 / SolidWood / Crate7",
@@ -11269,8 +11272,11 @@
             "shisan_furniture_2_116",
             "shisan_furniture_2_117"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-timber-records-review-v1"
+          ]
         },
         "152844864c7e": {
           "label": "shisan_furniture_2 / SolidWood / TreasureBox",
