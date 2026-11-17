@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "2462f7519e9901dfb590a22450c71e8eb37e5eec",
+      "review_commit": "0407d04bc0dd8374e9d24160962fe0c80d23d805",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -9836,8 +9836,20 @@
             "shisan_bar_2",
             "shisan_bar_26"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-sign1-parent/first-v1",
+            ".runtime/model-quality/kfc-sign2-parent/first-v1",
+            ".runtime/model-quality/bar-corner-counter1-parent/first-v1",
+            ".runtime/model-quality/bar-counter2-parent/first-v1",
+            ".runtime/model-quality/dj-audio1-parent/first-v1",
+            ".runtime/model-quality/dj-controller-parent/first-v1",
+            ".runtime/model-quality/kfc-sign-joint-parent/validation.json",
+            ".runtime/model-quality/kfc-sign-joint-parent/comparison.png",
+            ".runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-geometry-delta.json"
+          ],
+          "review_commit": "0407d04bc0dd8374e9d24160962fe0c80d23d805"
         },
         "38a7c4c0a8a8": {
           "label": "shisan_bar / Bar / Counter3",
@@ -9909,8 +9921,20 @@
             "shisan_bar_24",
             "shisan_bar_8"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-sign1-parent/first-v1",
+            ".runtime/model-quality/kfc-sign2-parent/first-v1",
+            ".runtime/model-quality/bar-corner-counter1-parent/first-v1",
+            ".runtime/model-quality/bar-counter2-parent/first-v1",
+            ".runtime/model-quality/dj-audio1-parent/first-v1",
+            ".runtime/model-quality/dj-controller-parent/first-v1",
+            ".runtime/model-quality/kfc-sign-joint-parent/validation.json",
+            ".runtime/model-quality/kfc-sign-joint-parent/comparison.png",
+            ".runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-geometry-delta.json"
+          ],
+          "review_commit": "0407d04bc0dd8374e9d24160962fe0c80d23d805"
         },
         "059266409eaa": {
           "label": "shisan_bar / Bar Corner / Counter2",
@@ -10072,8 +10096,20 @@
             "shisan_bar_120",
             "shisan_bar_123"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-sign1-parent/first-v1",
+            ".runtime/model-quality/kfc-sign2-parent/first-v1",
+            ".runtime/model-quality/bar-corner-counter1-parent/first-v1",
+            ".runtime/model-quality/bar-counter2-parent/first-v1",
+            ".runtime/model-quality/dj-audio1-parent/first-v1",
+            ".runtime/model-quality/dj-controller-parent/first-v1",
+            ".runtime/model-quality/kfc-sign-joint-parent/validation.json",
+            ".runtime/model-quality/kfc-sign-joint-parent/comparison.png",
+            ".runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-geometry-delta.json"
+          ],
+          "review_commit": "0407d04bc0dd8374e9d24160962fe0c80d23d805"
         },
         "b6911d8af143": {
           "label": "shisan_bar / DJ / Audio2",
@@ -10090,8 +10126,20 @@
             "shisan_bar_121",
             "shisan_bar_124"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-sign1-parent/first-v1",
+            ".runtime/model-quality/kfc-sign2-parent/first-v1",
+            ".runtime/model-quality/bar-corner-counter1-parent/first-v1",
+            ".runtime/model-quality/bar-counter2-parent/first-v1",
+            ".runtime/model-quality/dj-audio1-parent/first-v1",
+            ".runtime/model-quality/dj-controller-parent/first-v1",
+            ".runtime/model-quality/kfc-sign-joint-parent/validation.json",
+            ".runtime/model-quality/kfc-sign-joint-parent/comparison.png",
+            ".runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-geometry-delta.json"
+          ],
+          "review_commit": "0407d04bc0dd8374e9d24160962fe0c80d23d805"
         },
         "ed401f2a5c35": {
           "label": "shisan_bar / Decoration / Crane",
@@ -12871,8 +12919,20 @@
             "shisan_kfc_1",
             "shisan_kfc_2"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-sign1-parent/first-v1",
+            ".runtime/model-quality/kfc-sign2-parent/first-v1",
+            ".runtime/model-quality/bar-corner-counter1-parent/first-v1",
+            ".runtime/model-quality/bar-counter2-parent/first-v1",
+            ".runtime/model-quality/dj-audio1-parent/first-v1",
+            ".runtime/model-quality/dj-controller-parent/first-v1",
+            ".runtime/model-quality/kfc-sign-joint-parent/validation.json",
+            ".runtime/model-quality/kfc-sign-joint-parent/comparison.png",
+            ".runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-geometry-delta.json"
+          ],
+          "review_commit": "0407d04bc0dd8374e9d24160962fe0c80d23d805"
         },
         "8d5d602b9916": {
           "label": "shisan_kfc / KFC / Sign2",
@@ -12881,8 +12941,20 @@
             "shisan_kfc_4",
             "shisan_kfc_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-sign1-parent/first-v1",
+            ".runtime/model-quality/kfc-sign2-parent/first-v1",
+            ".runtime/model-quality/bar-corner-counter1-parent/first-v1",
+            ".runtime/model-quality/bar-counter2-parent/first-v1",
+            ".runtime/model-quality/dj-audio1-parent/first-v1",
+            ".runtime/model-quality/dj-controller-parent/first-v1",
+            ".runtime/model-quality/kfc-sign-joint-parent/validation.json",
+            ".runtime/model-quality/kfc-sign-joint-parent/comparison.png",
+            ".runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-geometry-delta.json"
+          ],
+          "review_commit": "0407d04bc0dd8374e9d24160962fe0c80d23d805"
         },
         "1a83c77f00a5": {
           "label": "shisan_kfc / KFC / Table1",

@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **247/568 families and 812/1,621 variants reviewed.**
+2026-11-17. **253/568 families and 830/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-321 families and 809 variants are not yet completed. In-game checks remain pending.
+315 families and 791 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,277,164 triangles, maximum 4,986, 19 atlas pages, 157,368,320 RGBA
+budget: 1,300,222 triangles, maximum 4,986, 19 atlas pages, 157,368,320 RGBA
 bytes with four mip levels (150.08 MiB).
-These are static counts, not measured frame times. All 306 offline regressions and
+These are static counts, not measured frame times. All 308 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -3097,3 +3097,17 @@ Rollback `.runtime/model-quality/raccoon-refined-bar-cabinets-booth-arcade-glyph
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-bar-cabinets-booth-arcade-glyphs integration: `2462f7519e9901dfb590a22450c71e8eb37e5eec`.
+
+
+Six independently self-refined families/eighteen original sprites passed parent review without final corrections. Sign1 native3/1116 and Sign2 native3/734 form one finite slatted red KFC fascia with original lettering/emblem, grooves, raised trim and raked source-constrained floor/wall support. Parent independently assembled all six fresh serialized exports(Sign1+3Y):1850tri, one closed physical surface with all paired opposite directed edges, no multiple/duplicate faces or internal join caps,96 exact shared normal sets, positive signed volume.72679017 and area26.22837048 within six-decimal snap tolerance, floor0/top-back wallX−.5. Both whole and all6 section actual views and combined original-art/front/rear/side inspected. Two regressions now protect complete six-cell closure/connectedness/no cap duplication and shared normals. CornerCounter1 native4/9464 preserves actual mirrored corner pedestal/chamfer/rounded top/silver rim/purple-brown taper/floor post/raised footrest, source gold coiled horned dragon on plinth and sparse woody potted plant;70 positive closed shells/facing, actual empty coil/soil recess/floor/source/cache/localUV/opaque source-domain finish pass. Counter2 native4/5392 retains actual tapered purple counter/slab, customer placard/graphics, upper service bay/lower panel, opaque ribbed footrest, two round labeled bottles and finite glass wall+filled amber drink;59 positive closed components/facing, actual .11 bay/.012 panel recess and tread-body/slab/bottle/glass support/floor/source/cache/localUV pass. Parent separately inspected actual alpha-aware glass views. DJ Audio1 native2/2176 is the covered source PA cabinet on telescoping tripod, finite curved grille/original badges and actual carry recesses/grips;43 positive closed authored parts and31 positive connected components/facing, actual pole/socket/three grounded feet and open tripod air, no shadow card/source/cache/localUV pass. DJ Controller native2/5032 is the source MUSE booth with finite tapered shroud/column/base, sloped tray and three actual equipment cases, twin round jogs,4x4 original-colored sampler pads, knobs/faders and supported displays;95 positive closed parts/facing, actual host/column/tray/shroud/pad/jog contacts/floor/source/cache/localUV pass. Original artwork and physical-footprint-only finish recovery retained. Parent fresh native OBJ/MTL/PNG bytes equal all tested candidates; every supplied facing and actual front/rear/side plus fixed-source/support/closure evidence inspected. Builders were individually released to different families as reviews completed; no fixes returned. Hidden rear fascia joinery, tiny dragon carving/plant antialiasing, unobserved bottle-label circumference/PA internals and console underside details remain inferred or source-resolution limited. No runtime placement/pickup/lighting or measured frame-time claim. Cammy remains unapproved parent anatomy repair and is not credited here.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,300,222
+triangles, max 4,986, 19 pages and 150.08 MiB four-mip RGBA.
+All 308 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-joined-fascia-bar-audio-geometry-delta.json` verifies all 1,599 outside-target
+vertex/normal streams and source metadata against 2462f7519e9901dfb590a22450c71e8eb37e5eec. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-joined-fascia-bar-audio-before-20261117-135407/` contains 1,670 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-joined-fascia-bar-audio integration: `0407d04bc0dd8374e9d24160962fe0c80d23d805`.

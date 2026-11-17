@@ -245,6 +245,12 @@ from raccoon_bar_counter1 import make as raccoon_bar_counter1_model
 from raccoon_bar_counter3 import make as raccoon_bar_counter3_model
 from raccoon_bar_arcade_machine1 import make as raccoon_bar_arcade_machine1_model
 from raccoon_bar_couch import make as raccoon_bar_couch_model
+from raccoon_kfc_sign1 import make as raccoon_kfc_sign1_model
+from raccoon_kfc_sign2 import make as raccoon_kfc_sign2_model
+from raccoon_bar_corner_counter1 import make as raccoon_bar_corner_counter1_model
+from raccoon_bar_counter2 import make as raccoon_bar_counter2_model
+from raccoon_dj_audio1 import make as raccoon_dj_audio1_model
+from raccoon_dj_controller import make as raccoon_dj_controller_model
 from furniture_scope import reason as scope_reason
 from display_props import make as display_model
 from clutter_hulls import make as clutter_model
@@ -829,6 +835,12 @@ def build(owner, update=False, output=None):
             partial(raccoon_bar_counter3_model, source_art=art),
             partial(raccoon_bar_arcade_machine1_model, source_art=art),
             partial(raccoon_bar_couch_model, source_art=art),
+            partial(raccoon_kfc_sign1_model, source_art=art),
+            partial(raccoon_kfc_sign2_model, source_art=art),
+            partial(raccoon_bar_corner_counter1_model, source_art=art),
+            partial(raccoon_bar_counter2_model, source_art=art),
+            partial(raccoon_dj_audio1_model, source_art=art),
+            partial(raccoon_dj_controller_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(
