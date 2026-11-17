@@ -1499,10 +1499,12 @@
         "shisan_furniture_4_127"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/knight_sculpture",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent replaced the coarse initial sculpture with a licensed anatomical starting mesh, removed museum base/capped sole cuts, reduced/cleaned mesh, adapted arm/head/tail to reference, added connected reins and source silver/stone finishes plus smooth inferred rear reflections. All actual front/rear/side and native6/13474 pass; zero open/directed-unpaired edges, positive volume, two grounded sole groups, tail clear, zero assembly duplicates/exclusive partition area error below6e-7. Scan is an adapted anatomical basis, not asserted to be the exact historical reference sculpture; attribution/license accompany exports."
+      ],
+      "approved_commit": "822e162e4a3e7db12d87ca5cdc18607acaf2ee85"
     },
     {
       "slug": "vending_machine5",
@@ -1512,7 +1514,7 @@
         "shisan_furniture_5_1"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/vending_machine5",
       "parent_findings": [],
       "approved_commit": null
@@ -1615,6 +1617,21 @@
       "artifacts": ".runtime/model-quality/agent-rolling/military_crate8",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "bar_stool",
+      "family": "shisan_furniture_5 / Bar / Stool",
+      "sprites": [
+        "shisan_furniture_5_52",
+        "shisan_furniture_5_53",
+        "shisan_furniture_5_54",
+        "shisan_furniture_5_55"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_stool",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -1632,11 +1649,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve empty fishing display with smooth curved canopy and original finishes committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "a4146db4a5d6e3c2d70ac68383da08ef840799f7",
-    "last_approved_asset_commit": "a4146db4a5d6e3c2d70ac68383da08ef840799f7",
-    "visual_evidence": ".runtime/model-quality/raccoon-fishing-shelf-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-fishing-shelf-v1-build.log"
+    "status": "Approve source-fitted equestrian sculpture with licensed anatomical mesh committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "822e162e4a3e7db12d87ca5cdc18607acaf2ee85",
+    "last_approved_asset_commit": "822e162e4a3e7db12d87ca5cdc18607acaf2ee85",
+    "visual_evidence": ".runtime/model-quality/raccoon-knight-sculpture-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-knight-sculpture-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

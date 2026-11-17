@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **156/568 families and 521/1,621 variants reviewed.**
+2026-11-17. **157/568 families and 527/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-412 families and 1,100 variants are unreviewed. In-game checks remain pending.
+411 families and 1,094 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 826,883 triangles, maximum 4,912, 17 atlas pages, 122,552,320 RGBA
+budget: 838,813 triangles, maximum 4,912, 17 atlas pages, 122,552,320 RGBA
 bytes with four mip levels (116.88 MiB).
-These are static counts, not measured frame times. All 260 offline regressions and
+These are static counts, not measured frame times. All 262 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2284,3 +2284,18 @@ Rollback `.runtime/model-quality/raccoon-fishing-shelf-before-20261117-024433/` 
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved fishing-shelf integration: `a4146db4a5d6e3c2d70ac68383da08ef840799f7`.
+
+
+One equestrian sculpture family/six sections passed parent finishing; its builder immediately moved to Bar Stool. Parent rejected the coarse initial anatomy and rebuilt from a reduced licensed Scan-the-World anatomical starting scan (Louis XIV at the Louvre, Zenodo21354125, CC BY-NC-SA4.0), then adapted arm/head/tail to reference, capped sole cuts and removed collapsed double faces. The scan is not asserted to be the exact historical source sculpture. Added attached reins, beveled separate stone plinth/brass plaque, clean original stone finish, original S/E silver surface detail and smooth inferred rear reflections. Every export ships creator/license/change attribution and checked source/derived-hash provenance; no runtime dependency/download. E90/source original grids retained and exclusively partitioned. Native6/13474, all actual-export front/rear/side whole assemblies, both actual supports, tail clearance, zero open/unpaired edges, positive volume1.00724 and zero duplicate assembly triangles pass; area errors below6e-7. Nine inherited paired self-contact edges remain documented, without open boundaries. Cropped unused finish margins preserve full detail and avoid an otherwise extra atlas page: final17/116.875MiB versus uncropped18/127.5MiB. Regressions protect closed/outward geometry and physical sole/tail support. Fine anatomy/pose are adaptations; source-invisible surfaces, actual runtime placement/pickup/transparency and measured frame times remain pending.
+
+Full native loading passes 1,621 bindings, zero unresolved, 838,813
+triangles, max 4,912, 17 pages and 116.88 MiB four-mip RGBA.
+All 262 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-knight-sculpture-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against a4146db. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-knight-sculpture-before-20261117-031920/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved knight-sculpture integration: `822e162e4a3e7db12d87ca5cdc18607acaf2ee85`.

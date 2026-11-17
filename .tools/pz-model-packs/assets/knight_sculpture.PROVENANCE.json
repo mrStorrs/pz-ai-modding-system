@@ -1,0 +1,17 @@
+{
+  "title": "Louis XIV of France at the Louvre, Paris",
+  "creator": "Scan-the-World",
+  "archive": "3DBigDataSpace",
+  "record": "https://doi.org/10.5281/zenodo.21354125",
+  "license": "CC-BY-NC-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "source_file": "012feedaefcb6ba37d86d06071eb3500_normalized-0.100.glb",
+  "source_md5": "md5:0f57f7f031ae1ff801c12c80b77bbb3b",
+  "source_sha256": "367cbaae5340a070fae6f42f2f93beed36ad2d5098f4361bf21d40cda644ae27",
+  "derived_sha256": "4ae8a7c53ba3d3f8c0cb632640b05032a57f0e3a298bef17ce34f4835d6e9329",
+  "derived_vertices": 2986,
+  "derived_triangles": 5978,
+  "processing": "DracoPy2.2.0 decode; cut museum pedestal aboveY34.05 and cap two sole loops; fast-simplification0.2.0 target6000; remove11 collapsed duplicate-face pairs; positive-determinant coordinate conversion; source-specific arm/head/tail adaptation. See NOTICE for attribution/changes.",
+  "source_self_contact_edges": 9,
+  "runtime_dependencies": []
+}

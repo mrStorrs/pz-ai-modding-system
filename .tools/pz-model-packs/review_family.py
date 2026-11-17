@@ -55,6 +55,8 @@ def review(module_path, names, output, approved, before):
         }
     models = output / "42.22/media/models"
     models.mkdir(parents=True, exist_ok=True)
+    for source in getattr(module, "ATTRIBUTION_FILES", ()):
+        (models / source.name).write_bytes(source.read_bytes())
     atlas = Atlas(images)
     atlas.image.save(models / "placeables.png")
     (models / "placeables.mtl").write_text(

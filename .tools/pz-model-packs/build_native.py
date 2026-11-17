@@ -146,6 +146,10 @@ from raccoon_lizard_tank import make as raccoon_lizard_tank_model
 from raccoon_morgue_white import make as raccoon_morgue_white_model
 from raccoon_fishing_rod import make as raccoon_fishing_rod_model
 from raccoon_fishing_shelf import make as raccoon_fishing_shelf_model
+from raccoon_knight_sculpture import (
+    make as raccoon_knight_sculpture_model,
+    ATTRIBUTION_FILES as raccoon_knight_attributions,
+)
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -643,6 +647,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_morgue_white_model, source_art=art),
             partial(raccoon_fishing_rod_model, source_art=art),
             partial(raccoon_fishing_shelf_model, source_art=art),
+            partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(
                 owner,
@@ -930,6 +935,9 @@ def build(owner, update=False, output=None):
         staged = Path(temp)
         assets = staged / "42.22/media/models"
         assets.mkdir(parents=True, exist_ok=True)
+        if owner == "RaccoonCityB42":
+            for source in raccoon_knight_attributions:
+                (assets / source.name).write_bytes(source.read_bytes())
         (staged / "common").mkdir(exist_ok=True)
         (staged / "common/.gitkeep").touch()
         manifest = ["id=" + modid, "name=CJS " + display + " 3D Models", "format=1"]
@@ -1092,6 +1100,7 @@ No map payloads, save data, collision, containers or loot are changed.
 Catalogue: {len(meshes)} models, {len(supported)} already-supported floor variants,
 {len(out_of_scope)} explicit non-furniture/unreferenced exclusions, {len(unresolved)} unresolved.
 See coverage.json for every sprite, source hashes, exclusions and mesh provenance.
+{'The equestrian sculpture uses adapted licensed scan geometry; see [attribution and license](42.22/media/models/knight_sculpture.NOTICE.md) and its accompanying provenance record.' if owner == 'RaccoonCityB42' else ''}
 {'This pack remains work in progress until unresolved entries are handled.' if unresolved else 'All in-scope entries in this audited catalogue are accounted for.'}
 {'Visual approval is tracked separately in [QUALITY.md](QUALITY.md).' if (root / 'QUALITY.md').exists() else 'Catalogue coverage does not establish reference fidelity; separate visual review is required.'}
 
