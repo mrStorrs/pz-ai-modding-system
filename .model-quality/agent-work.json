@@ -1323,10 +1323,12 @@
         "shisan_furniture_4_83"
       ],
       "agent": "/root/frozen_display",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/the_ring",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent removed repeating garment stripes using one continuous source-derived stain field with foreground colours excluded, rectified clean directional roof grain, softened repeated stone finish and fitted both original alpha silhouettes/anchors rather than oversizing the well. Exact native2/4816, actual-export front/rear/side, zero duplicates, floorZ0 and open water-cavity ray probes passed. Figure pose/anatomy and concealed construction remain approximate."
+      ],
+      "approved_commit": "72b4b1f2d02e208dbf11fd3882e5a9e07c538ff7"
     },
     {
       "slug": "morgue_white_cloth",
@@ -1353,7 +1355,7 @@
         "shisan_furniture_4_91"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/morgue_corpse_bag",
       "parent_findings": [],
       "approved_commit": null
@@ -1379,8 +1381,21 @@
         "shisan_furniture_4_95"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/street_bin4",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "street_bin5",
+      "family": "shisan_furniture_4 / Bin / StreetBin5",
+      "sprites": [
+        "shisan_furniture_4_96",
+        "shisan_furniture_4_97"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/street_bin5",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1400,11 +1415,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve upright tractor wheel with beveled tread and source wear committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "3673849f4d3f112256217fabd2678ca1b6b639e5",
-    "last_approved_asset_commit": "3673849f4d3f112256217fabd2678ca1b6b639e5",
-    "visual_evidence": ".runtime/model-quality/raccoon-special-tire10-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-special-tire10-v1-build.log"
+    "status": "Approve hollow roofed well with source-sized posed figure and continuous garment finish committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "72b4b1f2d02e208dbf11fd3882e5a9e07c538ff7",
+    "last_approved_asset_commit": "72b4b1f2d02e208dbf11fd3882e5a9e07c538ff7",
+    "visual_evidence": ".runtime/model-quality/raccoon-the-ring-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-the-ring-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

@@ -132,6 +132,7 @@ from raccoon_model_ship2 import make as raccoon_model_ship2_model
 from raccoon_bird_cage1 import make as raccoon_bird_cage1_model
 from raccoon_video_shelves1 import make as raccoon_video_shelves1_model
 from raccoon_special_tire10 import make as raccoon_special_tire10_model
+from raccoon_the_ring import make as raccoon_the_ring_model
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -615,6 +616,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_bird_cage1_model, source_art=art),
             partial(raccoon_video_shelves1_model, source_art=art),
             partial(raccoon_special_tire10_model, source_art=art),
+            partial(raccoon_the_ring_model, source_art=art),
         ):
             authored = reference_model(
                 owner,

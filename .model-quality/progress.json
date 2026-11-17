@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "3673849f4d3f112256217fabd2678ca1b6b639e5",
+      "review_commit": "72b4b1f2d02e208dbf11fd3882e5a9e07c538ff7",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12112,8 +12112,14 @@
             "shisan_furniture_4_82",
             "shisan_furniture_4_83"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/the-ring-parent/final-v5",
+            ".runtime/model-quality/the-ring-parent/probes.json",
+            ".runtime/model-quality/raccoon-the-ring-pack-review-v1",
+            ".runtime/model-quality/raccoon-the-ring-geometry-delta.json"
+          ],
+          "review_commit": "72b4b1f2d02e208dbf11fd3882e5a9e07c538ff7"
         },
         "06d77a2e7ed3": {
           "label": "shisan_furniture_4 / Video / Shelves1",

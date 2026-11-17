@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **142/568 families and 477/1,621 variants reviewed.**
+2026-11-17. **143/568 families and 479/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-426 families and 1,144 variants are unreviewed. In-game checks remain pending.
+425 families and 1,142 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 752,253 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 756,853 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 246 offline regressions and
+These are static counts, not measured frame times. All 247 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2074,3 +2074,18 @@ Rollback `.runtime/model-quality/raccoon-special-tire10-before-20261117-001958/`
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved special-tire10 integration: `3673849f4d3f112256217fabd2678ca1b6b639e5`.
+
+
+One The Ring family/two facings passed parent review; its builder immediately moved to StreetBin5. Parent removed repeated garment stripes with a continuous source-derived stain field excluding foreground colours, rectified a clean directional roof-plank finish, softened repeated stone finish and corrected the oversized source width/height/anchors using opaque alpha bounds. Real annular masonry/open water, pitched individual boards/ridge, supports/braces, windlass/rope and side crank remain. The finite bent figure retains visible hands/arms and long face-obscuring hair, with no invented face. Exact native2/4816 and both actual-export front/rear/side passed independently and after shared-atlas integration. Zero duplicate triangles, floorZ0, open water-cavity rays and source bounds within numerical precision verified; regression protects hollow masonry. Pose/anatomy, hair detail and concealed construction remain approximate. Original waterAmount/waterMaxAmount and all placement/gameplay properties remain unchanged; no runtime behavior was added.
+
+Full native loading passes 1,621 bindings, zero unresolved, 756,853
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 247 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-the-ring-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 3673849. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-the-ring-before-20261117-002641/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved the-ring integration: `72b4b1f2d02e208dbf11fd3882e5a9e07c538ff7`.

@@ -94,11 +94,12 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe3 | shisan_furniture_4 / Fish / Tank4 | 2 | Draft ready / awaiting parent review | [luxury_fish_tank4](.runtime/model-quality/agent-rolling/luxury_fish_tank4/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_furniture_4 / Video / Shelves1 | 8 | Approved / committed | [video_shelves1](.runtime/model-quality/agent-rolling/video_shelves1/REPORT.md) | b0fd37f3eb32e78cc31cc2bb04a5d52ff930270c |
 | /root/wardrobe5 | shisan_furniture_4 / Specially / Tire10 | 2 | Approved / committed | [special_tire10](.runtime/model-quality/agent-rolling/special_tire10/REPORT.md) | 3673849f4d3f112256217fabd2678ca1b6b639e5 |
-| /root/frozen_display | shisan_furniture_4 / The / Ring | 2 | Draft ready / awaiting parent review | [the_ring](.runtime/model-quality/agent-rolling/the_ring/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_4 / The / Ring | 2 | Approved / committed | [the_ring](.runtime/model-quality/agent-rolling/the_ring/REPORT.md) | 72b4b1f2d02e208dbf11fd3882e5a9e07c538ff7 |
 | /root/vending_machine | shisan_furniture_4 / Morgue bed / White cloth | 4 | Draft ready / awaiting parent review | [morgue_white_cloth](.runtime/model-quality/agent-rolling/morgue_white_cloth/REPORT.md) | Pending |
-| /root/indoor_bin | shisan_furniture_4 / Morgue bed / Wrap Corpse Bag | 4 | Draft ready / awaiting parent review | [morgue_corpse_bag](.runtime/model-quality/agent-rolling/morgue_corpse_bag/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_4 / Morgue bed / Wrap Corpse Bag | 4 | Parent review / finishing | [morgue_corpse_bag](.runtime/model-quality/agent-rolling/morgue_corpse_bag/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_furniture_4 / Bin / StreetBin3 | 2 | Draft ready / awaiting parent review | [street_bin3](.runtime/model-quality/agent-rolling/street_bin3/REPORT.md) | Pending |
-| /root/wardrobe5 | shisan_furniture_4 / Bin / StreetBin4 | 2 | Building initial draft | [street_bin4](.runtime/model-quality/agent-rolling/street_bin4/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_furniture_4 / Bin / StreetBin4 | 2 | Draft ready / awaiting parent review | [street_bin4](.runtime/model-quality/agent-rolling/street_bin4/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_4 / Bin / StreetBin5 | 2 | Building initial draft | [street_bin5](.runtime/model-quality/agent-rolling/street_bin5/REPORT.md) | Pending |
 
 ## Pending parent findings
 
