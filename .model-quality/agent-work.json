@@ -1101,12 +1101,12 @@
         "shisan_furniture_4_19"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/stack_tire4",
       "parent_findings": [
         "Parent projected observed rubber wear excluding foreground metal, corrected worn rim lip and axle bore. Native1/4220, source-before/actual-export front-rear-side, source silhouette, floor and bore-through-stack passed. Four closely contacting wheels retained."
       ],
-      "approved_commit": null
+      "approved_commit": "cae7139efaa54a540e7fd16f9d664ee6c70e31dd"
     },
     {
       "slug": "tool_box2",
@@ -1191,11 +1191,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve reference-sized portable generator with exposed engine committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "743c7b907eb47df9d1f28775992c9b1eece3b2b6",
-    "last_approved_asset_commit": "743c7b907eb47df9d1f28775992c9b1eece3b2b6",
-    "visual_evidence": ".runtime/model-quality/raccoon-generator-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-generator-v1-build.log"
+    "status": "Approve four-wheel off-road stack with source wear committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "cae7139efaa54a540e7fd16f9d664ee6c70e31dd",
+    "last_approved_asset_commit": "cae7139efaa54a540e7fd16f9d664ee6c70e31dd",
+    "visual_evidence": ".runtime/model-quality/raccoon-stack-tire4-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-stack-tire4-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

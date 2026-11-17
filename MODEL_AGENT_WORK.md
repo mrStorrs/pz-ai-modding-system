@@ -80,7 +80,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe4 | shisan_furniture_4 / Stack / Tire1 | 1 | Parent review / finishing | [stack_tire1](.runtime/model-quality/agent-rolling/stack_tire1/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_4 / Stack / Tire2 | 1 | Building initial draft | [stack_tire2](.runtime/model-quality/agent-rolling/stack_tire2/REPORT.md) | Pending |
 | /root/indoor_bin | shisan_furniture_4 / Stack / Tire3 | 1 | Building initial draft | [stack_tire3](.runtime/model-quality/agent-rolling/stack_tire3/REPORT.md) | Pending |
-| /root/luxury_bed | shisan_furniture_4 / Stack / Tire4 | 1 | Approved / pending integration | [stack_tire4](.runtime/model-quality/agent-rolling/stack_tire4/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_furniture_4 / Stack / Tire4 | 1 | Approved / committed | [stack_tire4](.runtime/model-quality/agent-rolling/stack_tire4/REPORT.md) | cae7139efaa54a540e7fd16f9d664ee6c70e31dd |
 | /root/wardrobe1 | shisan_furniture_4 / Metal / Tool Box2 | 2 | Building initial draft | [tool_box2](.runtime/model-quality/agent-rolling/tool_box2/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_4 / Model / Ship1 | 2 | Building initial draft | [model_ship1](.runtime/model-quality/agent-rolling/model_ship1/REPORT.md) | Pending |
 | /root/vending_machine | shisan_furniture_4 / Model / Ship2 | 2 | Building initial draft | [model_ship2](.runtime/model-quality/agent-rolling/model_ship2/REPORT.md) | Pending |

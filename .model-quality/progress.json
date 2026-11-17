@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "743c7b907eb47df9d1f28775992c9b1eece3b2b6",
+      "review_commit": "cae7139efaa54a540e7fd16f9d664ee6c70e31dd",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12022,8 +12022,13 @@
           "sprites": [
             "shisan_furniture_4_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/stack-tire4-parent/final-v2",
+            ".runtime/model-quality/raccoon-stack-tire4-pack-review-v1",
+            ".runtime/model-quality/raccoon-stack-tire4-geometry-delta.json"
+          ],
+          "review_commit": "cae7139efaa54a540e7fd16f9d664ee6c70e31dd"
         },
         "0a79bcdeb511": {
           "label": "shisan_furniture_4 / Steel / Column",

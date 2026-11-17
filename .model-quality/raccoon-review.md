@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **128/568 families and 441/1,621 variants reviewed.**
+2026-11-16. **129/568 families and 442/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-440 families and 1,180 variants are unreviewed. In-game checks remain pending.
+439 families and 1,179 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 701,749 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 705,201 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 231 offline regressions and
+These are static counts, not measured frame times. All 232 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1723,3 +1723,28 @@ Rollback `.runtime/model-quality/raccoon-generator-before-20261116-221047/` cont
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved generator integration: `743c7b907eb47df9d1f28775992c9b1eece3b2b6`.
+
+
+One Stack Tire4 family/sprite integrated after individual approval and immediate
+builder reassignment to Solar Panel1. The reference contains four close-contact
+flat off-road wheels, each with a genuine hollow curved casing and broad tread
+relief; only the top wheel exposes its rusty dish. Parent projected observed
+rubber wear without foreground rim pixels, restored the pale worn bead and
+reduced the axle opening to source size. Hidden wear remains inferred.
+Independent exact-one native4220 and source-before/actual-export front/rear/side
+review passed at `.runtime/model-quality/stack-tire4-parent/final-v2/`.
+The bore stays open through the full stack; floorZ0 and projected source top
+120.10px agree with the original120px. Final shared-atlas views were inspected.
+New regression protects the through-bore, grounding and source scale.
+
+Full native loading passes 1,621 bindings, zero unresolved, 705,201
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 232 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-stack-tire4-geometry-delta.json` verifies all 1,620 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 743c7b9. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-stack-tire4-before-20261116-221316/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved stack-tire4 integration: `cae7139efaa54a540e7fd16f9d664ee6c70e31dd`.
