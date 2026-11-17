@@ -145,6 +145,9 @@ inspection rather than an assumed index-to-rotation rule.
   verify the native loader and actual OBJ assembly preview preserve them.
   Keep rounded cross-sections in object space; screen-aligned depth inflation
   can shear opposite views even when the reference-facing silhouette matches.
+  Closed positive shells can still float apart. Verify intended limb/core,
+  handle, bracket and fixture joints on the actual serialized geometry; floor
+  contact and closed-edge checks alone do not prove a supported assembly.
   Check local material UV bounds before atlas packing; valid atlas coordinates
   can still sample a neighboring material when local UVs exceed their bounds.
   Assign explicit UVs to directional grain and labels; primitive defaults can

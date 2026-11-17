@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **263/568 families and 855/1,621 variants reviewed.**
+2026-11-17. **265/568 families and 858/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-305 families and 766 variants are not yet completed. In-game checks remain pending.
+303 families and 763 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,339,150 triangles, maximum 4,986, 19 atlas pages, 157,368,320 RGBA
-bytes with four mip levels (150.08 MiB).
+budget: 1,349,360 triangles, maximum 4,986, 20 atlas pages, 174,080,000 RGBA
+bytes with four mip levels (166.02 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3153,3 +3153,17 @@ Rollback `.runtime/model-quality/raccoon-refined-service-taps-raised-seats-count
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-service-taps-raised-seats-counter integration: `57bc1c3883bdbd2612baf8bd444b1aab5a26d379`.
+
+
+Two families/three original variants independently reviewed and final-finished by parent. Crane: Parent fresh native finish-v2 2/9442 (4530/4912), actual both front/rear/side and new fixed-source overlays inspected. Independent Boolean contact audit caught4/2 disconnected solids in builder exports. Parent personally translated raised arm/hand, fine tip and other upper core along source camera rays to join them without shearing cross-sections; removed2 tiny redundant body-ROI islands already carried by arm. Final actual serialized Boolean union yields exactly1 floor-connected solid per variant, positive volume .0695826/.0266926.22/7 closed outward raw shells, zero unpaired/multiple/duplicate edges/faces, finite floor contact, source/cache/localUV and all21 original-finish footprint checks pass. Whole fixed IoU .86137/.93200 and source anchors retained; hidden rear/slender membrane depth remains inferred. No edits returned to builder. Bar / Middle Counter N3: Parent fresh native1/1340 and actual original-before/front/rear/side plus alpha-aware views inspected. Current generator/OBJ/atlas RGBA identical; MTL only names atlas differently/adds default d1.51 closed positive parts, floor0/no duplicates/actual open bay/two glass mouths/floors/raised tread-body overlap/source/cache/localUV/unit normals pass. Source-specific shallow raked back and booklet/packets retained. Circular-section bottle leans forward to preserve observed cap with actual base shelf contact, <=.100mm header overlap and >=26.89mm neck/slab clearance; inferred depth explicitly documented. No final correction needed. Parent changed only the Crane generator to correct independently found floating parts; builders kept different families and no final fixes were returned. Updated model skill and builder contract explicitly require actual intended limb/core/fixture joints rather than treating closed positive shells and floor contact as sufficient. Manifold3D used only as an ephemeral audit dependency; production generation/game require no such dependency. Original sprite IDs/properties/RGBA and all other models preserved. Hidden rear depth and N3 bottle lean remain documented conservative inferences. No runtime placement or measured performance claim. Cammy remains unapproved parent anatomy/material work and is not credited.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,349,360
+triangles, max 4,986, 20 pages and 166.02 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-supported-sculptures-and-service-cabinet-geometry-delta.json` verifies all 1,614 outside-target
+vertex/normal streams and source metadata against 57bc1c3883bdbd2612baf8bd444b1aab5a26d379. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-supported-sculptures-and-service-cabinet-before-20261117-143729/` contains 1,670 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-supported-sculptures-and-service-cabinet integration: `91b5ed018310a14c4546baf549004da78a571a12`.

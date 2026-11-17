@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "57bc1c3883bdbd2612baf8bd444b1aab5a26d379",
+      "review_commit": "91b5ed018310a14c4546baf549004da78a571a12",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -9733,8 +9733,19 @@
             "shisan_bar_30",
             "shisan_bar_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-crane-parent/finish-v2",
+            ".runtime/model-quality/bar-crane-parent/finish-v2-contact-graph.json",
+            ".runtime/model-quality/bar-crane-parent/geometry-check.json",
+            ".runtime/model-quality/bar-crane-parent/consistency-check.json",
+            ".runtime/model-quality/bar-crane-parent/finish-footprint-check.json",
+            ".runtime/model-quality/bar-crane-parent/finish-v2-fixed",
+            ".runtime/model-quality/bar-middle-counter-n3-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-supported-sculptures-and-service-cabinet-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-supported-sculptures-and-service-cabinet-geometry-delta.json"
+          ],
+          "review_commit": "91b5ed018310a14c4546baf549004da78a571a12"
         },
         "0f8d77857be7": {
           "label": "shisan_bar / RanaKaname",
@@ -10027,8 +10038,19 @@
           "sprites": [
             "shisan_bar_22"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-crane-parent/finish-v2",
+            ".runtime/model-quality/bar-crane-parent/finish-v2-contact-graph.json",
+            ".runtime/model-quality/bar-crane-parent/geometry-check.json",
+            ".runtime/model-quality/bar-crane-parent/consistency-check.json",
+            ".runtime/model-quality/bar-crane-parent/finish-footprint-check.json",
+            ".runtime/model-quality/bar-crane-parent/finish-v2-fixed",
+            ".runtime/model-quality/bar-middle-counter-n3-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-supported-sculptures-and-service-cabinet-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-supported-sculptures-and-service-cabinet-geometry-delta.json"
+          ],
+          "review_commit": "91b5ed018310a14c4546baf549004da78a571a12"
         },
         "0b0298352b2f": {
           "label": "shisan_bar / Bar Middle / Counter N4",
