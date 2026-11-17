@@ -1642,10 +1642,12 @@
         "shisan_furniture_5_55"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_stool",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent restored source cushion wear with planar cap UVs excluding rim pixels, added smoothly interpolated offline metal finish, improved round outlines and fitted all four source bounds. Native4/7536; all actual views, zero duplicates/floor/bounds and closed pedestal probe pass."
+      ],
+      "approved_commit": "577c89fc55ba884eb403bbfd97deaf20ce750c2d"
     },
     {
       "slug": "wood_bookshelf4",
@@ -1670,9 +1672,11 @@
         "shisan_furniture_5_71"
       ],
       "agent": "/root/frozen_display",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / parent finished; integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/guitar_amplifier",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent softened head edges, restored observed tiny roof nub, tightened gold control-strip proportions, enforced source opacity and fitted both original bounds. Native2/1000; all actual views, zero duplicates, recessed carry-grip vs solid side-wall probes pass. Original tabletop metadata untouched."
+      ],
       "approved_commit": null
     },
     {
@@ -1722,7 +1726,7 @@
         "shisan_furniture_5_73"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/black_kick_drum",
       "parent_findings": [],
       "approved_commit": null
@@ -1735,7 +1739,7 @@
         "shisan_furniture_5_72"
       ],
       "agent": "/root/vending_machine",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/black_ride_cymbal",
       "parent_findings": [],
       "approved_commit": null
@@ -1748,8 +1752,38 @@
         "shisan_furniture_5_74"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/black_snare_drum",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "bar_cammy_white",
+      "family": "shisan_furniture_5 / Bar / Cammy White",
+      "sprites": [
+        "shisan_furniture_5_32",
+        "shisan_furniture_5_33",
+        "shisan_furniture_5_34",
+        "shisan_furniture_5_35"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_cammy_white",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "bar_kitagawa",
+      "family": "shisan_furniture_5 / Bar / Kitagawa",
+      "sprites": [
+        "shisan_furniture_5_36",
+        "shisan_furniture_5_37",
+        "shisan_furniture_5_38",
+        "shisan_furniture_5_39"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_kitagawa",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1769,11 +1803,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve green plank ammunition crate with raised battens and recessed handholds committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "1c3f484f1b9ab278f9e95aba3e37a77ab40489c3",
-    "last_approved_asset_commit": "1c3f484f1b9ab278f9e95aba3e37a77ab40489c3",
-    "visual_evidence": ".runtime/model-quality/raccoon-military-crate8-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-military-crate8-v1-build.log"
+    "status": "Approve teal pedestal stool with source cushion wear and smoothly finished metal committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "577c89fc55ba884eb403bbfd97deaf20ce750c2d",
+    "last_approved_asset_commit": "577c89fc55ba884eb403bbfd97deaf20ce750c2d",
+    "visual_evidence": ".runtime/model-quality/raccoon-bar-stool-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-bar-stool-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

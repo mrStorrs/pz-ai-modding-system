@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **165/568 families and 551/1,621 variants reviewed.**
+2026-11-17. **166/568 families and 555/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-403 families and 1,070 variants are unreviewed. In-game checks remain pending.
+402 families and 1,066 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 888,803 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
+budget: 895,491 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
 bytes with four mip levels (119.53 MiB).
-These are static counts, not measured frame times. All 273 offline regressions and
+These are static counts, not measured frame times. All 274 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2434,3 +2434,18 @@ Rollback `.runtime/model-quality/raccoon-military-crate8-before-20261117-050211/
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved military-crate8 integration: `1c3f484f1b9ab278f9e95aba3e37a77ab40489c3`.
+
+
+One backless teal pedestal stool family/four facings passed parent review; builder immediately moved to Bar Cammy White. Parent restored original cushion wear using planar cap UVs with metal-rim pixels excluded, improved round outlines and fitted all original alpha silhouettes/anchors. Smooth periodic offline metal finish adds restrained highlights without a runtime shader; rejected a faceted reflection trial before approval. Actual closed pad/rim with16 dark oval marks, telescoping collars, shallow pedestal and the single angled T footrest retained; no extra footrest ring/backrest. Exact native4/7536, actual-export front/rear/side views, floorZ0, original bounds, zero duplicates and positive closed pedestal volume verified. Regression protects shared periodic reflection UV continuity. Full native1621/895491 and all274 offline regressions pass. Fine upholstery/rim wear and static metal reflections remain approximations; runtime placement/pickup and frame-time measurements pending.
+
+Full native loading passes 1,621 bindings, zero unresolved, 895,491
+triangles, max 4,912, 18 pages and 119.53 MiB four-mip RGBA.
+All 274 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-bar-stool-geometry-delta.json` verifies all 1,617 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 1c3f484. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-bar-stool-before-20261117-050828/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved bar-stool integration: `577c89fc55ba884eb403bbfd97deaf20ce750c2d`.

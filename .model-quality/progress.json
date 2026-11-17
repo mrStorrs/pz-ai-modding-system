@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "1c3f484f1b9ab278f9e95aba3e37a77ab40489c3",
+      "review_commit": "577c89fc55ba884eb403bbfd97deaf20ce750c2d",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12352,8 +12352,14 @@
             "shisan_furniture_5_54",
             "shisan_furniture_5_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-stool-parent/final-v3",
+            ".runtime/model-quality/bar-stool-parent/probes.json",
+            ".runtime/model-quality/raccoon-bar-stool-pack-review-v1",
+            ".runtime/model-quality/raccoon-bar-stool-geometry-delta.json"
+          ],
+          "review_commit": "577c89fc55ba884eb403bbfd97deaf20ce750c2d"
         },
         "f2bc1d38ae8d": {
           "label": "shisan_furniture_5 / Bar / Yor Forger",
