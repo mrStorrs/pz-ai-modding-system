@@ -110,6 +110,8 @@ inspection rather than an assumed index-to-rotation rule.
   rear and side. Preserve color/content variants even when gameplay labels are
   identical. Use other source facings to recover observed side finishes before
   treating an opposite surface as hidden or painting it plain.
+  Check proportions and anchors with fixed-scale source-projection overlays;
+  independently fitted thumbnails can hide an incorrect pose or placement.
   Never call a coarse depth proxy a finished model because it loads
   or has no empty-view flags. Use the original three Grapeseed storage models as
   the local baseline for solid surfaces and individually built details.
@@ -136,6 +138,8 @@ inspection rather than an assumed index-to-rotation rule.
   verify the native loader and actual OBJ assembly preview preserve them.
   Keep rounded cross-sections in object space; screen-aligned depth inflation
   can shear opposite views even when the reference-facing silhouette matches.
+  Check local material UV bounds before atlas packing; valid atlas coordinates
+  can still sample a neighboring material when local UVs exceed their bounds.
   Assign explicit UVs to directional grain and labels; primitive defaults can
   skew them. For curved labels, follow the mesh facets and check surface
   clearance and reading direction; bounding-box checks can miss floating

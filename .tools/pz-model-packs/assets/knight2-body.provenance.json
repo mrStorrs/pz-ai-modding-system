@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "geometry": "Original CJS procedural rearing horse and adult rider; no external mesh",
+  "asset_sha256": "4551177d0e89d3884548a659ac437723f855f5034b02969abd9be81c562bdcc9",
+  "source_geometry_sha256": "b8ee97365c52a6ae084d7618c0b82d60e9dc294db72c7d24cca247d59d300293",
+  "source_generator": "raccoon_sculpture_knight2.py geometry before unified_body replacement",
+  "recipe": {
+    "voxel_pitch": 0.009,
+    "binary_closing_iterations": 1,
+    "smoothing": "Taubin lambda0.5 nu0.53 iterations12",
+    "decimation": "fast-simplification quadric target1950 aggression4; validate and fill only small boundary holes",
+    "trimesh_version": "5.2.1"
+  },
+  "result": {
+    "body_triangles": 1950,
+    "closed_components": 1,
+    "positive_volume": 0.3563363563905614
+  },
+  "fit": {
+    "figure_translation_xy": [
+      -0.06,
+      -0.18
+    ],
+    "figure_z_scale": 0.92,
+    "figure_z_pivot": 0.115,
+    "plinth": "unchanged"
+  },
+  "references": [
+    "https://trimesh.org/trimesh.voxel.html",
+    "https://trimesh.org/trimesh.html"
+  ]
+}

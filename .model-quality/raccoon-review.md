@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **197/568 families and 647/1,621 variants reviewed.**
+2026-11-17. **198/568 families and 649/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-371 families and 974 variants are not yet completed. In-game checks remain pending.
+370 families and 972 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 998,361 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 1,006,837 triangles, maximum 4,938, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
-These are static counts, not measured frame times. All 297 offline regressions and
+These are static counts, not measured frame times. All 301 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2887,3 +2887,17 @@ Rollback `.runtime/model-quality/raccoon-luxury-floor-lamp1-before-20261117-0934
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved luxury-floor-lamp1 integration: `dfa72e2dadf565fa554253b24f5517188c15c576`.
+
+
+One Sculpture Knight2 family/two facings passed parent finishing; builder immediately moved to Medical Shelves3. Rearing horse and adult cavalry rider retain original wide hat, pleated sleeves, saber/reins, saddle/stirrups, grounded hind hooves and stepped round plinth. Parent replaced the invented shield with observed puffed sleeves, joined the main anatomical figure into one closed connected1950-triangle body from own procedural geometry, retained explicit finer fittings, corrected pale stone and per-facing plinth finish, and fitted figure pose against fixed-scale S/E silhouettes while preserving circular base. Own compressed body asset has source-geometry hash guard and provenance; no external mesh or new runtime dependency. Source wear retains only restrained fine detail on an opaque stone field; original alpha masks remain separate. Parent fixed out-of-range fallback UVs and added independent per-material UV validation before atlas packing. Exact native2/9876 and both actual exported whole front/rear/side views pass. Closed main-body volume0.3563364 before calibrated0.92 height scale/0.3278294 after, plinth diameters0.86 each axis, no duplicate actual triangles/floor0/cold-warm/source integrity pass. New regressions protect closed connected reduced anatomy, opaque wear with unchanged source mask and rejection of unsafe local UVs. Full native1617/1006837,max4938 and301 regressions pass;1615 outside-target vertex/normal streams/source metadata and four exclusions unchanged. Facial likeness, fine garment carving, precise pose/foreleg anatomy and unseen sculptural detail remain bounded approximations; silhouette overlays are evidence of fit rather than exact photographic reconstruction. Runtime placement/pickup/lighting and measured frame times pending. Model skill updated with fixed-scale overlay and local-UV lessons; skill validator passes.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,006,837
+triangles, max 4,938, 18 pages and 123.52 MiB four-mip RGBA.
+All 301 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-sculpture-knight2-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against dfa72e2. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-sculpture-knight2-before-20261117-094241/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved sculpture-knight2 integration: `c54661480fe1a6146e3aeabe99fbce52536a2950`.

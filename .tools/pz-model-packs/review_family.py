@@ -1,6 +1,7 @@
 """Export and audit one parent-finished family without waiting for a pack rebuild."""
 
 import argparse
+import math
 import hashlib
 import importlib.util
 import json
@@ -13,6 +14,16 @@ from compare_furniture import main as compare
 from inspected_labels import apply as inspected_properties
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def validate_local_uv(mesh, name):
+    for points, material, uv in mesh.faces:
+        if len(uv) != len(points) or any(
+            not math.isfinite(value) or value < -1e-9 or value > 1 + 1e-9
+            for pair in uv
+            for value in pair
+        ):
+            raise ValueError(f"Local material UV outside [0,1]: {name} / {material}")
 
 
 def review(module_path, names, output, approved, before):
@@ -45,6 +56,7 @@ def review(module_path, names, output, approved, before):
         if result is None:
             raise ValueError("Generator rejected assigned sprite: " + name)
         mesh, description = result
+        validate_local_uv(mesh, name)
         render_props = inspected_properties(owner, name, props)
         meshes[name] = mesh
         coverage["sprites"][name] = {
