@@ -73,6 +73,14 @@ class StorageBatchTests(unittest.TestCase):
             self.assertAlmostEqual(2 - first_surface(m, (x, 2, z), (0, -1, 0)), -0.425)
         self.assertGreater(2 - first_surface(m, (0, 2, 0.2), (0, -1, 0)), 0.45)
 
+    def test_walnut_cream_headers_close_at_front_above_open_bays(self):
+        source = art()
+        m = walnut.whole({}, source, source["shisan_furniture_1_16"])
+        for x in (0, 1, 2):
+            self.assertAlmostEqual(
+                2 - first_surface(m, (x, 2, 2.25), (0, -1, 0)), 0.479
+            )
+
     def test_draped_wardrobe_has_connected_curved_front_fascia(self):
         m = draped.whole({}, art())
         self.assertAlmostEqual(2 - first_surface(m, (0.5, 2, 1.90), (0, -1, 0)), 0.46)

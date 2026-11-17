@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "1f7bedf8cf34f3b8786ca2894040492c0efb5cff",
+      "review_commit": "18f52fff5c775af7e5629a2b26ece8f772697c09",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10720,8 +10720,11 @@
             "shisan_furniture_1_25",
             "shisan_furniture_1_26"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-wardrobe1-header-review-v3/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "7578311a21b7": {
           "label": "shisan_furniture_1 / Luxury / Wardrobe3",

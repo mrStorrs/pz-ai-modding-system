@@ -14,22 +14,21 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/frozen_display | shisan_furniture_1 / FrozenTheme / Freezer | 6 | Approved / committed | [frozen_display](.runtime/model-quality/agent-batch-01/frozen_display/REPORT.md) | 1f7bedf8cf34f3b8786ca2894040492c0efb5cff |
 | /root/vending_machine | shisan_furniture_1 / Vending / Machine | 2 | Approved / committed | [vending_machine](.runtime/model-quality/agent-batch-01/vending_machine/REPORT.md) | 1f7bedf8cf34f3b8786ca2894040492c0efb5cff |
 | /root/luxury_bed | shisan_furniture_1 / Luxury / Bed1 | 8 | Parent finishing | [luxury_bed](.runtime/model-quality/agent-batch-01/luxury_bed/REPORT.md) | Pending |
-| /root/wardrobe1 | shisan_furniture_1 / Luxury / Wardrobe1 | 6 | Parent finishing | [wardrobe1](.runtime/model-quality/agent-batch-01/wardrobe1/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_furniture_1 / Luxury / Wardrobe1 | 6 | Approved / committed | [wardrobe1](.runtime/model-quality/agent-batch-01/wardrobe1/REPORT.md) | 18f52fff5c775af7e5629a2b26ece8f772697c09 |
 | /root/wardrobe3 | shisan_furniture_1 / Luxury / Wardrobe3 | 4 | Parent finishing | [wardrobe3](.runtime/model-quality/agent-batch-01/wardrobe3/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_furniture_1 / Luxury / Wardrobe4 | 4 | Parent finishing | [wardrobe4](.runtime/model-quality/agent-batch-01/wardrobe4/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_1 / Luxury / Wardrobe5 | 6 | Parent finishing | [wardrobe5](.runtime/model-quality/agent-batch-01/wardrobe5/REPORT.md) | Pending |
 | /root/indoor_bin | shisan_furniture_2 / Bin / IndoorBin | 2 | Approved / committed | [indoor_bin](.runtime/model-quality/agent-batch-01/indoor_bin/REPORT.md) | 2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1 |
 | /root/metal_ladder | shisan_furniture_2 / Metal / Ladder | 2 | Approved / committed | [metal_ladder](.runtime/model-quality/agent-batch-01/metal_ladder/REPORT.md) | 2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1 |
-| /root/frozen_display | shisan_furniture_2 / Bin / SlumsBin1 | 4 | Building initial draft | [slums_bin](.runtime/model-quality/agent-rolling/slums_bin/REPORT.md) | Pending |
-| /root/indoor_bin | shisan_furniture_2 / Bin / StreetBin2 | 2 | Building initial draft | [street_bin](.runtime/model-quality/agent-rolling/street_bin/REPORT.md) | Pending |
-| /root/metal_ladder | shisan_furniture_2 / Fire Fighting / Cabinet | 2 | Building initial draft | [fire_cabinet](.runtime/model-quality/agent-rolling/fire_cabinet/REPORT.md) | Pending |
-| /root/vending_machine | shisan_furniture_2 / Fuel Station / New | 2 | Building initial draft | [fuel_new](.runtime/model-quality/agent-rolling/fuel_new/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_2 / Bin / SlumsBin1 | 4 | Parent review / finishing | [slums_bin](.runtime/model-quality/agent-rolling/slums_bin/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_2 / Bin / StreetBin2 | 2 | Parent review / finishing | [street_bin](.runtime/model-quality/agent-rolling/street_bin/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_furniture_2 / Fire Fighting / Cabinet | 2 | Parent review / finishing | [fire_cabinet](.runtime/model-quality/agent-rolling/fire_cabinet/REPORT.md) | Pending |
+| /root/vending_machine | shisan_furniture_2 / Fuel Station / New | 2 | Parent review / finishing | [fuel_new](.runtime/model-quality/agent-rolling/fuel_new/REPORT.md) | Pending |
 
 ## Pending parent findings
 
 - **luxury_bed**: Parent reshaped pillow volumes and poses; cloth creases/corners and the headboard veneer still need closer source matching.
 - **luxury_bed**: Platform storage and blanket geometry pass structural checks; native loading is not final visual approval.
-- **wardrobe1**: Parent added upper lining; confirm whether the bright source headers are closed cream panels rather than open cubbies, then match their brightness and wood grain.
 - **wardrobe3**: Parent closed the gap below the curved crown; source gold crest, carved finish, silk folds and curtain gathering remain too simplified.
 - **wardrobe4**: Parent closed cornice gaps, refined the U-frame and added both source fabrics.
 - **wardrobe4**: Initial rounded cap was too domed; revised to a raised flat center with rolled shoulders. Recheck the exported silhouette and clothing depth/readability.

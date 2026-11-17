@@ -42,6 +42,16 @@ def whole(images, source_art, fallback):
     gold = material(images, PREFIX + "brass", (180, 150, 77))
     shadow = material(images, PREFIX + "drawer_gaps", (50, 39, 27))
     lit = material(images, PREFIX + "upper_lining", (226, 218, 183))
+    header = PREFIX + "cream_header"
+    if header not in images:
+        finish_image = Image.new("RGBA", (64, 32))
+        for y in range(32):
+            for x in range(64):
+                gain = 0.88 + 0.12 * (1 - abs((x - 31.5) / 31.5)) * (1 - y / 62)
+                finish_image.putpixel(
+                    (x, y), tuple(round(c * gain) for c in (246, 239, 211)) + (255,)
+                )
+        images[header] = finish_image
     # Continuous structural roof/base and rear; partitions share actual bay walls.
     mesh.box(-0.48, 2.48, -0.48, 0.48, 2.41, 2.46, dark)
     mesh.box(-0.48, 2.48, -0.48, 0.48, 0, 0.075, dark)
@@ -56,10 +66,12 @@ def whole(images, source_art, fallback):
         mesh.box(a, b, 0.48, 0.493, 0.075, 2.41, silver)
     mesh.box(-0.435, 2.435, 0.48, 0.493, 0.075, 0.10, silver)
     mesh.box(-0.435, 2.435, 0.48, 0.493, 2.385, 2.41, silver)
-    # Narrow upper cubbies over the three main openings.
     for center in (0, 1, 2):
         mesh.box(center - 0.435, center + 0.435, -0.424, -0.419, 2.15, 2.385, lit)
         mesh.box(center - 0.435, center + 0.435, -0.425, 0.46, 2.115, 2.15, honey)
+        mesh.box(center - 0.435, center + 0.435, 0.46, 0.479, 2.15, 2.385, lit)
+        points, _, _ = mesh.faces[-3]
+        mesh.faces[-3] = (points, header, [(0, 1), (0, 0), (1, 0), (1, 1)])
     # One left drawer; one center drawer with four cubby openings above it.
     for center in (0, 1):
         mesh.box(center - 0.43, center + 0.43, -0.425, 0.45, 0.085, 0.37, dark)
@@ -80,7 +92,7 @@ def whole(images, source_art, fallback):
         planar_uv(mesh, key, 0.1)
     # Primitive UVs are replaced for every volumetric face.
     for i, (ps, key, uv) in enumerate(mesh.faces):
-        if key not in (dark, honey):
+        if key not in (dark, honey, header):
             mesh.faces[i] = (ps, key, [(0, 1), (1, 1), (1, 0), (0, 0)])
     return mesh
 

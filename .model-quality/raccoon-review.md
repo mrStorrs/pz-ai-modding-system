@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **67/568 families and 226/1,621 variants reviewed.**
+2026-11-16. **68/568 families and 232/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-501 families and 1,395 variants are unreviewed. In-game checks remain pending.
+500 families and 1,389 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 417,226 triangles, maximum 4,912, seventeen atlas pages, 105,840,640 RGBA
+budget: 454,967 triangles, maximum 4,912, seventeen atlas pages, 105,840,640 RGBA
 bytes with four mip levels (100.94 MiB).
-These are static counts, not measured frame times. All 158 offline regressions and
+These are static counts, not measured frame times. All 164 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -809,3 +809,25 @@ The most recent approved Raccoon checkpoint remains1f7bedf; current working
 assets contain these explicitly unapproved drafts awaiting more parent finishing.
 
 Unapproved storage working checkpoint: `40686e5624c3427764fed948b75fe25fb5b1b528`. Approval totals remain unchanged.
+
+
+Walnut Wardrobe1 is approved (six sprites, both whole three-cell facings).
+Parent corrected the bright cream upper headers as closed front panels above
+the open tall bays, four center cubbies, right shelves and five brass-pull
+drawers. Source-derived wood finishes, finite partitions and a solid inferred
+rear remain. A projected header sample picked up foreground frame pixels and
+was rejected; the final cream finish uses a clean bounded static shade.
+Both source/before/export front/rear/side comparisons in
+`.runtime/model-quality/raccoon-wardrobe1-header-review-v3/00.png` were inspected.
+All164 regressions and undefined-name checks pass; a ray probe protects the
+front header plane while existing probes retain open main/cubby bays. Native
+loading passes1,621 bindings, zero unresolved,454,967 triangles, max4,912 and
+unchanged17-page/100.94MiB mip budget. All other1,615 OBJ vertex/normal streams
+match40686e5, as do source properties/hashes/catalogue/exclusions. No remaining
+static findings for Wardrobe1; the four other storage drafts remain unapproved.
+In-game placement, interactions, assembly and measured frame times are pending.
+Rollback: `.runtime/model-quality/raccoon-rolling-before-20261116-155346/`
+(1,668 mod files and seven configs SHA-verified). No live, map, Lua, save or
+load-list changes. Live remains23726e0. Work continues across checkpoints.
+
+Approved walnut wardrobe checkpoint: `18f52fff5c775af7e5629a2b26ece8f772697c09`.

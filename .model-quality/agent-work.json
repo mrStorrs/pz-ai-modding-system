@@ -70,12 +70,10 @@
         "shisan_furniture_1_26"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Parent finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe1",
-      "parent_findings": [
-        "Parent added upper lining; confirm whether the bright source headers are closed cream panels rather than open cubbies, then match their brightness and wood grain."
-      ],
-      "approved_commit": null
+      "parent_findings": [],
+      "approved_commit": "18f52fff5c775af7e5629a2b26ece8f772697c09"
     },
     {
       "slug": "wardrobe3",
@@ -172,7 +170,7 @@
         "shisan_furniture_2_75"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/slums_bin",
       "parent_findings": [],
       "approved_commit": null
@@ -185,7 +183,7 @@
         "shisan_furniture_2_77"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/street_bin",
       "parent_findings": [],
       "approved_commit": null
@@ -198,7 +196,7 @@
         "shisan_furniture_2_43"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/fire_cabinet",
       "parent_findings": [],
       "approved_commit": null
@@ -211,7 +209,7 @@
         "shisan_furniture_2_95"
       ],
       "agent": "/root/vending_machine",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/fuel_new",
       "parent_findings": [],
       "approved_commit": null
@@ -232,11 +230,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "In progress; five families remain unapproved",
+    "status": "Four original storage families plus four new handoffs awaiting parent finishing",
     "visual_evidence": ".runtime/model-quality/raccoon-storage-parent-review-v2",
     "native_log": ".runtime/model-quality/raccoon-storage-parent-v2-build.log",
     "asset_commit": "40686e5624c3427764fed948b75fe25fb5b1b528",
-    "last_approved_asset_commit": "1f7bedf8cf34f3b8786ca2894040492c0efb5cff"
+    "last_approved_asset_commit": "18f52fff5c775af7e5629a2b26ece8f772697c09"
   },
   "workflow": "rolling: parent reviews, finishes and fixes each handoff, then immediately assigns a different family to the released builder",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
