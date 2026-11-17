@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **151/568 families and 501/1,621 variants reviewed.**
+2026-11-17. **152/568 families and 503/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-417 families and 1,120 variants are unreviewed. In-game checks remain pending.
+416 families and 1,118 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 793,917 triangles, maximum 4,912, seventeen atlas pages, 122,552,320 RGBA
+budget: 801,917 triangles, maximum 4,912, 17 atlas pages, 122,552,320 RGBA
 bytes with four mip levels (116.88 MiB).
-These are static counts, not measured frame times. All 254 offline regressions and
+These are static counts, not measured frame times. All 255 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2209,3 +2209,18 @@ Rollback `.runtime/model-quality/raccoon-luxury-tank1-before-20261117-014513/` c
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved luxury-tank1 integration: `73a2628f0aaf1067027ce1a8de5c1fc6c04e11fa`.
+
+
+One Fish Tank2 family/two facings passed parent review; its builder immediately moved to Woodiness Bookshelf3. Parent replaced regular reef lobes with irregular higher-resolution closed forms, sampled actual source pale/stone palettes for softer pitted finishes, raised the white coral cluster toward the source height, added faint finite edge glints and fitted both original silhouettes/anchors. Matching D-shaped dark cabinet, curved glass/rear pane, pale substrate, red/turquoise growths and two observed orange starfish remain. No unambiguous fish is visible, so none were added. Exact native2/8400 and both actual-export front/rear/side, including alpha-aware glass, passed independently and after shared integration. Cabinet, curved glass and reef independently have closed paired directed outward edges/positive volume; all contents stay inside, floorZ0, zero duplicate triangles and exact source bounds verified. Regression protects irregular reef and curved glass shells. Fine coral species/forms, hidden cabinet finish and runtime transparency remain approximate/pending in-game checks.
+
+Full native loading passes 1,621 bindings, zero unresolved, 801,917
+triangles, max 4,912, 17 pages and 116.88 MiB four-mip RGBA.
+All 255 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-luxury-tank2-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 73a2628. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-luxury-tank2-before-20261117-020216/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved luxury-tank2 integration: `556ce6abfd574542e2d30f1b632ff21dea115759`.
