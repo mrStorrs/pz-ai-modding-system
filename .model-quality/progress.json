@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "9fd5acf5ad211df88db1b0af52aa5f814c7239c2",
+      "review_commit": "5c6880502e8164219bc8ec75ff19bb58b0d81044",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12462,8 +12462,15 @@
             "shisan_furniture_5_22",
             "shisan_furniture_5_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/balloon-parent/final-v2",
+            ".runtime/model-quality/balloon-parent/probes.json",
+            ".runtime/model-quality/smooth-normal-proof/default-byte-identical.json",
+            ".runtime/model-quality/raccoon-colorful-balloon1-pack-review-v1",
+            ".runtime/model-quality/raccoon-colorful-balloon1-geometry-delta.json"
+          ],
+          "review_commit": "5c6880502e8164219bc8ec75ff19bb58b0d81044"
         },
         "069e107cc9c2": {
           "label": "shisan_furniture_5 / Industrial / Casing",

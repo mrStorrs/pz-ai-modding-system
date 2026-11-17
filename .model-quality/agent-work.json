@@ -1610,10 +1610,12 @@
         "shisan_furniture_5_23"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/colorful_balloon1",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent sampled original latex colors and enabled opt-in smooth vertex normals through OBJ export/load/transform/assembly previews without increasing triangles. Native2/9296, both actual views, source eleven-color count, closed balloons/necks, floor/duplicates and all33 connected string segments per pose verified. Default hard-edge OBJ byte-identical proof and three normal regressions pass."
+      ],
+      "approved_commit": "5c6880502e8164219bc8ec75ff19bb58b0d81044"
     },
     {
       "slug": "military_crate8",
@@ -1717,9 +1719,11 @@
         "shisan_furniture_5_76"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / parent finished; integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/black_hi_hat",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent connected footboard/rails to actual fulcrum and heel, removed fallback mirroring and alpha-edge contamination, cropped unused source margins with exact UV remap, smoothed actual cymbal shells and refined metal finish. Native2/3592; all views, floor/duplicates, closed plates and pedal-contact probes pass."
+      ],
       "approved_commit": null
     },
     {
@@ -1801,7 +1805,7 @@
         "shisan_furniture_5_79"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine5",
       "parent_findings": [],
       "approved_commit": null
@@ -1820,7 +1824,7 @@
         "shisan_furniture_5_87"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine1",
       "parent_findings": [],
       "approved_commit": null
@@ -1835,8 +1839,38 @@
         "shisan_furniture_5_91"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "arcade_machine3",
+      "family": "shisan_furniture_5 / Arcade / Machine3",
+      "sprites": [
+        "shisan_furniture_5_92",
+        "shisan_furniture_5_93",
+        "shisan_furniture_5_94",
+        "shisan_furniture_5_95"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine3",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "arcade_machine4",
+      "family": "shisan_furniture_5 / Arcade / Machine4",
+      "sprites": [
+        "shisan_furniture_5_96",
+        "shisan_furniture_5_97",
+        "shisan_furniture_5_98",
+        "shisan_furniture_5_99"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine4",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1856,11 +1890,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve floor tom with joined closed drumhead and source-calibrated supports committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "9fd5acf5ad211df88db1b0af52aa5f814c7239c2",
-    "last_approved_asset_commit": "9fd5acf5ad211df88db1b0af52aa5f814c7239c2",
-    "visual_evidence": ".runtime/model-quality/raccoon-black-floor-tom-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-black-floor-tom-v1-build.log"
+    "status": "Approve eleven-balloon arrangements with source colors and optional smooth OBJ normals committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "5c6880502e8164219bc8ec75ff19bb58b0d81044",
+    "last_approved_asset_commit": "5c6880502e8164219bc8ec75ff19bb58b0d81044",
+    "visual_evidence": ".runtime/model-quality/raccoon-colorful-balloon1-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-colorful-balloon1-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

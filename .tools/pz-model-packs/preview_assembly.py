@@ -21,7 +21,8 @@ def assemble(root, names):
         props = entry.get("render_properties", entry["properties"])
         gx, gy = map(int, props.get("SpriteGridPos", "0,0").split(","))
         part = part.transformed(dx=gx, dy=gy)
-        mesh.faces.extend((ps, key, uv) for ps, material, uv in part.faces)
+        for index, (ps, material, uv) in enumerate(part.faces):
+            mesh.face(ps, key, uv, part.face_normals.get(index))
     image = Image.new(
         "RGBA",
         (max(p.width for p in pages.values()), sum(p.height for p in pages.values())),

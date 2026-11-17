@@ -91,8 +91,9 @@ class Atlas:
 class Mesh:
     def __init__(self):
         self.faces = []
+        self.face_normals = {}
 
-    def face(self, points, material, uv=None):
+    def face(self, points, material, uv=None, normals=None):
         if uv is None:
             uv = [
                 (
@@ -101,6 +102,8 @@ class Mesh:
                 )
                 for i in range(len(points))
             ]
+        if normals is not None:
+            self.face_normals[len(self.faces)] = [tuple(n) for n in normals]
         self.faces.append(([tuple(p) for p in points], material, list(uv)))
 
     def box(self, x0, x1, y0, y1, z0, z1, color):
@@ -227,10 +230,43 @@ class Mesh:
                 l = (j + 1) % rings
                 self.face([rows[i][j], rows[k][j], rows[k][l], rows[i][l]], color)
 
+    def smooth(self, materials):
+        """Compute vertex normals after geometry edits; materials separate hard edges."""
+        materials = set(materials)
+        totals = {}
+        for points, material, uv in self.faces:
+            if material not in materials:
+                continue
+            a = [points[1][j] - points[0][j] for j in range(3)]
+            b = [points[2][j] - points[0][j] for j in range(3)]
+            normal = [
+                a[(j + 1) % 3] * b[(j + 2) % 3] - a[(j + 2) % 3] * b[(j + 1) % 3]
+                for j in range(3)
+            ]
+            length = math.sqrt(sum(q * q for q in normal))
+            if length < 1e-12:
+                raise ValueError("Cannot smooth a degenerate face")
+            for point in points:
+                total = totals.setdefault((material, point), [0.0, 0.0, 0.0])
+                for j in range(3):
+                    total[j] += normal[j] / length
+        for i, (points, material, uv) in enumerate(self.faces):
+            if material not in materials:
+                continue
+            normals = []
+            for point in points:
+                normal = totals[material, point]
+                length = math.sqrt(sum(q * q for q in normal))
+                if length < 1e-12:
+                    raise ValueError("Opposing faces have no shared smooth normal")
+                normals.append(tuple(q / length for q in normal))
+            self.face_normals[i] = normals
+        return self
+
     def transformed(self, degrees=0, dx=0, dy=0, dz=0, scale=1):
         out = Mesh()
         c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
-        for points, material, uv in self.faces:
+        for index, (points, material, uv) in enumerate(self.faces):
             out.face(
                 [
                     (
@@ -242,22 +278,45 @@ class Mesh:
                 ],
                 material,
                 uv,
+                (
+                    [
+                        (x * c - y * s, x * s + y * c, z)
+                        for x, y, z in self.face_normals[index]
+                    ]
+                    if index in self.face_normals
+                    else None
+                ),
             )
         return out
 
     def add(self, other):
+        offset = len(self.faces)
+        self.face_normals.update(
+            {offset + i: normals for i, normals in other.face_normals.items()}
+        )
         self.faces.extend(other.faces)
 
     def write(self, path, atlas):
         lines = ["mtllib placeables.mtl", "usemtl atlas"]
-        offset = 0
-        for points, material, uv in self.faces:
+        offset = normal_offset = 0
+        for index, (points, material, uv) in enumerate(self.faces):
+            if len(points) != len(uv):
+                raise ValueError("UV count does not match face vertices")
+            normals = self.face_normals.get(index)
+            if normals is not None and len(normals) != len(points):
+                raise ValueError("Normal count does not match face vertices")
             lines.extend("v %.7f %.7f %.7f" % p for p in points)
             lines.extend("vt %.8f %.8f" % atlas.uv(material, u, v) for u, v in uv)
-            lines.append(
-                "f "
-                + " ".join(f"{offset+i}/{offset+i}" for i in range(1, len(points) + 1))
-            )
+            if normals is not None:
+                lines.extend("vn %.7f %.7f %.7f" % n for n in normals)
+                ids = [
+                    f"{offset+i}/{offset+i}/{normal_offset+i}"
+                    for i in range(1, len(points) + 1)
+                ]
+                normal_offset += len(points)
+            else:
+                ids = [f"{offset+i}/{offset+i}" for i in range(1, len(points) + 1)]
+            lines.append("f " + " ".join(ids))
             offset += len(points)
         path.write_text("\n".join(lines) + "\n")
 

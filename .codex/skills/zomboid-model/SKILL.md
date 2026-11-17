@@ -130,6 +130,8 @@ inspection rather than an assumed index-to-rotation rule.
   partition verified identical world geometry between grid cells to avoid overlap.
   Give faces exactly on a shared cell plane one owner; inclusive clipping alone
   can duplicate those surfaces in adjacent sections.
+  For rounded surfaces, use opt-in smooth vertex normals after geometry edits;
+  verify the native loader and actual OBJ assembly preview preserve them.
   Keep rounded cross-sections in object space; screen-aligned depth inflation
   can shear opposite views even when the reference-facing silhouette matches.
   Assign explicit UVs to directional grain and labels; primitive defaults can

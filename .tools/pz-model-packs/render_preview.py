@@ -33,7 +33,7 @@ def render(mesh, atlas, rear=False):
             dot(p, camera),
         )
 
-    for ps, material, uv in mesh.faces:
+    for face_index, (ps, material, uv) in enumerate(mesh.faces):
         a = tuple(ps[1][j] - ps[0][j] for j in range(3))
         b = tuple(ps[2][j] - ps[0][j] for j in range(3))
         n = (
@@ -48,16 +48,25 @@ def render(mesh, atlas, rear=False):
         if dot(n, camera) <= 0:
             continue
         shade = 0.65 + 0.35 * max(0, dot(n, (0.3, 0.4, 0.8660254)))
+        normals = mesh.face_normals.get(face_index)
+        vertex_shades = (
+            [
+                0.65 + 0.35 * max(0, dot(normal, (0.3, 0.4, 0.8660254)))
+                for normal in normals
+            ]
+            if normals is not None
+            else [shade] * len(ps)
+        )
         xx, yy, ww, hh = atlas.rects[material]
         points = [
-            project(p) + (xx + 0.5 + ut * (ww - 1), yy + 0.5 + vt * (hh - 1))
-            for p, (ut, vt) in zip(ps, uv)
+            project(p) + (xx + 0.5 + ut * (ww - 1), yy + 0.5 + vt * (hh - 1), light)
+            for p, (ut, vt), light in zip(ps, uv, vertex_shades)
         ]
         for j in range(1, len(points) - 1):
             a, b, c = points[0], points[j], points[j + 1]
-            ax, ay, az, au, av = a
-            bx, by, bz, bu, bv = b
-            cx, cy, cz, cu, cv = c
+            ax, ay, az, au, av, al = a
+            bx, by, bz, bu, bv, bl = b
+            cx, cy, cz, cu, cv, cl = c
             den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
             if abs(den) < 1e-8:
                 continue
@@ -83,5 +92,8 @@ def render(mesh, atlas, rear=False):
                     if color[3] < 128:
                         continue
                     depth[index] = z
-                    pixels[x, y] = tuple(int(channel * shade) for channel in color[:3])
+                    light = (
+                        aa * al + bb * bl + cc * cl if normals is not None else shade
+                    )
+                    pixels[x, y] = tuple(int(channel * light) for channel in color[:3])
     return image

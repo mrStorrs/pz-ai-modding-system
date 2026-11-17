@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **169/568 families and 561/1,621 variants reviewed.**
+2026-11-17. **170/568 families and 563/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-399 families and 1,060 variants are not yet completed. In-game checks remain pending.
+398 families and 1,058 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 899,687 triangles, maximum 4,912, 18 atlas pages, 130,908,160 RGBA
+budget: 907,975 triangles, maximum 4,912, 18 atlas pages, 130,908,160 RGBA
 bytes with four mip levels (124.84 MiB).
-These are static counts, not measured frame times. All 277 offline regressions and
+These are static counts, not measured frame times. All 280 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2494,3 +2494,18 @@ Rollback `.runtime/model-quality/raccoon-black-floor-tom-before-20261117-052438/
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved black-floor-tom integration: `9fd5acf5ad211df88db1b0af52aa5f814c7239c2`.
+
+
+One colorful balloon family/two independently source-fitted poses passed parent review; builder immediately moved to Arcade Machine3. Parent sampled original latex colors and added opt-in smooth OBJ vertex normals without increasing triangles. Shared exporter, actual OBJ reader, transforms and assembly renderer preserve optional normals; default hard-edge exports remain byte-identical on representative box/ellipsoid/segment/transform/add fixtures, and all1619 outside-target position/normal streams remain identical in the complete pack. UV-count guard now rejects incomplete face records before malformed OBJ output. Three regressions protect material-boundary hard edges, normal roundtrip/rotation/assembly and UV cardinality; model skill updated/validated. Both poses retain eleven closed ovoids (2yellow/blue/red/purple plus white/green/orange), actual necks, eleven continuously connected three-segment strings and common tie. Exact native2/9296, all actual-export front/rear/side views, floor/localZ0, zero duplicates, positive closed balloon/neck volume and33 connected segments per pose verified. Full native1621/907975 and280 offline regressions pass. Hidden depths/contact deformation and source gloss remain inferred; actual tabletop placement/pickup and runtime frame times pending.
+
+Full native loading passes 1,621 bindings, zero unresolved, 907,975
+triangles, max 4,912, 18 pages and 124.84 MiB four-mip RGBA.
+All 280 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-colorful-balloon1-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 9fd5acf. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-colorful-balloon1-before-20261117-053617/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved colorful-balloon1 integration: `5c6880502e8164219bc8ec75ff19bb58b0d81044`.

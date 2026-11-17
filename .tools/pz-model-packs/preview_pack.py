@@ -16,6 +16,7 @@ class Texture:
 def read_obj(path):
     vertices = []
     uv = []
+    normals = []
     mesh = Mesh()
     library = None
     for line in path.read_text().splitlines():
@@ -24,14 +25,21 @@ def read_obj(path):
         elif line.startswith("vt "):
             a, b = map(float, line.split()[1:3])
             uv.append((a, 1 - b))
+        elif line.startswith("vn "):
+            normals.append(tuple(map(float, line.split()[1:4])))
         elif line.startswith("mtllib "):
             library = path.parent / line.split(maxsplit=1)[1]
         elif line.startswith("f "):
-            ids = [list(map(int, part.split("/")[:2])) for part in line.split()[1:]]
+            ids = [list(map(int, part.split("/"))) for part in line.split()[1:]]
             mesh.face(
-                [vertices[a - 1] for a, b in ids],
+                [vertices[item[0] - 1] for item in ids],
                 "texture",
-                [uv[b - 1] for a, b in ids],
+                [uv[item[1] - 1] for item in ids],
+                (
+                    [normals[item[2] - 1] for item in ids]
+                    if all(len(item) == 3 for item in ids)
+                    else None
+                ),
             )
     texture = next(
         l.split(maxsplit=1)[1]

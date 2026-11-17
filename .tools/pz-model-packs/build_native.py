@@ -158,6 +158,7 @@ from raccoon_bar_stool import make as raccoon_bar_stool_model
 from raccoon_guitar_amplifier import make as raccoon_guitar_amplifier_model
 from raccoon_black_drum_stool import make as raccoon_black_drum_stool_model
 from raccoon_black_floor_tom import make as raccoon_black_floor_tom_model
+from raccoon_colorful_balloon1 import make as raccoon_colorful_balloon1_model
 from raccoon_knight_sculpture import (
     make as raccoon_knight_sculpture_model,
     ATTRIBUTION_FILES as raccoon_knight_attributions,
@@ -671,6 +672,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_guitar_amplifier_model, source_art=art),
             partial(raccoon_black_drum_stool_model, source_art=art),
             partial(raccoon_black_floor_tom_model, source_art=art),
+            partial(raccoon_colorful_balloon1_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(
