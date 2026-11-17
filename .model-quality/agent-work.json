@@ -1120,12 +1120,12 @@
         "shisan_furniture_4_26"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/tool_box2",
       "parent_findings": [
         "Parent added original lower side scuffs without repeating handle pixels, dark real handle mounts and corrected source horizontal anchors. Exact native2/1840, both actual-export front/rear/side and grounding/source-height/open handle-grip probes passed."
       ],
-      "approved_commit": null
+      "approved_commit": "4f783ffe44ae331409013492b50d2b7250698b1e"
     },
     {
       "slug": "model_ship1",
@@ -1255,11 +1255,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve tilted source solar panels and open supports committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "d92face8293a81005eb5b84f30fc33a1a7170759",
-    "last_approved_asset_commit": "d92face8293a81005eb5b84f30fc33a1a7170759",
-    "visual_evidence": ".runtime/model-quality/raccoon-solar-panel1-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-solar-panel1-v1-build.log"
+    "status": "Approve closed rolling tool chest with original side wear committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "4f783ffe44ae331409013492b50d2b7250698b1e",
+    "last_approved_asset_commit": "4f783ffe44ae331409013492b50d2b7250698b1e",
+    "visual_evidence": ".runtime/model-quality/raccoon-tool-box2-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-tool-box2-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

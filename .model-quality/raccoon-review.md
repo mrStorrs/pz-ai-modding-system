@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **132/568 families and 449/1,621 variants reviewed.**
+2026-11-16. **133/568 families and 451/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-436 families and 1,172 variants are unreviewed. In-game checks remain pending.
+435 families and 1,170 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 713,649 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 715,465 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
 These are static counts, not measured frame times. All 235 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -1829,3 +1829,31 @@ Rollback `.runtime/model-quality/raccoon-solar-panel1-before-20261116-223047/` c
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved solar-panel1 integration: `d92face8293a81005eb5b84f30fc33a1a7170759`.
+
+
+One Tool Box2 family/two facings integrated after individual parent approval
+and immediate reassignment to Luxury Fish Tank2. The closed rolling chest has
+five separate drawer fronts and pulls, a lock fascia, source-handed side grip
+and four forked casters. Parent restored original lower side scuffs without
+baking foreground handles into them, added dark finite grip mounts, and corrected
+horizontal source anchors. Side wear remains confined to its correct exposed
+panel; hidden rear wear and fine folded hardware are inferred.
+Independent exact-two native1840 and both source-before/actual-export front/
+rear/side reviews passed at `.runtime/model-quality/tool-box2-parent/final-v2/`.
+Both floorsZ0, source top137.65/135.73px versus138/136px and clear actual handle-
+grip apertures passed parent probes. Both final shared-atlas rows inspected.
+Existing235 regressions were rerun; no implementation-mirroring test was added
+for this asset-only closed chest. Original container/gameplay properties remain
+unchanged.
+
+Full native loading passes 1,621 bindings, zero unresolved, 715,465
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 235 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-tool-box2-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against d92face. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-tool-box2-before-20261116-223641/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved tool-box2 integration: `4f783ffe44ae331409013492b50d2b7250698b1e`.
