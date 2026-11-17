@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **122/568 families and 427/1,621 variants reviewed.**
+2026-11-16. **123/568 families and 428/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-446 families and 1,194 variants are unreviewed. In-game checks remain pending.
+445 families and 1,193 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 685,037 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 689,461 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 224 offline regressions and
+These are static counts, not measured frame times. All 226 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1598,3 +1598,24 @@ contains 1,668 mod files plus seven configs SHA-verified before integration.
 No live, map, source, load-list or save changes; live remains23726e0.
 
 Approved individual Tire7 integration: `fa5dc1b3573233f1c76bb3d3735ef552606875a3`.
+
+
+Individual Tire8 checkpoint: one family/one sprite approved. Parent replaced narrow block treads with broad curved closed lobes, corrected recessed wheel dishes and visible hub floors, and fitted wheel contact without flattening the rigid tilt. Both axle bores remain clear; the sampled wheel contact gap is 1.06mm. Observed rubber wear excludes foreground rim pixels. Hidden rear wear is inferred.
+Independent exact-one native and source-before/actual-export front/rear/side
+review passed at `.runtime/model-quality/tire8-parent/final-v2/`.
+Parent contact/bore/floor probes passed; builder immediately received a different
+family before shared pack integration. Shared-atlas views in
+`.runtime/model-quality/raccoon-tire8-pack-review-v1/00.png` were inspected.
+
+Full native loading passes all 1,621 bindings, zero unresolved,
+689,461 triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 226 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-tire8-geometry-delta.json` verifies all 1,620 outside-target vertex/
+normal streams and original source properties/hashes/catalogue/exclusions unchanged.
+No remaining static findings. In-game placement/pickup, camera appearance and
+measured frame times remain pending. No runtime Lua/gameplay changes.
+Rollback `.runtime/model-quality/raccoon-tire8-before-20261116-215523/`
+contains 1,668 mod files plus seven configs SHA-verified before integration.
+No live, map, source, load-list or save changes; live remains23726e0.
+
+Approved individual Tire8 integration: `a7171bd9fccf43c3edb3b6317121031ba9e813c8`.

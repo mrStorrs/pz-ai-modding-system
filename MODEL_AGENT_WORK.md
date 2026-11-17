@@ -70,8 +70,8 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe1 | shisan_furniture_4 / Tire5 | 1 | Approved / committed | [tire5](.runtime/model-quality/agent-rolling/tire5/REPORT.md) | cdc6b44c99b22bc8130b7c918942d7da90faaf23 |
 | /root/wardrobe4 | shisan_furniture_4 / Tire6 | 1 | Approved / committed | [tire6](.runtime/model-quality/agent-rolling/tire6/REPORT.md) | 4e14522c97531dddce7ba313cf10753497a63392 |
 | /root/wardrobe5 | shisan_furniture_4 / Tire7 | 1 | Approved / committed | [tire7](.runtime/model-quality/agent-rolling/tire7/REPORT.md) | fa5dc1b3573233f1c76bb3d3735ef552606875a3 |
-| /root/indoor_bin | shisan_furniture_4 / Tire8 | 1 | Approved / pending integration | [tire8](.runtime/model-quality/agent-rolling/tire8/REPORT.md) | Pending |
-| /root/luxury_bed | shisan_furniture_4 / Tire9 | 1 | Parent review / finishing | [tire9](.runtime/model-quality/agent-rolling/tire9/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_4 / Tire8 | 1 | Approved / committed | [tire8](.runtime/model-quality/agent-rolling/tire8/REPORT.md) | a7171bd9fccf43c3edb3b6317121031ba9e813c8 |
+| /root/luxury_bed | shisan_furniture_4 / Tire9 | 1 | Approved / pending integration | [tire9](.runtime/model-quality/agent-rolling/tire9/REPORT.md) | Pending |
 | /root/metal_ladder | shisan_furniture_4 / Dilapidated / Tire Machine | 4 | Parent review / finishing | [tire_machine](.runtime/model-quality/agent-rolling/tire_machine/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_4 / Drawing Board / Car | 4 | Parent review / finishing | [car_drawing_board](.runtime/model-quality/agent-rolling/car_drawing_board/REPORT.md) | Pending |
 | /root/vending_machine | shisan_furniture_4 / Metal / Tool Box1 | 4 | Parent review / finishing | [metal_tool_box1](.runtime/model-quality/agent-rolling/metal_tool_box1/REPORT.md) | Pending |
@@ -80,6 +80,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe4 | shisan_furniture_4 / Stack / Tire1 | 1 | Parent review / finishing | [stack_tire1](.runtime/model-quality/agent-rolling/stack_tire1/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_4 / Stack / Tire2 | 1 | Building initial draft | [stack_tire2](.runtime/model-quality/agent-rolling/stack_tire2/REPORT.md) | Pending |
 | /root/indoor_bin | shisan_furniture_4 / Stack / Tire3 | 1 | Building initial draft | [stack_tire3](.runtime/model-quality/agent-rolling/stack_tire3/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_furniture_4 / Stack / Tire4 | 1 | Building initial draft | [stack_tire4](.runtime/model-quality/agent-rolling/stack_tire4/REPORT.md) | Pending |
 
 ## Pending parent findings
 
