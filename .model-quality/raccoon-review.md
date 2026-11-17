@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **211/568 families and 697/1,621 variants reviewed.**
+2026-11-17. **212/568 families and 699/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-357 families and 924 variants are not yet completed. In-game checks remain pending.
+356 families and 922 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,088,257 triangles, maximum 4,984, 18 atlas pages, 140,656,640 RGBA
+budget: 1,093,561 triangles, maximum 4,984, 18 atlas pages, 140,656,640 RGBA
 bytes with four mip levels (134.14 MiB).
 These are static counts, not measured frame times. All 301 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2985,3 +2985,17 @@ Rollback `.runtime/model-quality/raccoon-refined-sofa-easel-barricade-before-202
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-sofa-easel-barricade integration: `996ee431c79796d9433cbdd2a87de734932c4ed7`.
+
+
+Microscope family/two facings passed eleven builder refinement stages and independent parent review without correction. Recovered source binocular tube/eyepiece pose, rounded common objective housing, focus hardware, genuine open under-head space, oval stage and long beveled base. Restricted grazing/rear source finish avoids projected paint artifacts; original pale paint/highlights retained. Native2/5656,2828each,23 closed positive parts/facing, actual recessed eyepiece lens-floor and under-head air-gap rays, zero duplicates, floor0, localUV/unit outward normals/source/cold-warm-reverse pass. Fixed source bounds match both originals; silhouette overlap improved.7002/.6292 to.8866/.8871. Parent inspected every actual front/rear/side. Builder immediately began Tea family before integration. Original43x78 artwork cannot resolve hidden rear mechanics/lens innards or readable tiny markings; those remain inferred or simplified. Runtime placement/pickup/optical lighting and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,093,561
+triangles, max 4,984, 18 pages and 134.14 MiB four-mip RGBA.
+All 301 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-microscope-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against 996ee43. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-microscope-before-20261117-111557/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-microscope integration: `9d66670a126cfb1769e31564738c1b400a6dbb61`.

@@ -210,6 +210,7 @@ from raccoon_piano_black import make as raccoon_piano_black_model
 from raccoon_luxury_couch2 import make as raccoon_luxury_couch2_model
 from raccoon_resident_evil_easel import make as raccoon_resident_evil_easel_model
 from raccoon_obstacle_prohibit import make as raccoon_obstacle_prohibit_model
+from raccoon_microscope import make as raccoon_microscope_model
 from furniture_scope import reason as scope_reason
 from display_props import make as display_model
 from clutter_hulls import make as clutter_model
@@ -759,6 +760,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_luxury_couch2_model, source_art=art),
             partial(raccoon_resident_evil_easel_model, source_art=art),
             partial(raccoon_obstacle_prohibit_model, source_art=art),
+            partial(raccoon_microscope_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(

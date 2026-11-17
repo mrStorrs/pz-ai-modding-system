@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "996ee431c79796d9433cbdd2a87de734932c4ed7",
+      "review_commit": "9d66670a126cfb1769e31564738c1b400a6dbb61",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -13414,8 +13414,16 @@
             "shisan_otherfurniture_46",
             "shisan_otherfurniture_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/agent-rolling/microscope/REPORT.md",
+            ".runtime/model-quality/agent-rolling/microscope/iterations/10-clean-rear-finish/fixed/fixed-close.png",
+            ".runtime/model-quality/microscope-parent/first-v1",
+            ".runtime/model-quality/microscope-parent/geometry-checks.json",
+            ".runtime/model-quality/raccoon-refined-microscope-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-microscope-geometry-delta.json"
+          ],
+          "review_commit": "9d66670a126cfb1769e31564738c1b400a6dbb61"
         },
         "e055ac7be901": {
           "label": "shisan_otherfurniture / Institute / Doctor",
