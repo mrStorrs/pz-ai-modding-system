@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **225/568 families and 737/1,621 variants reviewed.**
+2026-11-17. **233/568 families and 764/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-343 families and 884 variants are not yet completed. In-game checks remain pending.
+335 families and 857 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,190,256 triangles, maximum 4,986, 18 atlas pages, 139,264,000 RGBA
-bytes with four mip levels (132.81 MiB).
-These are static counts, not measured frame times. All 301 offline regressions and
+budget: 1,210,026 triangles, maximum 4,986, 19 atlas pages, 151,797,760 RGBA
+bytes with four mip levels (144.77 MiB).
+These are static counts, not measured frame times. All 303 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -3041,3 +3041,17 @@ Rollback `.runtime/model-quality/raccoon-refined-lounge-frames-foliage-ceramics-
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-lounge-frames-foliage-ceramics-glass integration: `70d95b3244039df7a439f3f44ba3b054a264c11a`.
+
+
+Eight individually refined families,27 original sprites independently reviewed. Parent corrected Mural Scenery wall depth from near0 to centered wall rear−.497/front−.476 after current installed-JAR bytecode verification; diagonal XY/Z compensation preserves original source projection to2.85e−14 with unchanged artwork/UV. Two focused regressions protect actual wall contact and original projected bounds. Native2/88, two closed positive frame/board parts/facing. Mural Poster preserves the original worn sepia print and irregular paper outline on finite anchored sheets; native2/368, positive closed shells/source/localUV/cache pass. KFC Poster1 preserves both original artworks/lettering on finite panels rear−.5; native2/24, one positive closed shell/facing and original fixed bounds pass. Plant1 has20 finite rolled variegated leaves, original sampled fields, real soil/pot and four-legged stand; native1/4892,57 positive closed parts, soil/leg contact and source/cache/localUV pass; parent independently inspected smooth alpha-aware actual views. Shop Shelves native4/624 has upper wood boxes, empty gray metal shelf, lower cabinet and real T-frame/feet;22 closed parts,34 bearing contacts, actual open bays, floor0, no co-oriented overlap, exclusive area/volume conservation and shared-normal delta0. Wooden Fence2 native4/1296 has nine closed timbers per facing, four crossed pointed pairs plus central spine, exclusive per-timber source-cell cuts; lattice rays/eight floor contacts and surface conservation pass. Photo Wall native4/1472 preserves all11 original prints in finite beveled frames with clean backs and actual wall-contact pads;38 positive closed parts/facing before exclusive partition,16 actual hanger contacts, gallery gaps and serialized volume pass. Sword Rack native8/12418 retains the original five sheathed weapons in order, curved finite scabbards/guards/tassel/hooks/rack, all four facing-specific authored poses; actual open bays/thickness, floor0 and shared normals/source/cache/localUV pass. Parent fresh exact-family native exports match the tested builder OBJ/MTL/PNG bytes for unchanged candidates. Parent inspected all supplied facings and actual whole/section front/rear/side, fixed-source evidence, closure/ownership/contact proofs; builders were individually reassigned immediately after review. Only Mural Scenery needed a parent correction in this integration. Hidden timber/leaf depths, unseen paper/frame rear hardware, source-antialias cell edges and facing-dependent sword bundle poses remain inferred or constrained by the rasters. No runtime placement/lighting or measured frame-time claim; Cammy, Doctor and White Piano remain unapproved parent work.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,210,026
+triangles, max 4,986, 19 pages and 144.77 MiB four-mip RGBA.
+All 303 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-mounted-prints-shelves-plants-fences-swords-geometry-delta.json` verifies all 1,590 outside-target
+vertex/normal streams and source metadata against 70d95b3244039df7a439f3f44ba3b054a264c11a. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-before-20261117-125408/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-mounted-prints-shelves-plants-fences-swords integration: `b6e1dcc4943e1196fa6975c9a67c729d1596d5bf`.

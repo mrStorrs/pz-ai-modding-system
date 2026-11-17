@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "70d95b3244039df7a439f3f44ba3b054a264c11a",
+      "review_commit": "b6e1dcc4943e1196fa6975c9a67c729d1596d5bf",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12886,8 +12886,21 @@
             "shisan_kfc_16",
             "shisan_kfc_17"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/mural-scenery-parent/wall-fixed-v3",
+            ".runtime/model-quality/mural-poster-parent/first-v1",
+            ".runtime/model-quality/kfc-poster1-parent/first-v1",
+            ".runtime/model-quality/decoration-plant1-parent/first-v1",
+            ".runtime/model-quality/kfc-shop-shelves-parent/first-v1",
+            ".runtime/model-quality/obstacle-wooden-fence2-parent/first-v1",
+            ".runtime/model-quality/kfc-photo-wall-parent/first-v1",
+            ".runtime/model-quality/sword-rack-parent/first-v1",
+            ".runtime/model-quality/mural-scenery-parent/wall-placement-proof.json",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-geometry-delta.json"
+          ],
+          "review_commit": "b6e1dcc4943e1196fa6975c9a67c729d1596d5bf"
         },
         "9f2622fd221c": {
           "label": "shisan_kfc / KFC / poster2",
@@ -12923,8 +12936,21 @@
             "shisan_kfc_34",
             "shisan_kfc_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/mural-scenery-parent/wall-fixed-v3",
+            ".runtime/model-quality/mural-poster-parent/first-v1",
+            ".runtime/model-quality/kfc-poster1-parent/first-v1",
+            ".runtime/model-quality/decoration-plant1-parent/first-v1",
+            ".runtime/model-quality/kfc-shop-shelves-parent/first-v1",
+            ".runtime/model-quality/obstacle-wooden-fence2-parent/first-v1",
+            ".runtime/model-quality/kfc-photo-wall-parent/first-v1",
+            ".runtime/model-quality/sword-rack-parent/first-v1",
+            ".runtime/model-quality/mural-scenery-parent/wall-placement-proof.json",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-geometry-delta.json"
+          ],
+          "review_commit": "b6e1dcc4943e1196fa6975c9a67c729d1596d5bf"
         },
         "57a7d98ed198": {
           "label": "shisan_kfc / Product / Display1",
@@ -12990,8 +13016,21 @@
             "shisan_kfc_14",
             "shisan_kfc_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/mural-scenery-parent/wall-fixed-v3",
+            ".runtime/model-quality/mural-poster-parent/first-v1",
+            ".runtime/model-quality/kfc-poster1-parent/first-v1",
+            ".runtime/model-quality/decoration-plant1-parent/first-v1",
+            ".runtime/model-quality/kfc-shop-shelves-parent/first-v1",
+            ".runtime/model-quality/obstacle-wooden-fence2-parent/first-v1",
+            ".runtime/model-quality/kfc-photo-wall-parent/first-v1",
+            ".runtime/model-quality/sword-rack-parent/first-v1",
+            ".runtime/model-quality/mural-scenery-parent/wall-placement-proof.json",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-geometry-delta.json"
+          ],
+          "review_commit": "b6e1dcc4943e1196fa6975c9a67c729d1596d5bf"
         },
         "64ca692ba995": {
           "label": "shisan_kitchen / Decoration / Dining plate1",
@@ -13207,8 +13246,21 @@
           "sprites": [
             "shisan_livingroom_22"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/mural-scenery-parent/wall-fixed-v3",
+            ".runtime/model-quality/mural-poster-parent/first-v1",
+            ".runtime/model-quality/kfc-poster1-parent/first-v1",
+            ".runtime/model-quality/decoration-plant1-parent/first-v1",
+            ".runtime/model-quality/kfc-shop-shelves-parent/first-v1",
+            ".runtime/model-quality/obstacle-wooden-fence2-parent/first-v1",
+            ".runtime/model-quality/kfc-photo-wall-parent/first-v1",
+            ".runtime/model-quality/sword-rack-parent/first-v1",
+            ".runtime/model-quality/mural-scenery-parent/wall-placement-proof.json",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-geometry-delta.json"
+          ],
+          "review_commit": "b6e1dcc4943e1196fa6975c9a67c729d1596d5bf"
         },
         "9cf698a74ef1": {
           "label": "shisan_livingroom / Eecorate / Plant2",
@@ -13410,8 +13462,21 @@
             "shisan_livingroom_56",
             "shisan_livingroom_57"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/mural-scenery-parent/wall-fixed-v3",
+            ".runtime/model-quality/mural-poster-parent/first-v1",
+            ".runtime/model-quality/kfc-poster1-parent/first-v1",
+            ".runtime/model-quality/decoration-plant1-parent/first-v1",
+            ".runtime/model-quality/kfc-shop-shelves-parent/first-v1",
+            ".runtime/model-quality/obstacle-wooden-fence2-parent/first-v1",
+            ".runtime/model-quality/kfc-photo-wall-parent/first-v1",
+            ".runtime/model-quality/sword-rack-parent/first-v1",
+            ".runtime/model-quality/mural-scenery-parent/wall-placement-proof.json",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-geometry-delta.json"
+          ],
+          "review_commit": "b6e1dcc4943e1196fa6975c9a67c729d1596d5bf"
         },
         "6b40a49719da": {
           "label": "shisan_livingroom / Mural / Scenery",
@@ -13419,8 +13484,21 @@
             "shisan_livingroom_48",
             "shisan_livingroom_49"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/mural-scenery-parent/wall-fixed-v3",
+            ".runtime/model-quality/mural-poster-parent/first-v1",
+            ".runtime/model-quality/kfc-poster1-parent/first-v1",
+            ".runtime/model-quality/decoration-plant1-parent/first-v1",
+            ".runtime/model-quality/kfc-shop-shelves-parent/first-v1",
+            ".runtime/model-quality/obstacle-wooden-fence2-parent/first-v1",
+            ".runtime/model-quality/kfc-photo-wall-parent/first-v1",
+            ".runtime/model-quality/sword-rack-parent/first-v1",
+            ".runtime/model-quality/mural-scenery-parent/wall-placement-proof.json",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-geometry-delta.json"
+          ],
+          "review_commit": "b6e1dcc4943e1196fa6975c9a67c729d1596d5bf"
         },
         "d85abc12f1fc": {
           "label": "shisan_livingroom / ResidentEvil / Easel",
@@ -13757,8 +13835,21 @@
             "shisan_otherfurniture_20",
             "shisan_otherfurniture_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/mural-scenery-parent/wall-fixed-v3",
+            ".runtime/model-quality/mural-poster-parent/first-v1",
+            ".runtime/model-quality/kfc-poster1-parent/first-v1",
+            ".runtime/model-quality/decoration-plant1-parent/first-v1",
+            ".runtime/model-quality/kfc-shop-shelves-parent/first-v1",
+            ".runtime/model-quality/obstacle-wooden-fence2-parent/first-v1",
+            ".runtime/model-quality/kfc-photo-wall-parent/first-v1",
+            ".runtime/model-quality/sword-rack-parent/first-v1",
+            ".runtime/model-quality/mural-scenery-parent/wall-placement-proof.json",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-geometry-delta.json"
+          ],
+          "review_commit": "b6e1dcc4943e1196fa6975c9a67c729d1596d5bf"
         },
         "25eaf2728e35": {
           "label": "shisan_otherfurniture / Obstacle / Wooden Fence3",
@@ -13867,8 +13958,21 @@
             "shisan_otherfurniture_126",
             "shisan_otherfurniture_127"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/mural-scenery-parent/wall-fixed-v3",
+            ".runtime/model-quality/mural-poster-parent/first-v1",
+            ".runtime/model-quality/kfc-poster1-parent/first-v1",
+            ".runtime/model-quality/decoration-plant1-parent/first-v1",
+            ".runtime/model-quality/kfc-shop-shelves-parent/first-v1",
+            ".runtime/model-quality/obstacle-wooden-fence2-parent/first-v1",
+            ".runtime/model-quality/kfc-photo-wall-parent/first-v1",
+            ".runtime/model-quality/sword-rack-parent/first-v1",
+            ".runtime/model-quality/mural-scenery-parent/wall-placement-proof.json",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-mounted-prints-shelves-plants-fences-swords-geometry-delta.json"
+          ],
+          "review_commit": "b6e1dcc4943e1196fa6975c9a67c729d1596d5bf"
         },
         "a6752b34380b": {
           "label": "shisan_otherfurniture / Tool / Box",

@@ -223,6 +223,14 @@ from raccoon_decoration_plant2 import make as raccoon_decoration_plant2_model
 from raccoon_decoration_tea import make as raccoon_decoration_tea_model
 from raccoon_luxury_wall_lamp3 import make as raccoon_luxury_wall_lamp3_model
 from raccoon_luxury_pendant1 import make as raccoon_luxury_pendant1_model
+from raccoon_mural_scenery import make as raccoon_mural_scenery_model
+from raccoon_mural_poster import make as raccoon_mural_poster_model
+from raccoon_kfc_poster1 import make as raccoon_kfc_poster1_model
+from raccoon_decoration_plant1 import make as raccoon_decoration_plant1_model
+from raccoon_kfc_shop_shelves import make as raccoon_kfc_shop_shelves_model
+from raccoon_obstacle_wooden_fence2 import make as raccoon_obstacle_wooden_fence2_model
+from raccoon_kfc_photo_wall import make as raccoon_kfc_photo_wall_model
+from raccoon_sword_rack import make as raccoon_sword_rack_model
 from furniture_scope import reason as scope_reason
 from display_props import make as display_model
 from clutter_hulls import make as clutter_model
@@ -785,6 +793,14 @@ def build(owner, update=False, output=None):
             partial(raccoon_decoration_tea_model, source_art=art),
             partial(raccoon_luxury_wall_lamp3_model, source_art=art),
             partial(raccoon_luxury_pendant1_model, source_art=art),
+            partial(raccoon_mural_scenery_model, source_art=art),
+            partial(raccoon_mural_poster_model, source_art=art),
+            partial(raccoon_kfc_poster1_model, source_art=art),
+            partial(raccoon_decoration_plant1_model, source_art=art),
+            partial(raccoon_kfc_shop_shelves_model, source_art=art),
+            partial(raccoon_obstacle_wooden_fence2_model, source_art=art),
+            partial(raccoon_kfc_photo_wall_model, source_art=art),
+            partial(raccoon_sword_rack_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(

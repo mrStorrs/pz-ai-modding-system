@@ -174,18 +174,28 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe3 | Luxury / Wall Lamp3 | 2 | Approved / committed | [luxury_wall_lamp3](.runtime/model-quality/agent-rolling/luxury_wall_lamp3/REPORT.md) | 70d95b3244039df7a439f3f44ba3b054a264c11a |
 | /root/wardrobe5 | Luxury / Pendant5 | 1 | Approved / committed | [luxury_pendant5](.runtime/model-quality/agent-rolling/luxury_pendant5/REPORT.md) | ab1e9ce7b52e846332794fbb56186db859167fe1 |
 | /root/wardrobe5 | Eecorate / Plant2 | 1 | Approved / committed | [decoration_plant2](.runtime/model-quality/agent-rolling/decoration_plant2/REPORT.md) | 70d95b3244039df7a439f3f44ba3b054a264c11a |
-| /root/vending_machine | Sword / Rack | 8 | Refining / reference matching | [sword_rack](.runtime/model-quality/agent-rolling/sword_rack/REPORT.md) | Pending |
+| /root/vending_machine | Sword / Rack | 8 | Approved / committed | [sword_rack](.runtime/model-quality/agent-rolling/sword_rack/REPORT.md) | b6e1dcc4943e1196fa6975c9a67c729d1596d5bf |
 | /root/wardrobe1 | Institute / Doctor | 4 | Parent finishing / not approved | [institute_doctor](.runtime/model-quality/agent-rolling/institute_doctor/REPORT.md) | Pending |
 | /root/wardrobe4 | Luxury / Pendant1 | 1 | Approved / committed | [luxury_pendant1](.runtime/model-quality/agent-rolling/luxury_pendant1/REPORT.md) | 70d95b3244039df7a439f3f44ba3b054a264c11a |
-| /root/frozen_display | Obstacle / Wooden Fence2 | 4 | Refining / reference matching | [obstacle_wooden_fence2](.runtime/model-quality/agent-rolling/obstacle_wooden_fence2/REPORT.md) | Pending |
-| /root/indoor_bin | Eecorate / Plant1 | 1 | Refining / reference matching | [decoration_plant1](.runtime/model-quality/agent-rolling/decoration_plant1/REPORT.md) | Pending |
+| /root/frozen_display | Obstacle / Wooden Fence2 | 4 | Approved / committed | [obstacle_wooden_fence2](.runtime/model-quality/agent-rolling/obstacle_wooden_fence2/REPORT.md) | b6e1dcc4943e1196fa6975c9a67c729d1596d5bf |
+| /root/indoor_bin | Eecorate / Plant1 | 1 | Approved / committed | [decoration_plant1](.runtime/model-quality/agent-rolling/decoration_plant1/REPORT.md) | b6e1dcc4943e1196fa6975c9a67c729d1596d5bf |
 | /root/wardrobe3 | Art / Painting | 2 | Approved / committed | [art_painting](.runtime/model-quality/agent-rolling/art_painting/REPORT.md) | 70d95b3244039df7a439f3f44ba3b054a264c11a |
-| /root/wardrobe5 | Mural / Poster | 2 | Refining / reference matching | [mural_poster](.runtime/model-quality/agent-rolling/mural_poster/REPORT.md) | Pending |
-| /root/wardrobe4 | Mural / Scenery | 2 | Refining / reference matching | [mural_scenery](.runtime/model-quality/agent-rolling/mural_scenery/REPORT.md) | Pending |
-| /root/luxury_bed | Shop / Shelves | 4 | Refining / reference matching | [kfc_shop_shelves](.runtime/model-quality/agent-rolling/kfc_shop_shelves/REPORT.md) | Pending |
-| /root/wardrobe3 | KFC / poster1 | 2 | Refining / reference matching | [kfc_poster1](.runtime/model-quality/agent-rolling/kfc_poster1/REPORT.md) | Pending |
+| /root/wardrobe5 | Mural / Poster | 2 | Approved / committed | [mural_poster](.runtime/model-quality/agent-rolling/mural_poster/REPORT.md) | b6e1dcc4943e1196fa6975c9a67c729d1596d5bf |
+| /root/wardrobe4 | Mural / Scenery | 2 | Approved / committed | [mural_scenery](.runtime/model-quality/agent-rolling/mural_scenery/REPORT.md) | b6e1dcc4943e1196fa6975c9a67c729d1596d5bf |
+| /root/luxury_bed | Shop / Shelves | 4 | Approved / committed | [kfc_shop_shelves](.runtime/model-quality/agent-rolling/kfc_shop_shelves/REPORT.md) | b6e1dcc4943e1196fa6975c9a67c729d1596d5bf |
+| /root/wardrobe3 | KFC / poster1 | 2 | Approved / committed | [kfc_poster1](.runtime/model-quality/agent-rolling/kfc_poster1/REPORT.md) | b6e1dcc4943e1196fa6975c9a67c729d1596d5bf |
 | /root/wardrobe1 | Institute / Nurse | 4 | Refining / reference matching | [institute_nurse](.runtime/model-quality/agent-rolling/institute_nurse/REPORT.md) | Pending |
-| /root/metal_ladder | Photo / Wall | 4 | Refining / reference matching | [kfc_photo_wall](.runtime/model-quality/agent-rolling/kfc_photo_wall/REPORT.md) | Pending |
+| /root/metal_ladder | Photo / Wall | 4 | Approved / committed | [kfc_photo_wall](.runtime/model-quality/agent-rolling/kfc_photo_wall/REPORT.md) | b6e1dcc4943e1196fa6975c9a67c729d1596d5bf |
+| /root/wardrobe4 | KFC / Product Display1 | 1 | Parent finishing / approved awaiting integration | [kfc_product_display1](.runtime/model-quality/agent-rolling/kfc_product_display1/REPORT.md) | Pending |
+| /root/wardrobe3 | KFC / Poster3 | 2 | Parent finishing / approved awaiting integration | [kfc_poster3](.runtime/model-quality/agent-rolling/kfc_poster3/REPORT.md) | Pending |
+| /root/wardrobe5 | KFC / Sign1 | 3 | Refining / reference matching | [kfc_sign1](.runtime/model-quality/agent-rolling/kfc_sign1/REPORT.md) | Pending |
+| /root/indoor_bin | KFC / Poster2 | 2 | Refining / reference matching | [kfc_poster2](.runtime/model-quality/agent-rolling/kfc_poster2/REPORT.md) | Pending |
+| /root/luxury_bed | KFC / Sign2 | 3 | Refining / reference matching | [kfc_sign2](.runtime/model-quality/agent-rolling/kfc_sign2/REPORT.md) | Pending |
+| /root/frozen_display | KFC / Logo | 2 | Refining / reference matching | [kfc_logo](.runtime/model-quality/agent-rolling/kfc_logo/REPORT.md) | Pending |
+| /root/metal_ladder | KFC / K | 3 | Refining / reference matching | [kfc_k](.runtime/model-quality/agent-rolling/kfc_k/REPORT.md) | Pending |
+| /root/vending_machine | KFC / Poster4 | 1 | Refining / reference matching | [kfc_poster4](.runtime/model-quality/agent-rolling/kfc_poster4/REPORT.md) | Pending |
+| /root/wardrobe4 | KFC / Product Display2 | 1 | Refining / reference matching | [kfc_product_display2](.runtime/model-quality/agent-rolling/kfc_product_display2/REPORT.md) | Pending |
+| /root/wardrobe3 | Arcade / Machine1 | 4 | Refining / reference matching | [bar_arcade_machine1](.runtime/model-quality/agent-rolling/bar_arcade_machine1/REPORT.md) | Pending |
 
 ## Pending parent findings
 

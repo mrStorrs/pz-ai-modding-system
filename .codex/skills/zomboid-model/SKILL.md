@@ -70,6 +70,11 @@ For a canonical south-facing model, confirmed turns are S=0, E=270, N=180, W=90.
 Verify against source art instead of inferring direction from index order.
 Offsets are world-space tile units. Keep the floor at Z=0 for floor-standing
 objects; account for wall and tabletop placement separately.
+The confirmed renderer centers tile-model origins at square X/Y plus 0.5. For
+verified north/west wall-mounted art, check local Y/X near -0.5 with appropriate
+face clearance (the established planar-art default is -0.47). A 2D source fit can
+hide half-tile wall gaps by trading depth against XY/Z; verify actual support
+contact independently. Attachment flags alone do not establish object type.
 
 Register once on `Events.OnGameStart` using:
 
