@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **199/568 families and 651/1,621 variants reviewed.**
+2026-11-17. **202/568 families and 659/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-369 families and 970 variants are not yet completed. In-game checks remain pending.
+366 families and 962 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,011,437 triangles, maximum 4,938, 18 atlas pages, 135,086,080 RGBA
+budget: 1,023,365 triangles, maximum 4,938, 18 atlas pages, 135,086,080 RGBA
 bytes with four mip levels (128.83 MiB).
 These are static counts, not measured frame times. All 301 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2915,3 +2915,17 @@ Rollback `.runtime/model-quality/raccoon-tool-box-before-20261117-102234/` conta
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved tool-box integration: `7a418236bfb67be83f38f98b56dbe07c49dcfdc7`.
+
+
+Three individually self-refined families/eight sprites passed independent parent review. Tool Shelves recovered rustic timber boards, open shelf bays, rear posts, low two-knob drawer cabinet and both observed wood finishes; native2/544,10 positive closed components/facing, real opening/thickness/recess probes and opaque finish/source/cold-warm checks pass. Luxury Couch1 is a backless cognac six-channel ottoman with pale sole: exact4/2872, closed whole body and sole, fixed-scale S/E IoU.9677/.9760,14 shared cut vertices with identical normals and exclusive cell ownership. These needed no parent shape/finish fixes. Medical Shelves2 recovered five blue/white drawers, three canisters, two open bins, opposite wire basket, five hooks, guards and four rounded fork casters. Parent restored the observed blank white panel over the basket plus a small inferred mounting clip. Final exact2/9040,170 positive closed parts, real bin/basket/hook rays and four floor contacts pass. Each builder immediately received a different family after individual approval, before shared integration. Parent inspected every serialized front/rear/side and whole-assembly view. All301 regressions, Ruff and full native1617/1023365 pass;1609 outside-target vertex/normal streams, all original properties/source metadata and exclusions unchanged. Hidden undersides/interiors/fasteners and subpixel source detail remain inferred; in-game placement/container/seating/lighting and measured frame times remain pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,023,365
+triangles, max 4,938, 18 pages and 128.83 MiB four-mip RGBA.
+All 301 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-shelves-ottoman-cart-geometry-delta.json` verifies all 1,609 outside-target
+vertex/normal streams and source metadata against 7a41823. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-shelves-ottoman-cart-before-20261117-104702/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-shelves-ottoman-cart integration: `58a3dc30edf1d08ce10638ce3fe483fcdaf101c3`.

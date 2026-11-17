@@ -151,12 +151,15 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/metal_ladder | shisan_otherfurniture / Piano / Black | 12 | Refining / reference matching | [piano_black](.runtime/model-quality/agent-rolling/piano_black/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_otherfurniture / Piano / Chair1 | 2 | Approved / committed | [piano_chair1](.runtime/model-quality/agent-rolling/piano_chair1/REPORT.md) | 8d13623558be9d4ec076db948ac4cf68c356b7bf |
 | /root/frozen_display | shisan_otherfurniture / Luxury / Floor Lamp1 | 1 | Approved / committed | [luxury_floor_lamp1](.runtime/model-quality/agent-rolling/luxury_floor_lamp1/REPORT.md) | dfa72e2dadf565fa554253b24f5517188c15c576 |
-| /root/wardrobe1 | shisan_otherfurniture / Medical / Shelves2 | 2 | Self-refined candidate / parent final review | [medical_shelves2](.runtime/model-quality/agent-rolling/medical_shelves2/REPORT.md) | Pending |
-| /root/luxury_bed | shisan_livingroom / Luxury / Couch1 | 4 | Self-refined candidate / parent final review | [luxury_couch1](.runtime/model-quality/agent-rolling/luxury_couch1/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_otherfurniture / Medical / Shelves2 | 2 | Approved / committed | [medical_shelves2](.runtime/model-quality/agent-rolling/medical_shelves2/REPORT.md) | 58a3dc30edf1d08ce10638ce3fe483fcdaf101c3 |
+| /root/luxury_bed | shisan_livingroom / Luxury / Couch1 | 4 | Approved / committed | [luxury_couch1](.runtime/model-quality/agent-rolling/luxury_couch1/REPORT.md) | 58a3dc30edf1d08ce10638ce3fe483fcdaf101c3 |
 | /root/wardrobe3 | shisan_otherfurniture / Oxygen / Tube | 2 | Self-refined candidate / parent final review | [oxygen_tube](.runtime/model-quality/agent-rolling/oxygen_tube/REPORT.md) | Pending |
 | /root/frozen_display | shisan_otherfurniture / Tool / Box | 2 | Approved / committed | [tool_box](.runtime/model-quality/agent-rolling/tool_box/REPORT.md) | 7a418236bfb67be83f38f98b56dbe07c49dcfdc7 |
 | /root/vending_machine | shisan_otherfurniture / Medical / Shelves3 | 2 | Self-refined candidate / parent final review | [medical_shelves3](.runtime/model-quality/agent-rolling/medical_shelves3/REPORT.md) | Pending |
-| /root/frozen_display | shisan_otherfurniture / Tool / Shelves | 2 | Self-refined candidate / parent final review | [tool_shelves](.runtime/model-quality/agent-rolling/tool_shelves/REPORT.md) | Pending |
+| /root/frozen_display | shisan_otherfurniture / Tool / Shelves | 2 | Approved / committed | [tool_shelves](.runtime/model-quality/agent-rolling/tool_shelves/REPORT.md) | 58a3dc30edf1d08ce10638ce3fe483fcdaf101c3 |
+| /root/frozen_display | shisan_otherfurniture / Obstacle / Construction | 2 | Refining / reference matching | [obstacle_construction](.runtime/model-quality/agent-rolling/obstacle_construction/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_livingroom / Luxury / Couch2 | 12 | Refining / reference matching | [luxury_couch2](.runtime/model-quality/agent-rolling/luxury_couch2/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_otherfurniture / Vaccine Institute / Research Platform | 12 | Refining / reference matching | [research_platform](.runtime/model-quality/agent-rolling/research_platform/REPORT.md) | Pending |
 
 ## Pending parent findings
 

@@ -2258,10 +2258,12 @@
         "shisan_otherfurniture_39"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Self-refined candidate / parent final review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/medical_shelves2",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Builder self-refined drawers/bins/rack/basket/casters/paper/finish. Parent independent exact-native/all-view/closed-part/opening/floor/source checks pass; final parent addition restores observed blank white panel above the opposite basket with a compact attached clip. No cart-body rework needed."
+      ],
+      "approved_commit": "58a3dc30edf1d08ce10638ce3fe483fcdaf101c3",
       "refinement_owner": "/root/wardrobe1",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -2275,10 +2277,12 @@
         "shisan_livingroom_19"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Self-refined candidate / parent final review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_couch1",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Self-refined six-channel leather ottoman passed parent exact native/all actual facing/whole views, closed-body/sole/cell-normal continuity/source/cold-warm checks. No parent shape or finish correction needed."
+      ],
+      "approved_commit": "58a3dc30edf1d08ce10638ce3fe483fcdaf101c3",
       "refinement_owner": "/root/luxury_bed",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -2337,11 +2341,78 @@
         "shisan_otherfurniture_71"
       ],
       "agent": "/root/frozen_display",
-      "status": "Self-refined candidate / parent final review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/tool_shelves",
+      "parent_findings": [
+        "Self-refined source timber shelves/cabinet passed parent actual all-view/exact-native/opaque-material/local-UV/closed-component/open-bay/drawer-recess/floor/source checks. No parent geometry or finish correction needed."
+      ],
+      "approved_commit": "58a3dc30edf1d08ce10638ce3fe483fcdaf101c3",
+      "refinement_owner": "/root/frozen_display",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "obstacle_construction",
+      "family": "shisan_otherfurniture / Obstacle / Construction",
+      "sprites": [
+        "shisan_otherfurniture_24",
+        "shisan_otherfurniture_25"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/obstacle_construction",
       "parent_findings": [],
       "approved_commit": null,
       "refinement_owner": "/root/frozen_display",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "luxury_couch2",
+      "family": "shisan_livingroom / Luxury / Couch2",
+      "sprites": [
+        "shisan_livingroom_24",
+        "shisan_livingroom_25",
+        "shisan_livingroom_26",
+        "shisan_livingroom_27",
+        "shisan_livingroom_28",
+        "shisan_livingroom_29",
+        "shisan_livingroom_32",
+        "shisan_livingroom_33",
+        "shisan_livingroom_34",
+        "shisan_livingroom_35",
+        "shisan_livingroom_36",
+        "shisan_livingroom_37"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/luxury_couch2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/luxury_bed",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "research_platform",
+      "family": "shisan_otherfurniture / Vaccine Institute / Research Platform",
+      "sprites": [
+        "shisan_otherfurniture_32",
+        "shisan_otherfurniture_33",
+        "shisan_otherfurniture_34",
+        "shisan_otherfurniture_35",
+        "shisan_otherfurniture_36",
+        "shisan_otherfurniture_37",
+        "shisan_otherfurniture_40",
+        "shisan_otherfurniture_41",
+        "shisan_otherfurniture_42",
+        "shisan_otherfurniture_43",
+        "shisan_otherfurniture_44",
+        "shisan_otherfurniture_45"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/research_platform",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe1",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     }
   ],
@@ -2360,11 +2431,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve source-fitted open tool chest and finite mounted tools committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "7a418236bfb67be83f38f98b56dbe07c49dcfdc7",
-    "last_approved_asset_commit": "7a418236bfb67be83f38f98b56dbe07c49dcfdc7",
-    "visual_evidence": ".runtime/model-quality/raccoon-tool-box-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-tool-box-v1-build.log"
+    "status": "Approve self-refined timber shelves leather ottoman and medical trolley committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "58a3dc30edf1d08ce10638ce3fe483fcdaf101c3",
+    "last_approved_asset_commit": "58a3dc30edf1d08ce10638ce3fe483fcdaf101c3",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-shelves-ottoman-cart-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-shelves-ottoman-cart-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

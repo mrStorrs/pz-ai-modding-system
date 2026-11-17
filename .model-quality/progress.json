@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "7a418236bfb67be83f38f98b56dbe07c49dcfdc7",
+      "review_commit": "58a3dc30edf1d08ce10638ce3fe483fcdaf101c3",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -13175,8 +13175,18 @@
             "shisan_livingroom_18",
             "shisan_livingroom_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/tool-shelves-parent/first-v1",
+            ".runtime/model-quality/tool-shelves-parent/probes.json",
+            ".runtime/model-quality/luxury-couch1-parent/first-v1",
+            ".runtime/model-quality/luxury-couch1-parent/validation.json",
+            ".runtime/model-quality/medical-shelves2-parent/final-v3",
+            ".runtime/model-quality/medical-shelves2-parent/refined-checks.json",
+            ".runtime/model-quality/raccoon-refined-shelves-ottoman-cart-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-shelves-ottoman-cart-geometry-delta.json"
+          ],
+          "review_commit": "58a3dc30edf1d08ce10638ce3fe483fcdaf101c3"
         },
         "e8e73e5cac8d": {
           "label": "shisan_livingroom / Luxury / Couch2",
@@ -13450,8 +13460,18 @@
             "shisan_otherfurniture_38",
             "shisan_otherfurniture_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/tool-shelves-parent/first-v1",
+            ".runtime/model-quality/tool-shelves-parent/probes.json",
+            ".runtime/model-quality/luxury-couch1-parent/first-v1",
+            ".runtime/model-quality/luxury-couch1-parent/validation.json",
+            ".runtime/model-quality/medical-shelves2-parent/final-v3",
+            ".runtime/model-quality/medical-shelves2-parent/refined-checks.json",
+            ".runtime/model-quality/raccoon-refined-shelves-ottoman-cart-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-shelves-ottoman-cart-geometry-delta.json"
+          ],
+          "review_commit": "58a3dc30edf1d08ce10638ce3fe483fcdaf101c3"
         },
         "86bf9728981f": {
           "label": "shisan_otherfurniture / Medical / Shelves3",
@@ -13615,8 +13635,18 @@
             "shisan_otherfurniture_70",
             "shisan_otherfurniture_71"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/tool-shelves-parent/first-v1",
+            ".runtime/model-quality/tool-shelves-parent/probes.json",
+            ".runtime/model-quality/luxury-couch1-parent/first-v1",
+            ".runtime/model-quality/luxury-couch1-parent/validation.json",
+            ".runtime/model-quality/medical-shelves2-parent/final-v3",
+            ".runtime/model-quality/medical-shelves2-parent/refined-checks.json",
+            ".runtime/model-quality/raccoon-refined-shelves-ottoman-cart-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-shelves-ottoman-cart-geometry-delta.json"
+          ],
+          "review_commit": "58a3dc30edf1d08ce10638ce3fe483fcdaf101c3"
         },
         "83fc4ad069ca": {
           "label": "shisan_otherfurniture / Tool / Table",
