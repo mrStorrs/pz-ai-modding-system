@@ -102,16 +102,16 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/frozen_display | shisan_furniture_4 / Bin / StreetBin5 | 2 | Approved / committed | [street_bin5](.runtime/model-quality/agent-rolling/street_bin5/REPORT.md) | a330e76be28099ee87ce37f3ba5984e6e3448aa1 |
 | /root/indoor_bin | shisan_furniture_4 / Fishing Guy / Chair | 4 | Approved / committed | [fishing_chair](.runtime/model-quality/agent-rolling/fishing_chair/REPORT.md) | c160c736304d9dec6a2924c84e5361601232a7ab |
 | /root/wardrobe3 | shisan_furniture_4 / Fishing Guy / Fishing Rod | 8 | Approved / committed | [fishing_rod](.runtime/model-quality/agent-rolling/fishing_rod/REPORT.md) | a04d4371d0f340ab2403f63b2c0c6e8f4c7db104 |
-| /root/wardrobe5 | shisan_furniture_4 / Fishing Guy / Shelf | 4 | Approved / integration pending | [fishing_shelf](.runtime/model-quality/agent-rolling/fishing_shelf/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_furniture_4 / Fishing Guy / Shelf | 4 | Approved / committed | [fishing_shelf](.runtime/model-quality/agent-rolling/fishing_shelf/REPORT.md) | a4146db4a5d6e3c2d70ac68383da08ef840799f7 |
 | /root/frozen_display | shisan_furniture_4 / Humanoid / Target | 2 | Approved / committed | [humanoid_target](.runtime/model-quality/agent-rolling/humanoid_target/REPORT.md) | 3bd62758ccb00355db03110ef6f70ab9e4af6a4b |
-| /root/wardrobe4 | shisan_furniture_4 / Sculpture / Knight | 6 | Draft ready / awaiting parent review | [knight_sculpture](.runtime/model-quality/agent-rolling/knight_sculpture/REPORT.md) | Pending |
+| /root/wardrobe4 | shisan_furniture_4 / Sculpture / Knight | 6 | Parent review / finishing | [knight_sculpture](.runtime/model-quality/agent-rolling/knight_sculpture/REPORT.md) | Pending |
 | /root/indoor_bin | shisan_furniture_5 / Vending / Machine5 | 2 | Draft ready / awaiting parent review | [vending_machine5](.runtime/model-quality/agent-rolling/vending_machine5/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_5 / Vending / Machine6 | 2 | Draft ready / awaiting parent review | [vending_machine6](.runtime/model-quality/agent-rolling/vending_machine6/REPORT.md) | Pending |
 | /root/luxury_bed | shisan_furniture_5 / Vending / Machine7 | 2 | Draft ready / awaiting parent review | [vending_machine7](.runtime/model-quality/agent-rolling/vending_machine7/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_furniture_5 / Woodiness / Bookshelf3 | 4 | Draft ready / awaiting parent review | [wood_bookshelf3](.runtime/model-quality/agent-rolling/wood_bookshelf3/REPORT.md) | Pending |
-| /root/metal_ladder | shisan_furniture_5 / Woodiness / Bookshelf5 | 4 | Building initial draft | [wood_bookshelf5](.runtime/model-quality/agent-rolling/wood_bookshelf5/REPORT.md) | Pending |
-| /root/vending_machine | shisan_furniture_5 / Backpack / Shelves | 4 | Building initial draft | [backpack_shelves](.runtime/model-quality/agent-rolling/backpack_shelves/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_furniture_5 / Colorful / Balloon1 | 2 | Building initial draft | [colorful_balloon1](.runtime/model-quality/agent-rolling/colorful_balloon1/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_furniture_5 / Woodiness / Bookshelf5 | 4 | Draft ready / awaiting parent review | [wood_bookshelf5](.runtime/model-quality/agent-rolling/wood_bookshelf5/REPORT.md) | Pending |
+| /root/vending_machine | shisan_furniture_5 / Backpack / Shelves | 4 | Draft ready / awaiting parent review | [backpack_shelves](.runtime/model-quality/agent-rolling/backpack_shelves/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_furniture_5 / Colorful / Balloon1 | 2 | Draft ready / awaiting parent review | [colorful_balloon1](.runtime/model-quality/agent-rolling/colorful_balloon1/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_5 / Military / Crate8 | 4 | Building initial draft | [military_crate8](.runtime/model-quality/agent-rolling/military_crate8/REPORT.md) | Pending |
 
 ## Pending parent findings

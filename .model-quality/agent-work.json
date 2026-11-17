@@ -1465,12 +1465,12 @@
         "shisan_furniture_4_115"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Approved / integration pending",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/fishing_shelf",
       "parent_findings": [
         "Parent smoothed curled canopy into sixteen joined stations, corrected source wood brightness and fitted visible alpha silhouettes/anchors per facing. Closed canopy paired directed edges/positive volume, floorZ0, zero duplicate triangles, original empty pegboard finish and exact native4/968 pass. All actual-export front/rear/side inspected."
       ],
-      "approved_commit": null
+      "approved_commit": "a4146db4a5d6e3c2d70ac68383da08ef840799f7"
     },
     {
       "slug": "humanoid_target",
@@ -1499,7 +1499,7 @@
         "shisan_furniture_4_127"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/knight_sculpture",
       "parent_findings": [],
       "approved_commit": null
@@ -1568,7 +1568,7 @@
         "shisan_furniture_5_15"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wood_bookshelf5",
       "parent_findings": [],
       "approved_commit": null
@@ -1583,7 +1583,7 @@
         "shisan_furniture_5_31"
       ],
       "agent": "/root/vending_machine",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/backpack_shelves",
       "parent_findings": [],
       "approved_commit": null
@@ -1596,7 +1596,7 @@
         "shisan_furniture_5_23"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/colorful_balloon1",
       "parent_findings": [],
       "approved_commit": null
@@ -1632,11 +1632,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve four-view fishing rod with fine guides and source pose committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "a04d4371d0f340ab2403f63b2c0c6e8f4c7db104",
-    "last_approved_asset_commit": "a04d4371d0f340ab2403f63b2c0c6e8f4c7db104",
-    "visual_evidence": ".runtime/model-quality/raccoon-fishing-rod-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-fishing-rod-v1-build.log"
+    "status": "Approve empty fishing display with smooth curved canopy and original finishes committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "a4146db4a5d6e3c2d70ac68383da08ef840799f7",
+    "last_approved_asset_commit": "a4146db4a5d6e3c2d70ac68383da08ef840799f7",
+    "visual_evidence": ".runtime/model-quality/raccoon-fishing-shelf-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-fishing-shelf-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
