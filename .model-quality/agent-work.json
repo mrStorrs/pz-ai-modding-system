@@ -541,10 +541,12 @@
         "shisan_furniture_2_107"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/military_searchlight",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "a864e413787c7147df46f9dd1d18f4d243adbb44",
+      "parent_evidence": ".runtime/model-quality/searchlight-parent/final-v1",
+      "approval_note": "Independent four-facing exported/native review and three mount/paint regressions passed; builder released immediately before full-pack rebuild."
     },
     {
       "slug": "wood_treasure_box",
@@ -554,10 +556,12 @@
         "shisan_furniture_2_119"
       ],
       "agent": "/root/vending_machine",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/wood_treasure_box",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/treasure-parent/final-v1",
+      "approval_note": "Parent attached front hardware, removed satin alpha fringe, inspected both actual exported/native views and open-cushion/floor/opaque-finish probes; builder immediately reassigned."
     },
     {
       "slug": "metal_drum",
@@ -644,10 +648,12 @@
         "shisan_furniture_3_31"
       ],
       "agent": "/root/frozen_display",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/medicine_cabinet",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/medicine-parent/final-v1",
+      "approval_note": "Parent checked every exported facing/native load and empty-bay/floor probes, attached pegs and refined shelf transparency; runtime glazing pending. Builder immediately reassigned before integration."
     },
     {
       "slug": "sniper_gun_case",
@@ -659,6 +665,55 @@
       "agent": "/root/indoor_bin",
       "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/sniper_gun_case",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "metal_tool_table",
+      "family": "shisan_furniture_3 / Metal / Tool table1",
+      "sprites": [
+        "shisan_furniture_3_40",
+        "shisan_furniture_3_41",
+        "shisan_furniture_3_42",
+        "shisan_furniture_3_43"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/metal_tool_table",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "vegetable_rack1",
+      "family": "shisan_furniture_3 / Vegetable / Rack1",
+      "sprites": [
+        "shisan_furniture_3_0",
+        "shisan_furniture_3_1",
+        "shisan_furniture_3_2",
+        "shisan_furniture_3_3",
+        "shisan_furniture_3_4",
+        "shisan_furniture_3_5",
+        "shisan_furniture_3_6",
+        "shisan_furniture_3_7"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/vegetable_rack1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "vegetable_rack2",
+      "family": "shisan_furniture_3 / Vegetable / Rack2",
+      "sprites": [
+        "shisan_furniture_3_10",
+        "shisan_furniture_3_11",
+        "shisan_furniture_3_8",
+        "shisan_furniture_3_9"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/vegetable_rack2",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -678,12 +733,12 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Timber/records committed; nine next-family handoffs in parent review/finishing",
-    "asset_commit": "a69117aeda07ee769c5d7c2ebac0b56d69f21ec8",
-    "last_approved_asset_commit": "a69117aeda07ee769c5d7c2ebac0b56d69f21ec8",
+    "status": "Searchlight individually integrated/committed; Medicine and Treasure individually approved with builders already reassigned; parent finishing Bookstore",
+    "asset_commit": "a864e413787c7147df46f9dd1d18f4d243adbb44",
+    "last_approved_asset_commit": "a864e413787c7147df46f9dd1d18f4d243adbb44",
     "visual_evidence": ".runtime/model-quality/raccoon-timber-records-review-v1",
     "native_log": ".runtime/model-quality/raccoon-timber-records-v1-build.log"
   },
-  "workflow": "rolling: parent reviews, finishes and fixes each handoff, then immediately assigns a different family to the released builder",
+  "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
 }

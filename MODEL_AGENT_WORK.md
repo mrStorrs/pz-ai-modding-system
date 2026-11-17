@@ -45,15 +45,18 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe5 | shisan_furniture_2 / Modern / Supermarket Shelves7 | 2 | Approved / committed | [supermarket_shelves7](.runtime/model-quality/agent-rolling/supermarket_shelves7/REPORT.md) | e9fd8d92308128994b6c3cfe062e9586f43353c7 |
 | /root/frozen_display | shisan_furniture_2 / Office / Filing Cabinet | 8 | Approved / committed | [office_filing_cabinet](.runtime/model-quality/agent-rolling/office_filing_cabinet/REPORT.md) | a69117aeda07ee769c5d7c2ebac0b56d69f21ec8 |
 | /root/indoor_bin | shisan_furniture_2 / SolidWood / Crate7 | 4 | Approved / committed | [solid_wood_crate7](.runtime/model-quality/agent-rolling/solid_wood_crate7/REPORT.md) | a69117aeda07ee769c5d7c2ebac0b56d69f21ec8 |
-| /root/metal_ladder | shisan_furniture_2 / Military / Searchlight | 4 | Parent review / finishing | [military_searchlight](.runtime/model-quality/agent-rolling/military_searchlight/REPORT.md) | Pending |
-| /root/vending_machine | shisan_furniture_2 / SolidWood / TreasureBox | 2 | Parent review / finishing | [wood_treasure_box](.runtime/model-quality/agent-rolling/wood_treasure_box/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_furniture_2 / Military / Searchlight | 4 | Approved / committed | [military_searchlight](.runtime/model-quality/agent-rolling/military_searchlight/REPORT.md) | a864e413787c7147df46f9dd1d18f4d243adbb44 |
+| /root/vending_machine | shisan_furniture_2 / SolidWood / TreasureBox | 2 | Approved / pending integration | [wood_treasure_box](.runtime/model-quality/agent-rolling/wood_treasure_box/REPORT.md) | Pending |
 | /root/luxury_bed | shisan_furniture_3 / Metal Drum | 10 | Parent review / finishing | [metal_drum](.runtime/model-quality/agent-rolling/metal_drum/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_furniture_3 / BookStore / Bookshelf | 6 | Parent review / finishing | [bookstore_bookshelf](.runtime/model-quality/agent-rolling/bookstore_bookshelf/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_furniture_3 / Gun Case / - Random Gun | 2 | Parent review / finishing | [random_gun_case](.runtime/model-quality/agent-rolling/random_gun_case/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_furniture_3 / Gun Case / - Rifle | 2 | Parent review / finishing | [rifle_gun_case](.runtime/model-quality/agent-rolling/rifle_gun_case/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_3 / Gun Case / - Shotgun | 2 | Parent review / finishing | [shotgun_gun_case](.runtime/model-quality/agent-rolling/shotgun_gun_case/REPORT.md) | Pending |
-| /root/frozen_display | shisan_furniture_3 / Medicine / Cabinet | 2 | Parent review / finishing | [medicine_cabinet](.runtime/model-quality/agent-rolling/medicine_cabinet/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_3 / Medicine / Cabinet | 2 | Approved / pending integration | [medicine_cabinet](.runtime/model-quality/agent-rolling/medicine_cabinet/REPORT.md) | Pending |
 | /root/indoor_bin | shisan_furniture_3 / Gun Case / - Sniper Rifle | 2 | Parent review / finishing | [sniper_gun_case](.runtime/model-quality/agent-rolling/sniper_gun_case/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_furniture_3 / Metal / Tool table1 | 4 | Parent review / finishing | [metal_tool_table](.runtime/model-quality/agent-rolling/metal_tool_table/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_3 / Vegetable / Rack1 | 8 | Building initial draft | [vegetable_rack1](.runtime/model-quality/agent-rolling/vegetable_rack1/REPORT.md) | Pending |
+| /root/vending_machine | shisan_furniture_3 / Vegetable / Rack2 | 4 | Building initial draft | [vegetable_rack2](.runtime/model-quality/agent-rolling/vegetable_rack2/REPORT.md) | Pending |
 
 ## Pending parent findings
 

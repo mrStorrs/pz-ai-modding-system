@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "a69117aeda07ee769c5d7c2ebac0b56d69f21ec8",
+      "review_commit": "a864e413787c7147df46f9dd1d18f4d243adbb44",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11139,8 +11139,12 @@
             "shisan_furniture_2_106",
             "shisan_furniture_2_107"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/searchlight-parent/final-v1",
+            ".runtime/model-quality/raccoon-searchlight-pack-review-v1"
+          ]
         },
         "e31179fb3a7d": {
           "label": "shisan_furniture_2 / Modern / Supermarket Shelves1",

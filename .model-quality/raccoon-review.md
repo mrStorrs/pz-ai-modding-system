@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **97/568 families and 332/1,621 variants reviewed.**
+2026-11-16. **98/568 families and 336/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-471 families and 1,289 variants are unreviewed. In-game checks remain pending.
+470 families and 1,285 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 522,287 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 526,463 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
-These are static counts, not measured frame times. All 201 offline regressions and
+These are static counts, not measured frame times. All 204 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1125,3 +1125,37 @@ resolves to the unchanged project main. Two released builders start different
 medicine-cabinet and remaining gun-case families.
 
 Approved timber/records checkpoint: `a69117aeda07ee769c5d7c2ebac0b56d69f21ec8`.
+
+
+Individual Searchlight checkpoint: one family/four sprites approved. The actual
+reference is a four-panel mast on a stepped square base, replacing the baseline
+tripod/cylinder. Parent attached the yoke, added a continuous frame joining both
+lamp crossbars, seated lens/rear plates and cable ends, added the grounded black
+plinth and pale base bands, and replaced noisy procedural paint with verified
+source green/yellow samples. Finite housings, mast, head, fasteners and cables
+retain the four supplied poses. Tiny hardware and hidden routing are inferred.
+Original light-switch/radius/color properties remain unchanged; no lighting Lua
+or emissive behavior was added.
+
+The builder was immediately reassigned after parent family-only native/export
+review, before shared pack integration. Evidence:
+`.runtime/model-quality/searchlight-parent/final-v1/` (all four actual exported
+source/before/front/rear/side views inspected; native4 bindings/4,768 triangles).
+The final shared-atlas views in
+`.runtime/model-quality/raccoon-searchlight-pack-review-v1/00.png` were also
+inspected. Full native loading passes1,621 bindings, zero unresolved,526,463
+triangles, max4,912 and unchanged17-page/106.25MiB four-mip RGBA budget. All other
+1,617 OBJ vertex/normal streams matcha69117a; source properties/hashes/catalogue
+and exclusions match. All204 regressions and RuffF821/F823 pass, including
+grounded black base, connected lamp frame and opaque source-paint checks. No
+remaining static findings. In-game placement/pickup, actual lighting/appearance
+and measured frame times remain pending.
+
+Rollback: `.runtime/model-quality/raccoon-searchlight-before-20261116-182831/`
+(1,668 mod files plus seven configs SHA-verified ata69117a). No live, map,
+load-list or save changes; live remains23726e0. Parent now approves handoffs
+individually and immediately reassigns each builder; shared pack integration
+never gates reassignment. Medicine Cabinet and TreasureBox have separate final
+family approval evidence but receive completion credit only when committed.
+
+Approved individual Searchlight integration: `a864e413787c7147df46f9dd1d18f4d243adbb44`.

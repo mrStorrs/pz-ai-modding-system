@@ -1,0 +1,125 @@
+"""Export and audit one parent-finished family without waiting for a pack rebuild."""
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+from model_geometry import Atlas
+from match_semantics import load_art
+from compare_furniture import main as compare
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def review(module_path, names, output, approved, before):
+    output = output.resolve()
+    if not output.is_relative_to(ROOT / ".runtime"):
+        raise ValueError("Family review exports must stay under workspace .runtime")
+    if len(names) != len(set(names)) or not names:
+        raise ValueError("Specify a nonempty unique sprite list")
+    template = json.loads((approved / "coverage.json").read_text())
+    for group in ("source_packs", "source_tiledefs", "source_geometry"):
+        for entry in template[group]:
+            if (
+                hashlib.sha256(Path(entry["path"]).read_bytes()).hexdigest()
+                != entry["sha256"]
+            ):
+                raise ValueError("Source drift: " + entry["path"])
+    report = json.loads((ROOT / ".runtime/model-map-audit/audit.json").read_text())
+    owner = template["source_owner"]
+    artwork = load_art(report, owner, set(template["sprites"]))
+    spec = importlib.util.spec_from_file_location("parent_family_review", module_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    images, meshes, coverage = {}, {}, {"source_owner": owner, "sprites": {}}
+    for name in names:
+        if report["custom_moveables"][name]["owner"] != owner:
+            raise ValueError("Incorrect source owner: " + name)
+        props = report["custom_moveables"][name]["properties"]
+        values, image = artwork[name]
+        result = module.make(owner, name, props, values, image, images, artwork)
+        if result is None:
+            raise ValueError("Generator rejected assigned sprite: " + name)
+        mesh, description = result
+        meshes[name] = mesh
+        coverage["sprites"][name] = {
+            "properties": props,
+            "authored_shape": description,
+            "triangles": mesh.triangles(),
+        }
+    models = output / "42.22/media/models"
+    models.mkdir(parents=True, exist_ok=True)
+    atlas = Atlas(images)
+    atlas.image.save(models / "placeables.png")
+    (models / "placeables.mtl").write_text(
+        "newmtl atlas\nKd 1 1 1\nd 1\nmap_Kd placeables.png\n"
+    )
+    manifest = ["id=parent-family-review", "name=Parent Family Review", "format=1"]
+    for name, mesh in meshes.items():
+        mesh.write(models / (name + ".obj"), atlas)
+        manifest += [f"model.{name}={name}.obj", f"bind.{name}={name},0,0,0,0,1"]
+    (models / "package.properties").write_text("\n".join(manifest) + "\n")
+    (output / "coverage.json").write_text(json.dumps(coverage, indent=2) + "\n")
+    game = Path(
+        "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/game/projectzomboid"
+    )
+    mods = Path(
+        "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods"
+    )
+    with tempfile.TemporaryDirectory(prefix="family-audit-") as classes:
+        subprocess.run(
+            [
+                "javac",
+                "--release",
+                "17",
+                "-d",
+                classes,
+                str(approved / "tests/ModelPackAudit.java"),
+            ],
+            check=True,
+        )
+        cp = f"{classes}:{mods}/Viewpoint/42/media/java/client/Viewpoint.jar:{game}/projectzomboid.jar"
+        result = subprocess.run(
+            [
+                str(game / "jre64/bin/java"),
+                "-Xmx1024m",
+                "-Djava.awt.headless=true",
+                "-cp",
+                cp,
+                "ModelPackAudit",
+                str(models),
+                str(len(names)),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        (output / "native.log").write_text(result.stdout + result.stderr)
+        print(result.stdout.strip())
+    compare(
+        before,
+        output,
+        output / "comparisons",
+        all_models=True,
+        every_facing=True,
+        sprites=names,
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("module", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("sprites", nargs="+")
+    parser.add_argument(
+        "--approved",
+        type=Path,
+        default=ROOT
+        / ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
+    )
+    parser.add_argument("--before", type=Path, default=ROOT / "cjsRaccoonCity3DModels")
+    args = parser.parse_args()
+    review(args.module.resolve(), args.sprites, args.output, args.approved, args.before)
