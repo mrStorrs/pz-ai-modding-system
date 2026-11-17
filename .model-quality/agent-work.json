@@ -1702,12 +1702,12 @@
         "shisan_furniture_5_75"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Approved / parent finished; integration pending",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/black_floor_tom",
       "parent_findings": [
         "Parent joined the head and shell into one closed body without redundant membrane underside, refined metal finish and calibrated each original head center instead of fitting cast shadows. Native2/3000; all views, floor/duplicates and closed positive body/hoop probes pass."
       ],
-      "approved_commit": null
+      "approved_commit": "9fd5acf5ad211df88db1b0af52aa5f814c7239c2"
     },
     {
       "slug": "black_hi_hat",
@@ -1856,11 +1856,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve open-tripod drum throne with original full seat-cap finish committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "15d63d7b622d01d19a9f686b0138f93eecf04bea",
-    "last_approved_asset_commit": "15d63d7b622d01d19a9f686b0138f93eecf04bea",
-    "visual_evidence": ".runtime/model-quality/raccoon-black-drum-stool-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-black-drum-stool-v1-build.log"
+    "status": "Approve floor tom with joined closed drumhead and source-calibrated supports committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "9fd5acf5ad211df88db1b0af52aa5f814c7239c2",
+    "last_approved_asset_commit": "9fd5acf5ad211df88db1b0af52aa5f814c7239c2",
+    "visual_evidence": ".runtime/model-quality/raccoon-black-floor-tom-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-black-floor-tom-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

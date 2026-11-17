@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "15d63d7b622d01d19a9f686b0138f93eecf04bea",
+      "review_commit": "9fd5acf5ad211df88db1b0af52aa5f814c7239c2",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12396,8 +12396,14 @@
             "shisan_furniture_5_67",
             "shisan_furniture_5_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/black-floor-tom-parent/first-v1",
+            ".runtime/model-quality/black-floor-tom-parent/probes.json",
+            ".runtime/model-quality/raccoon-black-floor-tom-pack-review-v1",
+            ".runtime/model-quality/raccoon-black-floor-tom-geometry-delta.json"
+          ],
+          "review_commit": "9fd5acf5ad211df88db1b0af52aa5f814c7239c2"
         },
         "4be5a4e001dd": {
           "label": "shisan_furniture_5 / BlackGuitar / Amplifier",
