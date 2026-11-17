@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **147/568 families and 489/1,621 variants reviewed.**
+2026-11-17. **148/568 families and 491/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-421 families and 1,132 variants are unreviewed. In-game checks remain pending.
+420 families and 1,130 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 770,733 triangles, maximum 4,912, seventeen atlas pages, 122,552,320 RGBA
+budget: 776,581 triangles, maximum 4,912, seventeen atlas pages, 122,552,320 RGBA
 bytes with four mip levels (116.88 MiB).
 These are static counts, not measured frame times. All 250 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2149,3 +2149,18 @@ Rollback `.runtime/model-quality/raccoon-street-bin5-before-20261117-005915/` co
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved street-bin5 integration: `a330e76be28099ee87ce37f3ba5984e6e3448aa1`.
+
+
+One StreetBin3 family/two facings passed parent review, followed immediately by assigning its builder Knight Sculpture. Parent replaced disconnected rings with continuous winding along the curved pale member. A redundant second strand was removed, reducing4904 to2984 triangles per facing while retaining the small observed pattern. Front/side finish quadrilaterals were inset away from translucent source fringes before opacity conversion; original green rust, logo and stickers remain. Both source silhouette/anchors were fitted while retaining floorZ0. Real tapered dumpster, closed corrugated gray lid, hinge details and four caster assemblies remain. Exact native2/5968 and both actual-export front/rear/side passed independently and after integration; zero duplicate triangles, closed-lid ray and exact source bounds verified. The pale member reads as coiled/braided retaining material; its exact material and hidden construction are inferred. All250 existing regressions rerun; no additional low-value shape test added.
+
+Full native loading passes 1,621 bindings, zero unresolved, 776,581
+triangles, max 4,912, seventeen pages and 116.88 MiB four-mip RGBA.
+All 250 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-street-bin3-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against a330e76. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-street-bin3-before-20261117-010655/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved street-bin3 integration: `9c8fa1ee2ab4f8c60c36b3e7fc8d48e55cb405a1`.

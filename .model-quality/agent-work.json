@@ -1372,10 +1372,12 @@
         "shisan_furniture_4_93"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/street_bin3",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent replaced disconnected decorative rings with a continuous curved winding, then removed a redundant second strand to reduce4904 to2984 triangles without losing the small visible pattern. Inset front/side crops away from translucent edges and fitted both original alpha silhouettes/anchors. Exact native2/5968, both actual-export front/rear/side, floorZ0, closed lid, zero duplicates and source bounds passed. Coiled/braided member material and concealed finish remain inferred."
+      ],
+      "approved_commit": "9c8fa1ee2ab4f8c60c36b3e7fc8d48e55cb405a1"
     },
     {
       "slug": "street_bin4",
@@ -1451,7 +1453,7 @@
         "shisan_furniture_4_115"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/fishing_shelf",
       "parent_findings": [],
       "approved_commit": null
@@ -1466,6 +1468,23 @@
       "agent": "/root/frozen_display",
       "status": "Building initial draft",
       "artifacts": ".runtime/model-quality/agent-rolling/humanoid_target",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "knight_sculpture",
+      "family": "shisan_furniture_4 / Sculpture / Knight",
+      "sprites": [
+        "shisan_furniture_4_122",
+        "shisan_furniture_4_123",
+        "shisan_furniture_4_124",
+        "shisan_furniture_4_125",
+        "shisan_furniture_4_126",
+        "shisan_furniture_4_127"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/knight_sculpture",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1485,11 +1504,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve dark wheelie bin with source-sized lid and seated original stencil committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "a330e76be28099ee87ce37f3ba5984e6e3448aa1",
-    "last_approved_asset_commit": "a330e76be28099ee87ce37f3ba5984e6e3448aa1",
-    "visual_evidence": ".runtime/model-quality/raccoon-street-bin5-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-street-bin5-v1-build.log"
+    "status": "Approve rusted dumpster with continuous winding and opaque source finishes committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "9c8fa1ee2ab4f8c60c36b3e7fc8d48e55cb405a1",
+    "last_approved_asset_commit": "9c8fa1ee2ab4f8c60c36b3e7fc8d48e55cb405a1",
+    "visual_evidence": ".runtime/model-quality/raccoon-street-bin3-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-street-bin3-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
