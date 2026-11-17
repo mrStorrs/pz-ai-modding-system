@@ -1781,7 +1781,7 @@
         "shisan_furniture_5_35"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_cammy_white",
       "parent_findings": [],
       "approved_commit": null
@@ -1811,10 +1811,12 @@
         "shisan_furniture_5_79"
       ],
       "agent": "/root/frozen_display",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine5",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent reshaped gun shells and rounded printed base, rebuilt skull crest and supports, source-resolution graphics and curved source skull finish; exact native2/7858, all actual views, zero duplicates/floorZ0, closed gun/base positive volumes passed."
+      ],
+      "approved_commit": "4671d16b0a8962e17edf3f02dc234f6205d5937d"
     },
     {
       "slug": "arcade_machine1",
@@ -1830,7 +1832,7 @@
         "shisan_furniture_5_87"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine1",
       "parent_findings": [],
       "approved_commit": null
@@ -1845,7 +1847,7 @@
         "shisan_furniture_5_91"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine2",
       "parent_findings": [],
       "approved_commit": null
@@ -1860,7 +1862,7 @@
         "shisan_furniture_5_95"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine3",
       "parent_findings": [],
       "approved_commit": null
@@ -1875,7 +1877,7 @@
         "shisan_furniture_5_99"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine4",
       "parent_findings": [],
       "approved_commit": null
@@ -1890,9 +1892,11 @@
         "shisan_furniture_5_107"
       ],
       "agent": "/root/vending_machine",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/industrial_plank",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent source-matched four broad top boards, sampled clean full-length original grain/end grain, reduced oversampling and fit whole assemblies before exclusive partition. Native4/1992; both whole actual views, closed board, floor0/zero duplicates and correct E90 tool-end probes passed."
+      ],
       "approved_commit": null
     },
     {
@@ -1905,7 +1909,7 @@
         "shisan_furniture_5_111"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/industrial_cement",
       "parent_findings": [],
       "approved_commit": null
@@ -1935,6 +1939,34 @@
       "artifacts": ".runtime/model-quality/agent-rolling/industrial_wood_core",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "industrial_casing",
+      "family": "shisan_furniture_5 / Industrial / Casing",
+      "sprites": [
+        "shisan_furniture_5_114",
+        "shisan_furniture_5_115",
+        "shisan_furniture_5_116",
+        "shisan_furniture_5_117"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/industrial_casing",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "sculpture_knight2",
+      "family": "shisan_furniture_5 / Sculpture / Knight2",
+      "sprites": [
+        "shisan_furniture_5_56",
+        "shisan_furniture_5_57"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/sculpture_knight2",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -1952,11 +1984,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve open concrete casing with original projected aggregate and lifting eyes committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "1a149530393f19255059f11a76e26c6a3c7c9591",
-    "last_approved_asset_commit": "1a149530393f19255059f11a76e26c6a3c7c9591",
-    "visual_evidence": ".runtime/model-quality/raccoon-industrial-concrete-casing-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-industrial-concrete-casing-v1-build.log"
+    "status": "Approve twin-gun arcade with sculpted housings and robot crest committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "4671d16b0a8962e17edf3f02dc234f6205d5937d",
+    "last_approved_asset_commit": "4671d16b0a8962e17edf3f02dc234f6205d5937d",
+    "visual_evidence": ".runtime/model-quality/raccoon-arcade-machine5-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-arcade-machine5-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

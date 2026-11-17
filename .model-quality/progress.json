@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "1a149530393f19255059f11a76e26c6a3c7c9591",
+      "review_commit": "4671d16b0a8962e17edf3f02dc234f6205d5937d",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12280,8 +12280,14 @@
             "shisan_furniture_5_78",
             "shisan_furniture_5_79"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/arcade-machine5-parent/final-v5",
+            ".runtime/model-quality/arcade-machine5-parent/probes.json",
+            ".runtime/model-quality/raccoon-arcade-machine5-pack-review-v1",
+            ".runtime/model-quality/raccoon-arcade-machine5-geometry-delta.json"
+          ],
+          "review_commit": "4671d16b0a8962e17edf3f02dc234f6205d5937d"
         },
         "4d90b91da21a": {
           "label": "shisan_furniture_5 / Backpack / Shelves",

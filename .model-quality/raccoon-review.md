@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **175/568 families and 572/1,621 variants reviewed.**
+2026-11-17. **176/568 families and 574/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-393 families and 1,049 variants are not yet completed. In-game checks remain pending.
+392 families and 1,047 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 927,939 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 935,629 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
-These are static counts, not measured frame times. All 285 offline regressions and
+These are static counts, not measured frame times. All 287 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2579,3 +2579,17 @@ Rollback `.runtime/model-quality/raccoon-industrial-concrete-casing-before-20261
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved industrial-concrete-casing integration: `1a149530393f19255059f11a76e26c6a3c7c9591`.
+
+
+One ArcadeMachine5 family/two facings passed parent finishing; builder immediately moved to Industrial Casing. Parent rebuilt closed sloping gun housings/rails/pivot grips/hoses, rounded the cabinet and wrapped original flame/robot graphics onto its real curved facets. Physical skull jaw/teeth/eyes/shoulders and original source head paint replace the coarse crest, with source-resolution screen/marquee graphics and added screen braces/speakers/feet. Foot below floor was corrected; smooth normals applied after all shape fitting so actual exports retain them. Exact native2/7858, actual-export front/rear/side both facings, positive closed gun0.024091525/base0.359125838 volumes, floorZ0 and zero duplicates pass. Two regressions protect gun/base closure. Full native1617/935629 and287 offline regressions pass;1615 outside-target vertex/normal streams and source metadata unchanged. Four excluded variants unchanged. Fine mechanical anatomy, cabinet trim and hidden rear remain approximations; runtime placement/pickup/camera/lighting and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 935,629
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 287 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-arcade-machine5-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against e992eb5. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-arcade-machine5-before-20261117-064644/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved arcade-machine5 integration: `4671d16b0a8962e17edf3f02dc234f6205d5937d`.
