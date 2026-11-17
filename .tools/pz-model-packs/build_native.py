@@ -92,6 +92,7 @@ from raccoon_solid_wood_crate7 import make as raccoon_solid_wood_crate7_model
 from raccoon_military_searchlight import make as raccoon_military_searchlight_model
 from raccoon_medicine_cabinet import make as raccoon_medicine_cabinet_model
 from raccoon_wood_treasure_box import make as raccoon_wood_treasure_box_model
+from raccoon_bookstore_bookshelf import make as raccoon_bookstore_bookshelf_model
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -535,6 +536,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_military_searchlight_model, source_art=art),
             partial(raccoon_medicine_cabinet_model, source_art=art),
             partial(raccoon_wood_treasure_box_model, source_art=art),
+            partial(raccoon_bookstore_bookshelf_model, source_art=art),
         ):
             authored = reference_model(
                 owner,

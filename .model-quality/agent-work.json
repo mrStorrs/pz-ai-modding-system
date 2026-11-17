@@ -598,10 +598,10 @@
         "shisan_furniture_3_34"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bookstore_bookshelf",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "6bea4429918b1186469f0327cb800366a2c30653",
       "parent_evidence": ".runtime/model-quality/bookstore-parent/final-v2",
       "approval_note": "Parent restored lighter source grain with physical UV axes, completed rear panel and removed coincident shelf/fascia join faces. All six exports/native and both whole visual/duplicate/floor checks passed; builder immediately reassigned."
     },
@@ -690,10 +690,12 @@
         "shisan_furniture_3_43"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/metal_tool_table",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/tooltable-parent/final-v3",
+      "approval_note": "Parent rebuilt open knee bay, source canopy/paint, open tool case/hammer, attached tools/hardware and refined drill casing/column/head. Correct E rotation puts drill in42. Exact4 native, both whole visual/duplicate/ground, knee-ray and outward motor-cover probes pass; builder immediately reassigned."
     },
     {
       "slug": "vegetable_rack1",
@@ -816,8 +818,20 @@
         "shisan_furniture_4_35"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/ammo_exhibition",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "birdcage3",
+      "family": "shisan_furniture_4 / Birdcage3",
+      "sprites": [
+        "shisan_furniture_4_67"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/birdcage3",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -837,9 +851,9 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Treasure independently integrated/committed; parent finishes Tool table1 while Bookstore/gun/drum integrations proceed individually",
-    "asset_commit": "a2ff1880f352860076787a126e7840581c4b025e",
-    "last_approved_asset_commit": "a2ff1880f352860076787a126e7840581c4b025e",
+    "status": "Tool table1 individually approved and builder immediately reassigned; parent next reviews Vegetable Rack1",
+    "asset_commit": "6bea4429918b1186469f0327cb800366a2c30653",
+    "last_approved_asset_commit": "6bea4429918b1186469f0327cb800366a2c30653",
     "visual_evidence": ".runtime/model-quality/raccoon-timber-records-review-v1",
     "native_log": ".runtime/model-quality/raccoon-timber-records-v1-build.log"
   },

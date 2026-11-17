@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **100/568 families and 340/1,621 variants reviewed.**
+2026-11-16. **101/568 families and 346/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-468 families and 1,281 variants are unreviewed. In-game checks remain pending.
+467 families and 1,275 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 528,391 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 529,343 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
 These are static counts, not measured frame times. All 204 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -1219,3 +1219,28 @@ is independent of pack integration; Bookstore, gun-case families and Metal Drum
 have individual evidence and receive completion credit only after integration.
 
 Approved individual Treasure integration: `a2ff1880f352860076787a126e7840581c4b025e`.
+
+
+Individual Bookstore Bookshelf checkpoint: one family/six sprites approved.
+The three-cell wooden display retains source-specific asymmetrical end ledges,
+open shelves and solid rear. Parent restored lighter source grain with physical
+UV axes, completed the rear and removed coincident shelf/fascia join faces.
+Both whole source/before/exported front/rear/side views and all six native models
+were inspected at `.runtime/model-quality/bookstore-parent/final-v2/`; floor
+and duplicate-surface probes passed. Builder was immediately reassigned.
+
+Full shared native loading passes1,621 bindings, zero unresolved,529,343 triangles,
+max4,912,17 atlas pages/106.25MiB with four mip levels. Both final shared-atlas
+views in `.runtime/model-quality/raccoon-bookstore-pack-review-v1/00.png` were
+inspected. Delta receipt `raccoon-bookstore-geometry-delta.json` verifies all
+1,615 other vertex/normal streams unchanged againsta2ff188, and original source
+properties/hashes/catalogue/exclusions unchanged. Existing204 regression
+checkpoint remains green; family-specific native/geometry probes pass. No
+remaining static findings. In-game assembly, pickup, camera appearance and frame
+times remain pending. No runtime Lua/gameplay added.
+
+Rollback: `.runtime/model-quality/raccoon-bookstore-before-20261116-192917/`
+(1,668 mod files plus seven configs SHA-verified ata2ff188). No live, map,
+load-list or save changes; live remains23726e0.
+
+Approved individual Bookstore integration: `6bea4429918b1186469f0327cb800366a2c30653`.
