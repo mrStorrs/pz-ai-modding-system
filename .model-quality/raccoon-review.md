@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **153/568 families and 505/1,621 variants reviewed.**
+2026-11-17. **154/568 families and 509/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-415 families and 1,116 variants are unreviewed. In-game checks remain pending.
+414 families and 1,112 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 810,889 triangles, maximum 4,912, 17 atlas pages, 122,552,320 RGBA
+budget: 819,707 triangles, maximum 4,912, 17 atlas pages, 122,552,320 RGBA
 bytes with four mip levels (116.88 MiB).
-These are static counts, not measured frame times. All 256 offline regressions and
+These are static counts, not measured frame times. All 258 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2239,3 +2239,18 @@ Rollback `.runtime/model-quality/raccoon-lizard-tank-before-20261117-022708/` co
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved lizard-tank integration: `1ea42b7b37e89ea37b4282efbb7e547249f5613b`.
+
+
+One covered morgue trolley family/four sections passed parent review; its builder immediately moved to Backpack Shelves. Parent rebuilt the finite cloth surface with a finer closed grid, source-view stains/folds masked to actual cloth outlines, plain hidden linen, corrected short hanging hand, source blue-gray tray finish and articulated rusted casters. All actual-export S/E whole front/rear/side passed independently and after shared integration. Cloth has closed paired directed edges/positive volume0.0131712; reconstructed assemblies have zero duplicate triangles, floorZ0 and exact native4/9010. Original E86/E87 both claim grid0,1; original properties remain unchanged. Render-only interpretation places complementary87 at0,0; zero-offset bindings retained. Regression protects closed cloth and narrowly scoped immutable source-grid interpretation. Fine folds/hidden finish and actual map placement/pickup remain pending game checks; this pack does not repair upstream moveable metadata. Review helper now records render interpretation and preserves native failure logs before raising.
+
+Full native loading passes 1,621 bindings, zero unresolved, 819,707
+triangles, max 4,912, 17 pages and 116.88 MiB four-mip RGBA.
+All 258 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-morgue-white-geometry-delta.json` verifies all 1,617 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 1ea42b7. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-morgue-white-before-20261117-023525/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved morgue-white integration: `a58ce52ad85bcbc85f80738dab29765ac9db2522`.

@@ -2,6 +2,9 @@
 
 
 def apply(owner, name, props):
+    if owner == "RaccoonCityB42" and name == "shisan_furniture_4_87":
+        # Original E cloth-cart art is cell zero despite its duplicated grid metadata.
+        return dict(props, SpriteGridPos="0,0")
     if owner != "Willowbrook Bastion!":
         return props
     result = dict(props)

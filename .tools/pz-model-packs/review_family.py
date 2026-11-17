@@ -10,6 +10,7 @@ from pathlib import Path
 from model_geometry import Atlas
 from match_semantics import load_art
 from compare_furniture import main as compare
+from inspected_labels import apply as inspected_properties
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -44,9 +45,11 @@ def review(module_path, names, output, approved, before):
         if result is None:
             raise ValueError("Generator rejected assigned sprite: " + name)
         mesh, description = result
+        render_props = inspected_properties(owner, name, props)
         meshes[name] = mesh
         coverage["sprites"][name] = {
             "properties": props,
+            "render_properties": render_props,
             "authored_shape": description,
             "triangles": mesh.triangles(),
         }
@@ -93,11 +96,14 @@ def review(module_path, names, output, approved, before):
                 str(models),
                 str(len(names)),
             ],
-            check=True,
+            check=False,
             capture_output=True,
             text=True,
         )
         (output / "native.log").write_text(result.stdout + result.stderr)
+        if result.returncode:
+            print(result.stdout + result.stderr)
+        result.check_returncode()
         print(result.stdout.strip())
     compare(
         before,

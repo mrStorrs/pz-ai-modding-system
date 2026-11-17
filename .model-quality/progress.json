@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "1ea42b7b37e89ea37b4282efbb7e547249f5613b",
+      "review_commit": "a58ce52ad85bcbc85f80738dab29765ac9db2522",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12007,8 +12007,14 @@
             "shisan_furniture_4_86",
             "shisan_furniture_4_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/morgue-white-parent/sixth-v6",
+            ".runtime/model-quality/morgue-white-parent/probes.json",
+            ".runtime/model-quality/raccoon-morgue-white-pack-review-v1",
+            ".runtime/model-quality/raccoon-morgue-white-geometry-delta.json"
+          ],
+          "review_commit": "a58ce52ad85bcbc85f80738dab29765ac9db2522"
         },
         "43214105d39a": {
           "label": "shisan_furniture_4 / Morgue bed / Wrap Corpse Bag",
