@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **163/568 families and 543/1,621 variants reviewed.**
+2026-11-17. **164/568 families and 547/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-405 families and 1,078 variants are unreviewed. In-game checks remain pending.
+404 families and 1,074 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 875,909 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
+budget: 886,683 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
 bytes with four mip levels (119.53 MiB).
-These are static counts, not measured frame times. All 271 offline regressions and
+These are static counts, not measured frame times. All 272 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2404,3 +2404,18 @@ Rollback `.runtime/model-quality/raccoon-wood-bookshelf4-before-20261117-045135/
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved wood-bookshelf4 integration: `2b05c40b0225894f1bbffd94020355e2d0c6a0ee`.
+
+
+One stocked luggage rack family/four sprites across S/E two-cell assemblies passed parent review; builder immediately moved to BlackRide Cymbal. Parent rounded actual bag depth, seated all nine bags/cases on wire shelves/trays/top, connected the base frame to caster mounts, corrected overlong wires and redundant rear rails, enforced opaque source finish margins and matched frame/bin brightness. Large backpack gained observed upper pockets, source lower patch, webbing following the actual body/pocket contour and mounted zipper cord; hidden straps/rear bag arrangement remain inferred. Original empty center/tower bins and three upper/two middle/two lower bags plus tower backpack/bottom case preserved. Whole source silhouettes fitted before exclusive partition. Exact native4/11158 and all whole actual-export front/rear/side views pass; source bounds, floorZ0, zero assembly duplicates, closed outward soft bag body, open bins and supported stock verified. Full native1621/886683 and all272 regressions pass;18 atlas pages/119.53125MiB four-mip RGBA static budget. Small cloth wear, bag silhouettes and hidden hardware remain approximations; in-game two-cell placement/pickup/storage and frame times pending.
+
+Full native loading passes 1,621 bindings, zero unresolved, 886,683
+triangles, max 4,912, 18 pages and 119.53 MiB four-mip RGBA.
+All 272 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-backpack-shelves-geometry-delta.json` verifies all 1,617 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 2b05c40. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-backpack-shelves-before-20261117-045849/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved backpack-shelves integration: `833d7c05d000362418ef13fdd9236e333a04cb0a`.

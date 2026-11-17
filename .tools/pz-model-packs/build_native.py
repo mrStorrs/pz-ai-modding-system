@@ -152,6 +152,7 @@ from raccoon_vending7 import make as raccoon_vending7_model
 from raccoon_wood_bookshelf3 import make as raccoon_wood_bookshelf3_model
 from raccoon_wood_bookshelf5 import make as raccoon_wood_bookshelf5_model
 from raccoon_wood_bookshelf4 import make as raccoon_wood_bookshelf4_model
+from raccoon_backpack_shelves import make as raccoon_backpack_shelves_model
 from raccoon_knight_sculpture import (
     make as raccoon_knight_sculpture_model,
     ATTRIBUTION_FILES as raccoon_knight_attributions,
@@ -659,6 +660,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_wood_bookshelf3_model, source_art=art),
             partial(raccoon_wood_bookshelf5_model, source_art=art),
             partial(raccoon_wood_bookshelf4_model, source_art=art),
+            partial(raccoon_backpack_shelves_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(

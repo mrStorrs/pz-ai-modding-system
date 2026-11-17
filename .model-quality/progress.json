@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "2b05c40b0225894f1bbffd94020355e2d0c6a0ee",
+      "review_commit": "833d7c05d000362418ef13fdd9236e333a04cb0a",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12291,8 +12291,14 @@
             "shisan_furniture_5_30",
             "shisan_furniture_5_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/backpack-shelves-parent/final-v5",
+            ".runtime/model-quality/backpack-shelves-parent/probes.json",
+            ".runtime/model-quality/raccoon-backpack-shelves-pack-review-v1",
+            ".runtime/model-quality/raccoon-backpack-shelves-geometry-delta.json"
+          ],
+          "review_commit": "833d7c05d000362418ef13fdd9236e333a04cb0a"
         },
         "8727eb491eb5": {
           "label": "shisan_furniture_5 / Bar / Cammy White",

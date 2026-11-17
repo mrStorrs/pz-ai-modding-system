@@ -1595,10 +1595,12 @@
         "shisan_furniture_5_31"
       ],
       "agent": "/root/vending_machine",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/backpack_shelves",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent rounded cloth depth, seated all stock, added actual base-to-caster rails, corrected wire span/redundant back rails and source finish margins, brightened source frame/bins, enlarged backpack depth and added observed pockets/webbing/patch/cord attachment. Whole source-fit/exclusive grids, native4/11158, all views and zero duplicate/closed bag/open bin/support probes pass."
+      ],
+      "approved_commit": "833d7c05d000362418ef13fdd9236e333a04cb0a"
     },
     {
       "slug": "colorful_balloon1",
@@ -1623,9 +1625,11 @@
         "shisan_furniture_5_27"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / parent finished; integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/military_crate8",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent softened batten edges with correct per-vertex UVs, seated right handle border, retained actual source detail at smaller texture resolution and fitted all original alpha bounds. Native4/2160, all four actual front/rear/side views and duplicate/floor/handle recess/UV probes pass."
+      ],
       "approved_commit": null
     },
     {
@@ -1722,6 +1726,32 @@
       "artifacts": ".runtime/model-quality/agent-rolling/black_kick_drum",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "black_ride_cymbal",
+      "family": "shisan_furniture_5 / BlackRide / Cymbal",
+      "sprites": [
+        "shisan_furniture_5_64",
+        "shisan_furniture_5_72"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/black_ride_cymbal",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "black_snare_drum",
+      "family": "shisan_furniture_5 / BlackSnare / Drum",
+      "sprites": [
+        "shisan_furniture_5_66",
+        "shisan_furniture_5_74"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/black_snare_drum",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -1739,11 +1769,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve glazed oak bookcase with supported asymmetric contents and continuous case shell committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "2b05c40b0225894f1bbffd94020355e2d0c6a0ee",
-    "last_approved_asset_commit": "2b05c40b0225894f1bbffd94020355e2d0c6a0ee",
-    "visual_evidence": ".runtime/model-quality/raccoon-wood-bookshelf4-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-wood-bookshelf4-v1-build.log"
+    "status": "Approve luggage rack with rounded bags, open bins and connected caster frame committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "833d7c05d000362418ef13fdd9236e333a04cb0a",
+    "last_approved_asset_commit": "833d7c05d000362418ef13fdd9236e333a04cb0a",
+    "visual_evidence": ".runtime/model-quality/raccoon-backpack-shelves-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-backpack-shelves-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
