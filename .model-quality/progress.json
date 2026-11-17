@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "08bdbcd6d6fbefe86303c300861e990807489af8",
+      "review_commit": "12425f76c2fb9093b01b7a74f2a20facab81806c",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -13238,8 +13238,14 @@
             "shisan_livingroom_4",
             "shisan_livingroom_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/luxury-tv-cabinet-parent/first-v1",
+            ".runtime/model-quality/luxury-tv-cabinet-parent/probes.json",
+            ".runtime/model-quality/raccoon-luxury-tv-cabinet-pack-review-v1",
+            ".runtime/model-quality/raccoon-luxury-tv-cabinet-geometry-delta.json"
+          ],
+          "review_commit": "12425f76c2fb9093b01b7a74f2a20facab81806c"
         },
         "43239f7b54de": {
           "label": "shisan_livingroom / Luxury / Table Lamp1",

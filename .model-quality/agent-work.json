@@ -1977,9 +1977,11 @@
         "shisan_furniture_5_57"
       ],
       "agent": "/root/vending_machine",
-      "status": "Draft ready / parent review",
+      "status": "Parent finishing / anatomy and likeness",
       "artifacts": ".runtime/model-quality/agent-rolling/sculpture_knight2",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent replaced invented shield with observed puffed sleeves, joined horse body/neck/head, corrected pale surface and per-facing plinth, added facial relief. Native fifth-v5 passes but anatomical silhouette/joint transitions need further parent work before approval; not credited complete."
+      ],
       "approved_commit": null
     },
     {
@@ -2135,10 +2137,12 @@
         "shisan_livingroom_5"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Building initial draft",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_tv_cabinet",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent brightened source ivory case/coral blooms, reduced original photo/clock/finish texture oversampling and required complete sources. Both actual whole facing rows, positive closed case/rose, exclusive partition surface preservation/no duplicates/floor0/source integrity pass."
+      ],
+      "approved_commit": "12425f76c2fb9093b01b7a74f2a20facab81806c"
     },
     {
       "slug": "luxury_desk_lamp_holder",
@@ -2204,7 +2208,7 @@
         "shisan_otherfurniture_69"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Building / initial draft",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/piano_black",
       "parent_findings": [],
       "approved_commit": null
@@ -2217,7 +2221,7 @@
         "shisan_otherfurniture_63"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Building / initial draft",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/piano_chair1",
       "parent_findings": [],
       "approved_commit": null
@@ -2229,7 +2233,7 @@
         "shisan_otherfurniture_107"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building / initial draft",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_floor_lamp1",
       "parent_findings": [],
       "approved_commit": null
@@ -2242,8 +2246,23 @@
         "shisan_otherfurniture_39"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Building / initial draft",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/medical_shelves2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "luxury_couch1",
+      "family": "shisan_livingroom / Luxury / Couch1",
+      "sprites": [
+        "shisan_livingroom_16",
+        "shisan_livingroom_17",
+        "shisan_livingroom_18",
+        "shisan_livingroom_19"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Building / initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/luxury_couch1",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -2263,11 +2282,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve three distinct circular tea tables with real wire and fluted bases committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "08bdbcd6d6fbefe86303c300861e990807489af8",
-    "last_approved_asset_commit": "08bdbcd6d6fbefe86303c300861e990807489af8",
-    "visual_evidence": ".runtime/model-quality/raccoon-luxury-tea-table1-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-luxury-tea-table1-v1-build.log"
+    "status": "Approve rounded three-cell credenza with original tabletop decorations committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "12425f76c2fb9093b01b7a74f2a20facab81806c",
+    "last_approved_asset_commit": "12425f76c2fb9093b01b7a74f2a20facab81806c",
+    "visual_evidence": ".runtime/model-quality/raccoon-luxury-tv-cabinet-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-luxury-tv-cabinet-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

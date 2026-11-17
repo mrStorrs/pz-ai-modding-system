@@ -134,7 +134,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe5 | shisan_furniture_5 / Industrial / ConcreteCasing | 1 | Approved / committed | [industrial_concrete_casing](.runtime/model-quality/agent-rolling/industrial_concrete_casing/REPORT.md) | 1a149530393f19255059f11a76e26c6a3c7c9591 |
 | /root/wardrobe5 | shisan_furniture_5 / Industrial / WoodCore | 1 | Approved / committed | [industrial_wood_core](.runtime/model-quality/agent-rolling/industrial_wood_core/REPORT.md) | 878afff8cc0c796ed1f211fe1c86f6bb8d0a9a52 |
 | /root/frozen_display | shisan_furniture_5 / Industrial / Casing | 4 | Approved / committed | [industrial_casing](.runtime/model-quality/agent-rolling/industrial_casing/REPORT.md) | cb09066fef408b5ee05374bcc7d966dad333824f |
-| /root/vending_machine | shisan_furniture_5 / Sculpture / Knight2 | 2 | Draft ready / parent review | [sculpture_knight2](.runtime/model-quality/agent-rolling/sculpture_knight2/REPORT.md) | Pending |
+| /root/vending_machine | shisan_furniture_5 / Sculpture / Knight2 | 2 | Parent finishing / anatomy and likeness | [sculpture_knight2](.runtime/model-quality/agent-rolling/sculpture_knight2/REPORT.md) | Pending |
 | /root/indoor_bin | shisan_furniture_5 / Sculpture / People1 | 2 | Draft ready / parent review | [sculpture_people1](.runtime/model-quality/agent-rolling/sculpture_people1/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_5 / Sculpture / People2 | 2 | Draft ready / parent review | [sculpture_people2](.runtime/model-quality/agent-rolling/sculpture_people2/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_3 / Wooden / Tool table | 4 | Approved / committed | [wooden_tool_table](.runtime/model-quality/agent-rolling/wooden_tool_table/REPORT.md) | aa2932f17b0b9b4af0aa1bb02c1b7d46b7c8a0f5 |
@@ -144,17 +144,19 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe3 | shisan_kfc / KFC / Chair | 4 | Approved / committed | [kfc_chair](.runtime/model-quality/agent-rolling/kfc_chair/REPORT.md) | f0cf4a8cce38a7412aa26299a68b88646572a9cc |
 | /root/wardrobe1 | shisan_kfc / KFC / Table1 | 4 | Approved / committed | [kfc_table1](.runtime/model-quality/agent-rolling/kfc_table1/REPORT.md) | 0c7e4f6645d04f636703ae67c944a103faf17003 |
 | /root/frozen_display | shisan_kfc / KFC / Table2 | 2 | Approved / committed | [kfc_table2](.runtime/model-quality/agent-rolling/kfc_table2/REPORT.md) | f896a4bddb2d7ca135de282cfe7d9864f19b2c66 |
-| /root/luxury_bed | shisan_livingroom / Luxury / TV Cabinet | 6 | Building initial draft | [luxury_tv_cabinet](.runtime/model-quality/agent-rolling/luxury_tv_cabinet/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_livingroom / Luxury / TV Cabinet | 6 | Approved / committed | [luxury_tv_cabinet](.runtime/model-quality/agent-rolling/luxury_tv_cabinet/REPORT.md) | 12425f76c2fb9093b01b7a74f2a20facab81806c |
 | /root/wardrobe3 | shisan_livingroom / Luxury / Desk Lamp Holder | 2 | Approved / committed | [luxury_desk_lamp_holder](.runtime/model-quality/agent-rolling/luxury_desk_lamp_holder/REPORT.md) | ec8f320c49209210cd2c9b20bc7b964640d8c88b |
 | /root/frozen_display | shisan_livingroom / Luxury / Table Lamp1 | 2 | Approved / committed | [luxury_table_lamp1](.runtime/model-quality/agent-rolling/luxury_table_lamp1/REPORT.md) | ba270f543c6234cdf14b55549239ad12ed6f8db1 |
 | /root/wardrobe1 | shisan_livingroom / Luxury / Tea Table1 | 3 | Approved / committed | [luxury_tea_table1](.runtime/model-quality/agent-rolling/luxury_tea_table1/REPORT.md) | 08bdbcd6d6fbefe86303c300861e990807489af8 |
-| /root/metal_ladder | shisan_otherfurniture / Piano / Black | 12 | Building / initial draft | [piano_black](.runtime/model-quality/agent-rolling/piano_black/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_otherfurniture / Piano / Chair1 | 2 | Building / initial draft | [piano_chair1](.runtime/model-quality/agent-rolling/piano_chair1/REPORT.md) | Pending |
-| /root/frozen_display | shisan_otherfurniture / Luxury / Floor Lamp1 | 1 | Building / initial draft | [luxury_floor_lamp1](.runtime/model-quality/agent-rolling/luxury_floor_lamp1/REPORT.md) | Pending |
-| /root/wardrobe1 | shisan_otherfurniture / Medical / Shelves2 | 2 | Building / initial draft | [medical_shelves2](.runtime/model-quality/agent-rolling/medical_shelves2/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_otherfurniture / Piano / Black | 12 | Draft ready / parent review | [piano_black](.runtime/model-quality/agent-rolling/piano_black/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_otherfurniture / Piano / Chair1 | 2 | Draft ready / parent review | [piano_chair1](.runtime/model-quality/agent-rolling/piano_chair1/REPORT.md) | Pending |
+| /root/frozen_display | shisan_otherfurniture / Luxury / Floor Lamp1 | 1 | Draft ready / parent review | [luxury_floor_lamp1](.runtime/model-quality/agent-rolling/luxury_floor_lamp1/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_otherfurniture / Medical / Shelves2 | 2 | Draft ready / parent review | [medical_shelves2](.runtime/model-quality/agent-rolling/medical_shelves2/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_livingroom / Luxury / Couch1 | 4 | Building / initial draft | [luxury_couch1](.runtime/model-quality/agent-rolling/luxury_couch1/REPORT.md) | Pending |
 
 ## Pending parent findings
 
+- **sculpture_knight2**: Parent replaced invented shield with observed puffed sleeves, joined horse body/neck/head, corrected pale surface and per-facing plinth, added facial relief. Native fifth-v5 passes but anatomical silhouette/joint transitions need further parent work before approval; not credited complete.
 
 ## Parent finishing queue
 

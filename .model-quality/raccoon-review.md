@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **194/568 families and 638/1,621 variants reviewed.**
+2026-11-17. **195/568 families and 644/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-374 families and 983 variants are not yet completed. In-game checks remain pending.
+373 families and 977 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 983,013 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 991,073 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
 These are static counts, not measured frame times. All 297 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2845,3 +2845,17 @@ Rollback `.runtime/model-quality/raccoon-luxury-tea-table1-before-20261117-09125
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved luxury-tea-table1 integration: `08bdbcd6d6fbefe86303c300861e990807489af8`.
+
+
+One Luxury TV Cabinet family/six original cells passed parent finishing; builder immediately moved to Luxury Couch1. Actual object is a three-cell rounded ivory four-door credenza with gray top/brown edge, two long pulls and four short black/gold feet, retaining its vase/coral bouquet, tiny blue ornament, round clock and leaning bridge photograph. Parent brightened source ivory paint/coral flowers, reduced top/photo/clock finish oversampling and required all original source cells. Both known exterior ends remain ivory. Exact native6/8132 and both actual exported whole front/rear/side rows pass. Positive closed rounded-case volume0.875528/rose0.00035838, exclusive three-cell partition surface area error1.46e-7, no duplicates/floor0 and cold/warm/source integrity pass. Full native1617/991073 and297 regressions pass;1611 outside-target vertex/normal streams/source metadata and four exclusions unchanged. Fine petal arrangement/hidden cabinet rear/frame support, blue ornament identity and precise reflectance inferred. Runtime three-cell placement/storage/surface/pickup and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 991,073
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 297 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-luxury-tv-cabinet-geometry-delta.json` verifies all 1,611 outside-target
+vertex/normal streams and source metadata against 08bdbcd. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-luxury-tv-cabinet-before-20261117-092001/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved luxury-tv-cabinet integration: `12425f76c2fb9093b01b7a74f2a20facab81806c`.
