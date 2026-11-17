@@ -2424,9 +2424,11 @@
         "shisan_otherfurniture_45"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Refining / reference matching",
+      "status": "Approved / integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/research_platform",
-      "parent_findings": [],
+      "parent_findings": [
+        "Independent native12/26755, both actual whole and all12 section views,278S/281E positive closed whole components, original source/properties/localUV/cache and actual channel/walkway/under-bed/fin-slot/probe-bore rays pass; export area/volume conserved. No final correction needed."
+      ],
       "approved_commit": null,
       "refinement_owner": "/root/wardrobe1",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
@@ -2458,9 +2460,11 @@
         "shisan_otherfurniture_91"
       ],
       "agent": "/root/vending_machine",
-      "status": "Refining / reference matching",
+      "status": "Approved / integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/tool_table",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent native4/12928, actual whole/cell views, closed primitives/actual bowl/crate/jug/saw opening rays/zero duplicates/source/localUV/cache pass. Parent changed broad timber surfaces from crate paint to desaturated observed post grain; geometry and normals unchanged across all4."
+      ],
       "approved_commit": null,
       "refinement_owner": "/root/vending_machine",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
@@ -2473,12 +2477,12 @@
         "shisan_otherfurniture_99"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Approved / integration pending",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_wall_lamp1",
       "parent_findings": [
         "Independent parent native/actual all-facing views, finite closed positive shells/no duplicate edges, original source/properties, localUV/cache and exact mounting anchors pass. Alpha-aware exports independently inspected; no final correction needed."
       ],
-      "approved_commit": null,
+      "approved_commit": "83845e0b95092481e563401a5f968c2d45da00d3",
       "refinement_owner": "/root/wardrobe3",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -2562,12 +2566,12 @@
         "shisan_otherfurniture_114"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Approved / integration pending",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_pendant4",
       "parent_findings": [
         "Independent parent native/actual all-facing views, finite closed positive shells/no duplicate edges, original source/properties, localUV/cache and exact mounting anchors pass. No final correction needed."
       ],
-      "approved_commit": null,
+      "approved_commit": "83845e0b95092481e563401a5f968c2d45da00d3",
       "refinement_owner": "/root/wardrobe5",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -2643,11 +2647,65 @@
         "shisan_livingroom_39"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Refining / reference matching",
+      "status": "Approved / integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_pendant5",
+      "parent_findings": [
+        "Independent native1/4986, exact39 metadata, original RGBA+trim identity and parent114/39 OBJ/PNG/MTL byte identity proved. Inherits parent-reviewed73 closed positive shells/UV/ceiling and all-view geometry. Production must reuse114 generator/finish; no final correction needed."
+      ],
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe5",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "decoration_plant2",
+      "family": "Eecorate / Plant2",
+      "sprites": [
+        "shisan_livingroom_23"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/decoration_plant2",
       "parent_findings": [],
       "approved_commit": null,
       "refinement_owner": "/root/wardrobe5",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "sword_rack",
+      "family": "Sword / Rack",
+      "sprites": [
+        "shisan_otherfurniture_120",
+        "shisan_otherfurniture_121",
+        "shisan_otherfurniture_122",
+        "shisan_otherfurniture_123",
+        "shisan_otherfurniture_124",
+        "shisan_otherfurniture_125",
+        "shisan_otherfurniture_126",
+        "shisan_otherfurniture_127"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/sword_rack",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/vending_machine",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "institute_doctor",
+      "family": "Institute / Doctor",
+      "sprites": [
+        "shisan_otherfurniture_48",
+        "shisan_otherfurniture_49",
+        "shisan_otherfurniture_50",
+        "shisan_otherfurniture_51"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/institute_doctor",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe1",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     }
   ],
@@ -2671,11 +2729,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve source-refined binocular microscope and recessed optics committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "9d66670a126cfb1769e31564738c1b400a6dbb61",
-    "last_approved_asset_commit": "9d66670a126cfb1769e31564738c1b400a6dbb61",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-microscope-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-microscope-v1-build.log"
+    "status": "Approve refined translucent floral wall sconce and twelve-light chandelier committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "83845e0b95092481e563401a5f968c2d45da00d3",
+    "last_approved_asset_commit": "83845e0b95092481e563401a5f968c2d45da00d3",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-floral-wall-chandelier-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-floral-wall-chandelier-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

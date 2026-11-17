@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **212/568 families and 699/1,621 variants reviewed.**
+2026-11-17. **214/568 families and 702/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-356 families and 922 variants are not yet completed. In-game checks remain pending.
+354 families and 919 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,093,561 triangles, maximum 4,984, 18 atlas pages, 140,656,640 RGBA
+budget: 1,104,783 triangles, maximum 4,986, 18 atlas pages, 140,656,640 RGBA
 bytes with four mip levels (134.14 MiB).
 These are static counts, not measured frame times. All 301 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2999,3 +2999,17 @@ Rollback `.runtime/model-quality/raccoon-refined-microscope-before-20261117-1115
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-microscope integration: `9d66670a126cfb1769e31564738c1b400a6dbb61`.
+
+
+Two self-refined families/three sprites passed independent parent final review without correction. Wall Lamp1 is a gilt floral wall sconce with four translucent blue-gray flower heads/green hubs, leaves and actual curled metal arms/mounting boss. Native2/6752,3376each;52 closed positive shells/facing, no duplicate faces, exact original wall planes−.5 and properties, localUV/cache/source identity pass. Parent independently inspected both actual front/rear/side and separately alpha-aware serialized views, preserving supported flower translucency instead of source-mask holes in metal. Pendant4 is a source-measured twelve-light brass chandelier with staggered cups/frosted globes, upper six-bar cage, turned spindle/finial, rings, arms/scrolls/diagonal supports and real ceiling suspension. Native1/4986;73 positive closed shells, zero unpaired/multiply-owned edges/duplicates, original metadata/source/localUV/cold-warm pass, actual top2.58/lower.77. Fixed-scale outer bounds within.25sourcepx; thin wirework silhouette IoU.6620 versus initial.5773 is reported descriptively, not substituted for actual visual review. Every actual view was inspected; hidden source single-view supports and subpixel filigree remain simplified/inferred. Each builder immediately began a different family before integration. Runtime wall/ceiling placement, pickup, transparency sorting/dynamic light and measured frame times remain pending. Source-identical Pendant5 is separately approved/awaiting reuse integration, not counted in this commit; Cammy remains unapproved.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,104,783
+triangles, max 4,986, 18 pages and 134.14 MiB four-mip RGBA.
+All 301 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-floral-wall-chandelier-geometry-delta.json` verifies all 1,614 outside-target
+vertex/normal streams and source metadata against 9d66670. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-floral-wall-chandelier-before-20261117-112133/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-floral-wall-chandelier integration: `83845e0b95092481e563401a5f968c2d45da00d3`.

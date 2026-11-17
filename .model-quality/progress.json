@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "9d66670a126cfb1769e31564738c1b400a6dbb61",
+      "review_commit": "83845e0b95092481e563401a5f968c2d45da00d3",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -13482,8 +13482,18 @@
           "sprites": [
             "shisan_otherfurniture_114"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/luxury-wall-lamp1-parent/first-v1",
+            ".runtime/model-quality/luxury-wall-lamp1-parent/first-v1/alpha-aware.png",
+            ".runtime/model-quality/luxury-wall-lamp1-parent/validation.json",
+            ".runtime/model-quality/luxury-pendant4-parent/first-v1",
+            ".runtime/model-quality/luxury-pendant4-parent/geometry-check.json",
+            ".runtime/model-quality/luxury-pendant4-parent/consistency-check.json",
+            ".runtime/model-quality/raccoon-refined-floral-wall-chandelier-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-floral-wall-chandelier-geometry-delta.json"
+          ],
+          "review_commit": "83845e0b95092481e563401a5f968c2d45da00d3"
         },
         "b90c8bfdc716": {
           "label": "shisan_otherfurniture / Luxury / Wall Lamp1",
@@ -13491,8 +13501,18 @@
             "shisan_otherfurniture_98",
             "shisan_otherfurniture_99"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/luxury-wall-lamp1-parent/first-v1",
+            ".runtime/model-quality/luxury-wall-lamp1-parent/first-v1/alpha-aware.png",
+            ".runtime/model-quality/luxury-wall-lamp1-parent/validation.json",
+            ".runtime/model-quality/luxury-pendant4-parent/first-v1",
+            ".runtime/model-quality/luxury-pendant4-parent/geometry-check.json",
+            ".runtime/model-quality/luxury-pendant4-parent/consistency-check.json",
+            ".runtime/model-quality/raccoon-refined-floral-wall-chandelier-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-floral-wall-chandelier-geometry-delta.json"
+          ],
+          "review_commit": "83845e0b95092481e563401a5f968c2d45da00d3"
         },
         "a6e243b5245f": {
           "label": "shisan_otherfurniture / Luxury / Wall Lamp3",
