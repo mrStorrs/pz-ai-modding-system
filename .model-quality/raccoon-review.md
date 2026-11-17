@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **179/568 families and 583/1,621 variants reviewed.**
+2026-11-17. **180/568 families and 587/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-389 families and 1,038 variants are not yet completed. In-game checks remain pending.
+388 families and 1,034 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 942,433 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 945,953 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
-These are static counts, not measured frame times. All 288 offline regressions and
+These are static counts, not measured frame times. All 289 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2635,3 +2635,17 @@ Rollback `.runtime/model-quality/raccoon-industrial-wood-core-before-20261117-07
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved industrial-wood-core integration: `878afff8cc0c796ed1f211fe1c86f6bb8d0a9a52`.
+
+
+One Industrial Casing family/four sprites passed parent finishing; builder immediately moved to Wooden Tool table. Three actual hollow socket pipes, two below and one above, are built once and exclusively divided between source length cells; original E90 end layout and properties preserved. Parent refined24-sided circular outlines, used uniform whole-source fit with dark floor shadow excluded, projected original weathered outer concrete onto the actual cylindrical profile and added recessed inner/socket depth shading. Cross-sections remain circular in object space. Exact native4/4032, both whole actual-export front/rear/side views, three closed positive pipe volumes0.0874321, three clear through-axis rays per facing, floorZ0/zero duplicates and3456unit vertex normals per facing pass. Regression protects open bores and closed outward walls for both socket directions. Full native1617/945953 and289 regressions pass;1613 outside-target vertex/normal streams and source metadata unchanged. Four excluded variants unchanged. Hidden far sockets, fine chipped wear and support slopes inferred; runtime cell seams/placement/pickup and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 945,953
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 289 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-industrial-casing-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against 878afff. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-industrial-casing-before-20261117-070855/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved industrial-casing integration: `cb09066fef408b5ee05374bcc7d966dad333824f`.
