@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "2cffbc43e8fb91ed051d8c1e08e1c634937cd0ee",
+      "review_commit": "65fee5332887ec8daa02083753f290fef8e1b7d1",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11768,8 +11768,14 @@
             "shisan_furniture_4_6",
             "shisan_furniture_4_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/steel-column-parent/final-v2",
+            ".runtime/model-quality/car-board-parent/final-v1",
+            ".runtime/model-quality/raccoon-steel-board-pack-review-v1",
+            ".runtime/model-quality/raccoon-steel-board-geometry-delta.json"
+          ],
+          "review_commit": "65fee5332887ec8daa02083753f290fef8e1b7d1"
         },
         "db12e54c6b14": {
           "label": "shisan_furniture_4 / Fish / Tank2",
@@ -12015,8 +12021,14 @@
             "shisan_furniture_4_14",
             "shisan_furniture_4_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/steel-column-parent/final-v2",
+            ".runtime/model-quality/car-board-parent/final-v1",
+            ".runtime/model-quality/raccoon-steel-board-pack-review-v1",
+            ".runtime/model-quality/raccoon-steel-board-geometry-delta.json"
+          ],
+          "review_commit": "65fee5332887ec8daa02083753f290fef8e1b7d1"
         },
         "1b10a1f0a425": {
           "label": "shisan_furniture_4 / The / Ring",

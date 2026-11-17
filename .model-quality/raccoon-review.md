@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **124/568 families and 429/1,621 variants reviewed.**
+2026-11-16. **126/568 families and 435/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-444 families and 1,192 variants are unreviewed. In-game checks remain pending.
+442 families and 1,186 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 691,969 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 692,809 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 227 offline regressions and
+These are static counts, not measured frame times. All 229 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1640,3 +1640,32 @@ contains 1,668 mod files plus seven configs SHA-verified before integration.
 No live, map, source, load-list or save changes; live remains23726e0.
 
 Approved individual Tire9 integration: `2cffbc43e8fb91ed051d8c1e08e1c634937cd0ee`.
+
+
+Two families/six sprites integrated after separate individual approvals and immediate
+builder reassignment. Steel columns have genuine open I-section channels, two
+splice plates and six raised washer/hex-head fasteners. Parent aligned chipped
+source edge paint vertically instead of flat clean strips. Exact-two native888,
+both actual-export facing reviews and open-channel/floor probes passed at
+`.runtime/model-quality/steel-column-parent/final-v2/`.
+The slightly tilted wooden drawing board retains one continuous original car
+chalk drawing on a finite supported panel. Both two-cell S/E assemblies have
+exclusive partitions, zero duplicate triangles, grounded T-feet and connected
+uprights. Independent exact-four native360 and actual-export complete front/
+rear/side views passed at `.runtime/model-quality/car-board-parent/final-v1/`.
+Its initial geometry needed no corrective rebuild after parent inspection.
+Hidden column/rear-board hardware and unseen wear remain inferred. All four
+shared-atlas comparison rows were inspected in the steel-board pack review.
+New regressions protect open beam channels and exclusive board partitions.
+
+Full native loading passes 1,621 bindings, zero unresolved, 692,809
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 229 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-steel-board-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 2cffbc4. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-steel-board-before-20261116-220050/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved steel-board integration: `65fee5332887ec8daa02083753f290fef8e1b7d1`.

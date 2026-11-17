@@ -1004,12 +1004,12 @@
         "shisan_furniture_4_7"
       ],
       "agent": "/root/frozen_display",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/car_drawing_board",
       "parent_findings": [
         "Independent native4/360 and complete S/E actual-export front/rear/side passed. Parent verified exclusive cell partition, continuous original car linework, zero duplicate triangles, grounded feet and connected support construction; no additional geometry fix required."
       ],
-      "approved_commit": null
+      "approved_commit": "65fee5332887ec8daa02083753f290fef8e1b7d1"
     },
     {
       "slug": "metal_tool_box1",
@@ -1021,9 +1021,11 @@
         "shisan_furniture_4_11"
       ],
       "agent": "/root/vending_machine",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/metal_tool_box1",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent removed standalone scratch exporter from promotable module and calibrated source-sized geometry/anchors for every facing, retaining floor Z0. Exact native4/3824, all actual-export front/rear/side views, both empty drawer openings and source-projection probes passed."
+      ],
       "approved_commit": null
     },
     {
@@ -1047,12 +1049,12 @@
         "shisan_furniture_4_15"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/steel_column",
       "parent_findings": [
         "Parent replaced clean edge paint with vertically aligned chipped source-edge texture. Both facings exact native888 triangles/actual-export front-rear-side approved; open channels and floor probes pass."
       ],
-      "approved_commit": null
+      "approved_commit": "65fee5332887ec8daa02083753f290fef8e1b7d1"
     },
     {
       "slug": "stack_tire1",
@@ -1127,6 +1129,19 @@
       "artifacts": ".runtime/model-quality/agent-rolling/model_ship1",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "model_ship2",
+      "family": "shisan_furniture_4 / Model / Ship2",
+      "sprites": [
+        "shisan_furniture_4_29",
+        "shisan_furniture_4_30"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/model_ship2",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -1144,11 +1159,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Tire9 committed; rolling parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "2cffbc43e8fb91ed051d8c1e08e1c634937cd0ee",
-    "last_approved_asset_commit": "2cffbc43e8fb91ed051d8c1e08e1c634937cd0ee",
-    "visual_evidence": ".runtime/model-quality/raccoon-tire9-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-tire9-v1-build.log"
+    "status": "Approve reference steel columns and continuous car chalkboard committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "65fee5332887ec8daa02083753f290fef8e1b7d1",
+    "last_approved_asset_commit": "65fee5332887ec8daa02083753f290fef8e1b7d1",
+    "visual_evidence": ".runtime/model-quality/raccoon-steel-board-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-steel-board-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
