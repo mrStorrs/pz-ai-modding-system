@@ -1994,10 +1994,12 @@
         "shisan_furniture_5_59"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Self-refined candidate / parent final review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/sculpture_people1",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent restricted source projection on unseen rear facets and smoothed stone normals across paint boundaries. Exact native2/7968,36 closed positive parts/facing and source/cold-warm probes pass."
+      ],
+      "approved_commit": "0ff3d03f5322b3c1c93b6864efeff8999a9441bc",
       "refinement_owner": "/root/indoor_bin",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -2009,9 +2011,11 @@
         "shisan_furniture_5_61"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Self-refined candidate / parent final review",
+      "status": "Approved / integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/sculpture_people2",
-      "parent_findings": [],
+      "parent_findings": [
+        "Independent exact native/actual every-facing views and source/repeatability/closed-parts probes pass. Parent limited source projection on unseen rear stone facets; no anatomy rebuild."
+      ],
       "approved_commit": null,
       "refinement_owner": "/root/wardrobe5",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
@@ -2294,10 +2298,12 @@
         "shisan_otherfurniture_31"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Self-refined candidate / parent final review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/oxygen_tube",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Independent parent native, actual all-facing views, geometry/source/cold-warm/localUV probes passed; no final correction required."
+      ],
+      "approved_commit": "0ff3d03f5322b3c1c93b6864efeff8999a9441bc",
       "refinement_owner": "/root/wardrobe3",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -2326,10 +2332,12 @@
         "shisan_otherfurniture_29"
       ],
       "agent": "/root/vending_machine",
-      "status": "Self-refined candidate / parent final review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/medical_shelves3",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Independent parent native, actual all-facing views, geometry/source/cold-warm/localUV probes passed; no final correction required."
+      ],
+      "approved_commit": "0ff3d03f5322b3c1c93b6864efeff8999a9441bc",
       "refinement_owner": "/root/vending_machine",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -2358,9 +2366,11 @@
         "shisan_otherfurniture_25"
       ],
       "agent": "/root/frozen_display",
-      "status": "Refining / reference matching",
+      "status": "Approved / integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/obstacle_construction",
-      "parent_findings": [],
+      "parent_findings": [
+        "Independent exact native/actual every-facing views and source/repeatability/closed-parts probes pass. No final correction needed."
+      ],
       "approved_commit": null,
       "refinement_owner": "/root/frozen_display",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
@@ -2414,6 +2424,83 @@
       "approved_commit": null,
       "refinement_owner": "/root/wardrobe1",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "microscope",
+      "family": "shisan_otherfurniture / Decoration / Microscope",
+      "sprites": [
+        "shisan_otherfurniture_46",
+        "shisan_otherfurniture_47"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/microscope",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/indoor_bin",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "tool_table",
+      "family": "Tool / Table",
+      "sprites": [
+        "shisan_otherfurniture_88",
+        "shisan_otherfurniture_89",
+        "shisan_otherfurniture_90",
+        "shisan_otherfurniture_91"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/tool_table",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/vending_machine",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "luxury_wall_lamp1",
+      "family": "Luxury / Wall Lamp1",
+      "sprites": [
+        "shisan_otherfurniture_98",
+        "shisan_otherfurniture_99"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/luxury_wall_lamp1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe3",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "obstacle_prohibit",
+      "family": "Obstacle / Prohibit",
+      "sprites": [
+        "shisan_otherfurniture_22",
+        "shisan_otherfurniture_23"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/obstacle_prohibit",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/frozen_display",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "resident_evil_easel",
+      "family": "ResidentEvil / Easel",
+      "sprites": [
+        "shisan_livingroom_58",
+        "shisan_livingroom_59"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_evil_easel",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe5",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     }
   ],
   "parent_queue": [
@@ -2431,11 +2518,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve self-refined timber shelves leather ottoman and medical trolley committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "58a3dc30edf1d08ce10638ce3fe483fcdaf101c3",
-    "last_approved_asset_commit": "58a3dc30edf1d08ce10638ce3fe483fcdaf101c3",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-shelves-ottoman-cart-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-shelves-ottoman-cart-v1-build.log"
+    "status": "Approve refined hooded sculpture medical workstation and oxygen trolley committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "0ff3d03f5322b3c1c93b6864efeff8999a9441bc",
+    "last_approved_asset_commit": "0ff3d03f5322b3c1c93b6864efeff8999a9441bc",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-sculpture-medical-oxygen-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-sculpture-medical-oxygen-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

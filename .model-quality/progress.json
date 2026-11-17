@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "58a3dc30edf1d08ce10638ce3fe483fcdaf101c3",
+      "review_commit": "0ff3d03f5322b3c1c93b6864efeff8999a9441bc",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12668,8 +12668,18 @@
             "shisan_furniture_5_58",
             "shisan_furniture_5_59"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/sculpture-people1-parent/finished-v2",
+            ".runtime/model-quality/sculpture-people1-parent/geometry-checks.json",
+            ".runtime/model-quality/medical-shelves3-parent/first-v1",
+            ".runtime/model-quality/medical-shelves3-parent/validation.json",
+            ".runtime/model-quality/oxygen-tube-parent/first-v1",
+            ".runtime/model-quality/oxygen-tube-parent/validation.json",
+            ".runtime/model-quality/raccoon-refined-sculpture-medical-oxygen-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-sculpture-medical-oxygen-geometry-delta.json"
+          ],
+          "review_commit": "0ff3d03f5322b3c1c93b6864efeff8999a9441bc"
         },
         "37bdad1950f2": {
           "label": "shisan_furniture_5 / Sculpture / People2",
@@ -13479,8 +13489,18 @@
             "shisan_otherfurniture_28",
             "shisan_otherfurniture_29"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/sculpture-people1-parent/finished-v2",
+            ".runtime/model-quality/sculpture-people1-parent/geometry-checks.json",
+            ".runtime/model-quality/medical-shelves3-parent/first-v1",
+            ".runtime/model-quality/medical-shelves3-parent/validation.json",
+            ".runtime/model-quality/oxygen-tube-parent/first-v1",
+            ".runtime/model-quality/oxygen-tube-parent/validation.json",
+            ".runtime/model-quality/raccoon-refined-sculpture-medical-oxygen-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-sculpture-medical-oxygen-geometry-delta.json"
+          ],
+          "review_commit": "0ff3d03f5322b3c1c93b6864efeff8999a9441bc"
         },
         "78ecae226873": {
           "label": "shisan_otherfurniture / Obstacle / Construction",
@@ -13541,8 +13561,18 @@
             "shisan_otherfurniture_30",
             "shisan_otherfurniture_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/sculpture-people1-parent/finished-v2",
+            ".runtime/model-quality/sculpture-people1-parent/geometry-checks.json",
+            ".runtime/model-quality/medical-shelves3-parent/first-v1",
+            ".runtime/model-quality/medical-shelves3-parent/validation.json",
+            ".runtime/model-quality/oxygen-tube-parent/first-v1",
+            ".runtime/model-quality/oxygen-tube-parent/validation.json",
+            ".runtime/model-quality/raccoon-refined-sculpture-medical-oxygen-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-sculpture-medical-oxygen-geometry-delta.json"
+          ],
+          "review_commit": "0ff3d03f5322b3c1c93b6864efeff8999a9441bc"
         },
         "83d78586b58c": {
           "label": "shisan_otherfurniture / Piano / Black",

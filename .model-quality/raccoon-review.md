@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **202/568 families and 659/1,621 variants reviewed.**
+2026-11-17. **205/568 families and 665/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-366 families and 962 variants are not yet completed. In-game checks remain pending.
+363 families and 956 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,023,365 triangles, maximum 4,938, 18 atlas pages, 135,086,080 RGBA
-bytes with four mip levels (128.83 MiB).
+budget: 1,042,013 triangles, maximum 4,938, 18 atlas pages, 140,656,640 RGBA
+bytes with four mip levels (134.14 MiB).
 These are static counts, not measured frame times. All 301 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -2929,3 +2929,17 @@ Rollback `.runtime/model-quality/raccoon-refined-shelves-ottoman-cart-before-202
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-shelves-ottoman-cart integration: `58a3dc30edf1d08ce10638ce3fe483fcdaf101c3`.
+
+
+Three self-refined families/six sprites passed independent parent review. People1 is a grounded pale hooded robed sculpture with bowed gaunt face, one front hood recess, real drapery, feet and thin held object; native2/7968 and36 closed positive components/facing. Builder iterated11 times to fixed-scale S/E silhouette overlap.9005/.9094. Parent restricted projected finish on unseen rear facets and smoothed continuous stone across paint boundaries; actual views and hood orientation/localUV/opaque finish/source/cold-warm checks pass. Medical Shelves3 is an olive workstation with recessed tray, genuine open bay, two real concave basins, bottles/vials and both physical glass sides/labels; shared physical contents explain occlusion and painted reflections. Native2/5376, closed outward vessels/rim, actual basin/front-bay/tray ray probes,115-alpha intentional glass and otherwise opaque paints, original metadata/repeatability pass. Oxygen Tube is a marked green/black cylinder on grounded two-wheel trolley with circular-section handle, toe cage and regulator. Original E is a near-mirrored art pose with distinct regulator, preserved without assuming270. Native2/6608, closed positive cylinder/handles/dished wheels, exact printed-facet contact/localUV/source/cache pass. Medical and oxygen needed no parent geometry/finish changes. Every released builder immediately received another family before integration. Parent inspected every serialized front/rear/side. Unseen sculpture carving and concealed mounts/valve internals remain inferred; tiny original labels/baked lighting and reflections constrain matching. Runtime placement/pickup/containers/glass lighting and measured frame times remain pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,042,013
+triangles, max 4,938, 18 pages and 134.14 MiB four-mip RGBA.
+All 301 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-sculpture-medical-oxygen-geometry-delta.json` verifies all 1,611 outside-target
+vertex/normal streams and source metadata against 58a3dc3. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-sculpture-medical-oxygen-before-20261117-105659/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-sculpture-medical-oxygen integration: `0ff3d03f5322b3c1c93b6864efeff8999a9441bc`.
