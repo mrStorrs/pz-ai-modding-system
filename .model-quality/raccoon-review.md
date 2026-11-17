@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 856,457 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
+budget: 856,473 triangles, maximum 4,912, 18 atlas pages, 125,337,600 RGBA
 bytes with four mip levels (119.53 MiB).
-These are static counts, not measured frame times. All 266 offline regressions and
+These are static counts, not measured frame times. All 267 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2329,3 +2329,18 @@ Rollback `.runtime/model-quality/raccoon-vending6-before-20261117-035320/` conta
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved vending6 integration: `b59059c54544d9ea34a9f5d86efefb334e3f7cef`.
+
+
+Parent corrective review of already-approved Coca-Cola family: replaced floating tangent can-label rectangles with three actual body facets and a genuine original can-label crop. Labels retain source reading direction; radial clearance is below 1 mm instead of up to 13 mm. Regression covers clearance and UV direction; model skill records this recurring check. Exact native2/9352 and full native1621/856473 pass, all267 offline regressions pass, original source properties/coverage unchanged. This correction does not add completed families. All shared actual-export front/rear/side and alpha-aware views inspected; no new runtime behavior. Runtime placement/pickup/glass sorting pending.
+
+Full native loading passes 1,621 bindings, zero unresolved, 856,473
+triangles, max 4,912, 18 pages and 119.53 MiB four-mip RGBA.
+All 267 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-vending5-label-wrap-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against b59059c. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-vending5-label-wrap-before-20261117-042809/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved vending5-label-wrap integration: `6ff63b57875ccad11553f1063c82fa305d1f8a04`.

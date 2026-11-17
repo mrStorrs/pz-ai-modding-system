@@ -157,16 +157,21 @@ def product(m, kind, x, y, z, detailed, t, labels):
             ps, key, uv = m.faces[i]
             m.faces[i] = (ps, t["can_metal"], uv)
         if detailed:
-            m.face(
-                [
-                    (x - 0.031, y + 0.0355, z + 0.025),
-                    (x - 0.031, y + 0.0355, z + 0.225),
-                    (x + 0.031, y + 0.0355, z + 0.225),
-                    (x + 0.031, y + 0.0355, z + 0.025),
-                ],
-                labels["can"],
-                [(0, 1), (0, 0), (1, 0), (1, 1)],
-            )
+            for j in range(3):
+                a = (j + 1) * math.tau / 10
+                b = (j + 2) * math.tau / 10
+                u = 1 - j / 3
+                v = 1 - (j + 1) / 3
+                m.face(
+                    [
+                        (x + 0.0355 * math.cos(a), y + 0.0355 * math.sin(a), z + 0.025),
+                        (x + 0.0355 * math.cos(b), y + 0.0355 * math.sin(b), z + 0.025),
+                        (x + 0.0355 * math.cos(b), y + 0.0355 * math.sin(b), z + 0.225),
+                        (x + 0.0355 * math.cos(a), y + 0.0355 * math.sin(a), z + 0.225),
+                    ],
+                    labels["can"],
+                    [(u, 1), (v, 1), (v, 0), (u, 0)],
+                )
     elif kind in ("milk", "cartgreen"):
         body = t["carton_white" if kind == "milk" else "carton_green"]
         label = labels["milk" if kind == "milk" else "green"]
@@ -337,6 +342,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     if a:
         label_rects = (
             ("green", (51, 145, 100, 220)),
+            ("can", (56, 24, 76, 96)),
             ("milk", (45, 365, 113, 450)),
             ("gold", (171, 280, 230, 335)),
         )
@@ -350,7 +356,9 @@ def make(owner, name, props, values, image, images, source_art=None):
             key = graphic(images, "product_reference", a, ps, size=(256, 512))
             ref = images[key]
             for label, rect in label_rects:
-                images[PREFIX + "label_" + label] = ref.crop(rect).resize((64, 48))
+                images[PREFIX + "label_" + label] = ref.crop(rect).resize(
+                    (32, 128) if label == "can" else (64, 48), Image.Resampling.BICUBIC
+                )
             del images[key]
             label = Image.new("RGBA", (96, 32), (176, 13, 27, 255))
             label.paste(
@@ -361,7 +369,7 @@ def make(owner, name, props, values, image, images, source_art=None):
             )
             images[PREFIX + "label_cola"] = label
         labels = {label: PREFIX + "label_" + label for label, rect in label_rects}
-        labels.update(cola=PREFIX + "label_cola", can=PREFIX + "label_cola")
+        labels.update(cola=PREFIX + "label_cola", can=PREFIX + "label_can")
     else:
         labels = {
             "cola": red,

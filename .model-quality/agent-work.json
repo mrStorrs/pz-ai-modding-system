@@ -1519,7 +1519,7 @@
       "parent_findings": [
         "Parent rounded actual cabinet/header shoulders with closed outward profiles, seated all stock on actual shelf tops, matched fuller product proportions/observed layered depth using72 three-row volumes with cheaper rear stock, corrected label crops to exclude photographed fixtures, added genuine source Coca-Cola wordmark labels/silver can caps and source bounds/anchors. Native2/9336; zero duplicates/floor0/finite glassalpha40/recessed cavity and all actual-export/alpha front/rear/side pass."
       ],
-      "approved_commit": "a13a492f0e618b25dda4edd21e616c8847465a6d"
+      "approved_commit": "6ff63b57875ccad11553f1063c82fa305d1f8a04"
     },
     {
       "slug": "vending_machine6",
@@ -1544,9 +1544,11 @@
         "shisan_furniture_5_5"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Parent review / finishing",
+      "status": "Approved / parent finished; integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/vending_machine7",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent rebuilt conformal source labels, restored orange header surround, cleaned side art margins/rear finish, simplified hidden stock. Native 2/9620; all views and closed-shell/cavity/support/label probes pass."
+      ],
       "approved_commit": null
     },
     {
@@ -1617,7 +1619,7 @@
         "shisan_furniture_5_27"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/military_crate8",
       "parent_findings": [],
       "approved_commit": null
@@ -1632,7 +1634,7 @@
         "shisan_furniture_5_55"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_stool",
       "parent_findings": [],
       "approved_commit": null
@@ -1645,7 +1647,7 @@
         "shisan_furniture_5_21"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wood_bookshelf4",
       "parent_findings": [],
       "approved_commit": null
@@ -1658,8 +1660,21 @@
         "shisan_furniture_5_71"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/guitar_amplifier",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "black_drum_stool",
+      "family": "shisan_furniture_5 / Black / Drum Stool",
+      "sprites": [
+        "shisan_furniture_5_69",
+        "shisan_furniture_5_77"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/black_drum_stool",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1679,11 +1694,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve five-tier Pepsi merchandiser with original ads and layered can stock committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "b59059c54544d9ea34a9f5d86efefb334e3f7cef",
-    "last_approved_asset_commit": "b59059c54544d9ea34a9f5d86efefb334e3f7cef",
-    "visual_evidence": ".runtime/model-quality/raccoon-vending6-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-vending6-v1-build.log"
+    "status": "Fit Coca-Cola can labels to curved shells and preserve source reading direction committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "6ff63b57875ccad11553f1063c82fa305d1f8a04",
+    "last_approved_asset_commit": "6ff63b57875ccad11553f1063c82fa305d1f8a04",
+    "visual_evidence": ".runtime/model-quality/raccoon-vending5-label-wrap-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-vending5-label-wrap-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

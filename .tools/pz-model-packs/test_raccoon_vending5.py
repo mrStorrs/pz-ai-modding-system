@@ -65,6 +65,30 @@ class DrinksRefrigeratorTests(unittest.TestCase):
                     self.assertLess(max(abs(p[0]) for p in points), 0.05)
                     self.assertLess(max(abs(p[1]) for p in points), 0.05)
 
+    def test_can_label_follows_the_shell_and_reads_left_to_right(self):
+        import math
+
+        materials = {k: k for k in ("can_metal", "red_can")}
+        item = Mesh()
+        product(item, "can", 0, 0, 0, True, materials, {"can": "print"})
+        radius = max(
+            math.hypot(x, y)
+            for ps, key, uv in item.faces
+            if key == "red_can"
+            for x, y, z in ps
+        )
+        for ps, key, uv in item.faces:
+            if key != "print":
+                continue
+            for x, y, z in ps:
+                self.assertGreaterEqual(math.hypot(x, y) - radius, 0)
+                self.assertLess(math.hypot(x, y) - radius, 0.001)
+            mean_x = sum(p[0] for p in ps) / len(ps)
+            mean_u = sum(p[0] for p in uv) / len(uv)
+            self.assertGreater(
+                sum((p[0] - mean_x) * (q[0] - mean_u) for p, q in zip(ps, uv)), 0
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

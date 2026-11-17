@@ -133,7 +133,9 @@ inspection rather than an assumed index-to-rotation rule.
   Keep rounded cross-sections in object space; screen-aligned depth inflation
   can shear opposite views even when the reference-facing silhouette matches.
   Assign explicit UVs to directional grain and labels; primitive defaults can
-  skew them. Remove foreground fixture pixels from sampled finishes before
+  skew them. For curved labels, follow the mesh facets and check surface
+  clearance and reading direction; bounding-box checks can miss floating
+  tangent rectangles. Remove foreground fixture pixels from sampled finishes before
   mapping them onto underlying surfaces. Exclude transparent margins from solid
   finish crops before forcing opacity; otherwise transparent RGB turns into
   painted black seams.
