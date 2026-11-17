@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **130/568 families and 446/1,621 variants reviewed.**
+2026-11-16. **131/568 families and 447/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-438 families and 1,175 variants are unreviewed. In-game checks remain pending.
+437 families and 1,174 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 708,937 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 713,181 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 233 offline regressions and
+These are static counts, not measured frame times. All 234 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1776,3 +1776,29 @@ Rollback `.runtime/model-quality/raccoon-tire-machine-before-20261116-222015/` c
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved tire-machine integration: `6d019f9c7ad0d0220949e70673f8971cb3f8f262`.
+
+
+One Stack Tire3 family/sprite integrated after individual parent approval and
+immediate reassignment to Bird Cage1. Actual source has five wheels. Parent
+replaced small sharp separate tread tabs with broad integral curved relief,
+corrected upper shoulders/width and overdeep top rim floor, sampled original
+rust, fitted its rubber/metal mask and projected observed rubber wear. Hidden
+rear rubber uses a clean inferred field, avoiding repeated baked highlight bands.
+Independent exact-one native4820 and source-before/actual-export front/rear/side
+review passed at `.runtime/model-quality/stack-tire3-parent/final-v5/`.
+Axle is open through the stack, floorZ0, projected width17.95..106.97px and top
+97.76px closely match the original18..107px/96px. Final shared-atlas views were
+inspected after full promotion. New regression protects bore, grounding and
+source scale. Fine unseen wear and lower concealed wheel internals are inferred.
+
+Full native loading passes 1,621 bindings, zero unresolved, 713,181
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 234 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-stack-tire3-geometry-delta.json` verifies all 1,620 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 6d019f9. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-stack-tire3-before-20261116-222712/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved stack-tire3 integration: `8e47be44d85f8dbe0aac57bca0aa53f2ceaba314`.

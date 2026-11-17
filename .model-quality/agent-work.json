@@ -1091,10 +1091,12 @@
         "shisan_furniture_4_18"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Building initial draft",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/stack_tire3",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent replaced sharp isolated tabs with integral broad curved tread relief, corrected casing shoulder/width and visible rim floor, sampled actual rust and projected source rubber wear with corrected rim mask. Native1/4820, actual-export front/rear/side and source silhouette/floor/bore probes passed; rear finish avoids repeated photo bands."
+      ],
+      "approved_commit": "8e47be44d85f8dbe0aac57bca0aa53f2ceaba314"
     },
     {
       "slug": "stack_tire4",
@@ -1172,9 +1174,11 @@
         "shisan_furniture_4_49"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Building initial draft",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/solar_panel1",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent corrected E high-edge height by scaling the connected structure vertically, matched warm aluminum/stand tones, and verified both grounded open supports. Exact native2/556, all actual-export front/rear/side, source height and stand-aperture probes passed."
+      ],
       "approved_commit": null
     },
     {
@@ -1189,6 +1193,34 @@
       "agent": "/root/metal_ladder",
       "status": "Building initial draft",
       "artifacts": ".runtime/model-quality/agent-rolling/solar_panel2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "bird_cage1",
+      "family": "shisan_furniture_4 / Bird / cage1",
+      "sprites": [
+        "shisan_furniture_4_54",
+        "shisan_furniture_4_55"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/bird_cage1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "luxury_fish_tank1",
+      "family": "shisan_furniture_4 / Luxury / Fish Tank1",
+      "sprites": [
+        "shisan_furniture_4_56",
+        "shisan_furniture_4_57",
+        "shisan_furniture_4_58",
+        "shisan_furniture_4_59"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/luxury_fish_tank1",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1208,11 +1240,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve two-cell tire changer with correct exposed machinery committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "6d019f9c7ad0d0220949e70673f8971cb3f8f262",
-    "last_approved_asset_commit": "6d019f9c7ad0d0220949e70673f8971cb3f8f262",
-    "visual_evidence": ".runtime/model-quality/raccoon-tire-machine-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-tire-machine-v1-build.log"
+    "status": "Approve five-wheel stack with broad tread and source-sized rim committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "8e47be44d85f8dbe0aac57bca0aa53f2ceaba314",
+    "last_approved_asset_commit": "8e47be44d85f8dbe0aac57bca0aa53f2ceaba314",
+    "visual_evidence": ".runtime/model-quality/raccoon-stack-tire3-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-stack-tire3-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
