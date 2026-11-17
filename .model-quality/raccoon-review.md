@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **139/568 families and 465/1,621 variants reviewed.**
+2026-11-17. **140/568 families and 467/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-429 families and 1,156 variants are unreviewed. In-game checks remain pending.
+428 families and 1,154 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 737,653 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
+budget: 742,285 triangles, maximum 4,912, seventeen atlas pages, 116,981,760 RGBA
 bytes with four mip levels (111.56 MiB).
-These are static counts, not measured frame times. All 242 offline regressions and
+These are static counts, not measured frame times. All 243 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2029,3 +2029,18 @@ Rollback `.runtime/model-quality/raccoon-ship2-before-20261116-234319/` contains
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved ship2 integration: `5a505486bd1b0651c575e57aff476483e6a52aff`.
+
+
+One Bird cage1 family/two facings passed individual parent review; its builder immediately moved to Morgue Corpse Bag. Parent restored original roof finish/molding, fitted the source silhouette and local Z0, replaced the floating horizontal handle with a mounted vertical carrying loop, seated all perches on actual wire coordinates and retained two observed occupants. Finer darker real wire plus faint alpha50 side layers match the original translucent gray coverage; fine screen/glazing material is inferred from pixels, not confirmed glass. Exact native2/5744 and both actual-export front/rear/side, including transparency-aware previews, passed independently and after full shared-atlas integration. Eleven of fifteen opaque-grid rays clear in each facing; both birds remain inside, source bounds match and original tabletop/surface flags remain unchanged. Concealed anatomy, roof grain continuation and perch layout are approximated.
+
+Full native loading passes 1,621 bindings, zero unresolved, 742,285
+triangles, max 4,912, seventeen pages and 111.56 MiB four-mip RGBA.
+All 243 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-bird-cage1-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 5a50548. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-bird-cage1-before-20261116-235443/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved bird-cage1 integration: `11e2cc5388b834df4f71fc8ba14b6c623a895b19`.

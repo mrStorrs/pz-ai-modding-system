@@ -1218,12 +1218,12 @@
         "shisan_furniture_4_55"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bird_cage1",
       "parent_findings": [
         "Parent matched source translucent gray side coverage with faint layers over separate finer darker wire, restored roof finish/molding and vertical mounted carry loop, seated perches at actual wire coordinates and fitted both source poses. Exact native2/5744, actual-export standard/alpha-aware front/rear/side and floor/tabletop/source bounds/open opaque grid rays passed."
       ],
-      "approved_commit": null
+      "approved_commit": "11e2cc5388b834df4f71fc8ba14b6c623a895b19"
     },
     {
       "slug": "luxury_fish_tank1",
@@ -1293,7 +1293,7 @@
         "shisan_furniture_4_79"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/video_shelves1",
       "parent_findings": [],
       "approved_commit": null
@@ -1349,7 +1349,7 @@
         "shisan_furniture_4_91"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/morgue_corpse_bag",
       "parent_findings": [],
       "approved_commit": null
@@ -1370,11 +1370,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve rounded tabletop ship with finite billowing sails and yard ties committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "5a505486bd1b0651c575e57aff476483e6a52aff",
-    "last_approved_asset_commit": "5a505486bd1b0651c575e57aff476483e6a52aff",
-    "visual_evidence": ".runtime/model-quality/raccoon-ship2-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-ship2-v1-build.log"
+    "status": "Approve source-matched tabletop bird cage with mounted carry loop and seated perches committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "11e2cc5388b834df4f71fc8ba14b6c623a895b19",
+    "last_approved_asset_commit": "11e2cc5388b834df4f71fc8ba14b6c623a895b19",
+    "visual_evidence": ".runtime/model-quality/raccoon-bird-cage1-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-bird-cage1-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

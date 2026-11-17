@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "5a505486bd1b0651c575e57aff476483e6a52aff",
+      "review_commit": "11e2cc5388b834df4f71fc8ba14b6c623a895b19",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11746,8 +11746,13 @@
             "shisan_furniture_4_54",
             "shisan_furniture_4_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bird-cage1-parent/first-v2",
+            ".runtime/model-quality/raccoon-bird-cage1-pack-review-v1",
+            ".runtime/model-quality/raccoon-bird-cage1-geometry-delta.json"
+          ],
+          "review_commit": "11e2cc5388b834df4f71fc8ba14b6c623a895b19"
         },
         "9096f30d74b0": {
           "label": "shisan_furniture_4 / Dilapidated / Tire Machine",
