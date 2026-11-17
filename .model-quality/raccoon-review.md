@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **107/568 families and 368/1,621 variants reviewed.**
+2026-11-16. **110/568 families and 384/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-461 families and 1,253 variants are unreviewed. In-game checks remain pending.
+458 families and 1,237 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 549,461 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 602,609 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
 These are static counts, not measured frame times. All 213 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -1334,3 +1334,42 @@ Rollback: `.runtime/model-quality/raccoon-tool-table-before-20261116-200924/`
 load-list or save changes; live remains23726e0.
 
 Approved individual Metal Tool Table integration: `9dc7be681396aa8a0cc7eb55e4229275c9dac24e`.
+
+
+Three individually approved market-display families integrated, sixteen sprites.
+Rack1 is a double-sided A-frame with six divided trays and distinct produce on
+each face. Parent broadened timber, refined rounded produce and irregular stock
+placement; absent-Facing sprites4/5 retain their opposite visible stock. Rack2
+is the bread/preserves/cheese/corn trestle: parent tilted the complete bread
+basket, matched two broad scored loaves, added tabletop planks, heavier trestles
+and knife blade. Rack3 is the bottled-drink trestle with two lower stocked crates;
+parent rounded upright bottles and corrected front/rear label colors instead of
+full blue wraps. Source-art E rotations90 preserve content positions. Tiny stock
+counts/species, label text, cloth folds and unseen structure remain inferred or
+simplified. No source properties or inventory semantics changed.
+
+Each family passed its own exact native audit and source/before/actual exported
+front/rear/side whole-assembly checks, then its builder immediately received a
+different family. Independent evidence: vegetable1-parent/final-v1 (four
+separate review-S/E/N-art/W folders), vegetable2-parent/final-v2 and
+vegetable3-parent/final-v1 under`.runtime/model-quality/`. Actual-export duplicate
+triangle and floorZ0 probes pass for all eight whole poses. All eight final
+shared-atlas whole comparisons across six subfolders in
+`.runtime/model-quality/raccoon-market-displays-pack-review-v1/` were inspected;
+4/5 were rendered separately to avoid grouping absentFacing withS0/1.
+
+Full native loading passes1,621 bindings, zero unresolved,602,609 triangles,
+max4,912 and unchanged17-page/106.25MiB four-mip budget. RuffF821/F823 passes.
+Delta receipt `raccoon-market-displays-geometry-delta.json` verifies all1,605
+other vertex/normal streams unchanged against9dc7be6, original source properties/
+hashes/catalogue/exclusions unchanged. No remaining static findings. In-game
+assembly/placement, pickup, container use, camera appearance and measured frame
+times remain pending. No runtime Lua/gameplay changes.
+
+Rollback: `.runtime/model-quality/raccoon-market-displays-before-20261116-201329/`
+(1,668 mod files plus seven configs SHA-verified at9dc7be6). No live, map,
+load-list or save changes; live remains23726e0.
+
+All213 offline regressions pass after market-display integration.
+
+Approved market-display integration: `1cf0b2e62e8de5236bc93377dc5df67ebcf38c77`.

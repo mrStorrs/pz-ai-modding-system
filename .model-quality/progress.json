@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "9dc7be681396aa8a0cc7eb55e4229275c9dac24e",
+      "review_commit": "1cf0b2e62e8de5236bc93377dc5df67ebcf38c77",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11508,8 +11508,12 @@
             "shisan_furniture_3_6",
             "shisan_furniture_3_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-market-displays-pack-review-v1",
+            ".runtime/model-quality/raccoon-market-displays-geometry-delta.json"
+          ],
+          "review_commit": "1cf0b2e62e8de5236bc93377dc5df67ebcf38c77"
         },
         "10acf1fb5cd0": {
           "label": "shisan_furniture_3 / Vegetable / Rack2",
@@ -11519,8 +11523,12 @@
             "shisan_furniture_3_8",
             "shisan_furniture_3_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-market-displays-pack-review-v1",
+            ".runtime/model-quality/raccoon-market-displays-geometry-delta.json"
+          ],
+          "review_commit": "1cf0b2e62e8de5236bc93377dc5df67ebcf38c77"
         },
         "d2818a09850e": {
           "label": "shisan_furniture_3 / Vegetable / Rack3",
@@ -11530,8 +11538,12 @@
             "shisan_furniture_3_14",
             "shisan_furniture_3_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-market-displays-pack-review-v1",
+            ".runtime/model-quality/raccoon-market-displays-geometry-delta.json"
+          ],
+          "review_commit": "1cf0b2e62e8de5236bc93377dc5df67ebcf38c77"
         },
         "d68a6b98a265": {
           "label": "shisan_furniture_3 / Vending / Machine2",

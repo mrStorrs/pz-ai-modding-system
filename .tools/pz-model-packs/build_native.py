@@ -97,6 +97,9 @@ from raccoon_hazard_case import make as raccoon_hazard_case_model
 from raccoon_hazard_case_aliases import make as raccoon_hazard_case_alias_model
 from raccoon_metal_drum import make as raccoon_metal_drum_model
 from raccoon_metal_tool_table import make as raccoon_metal_tool_table_model
+from raccoon_vegetable_rack1 import make as raccoon_vegetable_rack1_model
+from raccoon_vegetable_rack2 import make as raccoon_vegetable_rack2_model
+from raccoon_vegetable_rack3 import make as raccoon_vegetable_rack3_model
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -545,6 +548,9 @@ def build(owner, update=False, output=None):
             partial(raccoon_hazard_case_alias_model, source_art=art),
             partial(raccoon_metal_drum_model, source_art=art),
             partial(raccoon_metal_tool_table_model, source_art=art),
+            partial(raccoon_vegetable_rack1_model, source_art=art),
+            partial(raccoon_vegetable_rack2_model, source_art=art),
+            partial(raccoon_vegetable_rack3_model, source_art=art),
         ):
             authored = reference_model(
                 owner,

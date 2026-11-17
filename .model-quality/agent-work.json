@@ -711,10 +711,10 @@
         "shisan_furniture_3_7"
       ],
       "agent": "/root/frozen_display",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/vegetable_rack1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "1cf0b2e62e8de5236bc93377dc5df67ebcf38c77",
       "parent_evidence": ".runtime/model-quality/vegetable1-parent/final-v1",
       "approval_note": "Parent broadened timber, smoothed and irregularized produce; exact8 native, four separately rendered whole poses including absent-Facing pair4/5, zero duplicate/floor probes pass. Builder immediately reassigned. Species/hidden construction inferred."
     },
@@ -728,10 +728,10 @@
         "shisan_furniture_3_9"
       ],
       "agent": "/root/vending_machine",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/vegetable_rack2",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "1cf0b2e62e8de5236bc93377dc5df67ebcf38c77",
       "parent_evidence": ".runtime/model-quality/vegetable2-parent/final-v2",
       "approval_note": "Parent widened trestles, built separate planks, tilted complete bread basket, matched two broad scored loaves and added knife blade. Exact4 native and both whole actual-export views, floor/duplicate probes pass. Builder immediately reassigned. Fine stock/folds inferred."
     },
@@ -745,10 +745,10 @@
         "shisan_furniture_3_15"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/vegetable_rack3",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "1cf0b2e62e8de5236bc93377dc5df67ebcf38c77",
       "parent_evidence": ".runtime/model-quality/vegetable3-parent/final-v1",
       "approval_note": "Parent rounded upright bottles to10 sides, replaced full blue wraps with source-sided cream/blue labels and checked opaque timber crop. Exact4 native, both whole actual-export views and duplicate/floor probes pass. Builder immediately reassigned. Tiny label text/stock counts inferred."
     },
@@ -783,10 +783,12 @@
         "shisan_furniture_3_74"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/navy_seals_plaque1",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/navy-sign-parent/plaque1-final-v1",
+      "approval_note": "Parent removed internal cap where Plaque2 continues; inspected both own complete actual-export views and full5-cell joined sign. Exact6 native, ground/duplicate/no-internal-cap probes pass; builder immediately reassigned. Hidden rear/stand simplified."
     },
     {
       "slug": "navy_seals_plaque2",
@@ -798,10 +800,12 @@
         "shisan_furniture_3_76"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/navy_seals_plaque2",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/navy-sign-parent/plaque2-final-v1",
+      "approval_note": "Parent inspected rear-leg removal boundary, actual own2-cell source-before-front-rear-side views and complete5-cell join with finished Plaque1. Exact4 native, no duplicate/ground/open-join probes pass. Builder immediately reassigned. Hidden stand/rear finish inferred."
     },
     {
       "slug": "kunkun_garage_kit",
@@ -811,10 +815,12 @@
         "shisan_furniture_3_70"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/kunkun_garage_kit",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/kunkun-parent/final-v1",
+      "approval_note": "Parent shortened/widened body, refined bob shell, lowered head and matched held ball proportions/attachment. Exact2 native and both actual source-before-front-rear-side views, source projection/ground/hand attachment checks pass; builder immediately reassigned. Fine expression/rear clothing inferred."
     },
     {
       "slug": "ammo_exhibition",
@@ -869,7 +875,7 @@
         "shisan_furniture_3_123"
       ],
       "agent": "/root/vending_machine",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/gun_shop_sign1",
       "parent_findings": [],
       "approved_commit": null
@@ -888,7 +894,7 @@
         "shisan_furniture_3_127"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/gun_shop_sign2",
       "parent_findings": [],
       "approved_commit": null
@@ -900,8 +906,44 @@
         "shisan_furniture_4_20"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/tire5",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "tire6",
+      "family": "shisan_furniture_4 / Tire6",
+      "sprites": [
+        "shisan_furniture_4_21"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/tire6",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "tire7",
+      "family": "shisan_furniture_4 / Tire7",
+      "sprites": [
+        "shisan_furniture_4_22"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/tire7",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "tire8",
+      "family": "shisan_furniture_4 / Tire8",
+      "sprites": [
+        "shisan_furniture_4_23"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/tire8",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -921,11 +963,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Navy insignia individually approved; builder immediately reassigned to Tire5. Parent next reviews Navy sign joins.",
-    "asset_commit": "9dc7be681396aa8a0cc7eb55e4229275c9dac24e",
-    "last_approved_asset_commit": "9dc7be681396aa8a0cc7eb55e4229275c9dac24e",
-    "visual_evidence": ".runtime/model-quality/raccoon-timber-records-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-timber-records-v1-build.log"
+    "status": "KunKun figure individually approved; builder immediately reassigned to Tire8. Parent next reviews Ammo Exhibition.",
+    "asset_commit": "1cf0b2e62e8de5236bc93377dc5df67ebcf38c77",
+    "last_approved_asset_commit": "1cf0b2e62e8de5236bc93377dc5df67ebcf38c77",
+    "visual_evidence": ".runtime/model-quality/raccoon-market-displays-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-market-displays-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
