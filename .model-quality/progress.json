@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "822e162e4a3e7db12d87ca5cdc18607acaf2ee85",
+      "review_commit": "a13a492f0e618b25dda4edd21e616c8847465a6d",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12525,8 +12525,14 @@
             "shisan_furniture_5_0",
             "shisan_furniture_5_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/vending5-parent/third-v3",
+            ".runtime/model-quality/vending5-parent/probes.json",
+            ".runtime/model-quality/raccoon-vending5-pack-review-v1",
+            ".runtime/model-quality/raccoon-vending5-geometry-delta.json"
+          ],
+          "review_commit": "a13a492f0e618b25dda4edd21e616c8847465a6d"
         },
         "07701913a686": {
           "label": "shisan_furniture_5 / Vending / Machine6",

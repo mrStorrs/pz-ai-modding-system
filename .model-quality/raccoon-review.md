@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **157/568 families and 527/1,621 variants reviewed.**
+2026-11-17. **158/568 families and 529/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-411 families and 1,094 variants are unreviewed. In-game checks remain pending.
+410 families and 1,092 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 838,813 triangles, maximum 4,912, 17 atlas pages, 122,552,320 RGBA
+budget: 848,125 triangles, maximum 4,912, 17 atlas pages, 122,552,320 RGBA
 bytes with four mip levels (116.88 MiB).
-These are static counts, not measured frame times. All 262 offline regressions and
+These are static counts, not measured frame times. All 264 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2299,3 +2299,18 @@ Rollback `.runtime/model-quality/raccoon-knight-sculpture-before-20261117-031920
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved knight-sculpture integration: `822e162e4a3e7db12d87ca5cdc18607acaf2ee85`.
+
+
+One Coca-Cola glass-door refrigerator family/two facings passed parent review; builder immediately moved to Bookshelf4. Parent rounded the cabinet/header shoulders with finite closed outward profile extrusions, seated every product on actual shelf tops, increased stock to source proportions and represented observed layered depth with72 three-row volumes while simplifying rear stock. Removed source gasket/glare from product-label crops; original Coca-Cola header wordmark supplies correct red-can/cola branding and cans have metal end caps. Both original broad side graphics/header, four actual shelves, finite glass, mounted pull and physical lower louvers retained; no invented coin/payment machinery. Native2/9336, all actual-export front/rear/side and alpha-aware views pass independently and in shared atlas. Source bounds/anchors, floorZ0, zero duplicate triangles, glassalpha40, true recessed cavity back and closed outward rounded profiles verified. Regressions cover header closure and support/bounds of all six product types at both detail levels. Exact depth stock quantity, tiny product identities/glare and hidden hardware remain inferred; runtime glass sorting/placement/pickup and measured frame times pending.
+
+Full native loading passes 1,621 bindings, zero unresolved, 848,125
+triangles, max 4,912, 17 pages and 116.88 MiB four-mip RGBA.
+All 264 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-vending5-geometry-delta.json` verifies all 1,619 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 822e162. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-vending5-before-20261117-033929/` contains 1,670 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved vending5 integration: `a13a492f0e618b25dda4edd21e616c8847465a6d`.

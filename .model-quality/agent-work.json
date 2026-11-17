@@ -1514,10 +1514,12 @@
         "shisan_furniture_5_1"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/vending_machine5",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent rounded actual cabinet/header shoulders with closed outward profiles, seated all stock on actual shelf tops, matched fuller product proportions/observed layered depth using72 three-row volumes with cheaper rear stock, corrected label crops to exclude photographed fixtures, added genuine source Coca-Cola wordmark labels/silver can caps and source bounds/anchors. Native2/9336; zero duplicates/floor0/finite glassalpha40/recessed cavity and all actual-export/alpha front/rear/side pass."
+      ],
+      "approved_commit": "a13a492f0e618b25dda4edd21e616c8847465a6d"
     },
     {
       "slug": "vending_machine6",
@@ -1527,7 +1529,7 @@
         "shisan_furniture_5_3"
       ],
       "agent": "/root/frozen_display",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/vending_machine6",
       "parent_findings": [],
       "approved_commit": null
@@ -1632,6 +1634,19 @@
       "artifacts": ".runtime/model-quality/agent-rolling/bar_stool",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "wood_bookshelf4",
+      "family": "shisan_furniture_5 / Woodiness / Bookshelf4",
+      "sprites": [
+        "shisan_furniture_5_20",
+        "shisan_furniture_5_21"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/wood_bookshelf4",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -1649,11 +1664,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve source-fitted equestrian sculpture with licensed anatomical mesh committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "822e162e4a3e7db12d87ca5cdc18607acaf2ee85",
-    "last_approved_asset_commit": "822e162e4a3e7db12d87ca5cdc18607acaf2ee85",
-    "visual_evidence": ".runtime/model-quality/raccoon-knight-sculpture-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-knight-sculpture-v1-build.log"
+    "status": "Approve Coca-Cola refrigerator with supported dense stock and rounded shoulders committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "a13a492f0e618b25dda4edd21e616c8847465a6d",
+    "last_approved_asset_commit": "a13a492f0e618b25dda4edd21e616c8847465a6d",
+    "visual_evidence": ".runtime/model-quality/raccoon-vending5-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-vending5-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
