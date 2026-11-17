@@ -2048,12 +2048,12 @@
         "shisan_bar_103"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Approved / awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_table2",
       "parent_findings": [
         "Parent retained independently observed printed top layouts and source-derived slab bounds, reduced oversampled top textures to128x80 and required complete original facings. Native4/632, all actual views, positive closed volume each facing, floor0/no dup/clear under-table ray/cache/source integrity passed."
       ],
-      "approved_commit": null
+      "approved_commit": "6e5cb1cc8eb461d2a3c4a968b36bb0e9d6dc5140"
     },
     {
       "slug": "bar_speaker_cabinet",
@@ -2114,11 +2114,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve oval teal coffee table with source finish and seated printed contents committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "5b6df80a0c651f05ed498b3e33ca1599f9ac85e1",
-    "last_approved_asset_commit": "5b6df80a0c651f05ed498b3e33ca1599f9ac85e1",
-    "visual_evidence": ".runtime/model-quality/raccoon-bar-table1-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-bar-table1-v1-build.log"
+    "status": "Approve distressed printed table with open twin-pedestal base committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "6e5cb1cc8eb461d2a3c4a968b36bb0e9d6dc5140",
+    "last_approved_asset_commit": "6e5cb1cc8eb461d2a3c4a968b36bb0e9d6dc5140",
+    "visual_evidence": ".runtime/model-quality/raccoon-bar-table2-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-bar-table2-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

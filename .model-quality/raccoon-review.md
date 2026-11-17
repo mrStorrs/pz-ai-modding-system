@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **184/568 families and 603/1,621 variants reviewed.**
+2026-11-17. **185/568 families and 607/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-384 families and 1,018 variants are not yet completed. In-game checks remain pending.
+383 families and 1,014 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 954,813 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 955,301 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
 These are static counts, not measured frame times. All 294 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2705,3 +2705,17 @@ Rollback `.runtime/model-quality/raccoon-bar-table1-before-20261117-075351/` con
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved bar-table1 integration: `5b6df80a0c651f05ed498b3e33ca1599f9ac85e1`.
+
+
+One BarTable2 family/four sprites passed independent parent review; builder immediately moved to KFC Table1. Actual thin rounded rectangular low table has two slim square posts and transverse flat ground plates. Both original distressed white/black and red handprint-like top layouts retained independently, with source-derived slab bounds/anchors and dark edge finish. Parent reduced oversampled top fields to128x80 and required both complete original facings. Exact native4/632 and all actual-export whole front/rear/side views pass. Both reassembled exports are closed outward positive volumes0.06850323, with floorZ0/zero duplicates, clear horizontal under-table ray and cold/warm/source integrity. Full native1617/955301 and294 regressions pass;1613 outside-target vertex/normal streams/source metadata unchanged. Four excluded variants unchanged. Height/metal scuffs/precise pedestal positions inferred from sprites; runtime placement/pickup/surface behavior and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 955,301
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 294 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-bar-table2-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against 5b6df80. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-bar-table2-before-20261117-075822/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved bar-table2 integration: `6e5cb1cc8eb461d2a3c4a968b36bb0e9d6dc5140`.
