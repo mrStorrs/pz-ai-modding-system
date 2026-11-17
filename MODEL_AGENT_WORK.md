@@ -141,11 +141,12 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe3 | shisan_bar / Bar / Table1 | 4 | Approved / committed | [bar_table1](.runtime/model-quality/agent-rolling/bar_table1/REPORT.md) | 5b6df80a0c651f05ed498b3e33ca1599f9ac85e1 |
 | /root/wardrobe1 | shisan_bar / Bar / Table2 | 4 | Approved / committed | [bar_table2](.runtime/model-quality/agent-rolling/bar_table2/REPORT.md) | 6e5cb1cc8eb461d2a3c4a968b36bb0e9d6dc5140 |
 | /root/metal_ladder | shisan_bar / Speaker / Cabinet | 2 | Draft ready / parent review | [bar_speaker_cabinet](.runtime/model-quality/agent-rolling/bar_speaker_cabinet/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_kfc / KFC / Chair | 4 | Approved / parent finishing complete; integration pending | [kfc_chair](.runtime/model-quality/agent-rolling/kfc_chair/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_kfc / KFC / Chair | 4 | Approved / committed | [kfc_chair](.runtime/model-quality/agent-rolling/kfc_chair/REPORT.md) | f0cf4a8cce38a7412aa26299a68b88646572a9cc |
 | /root/wardrobe1 | shisan_kfc / KFC / Table1 | 4 | Draft ready / parent review | [kfc_table1](.runtime/model-quality/agent-rolling/kfc_table1/REPORT.md) | Pending |
-| /root/frozen_display | shisan_kfc / KFC / Table2 | 2 | Draft ready / parent review | [kfc_table2](.runtime/model-quality/agent-rolling/kfc_table2/REPORT.md) | Pending |
+| /root/frozen_display | shisan_kfc / KFC / Table2 | 2 | Approved / parent finishing complete; integration pending | [kfc_table2](.runtime/model-quality/agent-rolling/kfc_table2/REPORT.md) | Pending |
 | /root/luxury_bed | shisan_livingroom / Luxury / TV Cabinet | 6 | Building initial draft | [luxury_tv_cabinet](.runtime/model-quality/agent-rolling/luxury_tv_cabinet/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_livingroom / Luxury / Desk Lamp Holder | 2 | Building / initial draft | [luxury_desk_lamp_holder](.runtime/model-quality/agent-rolling/luxury_desk_lamp_holder/REPORT.md) | Pending |
+| /root/frozen_display | shisan_livingroom / Luxury / Table Lamp1 | 2 | Building / initial draft | [luxury_table_lamp1](.runtime/model-quality/agent-rolling/luxury_table_lamp1/REPORT.md) | Pending |
 
 ## Pending parent findings
 

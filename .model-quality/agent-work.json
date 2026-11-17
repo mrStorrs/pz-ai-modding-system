@@ -2082,12 +2082,12 @@
         "shisan_kfc_31"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Approved / parent finishing complete; integration pending",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_chair",
       "parent_findings": [
         "Parent reshaped shell, replaced point-contact cushion with supported closed flat underside, restored source-resolution cream/orange finishes and checked all four actual facings/native/probes."
       ],
-      "approved_commit": null
+      "approved_commit": "f0cf4a8cce38a7412aa26299a68b88646572a9cc"
     },
     {
       "slug": "kfc_table1",
@@ -2112,9 +2112,11 @@
         "shisan_kfc_23"
       ],
       "agent": "/root/frozen_display",
-      "status": "Draft ready / parent review",
+      "status": "Approved / parent finishing complete; integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_table2",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent reviewed actual whole and split source; strict original finish opacity and resolution, closed component volumes, exclusive zero-area-loss partition, open under-table path and no duplicates pass."
+      ],
       "approved_commit": null
     },
     {
@@ -2146,6 +2148,19 @@
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_desk_lamp_holder",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "luxury_table_lamp1",
+      "family": "shisan_livingroom / Luxury / Table Lamp1",
+      "sprites": [
+        "shisan_livingroom_14",
+        "shisan_livingroom_15"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Building / initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/luxury_table_lamp1",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -2163,11 +2178,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve twin seated arcade with shaped monitor pods and supported steering controls committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "21fd39a2dfe7e7a8cd794c6e9987bbbd61a10001",
-    "last_approved_asset_commit": "21fd39a2dfe7e7a8cd794c6e9987bbbd61a10001",
-    "visual_evidence": ".runtime/model-quality/raccoon-arcade-machine1-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-arcade-machine1-v1-build.log"
+    "status": "Approve molded KFC chair with supported cushion and source-matched shell committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "f0cf4a8cce38a7412aa26299a68b88646572a9cc",
+    "last_approved_asset_commit": "f0cf4a8cce38a7412aa26299a68b88646572a9cc",
+    "visual_evidence": ".runtime/model-quality/raccoon-kfc-chair-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-kfc-chair-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

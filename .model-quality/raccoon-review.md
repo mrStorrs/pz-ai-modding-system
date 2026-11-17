@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **187/568 families and 619/1,621 variants reviewed.**
+2026-11-17. **188/568 families and 623/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-381 families and 1,002 variants are not yet completed. In-game checks remain pending.
+380 families and 998 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 965,229 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 971,053 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
-These are static counts, not measured frame times. All 296 offline regressions and
+These are static counts, not measured frame times. All 297 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2747,3 +2747,17 @@ Rollback `.runtime/model-quality/raccoon-arcade-machine1-before-20261117-083804/
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved arcade-machine1 integration: `21fd39a2dfe7e7a8cd794c6e9987bbbd61a10001`.
+
+
+One KFC Chair family/four original facings passed parent finishing; builder immediately moved to Luxury Desk Lamp Holder. Real cream molded wraparound shell, orange upholstered cushion, seat pan, swivel post and four-spoke caster base. Parent reshaped source back/arm height, recovered cream edge and original inner/outer/orange finishes at source resolution, replaced point-contact rounded cushion underside with closed flat supported base at panZ0.393 and translated facing anchors without distorting round components. Exact native4/5840 and all four actual exported front/rear/side rows pass. Positive closed shell0.0030745/cushion0.0067797, ray-confirmed supported underside, floor0/no duplicates and cold/warm/source integrity pass. New regression protects closed flat cushion underside. Full native1617/971053 and297 regressions pass;1613 outside-target vertex/normal streams/source metadata and four exclusions unchanged. Hidden pan/caster hardware and fine upholstery wear inferred. Runtime seating, pickup/placement and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 971,053
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 297 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-kfc-chair-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against 21fd39a. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-kfc-chair-before-20261117-085128/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved kfc-chair integration: `f0cf4a8cce38a7412aa26299a68b88646572a9cc`.

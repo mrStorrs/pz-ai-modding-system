@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "21fd39a2dfe7e7a8cd794c6e9987bbbd61a10001",
+      "review_commit": "f0cf4a8cce38a7412aa26299a68b88646572a9cc",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12778,8 +12778,14 @@
             "shisan_kfc_30",
             "shisan_kfc_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kfc-chair-parent/first-v1",
+            ".runtime/model-quality/kfc-chair-parent/probes.json",
+            ".runtime/model-quality/raccoon-kfc-chair-pack-review-v1",
+            ".runtime/model-quality/raccoon-kfc-chair-geometry-delta.json"
+          ],
+          "review_commit": "f0cf4a8cce38a7412aa26299a68b88646572a9cc"
         },
         "048b230aeaf1": {
           "label": "shisan_kfc / KFC / Sign1",

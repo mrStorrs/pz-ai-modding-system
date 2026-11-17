@@ -163,7 +163,9 @@ from raccoon_black_hi_hat import make as raccoon_black_hi_hat_model
 from raccoon_black_ride_cymbal import make as raccoon_black_ride_cymbal_model
 from raccoon_black_kick_drum import make as raccoon_black_kick_drum_model
 from raccoon_black_snare_drum import make as raccoon_black_snare_drum_model
-from raccoon_industrial_concrete_casing import make as raccoon_industrial_concrete_casing_model
+from raccoon_industrial_concrete_casing import (
+    make as raccoon_industrial_concrete_casing_model,
+)
 from raccoon_arcade_machine5 import make as raccoon_arcade_machine5_model
 from raccoon_industrial_plank import make as raccoon_industrial_plank_model
 from raccoon_industrial_cement import make as raccoon_industrial_cement_model
@@ -176,6 +178,7 @@ from raccoon_bar_table1 import make as raccoon_bar_table1_model
 from raccoon_bar_table2 import make as raccoon_bar_table2_model
 from raccoon_wooden_tool_table import make as raccoon_wooden_tool_table_model
 from raccoon_arcade_machine1 import make as raccoon_arcade_machine1_model
+from raccoon_kfc_chair import make as raccoon_kfc_chair_model
 from raccoon_knight_sculpture import (
     make as raccoon_knight_sculpture_model,
     ATTRIBUTION_FILES as raccoon_knight_attributions,
@@ -707,6 +710,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_bar_table2_model, source_art=art),
             partial(raccoon_wooden_tool_table_model, source_art=art),
             partial(raccoon_arcade_machine1_model, source_art=art),
+            partial(raccoon_kfc_chair_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(
