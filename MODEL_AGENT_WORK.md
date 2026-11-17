@@ -100,11 +100,12 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe4 | shisan_furniture_4 / Bin / StreetBin3 | 2 | Approved / committed | [street_bin3](.runtime/model-quality/agent-rolling/street_bin3/REPORT.md) | 9c8fa1ee2ab4f8c60c36b3e7fc8d48e55cb405a1 |
 | /root/wardrobe5 | shisan_furniture_4 / Bin / StreetBin4 | 2 | Approved / committed | [street_bin4](.runtime/model-quality/agent-rolling/street_bin4/REPORT.md) | 9d500470922af789dcc443379a145f0427909263 |
 | /root/frozen_display | shisan_furniture_4 / Bin / StreetBin5 | 2 | Approved / committed | [street_bin5](.runtime/model-quality/agent-rolling/street_bin5/REPORT.md) | a330e76be28099ee87ce37f3ba5984e6e3448aa1 |
-| /root/indoor_bin | shisan_furniture_4 / Fishing Guy / Chair | 4 | Draft ready / awaiting parent review | [fishing_chair](.runtime/model-quality/agent-rolling/fishing_chair/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_4 / Fishing Guy / Chair | 4 | Approved / committed | [fishing_chair](.runtime/model-quality/agent-rolling/fishing_chair/REPORT.md) | c160c736304d9dec6a2924c84e5361601232a7ab |
 | /root/wardrobe3 | shisan_furniture_4 / Fishing Guy / Fishing Rod | 8 | Draft ready / awaiting parent review | [fishing_rod](.runtime/model-quality/agent-rolling/fishing_rod/REPORT.md) | Pending |
 | /root/wardrobe5 | shisan_furniture_4 / Fishing Guy / Shelf | 4 | Draft ready / awaiting parent review | [fishing_shelf](.runtime/model-quality/agent-rolling/fishing_shelf/REPORT.md) | Pending |
-| /root/frozen_display | shisan_furniture_4 / Humanoid / Target | 2 | Building initial draft | [humanoid_target](.runtime/model-quality/agent-rolling/humanoid_target/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_4 / Humanoid / Target | 2 | Draft ready / awaiting parent review | [humanoid_target](.runtime/model-quality/agent-rolling/humanoid_target/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_furniture_4 / Sculpture / Knight | 6 | Building initial draft | [knight_sculpture](.runtime/model-quality/agent-rolling/knight_sculpture/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_5 / Vending / Machine5 | 2 | Building initial draft | [vending_machine5](.runtime/model-quality/agent-rolling/vending_machine5/REPORT.md) | Pending |
 
 ## Pending parent findings
 

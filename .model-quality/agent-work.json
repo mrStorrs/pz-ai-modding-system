@@ -1419,10 +1419,12 @@
         "shisan_furniture_4_101"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/fishing_chair",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent built curved closed quilt cushions and a rounded rectangular seat, separated coplanar bolsters/upper upholstery, rectified the original head motif and rear fabric, sampled tan arm finish and corrected frame tones. Removed duplicate pouch rim faces, seated bottles on actual pocket floors, moved pivots/brace/arm support onto real tubes, fitted each facing using its own original art rather than the shared finish sample. Exact native4/8528 and all four actual-export front/rear/side passed; source bounds, floorZ0, zero duplicates, open underseat, seated bottles and closed directed outward quilt volume verified."
+      ],
+      "approved_commit": "c160c736304d9dec6a2924c84e5361601232a7ab"
     },
     {
       "slug": "fishing_rod",
@@ -1466,7 +1468,7 @@
         "shisan_furniture_4_121"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building initial draft",
+      "status": "Draft ready / awaiting parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/humanoid_target",
       "parent_findings": [],
       "approved_commit": null
@@ -1487,6 +1489,19 @@
       "artifacts": ".runtime/model-quality/agent-rolling/knight_sculpture",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "vending_machine5",
+      "family": "shisan_furniture_5 / Vending / Machine5",
+      "sprites": [
+        "shisan_furniture_5_0",
+        "shisan_furniture_5_1"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/vending_machine5",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -1504,11 +1519,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve rusted dumpster with continuous winding and opaque source finishes committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "9c8fa1ee2ab4f8c60c36b3e7fc8d48e55cb405a1",
-    "last_approved_asset_commit": "9c8fa1ee2ab4f8c60c36b3e7fc8d48e55cb405a1",
-    "visual_evidence": ".runtime/model-quality/raccoon-street-bin3-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-street-bin3-v1-build.log"
+    "status": "Approve padded fishing recliner with attached frame and seated pocket contents committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "c160c736304d9dec6a2924c84e5361601232a7ab",
+    "last_approved_asset_commit": "c160c736304d9dec6a2924c84e5361601232a7ab",
+    "visual_evidence": ".runtime/model-quality/raccoon-fishing-chair-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-fishing-chair-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

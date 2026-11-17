@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "9c8fa1ee2ab4f8c60c36b3e7fc8d48e55cb405a1",
+      "review_commit": "c160c736304d9dec6a2924c84e5361601232a7ab",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11837,8 +11837,14 @@
             "shisan_furniture_4_98",
             "shisan_furniture_4_99"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/fishing-chair-parent/final-v6",
+            ".runtime/model-quality/fishing-chair-parent/probes.json",
+            ".runtime/model-quality/raccoon-fishing-chair-pack-review-v1",
+            ".runtime/model-quality/raccoon-fishing-chair-geometry-delta.json"
+          ],
+          "review_commit": "c160c736304d9dec6a2924c84e5361601232a7ab"
         },
         "6932316c9cc5": {
           "label": "shisan_furniture_4 / Fishing Guy / Fishing Rod",

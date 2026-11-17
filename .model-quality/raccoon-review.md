@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **148/568 families and 491/1,621 variants reviewed.**
+2026-11-17. **149/568 families and 495/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-420 families and 1,130 variants are unreviewed. In-game checks remain pending.
+419 families and 1,126 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 776,581 triangles, maximum 4,912, seventeen atlas pages, 122,552,320 RGBA
+budget: 784,725 triangles, maximum 4,912, seventeen atlas pages, 122,552,320 RGBA
 bytes with four mip levels (116.88 MiB).
-These are static counts, not measured frame times. All 250 offline regressions and
+These are static counts, not measured frame times. All 252 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2164,3 +2164,18 @@ Rollback `.runtime/model-quality/raccoon-street-bin3-before-20261117-010655/` co
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved street-bin3 integration: `9c8fa1ee2ab4f8c60c36b3e7fc8d48e55cb405a1`.
+
+
+One Fishing Guy Chair family/four facings passed parent review and its builder immediately moved to Vending Machine5. Parent built genuinely curved closed quilt cushions and a rounded rectangular seat, separated coplanar bolsters/upper upholstery, rectified the original head motif and rear fabric, sampled actual tan arm finish and corrected metal tones. Duplicate pouch rim faces were removed. Bottles now rest on pocket floors; pivots, front brace and rear arm supports connect to actual tubes. Original unoccupied chair, two pockets/bottles, open X frame and grounded rear U runner remain. Per-facing source image/trim was kept separate from shared finish artwork after the all-facing bounds probe exposed argument shadowing. Exact native4/8528 and all four actual-export front/rear/side passed independently and after shared integration. Zero duplicates, floorZ0, exact source bounds, open underseat, bottle base/pocket floorZ.395 and closed directed outward quilt volume0.00099047 verified. Two regressions protect cushion shells and nonduplicated solid-bottom pockets. Fine upholstery/head-logo detail and hidden construction remain approximate; original bed/badBed/IsLow properties remain unchanged.
+
+Full native loading passes 1,621 bindings, zero unresolved, 784,725
+triangles, max 4,912, seventeen pages and 116.88 MiB four-mip RGBA.
+All 252 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-fishing-chair-geometry-delta.json` verifies all 1,617 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against 9c8fa1e. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-fishing-chair-before-20261117-011826/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved fishing-chair integration: `c160c736304d9dec6a2924c84e5361601232a7ab`.
