@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **106/568 families and 364/1,621 variants reviewed.**
+2026-11-16. **107/568 families and 368/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-462 families and 1,257 variants are unreviewed. In-game checks remain pending.
+461 families and 1,253 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 542,261 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 549,461 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
-These are static counts, not measured frame times. All 210 offline regressions and
+These are static counts, not measured frame times. All 213 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1304,3 +1304,33 @@ Rollback: `.runtime/model-quality/raccoon-metal-drum-before-20261116-200558/`
 load-list or save changes; live remains23726e0.
 
 Approved individual Metal Drum integration: `75572cb60b43d90ce0710acf80ff13ea5b338615`.
+
+
+Individual Metal Tool table1 checkpoint: one family/four sprites approved.
+Parent reconstructed the open knee bay between separate cabinets, heavier source
+proportions, worn canopy and green paint, open brown case, hammer and attached
+shelf/hanging tools. Drill press has a real column, foot, table/throat, connected
+head and outward beveled motor casing, spindle and three-spoke feed lever.
+Round cross-sections remain in object space. E geometry was corrected to put
+the press in source42; source controls/details and unseen rear remain simplified
+or inferred.
+
+Exact-four native and both whole source/before/exported front/rear/side views,
+no-duplicate/ground, open-knee and outward motor-shell probes passed at
+`.runtime/model-quality/tooltable-parent/final-v3/`; builder immediately reassigned.
+Both final shared-atlas comparisons in
+`.runtime/model-quality/raccoon-tool-table-pack-review-v1/00.png` were inspected.
+Native loading passes1,621 bindings, zero unresolved,549,461 triangles,max4,912,
+17 atlas pages/106.25MiB four-mip budget. All213 regression tests and RuffF821/F823
+pass, including new clear-knee, source-oriented drill-cell and outward casing
+regressions. Delta receipt `raccoon-tool-table-geometry-delta.json` verifies
+all1,617 other vertex/normal streams unchanged against75572cb, original source
+properties/hashes/catalogue/exclusions unchanged. No remaining static findings.
+In-game assembly, pickup, workbench/container use, camera appearance and measured
+frame times remain pending. No runtime Lua/gameplay changes.
+
+Rollback: `.runtime/model-quality/raccoon-tool-table-before-20261116-200924/`
+(1,668 mod files plus seven configs SHA-verified at75572cb). No live, map,
+load-list or save changes; live remains23726e0.
+
+Approved individual Metal Tool Table integration: `9dc7be681396aa8a0cc7eb55e4229275c9dac24e`.

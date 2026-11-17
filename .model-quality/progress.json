@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "75572cb60b43d90ce0710acf80ff13ea5b338615",
+      "review_commit": "9dc7be681396aa8a0cc7eb55e4229275c9dac24e",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11421,8 +11421,13 @@
             "shisan_furniture_3_42",
             "shisan_furniture_3_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/tooltable-parent/final-v3",
+            ".runtime/model-quality/raccoon-tool-table-pack-review-v1",
+            ".runtime/model-quality/raccoon-tool-table-geometry-delta.json"
+          ],
+          "review_commit": "9dc7be681396aa8a0cc7eb55e4229275c9dac24e"
         },
         "91ad3b911155": {
           "label": "shisan_furniture_3 / Navy Seals / Plane",

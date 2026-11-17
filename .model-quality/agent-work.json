@@ -690,10 +690,10 @@
         "shisan_furniture_3_43"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/metal_tool_table",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9dc7be681396aa8a0cc7eb55e4229275c9dac24e",
       "parent_evidence": ".runtime/model-quality/tooltable-parent/final-v3",
       "approval_note": "Parent rebuilt open knee bay, source canopy/paint, open tool case/hammer, attached tools/hardware and refined drill casing/column/head. Correct E rotation puts drill in42. Exact4 native, both whole visual/duplicate/ground, knee-ray and outward motor-cover probes pass; builder immediately reassigned."
     },
@@ -764,10 +764,12 @@
         "shisan_furniture_3_63"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/navy_seals_plane",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/navy-insignia-parent/final-v1",
+      "approval_note": "Parent required complete source art and deterministic ordering; six exact native exports and both whole source-before-front-rear-side comparisons pass, finite12mm silhouette depth and no duplicate join surfaces. Builder immediately reassigned. Plain unseen gold rear inferred."
     },
     {
       "slug": "navy_seals_plaque1",
@@ -848,7 +850,7 @@
         "shisan_furniture_4_31"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/fish_tank5",
       "parent_findings": [],
       "approved_commit": null
@@ -890,6 +892,18 @@
       "artifacts": ".runtime/model-quality/agent-rolling/gun_shop_sign2",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "tire5",
+      "family": "shisan_furniture_4 / Tire5",
+      "sprites": [
+        "shisan_furniture_4_20"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/tire5",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -907,9 +921,9 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Vegetable Rack3 individually approved; builder immediately reassigned to GunShopSign2. Parent next reviews Navy insignia.",
-    "asset_commit": "75572cb60b43d90ce0710acf80ff13ea5b338615",
-    "last_approved_asset_commit": "75572cb60b43d90ce0710acf80ff13ea5b338615",
+    "status": "Navy insignia individually approved; builder immediately reassigned to Tire5. Parent next reviews Navy sign joins.",
+    "asset_commit": "9dc7be681396aa8a0cc7eb55e4229275c9dac24e",
+    "last_approved_asset_commit": "9dc7be681396aa8a0cc7eb55e4229275c9dac24e",
     "visual_evidence": ".runtime/model-quality/raccoon-timber-records-review-v1",
     "native_log": ".runtime/model-quality/raccoon-timber-records-v1-build.log"
   },
