@@ -3353,12 +3353,12 @@
         "shisan_bar_45"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_s2",
       "parent_findings": [
         "Parent fresh native2/1938 and exact tested OBJ/MTL/PNG/current generator verified. Actual whole/both sections original-before/front/rear/side and alpha-aware/fixed source views inspected.41 positive closed whole components/no duplicates/floor0 and13 paired shared-cut edges/section, partition area error4.09e-14. Actual raised frame-body .02005 embedding/post-base-seat/tread bracket/bottle-coaster/tap tray-mast-head-lever-grip contacts, beam .013 recess and both real glass mouths/source/cache/localUV pass. Original posters/papers/wear retained and source occluder ghosts removed. Original isolated slab masks overlap; exclusive X.5 partition deliberately preserves whole without doubled surfaces. No final correction needed."
       ],
-      "approved_commit": null,
+      "approved_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff",
       "refinement_owner": "/root/wardrobe3",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3419,10 +3419,12 @@
         "shisan_bar_23"
       ],
       "agent": "/root/vending_machine",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/bar_middle_counter_n4",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent fresh native1/1320 and exact tested OBJ/MTL/PNG/currentgenerator verified. Actual source-before/front/rear/side/fixed source inspected.53 closed positive outward parts/no duplicates/source/cache/localUV/unit normals/opaque/metadata pass. Actual slab-cheeks/plinth-core floor0/tread-body/20ribs/8hatch fixtures/bottle and both cup-base-shell-fill joints, open bay and actual recessed cup floors/fill .015 belowrim pass. Original sticker/green bottle/two dark vessels/pale bases/worn edge retained, hidden rear plain purple inferred. Source bounds differ one lower pixel, IoU .96285. No final correction needed."
+      ],
+      "approved_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff",
       "refinement_owner": "/root/vending_machine",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3516,12 +3518,12 @@
         "shisan_bar_111"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/casino_logo",
       "parent_findings": [
         "Parent fresh native4/10956, exact tested OBJ/MTL/PNG/current generator verified. Actual both whole and all4 sections original-before/front/rear/side/fixed source inspected. Each assembled crest1 closed positive component/eight real holes/Euler-14/no duplicate/unpaired/multiple edges. Actual reverse support planeY/X-.5 with3.3029/3.3035 area, relief .040..110, source-column ownership exclusive/no caps/shared normals/source/cache/localUV/opaque same-component finish seeds pass. OwnS/E original crown/shield/CASINO/scroll artwork retained, whole IoU .9847/.9852; hidden wall mounting/rear depth inferred without changing metadata. No final correction needed."
       ],
-      "approved_commit": null,
+      "approved_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff",
       "refinement_owner": "/root/wardrobe5",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3546,12 +3548,12 @@
         "shisan_kfc_42"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_product_display3",
       "parent_findings": [
         "Parent fresh native1/44 and identical currentgenerator/OBJ/atlasRGBA verified; MTL only atlas filename/defaultd1 differ. Actual own42 source-before/front/rear/side/fixed-source evidence inspected.2 closed positive annular frame/inset board components, rabbet overlap, actual rear wallX-.5/front-.45/renderer support/height<storey/source/cache/localUV/opaque pass. Own yellow bucket-meal print retained; 99.9407% silhouette IoU. Measured physical preview light compensation reduces RGBMAE33.23->10.23;8-bit highlight clipping28.63% remains documented, no invented emission or normals. No final correction needed."
       ],
-      "approved_commit": null,
+      "approved_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff",
       "refinement_owner": "/root/luxury_bed",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3562,12 +3564,12 @@
         "shisan_kfc_43"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_product_display4",
       "parent_findings": [
         "Parent fresh native1/44 and exact tested OBJ/MTL/PNG/currentgenerator verified. Actual own-source original-before/front/rear/side/fixed-source evidence inspected.2 closed positive frame/board components/no duplicates/localUV/source/cache/opaque pass. Actual four rail rays show rear wallX-.5/front-.45 and four board rabbet overlaps; renderer center+.5/localwall-.5 matches parent current installed bytecode evidence. Own43 art differs from41 and retained; half-source-pixel vertical correction yields .999704 IoU with one extra cornerpixel, no missing source. No final correction needed."
       ],
-      "approved_commit": null,
+      "approved_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff",
       "refinement_owner": "/root/wardrobe4",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3578,12 +3580,12 @@
         "shisan_kfc_44"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_product_display5",
       "parent_findings": [
         "Parent fresh native1/44, exact tested OBJ/MTL/PNG/currentgenerator verified. Actual own44 source-before/front/rear/side/fixed source inspected.2 closed positive annular frame/inset board parts/no duplicates/source/cache/localUV/unit normals/opaque pass. Actual rear wallX-.5 area .0562795, roomside-only and four 2mm rabbet overlaps through .046boarddepth pass against current renderer proof. Original yellow/blue food-menu content retained, silhouette3373pixels/bounds exact/IoU1.0. Measured preview exposure compensation RGBMAE33.80->3.45, real +X normals and documented clipped highlights. No final correction needed."
       ],
-      "approved_commit": null,
+      "approved_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff",
       "refinement_owner": "/root/indoor_bin",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3594,10 +3596,12 @@
         "shisan_kfc_45"
       ],
       "agent": "/root/frozen_display",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_product_display6",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent fresh finish-v2 and independent repeat native1/56, exact repeat exports and actual allviews inspected. Parent personally corrected printed field exposure only, measured actual standard-lit source-interior RGBMAE46.8028->20.641 over2478 pixels at gain1/.755;61.61% source channels exceed standard-lit8bit range and clipping is documented. Exact native OBJ geometry/UV/normals unchanged vsfirst-v1;3 closed positive parts/actual four wallX-.5 rays/print-carrier-frame joints/.004recess/source/cache/localUV/opaque/metadata/exactrepeat export pass. Original45 menu retained; no fake normals/emission/runtime lighting. No final fix returned to builder."
+      ],
+      "approved_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff",
       "refinement_owner": "/root/frozen_display",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3608,12 +3612,12 @@
         "shisan_kfc_46"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Parent finishing / unapproved final frame alignment",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kfc_product_display7",
       "parent_findings": [
-        "Parent fresh native1/36, exact tested exports and actual source-before/front/rear/side/fixed evidence inspected. Closed positive solid/wallX-.5/recess .003/source/cache/localUV pass. Parent retains exclusive bounded frame edge alignment against source antialias contour before approval; no completion credit."
+        "Parent fresh finish-v2 native1/36 and actual allviews/new fixed source inspected. Parent personally fitted finite frame Y1 .44140625, TOP185.75/K, BOTTOM138/K, retaining actual rear wallX-.5/3mm print recess and geometry-derived own46 artwork rectification. Independent same-raster alpha128 IoU .9568866->.99911085 (3372 source/3373 actual pixels). Final1 positive closed solid/no duplicates/source/cache/localUV/area-volume conservation/actual wall-border-recess-outside rays pass. Source antialias and clipped bright print highlights remain raster/material limits. No final fix returned to builder."
       ],
-      "approved_commit": null,
+      "approved_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff",
       "refinement_owner": "/root/wardrobe1",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3715,6 +3719,55 @@
       "approved_commit": null,
       "refinement_owner": "/root/indoor_bin",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "metal_stove1",
+      "family": "Metal / Stove1",
+      "sprites": [
+        "shisan_bar_60",
+        "shisan_bar_61"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Parent finishing / approved awaiting integration",
+      "artifacts": ".runtime/model-quality/agent-rolling/metal_stove1",
+      "parent_findings": [
+        "Parent fresh native2/1032, exact tested OBJ/MTL/PNG/currentgenerator verified. Actual both source-before/front/rear/side/fixed source inspected.35 closed positive parts/facing/no duplicates/source/cache/reverse/localUV/normal/metadata pass; actual48 positive-interior joints/facing connect every component to floor, vent clear to recessed back and empty griddle probes pass. Source-specific shared rigid S/E cooker, eighteen real vent slats/three controls/empty cooking deck/three tapered splash rims, observed opposite-side grime retained. Source IoU .9815/.9879; hidden rear plain metal inferred. No final correction needed."
+      ],
+      "approved_commit": null,
+      "refinement_owner": "/root/vending_machine",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "metal_kitchen_rack",
+      "family": "Metal / kitchenRack",
+      "sprites": [
+        "shisan_bar_52",
+        "shisan_bar_53",
+        "shisan_bar_54",
+        "shisan_bar_55"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/metal_kitchen_rack",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/frozen_display",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "pinball_machine",
+      "family": "Pinball / Machine",
+      "sprites": [
+        "shisan_bar_86",
+        "shisan_bar_87"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/pinball_machine",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/vending_machine",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     }
   ],
   "parent_queue": [
@@ -3767,16 +3820,23 @@
     },
     {
       "family": "kfc_product_display7",
-      "status": "Parent finishing / not approved: bounded source-frame edge fit",
-      "artifacts": ".runtime/model-quality/kfc-product-display7-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/kfc-product-display7-parent",
+      "approved_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff"
+    },
+    {
+      "family": "kfc_product_display6",
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/kfc-product-display6-parent",
+      "approved_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve four distinct source-shaped bar end counters committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "c49871831f42cf3ca46f3fcd89a06232102601f6",
-    "last_approved_asset_commit": "c49871831f42cf3ca46f3fcd89a06232102601f6",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-four-counter-end-profiles-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-four-counter-end-profiles-v1-build.log"
+    "status": "Refine casino crest original menus and remaining service bars committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff",
+    "last_approved_asset_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

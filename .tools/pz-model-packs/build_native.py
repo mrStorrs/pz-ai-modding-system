@@ -267,6 +267,14 @@ from raccoon_bar_middle_counter_wn import make as raccoon_bar_middle_counter_wn_
 from raccoon_bar_middle_counter_ws import make as raccoon_bar_middle_counter_ws_model
 from raccoon_bar_middle_counter_en import make as raccoon_bar_middle_counter_en_model
 from raccoon_bar_middle_counter_es import make as raccoon_bar_middle_counter_es_model
+from raccoon_bar_middle_counter_s2 import make as raccoon_bar_middle_counter_s2_model
+from raccoon_casino_logo import make as raccoon_casino_logo_model
+from raccoon_bar_middle_counter_n4 import make as raccoon_bar_middle_counter_n4_model
+from raccoon_kfc_product_display3 import make as raccoon_kfc_product_display3_model
+from raccoon_kfc_product_display4 import make as raccoon_kfc_product_display4_model
+from raccoon_kfc_product_display5 import make as raccoon_kfc_product_display5_model
+from raccoon_kfc_product_display6 import make as raccoon_kfc_product_display6_model
+from raccoon_kfc_product_display7 import make as raccoon_kfc_product_display7_model
 from furniture_scope import reason as scope_reason
 from display_props import make as display_model
 from clutter_hulls import make as clutter_model
@@ -873,6 +881,14 @@ def build(owner, update=False, output=None):
             partial(raccoon_bar_middle_counter_ws_model, source_art=art),
             partial(raccoon_bar_middle_counter_en_model, source_art=art),
             partial(raccoon_bar_middle_counter_es_model, source_art=art),
+            partial(raccoon_bar_middle_counter_s2_model, source_art=art),
+            partial(raccoon_casino_logo_model, source_art=art),
+            partial(raccoon_bar_middle_counter_n4_model, source_art=art),
+            partial(raccoon_kfc_product_display3_model, source_art=art),
+            partial(raccoon_kfc_product_display4_model, source_art=art),
+            partial(raccoon_kfc_product_display5_model, source_art=art),
+            partial(raccoon_kfc_product_display6_model, source_art=art),
+            partial(raccoon_kfc_product_display7_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(

@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "c49871831f42cf3ca46f3fcd89a06232102601f6",
+      "review_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10073,8 +10073,25 @@
           "sprites": [
             "shisan_bar_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-s2-parent/first-v1",
+            ".runtime/model-quality/casino-logo-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-n4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display3-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display5-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display6-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display6-parent/print-trials.json",
+            ".runtime/model-quality/kfc-product-display6-parent/checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed-comparison.png",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-geometry-delta.json"
+          ],
+          "review_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff"
         },
         "850438f16fe0": {
           "label": "shisan_bar / Bar Middle / Counter S1",
@@ -10099,8 +10116,25 @@
             "shisan_bar_44",
             "shisan_bar_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-s2-parent/first-v1",
+            ".runtime/model-quality/casino-logo-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-n4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display3-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display5-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display6-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display6-parent/print-trials.json",
+            ".runtime/model-quality/kfc-product-display6-parent/checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed-comparison.png",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-geometry-delta.json"
+          ],
+          "review_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff"
         },
         "55aef41ef929": {
           "label": "shisan_bar / Bar Middle / Counter S3",
@@ -10209,8 +10243,25 @@
             "shisan_bar_110",
             "shisan_bar_111"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-s2-parent/first-v1",
+            ".runtime/model-quality/casino-logo-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-n4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display3-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display5-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display6-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display6-parent/print-trials.json",
+            ".runtime/model-quality/kfc-product-display6-parent/checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed-comparison.png",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-geometry-delta.json"
+          ],
+          "review_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff"
         },
         "5ca7f41aca76": {
           "label": "shisan_bar / DJ / Audio1",
@@ -13304,40 +13355,125 @@
           "sprites": [
             "shisan_kfc_42"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-s2-parent/first-v1",
+            ".runtime/model-quality/casino-logo-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-n4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display3-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display5-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display6-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display6-parent/print-trials.json",
+            ".runtime/model-quality/kfc-product-display6-parent/checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed-comparison.png",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-geometry-delta.json"
+          ],
+          "review_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff"
         },
         "4dee0a69cc23": {
           "label": "shisan_kfc / Product / Display4",
           "sprites": [
             "shisan_kfc_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-s2-parent/first-v1",
+            ".runtime/model-quality/casino-logo-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-n4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display3-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display5-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display6-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display6-parent/print-trials.json",
+            ".runtime/model-quality/kfc-product-display6-parent/checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed-comparison.png",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-geometry-delta.json"
+          ],
+          "review_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff"
         },
         "41d39ae47b18": {
           "label": "shisan_kfc / Product / Display5",
           "sprites": [
             "shisan_kfc_44"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-s2-parent/first-v1",
+            ".runtime/model-quality/casino-logo-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-n4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display3-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display5-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display6-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display6-parent/print-trials.json",
+            ".runtime/model-quality/kfc-product-display6-parent/checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed-comparison.png",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-geometry-delta.json"
+          ],
+          "review_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff"
         },
         "a4c9353d48d3": {
           "label": "shisan_kfc / Product / Display6",
           "sprites": [
             "shisan_kfc_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-s2-parent/first-v1",
+            ".runtime/model-quality/casino-logo-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-n4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display3-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display5-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display6-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display6-parent/print-trials.json",
+            ".runtime/model-quality/kfc-product-display6-parent/checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed-comparison.png",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-geometry-delta.json"
+          ],
+          "review_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff"
         },
         "03db0ca2dd5c": {
           "label": "shisan_kfc / Product / Display7",
           "sprites": [
             "shisan_kfc_46"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/bar-middle-counter-s2-parent/first-v1",
+            ".runtime/model-quality/casino-logo-parent/first-v1",
+            ".runtime/model-quality/bar-middle-counter-n4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display3-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display4-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display5-parent/first-v1",
+            ".runtime/model-quality/kfc-product-display6-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2",
+            ".runtime/model-quality/kfc-product-display6-parent/print-trials.json",
+            ".runtime/model-quality/kfc-product-display6-parent/checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-checks.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed.json",
+            ".runtime/model-quality/kfc-product-display7-parent/finish-v2-fixed-comparison.png",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-casino-counters-framed-advertisements-geometry-delta.json"
+          ],
+          "review_commit": "7d29a8c0600f3283ac22cc0010c595669b0ad7ff"
         },
         "55e366a6b082": {
           "label": "shisan_kfc / Shop / Shelves",

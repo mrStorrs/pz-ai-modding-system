@@ -125,6 +125,10 @@ inspection rather than an assumed index-to-rotation rule.
   are coarse occlusion proxies, not finished furniture meshes. Exporting them
   directly can leave holes or turn chairs into blocks; inspect the actual
   generated OBJ and add real legs/openings or solid backs as appropriate.
+  Judge printed art in the actual lit export as well as unlit rectification.
+  For exposure compensation, retain real normals, measure before/after on the
+  same physical print footprint and record clipped-highlight limits; do not
+  invent emission to match baked source brightness.
   Preserve usable composite source geometry; replacing a stacked-desk assembly
   with a generic table loses real parts. Thin disconnected panels can form a
   nonplanar object, so test each connected surface for two-sided rendering.
