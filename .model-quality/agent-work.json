@@ -764,10 +764,10 @@
         "shisan_furniture_3_63"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/navy_seals_plane",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "0d1d9baca77e62e266278f0017f69f059050a28c",
       "parent_evidence": ".runtime/model-quality/navy-insignia-parent/final-v1",
       "approval_note": "Parent required complete source art and deterministic ordering; six exact native exports and both whole source-before-front-rear-side comparisons pass, finite12mm silhouette depth and no duplicate join surfaces. Builder immediately reassigned. Plain unseen gold rear inferred."
     },
@@ -783,10 +783,10 @@
         "shisan_furniture_3_74"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/navy_seals_plaque1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "0d1d9baca77e62e266278f0017f69f059050a28c",
       "parent_evidence": ".runtime/model-quality/navy-sign-parent/plaque1-final-v1",
       "approval_note": "Parent removed internal cap where Plaque2 continues; inspected both own complete actual-export views and full5-cell joined sign. Exact6 native, ground/duplicate/no-internal-cap probes pass; builder immediately reassigned. Hidden rear/stand simplified."
     },
@@ -800,10 +800,10 @@
         "shisan_furniture_3_76"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/navy_seals_plaque2",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "0d1d9baca77e62e266278f0017f69f059050a28c",
       "parent_evidence": ".runtime/model-quality/navy-sign-parent/plaque2-final-v1",
       "approval_note": "Parent inspected rear-leg removal boundary, actual own2-cell source-before-front-rear-side views and complete5-cell join with finished Plaque1. Exact4 native, no duplicate/ground/open-join probes pass. Builder immediately reassigned. Hidden stand/rear finish inferred."
     },
@@ -964,10 +964,10 @@
   ],
   "finishing_checkpoint": {
     "status": "KunKun figure individually approved; builder immediately reassigned to Tire8. Parent next reviews Ammo Exhibition.",
-    "asset_commit": "1cf0b2e62e8de5236bc93377dc5df67ebcf38c77",
-    "last_approved_asset_commit": "1cf0b2e62e8de5236bc93377dc5df67ebcf38c77",
-    "visual_evidence": ".runtime/model-quality/raccoon-market-displays-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-market-displays-v1-build.log"
+    "asset_commit": "0d1d9baca77e62e266278f0017f69f059050a28c",
+    "last_approved_asset_commit": "0d1d9baca77e62e266278f0017f69f059050a28c",
+    "visual_evidence": ".runtime/model-quality/raccoon-navy-signs-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-navy-signs-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

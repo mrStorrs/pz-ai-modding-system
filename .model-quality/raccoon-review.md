@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **110/568 families and 384/1,621 variants reviewed.**
+2026-11-16. **113/568 families and 400/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-458 families and 1,237 variants are unreviewed. In-game checks remain pending.
+455 families and 1,221 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 602,609 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 631,445 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
 These are static counts, not measured frame times. All 213 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -1373,3 +1373,38 @@ load-list or save changes; live remains23726e0.
 All213 offline regressions pass after market-display integration.
 
 Approved market-display integration: `1cf0b2e62e8de5236bc93377dc5df67ebcf38c77`.
+
+
+Three individually approved Navy graphic/sign families integrated, sixteen
+sprites. The eagle/anchor/trident is actual wall-mounted gold silhouette relief,
+not an airplane. Its six source sprites retain complete art, open alpha contours,
+finite12mm edges and plain inferred gold rear. Parent required complete artwork
+and deterministic source order. Plaque1 and Plaque2 form one freestanding
+five-cell rusty cutout-letter United States/Navy Seals sign. Parent reconciled
+the join and removed Plaque1's internal cap; both preserve letter counters,
+source wear and true end stands. Projected right-leg pixels are removed before
+building actual rear support. Hidden rear finish and stand dimensions inferred.
+
+Every family had independent exact native/source-before-front-rear-side approval
+and immediate builder reassignment. Evidence under`.runtime/model-quality/`:
+navy-insignia-parent/final-v1, navy-sign-parent/plaque1-final-v1 and
+navy-sign-parent/plaque2-final-v1. The complete5-cell sign at
+navy-sign-parent/final-combined-review/ also passed no-duplicate and floorZ0
+probes inS/E. Render-only global offsets join the two original property groups;
+original source/grid properties remain unchanged. Final shared-atlas six own
+assembly views on both pages and both full sign views in
+`.runtime/model-quality/raccoon-navy-signs-pack-review-v1/` were inspected.
+
+Full native loading passes1,621 bindings, zero unresolved,631,445 triangles,
+max4,912 and unchanged17-page/106.25MiB four-mip budget. All213 offline regressions
+and RuffF821/F823 pass. Delta receipt `raccoon-navy-signs-geometry-delta.json`
+verifies all1,605 other vertex/normal streams unchanged against1cf0b2e, original
+source properties/hashes/catalogue/exclusions unchanged. No remaining static
+findings. In-game wall mounting, full sign assembly, pickup, camera appearance
+and measured frame times remain pending. No runtime Lua/gameplay changes.
+
+Rollback: `.runtime/model-quality/raccoon-navy-signs-before-20261116-201949/`
+(1,668 mod files plus seven configs SHA-verified at1cf0b2e). No live, map,
+load-list or save changes; live remains23726e0.
+
+Approved Navy sign/relief integration: `0d1d9baca77e62e266278f0017f69f059050a28c`.

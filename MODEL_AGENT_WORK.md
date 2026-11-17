@@ -58,9 +58,9 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/frozen_display | shisan_furniture_3 / Vegetable / Rack1 | 8 | Approved / committed | [vegetable_rack1](.runtime/model-quality/agent-rolling/vegetable_rack1/REPORT.md) | 1cf0b2e62e8de5236bc93377dc5df67ebcf38c77 |
 | /root/vending_machine | shisan_furniture_3 / Vegetable / Rack2 | 4 | Approved / committed | [vegetable_rack2](.runtime/model-quality/agent-rolling/vegetable_rack2/REPORT.md) | 1cf0b2e62e8de5236bc93377dc5df67ebcf38c77 |
 | /root/wardrobe3 | shisan_furniture_3 / Vegetable / Rack3 | 4 | Approved / committed | [vegetable_rack3](.runtime/model-quality/agent-rolling/vegetable_rack3/REPORT.md) | 1cf0b2e62e8de5236bc93377dc5df67ebcf38c77 |
-| /root/wardrobe1 | shisan_furniture_3 / Navy Seals / Plane | 6 | Approved / pending integration | [navy_seals_plane](.runtime/model-quality/agent-rolling/navy_seals_plane/REPORT.md) | Pending |
-| /root/wardrobe4 | shisan_furniture_3 / Navy Seals / Plaque1 | 6 | Approved / pending integration | [navy_seals_plaque1](.runtime/model-quality/agent-rolling/navy_seals_plaque1/REPORT.md) | Pending |
-| /root/wardrobe5 | shisan_furniture_3 / Navy Seals / Plaque2 | 4 | Approved / pending integration | [navy_seals_plaque2](.runtime/model-quality/agent-rolling/navy_seals_plaque2/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_furniture_3 / Navy Seals / Plane | 6 | Approved / committed | [navy_seals_plane](.runtime/model-quality/agent-rolling/navy_seals_plane/REPORT.md) | 0d1d9baca77e62e266278f0017f69f059050a28c |
+| /root/wardrobe4 | shisan_furniture_3 / Navy Seals / Plaque1 | 6 | Approved / committed | [navy_seals_plaque1](.runtime/model-quality/agent-rolling/navy_seals_plaque1/REPORT.md) | 0d1d9baca77e62e266278f0017f69f059050a28c |
+| /root/wardrobe5 | shisan_furniture_3 / Navy Seals / Plaque2 | 4 | Approved / committed | [navy_seals_plaque2](.runtime/model-quality/agent-rolling/navy_seals_plaque2/REPORT.md) | 0d1d9baca77e62e266278f0017f69f059050a28c |
 | /root/indoor_bin | shisan_furniture_3 / KunKun / Garage Kit | 2 | Approved / pending integration | [kunkun_garage_kit](.runtime/model-quality/agent-rolling/kunkun_garage_kit/REPORT.md) | Pending |
 | /root/luxury_bed | shisan_furniture_4 / Ammo / Exhibition | 4 | Parent review / finishing | [ammo_exhibition](.runtime/model-quality/agent-rolling/ammo_exhibition/REPORT.md) | Pending |
 | /root/metal_ladder | shisan_furniture_4 / Birdcage3 | 1 | Parent review / finishing | [birdcage3](.runtime/model-quality/agent-rolling/birdcage3/REPORT.md) | Pending |

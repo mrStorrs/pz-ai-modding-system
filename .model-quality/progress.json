@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "1cf0b2e62e8de5236bc93377dc5df67ebcf38c77",
+      "review_commit": "0d1d9baca77e62e266278f0017f69f059050a28c",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11439,8 +11439,12 @@
             "shisan_furniture_3_62",
             "shisan_furniture_3_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-navy-signs-pack-review-v1",
+            ".runtime/model-quality/raccoon-navy-signs-geometry-delta.json"
+          ],
+          "review_commit": "0d1d9baca77e62e266278f0017f69f059050a28c"
         },
         "5c4e506ece8b": {
           "label": "shisan_furniture_3 / Navy Seals / Plaque1",
@@ -11452,8 +11456,12 @@
             "shisan_furniture_3_73",
             "shisan_furniture_3_74"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-navy-signs-pack-review-v1",
+            ".runtime/model-quality/raccoon-navy-signs-geometry-delta.json"
+          ],
+          "review_commit": "0d1d9baca77e62e266278f0017f69f059050a28c"
         },
         "a0f323d9b4c5": {
           "label": "shisan_furniture_3 / Navy Seals / Plaque2",
@@ -11463,8 +11471,12 @@
             "shisan_furniture_3_75",
             "shisan_furniture_3_76"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-navy-signs-pack-review-v1",
+            ".runtime/model-quality/raccoon-navy-signs-geometry-delta.json"
+          ],
+          "review_commit": "0d1d9baca77e62e266278f0017f69f059050a28c"
         },
         "d5bd31ad424f": {
           "label": "shisan_furniture_3 / Patriot / Gun Shop Sign1",
