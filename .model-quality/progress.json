@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "4a943311541874169b4792415e6bf687324bde7a",
+      "review_commit": "9a14b1146827c75ec4151cccddd2ef9449e61fa2",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -12521,8 +12521,14 @@
             "shisan_furniture_5_110",
             "shisan_furniture_5_111"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/industrial-cement-parent/final-v4",
+            ".runtime/model-quality/industrial-cement-parent/probes.json",
+            ".runtime/model-quality/raccoon-industrial-cement-pack-review-v1",
+            ".runtime/model-quality/raccoon-industrial-cement-geometry-delta.json"
+          ],
+          "review_commit": "9a14b1146827c75ec4151cccddd2ef9449e61fa2"
         },
         "d3129e713c9c": {
           "label": "shisan_furniture_5 / Industrial / ConcreteCasing",

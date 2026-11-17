@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **177/568 families and 578/1,621 variants reviewed.**
+2026-11-17. **178/568 families and 582/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-391 families and 1,043 variants are not yet completed. In-game checks remain pending.
+390 families and 1,039 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 937,189 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 939,509 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
-These are static counts, not measured frame times. All 287 offline regressions and
+These are static counts, not measured frame times. All 288 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2607,3 +2607,17 @@ Rollback `.runtime/model-quality/raccoon-industrial-plank-before-20261117-065156
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved industrial-plank integration: `4a943311541874169b4792415e6bf687324bde7a`.
+
+
+One Industrial Cement family/four sprites passed parent finishing; builder immediately moved to Sculpture People1. E90 whole assembly preserves original cell placement and Cement container properties. Parent fit original whole source silhouettes, alternated sack orientation, replaced stretched photographed side pixels with source-sampled blue/cream wrapper fields and real side ink on their actual facets, reduced oversampled print textures and restored original chipped pallet edge paint. Rounded sacks are closed volumes with no floating labels. Smooth normals are transformed through final fitting and barycentrically preserved across exclusive cell partitions. Exact native4/3472, all whole actual-export front/rear/side views, closed positive sack volume0.02107646, floorZ0/zero duplicates, partition area error<4e-7,3744 unit normals per assembly and two clear fork-axis rays pass. New regression protects interpolated seam normals. Full native1617/939509 and288 regressions pass;1613 outside-target vertex/normal streams and source metadata unchanged. Four excluded variants unchanged. Hidden course/count details, paper crumpling and lower supports inferred; runtime placement/container/pickup and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 939,509
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 288 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-industrial-cement-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against 4a94331. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-industrial-cement-before-20261117-065910/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved industrial-cement integration: `9a14b1146827c75ec4151cccddd2ef9449e61fa2`.

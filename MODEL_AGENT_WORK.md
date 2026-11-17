@@ -130,11 +130,12 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe3 | shisan_furniture_5 / Arcade / Machine3 | 4 | Draft ready / parent review | [arcade_machine3](.runtime/model-quality/agent-rolling/arcade_machine3/REPORT.md) | Pending |
 | /root/metal_ladder | shisan_furniture_5 / Arcade / Machine4 | 4 | Draft ready / parent review | [arcade_machine4](.runtime/model-quality/agent-rolling/arcade_machine4/REPORT.md) | Pending |
 | /root/vending_machine | shisan_furniture_5 / Industrial / Plank | 4 | Approved / committed | [industrial_plank](.runtime/model-quality/agent-rolling/industrial_plank/REPORT.md) | 4a943311541874169b4792415e6bf687324bde7a |
-| /root/indoor_bin | shisan_furniture_5 / Industrial / Cement | 4 | Draft ready / parent review | [industrial_cement](.runtime/model-quality/agent-rolling/industrial_cement/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_5 / Industrial / Cement | 4 | Approved / committed | [industrial_cement](.runtime/model-quality/agent-rolling/industrial_cement/REPORT.md) | 9a14b1146827c75ec4151cccddd2ef9449e61fa2 |
 | /root/wardrobe5 | shisan_furniture_5 / Industrial / ConcreteCasing | 1 | Approved / committed | [industrial_concrete_casing](.runtime/model-quality/agent-rolling/industrial_concrete_casing/REPORT.md) | 1a149530393f19255059f11a76e26c6a3c7c9591 |
-| /root/wardrobe5 | shisan_furniture_5 / Industrial / WoodCore | 1 | Building initial draft | [industrial_wood_core](.runtime/model-quality/agent-rolling/industrial_wood_core/REPORT.md) | Pending |
-| /root/frozen_display | shisan_furniture_5 / Industrial / Casing | 4 | Building initial draft | [industrial_casing](.runtime/model-quality/agent-rolling/industrial_casing/REPORT.md) | Pending |
-| /root/vending_machine | shisan_furniture_5 / Sculpture / Knight2 | 2 | Building initial draft | [sculpture_knight2](.runtime/model-quality/agent-rolling/sculpture_knight2/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_furniture_5 / Industrial / WoodCore | 1 | Draft ready / parent review | [industrial_wood_core](.runtime/model-quality/agent-rolling/industrial_wood_core/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_5 / Industrial / Casing | 4 | Draft ready / parent review | [industrial_casing](.runtime/model-quality/agent-rolling/industrial_casing/REPORT.md) | Pending |
+| /root/vending_machine | shisan_furniture_5 / Sculpture / Knight2 | 2 | Draft ready / parent review | [sculpture_knight2](.runtime/model-quality/agent-rolling/sculpture_knight2/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_5 / Sculpture / People1 | 2 | Building initial draft | [sculpture_people1](.runtime/model-quality/agent-rolling/sculpture_people1/REPORT.md) | Pending |
 
 ## Pending parent findings
 

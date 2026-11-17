@@ -1909,10 +1909,12 @@
         "shisan_furniture_5_111"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Draft ready / parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/industrial_cement",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent fit whole source silhouettes, corrected alternating blue/cream wrapper side fields and real side ink UVs, original chipped pallet edges and source-resolution textures, preserved smooth normals through fit/partition. Native4/3472, all actual views, closed bag and floor/duplicate/area/fork-ray/unit-normal probes passed."
+      ],
+      "approved_commit": "9a14b1146827c75ec4151cccddd2ef9449e61fa2"
     },
     {
       "slug": "industrial_concrete_casing",
@@ -1935,7 +1937,7 @@
         "shisan_furniture_5_113"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Building initial draft",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/industrial_wood_core",
       "parent_findings": [],
       "approved_commit": null
@@ -1950,7 +1952,7 @@
         "shisan_furniture_5_117"
       ],
       "agent": "/root/frozen_display",
-      "status": "Building initial draft",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/industrial_casing",
       "parent_findings": [],
       "approved_commit": null
@@ -1963,8 +1965,21 @@
         "shisan_furniture_5_57"
       ],
       "agent": "/root/vending_machine",
-      "status": "Building initial draft",
+      "status": "Draft ready / parent review",
       "artifacts": ".runtime/model-quality/agent-rolling/sculpture_knight2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "sculpture_people1",
+      "family": "shisan_furniture_5 / Sculpture / People1",
+      "sprites": [
+        "shisan_furniture_5_58",
+        "shisan_furniture_5_59"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/sculpture_people1",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1984,11 +1999,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve staggered timber stack with original grain and correctly placed tools committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "4a943311541874169b4792415e6bf687324bde7a",
-    "last_approved_asset_commit": "4a943311541874169b4792415e6bf687324bde7a",
-    "visual_evidence": ".runtime/model-quality/raccoon-industrial-plank-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-industrial-plank-v1-build.log"
+    "status": "Approve printed cement sacks on chipped blue pallet with open fork slots committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "9a14b1146827c75ec4151cccddd2ef9449e61fa2",
+    "last_approved_asset_commit": "9a14b1146827c75ec4151cccddd2ef9449e61fa2",
+    "visual_evidence": ".runtime/model-quality/raccoon-industrial-cement-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-industrial-cement-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
