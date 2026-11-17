@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **81/568 families and 278/1,621 variants reviewed.**
+2026-11-16. **85/568 families and 292/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-487 families and 1,343 variants are unreviewed. In-game checks remain pending.
+483 families and 1,329 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 484,979 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 498,903 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
-These are static counts, not measured frame times. All 180 offline regressions and
+These are static counts, not measured frame times. All 185 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -980,3 +980,36 @@ completion totals were held until this shared asset commit. Rolling work
 continues with the returned racks/locker and new crate/shelving handoffs.
 
 Approved military/fuel checkpoint: `818c397744f08445c0f760e7fd8d8635a1bcedb3`.
+
+
+Rack/locker checkpoint: four families/fourteen sprites are approved. Parent
+connected the six inclined magazine pockets to their rear frame, retained the
+empty trays and N-facing olive discoloration, and verified that Entertainment
+and Sexy use byte-identical art in every facing. Both retain separate IDs and
+properties while sharing the finished construction; an artwork identity guard
+rejects future source divergence. The newspaper rack retains its open wire
+pockets and perforated uprights; parent removed overlapping collinear wire
+segments and welded the pocket supports to the uprights. GunLocker2 has an
+empty tall bay, five narrow shelves, low shelf, actual latch, source camouflage
+and insignia. Parent corrected vertical pattern orientation and shaded the
+inner backing. Its nearly clear pane still requires actual runtime blending
+checks. Hidden sides/structure are inferred from supplied views.
+
+All fourteen source/before/actual exported front/rear/side comparisons across
+three pages of `.runtime/model-quality/raccoon-racks-locker-review-v2/` were
+inspected. Native loading passes all1,621 bindings, zero unresolved,498,903
+triangles, max4,912, unchanged17 atlas pages/106.25MiB four-mip RGBA budget.
+All other1,607 OBJ vertex/normal streams match818c397; original source
+properties, hashes, catalogue and exclusions match. All185 regressions and
+RuffF821/F823 pass, including physical tray attachment, non-overlapping wires,
+real locker cavities and shared-art drift rejection. No remaining static
+findings for these families. In-game placement/pickup, storage access, alignment,
+glazing/camera appearance and measured frame times remain pending. No runtime
+Lua/game behavior added.
+
+Rollback: `.runtime/model-quality/raccoon-racks-locker-before-20261116-171458/`
+(1,668 mod files plus seven configs SHA-verified at818c397). No live, map,
+load-list or save changes; live remains23726e0. Four builders were released
+after final export/native review and now build different shelving families.
+
+Approved rack/locker checkpoint: `4e2b3a8e237205d35615a3947475bd0481e0cbeb`.

@@ -29,14 +29,19 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/indoor_bin | shisan_furniture_2 / Military / Crate1 | 2 | Approved / committed | [military_crate1](.runtime/model-quality/agent-rolling/military_crate1/REPORT.md) | 818c397744f08445c0f760e7fd8d8635a1bcedb3 |
 | /root/metal_ladder | shisan_furniture_2 / Military / GunLocker1 | 2 | Approved / committed | [gun_locker1](.runtime/model-quality/agent-rolling/gun_locker1/REPORT.md) | 818c397744f08445c0f760e7fd8d8635a1bcedb3 |
 | /root/vending_machine | shisan_furniture_2 / Fuel Station / Old | 2 | Approved / committed | [fuel_old](.runtime/model-quality/agent-rolling/fuel_old/REPORT.md) | 818c397744f08445c0f760e7fd8d8635a1bcedb3 |
-| /root/luxury_bed | shisan_furniture_2 / Magazine Rack / Entertainment | 4 | Parent review / finishing | [magazine_entertainment](.runtime/model-quality/agent-rolling/magazine_entertainment/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_furniture_2 / Newspaper / Shelf | 4 | Parent review / finishing | [newspaper_shelf](.runtime/model-quality/agent-rolling/newspaper_shelf/REPORT.md) | Pending |
-| /root/wardrobe1 | shisan_furniture_2 / Military / GunLocker2 | 2 | Parent review / finishing | [gun_locker2](.runtime/model-quality/agent-rolling/gun_locker2/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_furniture_2 / Magazine Rack / Entertainment | 4 | Approved / committed | [magazine_entertainment](.runtime/model-quality/agent-rolling/magazine_entertainment/REPORT.md) | 4e2b3a8e237205d35615a3947475bd0481e0cbeb |
+| /root/wardrobe3 | shisan_furniture_2 / Newspaper / Shelf | 4 | Approved / committed | [newspaper_shelf](.runtime/model-quality/agent-rolling/newspaper_shelf/REPORT.md) | 4e2b3a8e237205d35615a3947475bd0481e0cbeb |
+| /root/wardrobe1 | shisan_furniture_2 / Military / GunLocker2 | 2 | Approved / committed | [gun_locker2](.runtime/model-quality/agent-rolling/gun_locker2/REPORT.md) | 4e2b3a8e237205d35615a3947475bd0481e0cbeb |
 | /root/wardrobe5 | shisan_furniture_2 / Military / Crate3 | 4 | Parent review / finishing | [military_crate3](.runtime/model-quality/agent-rolling/military_crate3/REPORT.md) | Pending |
-| /root/wardrobe4 | shisan_furniture_2 / Magazine Rack / Sexy | 4 | Parent review / finishing | [magazine_sexy](.runtime/model-quality/agent-rolling/magazine_sexy/REPORT.md) | Pending |
+| /root/wardrobe4 | shisan_furniture_2 / Magazine Rack / Sexy | 4 | Approved / committed | [magazine_sexy](.runtime/model-quality/agent-rolling/magazine_sexy/REPORT.md) | 4e2b3a8e237205d35615a3947475bd0481e0cbeb |
 | /root/frozen_display | shisan_furniture_2 / Cyberpunk / Crate4 | 2 | Parent review / finishing | [cyber_crate4](.runtime/model-quality/agent-rolling/cyber_crate4/REPORT.md) | Pending |
 | /root/metal_ladder | shisan_furniture_2 / Modern / Supermarket Shelves1 | 6 | Parent review / finishing | [supermarket_shelves1](.runtime/model-quality/agent-rolling/supermarket_shelves1/REPORT.md) | Pending |
 | /root/vending_machine | shisan_furniture_2 / Modern / Supermarket Shelves2 | 4 | Parent review / finishing | [supermarket_shelves2](.runtime/model-quality/agent-rolling/supermarket_shelves2/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_2 / Cyberpunk / Crate5 | 2 | Parent review / finishing | [cyber_crate5](.runtime/model-quality/agent-rolling/cyber_crate5/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_furniture_2 / Modern / Supermarket Shelves3 | 2 | Building initial draft | [supermarket_shelves3](.runtime/model-quality/agent-rolling/supermarket_shelves3/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_furniture_2 / Modern / Supermarket Shelves4 | 2 | Building initial draft | [supermarket_shelves4](.runtime/model-quality/agent-rolling/supermarket_shelves4/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_furniture_2 / Modern / Supermarket Shelves5 | 2 | Building initial draft | [supermarket_shelves5](.runtime/model-quality/agent-rolling/supermarket_shelves5/REPORT.md) | Pending |
+| /root/wardrobe4 | shisan_furniture_2 / Modern / Supermarket Shelves6 | 2 | Building initial draft | [supermarket_shelves6](.runtime/model-quality/agent-rolling/supermarket_shelves6/REPORT.md) | Pending |
 
 ## Pending parent findings
 
