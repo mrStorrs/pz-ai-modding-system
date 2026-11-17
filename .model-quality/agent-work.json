@@ -102,13 +102,13 @@
         "shisan_furniture_1_107"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe4",
       "parent_findings": [
-        "Parent closed cornice gaps, refined the U-frame and added both source fabrics.",
-        "Initial rounded cap was too domed; revised to a raised flat center with rolled shoulders. Recheck the exported silhouette and clothing depth/readability."
+        "Parent corrected fabric UV density and facing-specific stripe/floral placement, moved coats toward the front and refined gold/curved molding.",
+        "Final render revealed transparent margin in marble crop and an open cap underside; both corrected and awaiting final exported review."
       ],
-      "approved_commit": null
+      "approved_commit": "f0276e5b7dd18f6ffd6a3b5702516d7daeb4f7fb"
     },
     {
       "slug": "wardrobe5",
@@ -122,13 +122,13 @@
         "shisan_furniture_1_117"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Parent finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-batch-01/wardrobe5",
       "parent_findings": [
-        "Parent removed the unsafe id(images) global mesh cache and gave hanging clothes rounded finite profiles.",
-        "Source-specific fabric folds, fuller storage contents and interior shading still need refinement in both content variants."
+        "Parent rounded folded linens, added drawer pulls and warm interior backing.",
+        "Fixed short coat shell rows that reversed height order; outward-normal regression added."
       ],
-      "approved_commit": null
+      "approved_commit": "f0276e5b7dd18f6ffd6a3b5702516d7daeb4f7fb"
     },
     {
       "slug": "indoor_bin",
@@ -251,7 +251,9 @@
       "agent": "/root/frozen_display",
       "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/military_crate2",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent preparing attached end-grip plates while retaining all four source facings and off-center origin."
+      ],
       "approved_commit": null
     },
     {
@@ -264,7 +266,9 @@
       "agent": "/root/indoor_bin",
       "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/military_crate1",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent preparing grounded wrapped cargo and conforming straps, preserving open chest and source lid markings."
+      ],
       "approved_commit": null
     },
     {
@@ -277,7 +281,9 @@
       "agent": "/root/metal_ladder",
       "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/gun_locker1",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent preparing true front-door camouflage with original emblem/pull pixels removed beneath physical fixtures."
+      ],
       "approved_commit": null
     },
     {
@@ -290,6 +296,51 @@
       "agent": "/root/vending_machine",
       "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/fuel_old",
+      "parent_findings": [
+        "Parent preparing rectangular roof UVs, correct source roof orientation and softened canopy corners."
+      ],
+      "approved_commit": null
+    },
+    {
+      "slug": "magazine_entertainment",
+      "family": "shisan_furniture_2 / Magazine Rack / Entertainment",
+      "sprites": [
+        "shisan_furniture_2_48",
+        "shisan_furniture_2_49",
+        "shisan_furniture_2_50",
+        "shisan_furniture_2_51"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/magazine_entertainment",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "newspaper_shelf",
+      "family": "shisan_furniture_2 / Newspaper / Shelf",
+      "sprites": [
+        "shisan_furniture_2_64",
+        "shisan_furniture_2_65",
+        "shisan_furniture_2_66",
+        "shisan_furniture_2_67"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/newspaper_shelf",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "gun_locker2",
+      "family": "shisan_furniture_2 / Military / GunLocker2",
+      "sprites": [
+        "shisan_furniture_2_96",
+        "shisan_furniture_2_97"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Parent review / finishing",
+      "artifacts": ".runtime/model-quality/agent-rolling/gun_locker2",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -309,11 +360,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Wardrobe4/5 and four military/fuel handoffs awaiting parent finishing; rolling replacements continue",
-    "visual_evidence": ".runtime/model-quality/raccoon-storage-parent-review-v2",
-    "native_log": ".runtime/model-quality/raccoon-storage-parent-v2-build.log",
-    "asset_commit": "40686e5624c3427764fed948b75fe25fb5b1b528",
-    "last_approved_asset_commit": "5d6f5ccc6cdce00c90d0462e9b82a9050df631e4"
+    "status": "Original nine handoffs approved; seven later handoffs under parent review and two slots being refilled",
+    "asset_commit": "f0276e5b7dd18f6ffd6a3b5702516d7daeb4f7fb",
+    "last_approved_asset_commit": "f0276e5b7dd18f6ffd6a3b5702516d7daeb4f7fb",
+    "visual_evidence": ".runtime/model-quality/raccoon-wardrobe45-review-v3",
+    "native_log": ".runtime/model-quality/raccoon-wardrobe45-v3-build.log"
   },
   "workflow": "rolling: parent reviews, finishes and fixes each handoff, then immediately assigns a different family to the released builder",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

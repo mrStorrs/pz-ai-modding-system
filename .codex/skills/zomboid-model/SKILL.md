@@ -132,7 +132,9 @@ inspection rather than an assumed index-to-rotation rule.
   can shear opposite views even when the reference-facing silhouette matches.
   Assign explicit UVs to directional grain and labels; primitive defaults can
   skew them. Remove foreground fixture pixels from sampled finishes before
-  mapping them onto underlying surfaces.
+  mapping them onto underlying surfaces. Exclude transparent margins from solid
+  finish crops before forcing opacity; otherwise transparent RGB turns into
+  painted black seams.
   Native parsing and low polygon counts do not establish good visuals or
   measured runtime performance.
   Compare source art with actual OBJ previews: empty-view checks cannot detect

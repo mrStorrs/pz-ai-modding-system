@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "5d6f5ccc6cdce00c90d0462e9b82a9050df631e4",
+      "review_commit": "f0276e5b7dd18f6ffd6a3b5702516d7daeb4f7fb",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10753,8 +10753,11 @@
             "shisan_furniture_1_106",
             "shisan_furniture_1_107"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-wardrobe45-review-v3/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "dae71f23aeef": {
           "label": "shisan_furniture_1 / Luxury / Wardrobe5",
@@ -10766,8 +10769,11 @@
             "shisan_furniture_1_116",
             "shisan_furniture_1_117"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-wardrobe45-review-v3/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "2c4663fc9fa9": {
           "label": "shisan_furniture_1 / Medical / Bed",

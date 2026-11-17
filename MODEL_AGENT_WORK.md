@@ -16,8 +16,8 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luxury_bed | shisan_furniture_1 / Luxury / Bed1 | 8 | Approved / committed | [luxury_bed](.runtime/model-quality/agent-batch-01/luxury_bed/REPORT.md) | 5d6f5ccc6cdce00c90d0462e9b82a9050df631e4 |
 | /root/wardrobe1 | shisan_furniture_1 / Luxury / Wardrobe1 | 6 | Approved / committed | [wardrobe1](.runtime/model-quality/agent-batch-01/wardrobe1/REPORT.md) | 18f52fff5c775af7e5629a2b26ece8f772697c09 |
 | /root/wardrobe3 | shisan_furniture_1 / Luxury / Wardrobe3 | 4 | Approved / committed | [wardrobe3](.runtime/model-quality/agent-batch-01/wardrobe3/REPORT.md) | 5d6f5ccc6cdce00c90d0462e9b82a9050df631e4 |
-| /root/wardrobe4 | shisan_furniture_1 / Luxury / Wardrobe4 | 4 | Parent finishing | [wardrobe4](.runtime/model-quality/agent-batch-01/wardrobe4/REPORT.md) | Pending |
-| /root/wardrobe5 | shisan_furniture_1 / Luxury / Wardrobe5 | 6 | Parent finishing | [wardrobe5](.runtime/model-quality/agent-batch-01/wardrobe5/REPORT.md) | Pending |
+| /root/wardrobe4 | shisan_furniture_1 / Luxury / Wardrobe4 | 4 | Approved / committed | [wardrobe4](.runtime/model-quality/agent-batch-01/wardrobe4/REPORT.md) | f0276e5b7dd18f6ffd6a3b5702516d7daeb4f7fb |
+| /root/wardrobe5 | shisan_furniture_1 / Luxury / Wardrobe5 | 6 | Approved / committed | [wardrobe5](.runtime/model-quality/agent-batch-01/wardrobe5/REPORT.md) | f0276e5b7dd18f6ffd6a3b5702516d7daeb4f7fb |
 | /root/indoor_bin | shisan_furniture_2 / Bin / IndoorBin | 2 | Approved / committed | [indoor_bin](.runtime/model-quality/agent-batch-01/indoor_bin/REPORT.md) | 2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1 |
 | /root/metal_ladder | shisan_furniture_2 / Metal / Ladder | 2 | Approved / committed | [metal_ladder](.runtime/model-quality/agent-batch-01/metal_ladder/REPORT.md) | 2a0dbef52eb45e60529f09ba414bb5d0f7ffbff1 |
 | /root/frozen_display | shisan_furniture_2 / Bin / SlumsBin1 | 4 | Approved / committed | [slums_bin](.runtime/model-quality/agent-rolling/slums_bin/REPORT.md) | 089950cec4614d129c72359ec2bd02844634163d |
@@ -29,13 +29,16 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/indoor_bin | shisan_furniture_2 / Military / Crate1 | 2 | Parent review / finishing | [military_crate1](.runtime/model-quality/agent-rolling/military_crate1/REPORT.md) | Pending |
 | /root/metal_ladder | shisan_furniture_2 / Military / GunLocker1 | 2 | Parent review / finishing | [gun_locker1](.runtime/model-quality/agent-rolling/gun_locker1/REPORT.md) | Pending |
 | /root/vending_machine | shisan_furniture_2 / Fuel Station / Old | 2 | Parent review / finishing | [fuel_old](.runtime/model-quality/agent-rolling/fuel_old/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_furniture_2 / Magazine Rack / Entertainment | 4 | Parent review / finishing | [magazine_entertainment](.runtime/model-quality/agent-rolling/magazine_entertainment/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_furniture_2 / Newspaper / Shelf | 4 | Parent review / finishing | [newspaper_shelf](.runtime/model-quality/agent-rolling/newspaper_shelf/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_furniture_2 / Military / GunLocker2 | 2 | Parent review / finishing | [gun_locker2](.runtime/model-quality/agent-rolling/gun_locker2/REPORT.md) | Pending |
 
 ## Pending parent findings
 
-- **wardrobe4**: Parent closed cornice gaps, refined the U-frame and added both source fabrics.
-- **wardrobe4**: Initial rounded cap was too domed; revised to a raised flat center with rolled shoulders. Recheck the exported silhouette and clothing depth/readability.
-- **wardrobe5**: Parent removed the unsafe id(images) global mesh cache and gave hanging clothes rounded finite profiles.
-- **wardrobe5**: Source-specific fabric folds, fuller storage contents and interior shading still need refinement in both content variants.
+- **military_crate2**: Parent preparing attached end-grip plates while retaining all four source facings and off-center origin.
+- **military_crate1**: Parent preparing grounded wrapped cargo and conforming straps, preserving open chest and source lid markings.
+- **gun_locker1**: Parent preparing true front-door camouflage with original emblem/pull pixels removed beneath physical fixtures.
+- **fuel_old**: Parent preparing rectangular roof UVs, correct source roof orientation and softened canopy corners.
 
 ## Parent finishing queue
 

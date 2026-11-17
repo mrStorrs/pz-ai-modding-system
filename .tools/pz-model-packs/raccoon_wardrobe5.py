@@ -5,7 +5,7 @@ from PIL import Image
 from model_geometry import Mesh
 from mesh_clip import partition
 from grid_layout import canonical_grid
-from rocco_bathroom import connect
+from rocco_bathroom import connect, superellipse
 
 PREFIX = "raccoon_wardrobe5_"
 
@@ -25,6 +25,32 @@ def box(m, x0, x1, y0, y1, z0, z1, key):
         m.faces[i] = (ps, mat, [(0, 1), (1, 1), (1, 0), (0, 0)])
 
 
+def cloth_shell(m, cx, bottom, top, key):
+    rings = []
+    for t, ww, dd in (
+        (0, 0.025, 0.14),
+        (0.15, 0.030, 0.155),
+        (0.65, 0.025, 0.165),
+        (0.9, 0.032, 0.18),
+        (1, 0.012, 0.075),
+    ):
+        zz = bottom + (top - bottom) * t
+        rings.append(
+            [
+                (
+                    cx + ww * math.cos(i * math.tau / 12),
+                    -0.015 + dd * math.sin(i * math.tau / 12),
+                    zz,
+                )
+                for i in range(12)
+            ]
+        )
+    m.face(rings[0][::-1], key)
+    for lo, hi in zip(rings, rings[1:]):
+        connect(m, lo, hi, key)
+    m.face(rings[-1], key)
+
+
 def clothes(m, images, x, z, length, colors):
     metal = solid(images, "brass", (153, 119, 42))
     m.segment(
@@ -36,28 +62,7 @@ def clothes(m, images, x, z, length, colors):
         bottom = z - length * (0.87 + 0.045 * (i % 3))
         top = z - 0.07
         w = 0.044
-        rings = []
-        for zz, ww, dd in (
-            (bottom, 0.025, 0.14),
-            (bottom + 0.12, 0.030, 0.155),
-            (top - 0.18, 0.025, 0.165),
-            (top - 0.04, 0.032, 0.18),
-            (top, 0.012, 0.075),
-        ):
-            rings.append(
-                [
-                    (
-                        cx + ww * math.cos(t * math.tau / 12),
-                        -0.015 + dd * math.sin(t * math.tau / 12),
-                        zz,
-                    )
-                    for t in range(12)
-                ]
-            )
-        m.face(rings[0][::-1], key)
-        for lo, hi in zip(rings, rings[1:]):
-            connect(m, lo, hi, key)
-        m.face(rings[-1], key)
+        cloth_shell(m, cx, bottom, top, key)
         for sign in (-1, 1):
             m.segment(
                 (cx, sign * 0.16, top - 0.03),
@@ -83,16 +88,22 @@ def clothes(m, images, x, z, length, colors):
 def folded(m, images, x, z, colors):
     for i, c in enumerate(colors):
         key = solid(images, "cloth_" + str(c), c)
-        box(
-            m,
-            x - 0.17,
-            x + 0.17,
-            -0.20,
-            0.235,
-            z + i * 0.043,
-            z + i * 0.043 + 0.04,
-            key,
-        )
+        rings = [
+            superellipse(
+                0.17 * f,
+                0.2175 * f,
+                z + i * 0.043 + height,
+                cx=x,
+                cy=0.0175,
+                power=0.35,
+                count=8,
+            )
+            for f, height in ((0.94, 0), (1, 0.008), (1, 0.035), (0.94, 0.043))
+        ]
+        m.face(rings[0][::-1], key)
+        for lo, hi in zip(rings, rings[1:]):
+            connect(m, lo, hi, key)
+        m.face(rings[-1], key)
 
 
 def storage(m, images, x, z, color):
@@ -129,6 +140,8 @@ def whole(images, image, values, variant):
     box(m, left, right, back, front, 0.085, 0.115, wood)
     box(m, left, right, back, front, h - 0.045, h, wood)
     box(m, left, right, back, back + 0.035, 0.115, h - 0.045, wood)
+    points, _, uv = m.faces[-3]
+    m.faces[-3] = (points, inside, uv)
     for x in (left, right - 0.035):
         box(m, x, x + 0.035, back + 0.035, front, 0.115, h - 0.045, wood)
     bay = (right - left) / 6
@@ -181,6 +194,16 @@ def whole(images, image, values, variant):
             clothes(m, images, x, 2.08, 1.10, (cream, white, green, pink, purple))
             for dz in range(3):
                 z = 0.43 + dz * 0.18
+                box(
+                    m,
+                    x - 0.06,
+                    x + 0.06,
+                    front + 0.013,
+                    front + 0.031,
+                    z + 0.10,
+                    z + 0.118,
+                    edge,
+                )
                 box(m, x0, x1, -0.21, front + 0.003, z, z + 0.174, wood)
                 box(m, x0, x1, front + 0.004, front + 0.012, z + 0.168, z + 0.176, edge)
             storage(m, images, x, 0.13, (181, 179, 152))

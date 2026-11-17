@@ -13,7 +13,24 @@ def box(m, bounds, mat):
     m.box(*bounds, mat)
     for i in range(start, len(m.faces)):
         ps, k, _ = m.faces[i]
-        m.faces[i] = (ps, k, [(0, 1), (1, 1), (1, 0), (0, 0)])
+        a = [ps[1][j] - ps[0][j] for j in range(3)]
+        b = [ps[2][j] - ps[0][j] for j in range(3)]
+        normal = (
+            a[1] * b[2] - a[2] * b[1],
+            a[2] * b[0] - a[0] * b[2],
+            a[0] * b[1] - a[1] * b[0],
+        )
+        axis = max(range(3), key=lambda j: abs(normal[j]))
+        uaxis, vaxis = (0, 1) if axis == 2 else (1, 2) if axis == 0 else (0, 2)
+        lo = min(p[uaxis] for p in ps)
+        span = max(p[uaxis] for p in ps) - lo
+        bottom = min(p[vaxis] for p in ps)
+        height = max(p[vaxis] for p in ps) - bottom
+        m.faces[i] = (
+            ps,
+            k,
+            [((p[uaxis] - lo) / span, 1 - (p[vaxis] - bottom) / height) for p in ps],
+        )
 
 
 def solid(images, key, rgb):
@@ -31,7 +48,7 @@ def textures(images, source_art):
         v, im = source_art["shisan_furniture_1_105"]
         canvas = Image.new("RGBA", (128, 256))
         canvas.paste(im, (v[4], v[5]))
-        images[marble] = canvas.crop((88, 88, 110, 182)).resize((32, 128))
+        images[marble] = canvas.crop((88, 88, 104, 182)).resize((32, 128))
         images[marble].putalpha(255)
         images[pattern] = canvas.crop((21, 85, 29, 125)).resize((32, 96))
         images[pattern].putalpha(255)
@@ -46,6 +63,7 @@ def textures(images, source_art):
 
 
 def garment(m, x, width, top, bottom, col):
+    start = len(m.faces)
     # A shallow closed, creased cloth shell preserves volume in side/rear views.
     rows = []
     for z, w, y in (
@@ -71,10 +89,10 @@ def garment(m, x, width, top, bottom, col):
                 (a[j], a[k], b[k], b[j]),
                 col,
                 [
-                    (j % 2, 1 - ri / 3),
-                    (k % 2, 1 - ri / 3),
-                    (k % 2, 1 - (ri + 1) / 3),
-                    (j % 2, 1 - (ri + 1) / 3),
+                    (j % 2, 1 - (a[j][2] - bottom) / (top - bottom)),
+                    (k % 2, 1 - (a[j][2] - bottom) / (top - bottom)),
+                    (k % 2, 1 - (b[j][2] - bottom) / (top - bottom)),
+                    (j % 2, 1 - (b[j][2] - bottom) / (top - bottom)),
                 ],
             )
     for sign in (-1, 1):
@@ -86,9 +104,19 @@ def garment(m, x, width, top, bottom, col):
             6,
         )
 
+    depth = (
+        0.18 if col.endswith("_pattern") else 0.13 if col.endswith("_floral") else 0.15
+    )
+    for i in range(start, len(m.faces)):
+        points, key, uv = m.faces[i]
+        m.faces[i] = ([(x, y + depth, z) for x, y, z in points], key, uv)
 
-def whole(images, source_art):
+
+def whole(images, source_art, facing="S"):
     white, marble, pattern = textures(images, source_art)
+    # Opposing source views expose different patterned garments.
+    central_pattern = pattern if facing == "S" else "raccoon_wardrobe4_floral"
+    side_pattern = "raccoon_wardrobe4_floral" if facing == "S" else pattern
     edge = solid(images, "edge", (183, 183, 173))
     gold = solid(images, "antique_gold", (151, 125, 65))
     linen = solid(images, "linen", (226, 218, 187))
@@ -125,6 +153,16 @@ def whole(images, source_art):
         (1.04, 2.72),
         (1.08, 2.71),
     ]
+    m.face(
+        [
+            (-0.08, y0 - 0.025, 2.675),
+            (-0.08, y1 + 0.015, 2.675),
+            (1.08, y1 + 0.015, 2.675),
+            (1.08, y0 - 0.025, 2.675),
+        ],
+        white,
+        [(0, 0), (0, 1), (1, 1), (1, 0)],
+    )
     for (a, za), (b, zb) in zip(cap, cap[1:]):
         m.face(
             [
@@ -169,8 +207,20 @@ def whole(images, source_art):
         for z in (0.315, 2.42, 2.49):
             box(m, (x - 0.045, x + 0.045, 0.375, 0.475, z, z + 0.04), white)
         box(m, (x - 0.009, x + 0.009, 0.46, 0.466, 0.53, 2.36), edge)
-        for z in (2.25, 2.32, 2.39):
-            m.ellipsoid(x, 0.476, z, 0.012, 0.008, 0.025, gold, 6, 4)
+        m.segment((x, 0.476, 2.01), (x, 0.476, 2.40), 0.005, gold, 6)
+        for i in range(6):
+            z = 2.045 + i * 0.064
+            m.ellipsoid(
+                x + (0.012 if i % 2 else -0.012),
+                0.478,
+                z,
+                0.016,
+                0.008,
+                0.026,
+                gold,
+                6,
+                4,
+            )
     # Central lower opening has the reference's rounded U-shaped frame.
     path = (
         [(0.10, 0.46, 2.52)]
@@ -205,14 +255,14 @@ def whole(images, source_art):
         (-0.27, 0.20, 2.37, 0.96, cream),
         (-0.02, 0.22, 2.37, 1.04, cream),
         (0.24, 0.25, 2.37, 0.80, brown),
-        (0.50, 0.26, 2.37, 1.02, pattern),
-        (0.74, 0.23, 2.37, 0.95, "raccoon_wardrobe4_floral"),
+        (0.50, 0.32, 2.37, 1.02, central_pattern),
+        (0.74, 0.30, 2.37, 0.95, side_pattern),
         (1.02, 0.22, 2.37, 0.94, brown),
         (1.25, 0.20, 2.37, 1.03, cream),
     ):
-        m.segment((x, 0.03, 2.40), (x, 0.11, 2.35), 0.006, steel, 5)
-        m.segment((x - width * 0.38, 0.11, 2.26), (x, 0.11, 2.35), 0.008, steel, 5)
-        m.segment((x, 0.11, 2.35), (x + width * 0.38, 0.11, 2.26), 0.008, steel, 5)
+        m.segment((x, 0.03, 2.40), (x, 0.26, 2.35), 0.006, steel, 5)
+        m.segment((x - width * 0.38, 0.26, 2.26), (x, 0.26, 2.35), 0.008, steel, 5)
+        m.segment((x, 0.26, 2.35), (x + width * 0.38, 0.26, 2.26), 0.008, steel, 5)
         garment(m, x, width, top, bottom, col)
     for x, col, w in (
         (-0.23, blue, 0.26),
@@ -237,6 +287,6 @@ def make(owner, name, props, values, image, images, source_art=None):
     p = dict(props)
     p["_GridCells"] = ((0, 0), (1, 0)) if p["Facing"] == "S" else ((0, 0), (0, 1))
     return (
-        orient(whole(images, source_art), p),
-        "Ivory/gold open wardrobe with tiered cornice, curved frame, clothes and lower storage",
+        orient(whole(images, source_art, p["Facing"]), p),
+        "Ivory/gold open wardrobe with molded cornice, curved frame, facing-specific fabrics and lower storage",
     )

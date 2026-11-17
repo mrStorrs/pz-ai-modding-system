@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **75/568 families and 258/1,621 variants reviewed.**
+2026-11-16. **77/568 families and 268/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-493 families and 1,363 variants are unreviewed. In-game checks remain pending.
+491 families and 1,353 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 469,879 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 473,511 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
-These are static counts, not measured frame times. All 172 offline regressions and
+These are static counts, not measured frame times. All 176 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -907,3 +907,36 @@ load-list or save changes. Live remains23726e0. Wardrobe4/5 remain explicitly
 unapproved; their parent fixes continue while released builders get new families.
 
 Approved cloth/ornament/book-rack checkpoint: `5d6f5ccc6cdce00c90d0462e9b82a9050df631e4`.
+
+
+Final original wardrobe handoffs: Wardrobe4/5 are approved (ten sprites).
+Parent retained the ivory wardrobe's raised flat-center/rolled-shoulder cap,
+closed every molding row and its overhanging underside, refined the rounded
+U-frame and added source-style gilt leaf drops. A transparent margin in the
+marble sample was removed before forcing opacity; it had produced black cap
+wedges. Correct vertical panel UVs and consistent physical fabric density
+retain the source veins/prints. Coats sit forward with finite sleeves/hangers;
+the central striped S and floral E coats follow the actual supplied artwork.
+The six-bay walnut wardrobe retains source-specific E contents, with rounded
+folded linens, actual drawer pulls and warm interior backing. Parent repaired
+short hanging-cloth profiles whose row heights had reversed; all shell normals
+now face outward for short and long garments. Hidden backs are inferred.
+
+All four source/before/exported front/rear/side whole-assembly comparisons in
+`.runtime/model-quality/raccoon-wardrobe45-review-v3/00.png` were inspected.
+Native loading passes1,621 bindings, zero unresolved,473,511 triangles total,
+max4,912 and unchanged17-page/106.25MiB four-mip RGBA budget. All other1,611
+OBJ vertex/normal streams match5d6f5cc; original source properties, hashes,
+catalogue and exclusions match. All176 regressions and RuffF821/F823 checks
+pass, including closed cap underside, facing-specific fabric, uniform print
+density and outward short-cloth profiles. No remaining static findings for
+these two families. In-game placement/pickup, container access, cell assembly,
+glazing/camera appearance and measured frame times remain pending. No runtime
+Lua or game behavior was added.
+
+Rollback: `.runtime/model-quality/raccoon-wardrobe45-before-20261116-162926/`
+(1,668 mod files plus seven configs SHA-verified at5d6f5cc). No live, map,
+load-list or save changes; live remains23726e0. All nine original initial-build
+handoffs are now parent-approved; their slots continue with different families.
+
+Approved final original wardrobes checkpoint: `f0276e5b7dd18f6ffd6a3b5702516d7daeb4f7fb`.

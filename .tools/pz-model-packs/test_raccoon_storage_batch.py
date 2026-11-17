@@ -37,6 +37,8 @@ class StorageBatchTests(unittest.TestCase):
                 images = {}
                 if module == walnut:
                     full = module.whole(images, source, (v, im))
+                elif module == ivory:
+                    full = module.whole(images, source, facing)
                 elif module == filled:
                     full = module.whole(images, im, v, facing)
                 else:
@@ -95,6 +97,12 @@ class StorageBatchTests(unittest.TestCase):
         self.assertGreater(center - edge, 0.09)
         for z in (2.607, 2.647):
             self.assertLess(first_surface(m, (-0.3, 2, z), (0, -1, 0)), 2)
+
+    def test_ivory_cap_overhang_has_a_closed_underside(self):
+        m = ivory.whole({}, art())
+        self.assertAlmostEqual(
+            2.66 + first_surface(m, (0.5, 0.442, 2.66), (0, 0, 1)), 2.675
+        )
 
     def test_pillow_seam_closes_every_edge(self):
         from collections import Counter

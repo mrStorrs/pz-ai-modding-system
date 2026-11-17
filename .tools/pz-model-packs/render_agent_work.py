@@ -3,6 +3,10 @@ import json
 
 root = Path(__file__).resolve().parents[2]
 data = json.loads((root / ".model-quality/agent-work.json").read_text())
+pending = [a for a in data["assignments"] if not a["status"].startswith("Approved")]
+assert data["thread_limit"] <= 10 and len(pending) <= data["build_slots"] <= 9
+assert len({a["agent"] for a in pending}) == len(pending)
+assert data["finishing_owner"] == "parent" and data["fixes_returned_to_agents"] is False
 lines = [
     "# Model agent work tracker",
     "",
