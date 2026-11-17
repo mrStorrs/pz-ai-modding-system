@@ -25,20 +25,21 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/metal_ladder | shisan_furniture_2 / Fire Fighting / Cabinet | 2 | Approved / committed | [fire_cabinet](.runtime/model-quality/agent-rolling/fire_cabinet/REPORT.md) | 089950cec4614d129c72359ec2bd02844634163d |
 | /root/vending_machine | shisan_furniture_2 / Fuel Station / New | 2 | Approved / committed | [fuel_new](.runtime/model-quality/agent-rolling/fuel_new/REPORT.md) | 089950cec4614d129c72359ec2bd02844634163d |
 | /root/wardrobe1 | shisan_furniture_2 / Metal / Bookshelf | 4 | Approved / committed | [metal_bookshelf](.runtime/model-quality/agent-rolling/metal_bookshelf/REPORT.md) | 5d6f5ccc6cdce00c90d0462e9b82a9050df631e4 |
-| /root/frozen_display | shisan_furniture_2 / Military / Crate2 | 4 | Parent review / finishing | [military_crate2](.runtime/model-quality/agent-rolling/military_crate2/REPORT.md) | Pending |
-| /root/indoor_bin | shisan_furniture_2 / Military / Crate1 | 2 | Parent review / finishing | [military_crate1](.runtime/model-quality/agent-rolling/military_crate1/REPORT.md) | Pending |
-| /root/metal_ladder | shisan_furniture_2 / Military / GunLocker1 | 2 | Parent review / finishing | [gun_locker1](.runtime/model-quality/agent-rolling/gun_locker1/REPORT.md) | Pending |
-| /root/vending_machine | shisan_furniture_2 / Fuel Station / Old | 2 | Parent review / finishing | [fuel_old](.runtime/model-quality/agent-rolling/fuel_old/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_2 / Military / Crate2 | 4 | Approved / committed | [military_crate2](.runtime/model-quality/agent-rolling/military_crate2/REPORT.md) | 818c397744f08445c0f760e7fd8d8635a1bcedb3 |
+| /root/indoor_bin | shisan_furniture_2 / Military / Crate1 | 2 | Approved / committed | [military_crate1](.runtime/model-quality/agent-rolling/military_crate1/REPORT.md) | 818c397744f08445c0f760e7fd8d8635a1bcedb3 |
+| /root/metal_ladder | shisan_furniture_2 / Military / GunLocker1 | 2 | Approved / committed | [gun_locker1](.runtime/model-quality/agent-rolling/gun_locker1/REPORT.md) | 818c397744f08445c0f760e7fd8d8635a1bcedb3 |
+| /root/vending_machine | shisan_furniture_2 / Fuel Station / Old | 2 | Approved / committed | [fuel_old](.runtime/model-quality/agent-rolling/fuel_old/REPORT.md) | 818c397744f08445c0f760e7fd8d8635a1bcedb3 |
 | /root/luxury_bed | shisan_furniture_2 / Magazine Rack / Entertainment | 4 | Parent review / finishing | [magazine_entertainment](.runtime/model-quality/agent-rolling/magazine_entertainment/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_furniture_2 / Newspaper / Shelf | 4 | Parent review / finishing | [newspaper_shelf](.runtime/model-quality/agent-rolling/newspaper_shelf/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_furniture_2 / Military / GunLocker2 | 2 | Parent review / finishing | [gun_locker2](.runtime/model-quality/agent-rolling/gun_locker2/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_furniture_2 / Military / Crate3 | 4 | Parent review / finishing | [military_crate3](.runtime/model-quality/agent-rolling/military_crate3/REPORT.md) | Pending |
+| /root/wardrobe4 | shisan_furniture_2 / Magazine Rack / Sexy | 4 | Parent review / finishing | [magazine_sexy](.runtime/model-quality/agent-rolling/magazine_sexy/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_2 / Cyberpunk / Crate4 | 2 | Parent review / finishing | [cyber_crate4](.runtime/model-quality/agent-rolling/cyber_crate4/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_furniture_2 / Modern / Supermarket Shelves1 | 6 | Parent review / finishing | [supermarket_shelves1](.runtime/model-quality/agent-rolling/supermarket_shelves1/REPORT.md) | Pending |
+| /root/vending_machine | shisan_furniture_2 / Modern / Supermarket Shelves2 | 4 | Parent review / finishing | [supermarket_shelves2](.runtime/model-quality/agent-rolling/supermarket_shelves2/REPORT.md) | Pending |
 
 ## Pending parent findings
 
-- **military_crate2**: Parent preparing attached end-grip plates while retaining all four source facings and off-center origin.
-- **military_crate1**: Parent preparing grounded wrapped cargo and conforming straps, preserving open chest and source lid markings.
-- **gun_locker1**: Parent preparing true front-door camouflage with original emblem/pull pixels removed beneath physical fixtures.
-- **fuel_old**: Parent preparing rectangular roof UVs, correct source roof orientation and softened canopy corners.
 
 ## Parent finishing queue
 

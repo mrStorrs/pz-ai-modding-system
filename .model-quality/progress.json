@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "f0276e5b7dd18f6ffd6a3b5702516d7daeb4f7fb",
+      "review_commit": "818c397744f08445c0f760e7fd8d8635a1bcedb3",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10996,8 +10996,12 @@
             "shisan_furniture_2_100",
             "shisan_furniture_2_101"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-military-fuel-review-v1/",
+            ".runtime/model-quality/raccoon-chest-final-review/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "84d92716cf2f": {
           "label": "shisan_furniture_2 / Magazine Rack / Entertainment",
@@ -11054,8 +11058,12 @@
             "shisan_furniture_2_88",
             "shisan_furniture_2_89"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-military-fuel-review-v1/",
+            ".runtime/model-quality/raccoon-chest-final-review/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "66351d59c7df": {
           "label": "shisan_furniture_2 / Military / Crate2",
@@ -11065,8 +11073,12 @@
             "shisan_furniture_2_82",
             "shisan_furniture_2_83"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-military-fuel-review-v1/",
+            ".runtime/model-quality/raccoon-chest-final-review/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "9cb04e7cbdd4": {
           "label": "shisan_furniture_2 / Military / Crate3",
@@ -11085,8 +11097,12 @@
             "shisan_furniture_2_90",
             "shisan_furniture_2_91"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-military-fuel-review-v1/",
+            ".runtime/model-quality/raccoon-chest-final-review/",
+            ".model-quality/raccoon-review.md"
+          ]
         },
         "c129b54fcaed": {
           "label": "shisan_furniture_2 / Military / GunLocker2",

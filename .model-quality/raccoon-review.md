@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **77/568 families and 268/1,621 variants reviewed.**
+2026-11-16. **81/568 families and 278/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-491 families and 1,353 variants are unreviewed. In-game checks remain pending.
+487 families and 1,343 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 473,511 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 484,979 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
-These are static counts, not measured frame times. All 176 offline regressions and
+These are static counts, not measured frame times. All 180 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -56,7 +56,7 @@ Verified phase rollback: `.runtime/model-quality/raccoon-before-20261116-132238/
 closure, test-object injection, save mutation or automatic save backup occurred.
 The live project remains at baseline 23726e0; this worktree is not installed.
 
-All 12 kitchen families (40 variants) are now approved. All three TV families (ten variants) are approved. Two timber-support families (eight variants) are approved. Both covered-body families (eight variants) are approved. The coffee cart (two variants) is approved. Next: nine shisan_furnace families (32 variants), starting with the grinder preparation table.
+All 12 kitchen families (40 variants) are now approved. All three TV families (ten variants) are approved. Two timber-support families (eight variants) are approved. Both covered-body families (eight variants) are approved. The coffee cart (two variants) is approved. All fourteen shisan_furnace families (50 variants) are approved. Current work uses continuous family builders with parent review and finishing; exact pending families are in MODEL_AGENT_WORK.md.
 Keep all unreviewed families explicit in the shared progress ledger.
 
 Approved bathroom checkpoint: `de2b26300b5cabd9221feb1494918dec775c63cc`.
@@ -940,3 +940,43 @@ load-list or save changes; live remains23726e0. All nine original initial-build
 handoffs are now parent-approved; their slots continue with different families.
 
 Approved final original wardrobes checkpoint: `f0276e5b7dd18f6ffd6a3b5702516d7daeb4f7fb`.
+
+
+Military/fuel checkpoint: four families/ten sprites are approved. The open
+Crate1 chest has finite divided walls, raised framed timber lid with original
+markings, recessed handgrips, hinges and individually modeled pale cargo.
+Parent grounded the wrapped bundles/end cargo on the floor, raised visible
+ends toward the source rim, and conformed narrow wrapping bands to the actual
+bundle surface. Exact narrow cargo type is ambiguous in the art; its pale
+irregular silhouette is retained. Crate2 keeps four facings and its original
+negative-Y placement, separate lid/gasket, source stencil, corner protectors,
+straps/latches and end grips. Parent attached its grip plates to the shell while
+retaining real grip air gaps. GunLocker1 has a closed left door, open right
+shelves/low cubby, pull and isolated original white emblem; parent replaced
+repeated door camouflage with the original front pattern, removing printed
+fixtures underneath actual geometry. Fuel Old retains actual display/payment
+recesses, ribbed corroded columns, individual nozzle grips/hoses and worn red
+canopy; parent corrected roof UV orientation and softened its corners. Hidden
+backs/service panels are inferred. No runtime Lua or game behavior added.
+
+All ten source/before/exported front/rear/side comparisons across both pages of
+`.runtime/model-quality/raccoon-military-fuel-review-v1/` were inspected.
+`.runtime/model-quality/raccoon-chest-final-review/00.png` supersedes both chest
+cargo-height views and was inspected. Native loading passes1,621 bindings, zero
+unresolved,484,979 triangles, max4,912 and unchanged17-page/106.25MiB four-mip
+texture budget. All other1,611 OBJ vertex/normal streams matchf0276e5; original
+source properties, hashes, catalogue and exclusions match. All180 regressions
+and RuffF821/F823 checks pass; final cargo geometry repeats its four relevant
+probes and the full native loader. Tests protect grounded cargo, four crate
+poses, actual locker door/open bays and rectangular pump roof UVs/recess. No
+remaining static findings for these families. In-game placement/pickup, storage
+access, alignment/camera appearance and measured frame times remain pending.
+
+Rollback: `.runtime/model-quality/raccoon-military-fuel-before-20261116-164936/`
+(1,668 mod files plus seven configs SHA-verified atf0276e5). No live, map,
+load-list or save changes; live remains23726e0. Three builders were released
+after final native/source review while the last chest adjustment integrated;
+completion totals were held until this shared asset commit. Rolling work
+continues with the returned racks/locker and new crate/shelving handoffs.
+
+Approved military/fuel checkpoint: `818c397744f08445c0f760e7fd8d8635a1bcedb3`.
