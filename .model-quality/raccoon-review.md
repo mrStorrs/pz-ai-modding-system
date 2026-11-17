@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **181/568 families and 591/1,621 variants reviewed.**
+2026-11-17. **182/568 families and 595/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-387 families and 1,030 variants are not yet completed. In-game checks remain pending.
+386 families and 1,026 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 947,401 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 949,257 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
-These are static counts, not measured frame times. All 290 offline regressions and
+These are static counts, not measured frame times. All 292 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2663,3 +2663,17 @@ Rollback `.runtime/model-quality/raccoon-arcade-machine3-before-20261117-071621/
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved arcade-machine3 integration: `d883fa13fd60b693136b4138e6bded32897406d4`.
+
+
+One ArcadeMachine2 family/four sprites passed parent finishing; builder immediately moved to Bar Table2. Two-cell military flight simulator retains original monitor/marquee scenes, shark arch, star/stripe livery and real open entry. Parent aligned arch/lower-wall interfaces, refined20-sided curved forms, added sloping seat back/yoke grips/chassis fittings and source-resolution seat badge, recovered both observed livery sides and corrected source monitor-occlusion rays to avoid stamping foreground screens on underlying metal. Exact native4/2192, both whole actual-export front/rear/side views, floorZ0/zero duplicates, partition area error<1e-7, cold/warm mesh/source integrity and entry ray reaching actual inner back .71m beyond mouth pass. Two regressions protect entry and known opposite-side art. Full native1617/949257 and292 regressions pass;1613 outside-target vertex/normal streams/source metadata unchanged. Four excluded variants unchanged. Small rivets/dials and truly unobserved rear details remain approximations; runtime placement/seating/pickup/camera and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 949,257
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 292 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-arcade-machine2-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against d883fa1. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-arcade-machine2-before-20261117-072500/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved arcade-machine2 integration: `97122e871c4d8ccc8c5be2865b9f05f7d40a60cc`.

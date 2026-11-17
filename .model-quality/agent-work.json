@@ -1847,12 +1847,12 @@
         "shisan_furniture_5_91"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Approved / awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/arcade_machine2",
       "parent_findings": [
         "Parent added both observed livery sides with correct monitor occlusion ray, aligned arch/wall interfaces and20-side rounded outline, added sloping seat back/yoke grips/chassis fittings and source-resolution badge. Native4/2192, all actual views, footwell ray .71m to actual inner back, floor0/zero dup/area/cache/source integrity passed."
       ],
-      "approved_commit": null
+      "approved_commit": "97122e871c4d8ccc8c5be2865b9f05f7d40a60cc"
     },
     {
       "slug": "arcade_machine3",
@@ -2065,11 +2065,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve Silent Scope arcade with both illustrated sides and refined rifle pedestal committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "d883fa13fd60b693136b4138e6bded32897406d4",
-    "last_approved_asset_commit": "d883fa13fd60b693136b4138e6bded32897406d4",
-    "visual_evidence": ".runtime/model-quality/raccoon-arcade-machine3-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-arcade-machine3-v1-build.log"
+    "status": "Approve military flight arcade with open entry and both observed body sides committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "97122e871c4d8ccc8c5be2865b9f05f7d40a60cc",
+    "last_approved_asset_commit": "97122e871c4d8ccc8c5be2865b9f05f7d40a60cc",
+    "visual_evidence": ".runtime/model-quality/raccoon-arcade-machine2-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-arcade-machine2-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

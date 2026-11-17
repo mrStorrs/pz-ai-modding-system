@@ -126,7 +126,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/frozen_display | shisan_furniture_5 / Bar / Kitagawa | 4 | Excluded / sexualized depiction of minor; no model draft | [bar_kitagawa](.runtime/model-quality/agent-rolling/bar_kitagawa/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_5 / Arcade / Machine5 | 2 | Approved / committed | [arcade_machine5](.runtime/model-quality/agent-rolling/arcade_machine5/REPORT.md) | 4671d16b0a8962e17edf3f02dc234f6205d5937d |
 | /root/luxury_bed | shisan_furniture_5 / Arcade / Machine1 | 8 | Draft ready / parent review | [arcade_machine1](.runtime/model-quality/agent-rolling/arcade_machine1/REPORT.md) | Pending |
-| /root/wardrobe1 | shisan_furniture_5 / Arcade / Machine2 | 4 | Approved / awaiting integration | [arcade_machine2](.runtime/model-quality/agent-rolling/arcade_machine2/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_furniture_5 / Arcade / Machine2 | 4 | Approved / committed | [arcade_machine2](.runtime/model-quality/agent-rolling/arcade_machine2/REPORT.md) | 97122e871c4d8ccc8c5be2865b9f05f7d40a60cc |
 | /root/wardrobe3 | shisan_furniture_5 / Arcade / Machine3 | 4 | Approved / committed | [arcade_machine3](.runtime/model-quality/agent-rolling/arcade_machine3/REPORT.md) | d883fa13fd60b693136b4138e6bded32897406d4 |
 | /root/metal_ladder | shisan_furniture_5 / Arcade / Machine4 | 4 | Draft ready / parent review | [arcade_machine4](.runtime/model-quality/agent-rolling/arcade_machine4/REPORT.md) | Pending |
 | /root/vending_machine | shisan_furniture_5 / Industrial / Plank | 4 | Approved / committed | [industrial_plank](.runtime/model-quality/agent-rolling/industrial_plank/REPORT.md) | 4a943311541874169b4792415e6bf687324bde7a |
