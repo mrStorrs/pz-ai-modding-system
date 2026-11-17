@@ -279,6 +279,9 @@ from raccoon_decorative_light import make as raccoon_decorative_light_model
 from raccoon_metal_stove1 import make as raccoon_metal_stove1_model
 from raccoon_bar_robot import make as raccoon_bar_robot_model
 from raccoon_juke_box import make as raccoon_juke_box_model
+from raccoon_metal_low_rack import make as raccoon_metal_low_rack_model
+from raccoon_decoration_crane import make as raccoon_decoration_crane_model
+from raccoon_pinball_machine import make as raccoon_pinball_machine_model
 from furniture_scope import reason as scope_reason
 from display_props import make as display_model
 from clutter_hulls import make as clutter_model
@@ -897,6 +900,9 @@ def build(owner, update=False, output=None):
             partial(raccoon_metal_stove1_model, source_art=art),
             partial(raccoon_bar_robot_model, source_art=art),
             partial(raccoon_juke_box_model, source_art=art),
+            partial(raccoon_metal_low_rack_model, source_art=art),
+            partial(raccoon_decoration_crane_model, source_art=art),
+            partial(raccoon_pinball_machine_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(

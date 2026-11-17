@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **281/568 families and 883/1,621 variants reviewed.**
+2026-11-17. **284/568 families and 891/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-287 families and 738 variants are not yet completed. In-game checks remain pending.
+284 families and 730 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,382,800 triangles, maximum 4,986, 20 atlas pages, 174,080,000 RGBA
+budget: 1,395,520 triangles, maximum 4,986, 20 atlas pages, 174,080,000 RGBA
 bytes with four mip levels (166.02 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3209,3 +3209,17 @@ Rollback `.runtime/model-quality/raccoon-refined-grounded-marquee-and-griddle-be
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-grounded-marquee-and-griddle integration: `0cca8a1a2f5b0feb3bb2a75db025882750c9254b`.
+
+
+Three self-refined families/eight original sprites, independently parent-reviewed. Pachinko (original Pinball metadata retained): actual finite upright cabinet/R ornament, genuine bowl/openings/support, recessed display/payment housing/three controls, original graphics and raised side panels. Parent fresh native2/1040 and exact tested exports/current generator verified; all facings actual front/rear/side/fixed-scale source inspected,29 closed positive parts/facing,63 actual positive-interior joints connect fixtures to floor, real openings/localUV/source/cold-warm/reverse pass; source silhouette .9559/.9593. Purple bird sculpture: actual tapered tail/rounded breast/curved neck/head/hook, two bent legs and flattened feet supported on round plinth, original two wing finishes retained. Parent fresh native2/4384 and exact tested exports/current generator verified, all actual facings/fixed source inspected.9 closed positive parts,9 intended body/neck/beak/hip/leg/foot/plinth contact pairs pass; floor0/feet3mm embed/localUV/source/cache pass; thin source legs/shadows reduce mask IoU .7262/.7446 despite fixed bounds within1pixel, no independent refitting. Metal LowRack: parent fresh native4/8320 and byte-identical OBJ/MTL/PNG/current generator verified; all actual whole/individual section front/rear/side and fixed source overlays inspected. Three continuous shelves/four corner posts, truly slatted crate/open liner/folded flap and printed food bin, empty left bays, no middle posts/walls invented. Parent reran actual raw/S/E checks:126 closed positive parts, no duplicate triangles, exclusive partition areaerror8.26e-7, outward/unit normals/localUV/source/cache/reverse and all four floor/post/shelf/collar/apron/48bolt/crate/liner/flap/binfeet joints plus true openings pass. Whole fixed IoU .9361/.9322; original baked per-cell ownership differs from physically isolated cuts, recorded section-context evidence retained. Parent removed unused standalone scratch path setup from promoted rack; no geometry changes. Hidden rear details and exact tiny bird toes/source antialias/baked shadows inferred. All builders immediately handed different families; Cammy/Searchlight stay parent finishing and uncredited. No gameplay/runtime changes or measured in-game performance claims.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,395,520
+triangles, max 4,986, 20 pages and 166.02 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-pachinko-bird-open-rack-geometry-delta.json` verifies all 1,609 outside-target
+vertex/normal streams and source metadata against 0cca8a1a2f5b0feb3bb2a75db025882750c9254b. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-pachinko-bird-open-rack-before-20261117-153342/` contains 1,672 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-pachinko-bird-open-rack integration: `bcf7257bd680921e225d4f129d64a414a7383686`.

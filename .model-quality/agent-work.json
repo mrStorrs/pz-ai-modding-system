@@ -3721,10 +3721,12 @@
         "shisan_bar_59"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/metal_low_rack",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent exact fresh exports and all whole/section/fixed views reviewed; actual geometry validation passes."
+      ],
+      "approved_commit": "bcf7257bd680921e225d4f129d64a414a7383686",
       "refinement_owner": "/root/indoor_bin",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3755,7 +3757,7 @@
         "shisan_bar_55"
       ],
       "agent": "/root/frozen_display",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/metal_kitchen_rack",
       "parent_findings": [],
       "approved_commit": null,
@@ -3770,12 +3772,12 @@
         "shisan_bar_87"
       ],
       "agent": "/root/vending_machine",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/pinball_machine",
       "parent_findings": [
         "Parent fresh native2/1040, exact tested OBJ/MTL/PNG/currentgenerator verified. Actual both source-before/front/rear/side/fixed-source evidence inspected. True object upright PACHINKO cabinet with finite R ornament/real bowl+lower opening, sloped controls/three buttons/payment housing, actual long frontslot/recessed backwall/display .006 behindbezel/raised sideplates and both known side graphics retained.29 closed positive components/facing/no duplicates/localUV/source/cache/reverse/metadata pass;63 actual positive-interior joints/facing connect all to floor, both Rfeet inroof and genuine opening/recess probes pass. Source IoU .9559/.9593, tiny R/trim raster limits and hidden rear inferred. No final correction needed."
       ],
-      "approved_commit": null,
+      "approved_commit": "bcf7257bd680921e225d4f129d64a414a7383686",
       "refinement_owner": "/root/vending_machine",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3787,10 +3789,12 @@
         "shisan_bar_71"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/decoration_crane",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent fresh native2/4384, exact tested OBJ/MTL/PNG/currentgenerator verified. Actual both source-before/front/rear/side/fixed-source views inspected. Actual weathered purple long-neck bird sculpture on round plinth, pointed tail/curved neck/head/hook/two bent legs/flat feet matches reference; both observed wing finishes retained.9 closed positive parts/facing/no duplicates/localUV/source/cache/metadata/opaque pass; actual body-neck-head-beak and both hip-leg-foot-plinth pairs intersect, feet .003 embed/plinth floor0. Thin legs/source shadows and antialias limit fullmask IoU .7262/.7446; source and model bounds within1pixel, unknown tiny toe/back details inferred without invention. No final correction needed."
+      ],
+      "approved_commit": "bcf7257bd680921e225d4f129d64a414a7383686",
       "refinement_owner": "/root/wardrobe3",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3834,9 +3838,11 @@
         "shisan_furniture_3_23"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/vending_machine4",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent fresh native2/1544; exact tested exports/generator identity; all actual/fixed source views inspected; reran actual23-positive-parts/23-joint graph/pickup-air/solid-back/floor/localUV/source/cache probes. No remaining static finding."
+      ],
       "approved_commit": null,
       "refinement_owner": "/root/wardrobe5",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
@@ -3855,6 +3861,56 @@
       "approved_commit": null,
       "refinement_owner": "/root/vending_machine",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "plant3",
+      "family": "Eecorate / Plant3",
+      "sprites": [
+        "shisan_plant_40"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/plant3",
+      "parent_findings": [],
+      "approved_commit": null,
+      "refinement_owner": "/root/wardrobe3",
+      "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
+    },
+    {
+      "slug": "plant4",
+      "family": "shisan_plant / Eecorate / Plant4",
+      "sprites": [
+        "shisan_plant_41"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/plant4",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "plant5",
+      "family": "shisan_plant / Eecorate / Plant5",
+      "sprites": [
+        "shisan_plant_42"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/plant5",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "plant6",
+      "family": "shisan_plant / Eecorate / Plant6",
+      "sprites": [
+        "shisan_plant_43"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/plant6",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -3921,14 +3977,30 @@
       "family": "industrial_searchlight",
       "status": "Parent finishing / not approved: cap/header and small contours",
       "artifacts": ".runtime/model-quality/industrial-searchlight-parent"
+    },
+    {
+      "family": "metal_low_rack",
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/metal-low-rack-parent",
+      "approved_commit": "bcf7257bd680921e225d4f129d64a414a7383686"
+    },
+    {
+      "family": "vending_machine4",
+      "status": "Parent finishing / approved awaiting integration",
+      "artifacts": ".runtime/model-quality/vending-machine4-parent"
+    },
+    {
+      "family": "metal_kitchen_rack",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/metal-kitchen-rack-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve grounded marquee griddle bartender robot and electronic jukebox committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "0cca8a1a2f5b0feb3bb2a75db025882750c9254b",
-    "last_approved_asset_commit": "0cca8a1a2f5b0feb3bb2a75db025882750c9254b",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-grounded-marquee-and-griddle-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-grounded-marquee-and-griddle-v1-build.log"
+    "status": "Approve refined pachinko bird sculpture and open metal rack committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "bcf7257bd680921e225d4f129d64a414a7383686",
+    "last_approved_asset_commit": "bcf7257bd680921e225d4f129d64a414a7383686",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-pachinko-bird-open-rack-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-pachinko-bird-open-rack-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

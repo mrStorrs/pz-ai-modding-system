@@ -233,15 +233,19 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe5 | Juke / Box | 4 | Approved / committed | [juke_box](.runtime/model-quality/agent-rolling/juke_box/REPORT.md) | 0cca8a1a2f5b0feb3bb2a75db025882750c9254b |
 | /root/luxury_bed | Kitchen / Rack | 4 | Refining / reference matching | [kitchen_rack](.runtime/model-quality/agent-rolling/kitchen_rack/REPORT.md) | Pending |
 | /root/wardrobe1 | Metal / Locker | 6 | Refining / reference matching | [metal_locker](.runtime/model-quality/agent-rolling/metal_locker/REPORT.md) | Pending |
-| /root/indoor_bin | Metal / LowRack | 4 | Refining / reference matching | [metal_low_rack](.runtime/model-quality/agent-rolling/metal_low_rack/REPORT.md) | Pending |
+| /root/indoor_bin | Metal / LowRack | 4 | Approved / committed | [metal_low_rack](.runtime/model-quality/agent-rolling/metal_low_rack/REPORT.md) | bcf7257bd680921e225d4f129d64a414a7383686 |
 | /root/vending_machine | Metal / Stove1 | 2 | Approved / committed | [metal_stove1](.runtime/model-quality/agent-rolling/metal_stove1/REPORT.md) | 0cca8a1a2f5b0feb3bb2a75db025882750c9254b |
-| /root/frozen_display | Metal / kitchenRack | 4 | Refining / reference matching | [metal_kitchen_rack](.runtime/model-quality/agent-rolling/metal_kitchen_rack/REPORT.md) | Pending |
-| /root/vending_machine | Pinball / Machine | 2 | Parent finishing / approved awaiting integration | [pinball_machine](.runtime/model-quality/agent-rolling/pinball_machine/REPORT.md) | Pending |
-| /root/wardrobe3 | Decoration / Crane | 2 | Refining / reference matching | [decoration_crane](.runtime/model-quality/agent-rolling/decoration_crane/REPORT.md) | Pending |
+| /root/frozen_display | Metal / kitchenRack | 4 | Parent finishing / independent review | [metal_kitchen_rack](.runtime/model-quality/agent-rolling/metal_kitchen_rack/REPORT.md) | Pending |
+| /root/vending_machine | Pinball / Machine | 2 | Approved / committed | [pinball_machine](.runtime/model-quality/agent-rolling/pinball_machine/REPORT.md) | bcf7257bd680921e225d4f129d64a414a7383686 |
+| /root/wardrobe3 | Decoration / Crane | 2 | Approved / committed | [decoration_crane](.runtime/model-quality/agent-rolling/decoration_crane/REPORT.md) | bcf7257bd680921e225d4f129d64a414a7383686 |
 | /root/metal_ladder | Vending / Machine2 | 4 | Refining / reference matching | [vending_machine2](.runtime/model-quality/agent-rolling/vending_machine2/REPORT.md) | Pending |
 | /root/wardrobe4 | Vending / Machine3 | 2 | Refining / reference matching | [vending_machine3](.runtime/model-quality/agent-rolling/vending_machine3/REPORT.md) | Pending |
-| /root/wardrobe5 | Vending / Machine4 | 2 | Refining / reference matching | [vending_machine4](.runtime/model-quality/agent-rolling/vending_machine4/REPORT.md) | Pending |
+| /root/wardrobe5 | Vending / Machine4 | 2 | Parent finishing / approved awaiting integration | [vending_machine4](.runtime/model-quality/agent-rolling/vending_machine4/REPORT.md) | Pending |
 | /root/vending_machine | Wire Mesh / Restricted2 | 2 | Refining / reference matching | [wire_mesh_restricted2](.runtime/model-quality/agent-rolling/wire_mesh_restricted2/REPORT.md) | Pending |
+| /root/wardrobe3 | Eecorate / Plant3 | 1 | Refining / reference matching | [plant3](.runtime/model-quality/agent-rolling/plant3/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_plant / Eecorate / Plant4 | 1 | Refining / reference matching | [plant4](.runtime/model-quality/agent-rolling/plant4/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_plant / Eecorate / Plant5 | 1 | Refining / reference matching | [plant5](.runtime/model-quality/agent-rolling/plant5/REPORT.md) | Pending |
+| /root/frozen_display | shisan_plant / Eecorate / Plant6 | 1 | Refining / reference matching | [plant6](.runtime/model-quality/agent-rolling/plant6/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -259,6 +263,9 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **kfc_product_display7** — Approved / committed; `.runtime/model-quality/kfc-product-display7-parent`.
 - **kfc_product_display6** — Approved / committed; `.runtime/model-quality/kfc-product-display6-parent`.
 - **industrial_searchlight** — Parent finishing / not approved: cap/header and small contours; `.runtime/model-quality/industrial-searchlight-parent`.
+- **metal_low_rack** — Approved / committed; `.runtime/model-quality/metal-low-rack-parent`.
+- **vending_machine4** — Parent finishing / approved awaiting integration; `.runtime/model-quality/vending-machine4-parent`.
+- **metal_kitchen_rack** — Parent finishing / independent review; `.runtime/model-quality/metal-kitchen-rack-parent`.
 
 ## Gate before immediate reassignment
 
