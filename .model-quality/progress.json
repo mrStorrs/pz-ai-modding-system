@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "0d1d9baca77e62e266278f0017f69f059050a28c",
+      "review_commit": "0e15c7f93be7cc4ea4daa5128fe6c34d9848145d",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11397,8 +11397,12 @@
             "shisan_furniture_3_69",
             "shisan_furniture_3_70"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-figure-display-pack-review-v1",
+            ".runtime/model-quality/raccoon-figure-display-geometry-delta.json"
+          ],
+          "review_commit": "0e15c7f93be7cc4ea4daa5128fe6c34d9848145d"
         },
         "b601b7d5c8b2": {
           "label": "shisan_furniture_3 / Medicine / Cabinet",
@@ -11661,8 +11665,12 @@
             "shisan_furniture_4_34",
             "shisan_furniture_4_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/raccoon-figure-display-pack-review-v1",
+            ".runtime/model-quality/raccoon-figure-display-geometry-delta.json"
+          ],
+          "review_commit": "0e15c7f93be7cc4ea4daa5128fe6c34d9848145d"
         },
         "e13ca6a9c324": {
           "label": "shisan_furniture_4 / Bin / StreetBin3",

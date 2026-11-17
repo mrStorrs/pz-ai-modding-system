@@ -103,6 +103,8 @@ from raccoon_vegetable_rack3 import make as raccoon_vegetable_rack3_model
 from raccoon_navy_insignia import make as raccoon_navy_insignia_model
 from raccoon_navy_plaque1 import make as raccoon_navy_plaque1_model
 from raccoon_navy_plaque2 import make as raccoon_navy_plaque2_model
+from raccoon_kunkun_figure import make as raccoon_kunkun_figure_model
+from raccoon_ammo_exhibition import make as raccoon_ammo_exhibition_model
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -557,6 +559,8 @@ def build(owner, update=False, output=None):
             partial(raccoon_navy_insignia_model, source_art=art),
             partial(raccoon_navy_plaque1_model, source_art=art),
             partial(raccoon_navy_plaque2_model, source_art=art),
+            partial(raccoon_kunkun_figure_model, source_art=art),
+            partial(raccoon_ammo_exhibition_model, source_art=art),
         ):
             authored = reference_model(
                 owner,

@@ -815,10 +815,10 @@
         "shisan_furniture_3_70"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kunkun_garage_kit",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "0e15c7f93be7cc4ea4daa5128fe6c34d9848145d",
       "parent_evidence": ".runtime/model-quality/kunkun-parent/final-v1",
       "approval_note": "Parent shortened/widened body, refined bob shell, lowered head and matched held ball proportions/attachment. Exact2 native and both actual source-before-front-rear-side views, source projection/ground/hand attachment checks pass; builder immediately reassigned. Fine expression/rear clothing inferred."
     },
@@ -832,10 +832,12 @@
         "shisan_furniture_4_35"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/ammo_exhibition",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "0e15c7f93be7cc4ea4daa5128fe6c34d9848145d",
+      "parent_evidence": ".runtime/model-quality/ammo-parent/final-v5",
+      "approval_note": "Parent corrected plinth/glass proportions, heavier edge posts and source-sampled fine tray grain, avoiding baked frame pixels and tiling seams. Four native exports, all alpha-aware front/rear/side views and empty-tray/ground/alpha probes pass. Builder immediately reassigned. Grain layout inferred; runtime glass sorting pending."
     },
     {
       "slug": "birdcage3",
@@ -844,10 +846,12 @@
         "shisan_furniture_4_67"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/birdcage3",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/birdcage-parent/final-v1",
+      "approval_note": "Parent raised/enlarged pale feed cup to reference and attached its bracket, smoothed dome rib segments and lightened wire edges. Native exact1, source-before-front-rear-side views and open-wire/base probes pass; builder immediately reassigned. Wire count/tiny bird features inferred; tabletop runtime pending."
     },
     {
       "slug": "fish_tank5",
@@ -930,7 +934,7 @@
         "shisan_furniture_4_22"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/tire7",
       "parent_findings": [],
       "approved_commit": null
@@ -942,8 +946,35 @@
         "shisan_furniture_4_23"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/tire8",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "tire9",
+      "family": "shisan_furniture_4 / Tire9",
+      "sprites": [
+        "shisan_furniture_4_24"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/tire9",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "tire_machine",
+      "family": "shisan_furniture_4 / Dilapidated / Tire Machine",
+      "sprites": [
+        "shisan_furniture_4_0",
+        "shisan_furniture_4_1",
+        "shisan_furniture_4_2",
+        "shisan_furniture_4_3"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/tire_machine",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -963,11 +994,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "KunKun figure individually approved; builder immediately reassigned to Tire8. Parent next reviews Ammo Exhibition.",
-    "asset_commit": "0d1d9baca77e62e266278f0017f69f059050a28c",
-    "last_approved_asset_commit": "0d1d9baca77e62e266278f0017f69f059050a28c",
-    "visual_evidence": ".runtime/model-quality/raccoon-navy-signs-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-navy-signs-v1-build.log"
+    "status": "Birdcage3 individually approved; builder immediately reassigned to Tire Machine. Parent next reviews Fish Tank5.",
+    "asset_commit": "0e15c7f93be7cc4ea4daa5128fe6c34d9848145d",
+    "last_approved_asset_commit": "0e15c7f93be7cc4ea4daa5128fe6c34d9848145d",
+    "visual_evidence": ".runtime/model-quality/raccoon-figure-display-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-figure-display-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

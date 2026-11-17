@@ -61,16 +61,18 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe1 | shisan_furniture_3 / Navy Seals / Plane | 6 | Approved / committed | [navy_seals_plane](.runtime/model-quality/agent-rolling/navy_seals_plane/REPORT.md) | 0d1d9baca77e62e266278f0017f69f059050a28c |
 | /root/wardrobe4 | shisan_furniture_3 / Navy Seals / Plaque1 | 6 | Approved / committed | [navy_seals_plaque1](.runtime/model-quality/agent-rolling/navy_seals_plaque1/REPORT.md) | 0d1d9baca77e62e266278f0017f69f059050a28c |
 | /root/wardrobe5 | shisan_furniture_3 / Navy Seals / Plaque2 | 4 | Approved / committed | [navy_seals_plaque2](.runtime/model-quality/agent-rolling/navy_seals_plaque2/REPORT.md) | 0d1d9baca77e62e266278f0017f69f059050a28c |
-| /root/indoor_bin | shisan_furniture_3 / KunKun / Garage Kit | 2 | Approved / pending integration | [kunkun_garage_kit](.runtime/model-quality/agent-rolling/kunkun_garage_kit/REPORT.md) | Pending |
-| /root/luxury_bed | shisan_furniture_4 / Ammo / Exhibition | 4 | Parent review / finishing | [ammo_exhibition](.runtime/model-quality/agent-rolling/ammo_exhibition/REPORT.md) | Pending |
-| /root/metal_ladder | shisan_furniture_4 / Birdcage3 | 1 | Parent review / finishing | [birdcage3](.runtime/model-quality/agent-rolling/birdcage3/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_3 / KunKun / Garage Kit | 2 | Approved / committed | [kunkun_garage_kit](.runtime/model-quality/agent-rolling/kunkun_garage_kit/REPORT.md) | 0e15c7f93be7cc4ea4daa5128fe6c34d9848145d |
+| /root/luxury_bed | shisan_furniture_4 / Ammo / Exhibition | 4 | Approved / committed | [ammo_exhibition](.runtime/model-quality/agent-rolling/ammo_exhibition/REPORT.md) | 0e15c7f93be7cc4ea4daa5128fe6c34d9848145d |
+| /root/metal_ladder | shisan_furniture_4 / Birdcage3 | 1 | Approved / pending integration | [birdcage3](.runtime/model-quality/agent-rolling/birdcage3/REPORT.md) | Pending |
 | /root/frozen_display | shisan_furniture_4 / Fish Tank5 | 1 | Parent review / finishing | [fish_tank5](.runtime/model-quality/agent-rolling/fish_tank5/REPORT.md) | Pending |
 | /root/vending_machine | shisan_furniture_3 / GunShopSign1 | 8 | Parent review / finishing | [gun_shop_sign1](.runtime/model-quality/agent-rolling/gun_shop_sign1/REPORT.md) | Pending |
 | /root/wardrobe3 | shisan_furniture_3 / GunShopSign2 | 8 | Parent review / finishing | [gun_shop_sign2](.runtime/model-quality/agent-rolling/gun_shop_sign2/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_furniture_4 / Tire5 | 1 | Parent review / finishing | [tire5](.runtime/model-quality/agent-rolling/tire5/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_furniture_4 / Tire6 | 1 | Parent review / finishing | [tire6](.runtime/model-quality/agent-rolling/tire6/REPORT.md) | Pending |
-| /root/wardrobe5 | shisan_furniture_4 / Tire7 | 1 | Building initial draft | [tire7](.runtime/model-quality/agent-rolling/tire7/REPORT.md) | Pending |
-| /root/indoor_bin | shisan_furniture_4 / Tire8 | 1 | Building initial draft | [tire8](.runtime/model-quality/agent-rolling/tire8/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_furniture_4 / Tire7 | 1 | Parent review / finishing | [tire7](.runtime/model-quality/agent-rolling/tire7/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_4 / Tire8 | 1 | Parent review / finishing | [tire8](.runtime/model-quality/agent-rolling/tire8/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_furniture_4 / Tire9 | 1 | Building initial draft | [tire9](.runtime/model-quality/agent-rolling/tire9/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_furniture_4 / Dilapidated / Tire Machine | 4 | Building initial draft | [tire_machine](.runtime/model-quality/agent-rolling/tire_machine/REPORT.md) | Pending |
 
 ## Pending parent findings
 

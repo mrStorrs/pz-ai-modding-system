@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **113/568 families and 400/1,621 variants reviewed.**
+2026-11-16. **115/568 families and 406/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-455 families and 1,221 variants are unreviewed. In-game checks remain pending.
+453 families and 1,215 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 631,445 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 639,861 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
-These are static counts, not measured frame times. All 213 offline regressions and
+These are static counts, not measured frame times. All 214 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1408,3 +1408,38 @@ Rollback: `.runtime/model-quality/raccoon-navy-signs-before-20261116-201949/`
 load-list or save changes; live remains23726e0.
 
 Approved Navy sign/relief integration: `0d1d9baca77e62e266278f0017f69f059050a28c`.
+
+
+Two independently approved families integrated: KunKun collectible figure/two
+sprites and Ammo Exhibition/four sprites. Parent shortened/widened the chick's
+body, refined its bob shell, lowered the head, resized the held basketball and
+kept hand/ball attached. Original clothing, face, piping and gray hair remain;
+fine expression and unseen clothing/hair are simplified or inferred. The actual
+Ammo case stays empty: parent corrected base/glass proportions, strengthened
+edge posts and retained original green front emblem. Fine silver tray grain is
+distributed deterministically from unobstructed original source colors to avoid
+baked frame shadows and tiled seams; its exact layout is inferred.
+
+Both families received independent exact native/exported source-before-front/
+rear/side approval and immediate builder reassignment. Evidence under
+`.runtime/model-quality/`: kunkun-parent/final-v1 and ammo-parent/final-v5, with
+source projection/ground/hand attachment and empty-tray/ground/alpha probes.
+All six final shared-atlas comparisons on both pages and all four supplemental
+alpha-aware actual-export case views at
+`.runtime/model-quality/raccoon-figure-display-pack-review-v1/` were inspected.
+Alpha previews approximate compositing; runtime glass sorting remains pending.
+
+Full native loading passes1,621 bindings, zero unresolved,639,861 triangles,
+max4,912 and unchanged17-page/106.25MiB four-mip budget. All214 offline regressions
+and RuffF821/F823 pass, including a new four-facing empty-tray/transparent-wall
+regression. Delta receipt `raccoon-figure-display-geometry-delta.json` verifies
+all1,615 other vertex/normal streams unchanged against0d1d9ba, original source
+properties/hashes/catalogue/exclusions unchanged. No remaining static findings.
+In-game placement/pickup, retained bed metadata interactions, glass appearance
+and measured frame times remain pending. No runtime Lua/gameplay changes.
+
+Rollback: `.runtime/model-quality/raccoon-figure-display-before-20261116-202711/`
+(1,668 mod files plus seven configs SHA-verified at0d1d9ba). No live, map,
+load-list or save changes; live remains23726e0.
+
+Approved figure/display integration: `0e15c7f93be7cc4ea4daa5128fe6c34d9848145d`.
