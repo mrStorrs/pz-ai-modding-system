@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **85/568 families and 292/1,621 variants reviewed.**
+2026-11-16. **88/568 families and 300/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-483 families and 1,329 variants are unreviewed. In-game checks remain pending.
+480 families and 1,321 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 498,903 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 504,419 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
-These are static counts, not measured frame times. All 185 offline regressions and
+These are static counts, not measured frame times. All 191 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1013,3 +1013,35 @@ load-list or save changes; live remains23726e0. Four builders were released
 after final export/native review and now build different shelving families.
 
 Approved rack/locker checkpoint: `4e2b3a8e237205d35615a3947475bd0481e0cbeb`.
+
+
+Cargo-case checkpoint: three families/eight sprites approved. Military Crate3
+retains its low olive shell, separate stencilled lid, rim, hinges, latches and
+end carry grips in all four poses. Parent attached grip backplates/latch insets
+to their supports and removed a global mesh cache keyed by reusable Python
+object IDs. TRITON Crate4 retains its cream chamfered body, ribbed vented lid,
+source logo, physical X-braced end and different grille end; parent extended
+braces to the frame and attached the catch. Its fine diagonal front linework
+remains part of the original flat graphic. Armored Crate5 retains distinct split
+doors and opposite recessed panel, source labels/warnings, dark wrapping bands
+and pale ribbed caps. Parent refined shoulder/rib highlights, attached end
+plates/latches and seated graphics directly on actual panels. Both source end
+views are required; missing art fails clearly. Hidden backs/hinges are inferred.
+
+All eight source/before/actual exported front/rear/side comparisons across both
+pages of `.runtime/model-quality/raccoon-cargo-cases-review-v2/` were inspected.
+Native loading passes1,621 bindings, zero unresolved,504,419 triangles, max4,912
+and unchanged17 atlas pages/106.25MiB four-mip RGBA budget. All other1,613 OBJ
+vertex/normal streams match4e2b3a8; original source properties, hashes, catalogue
+and exclusions match. All191 regressions and RuffF821/F823 pass. New checks cover
+attached mounts, independent-build material completeness, four poses, distinct
+TRITON ends and rejection of missing/transparent source art. No remaining static
+findings. In-game placement/pickup, storage access, alignment/camera appearance
+and measured frame times remain pending. No runtime Lua/game behavior added.
+
+Rollback: `.runtime/model-quality/raccoon-cargo-cases-before-20261116-174237/`
+(1,668 mod files plus seven configs SHA-verified at4e2b3a8). No live, map,
+load-list or save changes; live remains23726e0. Three released builders now
+start different shelving, filing-cabinet and timber-case families.
+
+Approved cargo-case checkpoint: `56e936b99f350f0bcb815025271437d470ba17a9`.

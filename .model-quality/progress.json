@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "4e2b3a8e237205d35615a3947475bd0481e0cbeb",
+      "review_commit": "56e936b99f350f0bcb815025271437d470ba17a9",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10952,8 +10952,11 @@
             "shisan_furniture_2_108",
             "shisan_furniture_2_109"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-cargo-cases-review-v2"
+          ]
         },
         "314b683eb890": {
           "label": "shisan_furniture_2 / Cyberpunk / Crate5",
@@ -10961,8 +10964,11 @@
             "shisan_furniture_2_110",
             "shisan_furniture_2_111"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-cargo-cases-review-v2"
+          ]
         },
         "48b6fe333079": {
           "label": "shisan_furniture_2 / Fire Fighting / Cabinet",
@@ -11094,8 +11100,11 @@
             "shisan_furniture_2_86",
             "shisan_furniture_2_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/model-quality/raccoon-cargo-cases-review-v2"
+          ]
         },
         "2cc04e07c94a": {
           "label": "shisan_furniture_2 / Military / GunLocker1",

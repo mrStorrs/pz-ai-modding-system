@@ -32,16 +32,19 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luxury_bed | shisan_furniture_2 / Magazine Rack / Entertainment | 4 | Approved / committed | [magazine_entertainment](.runtime/model-quality/agent-rolling/magazine_entertainment/REPORT.md) | 4e2b3a8e237205d35615a3947475bd0481e0cbeb |
 | /root/wardrobe3 | shisan_furniture_2 / Newspaper / Shelf | 4 | Approved / committed | [newspaper_shelf](.runtime/model-quality/agent-rolling/newspaper_shelf/REPORT.md) | 4e2b3a8e237205d35615a3947475bd0481e0cbeb |
 | /root/wardrobe1 | shisan_furniture_2 / Military / GunLocker2 | 2 | Approved / committed | [gun_locker2](.runtime/model-quality/agent-rolling/gun_locker2/REPORT.md) | 4e2b3a8e237205d35615a3947475bd0481e0cbeb |
-| /root/wardrobe5 | shisan_furniture_2 / Military / Crate3 | 4 | Parent review / finishing | [military_crate3](.runtime/model-quality/agent-rolling/military_crate3/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_furniture_2 / Military / Crate3 | 4 | Approved / committed | [military_crate3](.runtime/model-quality/agent-rolling/military_crate3/REPORT.md) | 56e936b99f350f0bcb815025271437d470ba17a9 |
 | /root/wardrobe4 | shisan_furniture_2 / Magazine Rack / Sexy | 4 | Approved / committed | [magazine_sexy](.runtime/model-quality/agent-rolling/magazine_sexy/REPORT.md) | 4e2b3a8e237205d35615a3947475bd0481e0cbeb |
-| /root/frozen_display | shisan_furniture_2 / Cyberpunk / Crate4 | 2 | Parent review / finishing | [cyber_crate4](.runtime/model-quality/agent-rolling/cyber_crate4/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_2 / Cyberpunk / Crate4 | 2 | Approved / committed | [cyber_crate4](.runtime/model-quality/agent-rolling/cyber_crate4/REPORT.md) | 56e936b99f350f0bcb815025271437d470ba17a9 |
 | /root/metal_ladder | shisan_furniture_2 / Modern / Supermarket Shelves1 | 6 | Parent review / finishing | [supermarket_shelves1](.runtime/model-quality/agent-rolling/supermarket_shelves1/REPORT.md) | Pending |
 | /root/vending_machine | shisan_furniture_2 / Modern / Supermarket Shelves2 | 4 | Parent review / finishing | [supermarket_shelves2](.runtime/model-quality/agent-rolling/supermarket_shelves2/REPORT.md) | Pending |
-| /root/indoor_bin | shisan_furniture_2 / Cyberpunk / Crate5 | 2 | Parent review / finishing | [cyber_crate5](.runtime/model-quality/agent-rolling/cyber_crate5/REPORT.md) | Pending |
-| /root/luxury_bed | shisan_furniture_2 / Modern / Supermarket Shelves3 | 2 | Building initial draft | [supermarket_shelves3](.runtime/model-quality/agent-rolling/supermarket_shelves3/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_furniture_2 / Modern / Supermarket Shelves4 | 2 | Building initial draft | [supermarket_shelves4](.runtime/model-quality/agent-rolling/supermarket_shelves4/REPORT.md) | Pending |
-| /root/wardrobe1 | shisan_furniture_2 / Modern / Supermarket Shelves5 | 2 | Building initial draft | [supermarket_shelves5](.runtime/model-quality/agent-rolling/supermarket_shelves5/REPORT.md) | Pending |
-| /root/wardrobe4 | shisan_furniture_2 / Modern / Supermarket Shelves6 | 2 | Building initial draft | [supermarket_shelves6](.runtime/model-quality/agent-rolling/supermarket_shelves6/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_2 / Cyberpunk / Crate5 | 2 | Approved / committed | [cyber_crate5](.runtime/model-quality/agent-rolling/cyber_crate5/REPORT.md) | 56e936b99f350f0bcb815025271437d470ba17a9 |
+| /root/luxury_bed | shisan_furniture_2 / Modern / Supermarket Shelves3 | 2 | Parent review / finishing | [supermarket_shelves3](.runtime/model-quality/agent-rolling/supermarket_shelves3/REPORT.md) | Pending |
+| /root/wardrobe3 | shisan_furniture_2 / Modern / Supermarket Shelves4 | 2 | Parent review / finishing | [supermarket_shelves4](.runtime/model-quality/agent-rolling/supermarket_shelves4/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_furniture_2 / Modern / Supermarket Shelves5 | 2 | Parent review / finishing | [supermarket_shelves5](.runtime/model-quality/agent-rolling/supermarket_shelves5/REPORT.md) | Pending |
+| /root/wardrobe4 | shisan_furniture_2 / Modern / Supermarket Shelves6 | 2 | Parent review / finishing | [supermarket_shelves6](.runtime/model-quality/agent-rolling/supermarket_shelves6/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_furniture_2 / Modern / Supermarket Shelves7 | 2 | Building initial draft | [supermarket_shelves7](.runtime/model-quality/agent-rolling/supermarket_shelves7/REPORT.md) | Pending |
+| /root/frozen_display | shisan_furniture_2 / Office / Filing Cabinet | 8 | Building initial draft | [office_filing_cabinet](.runtime/model-quality/agent-rolling/office_filing_cabinet/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_furniture_2 / SolidWood / Crate7 | 4 | Building initial draft | [solid_wood_crate7](.runtime/model-quality/agent-rolling/solid_wood_crate7/REPORT.md) | Pending |
 
 ## Pending parent findings
 

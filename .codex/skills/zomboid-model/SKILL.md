@@ -86,6 +86,8 @@ Use bounded, offline-generated geometry, shared textures/materials, modest
 polygon counts, and deterministic builds. Volumetric furniture needs real
 geometry; thin wall art or decals can use appropriately placed planar surfaces.
 Avoid per-frame Lua, scene scans, runtime texture extraction, or object mutation.
+Do not cache offline meshes by `id(images)`: Python can reuse object IDs between
+builds. Cache textures in the supplied per-build dictionary, or rebuild cheap meshes.
 Preserve user-confirmed models when expanding coverage.
 
 For planar art on the confirmed 128×256, 2× sprite canvas, the local projection

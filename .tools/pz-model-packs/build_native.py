@@ -79,6 +79,9 @@ from raccoon_magazine_entertainment import make as raccoon_magazine_entertainmen
 from raccoon_newspaper_shelf import make as raccoon_newspaper_shelf_model
 from raccoon_gun_locker2 import make as raccoon_gun_locker2_model
 from raccoon_magazine_sexy import make as raccoon_magazine_sexy_model
+from raccoon_military_crate3 import make as raccoon_military_crate3_model
+from raccoon_cyber_crate4 import make as raccoon_cyber_crate4_model
+from raccoon_cyber_crate5 import make as raccoon_cyber_crate5_model
 from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from furniture_scope import reason as scope_reason
@@ -509,6 +512,9 @@ def build(owner, update=False, output=None):
             partial(raccoon_newspaper_shelf_model, source_art=art),
             partial(raccoon_gun_locker2_model, source_art=art),
             partial(raccoon_magazine_sexy_model, source_art=art),
+            partial(raccoon_military_crate3_model, source_art=art),
+            partial(raccoon_cyber_crate4_model, source_art=art),
+            partial(raccoon_cyber_crate5_model, source_art=art),
         ):
             authored = reference_model(
                 owner,
