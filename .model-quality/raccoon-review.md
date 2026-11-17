@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **154/568 families and 509/1,621 variants reviewed.**
+2026-11-17. **155/568 families and 517/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-414 families and 1,112 variants are unreviewed. In-game checks remain pending.
+413 families and 1,104 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 819,707 triangles, maximum 4,912, 17 atlas pages, 122,552,320 RGBA
+budget: 826,571 triangles, maximum 4,912, 17 atlas pages, 122,552,320 RGBA
 bytes with four mip levels (116.88 MiB).
-These are static counts, not measured frame times. All 258 offline regressions and
+These are static counts, not measured frame times. All 259 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -2254,3 +2254,18 @@ Rollback `.runtime/model-quality/raccoon-morgue-white-before-20261117-023525/` c
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved morgue-white integration: `a58ce52ad85bcbc85f80738dab29765ac9db2522`.
+
+
+One Fishing Rod family/eight cell/facing variants passed parent review; builder immediately moved to Colorful Balloon1. Parent shortened pole to source proportions, reduced/darkened the overlarge guides, removed the unsupported full-length loose line and added a fine physical route from reel through the guides plus a short float leader. Black grip, silver/blue spinning reel, bail/crank and red/cyan float retained. Bright N/W source finish and all four physical source silhouettes/anchors fitted excluding painted ground shadows. Projection-depth ambiguity is resolved along the unchanged source view ray to retain the intended two world cells; all sections remain nonempty and each reconstructed facing has zero duplicate triangles. Source intentionally depicts a suspended rod with no person/stand, so none invented; inferred minimumZ varies by facing0.265..0.910. Native8/7216 plus all actual-export front/rear/side whole assemblies pass independently and in shared atlas. Tapered oblique tube is independently closed/directed-outward with positive volume and regression. Fine rig placement, actual runtime assembly/pickup and subpixel line appearance remain pending game checks.
+
+Full native loading passes 1,621 bindings, zero unresolved, 826,571
+triangles, max 4,912, 17 pages and 116.88 MiB four-mip RGBA.
+All 259 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-fishing-rod-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and original source properties/hashes/catalogue/exclusions
+unchanged against a58ce52. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-fishing-rod-before-20261117-024125/` contains 1,668 mod files and seven configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved fishing-rod integration: `a04d4371d0f340ab2403f63b2c0c6e8f4c7db104`.

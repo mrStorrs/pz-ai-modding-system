@@ -1448,10 +1448,12 @@
         "shisan_furniture_4_111"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Parent review / finishing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/fishing_rod",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent shortened/fitted original rod and all four anchors while preserving both occupied world cells; smaller dark guides, actual short supported rig instead of large unsupported return line, brighter N/W metal finish. Native8/7216; all facing actual-export front/rear/side, closed tilted taper, nonempty exclusive sections and source bounds pass. Source unsupported placement retained without inventing a person/stand."
+      ],
+      "approved_commit": "a04d4371d0f340ab2403f63b2c0c6e8f4c7db104"
     },
     {
       "slug": "fishing_shelf",
@@ -1463,9 +1465,11 @@
         "shisan_furniture_4_115"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Draft ready / awaiting parent review",
+      "status": "Approved / integration pending",
       "artifacts": ".runtime/model-quality/agent-rolling/fishing_shelf",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent smoothed curled canopy into sixteen joined stations, corrected source wood brightness and fitted visible alpha silhouettes/anchors per facing. Closed canopy paired directed edges/positive volume, floorZ0, zero duplicate triangles, original empty pegboard finish and exact native4/968 pass. All actual-export front/rear/side inspected."
+      ],
       "approved_commit": null
     },
     {
@@ -1583,6 +1587,34 @@
       "artifacts": ".runtime/model-quality/agent-rolling/backpack_shelves",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "colorful_balloon1",
+      "family": "shisan_furniture_5 / Colorful / Balloon1",
+      "sprites": [
+        "shisan_furniture_5_22",
+        "shisan_furniture_5_23"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/colorful_balloon1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "military_crate8",
+      "family": "shisan_furniture_5 / Military / Crate8",
+      "sprites": [
+        "shisan_furniture_5_24",
+        "shisan_furniture_5_25",
+        "shisan_furniture_5_26",
+        "shisan_furniture_5_27"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/military_crate8",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -1600,11 +1632,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve covered morgue trolley with source cloth and exclusive east assembly committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "a58ce52ad85bcbc85f80738dab29765ac9db2522",
-    "last_approved_asset_commit": "a58ce52ad85bcbc85f80738dab29765ac9db2522",
-    "visual_evidence": ".runtime/model-quality/raccoon-morgue-white-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-morgue-white-v1-build.log"
+    "status": "Approve four-view fishing rod with fine guides and source pose committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "a04d4371d0f340ab2403f63b2c0c6e8f4c7db104",
+    "last_approved_asset_commit": "a04d4371d0f340ab2403f63b2c0c6e8f4c7db104",
+    "visual_evidence": ".runtime/model-quality/raccoon-fishing-rod-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-fishing-rod-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

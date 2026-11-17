@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "a58ce52ad85bcbc85f80738dab29765ac9db2522",
+      "review_commit": "a04d4371d0f340ab2403f63b2c0c6e8f4c7db104",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11864,8 +11864,14 @@
             "shisan_furniture_4_110",
             "shisan_furniture_4_111"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/fishing-rod-parent/fourth-v4",
+            ".runtime/model-quality/fishing-rod-parent/probes.json",
+            ".runtime/model-quality/raccoon-fishing-rod-pack-review-v1",
+            ".runtime/model-quality/raccoon-fishing-rod-geometry-delta.json"
+          ],
+          "review_commit": "a04d4371d0f340ab2403f63b2c0c6e8f4c7db104"
         },
         "7dbe9b8763ee": {
           "label": "shisan_furniture_4 / Fishing Guy / Shelf",
