@@ -930,10 +930,10 @@
         "shisan_furniture_4_21"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Approved / pending integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/tire6",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "4e14522c97531dddce7ba313cf10753497a63392",
       "parent_evidence": ".runtime/model-quality/tire6-parent/final-v4",
       "approval_note": "Parent rebuilt16 broad curved tread lobes/wheel, raised shallow rim floor/hub/bolt marks, matched worn bead and fitted source anchor. Source wear excludes metal/case foreground streaks using clean fill; rear inferred. Native exact1/4228, actual source-before-front-rear-side review and bore/ground/metal-mask probes pass; builder immediately reassigned. Parent final source-scale height calibration passed."
     },
@@ -944,10 +944,12 @@
         "shisan_furniture_4_22"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Parent review / finishing",
+      "status": "Approved / pending integration",
       "artifacts": ".runtime/model-quality/agent-rolling/tire7",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": null,
+      "parent_evidence": ".runtime/model-quality/tire7-parent/final-v2",
+      "approval_note": "Parent rebuilt broad closed curved tread, source-consistent tyre width, raised metal seat/perforated plate, strict original finish sampling and source wear with both rim masks. Upper30degree wheel rests1.3mm above lower shoulder; both bores open. Native exact1/4504, actual source-before-front-rear-side and contact/bore/ground probes pass. Builder immediately reassigned; rear wear/hidden details inferred."
     },
     {
       "slug": "tire8",
@@ -1051,8 +1053,20 @@
         "shisan_furniture_4_16"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Building initial draft",
+      "status": "Parent review / finishing",
       "artifacts": ".runtime/model-quality/agent-rolling/stack_tire1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "stack_tire2",
+      "family": "shisan_furniture_4 / Stack / Tire2",
+      "sprites": [
+        "shisan_furniture_4_17"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Building initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/stack_tire2",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -1072,11 +1086,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Tire5 committed after final source-scale/native review; parent finishing Tire7 contact and preparing already-approved Tire6 integration.",
-    "asset_commit": "cdc6b44c99b22bc8130b7c918942d7da90faaf23",
-    "last_approved_asset_commit": "cdc6b44c99b22bc8130b7c918942d7da90faaf23",
-    "visual_evidence": ".runtime/model-quality/raccoon-tire5-pack-review-v3",
-    "native_log": ".runtime/model-quality/raccoon-tire5-v3-build.log"
+    "status": "Tire6 committed; Tire7 individually approved and builder reassigned. Tire8 parent finishing continues with continuous individual handoffs.",
+    "asset_commit": "4e14522c97531dddce7ba313cf10753497a63392",
+    "last_approved_asset_commit": "4e14522c97531dddce7ba313cf10753497a63392",
+    "visual_evidence": ".runtime/model-quality/raccoon-tire6-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-tire6-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."

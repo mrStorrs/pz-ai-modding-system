@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-16. **120/568 families and 425/1,621 variants reviewed.**
+2026-11-16. **121/568 families and 426/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-448 families and 1,196 variants are unreviewed. In-game checks remain pending.
+447 families and 1,195 variants are unreviewed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 676,881 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
+budget: 680,917 triangles, maximum 4,912, seventeen atlas pages, 111,411,200 RGBA
 bytes with four mip levels (106.25 MiB).
-These are static counts, not measured frame times. All 220 offline regressions and
+These are static counts, not measured frame times. All 222 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -1551,3 +1551,29 @@ Rollback: `.runtime/model-quality/raccoon-tire5-before-20261116-205941/`
 load-list or save changes; live remains23726e0.
 
 Approved individual Tire5 integration: `cdc6b44c99b22bc8130b7c918942d7da90faaf23`.
+
+
+Individual Tire6 checkpoint: one family/one sprite approved. Two stacked off-road
+wheels retain annular casings, open axle bores, dished rusty rims and visible
+bolt marks. Parent replaced narrow block treads with broad curved closed lobes,
+raised the overdeep hub floor, calibrated width/anchor/height to source art and
+projected observed rubber wear without extending foreground rim pixels into it.
+Hidden wear remains inferred. Independent exact-one native and actual-export
+front/rear/side review passed at `.runtime/model-quality/tire6-parent/final-v4/`;
+contact, floor, bore and source-scale evidence is in its parent probes.json.
+Builder immediately received Stack Tire1 before shared integration.
+
+Shared-atlas views `.runtime/model-quality/raccoon-tire6-pack-review-v1/00.png`
+were inspected. Full native loading passes 1,621 bindings, zero unresolved,
+680,917 triangles, maximum 4,912 and unchanged seventeen-page/106.25 MiB four-mip
+budget. All 222 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-tire6-geometry-delta.json` verifies all 1,620 outside-target vertex/normal
+streams and source properties/hashes/catalogue/exclusions unchanged at cdc6b44.
+No remaining static findings. Placement/pickup, camera appearance and measured
+runtime frame times remain pending. No runtime Lua or gameplay changes.
+
+Rollback: `.runtime/model-quality/raccoon-tire6-before-20261116-213314/`
+(1,668 mod files plus seven configs SHA-verified at cdc6b44). No live, source,
+map, load-list or save changes; live remains 23726e0.
+
+Approved individual Tire6 integration: `4e14522c97531dddce7ba313cf10753497a63392`.
