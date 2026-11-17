@@ -194,6 +194,7 @@ from haven_furniture import make as haven_model
 from workshop_furniture import make as workshop_model
 from raccoon_luxury_tea_table1 import make as raccoon_luxury_tea_table1_model
 from raccoon_luxury_tv_cabinet import make as raccoon_luxury_tv_cabinet_model
+from raccoon_piano_chair1 import make as raccoon_piano_chair1_model
 from furniture_scope import reason as scope_reason
 from display_props import make as display_model
 from clutter_hulls import make as clutter_model
@@ -727,6 +728,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_luxury_table_lamp1_model, source_art=art),
             partial(raccoon_luxury_tea_table1_model, source_art=art),
             partial(raccoon_luxury_tv_cabinet_model, source_art=art),
+            partial(raccoon_piano_chair1_model, source_art=art),
             partial(raccoon_knight_sculpture_model, source_art=art),
         ):
             authored = reference_model(

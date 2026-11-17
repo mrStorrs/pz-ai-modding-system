@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "12425f76c2fb9093b01b7a74f2a20facab81806c",
+      "review_commit": "8d13623558be9d4ec076db948ac4cf68c356b7bf",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -13536,8 +13536,14 @@
             "shisan_otherfurniture_62",
             "shisan_otherfurniture_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/piano-chair1-parent/first-v1",
+            ".runtime/model-quality/piano-chair1-parent/probes.json",
+            ".runtime/model-quality/raccoon-piano-chair1-pack-review-v1",
+            ".runtime/model-quality/raccoon-piano-chair1-geometry-delta.json"
+          ],
+          "review_commit": "8d13623558be9d4ec076db948ac4cf68c356b7bf"
         },
         "4f2400e3bc1d": {
           "label": "shisan_otherfurniture / Piano / White",

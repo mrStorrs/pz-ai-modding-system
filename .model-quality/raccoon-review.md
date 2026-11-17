@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **195/568 families and 644/1,621 variants reviewed.**
+2026-11-17. **196/568 families and 646/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-373 families and 977 variants are not yet completed. In-game checks remain pending.
+372 families and 975 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 991,073 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
+budget: 994,365 triangles, maximum 4,912, 18 atlas pages, 129,515,520 RGBA
 bytes with four mip levels (123.52 MiB).
 These are static counts, not measured frame times. All 297 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -2859,3 +2859,17 @@ Rollback `.runtime/model-quality/raccoon-luxury-tv-cabinet-before-20261117-09200
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved luxury-tv-cabinet integration: `12425f76c2fb9093b01b7a74f2a20facab81806c`.
+
+
+One Piano Chair1 family/two facings passed parent finishing; actual source is a low piano bench. Builder immediately moved to Oxygen Tube. Rounded burgundy cushion has real depressed tuft surface and12 physically inset buttons, white painted apron/four turned legs and supported short-end silver adjustment wheel. Parent brightened original painted frame/legs, reduced source tuft/side oversampling, required both original source views and retained E90 so the wheel changes observed sides correctly. Exact native2/3412 and both actual exported front/rear/side rows pass. Closed outward cushion/buttons volume0.0273790/turned leg0.000405963, all12 buttons ray-confirmed seated on actual cushion, no duplicates/floor0/cold-warm/source integrity pass. Full native1617/994365 and297 regressions pass;1615 outside-target vertex/normal streams/source metadata and four exclusions unchanged. Fine carved leg ornament, exact button relief and hidden underside/adjuster details inferred. Runtime seating/placement/pickup and measured frame times pending.
+
+Full native loading passes 1,617 bindings, zero unresolved, 994,365
+triangles, max 4,912, 18 pages and 123.52 MiB four-mip RGBA.
+All 297 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-piano-chair1-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against 12425f7. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-piano-chair1-before-20261117-092711/` contains 1,668 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved piano-chair1 integration: `8d13623558be9d4ec076db948ac4cf68c356b7bf`.

@@ -2221,10 +2221,12 @@
         "shisan_otherfurniture_63"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Draft ready / parent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/piano_chair1",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent brightened painted frame/turned legs and retained source-resolution tuft/burgundy finish. Both actual facing views, E90 adjustment-wheel side, closed cushion/legs, all12 buttons seated on actual cushion, no duplicates/floor0/source integrity pass."
+      ],
+      "approved_commit": "8d13623558be9d4ec076db948ac4cf68c356b7bf"
     },
     {
       "slug": "luxury_floor_lamp1",
@@ -2265,6 +2267,19 @@
       "artifacts": ".runtime/model-quality/agent-rolling/luxury_couch1",
       "parent_findings": [],
       "approved_commit": null
+    },
+    {
+      "slug": "oxygen_tube",
+      "family": "shisan_otherfurniture / Oxygen / Tube",
+      "sprites": [
+        "shisan_otherfurniture_30",
+        "shisan_otherfurniture_31"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Building / initial draft",
+      "artifacts": ".runtime/model-quality/agent-rolling/oxygen_tube",
+      "parent_findings": [],
+      "approved_commit": null
     }
   ],
   "parent_queue": [
@@ -2282,11 +2297,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve rounded three-cell credenza with original tabletop decorations committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "12425f76c2fb9093b01b7a74f2a20facab81806c",
-    "last_approved_asset_commit": "12425f76c2fb9093b01b7a74f2a20facab81806c",
-    "visual_evidence": ".runtime/model-quality/raccoon-luxury-tv-cabinet-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-luxury-tv-cabinet-v1-build.log"
+    "status": "Approve tufted piano bench with turned legs and supported adjustment wheel committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "8d13623558be9d4ec076db948ac4cf68c356b7bf",
+    "last_approved_asset_commit": "8d13623558be9d4ec076db948ac4cf68c356b7bf",
+    "visual_evidence": ".runtime/model-quality/raccoon-piano-chair1-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-piano-chair1-v1-build.log"
   },
   "workflow": "continuous individual handoffs: parent finishes and native/visually approves ONE family, immediately reassigns its builder to a different family, then reviews the next; shared pack integration never gates reassignment",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses."
