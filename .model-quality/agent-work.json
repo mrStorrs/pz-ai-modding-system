@@ -6917,10 +6917,10 @@
         "shisan_resident_3"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/resident_raccoon_city_sign",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "527615ee0c21177bb1918da9815918af0ad72819",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -7060,7 +7060,7 @@
         "shisan_resident_37"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/resident_ship",
       "parent_findings": [],
       "approved_commit": null,
@@ -7078,7 +7078,7 @@
         "shisan_rpd_43"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/rpd_city_sign",
       "parent_findings": [],
       "approved_commit": null,
@@ -7180,7 +7180,7 @@
         "shisan_rpd_45"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/usa_flag",
       "parent_findings": [],
       "approved_commit": null,
@@ -7210,9 +7210,11 @@
         "shisan_rpd_59"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/rpd_flag2",
-      "parent_findings": [],
+      "parent_findings": [
+        "Frozen support arms useinferredwallX0; parent must independently prove true tile-centered native wall contact (normallysourceX/Y-.5,native+.5), actual wall interpretation and placement, not accept source proxy fit."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -7228,7 +7230,7 @@
         "shisan_rpd2_79"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/rpd_police_badge",
       "parent_findings": [],
       "approved_commit": null,
@@ -7276,9 +7278,11 @@
         "shisan_rpd2_53"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/rpd_flag3",
-      "parent_findings": [],
+      "parent_findings": [
+        "Frozen wallbracketatX0andcardinalfacinginferred; parent must verify actual tile-centered native wall plane/contact and original source orientation before approval. Source-fit andpolygonX0are insufficient environmental support proof."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -7291,9 +7295,11 @@
         "shisan_rpd_58"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/usa_flag2",
-      "parent_findings": [],
+      "parent_findings": [
+        "Frozen wall interpretation usedX0frombaseline depth; parent must independently verify true tile-centered wall plane (established\u00b1.5) and actual native support, not approve half-tile placement from source fit or baseline proxy."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -7321,7 +7327,7 @@
         "shisan_wasteland_70"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_stone_column",
       "parent_findings": [],
       "approved_commit": null,
@@ -7336,8 +7342,310 @@
         "shisan_wasteland_66"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_rock3",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_rock4",
+      "family": "shisan_wasteland / Rock4",
+      "sprites": [
+        "shisan_wasteland_67"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_rock4",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_refueling_pump",
+      "family": "shisan_wasteland / Refueling / Pump",
+      "sprites": [
+        "shisan_wasteland_104",
+        "shisan_wasteland_105",
+        "shisan_wasteland_106",
+        "shisan_wasteland_107"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_refueling_pump",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "rpd_city_sign2",
+      "family": "shisan_rpd / Raccoon City / RPD sign2",
+      "sprites": [
+        "shisan_rpd_66",
+        "shisan_rpd_67"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/rpd_city_sign2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "usa_flag3",
+      "family": "shisan_rpd2 / USA Flag3",
+      "sprites": [
+        "shisan_rpd2_19"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/usa_flag3",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_rock5",
+      "family": "shisan_wasteland / Rock5",
+      "sprites": [
+        "shisan_wasteland_68"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_rock5",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "police_decoration5",
+      "family": "shisan_rpd3 / Police / Decoration5",
+      "sprites": [
+        "shisan_rpd3_80",
+        "shisan_rpd3_81",
+        "shisan_rpd3_82",
+        "shisan_rpd3_83"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/police_decoration5",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_board_pile",
+      "family": "shisan_wasteland / Board / Pile",
+      "sprites": [
+        "shisan_wasteland_120",
+        "shisan_wasteland_121"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_board_pile",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_discard_bench",
+      "family": "shisan_wasteland / Discard / Bench",
+      "sprites": [
+        "shisan_wasteland_60",
+        "shisan_wasteland_61",
+        "shisan_wasteland_62",
+        "shisan_wasteland_63"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_bench",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_prison_torch",
+      "family": "shisan_wasteland / Prison / Torch",
+      "sprites": [
+        "shisan_wasteland_112",
+        "shisan_wasteland_113",
+        "shisan_wasteland_114",
+        "shisan_wasteland_115"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_prison_torch",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_rock6",
+      "family": "shisan_wasteland / Rock6",
+      "sprites": [
+        "shisan_wasteland_69"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_rock6",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_discard_obstacle1",
+      "family": "shisan_wasteland / Discard / Obstacle1",
+      "sprites": [
+        "shisan_wasteland_24",
+        "shisan_wasteland_25",
+        "shisan_wasteland_26",
+        "shisan_wasteland_27",
+        "shisan_wasteland_28",
+        "shisan_wasteland_29",
+        "shisan_wasteland_30",
+        "shisan_wasteland_31"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_obstacle1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_wire_mesh_barbed1",
+      "family": "shisan_wasteland / Wire Mesh / Barbed1",
+      "sprites": [
+        "shisan_wasteland_56",
+        "shisan_wasteland_59"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_wire_mesh_barbed1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_wire_mesh_barbed2",
+      "family": "shisan_wasteland / Wire Mesh / Barbed2",
+      "sprites": [
+        "shisan_wasteland_57",
+        "shisan_wasteland_58"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_wire_mesh_barbed2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_wire_mesh_corner",
+      "family": "shisan_wasteland / Wire Mesh / Barbed Corner",
+      "sprites": [
+        "shisan_wasteland_102"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_wire_mesh_corner",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_discard_obstacle2",
+      "family": "shisan_wasteland / Discard / Obstacle2",
+      "sprites": [
+        "shisan_wasteland_32",
+        "shisan_wasteland_33",
+        "shisan_wasteland_34",
+        "shisan_wasteland_35",
+        "shisan_wasteland_36",
+        "shisan_wasteland_37",
+        "shisan_wasteland_38",
+        "shisan_wasteland_39"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_obstacle2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_interrogation_chair1",
+      "family": "shisan_wasteland / Interrogation / Chair1",
+      "sprites": [
+        "shisan_wasteland_118",
+        "shisan_wasteland_119"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_interrogation_chair1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_barbed_pillar",
+      "family": "shisan_wasteland / Wire Mesh / Barbed Pillar",
+      "sprites": [
+        "shisan_wasteland_103"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_barbed_pillar",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_discard_tire1",
+      "family": "shisan_wasteland / Discard / Tire1",
+      "sprites": [
+        "shisan_wasteland_22",
+        "shisan_wasteland_23"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_tire1",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -8496,8 +8804,9 @@
     },
     {
       "family": "resident_raccoon_city_sign",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/resident-raccoon-city-sign-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/resident-raccoon-city-sign-parent",
+      "approved_commit": "527615ee0c21177bb1918da9815918af0ad72819"
     },
     {
       "family": "resident_scarecrow",
@@ -8578,14 +8887,104 @@
       "family": "wasteland_rock2",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/wasteland-rock2-parent"
+    },
+    {
+      "family": "wasteland_rock3",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-rock3-parent"
+    },
+    {
+      "family": "wasteland_stone_column",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-stone-column-parent"
+    },
+    {
+      "family": "rpd_city_sign",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/rpd-city-sign-parent"
+    },
+    {
+      "family": "usa_flag2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/usa-flag2-parent"
+    },
+    {
+      "family": "wasteland_rock4",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-rock4-parent"
+    },
+    {
+      "family": "rpd_flag2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/rpd-flag2-parent"
+    },
+    {
+      "family": "rpd_flag3",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/rpd-flag3-parent"
+    },
+    {
+      "family": "rpd_police_badge",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/rpd-police-badge-parent"
+    },
+    {
+      "family": "wasteland_refueling_pump",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-refueling-pump-parent"
+    },
+    {
+      "family": "wasteland_rock5",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-rock5-parent"
+    },
+    {
+      "family": "resident_ship",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-ship-parent"
+    },
+    {
+      "family": "wasteland_rock6",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-rock6-parent"
+    },
+    {
+      "family": "usa_flag",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/usa-flag-parent"
+    },
+    {
+      "family": "rpd_city_sign2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/rpd-city-sign2-parent"
+    },
+    {
+      "family": "wasteland_board_pile",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-board-pile-parent"
+    },
+    {
+      "family": "usa_flag3",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/usa-flag3-parent"
+    },
+    {
+      "family": "wasteland_wire_mesh_barbed1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-wire-mesh-barbed1-parent"
+    },
+    {
+      "family": "wasteland_prison_torch",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-prison-torch-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Restore source lowered wire bail and open pail interior committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "ff8f4f2b61246cc347cabf23a3f27f48337eda51",
-    "last_approved_asset_commit": "ff8f4f2b61246cc347cabf23a3f27f48337eda51",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-lowered-bail-pail-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-lowered-bail-pail-v1-build.log"
+    "status": "Rebuild continuous city signs with legible print and grounded posts committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "527615ee0c21177bb1918da9815918af0ad72819",
+    "last_approved_asset_commit": "527615ee0c21177bb1918da9815918af0ad72819",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-continuous-city-sign-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-continuous-city-sign-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

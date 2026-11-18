@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **377/568 families and 1,118/1,621 variants reviewed.**
+2026-11-18. **378/568 families and 1,122/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-191 families and 503 variants are not yet completed. In-game checks remain pending.
+190 families and 499 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,731,270 triangles, maximum 4,992, 27 atlas pages, 274,350,080 RGBA
+budget: 1,731,182 triangles, maximum 4,992, 27 atlas pages, 274,350,080 RGBA
 bytes with four mip levels (261.64 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3852,3 +3852,22 @@ Rollback `.runtime/model-quality/raccoon-refined-lowered-bail-pail-before-202611
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-lowered-bail-pail integration: `ff8f4f2b61246cc347cabf23a3f27f48337eda51`.
+
+
+# Parent approval: continuous freestanding city signs
+
+Parent rebuilt the thin board with normal-only thickness, eliminating the draft's view-ray-sheared rear, corrected the east seam using measured source half-pixel alignment, fixed padded source UVs and post-grain axes, and replaced mirrored label fragments on the back with conservative opaque own-green paint. A single measured pale-paper gain preserves source antialiased lettering that independent channel clipping erased. Actual outward normals and native lighting remain intact. Original front print, IDs, artwork and properties are unchanged; unseen rear finish and board thickness are inferred. Painted source ground shadows are not geometry.
+
+Final legible-print-v6 loads4bindings/88triangles. Each actual serialized whole sign has3 positive closed components(board plus2posts),2 real board/post contacts and2 finite grounded feet; zero duplicate/degenerate/unpaired/multiple edges. Each native Cooker section has2 outward floor triangles and approximately.00616 contact area; heights2.201989412(S),2.194079638/2.155806303(E). Exact final vertices/normals match independently probed thin-panel-v5. Source/cold/warm/reverse/cache/localUV checks pass. Personally inspected original, actual whole front/rear/side and all4 fixed-scale section overlays. Whole source IoU.938736(S)/.916899(E), board bounds within1pixel; bottom difference is the excluded painted ground shadow. No remaining static findings. In-game placement, pickup, camera appearance and frame times remain untested.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,731,182
+triangles, max 4,992, 27 pages and 261.64 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-continuous-city-sign-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against ff8f4f2b61246cc347cabf23a3f27f48337eda51. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-continuous-city-sign-before-20261118-063912` contains 1,686 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-continuous-city-sign integration: `527615ee0c21177bb1918da9815918af0ad72819`.
