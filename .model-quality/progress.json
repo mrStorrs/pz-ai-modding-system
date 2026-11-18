@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "3613d5a4e15329f6e26032237f6230ca9eea084e",
+      "review_commit": "98d6aa0de3348f8b93dfe2faa136a6ed106f79c6",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -16198,8 +16198,9 @@
           "sprites": [
             "shisan_rpd5_30"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-rpd-crest-ladder-and-drum-pack-review-v1",
+          "review_commit": "98d6aa0de3348f8b93dfe2faa136a6ed106f79c6"
         },
         "fdafb1674c22": {
           "label": "shisan_rpd5 / Boiler room / Sundries1",
@@ -16233,8 +16234,9 @@
           "sprites": [
             "shisan_rpd5_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-rpd-crest-ladder-and-drum-pack-review-v1",
+          "review_commit": "98d6aa0de3348f8b93dfe2faa136a6ed106f79c6"
         },
         "46810457c584": {
           "label": "shisan_rpd5 / Friendship hall / Chair1",
@@ -16457,8 +16459,9 @@
             "shisan_rpd5_54",
             "shisan_rpd5_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-rpd-crest-ladder-and-drum-pack-review-v1",
+          "review_commit": "98d6aa0de3348f8b93dfe2faa136a6ed106f79c6"
         },
         "b3799a41550d": {
           "label": "shisan_rpd5 / Stars office / RPD wallboard",

@@ -5186,10 +5186,10 @@
         "shisan_rpd5_19"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_oil_tank",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "98d6aa0de3348f8b93dfe2faa136a6ed106f79c6",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
@@ -5201,10 +5201,10 @@
         "shisan_rpd5_30"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_ladder",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "98d6aa0de3348f8b93dfe2faa136a6ed106f79c6",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
@@ -5314,10 +5314,10 @@
         "shisan_rpd5_55"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/stars_office_rpd_photo",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "98d6aa0de3348f8b93dfe2faa136a6ed106f79c6",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -5566,7 +5566,7 @@
         "shisan_rpd5_80"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/stars_office_cart",
       "parent_findings": [],
       "approved_commit": null,
@@ -5599,6 +5599,24 @@
       "agent": "/root/luna_resume_ladder",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/police_station_gunlocker1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "police_station_crate1",
+      "family": "shisan_rpd5 / Police station / Crate1",
+      "sprites": [
+        "shisan_rpd5_92",
+        "shisan_rpd5_93",
+        "shisan_rpd5_94",
+        "shisan_rpd5_95"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/police_station_crate1",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -6201,8 +6219,9 @@
     },
     {
       "family": "boiler_room_oil_tank",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/boiler-room-oil-tank-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/boiler-room-oil-tank-parent",
+      "approved_commit": "98d6aa0de3348f8b93dfe2faa136a6ed106f79c6"
     },
     {
       "family": "friendship_hall_unicorn",
@@ -6241,8 +6260,9 @@
     },
     {
       "family": "stars_office_rpd_photo",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/stars-office-rpd-photo-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/stars-office-rpd-photo-parent",
+      "approved_commit": "98d6aa0de3348f8b93dfe2faa136a6ed106f79c6"
     },
     {
       "family": "stars_office_american_flag",
@@ -6251,8 +6271,9 @@
     },
     {
       "family": "boiler_room_ladder",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/boiler-room-ladder-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/boiler-room-ladder-parent",
+      "approved_commit": "98d6aa0de3348f8b93dfe2faa136a6ed106f79c6"
     },
     {
       "family": "friendship_hall_table2",
@@ -6298,14 +6319,19 @@
       "family": "stars_office_chair3",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/stars-office-chair3-parent"
+    },
+    {
+      "family": "stars_office_cart",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/stars-office-cart-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Match stocked wire rack sections to original source pieces committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "3613d5a4e15329f6e26032237f6230ca9eea084e",
-    "last_approved_asset_commit": "3613d5a4e15329f6e26032237f6230ca9eea084e",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-source-owned-wire-rack-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-source-owned-wire-rack-v1-build.log"
+    "status": "Refine framed RPD crests timber ladder and weathered oil drum committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "98d6aa0de3348f8b93dfe2faa136a6ed106f79c6",
+    "last_approved_asset_commit": "98d6aa0de3348f8b93dfe2faa136a6ed106f79c6",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-rpd-crest-ladder-and-drum-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-rpd-crest-ladder-and-drum-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

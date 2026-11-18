@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **356/568 families and 1,076/1,621 variants reviewed.**
+2026-11-18. **359/568 families and 1,080/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-212 families and 545 variants are not yet completed. In-game checks remain pending.
+209 families and 541 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,710,576 triangles, maximum 4,992, 25 atlas pages, 253,460,480 RGBA
-bytes with four mip levels (241.72 MiB).
+budget: 1,711,566 triangles, maximum 4,992, 25 atlas pages, 259,031,040 RGBA
+bytes with four mip levels (247.03 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3575,3 +3575,42 @@ Rollback `.runtime/model-quality/raccoon-refined-source-owned-wire-rack-before-2
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-source-owned-wire-rack integration: `3613d5a4e15329f6e26032237f6230ca9eea084e`.
+
+
+## RPD crest pictures, leaning ladder and rusted oil drum
+
+Three independently parent-reviewed and finished families / four original sprites.
+
+# Parent approval: framed RPD crest pictures
+
+Parent independently reviewed both original source images and fresh whole front/rear/side exports and fixed-scale 4x source overlays. The builder rail boxes/backing had incidence-4 intersections and all four print-panel side faces wound inward. Parent replaced both rail assemblies with finite closed genus-1 rings, overlapped the backing in depth by 0.01 to avoid shared exterior edges, corrected the four panel-side windings, and recovered the dark mat finish from the actual facing source instead of a flat gray fill. Source IDs, original properties and both wall anchors are unchanged.
+
+Fresh source-finish-v4 native export passes 2 bindings / 176 triangles (88 each). Actual serialized closure checks give four consistently oriented closed positive parts per facing, no duplicate/degenerate/multiple/unpaired edges. The wood and mat rings each retain genus 1. Three actual component contacts connect every part to the wall-supported backing. Actual local rear wall area is 0.86292 per facing. Independently compiled native PackLoads check verifies the rear contact at native Z=0.5 for S and X=0.5 for E with outward wall normals. Source property/hash, local UV, cold/reversed mesh and texture cache checks pass. Fixed source silhouette IoUs remain 0.911/0.916; original low-resolution art and lighting limit edge exactness. Hidden solid wood back construction is inferred conservatively. Every actual source overlay and whole front/rear/side view was inspected after parent corrections.
+
+No remaining static findings. In-game placement, wall behavior, pickup and measured frame times remain untested. Parent owns production integration and Git. No live/save/config changes.
+
+
+# Parent approval: side-on timber ladder
+
+Parent independently inspected original art, source trim, first actual FRS export, and fixed-scale original-camera render. The initial source texture made transparent black pixels opaque; its bare-rail sample included green wrap and its blue crop missed the label. Parent corrected pixel-center UVs, composited actual source alpha over a wood finish, recovered a bare-rail-only grayscale/weathered strip, sampled the wrap and blue label from their own physical patches, narrowed rail spacing .15 -> .10, reduced the oversized wrap, moved the upper lean Y.75 -> .71 and aligned the blue collar. Base Z.0072 keeps inclined rail corners above the floor while the original two flat pads remain grounded. Source IDs/properties/art/anchor are unchanged.
+
+Latest pose-finish-v4 passes one native binding / 156 triangles. Actual OBJ has 13 positive consistently wound closed parts, no duplicates/unpaired/multiple edges, 19 verified component contacts and both original foot roots; every rung and both fittings reach the floor through real joints. Source/cache/local UV, all 13-shell closure and exact trim checks pass. Separately compiled PackLoads -> Recipe.model -> Cooker.models proves floor Z0, four downward triangles and 0.004499999836 contact area, native height 0..2.047888279. Parent inspected all final actual FRS and full original-camera 4x comparisons. Source silhouette IoU improved .597 -> .671; the source mask includes a cast floor shadow omitted from physical geometry. Source physical rail bounds and cap/collar now closely align, with original low-resolution edge softness retained as a limitation. Seven hidden rungs/reverse details are inferred conservatively from the single source view. No remaining static findings; game placement/pickup and measured frame times remain untested.
+
+
+# Parent approval: rusted closed steel drum
+
+Parent independently inspected original source pixels and fresh source/actual whole front/rear/side and fixed-scale 4x AA comparisons. Parent corrected the source half-texel UV convention and camera normal basis, replaced separate front/back material smoothing with a continuous actual steel normal field across paint/rust seams, and recovered the inferred reverse paint field between the two physical source silhouette seams. This removes the visible hard color seam while preserving the observed front paint, rusted hoops, lid and capped bung. Duplicate identical front and reverse textures are now shared; unused fitting-center material was removed. Original source/IDs/properties/anchor remain unchanged.
+
+Latest shared-finish-v4 passes one native binding / 934 triangles. The actual OBJ has three closed consistently wound positive components, no duplicate/degenerate/unpaired/multiple edges, two physical support contacts and a grounded body; both fitting steps connect through finite lid/cap contact. Source/cache/localUV checks pass. Native PackLoads -> Recipe.model -> Cooker.models proves floor Z0, 22 downward triangles and 0.178895719061 contact area; height0..0.814000010. Fixed original-camera source silhouette IoU .9583, with one-pixel top difference. All final original-camera and actual FRS views were inspected. Reverse corrosion is a restrained inference using the drum's own observed paint at corresponding physical heights; no labels or lid paint are mirrored onto hidden sides. No remaining static findings; placement/pickup, game lighting and measured frame times remain untested.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,711,566
+triangles, max 4,992, 25 pages and 247.03 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-rpd-crest-ladder-and-drum-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against 3613d5a4e15329f6e26032237f6230ca9eea084e. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-rpd-crest-ladder-and-drum-before-20261118-013127` contains 1,682 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-rpd-crest-ladder-and-drum integration: `98d6aa0de3348f8b93dfe2faa136a6ed106f79c6`.
