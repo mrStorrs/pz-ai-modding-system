@@ -8806,10 +8806,10 @@
         "cathaya_furniture_01_125"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_military_crate1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "20c9e777d19e425e600a509099f1a5bd21a8fc78",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -10427,7 +10427,7 @@
         "DylansGardenStuff01_29"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_plant_containers1",
       "parent_findings": [],
       "approved_commit": null,
@@ -10687,6 +10687,26 @@
       "agent": "/root/luna_resume_oil_tank",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/community_waterbeach_paintings",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_photocopier",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "DylansRandomFurniture02 / Photocopier",
+      "sprites": [
+        "DylansRandomFurniture02_10",
+        "DylansRandomFurniture02_11",
+        "DylansRandomFurniture02_8",
+        "DylansRandomFurniture02_9"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_photocopier",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -12385,8 +12405,9 @@
     },
     {
       "family": "cathaya_military_crate1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-military-crate1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-military-crate1-parent",
+      "approved_commit": "20c9e777d19e425e600a509099f1a5bd21a8fc78"
     },
     {
       "family": "cathaya_small_crate",
@@ -12843,14 +12864,19 @@
       "family": "community_green_shelves",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/community-green-shelves-parent"
+    },
+    {
+      "family": "community_plant_containers1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-plant-containers1-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Rebuild Cathaya bark buckets with original grain and eccentric open cavity committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "cf74e1014c538e0b668b205085c1c5b5fa2bce56",
-    "last_approved_asset_commit": "cf74e1014c538e0b668b205085c1c5b5fa2bce56",
-    "visual_evidence": ".runtime/model-quality/cathaya-source-bark-tubes-pack-review-v1",
-    "native_log": ".runtime/model-quality/cathaya-source-bark-tubes-v1-build.log",
+    "status": "Refine Cathaya open ammunition crates with supported cavity and source-owned paint committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "20c9e777d19e425e600a509099f1a5bd21a8fc78",
+    "last_approved_asset_commit": "20c9e777d19e425e600a509099f1a5bd21a8fc78",
+    "visual_evidence": ".runtime/model-quality/cathaya-source-open-ammo-crates-pack-review-v1",
+    "native_log": ".runtime/model-quality/cathaya-source-open-ammo-crates-v1-build.log",
     "pack": "cjsCathayaValley3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

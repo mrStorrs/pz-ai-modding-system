@@ -3,7 +3,7 @@
   "packs": {
     "cjsCathayaValley3DModels": {
       "source": "cjsCathayaValley3DModels",
-      "review_commit": "cf74e1014c538e0b668b205085c1c5b5fa2bce56",
+      "review_commit": "20c9e777d19e425e600a509099f1a5bd21a8fc78",
       "installed_commit": "a14ce31ca3994b17038971f2feeb5814b180f683",
       "runtime": "pending",
       "families": {
@@ -169,8 +169,9 @@
             "cathaya_furniture_01_124",
             "cathaya_furniture_01_125"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-source-open-ammo-crates-pack-review-v1",
+          "review_commit": "20c9e777d19e425e600a509099f1a5bd21a8fc78"
         },
         "767e4411e4d2": {
           "label": "cathaya_furniture_01 / Military / goods",

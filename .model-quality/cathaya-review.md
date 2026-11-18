@@ -1,10 +1,10 @@
 # cjsCathayaValley3DModels source quality review
 
-2026-11-18. **43/88 families and 125/256 variants reviewed.**
+2026-11-18. **44/88 families and 127/256 variants reviewed.**
 
-45 families and 131 variants are not yet completed. In-game checks remain pending.
+44 families and 129 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 73,628 triangles, maximum 3,008, 4 atlas pages, 38,993,920 RGBA
+Current native budget: 74,108 triangles, maximum 3,008, 4 atlas pages, 38,993,920 RGBA
 bytes with four mip levels (37.19 MiB).
 These are static asset checks; in-game checks remain pending.
 All 310 offline regressions.
@@ -122,3 +122,25 @@ Rollback `.runtime/model-quality/cathaya-source-bark-tubes-before-20261118-13411
 before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
 
 Approved source-bark-tubes integration: `cf74e1014c538e0b668b205085c1c5b5fa2bce56`.
+
+
+### Open ammunition crates: parent refinement
+
+Retained the useful single hollow shell from the frozen handoff and corrected its actual object-space dimensions, taper, height and both floor anchors against the original alpha outlines. Replaced the incorrect .085-deep floor with an inferred supported .24 cavity floor matching the visible interior footprint. The 252-triangle shell includes three raised molded ribs, chamfered corners, finite walls, continuous annular rim, real opening and flat Z0 underside. Both facings retain their original AMMO stencil on the correct observed end.
+
+Corrected the source material half-texel mapping and baked exposure with real geometric normals. Offline depth rasterization now gives each source pixel to its actual visible surface group; hidden wall and floor areas receive their own observed median finish rather than copied foreground lettering or rib patterns. A one-pixel texture gutter across group boundaries preserves thin source lettering. Cropped opaque fields bound atlas allocation. There is no alpha-hidden body, floating label sheet, emission, runtime rasterizer or per-frame work. Opposite unseen paint, interior continuation, cavity depth and small molding thickness remain inferred; original pixel-art asymmetry means source-fit silhouette overlap is .9640/.9646, not exact. Matched RGB error1.145/.887 on0–255; saturated albedo fractions1.29%/.92%, primarily the pre-lit white lettering.
+
+Parent personally inspected originals, source-coordinate landmarks, actual exported front/rear/side views and fixed-scale source pairs. Independent actual serialized closure checks find one positive genus0 shell per variant with consistent opposite directed edges, no duplicate/degenerate/non-manifold faces, outward effective normals and supported underside. Actual opening rays first hit the real inner floor at .24. Native PackLoads/Recipe/Cook probe confirms Z0 contact, six floor triangles and area .435016 per variant. Final production generator is AST-equivalent to the reviewed candidate and final serialized vertex/normal streams match the independently probed candidate exactly. Source/cold/warm/reverse-cache/localUV checks pass. All254 outside-target vertex/normal streams and original source metadata/properties/IDs remain unchanged.
+
+Evidence: cathaya-containers-parent/ammo-source-v8/comparisons/00.png, ammo-geometry-v8.json, ammo-native-floor-v8.json, ammo-final-geometry.json, ammo-production-cache.json/log, parent-fixed-ammo-final.json, fixed-ammo-final/*, and cathaya-source-open-ammo-crates-pack-review-v1/00.png. Full native256 bindings/74108tri/max3008/4atlas38993920 four-mip RGBA bytes/0unresolved;310 offline tests, Black24.10.0 and Ruff F821/F823 pass. No remaining static findings. In-game pickup/placement/lighting and measured frame times remain pending. The game is running, so live pack, saves and configs remain unchanged.
+
+Full native loading passes 256 bindings, zero unresolved, 74,108
+triangles, max 3,008, 4 pages and 37.19 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`cathaya-source-open-ammo-crates-geometry-delta.json` verifies all 254 outside-target
+vertex/normal streams and source metadata against cf74e1014c538e0b668b205085c1c5b5fa2bce56. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/cathaya-source-open-ammo-crates-before-20261118-135154` contains 277 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
+
+Approved source-open-ammo-crates integration: `20c9e777d19e425e600a509099f1a5bd21a8fc78`.

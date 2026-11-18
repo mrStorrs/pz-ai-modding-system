@@ -536,7 +536,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_unicorn | cjsCathayaValley3DModels | cathaya_furniture_01 / Otherwaste / Bin | 4 | Parent finishing / independent review | [cathaya_otherwaste_bin](.runtime/model-quality/agent-rolling/cathaya_otherwaste_bin/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsCathayaValley3DModels | cathaya_furniture_01 / Radioactive / Barrel | 2 | Approved / committed | [cathaya_radioactive_barrel](.runtime/model-quality/agent-rolling/cathaya_radioactive_barrel/REPORT.md) | 289c816ac431f382b2e32ebac87bff1daba28bf2 |
 | /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_01 / umbrella / bucket | 2 | Approved / committed | [cathaya_umbrella_bucket](.runtime/model-quality/agent-rolling/cathaya_umbrella_bucket/REPORT.md) | cf74e1014c538e0b668b205085c1c5b5fa2bce56 |
-| /root/luna_resume_sundries1 | cjsCathayaValley3DModels | cathaya_furniture_01 / Military / crate1 | 2 | Parent finishing / independent review | [cathaya_military_crate1](.runtime/model-quality/agent-rolling/cathaya_military_crate1/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsCathayaValley3DModels | cathaya_furniture_01 / Military / crate1 | 2 | Approved / committed | [cathaya_military_crate1](.runtime/model-quality/agent-rolling/cathaya_military_crate1/REPORT.md) | 20c9e777d19e425e600a509099f1a5bd21a8fc78 |
 | /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_01 / Military / goods | 2 | Parent finishing / independent review | [cathaya_military_goods](.runtime/model-quality/agent-rolling/cathaya_military_goods/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_01 / Well / 1 | 2 | Parent finishing / independent review | [cathaya_well1](.runtime/model-quality/agent-rolling/cathaya_well1/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsCathayaValley3DModels | cathaya_furniture_01 / Strange / Fridge | 2 | Parent finishing / independent review | [cathaya_strange_fridge](.runtime/model-quality/agent-rolling/cathaya_strange_fridge/REPORT.md) | Pending |
@@ -622,7 +622,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Green shelves | 2 | Parent finishing / independent review | [community_green_shelves](.runtime/model-quality/agent-rolling/community_green_shelves/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Garden Fencing | 6 | Parent finishing / independent review | [community_garden_fencing](.runtime/model-quality/agent-rolling/community_garden_fencing/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Garden Art | 2 | Parent finishing / independent review | [community_garden_art](.runtime/model-quality/agent-rolling/community_garden_art/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Plant Container | 9 | Refining / reference matching | [community_plant_containers1](.runtime/model-quality/agent-rolling/community_plant_containers1/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Plant Container | 9 | Parent finishing / independent review | [community_plant_containers1](.runtime/model-quality/agent-rolling/community_plant_containers1/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Plant Container | 28 | Refining / reference matching | [community_plant_containers2](.runtime/model-quality/agent-rolling/community_plant_containers2/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Orange / Bicycle | 4 | Refining / reference matching | [community_orange_bicycle](.runtime/model-quality/agent-rolling/community_orange_bicycle/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | DylansRandomFurniture02 / Computer | 12 | Refining / reference matching | [community_computers](.runtime/model-quality/agent-rolling/community_computers/REPORT.md) | Pending |
@@ -630,6 +630,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_sundries1 | cjsCommunityTilePack3DModels | DylansJunkstacks01 / Junkpile | 64 | Refining / reference matching | [community_junkstacks1](.runtime/model-quality/agent-rolling/community_junkstacks1/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansRandomFurniture02 / Electronic Screens | 2 | Refining / reference matching | [community_electronic_screens](.runtime/model-quality/agent-rolling/community_electronic_screens/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansWallDeco01 / Waterbeach Hills / Painting | 32 | Refining / reference matching | [community_waterbeach_paintings](.runtime/model-quality/agent-rolling/community_waterbeach_paintings/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansRandomFurniture02 / Photocopier | 4 | Refining / reference matching | [community_photocopier](.runtime/model-quality/agent-rolling/community_photocopier/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -979,7 +980,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **cathaya_otherwaste_bin** — Parent finishing / independent review; `.runtime/model-quality/cathaya-otherwaste-bin-parent`.
 - **cathaya_military_goods** — Parent finishing / independent review; `.runtime/model-quality/cathaya-military-goods-parent`.
 - **cathaya_gun_shelves3** — Parent finishing / independent review; `.runtime/model-quality/cathaya-gun-shelves3-parent`.
-- **cathaya_military_crate1** — Parent finishing / independent review; `.runtime/model-quality/cathaya-military-crate1-parent`.
+- **cathaya_military_crate1** — Approved / committed; `.runtime/model-quality/cathaya-military-crate1-parent`.
 - **cathaya_small_crate** — Parent finishing / independent review; `.runtime/model-quality/cathaya-small-crate-parent`.
 - **cathaya_strange_fridge** — Parent finishing / independent review; `.runtime/model-quality/cathaya-strange-fridge-parent`.
 - **cathaya_warning_block1** — Parent finishing / independent review; `.runtime/model-quality/cathaya-warning-block1-parent`.
@@ -1063,6 +1064,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_garden_fencing** — Parent finishing / independent review; `.runtime/model-quality/community-garden-fencing-parent`.
 - **community_garden_art** — Parent finishing / independent review; `.runtime/model-quality/community-garden-art-parent`.
 - **community_green_shelves** — Parent finishing / independent review; `.runtime/model-quality/community-green-shelves-parent`.
+- **community_plant_containers1** — Parent finishing / independent review; `.runtime/model-quality/community-plant-containers1-parent`.
 
 ## Gate before immediate reassignment
 
