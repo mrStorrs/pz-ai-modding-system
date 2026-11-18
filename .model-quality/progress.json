@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "98d6aa0de3348f8b93dfe2faa136a6ed106f79c6",
+      "review_commit": "46ee0fdc9a67e7e8f8108ebce25f076d3a1f4859",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -16181,8 +16181,9 @@
             "shisan_rpd5_24",
             "shisan_rpd5_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-control-cabinet-crate-and-noticeboard-pack-review-v1",
+          "review_commit": "46ee0fdc9a67e7e8f8108ebce25f076d3a1f4859"
         },
         "cdd789dd6238": {
           "label": "shisan_rpd5 / Boiler room / Device7",
@@ -16290,8 +16291,9 @@
             "shisan_rpd5_94",
             "shisan_rpd5_95"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-control-cabinet-crate-and-noticeboard-pack-review-v1",
+          "review_commit": "46ee0fdc9a67e7e8f8108ebce25f076d3a1f4859"
         },
         "03ec9f5aeb29": {
           "label": "shisan_rpd5 / Police station / GunLocker1",
@@ -16343,8 +16345,9 @@
             "shisan_rpd5_124",
             "shisan_rpd5_125"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-control-cabinet-crate-and-noticeboard-pack-review-v1",
+          "review_commit": "46ee0fdc9a67e7e8f8108ebce25f076d3a1f4859"
         },
         "b394f91599e0": {
           "label": "shisan_rpd5 / Stars office / Blackboard1",

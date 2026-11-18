@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **359/568 families and 1,080/1,621 variants reviewed.**
+2026-11-18. **362/568 families and 1,090/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-209 families and 541 variants are not yet completed. In-game checks remain pending.
+206 families and 531 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,711,566 triangles, maximum 4,992, 25 atlas pages, 259,031,040 RGBA
-bytes with four mip levels (247.03 MiB).
+budget: 1,716,614 triangles, maximum 4,992, 26 atlas pages, 262,512,640 RGBA
+bytes with four mip levels (250.35 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3614,3 +3614,36 @@ Rollback `.runtime/model-quality/raccoon-refined-rpd-crest-ladder-and-drum-befor
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-rpd-crest-ladder-and-drum integration: `98d6aa0de3348f8b93dfe2faa136a6ed106f79c6`.
+
+
+# Parent approval: paired boiler control cabinets
+
+Parent personally rebuilt the cabinet as a closed continuous shell with ten true backed vent mouths, corrected the source positions and counts of indicators/buttons/knobs, added angled toggle levers and corrected the blue equipment finish. Original facings retain their distinct observed control placement. Own-surface steel finish excludes foreground hardware and transparent margins; blue surface samples use the actual final footprint, 323–335 eligible pixels and zero clipped exposure channels. Actual normals remain physical, without emission. Hidden rear steel is restrained inferred finish.
+
+Fresh final-surface-v6 native load: 2 bindings / 4,208 triangles. Both actual serialized meshes have 80 consistently wound positive closed components, no duplicate/unpaired/multiple edges, 88/95 physical contacts and all components connected to the grounded shell. Each facing has ten independently ray-tested open mouths ending at real backplanes 0.012 deep. Native Cooker floor contact area 0.33600003, height 0..1.417777777. Source/cache/local UV repeat checks pass. Final source/actual fixed-camera and front/rear/side views personally inspected; silhouette IoU about .95. Original IDs/properties/art unchanged. No remaining static findings; in-game pickup/placement, lighting and measured frame times remain untested.
+
+
+# Parent approval: closed military storage crate
+
+Parent rejected disappearing source-alpha sides and invented large handle holes. Rebuilt a source-sized low chamfered solid body, three finite lid boards, four corner reinforcements, six supported thin straps and black clasp fittings. All four cardinal rotations and source anchors are preserved. Original observed finishes map to their corresponding actual faces, with own opaque green paint outside observed art. No transparent RGB is forced into black body seams.
+
+Fresh source-fit-v3 native load: 4 bindings / 1,024 triangles. Each actual serialized model has 20 consistently wound positive closed parts, 33 physical contacts, five floor roots and all parts supported. Native floor area .52932445, height 0..0.349999994. Source/cache/localUV/repeated export checks pass. All four original source, fixed-camera and actual front/rear/side renders personally inspected. Fixed silhouette IoU .924/.924/.935/.928; source bounds within one pixel vertically, exact horizontally. Source baked shadows and tiny indistinct latch details are retained conservatively. Original IDs/properties/art unchanged. No remaining static findings; in-game pickup/placement, lighting and frame times remain untested.
+
+
+# Parent approval: two-cell office noticeboard
+
+Parent independently regenerated the worker candidate and verified identical OBJ/MTL/PNG/package bytes. The source is a thin noticeboard with printed papers/photos on a finite closed board, with exclusive original grid-cell cuts and no internal duplicate caps. Printed tiny papers appropriately remain surface artwork. Hidden rear brown finish is inferred from the board palette.
+
+Fresh first-v1 native load: 4 bindings / 128 triangles. Assembled S/E each form one positive closed consistently wound shell with no duplicate/unpaired/multiple edges. Native wall probe verifies every section has actual outward backfaces on wall .5, positive contact areas 1.0987/1.3084/1.1845/1.2211. Source/cache/localUV/repeat checks pass. Parent front-print roundtrip has zero RGB error, exact nonzero-alpha silhouette and zero clipped exposure channels for both facings; this metric applies to front print, not inferred edges/back. Both whole and every individual section front/rear/side and source overlays personally inspected. Original source properties/IDs/art unchanged. No remaining static findings; in-game alignment, placement/pickup and lighting remain untested.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,716,614
+triangles, max 4,992, 26 pages and 250.35 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-control-cabinet-crate-and-noticeboard-geometry-delta.json` verifies all 1,607 outside-target
+vertex/normal streams and source metadata against 98d6aa0de3348f8b93dfe2faa136a6ed106f79c6. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-control-cabinet-crate-and-noticeboard-before-20261118-024308` contains 1,682 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-control-cabinet-crate-and-noticeboard integration: `46ee0fdc9a67e7e8f8108ebce25f076d3a1f4859`.
