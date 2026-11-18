@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "6db9d22a32deb48268b7071cefe4b8c724a4e55e",
+      "review_commit": "e33f6039397f2381a8374edcd8f360198673742b",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10417,8 +10417,16 @@
             "shisan_bar_68",
             "shisan_bar_69"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/metal-locker-parent/first-v1",
+            ".runtime/model-quality/vending-machine3-parent/first-v1",
+            ".runtime/model-quality/plant6-parent/first-v1",
+            ".runtime/model-quality/plant7-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-locker-dotted-vending-and-planters-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-locker-dotted-vending-and-planters-geometry-delta.json"
+          ],
+          "review_commit": "e33f6039397f2381a8374edcd8f360198673742b"
         },
         "0311ded29fed": {
           "label": "shisan_bar / Metal / LowRack",
@@ -11939,8 +11947,16 @@
             "shisan_furniture_3_20",
             "shisan_furniture_3_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/metal-locker-parent/first-v1",
+            ".runtime/model-quality/vending-machine3-parent/first-v1",
+            ".runtime/model-quality/plant6-parent/first-v1",
+            ".runtime/model-quality/plant7-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-locker-dotted-vending-and-planters-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-locker-dotted-vending-and-planters-geometry-delta.json"
+          ],
+          "review_commit": "e33f6039397f2381a8374edcd8f360198673742b"
         },
         "6e8e4aa421b5": {
           "label": "shisan_furniture_3 / Vending / Machine4",
@@ -14736,16 +14752,32 @@
           "sprites": [
             "shisan_plant_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/metal-locker-parent/first-v1",
+            ".runtime/model-quality/vending-machine3-parent/first-v1",
+            ".runtime/model-quality/plant6-parent/first-v1",
+            ".runtime/model-quality/plant7-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-locker-dotted-vending-and-planters-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-locker-dotted-vending-and-planters-geometry-delta.json"
+          ],
+          "review_commit": "e33f6039397f2381a8374edcd8f360198673742b"
         },
         "3d280e18cee3": {
           "label": "shisan_plant / Eecorate / Plant7",
           "sprites": [
             "shisan_plant_44"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/metal-locker-parent/first-v1",
+            ".runtime/model-quality/vending-machine3-parent/first-v1",
+            ".runtime/model-quality/plant6-parent/first-v1",
+            ".runtime/model-quality/plant7-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-locker-dotted-vending-and-planters-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-locker-dotted-vending-and-planters-geometry-delta.json"
+          ],
+          "review_commit": "e33f6039397f2381a8374edcd8f360198673742b"
         },
         "9211391e0887": {
           "label": "shisan_plant / Eecorate / Plant8",

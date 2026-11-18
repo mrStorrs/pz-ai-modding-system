@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **290/568 families and 905/1,621 variants reviewed.**
+2026-11-17. **294/568 families and 915/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-278 families and 716 variants are not yet completed. In-game checks remain pending.
+274 families and 706 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,424,666 triangles, maximum 4,986, 21 atlas pages, 178,954,240 RGBA
-bytes with four mip levels (170.66 MiB).
+budget: 1,454,412 triangles, maximum 4,992, 22 atlas pages, 190,095,360 RGBA
+bytes with four mip levels (181.29 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3279,3 +3279,17 @@ Rollback `.runtime/model-quality/raccoon-refined-yellow-prize-vending-cabinet-be
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-yellow-prize-vending-cabinet integration: `6db9d22a32deb48268b7071cefe4b8c724a4e55e`.
+
+
+Four independently self-refined families/ten original sprites parent-reviewed. Metal Locker: source-shaped weathered finite case/dividers/open andcloseddoors/realventslats/openairgaps/hinges/pulls/carrygrips, supported roofspeaker withrecesseddriver/cap/fittings, original footwear/thinroundedsole andactualsourcecloth. Bothknownside/rear/interiorfinishes recovered physicalsurface masks exclude fixture/cloth contamination. Parentfresh6/12858 exacttestedOBJMTLPNG/currentgenerator;3actualwholes/all6sections FRS/fixed and enlarged originalcontents inspected. Parentactualrerun102closedoutwardpositiveparts/facing/no duplicate/floor0/153actualjoints andindependentopenbay/vent/pullclearance/speaker rays, exclusivepartition areaerror~1.35e-6 volume<5.8e-8/sourcecachelocalUV/unitnormal pass. SourceIoU .981996/.963131/.979387; sourcefootwearsubtype/garment/hiddenmiddlebay inference explicit. VendingMachine3: finite redwhite-dotted case/display/pickup pockets/slopedjambs/3shelves/27sourceforms(9/9/9)+27buttons/3clear35alphapanes/roofrails/payment/grillelouvers/inwardtiltedflap+realhinge. Bothoriginalsidewraps andperfacingfrontlabelart retained; unknownrearplainred. Parentfresh2/7448 exactexports/generator; bothactualFRS/truealpha-aware glass andfixedsource reviewed. Reran78positiveclosedparts/93actualjointwitnessesperfacing/all27products+buttons+panes+frame+pickup+case/plinth/supportedrails/control/grille, actualdisplaydepth .05775/pickup .11025/openmouthrays/floor0/localUV/sourcecache pass. FixedIoU .974831/.975506; tinyproductmechanism/hidden depthsconservative. Plant6: eightobservedleafregions+archedstalk, realcurvedperforatedfinite leafshells/fineveins/petioles/sourcewovenplanter/realriminnerfloorsoil/crossrails4feet, originalpaleveins/ownsourcepaint retained. Parentfresh1/4824 exactexports/gen/currentactualpositions-atlasidentity; allactualFRS/fixedsource inspected; reran52positiveclosedparts/54actualjoints onefloorgraph/4feetrays/35leaf-hole rays/openmouth-soil support/40totalprobes/sourcecachelocalUV/unitnormals/opaque pass. PhysicalmaskIoU .8588/raw .8374 inclbakedshadow,2pxcoverage .9887/.9987; original/litmean foliage91.36/90.84,planter99.63/97.29,pixelMAE23.30/15.21honest. Plant7: dense56finitevariegatedmain/crownblades+56petioles/2runners+crowns/14tinyplantletblades, trueopenmetalbowl/soil/4leg-ring-Xbracestand. Parentfresh1/4992 exactexports/gen,actualFRS/fixedsource inspected; reran139positiveclosedparts/no dup/140actualintendedvolumejoints everycomponentfloor-supported/openmouthinnerfloor/4actualfloorfeet/sourcecachelocalUV pass. Source-fitfeet(53,218)(57,228)(78,226)(74,216); measured823sameactualOBJleafpixels84.09source/64.30before/77.43aftergain1.25rolloff,zero clipping/normalsunchanged/noemission. Sourcefine-strands-AA+bakedshadowrawIoU.6130,boundswithin2pixels; hiddenleafdepth/undersides/bowlrear andtinyplantlet anatomy inferred. Everyoriginal/actualsourcefixed andeveryfacing viewed, sourceIDs/properties preserved, no runtimeeffects/scans/gameplay added. Builders immediately receiveddifferentfamilies; Cammyremainsunapprovedparentfinalqueue. No in-game or measuredperformanceclaim.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,454,412
+triangles, max 4,992, 22 pages and 181.29 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-locker-dotted-vending-and-planters-geometry-delta.json` verifies all 1,607 outside-target
+vertex/normal streams and source metadata against 6db9d22a32deb48268b7071cefe4b8c724a4e55e. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-locker-dotted-vending-and-planters-before-20261117-161047/` contains 1,674 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-locker-dotted-vending-and-planters integration: `e33f6039397f2381a8374edcd8f360198673742b`.

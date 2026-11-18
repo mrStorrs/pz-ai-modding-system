@@ -3704,10 +3704,12 @@
         "shisan_bar_69"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/metal_locker",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent freshnative6/12858 exacttestedOBJMTLPNG/generator identity; all3wholes/all6sections FRS/fixed andsourcecontents reviewed; actual102positiveclosedparts/facing/153joints/openbays/vents/pulls/speaker/floor/partition/sourcecachelocalUV pass."
+      ],
+      "approved_commit": "e33f6039397f2381a8374edcd8f360198673742b",
       "refinement_owner": "/root/wardrobe1",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3827,10 +3829,12 @@
         "shisan_furniture_3_21"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/vending_machine3",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent freshnative2/7448 exacttestedOBJMTLPNG/generator; bothactual FRS/alpha-aware/fixed source inspected;78positiveclosedparts/93actualjoints/facing/all27products/buttons/glass/pickup support depths/sourcecachelocalUV pass."
+      ],
+      "approved_commit": "e33f6039397f2381a8374edcd8f360198673742b",
       "refinement_owner": "/root/wardrobe4",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3903,7 +3907,7 @@
         "shisan_plant_42"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/plant5",
       "parent_findings": [],
       "approved_commit": null
@@ -3915,10 +3919,12 @@
         "shisan_plant_43"
       ],
       "agent": "/root/frozen_display",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/plant6",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent freshnative1/4824 exacttestedOBJMTLPNG/generator, allactualFRS/fixedsource inspected;52positiveparts/54actualjoints/4feet/35leafhole+planter-mouth probes/sourcecachelocalUV/unitnormal/atlasidentity pass."
+      ],
+      "approved_commit": "e33f6039397f2381a8374edcd8f360198673742b"
     },
     {
       "slug": "plant7",
@@ -3927,10 +3933,12 @@
         "shisan_plant_44"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/plant7",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent freshnative1/4992 exacttestedOBJMTLPNG/generator; allactualFRS/fixedsource inspected;139positiveparts/140actualsupportjoints/4floorfeet/openbowl-soil/sourcecachelocalUV pass."
+      ],
+      "approved_commit": "e33f6039397f2381a8374edcd8f360198673742b"
     },
     {
       "slug": "plant8",
@@ -3951,7 +3959,7 @@
         "shisan_plant_46"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/plant9",
       "parent_findings": [],
       "approved_commit": null
@@ -4001,6 +4009,31 @@
       "agent": "/root/wardrobe1",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/plant13",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "wire_mesh_restricted1",
+      "family": "shisan_metalfence / Wire Mesh / Restricted1",
+      "sprites": [
+        "shisan_metalfence_0",
+        "shisan_metalfence_3"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wire_mesh_restricted1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "wire_mesh_restricted_corner",
+      "family": "shisan_metalfence / Wire Mesh / Restricted Corner",
+      "sprites": [
+        "shisan_metalfence_4"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wire_mesh_restricted_corner",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -4109,31 +4142,45 @@
     },
     {
       "family": "vending_machine3",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/vending-machine3-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/vending-machine3-parent",
+      "approved_commit": "e33f6039397f2381a8374edcd8f360198673742b"
     },
     {
       "family": "plant7",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/plant7-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/plant7-parent",
+      "approved_commit": "e33f6039397f2381a8374edcd8f360198673742b"
     },
     {
       "family": "plant6",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/plant6-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/plant6-parent",
+      "approved_commit": "e33f6039397f2381a8374edcd8f360198673742b"
     },
     {
       "family": "metal_locker",
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/metal-locker-parent",
+      "approved_commit": "e33f6039397f2381a8374edcd8f360198673742b"
+    },
+    {
+      "family": "plant5",
       "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/metal-locker-parent"
+      "artifacts": ".runtime/model-quality/plant5-parent"
+    },
+    {
+      "family": "plant9",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/plant9-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve source-shaped yellow prize vending cabinet committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "6db9d22a32deb48268b7071cefe4b8c724a4e55e",
-    "last_approved_asset_commit": "6db9d22a32deb48268b7071cefe4b8c724a4e55e",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-yellow-prize-vending-cabinet-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-yellow-prize-vending-cabinet-v1-build.log"
+    "status": "Approve detailed locker dotted vending machine and two supported planters committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "e33f6039397f2381a8374edcd8f360198673742b",
+    "last_approved_asset_commit": "e33f6039397f2381a8374edcd8f360198673742b",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-locker-dotted-vending-and-planters-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-locker-dotted-vending-and-planters-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",
