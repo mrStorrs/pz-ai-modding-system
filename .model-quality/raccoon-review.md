@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **353/568 families and 1,066/1,621 variants reviewed.**
+2026-11-17. **355/568 families and 1,072/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-215 families and 555 variants are not yet completed. In-game checks remain pending.
+213 families and 549 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,677,512 triangles, maximum 4,992, 25 atlas pages, 253,460,480 RGBA
+budget: 1,691,380 triangles, maximum 4,992, 25 atlas pages, 253,460,480 RGBA
 bytes with four mip levels (241.72 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3532,3 +3532,25 @@ Rollback `.runtime/model-quality/raccoon-refined-boiler-cabinets-police-flag-and
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-boiler-cabinets-police-flag-and-cleaning-sign integration: `387a28218b36b898ffefb3c4024c4528d0391562`.
+
+
+## Stocked angle rack and industrial bench
+
+Two families / six original sprites independently reviewed and finished by the parent. Source IDs, properties, artwork and cell origins are unchanged. Every actual whole and section front/rear/side view, fixed-scale source overlay and fourfold coverage comparison was inspected.
+
+The stocked Rack1 preserves its three finite sheet-metal tray shelves, four perforated angle posts, six parcels, two strapped crates, nine folded textile pieces, loose/draped cloth and leather bag with two open handles. Native loading passes four bindings / 13,334 triangles, maximum 3,873 per section. Each facing has 33 closed, consistently oriented positive components, no duplicate or unmatched edges at the actual seven-decimal export precision, and 38 verified intended volumetric contacts. Four posts provide 0.003852 total floor area per whole assembly. The four posts retain genus-16 openings; all four closed straps retain genus 1. Independent actual handle rays verify empty space and both physical arch borders. Parent reran source/property/cache/local-UV and serialized half-texel checks, and area/volume conservation errors remain below 5.1e-9 relative. Independent native PackLoads → Recipe.model → Cooker.models verifies downward floor caps, about 0.001926 contact area per original cell, and maximum height 2.307. Parent corrected the custom actual-OBJ sampler before regenerating the source comparisons. Original S/E parcel and folded-stack variations and source-derived exclusive piecewise cuts are retained; hidden finishes are sampled from the corresponding observed object.
+
+The bench required parent geometry corrections: its initial 0.20-thick cushions were reduced to source-matched rounded 0.07-thick cushions at Z0.37..0.44; the metal frame and legs now support them at Z0.36. The parent recovered the apron from its physical source footprint and measured its Z0.14..0.35 span, removed three redundant overlapping crossrails, and moved the apron behind coincident end-cap planes. Actual exported geometry now has 20 closed, positive, consistently oriented parts, zero invalid edges/duplicates, 48 verified contacts, six grounded feet and three clear under-bench rays. Native loading passes two bindings / 918 triangles. A separately compiled native floor probe checks the original E-facing cell offsets, 18 downward floor triangles and 0.001663115516 contact area per cell, with actual height 0..0.439999998. Cold/warm/reversed/fresh source/cache/local-UV checks pass, and source sampling sorted by name produces identical geometry/material hashes across separate processes using hash seeds 17 and 923. The parent replaced the builder's face-averaged/painter-order fixed preview with actual barycentric textured/depth/normal rasterization and inspected the corrected views. All three original cushion-top finishes remain distinct. Unknown reverse construction remains a restrained source-based inference.
+
+These are offline/native checks; in-game placement, pickup and measured frame times remain untested. Rack2 remains unapproved while the parent corrects its source-owned section split and is excluded from this change.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,691,380
+triangles, max 4,992, 25 pages and 241.72 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-stocked-rack-and-industrial-bench-geometry-delta.json` verifies all 1,611 outside-target
+vertex/normal streams and source metadata against 387a28218b36b898ffefb3c4024c4528d0391562. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-stocked-rack-and-industrial-bench-before-20261117-205602` contains 1,682 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-stocked-rack-and-industrial-bench integration: `789f367c9fd978fdbe471c321567b0832e4e0219`.

@@ -4861,10 +4861,10 @@
         "shisan_rpd4_79"
       ],
       "agent": "/root/luna_grocery_rack1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/reception_grocery_rack1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "789f367c9fd978fdbe471c321567b0832e4e0219",
       "previous_builder": "/root/wardrobe5",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -4903,7 +4903,9 @@
       "agent": "/root/luna_grocery_rack2",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/reception_grocery_rack2",
-      "parent_findings": [],
+      "parent_findings": [
+        "Whole geometry and physical probes pass, but world-axis cell cuts mismatch original source-owned piece silhouettes; parent must derive source boundary and repartition before approval, retaining <=5000 triangles/sprite."
+      ],
       "approved_commit": null,
       "previous_builder": "/root/luxury_bed",
       "model": "gpt-6-luna",
@@ -5106,10 +5108,10 @@
         "shisan_rpd5_13"
       ],
       "agent": "/root/luna_device1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_chair2",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "789f367c9fd978fdbe471c321567b0832e4e0219",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -5122,7 +5124,7 @@
         "shisan_rpd5_15"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_sundries1",
       "parent_findings": [],
       "approved_commit": null,
@@ -5138,7 +5140,7 @@
         "shisan_rpd5_17"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_office_desk",
       "parent_findings": [],
       "approved_commit": null,
@@ -5154,7 +5156,7 @@
         "shisan_rpd5_29"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_table1",
       "parent_findings": [],
       "approved_commit": null,
@@ -5169,7 +5171,7 @@
         "shisan_rpd5_18"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_chair1",
       "parent_findings": [],
       "approved_commit": null,
@@ -5184,7 +5186,7 @@
         "shisan_rpd5_19"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_oil_tank",
       "parent_findings": [],
       "approved_commit": null,
@@ -5215,9 +5217,11 @@
         "shisan_rpd5_43"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/friendship_hall_unicorn",
-      "parent_findings": [],
+      "parent_findings": [
+        "Builder handed off unfinished fixable source/geometry ghost mismatch; parent owns refinement and must not approve current candidate."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -5230,7 +5234,7 @@
         "shisan_rpd5_44"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/friendship_hall_table1",
       "parent_findings": [],
       "approved_commit": null,
@@ -5252,6 +5256,156 @@
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
+    },
+    {
+      "slug": "friendship_hall_chair1",
+      "family": "shisan_rpd5 / Friendship hall / Chair1",
+      "sprites": [
+        "shisan_rpd5_46"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/friendship_hall_chair1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "stars_office_american_flag",
+      "family": "shisan_rpd5 / Stars office / American Flag",
+      "sprites": [
+        "shisan_rpd5_88",
+        "shisan_rpd5_89"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/stars_office_american_flag",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "stars_office_decoration1",
+      "family": "shisan_rpd5 / Stars office / Decoration1",
+      "sprites": [
+        "shisan_rpd5_50",
+        "shisan_rpd5_51"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/stars_office_decoration1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "stars_office_rpd_photo",
+      "family": "shisan_rpd5 / Stars office / RPD photo",
+      "sprites": [
+        "shisan_rpd5_54",
+        "shisan_rpd5_55"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/stars_office_rpd_photo",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "stars_office_desk1",
+      "family": "shisan_rpd5 / Stars office / Desk1",
+      "sprites": [
+        "shisan_rpd5_104",
+        "shisan_rpd5_105",
+        "shisan_rpd5_106",
+        "shisan_rpd5_107",
+        "shisan_rpd5_108",
+        "shisan_rpd5_109"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/stars_office_desk1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "stars_office_boss_desk1",
+      "family": "shisan_rpd5 / Stars office / Boss desk1",
+      "sprites": [
+        "shisan_rpd5_72",
+        "shisan_rpd5_73",
+        "shisan_rpd5_74",
+        "shisan_rpd5_75"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/stars_office_boss_desk1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "stars_office_chair1",
+      "family": "shisan_rpd5 / Stars office / Chair1",
+      "sprites": [
+        "shisan_rpd5_76"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/stars_office_chair1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "stars_office_decoration2",
+      "family": "shisan_rpd5 / Stars office / Decoration2",
+      "sprites": [
+        "shisan_rpd5_52",
+        "shisan_rpd5_53"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/stars_office_decoration2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "stars_office_cabinet1",
+      "family": "shisan_rpd5 / Stars office / Cabinet1",
+      "sprites": [
+        "shisan_rpd5_60",
+        "shisan_rpd5_61",
+        "shisan_rpd5_62",
+        "shisan_rpd5_63"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/stars_office_cabinet1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
     }
   ],
   "parent_queue": [
@@ -5794,8 +5948,9 @@
     },
     {
       "family": "reception_grocery_rack1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/reception-grocery-rack1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/reception-grocery-rack1-parent",
+      "approved_commit": "789f367c9fd978fdbe471c321567b0832e4e0219"
     },
     {
       "family": "directors_vertical_police_flag",
@@ -5811,8 +5966,9 @@
     },
     {
       "family": "boiler_room_chair2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/boiler-room-chair2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/boiler-room-chair2-parent",
+      "approved_commit": "789f367c9fd978fdbe471c321567b0832e4e0219"
     },
     {
       "family": "boiler_room_device4",
@@ -5838,14 +5994,59 @@
       "family": "boiler_room_device2",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/boiler-room-device2-parent"
+    },
+    {
+      "family": "boiler_room_table1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/boiler-room-table1-parent"
+    },
+    {
+      "family": "boiler_room_oil_tank",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/boiler-room-oil-tank-parent"
+    },
+    {
+      "family": "friendship_hall_unicorn",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/friendship-hall-unicorn-parent"
+    },
+    {
+      "family": "friendship_hall_chair1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/friendship-hall-chair1-parent"
+    },
+    {
+      "family": "boiler_room_sundries1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/boiler-room-sundries1-parent"
+    },
+    {
+      "family": "boiler_room_office_desk",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/boiler-room-office-desk-parent"
+    },
+    {
+      "family": "boiler_room_chair1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/boiler-room-chair1-parent"
+    },
+    {
+      "family": "stars_office_decoration1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/stars-office-decoration1-parent"
+    },
+    {
+      "family": "friendship_hall_table1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/friendship-hall-table1-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine boiler cabinets police flag and freestanding cleaning sign committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "387a28218b36b898ffefb3c4024c4528d0391562",
-    "last_approved_asset_commit": "387a28218b36b898ffefb3c4024c4528d0391562",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-boiler-cabinets-police-flag-and-cleaning-sign-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-boiler-cabinets-police-flag-and-cleaning-sign-v1-build.log"
+    "status": "Refine stocked reception rack and rounded industrial bench committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "789f367c9fd978fdbe471c321567b0832e4e0219",
+    "last_approved_asset_commit": "789f367c9fd978fdbe471c321567b0832e4e0219",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-stocked-rack-and-industrial-bench-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-stocked-rack-and-industrial-bench-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

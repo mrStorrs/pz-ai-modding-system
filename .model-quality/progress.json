@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "387a28218b36b898ffefb3c4024c4528d0391562",
+      "review_commit": "789f367c9fd978fdbe471c321567b0832e4e0219",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -15870,8 +15870,9 @@
             "shisan_rpd4_78",
             "shisan_rpd4_79"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-stocked-rack-and-industrial-bench-pack-review-v1",
+          "review_commit": "789f367c9fd978fdbe471c321567b0832e4e0219"
         },
         "e1eb97faf0af": {
           "label": "shisan_rpd4 / Grocery / Rack2",
@@ -16120,8 +16121,9 @@
             "shisan_rpd5_12",
             "shisan_rpd5_13"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-stocked-rack-and-industrial-bench-pack-review-v1",
+          "review_commit": "789f367c9fd978fdbe471c321567b0832e4e0219"
         },
         "8b5105229e1f": {
           "label": "shisan_rpd5 / Boiler room / Device1",
