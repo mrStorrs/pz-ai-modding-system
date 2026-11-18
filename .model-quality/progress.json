@@ -2585,7 +2585,7 @@
     },
     "cjsErikasTiles3DModels": {
       "source": "cjsErikasTiles3DModels",
-      "review_commit": "39d28c54b7dfaa6c521cebfe4c063bec49bb4879",
+      "review_commit": "0aea7ea6839065a421b0d56ab36059925602afbf",
       "installed_commit": "de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47",
       "runtime": "pending",
       "families": {
@@ -2597,8 +2597,9 @@
             "furniture_seating_indoor_erika_03_22",
             "furniture_seating_indoor_erika_03_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/erikas-refined-molded-folding-chairs-pack-review-v1",
+          "review_commit": "0aea7ea6839065a421b0d56ab36059925602afbf"
         },
         "4b3405f35e31": {
           "label": "furniture_seating_indoor_erika_03 / Grey Folding / Chair",
@@ -2608,8 +2609,9 @@
             "furniture_seating_indoor_erika_03_18",
             "furniture_seating_indoor_erika_03_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/erikas-refined-molded-folding-chairs-pack-review-v1",
+          "review_commit": "0aea7ea6839065a421b0d56ab36059925602afbf"
         },
         "d32d0b7640e2": {
           "label": "furniture_shelving_erika_01 / Dark / Shelves",

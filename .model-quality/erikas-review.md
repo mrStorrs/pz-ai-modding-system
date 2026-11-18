@@ -1,10 +1,10 @@
 # cjsErikasTiles3DModels source quality review
 
-2026-11-18. **3/6 families and 12/76 variants reviewed.**
+2026-11-18. **5/6 families and 20/76 variants reviewed.**
 
-3 families and 64 variants are not yet completed. In-game checks remain pending.
+1 families and 56 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 4,224 triangles, maximum 256, 1 atlas pages, 5,570,560 RGBA
+Current native budget: 15,872 triangles, maximum 1,712, 1 atlas pages, 5,570,560 RGBA
 bytes with four mip levels (5.31 MiB).
 These are static asset checks; in-game checks remain pending.
 All 310 offline regressions.
@@ -78,3 +78,24 @@ Rollback `.runtime/model-quality/erikas-refined-two-bay-oak-bookcase-before-2026
 before integration. No live, source, map, load-list or save changes. Live commit `de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47` unchanged.
 
 Approved refined-two-bay-oak-bookcase integration: `39d28c54b7dfaa6c521cebfe4c063bec49bb4879`.
+
+
+# Parent review: grey and black folding chairs
+
+Rebuilt all eight source facings from the frozen candidates. Corrected the grey candidate's wrong facing order, oversized height and backwards frame; replaced coarse projected strips with finite molded pan/back shells, a rounded raised seat pad, bent continuous tubular U-frames, real folding hinges, pan supports, back mounts and four grounded feet. Preserved original source art, all sprite IDs and properties. Own observed grey/black plastic, coated steel and dark foot materials remain separate; native lighting retains true normals. Kept rounded parts in physical object space and removed protruding support rails.
+
+Every restored original, source landmark grid, actual serialized front/rear/side and fixed original-camera pair was independently inspected. Source front and rear pairs show different backrest inclination and foot stance. The rear construction is explicitly inferred as a separate open-chair pose, with narrower primary lower frame and finite transverse hinge axles, not a claim that these are four identical rigid rotations. Hidden joinery/undersides are inferred; source baked wear, soft shadow and subtle pad shaping are approximated by the finite geometry and sampled colors. No ground-shadow rectangle is modeled. Fixed original alpha IoUs S .740036/E .739401/N .711661/W .667963; outer bounds within two pixels. These are honest residual source differences, not a claim of pixel-exact reconstruction.
+
+Final isolated padded-pan-v13 passes native loading eight bindings/13,696 triangles (1,712 each). Actual serialized directed topology: each model20 closed positive components; no duplicate, degenerate, unpaired or multiple edges, finite unit normals. Independent triangle-contact graph connects every part to four finite floor roots,41 contacts in S/E and39 N/W. Actual native Cooker confirms all eight at floor Z0,32 correctly wound finite floor triangles each; see parent-native-floor.json for exact heights/areas. Cold/warm/reversed-order geometry and image bytes identical; local UVs valid and all original source bytes unchanged. Geometry-support and source-cache receipts are in erikas-chair-parent. This adds offline geometry/materials only, with no per-frame work. In-game placement, pickup, camera and measured frame times remain pending.
+
+
+Full native loading passes 76 bindings, zero unresolved, 15,872
+triangles, max 1,712, 1 pages and 5.31 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`erikas-refined-molded-folding-chairs-geometry-delta.json` verifies all 68 outside-target
+vertex/normal streams and source metadata against 39d28c54b7dfaa6c521cebfe4c063bec49bb4879. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/erikas-refined-molded-folding-chairs-before-20261118-102312` contains 91 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47` unchanged.
+
+Approved refined-molded-folding-chairs integration: `0aea7ea6839065a421b0d56ab36059925602afbf`.

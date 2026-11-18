@@ -348,6 +348,7 @@ from raccoon_solar_energy_logo import make as raccoon_solar_energy_logo_model
 from erikas_white_shelves import make as erikas_white_shelves_model
 from erikas_dark_shelves import make as erikas_dark_shelves_model
 from erikas_oak_medium_shelves import make as erikas_oak_medium_shelves_model
+from erikas_folding_chairs import make as erikas_folding_chairs_model
 from raccoon_east_office_lockers2 import make as raccoon_east_office_lockers2_model
 from raccoon_east_office_printer import make as raccoon_east_office_printer_model
 from raccoon_wasteland_boulders import make as raccoon_wasteland_boulders_model
@@ -1090,6 +1091,7 @@ def build(owner, update=False, output=None):
             partial(erikas_white_shelves_model, source_art=art),
             partial(erikas_dark_shelves_model, source_art=art),
             partial(erikas_oak_medium_shelves_model, source_art=art),
+            partial(erikas_folding_chairs_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
             partial(raccoon_wasteland_boulders_model, source_art=art),
