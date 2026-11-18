@@ -9256,10 +9256,10 @@
         "cathaya_furniture_03_125"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_angry",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9274,10 +9274,10 @@
         "cathaya_furniture_03_87"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_bored",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9292,10 +9292,10 @@
         "cathaya_furniture_03_119"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_dead",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9310,10 +9310,10 @@
         "cathaya_furniture_03_93"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_drunk",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9328,10 +9328,10 @@
         "cathaya_furniture_03_97"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_endurance",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9346,10 +9346,10 @@
         "cathaya_furniture_03_115"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_cold",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9364,10 +9364,10 @@
         "cathaya_furniture_03_95"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_heavy_load",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9382,10 +9382,10 @@
         "cathaya_furniture_03_81"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_hungry",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9400,10 +9400,10 @@
         "cathaya_furniture_03_127"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_hungover",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9418,10 +9418,10 @@
         "cathaya_furniture_03_101"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_hyperthermia",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9436,10 +9436,10 @@
         "cathaya_furniture_03_103"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_hypothermia",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9454,10 +9454,10 @@
         "cathaya_furniture_03_109"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_injured",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9472,10 +9472,10 @@
         "cathaya_furniture_03_111"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_pain",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9490,10 +9490,10 @@
         "cathaya_furniture_03_85"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_panic",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9508,10 +9508,10 @@
         "cathaya_furniture_03_123"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_restricted",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9525,10 +9525,10 @@
         "cathaya_furniture_03_117"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_sick",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9543,10 +9543,10 @@
         "cathaya_furniture_03_89"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_stressed",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9561,10 +9561,10 @@
         "cathaya_furniture_03_83"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_thirsty",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9579,10 +9579,10 @@
         "cathaya_furniture_03_121"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_zombie",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9997,7 +9997,7 @@
         "cathaya_furniture_02_55"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster16",
       "parent_findings": [],
       "approved_commit": null,
@@ -10087,10 +10087,10 @@
         "cathaya_furniture_03_91"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_unhappy",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -10105,10 +10105,10 @@
         "cathaya_furniture_03_107"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_wet",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -10123,10 +10123,10 @@
         "cathaya_furniture_03_105"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_windchill",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -10229,8 +10229,64 @@
         "DylansGardenStuff01_33"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_red_lawnmower",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_musical_instruments",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "DylansClutter01 / Musical Instrument",
+      "sprites": [
+        "DylansClutter01_4",
+        "DylansClutter01_5"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_musical_instruments",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_garden_gnomes",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "DylansGardenStuff01 / Garden Gnome",
+      "sprites": [
+        "DylansGardenStuff01_34",
+        "DylansGardenStuff01_35"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_garden_gnomes",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_wheelbarrows",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "DylansGardenStuff01 / Wheelbarrow",
+      "sprites": [
+        "DylansGardenStuff01_2",
+        "DylansGardenStuff01_3",
+        "DylansGardenStuff01_6",
+        "DylansGardenStuff01_7"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_wheelbarrows",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -12027,8 +12083,9 @@
     },
     {
       "family": "cathaya_emoji_bored",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-bored-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-bored-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_bloody_toilet1",
@@ -12037,38 +12094,45 @@
     },
     {
       "family": "cathaya_emoji_dead",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-dead-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-dead-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_emoji_endurance",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-endurance-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-endurance-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_emoji_hungover",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-hungover-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-hungover-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_emoji_hungry",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-hungry-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-hungry-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_emoji_heavy_load",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-heavy-load-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-heavy-load-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_emoji_drunk",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-drunk-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-drunk-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_emoji_cold",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-cold-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-cold-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_skulls2",
@@ -12077,43 +12141,51 @@
     },
     {
       "family": "cathaya_emoji_injured",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-injured-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-injured-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_emoji_hypothermia",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-hypothermia-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-hypothermia-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_emoji_pain",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-pain-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-pain-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_emoji_stressed",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-stressed-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-stressed-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_emoji_zombie",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-zombie-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-zombie-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_emoji_thirsty",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-thirsty-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-thirsty-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_emoji_panic",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-panic-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-panic-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_emoji_sick",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-sick-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-sick-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_skulls1",
@@ -12122,13 +12194,15 @@
     },
     {
       "family": "cathaya_emoji_hyperthermia",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-hyperthermia-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-hyperthermia-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_emoji_angry",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-angry-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-angry-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_corpse2",
@@ -12142,8 +12216,9 @@
     },
     {
       "family": "cathaya_emoji_restricted",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-restricted-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-restricted-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_poster1",
@@ -12251,8 +12326,9 @@
     },
     {
       "family": "cathaya_emoji_unhappy",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-unhappy-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-unhappy-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_poster15",
@@ -12262,8 +12338,9 @@
     },
     {
       "family": "cathaya_emoji_windchill",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-emoji-windchill-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-windchill-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
     },
     {
       "family": "cathaya_poster18",
@@ -12274,14 +12351,30 @@
       "family": "cathaya_poster19",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/cathaya-poster19-parent"
+    },
+    {
+      "family": "cathaya_emoji_wet",
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-emoji-wet-parent",
+      "approved_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e"
+    },
+    {
+      "family": "cathaya_poster16",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/cathaya-poster16-parent"
+    },
+    {
+      "family": "community_red_lawnmower",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-red-lawnmower-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Cathaya wall prints and framed calligraphy with supported finite sheets committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "2424f3316397490afbedf51997021b8ebd20820c",
-    "last_approved_asset_commit": "2424f3316397490afbedf51997021b8ebd20820c",
-    "visual_evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
-    "native_log": ".runtime/model-quality/cathaya-wall-print-families-v1-build.log",
+    "status": "Refine Cathaya emoji reliefs and rebuild solid skull and jaw cutouts committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
+    "last_approved_asset_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
+    "visual_evidence": ".runtime/model-quality/cathaya-emoji-cutout-families-pack-review-v1",
+    "native_log": ".runtime/model-quality/cathaya-emoji-cutout-families-v1-build.log",
     "pack": "cjsCathayaValley3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

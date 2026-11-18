@@ -365,6 +365,28 @@ from cathaya_poster12 import make as cathaya_poster12_model
 from cathaya_poster13 import make as cathaya_poster13_model
 from cathaya_poster14 import make as cathaya_poster14_model
 from cathaya_poster15 import make as cathaya_poster15_model
+from cathaya_emoji_angry import make as cathaya_emoji_angry_model
+from cathaya_emoji_bored import make as cathaya_emoji_bored_model
+from cathaya_emoji_dead import make as cathaya_emoji_dead_model
+from cathaya_emoji_drunk import make as cathaya_emoji_drunk_model
+from cathaya_emoji_endurance import make as cathaya_emoji_endurance_model
+from cathaya_emoji_cold import make as cathaya_emoji_cold_model
+from cathaya_emoji_heavy_load import make as cathaya_emoji_heavy_load_model
+from cathaya_emoji_hungry import make as cathaya_emoji_hungry_model
+from cathaya_emoji_hungover import make as cathaya_emoji_hungover_model
+from cathaya_emoji_hyperthermia import make as cathaya_emoji_hyperthermia_model
+from cathaya_emoji_hypothermia import make as cathaya_emoji_hypothermia_model
+from cathaya_emoji_injured import make as cathaya_emoji_injured_model
+from cathaya_emoji_pain import make as cathaya_emoji_pain_model
+from cathaya_emoji_panic import make as cathaya_emoji_panic_model
+from cathaya_emoji_restricted import make as cathaya_emoji_restricted_model
+from cathaya_emoji_sick import make as cathaya_emoji_sick_model
+from cathaya_emoji_stressed import make as cathaya_emoji_stressed_model
+from cathaya_emoji_thirsty import make as cathaya_emoji_thirsty_model
+from cathaya_emoji_zombie import make as cathaya_emoji_zombie_model
+from cathaya_emoji_unhappy import make as cathaya_emoji_unhappy_model
+from cathaya_emoji_wet import make as cathaya_emoji_wet_model
+from cathaya_emoji_windchill import make as cathaya_emoji_windchill_model
 from raccoon_east_office_lockers2 import make as raccoon_east_office_lockers2_model
 from raccoon_east_office_printer import make as raccoon_east_office_printer_model
 from raccoon_wasteland_boulders import make as raccoon_wasteland_boulders_model
@@ -1124,6 +1146,28 @@ def build(owner, update=False, output=None):
             partial(cathaya_poster13_model, source_art=art),
             partial(cathaya_poster14_model, source_art=art),
             partial(cathaya_poster15_model, source_art=art),
+            partial(cathaya_emoji_angry_model, source_art=art),
+            partial(cathaya_emoji_bored_model, source_art=art),
+            partial(cathaya_emoji_dead_model, source_art=art),
+            partial(cathaya_emoji_drunk_model, source_art=art),
+            partial(cathaya_emoji_endurance_model, source_art=art),
+            partial(cathaya_emoji_cold_model, source_art=art),
+            partial(cathaya_emoji_heavy_load_model, source_art=art),
+            partial(cathaya_emoji_hungry_model, source_art=art),
+            partial(cathaya_emoji_hungover_model, source_art=art),
+            partial(cathaya_emoji_hyperthermia_model, source_art=art),
+            partial(cathaya_emoji_hypothermia_model, source_art=art),
+            partial(cathaya_emoji_injured_model, source_art=art),
+            partial(cathaya_emoji_pain_model, source_art=art),
+            partial(cathaya_emoji_panic_model, source_art=art),
+            partial(cathaya_emoji_restricted_model, source_art=art),
+            partial(cathaya_emoji_sick_model, source_art=art),
+            partial(cathaya_emoji_stressed_model, source_art=art),
+            partial(cathaya_emoji_thirsty_model, source_art=art),
+            partial(cathaya_emoji_zombie_model, source_art=art),
+            partial(cathaya_emoji_unhappy_model, source_art=art),
+            partial(cathaya_emoji_wet_model, source_art=art),
+            partial(cathaya_emoji_windchill_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
             partial(raccoon_wasteland_boulders_model, source_art=art),

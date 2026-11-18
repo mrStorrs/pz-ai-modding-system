@@ -1,11 +1,11 @@
 # cjsCathayaValley3DModels source quality review
 
-2026-11-18. **15/88 families and 46/256 variants reviewed.**
+2026-11-18. **37/88 families and 89/256 variants reviewed.**
 
-73 families and 210 variants are not yet completed. In-game checks remain pending.
+51 families and 167 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 22,236 triangles, maximum 736, 3 atlas pages, 27,852,800 RGBA
-bytes with four mip levels (26.56 MiB).
+Current native budget: 71,836 triangles, maximum 3,008, 4 atlas pages, 38,993,920 RGBA
+bytes with four mip levels (37.19 MiB).
 These are static asset checks; in-game checks remain pending.
 All 310 offline regressions.
 
@@ -32,3 +32,27 @@ Rollback `.runtime/model-quality/cathaya-wall-print-families-before-20261118-121
 before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
 
 Approved wall-print-families integration: `2424f3316397490afbedf51997021b8ebd20820c`.
+
+
+### Cathaya emoji decorations: parent review and final reconstruction
+
+Completed22 families/43 variants: Angry, Bored, Dead, Drunk, Endurance, Cold, Heavy Load, Hungry, Hungover, Hyperthermia, Hypothermia, Injured, Pain, Panic, Restricted, Sick, Stressed, Thirsty, Zombie, Unhappy, Wet and Windchill. Personally inspected every original and all actual front/rear/side exports. These source items are wall-mounted pictograms: their observable printed/icon silhouettes are retained as finite contoured reliefs/cutouts, with a domed red Angry face and shallow shaped Unhappy relief. This does not substitute for volumetric furniture elsewhere in the catalogue.
+
+Parent rebuilt Dead's two open rectangular faces as two separately closed source-contoured skull/jaw pieces with3mm thickness and finite wall backing. Alpha32 traces the physical skull core; softer outer pixels are antialias fringe. Parent replaced Endurance's coarse3-pixel step mesh with a fitted lung contour and a real bronchial opening, reducing3336 triangles to784/800. Its3mm cut edge follows the opaque observed body; white tracheal branches and the complete original print remain. Independent actual wall-normal rays pass through both final openings with zero hits; both closed components have genus1. Parent corrected Windchill's rear/pole materials so the visible black pole continues as black around the rear/rim. Parent repaired half-texel source sampling on Hungry/Injured/Hungover/Hypothermia/Thirsty; Injured now retains15 closed bone/fragment components per facing using the lower16.5 alpha contour and unsimplified tiny loops when simplification would erase them. Its fixed-source alpha128 IoU improved .882/.909 to .990/.990. Production scratch-path dependencies were removed and strict source checks accept only the three known offline grid-context fields.
+
+All43 actual final meshes pass directed closed topology, positive-volume components, no duplicates/degenerates/overused edges, finite unit outward normals, and finite support area at the correct X/Y=-0.5 wall for every separate component. Final vertex/normal streams exactly match the independently reviewed candidates (41 from refined-v3 and the final2 lung contours from lung-contour-v5). Parent inspected all43 fixed-scale original/actual section pairs and whole/front/rear/side views; final source-camera alpha128 silhouette overlap is .9725–.9992. All86 final whole/section comparisons retain their original local anchors. Cold/warm/reversed source/geometry/texture/localUV checks pass for all43; production/tested parent generators are AST-equivalent. The213 outside-target sprites retain all geometry and source-facing metadata, including the previously approved46 poster variants.
+
+Cutout/relief thickness, edge/reverse finishes and face curvature are inferences from the wall graphics. Some backs continue the original motif; others use source-sampled plain finish. They are explicitly inferred, not newly discovered reverse art. Tiny alpha fringes or isolated subpixel residue are distinguished from the retained white branches, fragments, chain, droplet and flag/pole structures. Bright source artwork is pre-lit; bounded exposure correction and real normals cannot reproduce all white highlights under directional light. Actual per-print footprint RGB errors and saturated-channel fractions are recorded in parent-fixed-final.json. No emission, false normals, open rectangular stand-ins, runtime extraction or per-frame work is used. Static/native checks do not establish measured game frame times or in-game appearance.
+
+Evidence: cathaya-emoji-parent/originals0/1, parent-final-geometry.json, parent-final-lung-openings.json, parent-final-outward-normals.json, parent-source-cache.json, parent-production-equivalence.json, parent-fixed-final.json, parent-fixed-sheet0..2, parent-refined-frs0/1 and final-pack comparisons cathaya-emoji-cutout-families-pack-review-v1/00..08.png. Native log cathaya-emoji-cutout-families-final-v2-build.log;310 regression log cathaya-emoji-cutout-families-final-v2-tests.log. No remaining fixable static findings. Game remains running; only isolated assets/tools were changed, with no live/save/config changes.
+
+Full native loading passes 256 bindings, zero unresolved, 71,836
+triangles, max 3,008, 4 pages and 37.19 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`cathaya-emoji-cutout-families-geometry-delta.json` verifies all 213 outside-target
+vertex/normal streams and source metadata against 2424f3316397490afbedf51997021b8ebd20820c. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/cathaya-emoji-cutout-families-before-20261118-122903` contains 275 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
+
+Approved emoji-cutout-families integration: `9caf09c26302c2ca3844d8cadeba599353daa87e`.
