@@ -534,7 +534,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_01 / Kitchenwaste / Bin | 4 | Parent finishing / independent review | [cathaya_kitchenwaste_bin](.runtime/model-quality/agent-rolling/cathaya_kitchenwaste_bin/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_01 / Recyclable / Bin | 4 | Parent finishing / independent review | [cathaya_recyclable_bin](.runtime/model-quality/agent-rolling/cathaya_recyclable_bin/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsCathayaValley3DModels | cathaya_furniture_01 / Otherwaste / Bin | 4 | Parent finishing / independent review | [cathaya_otherwaste_bin](.runtime/model-quality/agent-rolling/cathaya_otherwaste_bin/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsCathayaValley3DModels | cathaya_furniture_01 / Radioactive / Barrel | 2 | Parent finishing / independent review | [cathaya_radioactive_barrel](.runtime/model-quality/agent-rolling/cathaya_radioactive_barrel/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsCathayaValley3DModels | cathaya_furniture_01 / Radioactive / Barrel | 2 | Approved / committed | [cathaya_radioactive_barrel](.runtime/model-quality/agent-rolling/cathaya_radioactive_barrel/REPORT.md) | 289c816ac431f382b2e32ebac87bff1daba28bf2 |
 | /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_01 / umbrella / bucket | 2 | Parent finishing / independent review | [cathaya_umbrella_bucket](.runtime/model-quality/agent-rolling/cathaya_umbrella_bucket/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsCathayaValley3DModels | cathaya_furniture_01 / Military / crate1 | 2 | Parent finishing / independent review | [cathaya_military_crate1](.runtime/model-quality/agent-rolling/cathaya_military_crate1/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_01 / Military / goods | 2 | Parent finishing / independent review | [cathaya_military_goods](.runtime/model-quality/agent-rolling/cathaya_military_goods/REPORT.md) | Pending |
@@ -611,16 +611,20 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_sundries1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Spade | 2 | Parent finishing / independent review | [community_garden_spades](.runtime/model-quality/agent-rolling/community_garden_spades/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Step ladder | 2 | Parent finishing / independent review | [community_garden_step_ladder](.runtime/model-quality/agent-rolling/community_garden_step_ladder/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Stacked Wooden Cases | 1 | Parent finishing / independent review | [community_stacked_wooden_cases](.runtime/model-quality/agent-rolling/community_stacked_wooden_cases/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Wooden containers | 2 | Refining / reference matching | [community_wooden_containers](.runtime/model-quality/agent-rolling/community_wooden_containers/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Wooden containers | 2 | Parent finishing / independent review | [community_wooden_containers](.runtime/model-quality/agent-rolling/community_wooden_containers/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Red / Lawnmower | 2 | Parent finishing / independent review | [community_red_lawnmower](.runtime/model-quality/agent-rolling/community_red_lawnmower/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | DylansClutter01 / Musical Instrument | 2 | Refining / reference matching | [community_musical_instruments](.runtime/model-quality/agent-rolling/community_musical_instruments/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Garden Gnome | 2 | Refining / reference matching | [community_garden_gnomes](.runtime/model-quality/agent-rolling/community_garden_gnomes/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Wheelbarrow | 4 | Refining / reference matching | [community_wheelbarrows](.runtime/model-quality/agent-rolling/community_wheelbarrows/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Garden Gnome | 2 | Parent finishing / independent review | [community_garden_gnomes](.runtime/model-quality/agent-rolling/community_garden_gnomes/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Wheelbarrow | 4 | Parent finishing / independent review | [community_wheelbarrows](.runtime/model-quality/agent-rolling/community_wheelbarrows/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Used Cardboard Crates | 4 | Refining / reference matching | [community_used_cardboard_crates](.runtime/model-quality/agent-rolling/community_used_cardboard_crates/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Flowers Container | 2 | Refining / reference matching | [community_flower_containers](.runtime/model-quality/agent-rolling/community_flower_containers/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Flowers Container | 2 | Parent finishing / independent review | [community_flower_containers](.runtime/model-quality/agent-rolling/community_flower_containers/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Flower Barrel | 5 | Refining / reference matching | [community_flower_barrels](.runtime/model-quality/agent-rolling/community_flower_barrels/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Green shelves | 2 | Refining / reference matching | [community_green_shelves](.runtime/model-quality/agent-rolling/community_green_shelves/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Garden Fencing | 6 | Refining / reference matching | [community_garden_fencing](.runtime/model-quality/agent-rolling/community_garden_fencing/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Garden Art | 2 | Refining / reference matching | [community_garden_art](.runtime/model-quality/agent-rolling/community_garden_art/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Plant Container | 9 | Refining / reference matching | [community_plant_containers1](.runtime/model-quality/agent-rolling/community_plant_containers1/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Plant Container | 28 | Refining / reference matching | [community_plant_containers2](.runtime/model-quality/agent-rolling/community_plant_containers2/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Orange / Bicycle | 4 | Refining / reference matching | [community_orange_bicycle](.runtime/model-quality/agent-rolling/community_orange_bicycle/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -966,7 +970,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **cathaya_hazardous_bin** — Parent finishing / independent review; `.runtime/model-quality/cathaya-hazardous-bin-parent`.
 - **cathaya_car_obstruction** — Parent finishing / independent review; `.runtime/model-quality/cathaya-car-obstruction-parent`.
 - **cathaya_umbrella_bucket** — Parent finishing / independent review; `.runtime/model-quality/cathaya-umbrella-bucket-parent`.
-- **cathaya_radioactive_barrel** — Parent finishing / independent review; `.runtime/model-quality/cathaya-radioactive-barrel-parent`.
+- **cathaya_radioactive_barrel** — Approved / committed; `.runtime/model-quality/cathaya-radioactive-barrel-parent`.
 - **cathaya_otherwaste_bin** — Parent finishing / independent review; `.runtime/model-quality/cathaya-otherwaste-bin-parent`.
 - **cathaya_military_goods** — Parent finishing / independent review; `.runtime/model-quality/cathaya-military-goods-parent`.
 - **cathaya_gun_shelves3** — Parent finishing / independent review; `.runtime/model-quality/cathaya-gun-shelves3-parent`.
@@ -1045,6 +1049,10 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_garden_step_ladder** — Parent finishing / independent review; `.runtime/model-quality/community-garden-step-ladder-parent`.
 - **community_desk_lamp** — Parent finishing / independent review; `.runtime/model-quality/community-desk-lamp-parent`.
 - **community_garden_spades** — Parent finishing / independent review; `.runtime/model-quality/community-garden-spades-parent`.
+- **community_wheelbarrows** — Parent finishing / independent review; `.runtime/model-quality/community-wheelbarrows-parent`.
+- **community_flower_containers** — Parent finishing / independent review; `.runtime/model-quality/community-flower-containers-parent`.
+- **community_wooden_containers** — Parent finishing / independent review; `.runtime/model-quality/community-wooden-containers-parent`.
+- **community_garden_gnomes** — Parent finishing / independent review; `.runtime/model-quality/community-garden-gnomes-parent`.
 
 ## Gate before immediate reassignment
 

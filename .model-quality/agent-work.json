@@ -8770,10 +8770,10 @@
         "cathaya_furniture_01_55"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_radioactive_barrel",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "289c816ac431f382b2e32ebac87bff1daba28bf2",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -10211,7 +10211,7 @@
         "DylansGardenStuff01_21"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_wooden_containers",
       "parent_findings": [],
       "approved_commit": null,
@@ -10265,7 +10265,7 @@
         "DylansGardenStuff01_35"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_garden_gnomes",
       "parent_findings": [],
       "approved_commit": null,
@@ -10285,7 +10285,7 @@
         "DylansGardenStuff01_7"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_wheelbarrows",
       "parent_findings": [],
       "approved_commit": null,
@@ -10323,7 +10323,7 @@
         "DylansGardenStuff01_31"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_flower_containers",
       "parent_findings": [],
       "approved_commit": null,
@@ -10386,6 +10386,113 @@
       "agent": "/root/luna_resume_sundries1",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/community_garden_fencing",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_garden_art",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "DylansGardenStuff02 / Garden Art",
+      "sprites": [
+        "DylansGardenStuff02_38",
+        "DylansGardenStuff02_39"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_garden_art",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_plant_containers1",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "DylansGardenStuff01 / Plant Container",
+      "sprites": [
+        "DylansGardenStuff01_20",
+        "DylansGardenStuff01_22",
+        "DylansGardenStuff01_23",
+        "DylansGardenStuff01_24",
+        "DylansGardenStuff01_25",
+        "DylansGardenStuff01_26",
+        "DylansGardenStuff01_27",
+        "DylansGardenStuff01_28",
+        "DylansGardenStuff01_29"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_plant_containers1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_plant_containers2",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "DylansGardenStuff02 / Plant Container",
+      "sprites": [
+        "DylansGardenStuff02_14",
+        "DylansGardenStuff02_15",
+        "DylansGardenStuff02_16",
+        "DylansGardenStuff02_17",
+        "DylansGardenStuff02_18",
+        "DylansGardenStuff02_19",
+        "DylansGardenStuff02_2",
+        "DylansGardenStuff02_20",
+        "DylansGardenStuff02_21",
+        "DylansGardenStuff02_22",
+        "DylansGardenStuff02_23",
+        "DylansGardenStuff02_24",
+        "DylansGardenStuff02_25",
+        "DylansGardenStuff02_26",
+        "DylansGardenStuff02_27",
+        "DylansGardenStuff02_28",
+        "DylansGardenStuff02_29",
+        "DylansGardenStuff02_3",
+        "DylansGardenStuff02_30",
+        "DylansGardenStuff02_31",
+        "DylansGardenStuff02_32",
+        "DylansGardenStuff02_33",
+        "DylansGardenStuff02_34",
+        "DylansGardenStuff02_35",
+        "DylansGardenStuff02_4",
+        "DylansGardenStuff02_5",
+        "DylansGardenStuff02_6",
+        "DylansGardenStuff02_7"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_plant_containers2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_orange_bicycle",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "DylansGardenStuff01 / Orange / Bicycle",
+      "sprites": [
+        "DylansGardenStuff01_48",
+        "DylansGardenStuff01_49",
+        "DylansGardenStuff01_50",
+        "DylansGardenStuff01_51"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_orange_bicycle",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -12062,8 +12169,9 @@
     },
     {
       "family": "cathaya_radioactive_barrel",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-radioactive-barrel-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-radioactive-barrel-parent",
+      "approved_commit": "289c816ac431f382b2e32ebac87bff1daba28bf2"
     },
     {
       "family": "cathaya_otherwaste_bin",
@@ -12495,14 +12603,34 @@
       "family": "community_garden_spades",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/community-garden-spades-parent"
+    },
+    {
+      "family": "community_wheelbarrows",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-wheelbarrows-parent"
+    },
+    {
+      "family": "community_flower_containers",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-flower-containers-parent"
+    },
+    {
+      "family": "community_wooden_containers",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-wooden-containers-parent"
+    },
+    {
+      "family": "community_garden_gnomes",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-garden-gnomes-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Finish Cathaya multi-cell posters with source-owned seams and opaque wall backing committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "f36e8b3026d4bc72d4c7d4302df81081f495e558",
-    "last_approved_asset_commit": "f36e8b3026d4bc72d4c7d4302df81081f495e558",
-    "visual_evidence": ".runtime/model-quality/cathaya-final-wall-print-families-pack-review-v1",
-    "native_log": ".runtime/model-quality/cathaya-final-wall-print-families-v1-build.log",
+    "status": "Rebuild Cathaya steel drums with source-fitted profile and curved original paint committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "289c816ac431f382b2e32ebac87bff1daba28bf2",
+    "last_approved_asset_commit": "289c816ac431f382b2e32ebac87bff1daba28bf2",
+    "visual_evidence": ".runtime/model-quality/cathaya-source-steel-drums-pack-review-v1",
+    "native_log": ".runtime/model-quality/cathaya-source-steel-drums-v1-build.log",
     "pack": "cjsCathayaValley3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

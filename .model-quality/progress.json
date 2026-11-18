@@ -3,7 +3,7 @@
   "packs": {
     "cjsCathayaValley3DModels": {
       "source": "cjsCathayaValley3DModels",
-      "review_commit": "f36e8b3026d4bc72d4c7d4302df81081f495e558",
+      "review_commit": "289c816ac431f382b2e32ebac87bff1daba28bf2",
       "installed_commit": "a14ce31ca3994b17038971f2feeb5814b180f683",
       "runtime": "pending",
       "families": {
@@ -207,8 +207,9 @@
             "cathaya_furniture_01_54",
             "cathaya_furniture_01_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-source-steel-drums-pack-review-v1",
+          "review_commit": "289c816ac431f382b2e32ebac87bff1daba28bf2"
         },
         "38a4c6932baa": {
           "label": "cathaya_furniture_01 / Radioactive / Sign",

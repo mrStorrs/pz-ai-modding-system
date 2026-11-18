@@ -390,6 +390,7 @@ from cathaya_emoji_windchill import make as cathaya_emoji_windchill_model
 from cathaya_poster16 import make as cathaya_poster16_model
 from cathaya_poster18 import make as cathaya_poster18_model
 from cathaya_poster19 import make as cathaya_poster19_model
+from cathaya_radioactive_barrel import make as cathaya_radioactive_barrel_model
 from cathaya_poster17 import make as cathaya_poster17_model
 from raccoon_east_office_lockers2 import make as raccoon_east_office_lockers2_model
 from raccoon_east_office_printer import make as raccoon_east_office_printer_model
@@ -1175,6 +1176,7 @@ def build(owner, update=False, output=None):
             partial(cathaya_poster16_model, source_art=art),
             partial(cathaya_poster18_model, source_art=art),
             partial(cathaya_poster19_model, source_art=art),
+            partial(cathaya_radioactive_barrel_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),

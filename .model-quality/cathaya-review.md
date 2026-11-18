@@ -1,10 +1,10 @@
 # cjsCathayaValley3DModels source quality review
 
-2026-11-18. **41/88 families and 121/256 variants reviewed.**
+2026-11-18. **42/88 families and 123/256 variants reviewed.**
 
-47 families and 135 variants are not yet completed. In-game checks remain pending.
+46 families and 133 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 72,020 triangles, maximum 3,008, 4 atlas pages, 38,993,920 RGBA
+Current native budget: 72,756 triangles, maximum 3,008, 4 atlas pages, 38,993,920 RGBA
 bytes with four mip levels (37.19 MiB).
 These are static asset checks; in-game checks remain pending.
 All 310 offline regressions.
@@ -80,3 +80,25 @@ Rollback `.runtime/model-quality/cathaya-final-wall-print-families-before-202611
 before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
 
 Approved final-wall-print-families integration: `f36e8b3026d4bc72d4c7d4302df81081f495e558`.
+
+
+### Radioactive steel drums: parent reconstruction
+
+Rebuilt both original54/55 variants as real cylindrical steel drums, source-fitted from the full original alpha bounds, floor anchor and cap ellipse. Parent replaced the distorted separately overlaid hazard symbol with the complete original paint, radiation symbol, seams and wear mapped onto the curved body itself. The body has thin rolled rims, a flat supported underside, source-textured steel top and a real9mm closed bung recess. No open decal sheet, invented radiation triangle pattern or heavy gray base flange remains.
+
+The periodic body field projects only the observed original visible surface; the hidden hemisphere uses source-sampled label-free green. The seam lies on the back, with wrapped gutter pixels and corrected half-texel coordinates. The top derives from its own observed cap surface; a measured dark source cluster locates the bung. True cylindrical smooth normals are confined to the straight body, with actual geometric normals on the rim, cap and recess. Both actual exports are a single closed positive-volume genus0 solid with consistent directed edges, no duplicates, degenerates, non-manifold edges or floating separate decorations. Independent actual serialized rays first hit each bung floor9mm below the cap. Native PackLoads/Recipe/Cook testing confirms Z0 placement,30 outward floor triangles each and finite contact areas .383587/.395772.
+
+Personally compared each original with actual full-pack front/rear/side previews and fixed-scale original-camera pairs. Final silhouette IoU .9897/.9821; matched RGB error is approximately4.49/4.76 on0–255. Saturated albedo channels are about5.3%, primarily the bright pre-lit yellow mark; clipping remains physically bounded. No emission or false normals are used. Hidden paint, rolled-edge thickness and unseen bung construction are inferred; source-specific alpha fitting produces subpixel dimensional differences between the two art variants. Source/cold/warm/reverse-order/localUV checks pass, and final geometry/normal streams exactly match the floor/recess-probed candidates. The final production generator is AST-equivalent to the reviewed parent generator. All254 outside-target geometry streams and all source metadata/IDs remain unchanged.
+
+Evidence: cathaya-containers-parent/barrel-originals-zoom.png, barrel-geometry-v1.json, barrel-native-floor-v1.json, barrel-final-geometry.json, parent-source-cache.json (barrel pair), parent-fixed-barrel-final.json, fixed-barrel-final/*, and cathaya-source-steel-drums-pack-review-v1/00.png. Full native build cathaya-source-steel-drums-v1-build.log and310-test cathaya-source-steel-drums-tests.log; Black/Ruff F821/F823 pass. No remaining static findings. In-game placement/lighting and measured frame times are pending; the game remains running and live packs/saves/configs are unchanged.
+
+Full native loading passes 256 bindings, zero unresolved, 72,756
+triangles, max 3,008, 4 pages and 37.19 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`cathaya-source-steel-drums-geometry-delta.json` verifies all 254 outside-target
+vertex/normal streams and source metadata against f36e8b3026d4bc72d4c7d4302df81081f495e558. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/cathaya-source-steel-drums-before-20261118-131258` contains 277 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
+
+Approved source-steel-drums integration: `289c816ac431f382b2e32ebac87bff1daba28bf2`.
