@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "789f367c9fd978fdbe471c321567b0832e4e0219",
+      "review_commit": "3613d5a4e15329f6e26032237f6230ca9eea084e",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -15882,8 +15882,9 @@
             "shisan_rpd4_116",
             "shisan_rpd4_117"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-source-owned-wire-rack-pack-review-v1",
+          "review_commit": "3613d5a4e15329f6e26032237f6230ca9eea084e"
         },
         "ce339116a715": {
           "label": "shisan_rpd4 / Office / sofa1",

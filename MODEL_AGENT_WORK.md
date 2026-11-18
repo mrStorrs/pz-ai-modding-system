@@ -312,7 +312,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe4 | shisan_rpd4 / Wall Decoration / Sheep | 2 | Parent finishing / independent review | [directors_wall_sheep](.runtime/model-quality/agent-rolling/directors_wall_sheep/REPORT.md) | Pending |
 | /root/luna_grocery_rack1 | shisan_rpd4 / Grocery / Rack | 4 | Approved / committed | [reception_grocery_rack1](.runtime/model-quality/agent-rolling/reception_grocery_rack1/REPORT.md) | 789f367c9fd978fdbe471c321567b0832e4e0219 |
 | /root/luna_boss_chair1 | shisan_rpd4 / Boss / Chair1 | 4 | Approved / committed | [directors_boss_chair1](.runtime/model-quality/agent-rolling/directors_boss_chair1/REPORT.md) | b2481d713bfc4293ec2898d3f3108eb1fb25d186 |
-| /root/luna_grocery_rack2 | shisan_rpd4 / Grocery / Rack2 | 4 | Parent finishing / independent review | [reception_grocery_rack2](.runtime/model-quality/agent-rolling/reception_grocery_rack2/REPORT.md) | Pending |
+| /root/luna_grocery_rack2 | shisan_rpd4 / Grocery / Rack2 | 4 | Approved / committed | [reception_grocery_rack2](.runtime/model-quality/agent-rolling/reception_grocery_rack2/REPORT.md) | 3613d5a4e15329f6e26032237f6230ca9eea084e |
 | /root/wardrobe1 | shisan_rpd4 / Police / Billboard | 4 | Approved / committed | [police_billboard](.runtime/model-quality/agent-rolling/police_billboard/REPORT.md) | 387a28218b36b898ffefb3c4024c4528d0391562 |
 | /root/luna_american_flag | shisan_rpd4 / Vertical / American Flag | 1 | Approved / committed | [directors_vertical_american_flag](.runtime/model-quality/agent-rolling/directors_vertical_american_flag/REPORT.md) | b2481d713bfc4293ec2898d3f3108eb1fb25d186 |
 | /root/luna_police_flag | shisan_rpd4 / Vertical / PRD Police Flag | 1 | Approved / committed | [directors_vertical_police_flag](.runtime/model-quality/agent-rolling/directors_vertical_police_flag/REPORT.md) | 387a28218b36b898ffefb3c4024c4528d0391562 |
@@ -330,19 +330,22 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_boiler_table | shisan_rpd5 / Boiler room / Table1 | 2 | Parent finishing / independent review | [boiler_room_table1](.runtime/model-quality/agent-rolling/boiler_room_table1/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | shisan_rpd5 / Boiler room / Chair1 | 1 | Parent finishing / independent review | [boiler_room_chair1](.runtime/model-quality/agent-rolling/boiler_room_chair1/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | shisan_rpd5 / Boiler room / oil tank | 1 | Parent finishing / independent review | [boiler_room_oil_tank](.runtime/model-quality/agent-rolling/boiler_room_oil_tank/REPORT.md) | Pending |
-| /root/luna_resume_ladder | shisan_rpd5 / Boiler room / Ladder | 1 | Refining / reference matching | [boiler_room_ladder](.runtime/model-quality/agent-rolling/boiler_room_ladder/REPORT.md) | Pending |
+| /root/luna_resume_ladder | shisan_rpd5 / Boiler room / Ladder | 1 | Parent finishing / independent review | [boiler_room_ladder](.runtime/model-quality/agent-rolling/boiler_room_ladder/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | shisan_rpd5 / Friendship hall / Unicorn | 2 | Parent finishing / independent review | [friendship_hall_unicorn](.runtime/model-quality/agent-rolling/friendship_hall_unicorn/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | shisan_rpd5 / Friendship hall / Table1 | 1 | Parent finishing / independent review | [friendship_hall_table1](.runtime/model-quality/agent-rolling/friendship_hall_table1/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | shisan_rpd5 / Friendship hall / Table2 | 1 | Refining / reference matching | [friendship_hall_table2](.runtime/model-quality/agent-rolling/friendship_hall_table2/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | shisan_rpd5 / Friendship hall / Chair1 | 1 | Parent finishing / independent review | [friendship_hall_chair1](.runtime/model-quality/agent-rolling/friendship_hall_chair1/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | shisan_rpd5 / Stars office / American Flag | 2 | Refining / reference matching | [stars_office_american_flag](.runtime/model-quality/agent-rolling/stars_office_american_flag/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | shisan_rpd5 / Stars office / American Flag | 2 | Parent finishing / independent review | [stars_office_american_flag](.runtime/model-quality/agent-rolling/stars_office_american_flag/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | shisan_rpd5 / Stars office / Decoration1 | 2 | Parent finishing / independent review | [stars_office_decoration1](.runtime/model-quality/agent-rolling/stars_office_decoration1/REPORT.md) | Pending |
-| /root/luna_resume_boiler_table | shisan_rpd5 / Stars office / RPD photo | 2 | Refining / reference matching | [stars_office_rpd_photo](.runtime/model-quality/agent-rolling/stars_office_rpd_photo/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | shisan_rpd5 / Stars office / RPD photo | 2 | Parent finishing / independent review | [stars_office_rpd_photo](.runtime/model-quality/agent-rolling/stars_office_rpd_photo/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | shisan_rpd5 / Stars office / Desk1 | 6 | Refining / reference matching | [stars_office_desk1](.runtime/model-quality/agent-rolling/stars_office_desk1/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | shisan_rpd5 / Stars office / Boss desk1 | 4 | Refining / reference matching | [stars_office_boss_desk1](.runtime/model-quality/agent-rolling/stars_office_boss_desk1/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | shisan_rpd5 / Stars office / Chair1 | 1 | Refining / reference matching | [stars_office_chair1](.runtime/model-quality/agent-rolling/stars_office_chair1/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | shisan_rpd5 / Stars office / Decoration2 | 2 | Refining / reference matching | [stars_office_decoration2](.runtime/model-quality/agent-rolling/stars_office_decoration2/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | shisan_rpd5 / Stars office / Cabinet1 | 4 | Refining / reference matching | [stars_office_cabinet1](.runtime/model-quality/agent-rolling/stars_office_cabinet1/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | shisan_rpd5 / Stars office / Lockers | 3 | Refining / reference matching | [stars_office_lockers](.runtime/model-quality/agent-rolling/stars_office_lockers/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | shisan_rpd5 / Stars office / Chair2 | 1 | Refining / reference matching | [stars_office_chair2](.runtime/model-quality/agent-rolling/stars_office_chair2/REPORT.md) | Pending |
+| /root/luna_resume_ladder | shisan_rpd5 / Stars office / Chair3 | 1 | Refining / reference matching | [stars_office_chair3](.runtime/model-quality/agent-rolling/stars_office_chair3/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -438,7 +441,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **directors_vertical_american_flag** — Approved / committed; `.runtime/model-quality/directors-vertical-american-flag-parent`.
 - **directors_boss_chair1** — Approved / committed; `.runtime/model-quality/directors-boss-chair1-parent`.
 - **reception_room_table1** — Approved / committed; `.runtime/model-quality/reception-room-table1-parent`.
-- **reception_grocery_rack2** — Parent finishing / independent review; `.runtime/model-quality/reception-grocery-rack2-parent`.
+- **reception_grocery_rack2** — Approved / committed; `.runtime/model-quality/reception-grocery-rack2-parent`.
 - **boiler_room_device3** — Approved / committed; `.runtime/model-quality/boiler-room-device3-parent`.
 - **boiler_room_device1** — Parent finishing / independent review; `.runtime/model-quality/boiler-room-device1-parent`.
 - **reception_grocery_rack1** — Approved / committed; `.runtime/model-quality/reception-grocery-rack1-parent`.
@@ -459,6 +462,9 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **boiler_room_chair1** — Parent finishing / independent review; `.runtime/model-quality/boiler-room-chair1-parent`.
 - **stars_office_decoration1** — Parent finishing / independent review; `.runtime/model-quality/stars-office-decoration1-parent`.
 - **friendship_hall_table1** — Parent finishing / independent review; `.runtime/model-quality/friendship-hall-table1-parent`.
+- **stars_office_rpd_photo** — Parent finishing / independent review; `.runtime/model-quality/stars-office-rpd-photo-parent`.
+- **stars_office_american_flag** — Parent finishing / independent review; `.runtime/model-quality/stars-office-american-flag-parent`.
+- **boiler_room_ladder** — Parent finishing / independent review; `.runtime/model-quality/boiler-room-ladder-parent`.
 
 ## Gate before immediate reassignment
 

@@ -4901,12 +4901,12 @@
         "shisan_rpd4_117"
       ],
       "agent": "/root/luna_grocery_rack2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/reception_grocery_rack2",
       "parent_findings": [
-        "Whole geometry and physical probes pass, but world-axis cell cuts mismatch original source-owned piece silhouettes; parent must derive source boundary and repartition before approval, retaining <=5000 triangles/sprite."
+        "Resolved by parent source-owned-v5: source-derived piecewise cuts, convex face clipping before triangulation, both cut planes conforming, all 4 pieces below 5000 triangles; exact closure/support/normal/conservation/native-floor and visual checks pass. Awaiting full-pack integration."
       ],
-      "approved_commit": null,
+      "approved_commit": "3613d5a4e15329f6e26032237f6230ca9eea084e",
       "previous_builder": "/root/luxury_bed",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -5201,7 +5201,7 @@
         "shisan_rpd5_30"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_ladder",
       "parent_findings": [],
       "approved_commit": null,
@@ -5236,7 +5236,9 @@
       "agent": "/root/luna_resume_friend_table1",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/friendship_hall_table1",
-      "parent_findings": [],
+      "parent_findings": [
+        "UNAPPROVED: independent fixed-source review finds final XY*0.5/Z*0.63 scaling and (-0.20,+0.20) translation do not preserve the original source footprint; source board/feet require physical recalibration, the pedestal has an observed open carved core absent from the solid taper, and the pale backing was replaced by oversized dark panel rails. Parent owns all fixes."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -5280,7 +5282,7 @@
         "shisan_rpd5_89"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/stars_office_american_flag",
       "parent_findings": [],
       "approved_commit": null,
@@ -5312,7 +5314,7 @@
         "shisan_rpd5_55"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/stars_office_rpd_photo",
       "parent_findings": [],
       "approved_commit": null,
@@ -5401,6 +5403,53 @@
       "agent": "/root/luna_resume_friend_table1",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/stars_office_cabinet1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "stars_office_lockers",
+      "family": "shisan_rpd5 / Stars office / Lockers",
+      "sprites": [
+        "shisan_rpd5_77",
+        "shisan_rpd5_78",
+        "shisan_rpd5_79"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/stars_office_lockers",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "stars_office_chair2",
+      "family": "shisan_rpd5 / Stars office / Chair2",
+      "sprites": [
+        "shisan_rpd5_126"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/stars_office_chair2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "stars_office_chair3",
+      "family": "shisan_rpd5 / Stars office / Chair3",
+      "sprites": [
+        "shisan_rpd5_127"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/stars_office_chair3",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -5932,8 +5981,9 @@
     },
     {
       "family": "reception_grocery_rack2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/reception-grocery-rack2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/reception-grocery-rack2-parent",
+      "approved_commit": "3613d5a4e15329f6e26032237f6230ca9eea084e"
     },
     {
       "family": "boiler_room_device3",
@@ -6039,14 +6089,29 @@
       "family": "friendship_hall_table1",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/friendship-hall-table1-parent"
+    },
+    {
+      "family": "stars_office_rpd_photo",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/stars-office-rpd-photo-parent"
+    },
+    {
+      "family": "stars_office_american_flag",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/stars-office-american-flag-parent"
+    },
+    {
+      "family": "boiler_room_ladder",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/boiler-room-ladder-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine stocked reception rack and rounded industrial bench committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "789f367c9fd978fdbe471c321567b0832e4e0219",
-    "last_approved_asset_commit": "789f367c9fd978fdbe471c321567b0832e4e0219",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-stocked-rack-and-industrial-bench-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-stocked-rack-and-industrial-bench-v1-build.log"
+    "status": "Match stocked wire rack sections to original source pieces committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "3613d5a4e15329f6e26032237f6230ca9eea084e",
+    "last_approved_asset_commit": "3613d5a4e15329f6e26032237f6230ca9eea084e",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-source-owned-wire-rack-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-source-owned-wire-rack-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

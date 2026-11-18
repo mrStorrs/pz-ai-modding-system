@@ -338,6 +338,9 @@ from raccoon_boiler_room_device5 import make as raccoon_boiler_room_device5_mode
 from raccoon_reception_grocery_rack1 import (
     make as raccoon_reception_grocery_rack1_model,
 )
+from raccoon_reception_grocery_rack2 import (
+    make as raccoon_reception_grocery_rack2_model,
+)
 from raccoon_boiler_room_chair2 import make as raccoon_boiler_room_chair2_model
 from raccoon_reception_room_platform import (
     make as raccoon_reception_room_platform_model,
@@ -1039,6 +1042,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_boiler_room_device3_model, source_art=art),
             partial(raccoon_directors_vertical_police_flag_model, source_art=art),
             partial(raccoon_boiler_room_device5_model, source_art=art),
+            partial(raccoon_reception_grocery_rack2_model, source_art=art),
             partial(raccoon_reception_grocery_rack1_model, source_art=art),
             partial(raccoon_boiler_room_chair2_model, source_art=art),
             partial(raccoon_reception_room_platform_model, source_art=art),

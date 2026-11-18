@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **355/568 families and 1,072/1,621 variants reviewed.**
+2026-11-17. **356/568 families and 1,076/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-213 families and 549 variants are not yet completed. In-game checks remain pending.
+212 families and 545 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,691,380 triangles, maximum 4,992, 25 atlas pages, 253,460,480 RGBA
+budget: 1,710,576 triangles, maximum 4,992, 25 atlas pages, 253,460,480 RGBA
 bytes with four mip levels (241.72 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3554,3 +3554,24 @@ Rollback `.runtime/model-quality/raccoon-refined-stocked-rack-and-industrial-ben
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-stocked-rack-and-industrial-bench integration: `789f367c9fd978fdbe471c321567b0832e4e0219`.
+
+
+## Source-owned stocked wire rack
+
+One family / four unchanged original sprites independently reviewed and finished by the parent. The builder whole assembly was close, but its half-tile cuts did not match the source pieces. Parent recovered the actual piecewise source boundary from all four original RGBA images: south left is U<=236 OR U+2V<=404; east left is U<=212 AND U-2V<=45. Original IDs, Facing, SpriteGridPos, source pixels and tile properties are retained. Parent clips convex physical faces before triangulation and partitions both boundary planes to preserve conforming assembly edges while meeting the existing budget. No observed holes, wires or stock were removed. Fresh native candidate passes four bindings / 19,436 triangles, individually 4,771 / 4,933 / 4,918 / 4,814.
+
+Parent inspected whole S/E front/rear/side views, all four section front/rear/side views, and fixed-scale whole/individual-source overlays. Each actual serialized assembly has 169 closed consistently oriented positive parts, zero duplicate/unpaired/multiple edges or within-part T junctions, four grounded posts and 1,129 verified component contacts; all parts reach floor through those contacts. Seven stocked packages have direct wire contacts. Eight actual slot rays and four empty-bay rays per facing remain clear. Cut normals agree exactly at 345 south / 346 east shared vertices. Relative area and volume conservation errors are below 8.4e-9. Source hashes/properties, cold/warm/repeated texture cache and all local UV bounds pass. Evidence: parent-source-owned-v5-validation.json, v5-physical-probes.json, v5-t-junction-probe.json, v5-conservation.json, v5-fixed-sections.png, v5-fixed-comparison.png and v5-parent-sections-all-views.png in the parent lane.
+
+A separate native PackLoads -> Recipe.model -> Cooker.models probe verifies the original four cell origins, floor Z0, 28 downward floor triangles and 0.001248002674 contact area per cell, with native height 0..2.140000105. Physical wire decks, perforated angle posts, original cartons, cream-blue cooler and strapped package remain finite geometry. Hidden reverse finishes are restrained source-based inferences. Generation is bounded offline work with no extra runtime hooks/scans. In-game placement, pickup, individual-piece handling and measured frame times remain untested. No live installation, saves or mod lists are changed.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,710,576
+triangles, max 4,992, 25 pages and 241.72 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-source-owned-wire-rack-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against 789f367c9fd978fdbe471c321567b0832e4e0219. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-source-owned-wire-rack-before-20261117-210710` contains 1,682 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-source-owned-wire-rack integration: `3613d5a4e15329f6e26032237f6230ca9eea084e`.
