@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186",
+      "review_commit": "387a28218b36b898ffefb3c4024c4528d0391562",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -15903,8 +15903,9 @@
             "shisan_rpd4_122",
             "shisan_rpd4_123"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-boiler-cabinets-police-flag-and-cleaning-sign-pack-review-v1",
+          "review_commit": "387a28218b36b898ffefb3c4024c4528d0391562"
         },
         "dffe0e67466f": {
           "label": "shisan_rpd4 / Police / Folding chair",
@@ -16074,8 +16075,9 @@
           "sprites": [
             "shisan_rpd4_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-boiler-cabinets-police-flag-and-cleaning-sign-pack-review-v1",
+          "review_commit": "387a28218b36b898ffefb3c4024c4528d0391562"
         },
         "12148b917cb4": {
           "label": "shisan_rpd4 / Wall Decoration / Cattle1",
@@ -16147,8 +16149,9 @@
           "sprites": [
             "shisan_rpd5_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-boiler-cabinets-police-flag-and-cleaning-sign-pack-review-v1",
+          "review_commit": "387a28218b36b898ffefb3c4024c4528d0391562"
         },
         "b5bd45c3e4d6": {
           "label": "shisan_rpd5 / Boiler room / Device4",
@@ -16165,8 +16168,9 @@
             "shisan_rpd5_22",
             "shisan_rpd5_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-boiler-cabinets-police-flag-and-cleaning-sign-pack-review-v1",
+          "review_commit": "387a28218b36b898ffefb3c4024c4528d0391562"
         },
         "a4fcdceb0a5a": {
           "label": "shisan_rpd5 / Boiler room / Device6",

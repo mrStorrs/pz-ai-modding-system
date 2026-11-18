@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **349/568 families and 1,058/1,621 variants reviewed.**
+2026-11-17. **353/568 families and 1,066/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-219 families and 563 variants are not yet completed. In-game checks remain pending.
+215 families and 555 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,672,092 triangles, maximum 4,992, 25 atlas pages, 253,460,480 RGBA
+budget: 1,677,512 triangles, maximum 4,992, 25 atlas pages, 253,460,480 RGBA
 bytes with four mip levels (241.72 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3496,3 +3496,39 @@ Approved refined-flags-curtains-and-reception-seating integration: `b2481d713bfc
 ## Exported atlas preview follow-up
 
 Corrected both individual OBJ and assembled multi-page preview sampling to preserve globally normalized source-page UVs without a second local-material half-texel transform. One actual OBJ write/read render round-trip regression also checks preview_assembly. All310 offline tests and Ruff F821/F823 pass. Regenerated all17 facing/whole comparisons for the last32 committed sprites under `.runtime/model-quality/recent-commits-corrected-assembly-preview`; parent inspected all four PNG pages after the assembly correction. No new visual findings, model geometry, bindings, source data or live changes.
+
+
+## Boiler cabinets, police flag and cleaning sign
+
+Four families/eight exact sprites independently parent-reviewed and finished. All source IDs, props and artwork preserved; no frozen-family fixes returned to agents.
+
+### police_billboard
+
+Fresh independent first-v1 native4 bindings/1,112tri,278each. Parent verified latestgenerator/OBJMTLPNG exactidentity, reran actual serialized validate on all original sections and bothwholefacings: six positiveclosedparts/fiveintendedactualjoints/twofloorfeet perwhole, noinvalidorientededges/duplicates, exclusiveS/Esourcecolumncuts, area/volumeconservation, actualtwoemptybays/blockingpanel rays, originalsource/cache/localUV unchanged. Parent recompiled nativeFloorProbe: each originalsprite has finite .04759999solearea atnativefloor0 withdownwardnormal, actualmaxheight1.6449999. Allfoursection+twowholeFRS and both fresh4x sourcefixedoverlays inspected with corrected actual-globalUV sampler. Original CLEANING IN PROGRESS artwork and lowalpha metal retained; no shadow cards or replacementtext. Whole rawfit .89663/.87407 including originalpaintshadowomittedfromgeometry. Tube/weldconstructioninferred; no remaining source-resolvable finding. No in-game/frame-time claim. Awaitingproductionintegration/commit, no completioncredit yet.
+
+
+### boiler_room_device3
+
+Final rectified-paper-v8 native1binding/1,556tri. Parent personally corrected vertically reversed cabinet/paper and bin finishes; rectified paper from its own physical source plane and removed adjoining cabinet paint; repaired inward ribbed cap via outward center-fan triangulation/radial lid UV; preserved finite opaque sheets with real cabinet overlap; sampled hidden metal from the observed side with directional rectangle UV; seated two speaker trim rings into their backing. All38 actual serialized parts are closed, consistently oriented and positive; zero invalid edges/duplicates. Parent actual triangle support graph has130 contacts/all38partsgrounded, including finite radio/cabinet planar seating .03636 atZ.8165 rather than invented penetration. Parent independently compiled installed PackLoads→Recipe.model→Cooker.models floor proof:26 downward caps/.149500534123 totalfloorarea, height0..1.130499959. Final v7/v8 source-finish edits preserve every actual native vertex/normal from that floor test. Fresh actual currentFRS and actual-OBJ fixed source overlay inspected. Original blank papers/pale tabs, yellow four-blade fan/finite thin guard, handled twin-speaker radio, two-door weathered cabinet and ribbed lidded bin retained. Final source/cache/localUV/name rejection checks pass; allsourcepixels/props unchanged. Hidden construction/metal wear is conservatively inferred; no invented radio labels or controls. No remaining source-resolvable static finding; game/frame times untested. Awaitingintegration/commit, no completioncredit.
+
+
+### directors_vertical_police_flag
+
+Fresh independent first-v1native1/2732; exactcurrentgen/OBJMTLPNGidentityconfirmed. Parentreranvalidate.py onactualparentexport:13closedpositiveparts/12actualpositive-volumejoint witnesses, originalfrontgraphic1633RGBsamplesunchanged, localUV andactualtexel-centerroundtripmaxerror.00000512, coldwarmfresh/sourceprops/capwinding/duplicatespass. Parentcompiled actualnativefloorprobe PackLoads→Recipe.model→Cooker.models:38downwardfloortriangles/.101369527033contact,0.18radius atsourcecenter(.00390625,-.28515625),trueheight0..1.931434155. ActualcurrentFRS/freshfixed/3palehemfringeslight+dark4xcontextinspected. Reargoldshadowstreakremoved bybuilderbeforefreeze. Originalnavycloth/emblem/hem, blackpole andhookedgoldfinial retained; unknownreversecloth/plainnavy andhiddenhardwareareinferences. No remaining source-resolvable staticfinding; game/frame times untested. Awaitingintegration/commit, no completioncredit.
+
+
+### boiler_room_device5
+
+Final wall-pads-v2 freshnative2/344tri,172each. Initial builder assumed wall-.47, leaving .03 gap to actualwall-.5. Parent preserved visiblecabinet/sourceanchor/bodyfront and addedfour concealed finite standoffsperface extendingto-.5 with .001positivebodyoverlap. Fiveclosedpositiveparts/facing, boundedsource/coldwarmreverse/localUV/exportidentity validated. Parentproved8actualsharedinteriorpad/bodycontacts onserializedsurfaces. Independentlycompiled actualMeshBuilderedgeQuad→Cooker.emit andPackLoads→Recipe.model→Cooker.models SAMEFINALbasis:48backvertices/facingzeroactualwallplaneerror, mountsinsideactualwallpatch and .0064finitewallcaparea. ActualnewwholeFRS andtwo fresh4xAA/sourcefixedcomparisons inspected; sourcefit .94835/.94509 andsourcepixel-centerRGB .97075/.96978retained,opaqueoriginalcontrolgraphics unchanged. Originalreference supports low-relief panel/waisttrim/enamelbody; detailedunresolvedcontrolmarkingsretainedasoriginalsurfaceart. Fourhiddenstandoffs/backhardwaredesigninferredminimalattachment, not sourceclaim. No remainingstaticfinding; game/renderperformanceunproven. Awaitingintegration/commit,nocredit yet.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,677,512
+triangles, max 4,992, 25 pages and 241.72 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-boiler-cabinets-police-flag-and-cleaning-sign-geometry-delta.json` verifies all 1,609 outside-target
+vertex/normal streams and source metadata against b2481d713bfc4293ec2898d3f3108eb1fb25d186. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-boiler-cabinets-police-flag-and-cleaning-sign-before-20261117-203110` contains 1,682 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-boiler-cabinets-police-flag-and-cleaning-sign integration: `387a28218b36b898ffefb3c4024c4528d0391562`.
