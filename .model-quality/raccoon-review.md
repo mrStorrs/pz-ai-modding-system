@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **345/568 families and 1,049/1,621 variants reviewed.**
+2026-11-17. **349/568 families and 1,058/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-223 families and 572 variants are not yet completed. In-game checks remain pending.
+219 families and 563 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,639,816 triangles, maximum 4,992, 25 atlas pages, 253,460,480 RGBA
+budget: 1,672,092 triangles, maximum 4,992, 25 atlas pages, 253,460,480 RGBA
 bytes with four mip levels (241.72 MiB).
-These are static counts, not measured frame times. All 309 offline regressions and
+These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -3453,3 +3453,41 @@ Rollback `.runtime/model-quality/raccoon-refined-reception-desks-bookcases-and-t
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-reception-desks-bookcases-and-tables integration: `ef931850126667d0dfb876104d87887f17ba53f1`.
+
+
+## Flag, curtains, swivel chair and reception table vignette
+
+Four families/nine exact sprites independently parent-reviewed, source/metadata untouched. No frozen-family fixes delegated back.
+
+### directors_vertical_american_flag
+
+Fresh first-v1 native export:1 binding/3,352 triangles. Generator/OBJ/MTL/PNG exact identity against latest frozen Luna output verified. Parent reran validate.py:14 positive closed parts/14 actual positive-overlap support witnesses, floor area .09004, continuous finite return-fold seam, real staff-side opening, bounded local UVs, source/cache/reverse generation unchanged. Parent independently compiled NativeFloorProbe against installed Viewpoint and actual native PackLoads→Recipe.model→Cooker.models: grounded0..1.937999964 height,48 downward floor triangles/.090043686595 contact. Full actual front/rear/side, separately supported pole/base/ornament/cloth views, fresh lit fixed zoom and4x coverage-aware source comparison inspected. Source IoU .902386 and exact bounds. Inferred reverse cloth and bird-like finial construction retain source silhouette; source small/blurred. No remaining obvious source-resolvable mismatch. No game/performance claim; no production integration or completion credit yet.
+
+
+### reception_room_curtain
+
+Fresh first-v1 native load2 bindings/8,152 triangles,4,076 each. Parent verified exact latest generator/OBJ/MTL/PNG identity, reran validate/check/thin_proof on actual parent exports. Five closed positive parts/four actual pin-cloth contacts/facing, zero unsupported groups, real fold relief .0374 and thickness .0025..006, source/cache/UV/opacity checks pass. Parent independently recompiled native loaded cap-area proof AND actual MeshBuilder.edgeQuad→Cooker.emit vs PackLoads→Recipe.model→Cooker.models in the same final renderer basis:72 back vertices/facing zero wall-plane error, all contact caps inside wall patch. Source fit .9838/.9829. Both actual whole FRS, gray front/backlit/edge geometry and fresh4x source-coverage comparisons inspected. Source-supported low-alpha returned edge preserved, no rod or gap invented. Hidden pins/lining construction are conservative inferences; cropped far continuation unknown. No remaining source-resolvable static finding. In-game behavior/frame times not claimed; awaiting integration, no completion credit.
+
+
+### directors_boss_chair1
+
+Current rounded-arms-v3 independently native-tested4/16,720tri (4,180 each). Parent corrected source raster sampling and UV half-texel centers and modeled rounded arm-cushion roofs while retaining observed width/height. Fresh validate_candidate, actual support and opening probes pass:48 positive closed components/facing, zero duplicates/invalid edges,107 actual triangle support intersections, five grounded wheels/open star spaces, seat gap and6.676mm tuft relief. All four current front/rear/side renders, current section sheet and4x coverage-aware source comparisons on three backgrounds inspected. Actual fixed-scale source IoUs S.8842/E.8956/N.8424/W.8445, source painted shadows excluded as physical form. Actual source and cold/warm/reverse cache/localUV checks pass; source metadata unchanged. Inferred fifth hidden spoke and minor carving/rear construction explicitly limited by low-resolution source. No remaining source-resolvable static finding. In-game placement/pickup/frame times pending. No completion credit until integration.
+
+
+### reception_room_table1
+
+Fresh first-v1 independent native2/4,520tri,3,234/1,286 sections; currentgenerator/actualOBJMTLPNG byte identity verified before inspecting source/actual whole and both section FRS, whole fixed and4x low-alpha comparisons. Parent reran validator on actual independent serialized assembly:47 positive closed parts/53 actual intended supports with2–3 assembled solid intersections at each witness, exclusive no-duplicate/no-uncancelled cuts, floor0, real under-chair/table gaps, untouched source/context/caches/localUV. Medicine containers/thermos and open handle, supported cloth/folded pieces, actual curved continuous chair frame and distinct lower rails, cream-blue soft container retained. Whole source IoU .8683, section .877/.858. Source small white cap/label boundaries and unknown reverse construction remain conservative inferences. No remaining static finding; no game/performance claim. Awaiting integration with no completion credit yet.
+
+
+Parent corrected shared actual-OBJ preview sampling: normalized atlas UVs from read_obj now map directly to full texture dimensions rather than receiving a second half-texel/material-rectangle remap. A real OBJ write/read rendered-texture round-trip regression protects this. Pending pack comparisons were regenerated after this correction. Geometry/source metadata/bindings unaffected.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,672,092
+triangles, max 4,992, 25 pages and 241.72 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-flags-curtains-and-reception-seating-geometry-delta.json` verifies all 1,608 outside-target
+vertex/normal streams and source metadata against ef931850126667d0dfb876104d87887f17ba53f1. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-flags-curtains-and-reception-seating-before-20261117-200813` contains 1,682 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-flags-curtains-and-reception-seating integration: `b2481d713bfc4293ec2898d3f3108eb1fb25d186`.

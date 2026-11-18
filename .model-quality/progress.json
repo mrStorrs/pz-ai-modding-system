@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "ef931850126667d0dfb876104d87887f17ba53f1",
+      "review_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -15678,8 +15678,9 @@
             "shisan_rpd4_8",
             "shisan_rpd4_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-flags-curtains-and-reception-seating-pack-review-v1",
+          "review_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186"
         },
         "36a8e624e407": {
           "label": "shisan_rpd4 / Director's / Antique clock",
@@ -16018,8 +16019,9 @@
             "shisan_rpd4_102",
             "shisan_rpd4_103"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-flags-curtains-and-reception-seating-pack-review-v1",
+          "review_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186"
         },
         "72f8517cfc59": {
           "label": "shisan_rpd4 / Reception room / Table2",
@@ -16054,16 +16056,18 @@
             "shisan_rpd4_82",
             "shisan_rpd4_83"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-flags-curtains-and-reception-seating-pack-review-v1",
+          "review_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186"
         },
         "6ed1ad54ed0f": {
           "label": "shisan_rpd4 / Vertical / American Flag",
           "sprites": [
             "shisan_rpd4_22"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-flags-curtains-and-reception-seating-pack-review-v1",
+          "review_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186"
         },
         "87cef24aed68": {
           "label": "shisan_rpd4 / Vertical / PRD Police Flag",

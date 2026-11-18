@@ -323,6 +323,12 @@ from raccoon_directors_office_sculpture import (
 )
 from raccoon_directors_lockers1 import make as raccoon_directors_lockers1_model
 from raccoon_directors_office_desk import make as raccoon_directors_office_desk_model
+from raccoon_directors_vertical_american_flag import (
+    make as raccoon_directors_vertical_american_flag_model,
+)
+from raccoon_reception_room_curtain import make as raccoon_reception_room_curtain_model
+from raccoon_directors_boss_chair1 import make as raccoon_directors_boss_chair1_model
+from raccoon_reception_room_table1 import make as raccoon_reception_room_table1_model
 from raccoon_reception_room_platform import (
     make as raccoon_reception_room_platform_model,
 )
@@ -1015,6 +1021,10 @@ def build(owner, update=False, output=None):
             partial(raccoon_directors_office_sculpture_model, source_art=art),
             partial(raccoon_directors_lockers1_model, source_art=art),
             partial(raccoon_directors_office_desk_model, source_art=art),
+            partial(raccoon_directors_vertical_american_flag_model, source_art=art),
+            partial(raccoon_reception_room_curtain_model, source_art=art),
+            partial(raccoon_directors_boss_chair1_model, source_art=art),
+            partial(raccoon_reception_room_table1_model, source_art=art),
             partial(raccoon_reception_room_platform_model, source_art=art),
             partial(raccoon_police_reception_desk_model, source_art=art),
             partial(raccoon_directors_office_bookcase1_model, source_art=art),

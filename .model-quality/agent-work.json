@@ -4689,10 +4689,10 @@
         "shisan_rpd4_83"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/reception_room_curtain",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186"
     },
     {
       "slug": "reception_room_large_table1",
@@ -4719,10 +4719,10 @@
         "shisan_rpd4_103"
       ],
       "agent": "/root/luna_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/reception_room_table1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186",
       "previous_builder": "/root/vending_machine",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -4861,7 +4861,7 @@
         "shisan_rpd4_79"
       ],
       "agent": "/root/luna_grocery_rack1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/reception_grocery_rack1",
       "parent_findings": [],
       "approved_commit": null,
@@ -4881,10 +4881,10 @@
         "shisan_rpd4_11"
       ],
       "agent": "/root/luna_boss_chair1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_boss_chair1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186",
       "previous_builder": "/root/metal_ladder",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -4933,10 +4933,10 @@
         "shisan_rpd4_22"
       ],
       "agent": "/root/luna_american_flag",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_vertical_american_flag",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186",
       "previous_builder": "/root/indoor_bin",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -4950,7 +4950,7 @@
         "shisan_rpd4_23"
       ],
       "agent": "/root/luna_police_flag",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_vertical_police_flag",
       "parent_findings": [],
       "approved_commit": null,
@@ -4969,7 +4969,7 @@
         "shisan_rpd5_2"
       ],
       "agent": "/root/luna_device1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_device1",
       "parent_findings": [],
       "approved_commit": null,
@@ -5006,7 +5006,7 @@
         "shisan_rpd5_7"
       ],
       "agent": "/root/luna_device3",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_device3",
       "parent_findings": [],
       "approved_commit": null,
@@ -5074,6 +5074,72 @@
       "agent": "/root/luna_grocery_rack2",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_device7",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "police_blackboard",
+      "family": "shisan_rpd5 / Police / Blackboard",
+      "sprites": [
+        "shisan_rpd5_8",
+        "shisan_rpd5_9",
+        "shisan_rpd5_10",
+        "shisan_rpd5_11"
+      ],
+      "agent": "/root/luna_device3",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/police_blackboard",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "boiler_room_chair2",
+      "family": "shisan_rpd5 / Boiler room / Chair2",
+      "sprites": [
+        "shisan_rpd5_12",
+        "shisan_rpd5_13"
+      ],
+      "agent": "/root/luna_device1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_chair2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "boiler_room_sundries1",
+      "family": "shisan_rpd5 / Boiler room / Sundries1",
+      "sprites": [
+        "shisan_rpd5_14",
+        "shisan_rpd5_15"
+      ],
+      "agent": "/root/luna_grocery_rack1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_sundries1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "boiler_room_office_desk",
+      "family": "shisan_rpd5 / Boiler room / office desk",
+      "sprites": [
+        "shisan_rpd5_16",
+        "shisan_rpd5_17"
+      ],
+      "agent": "/root/luna_police_flag",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_office_desk",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -5554,8 +5620,9 @@
     },
     {
       "family": "reception_room_curtain",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/reception-room-curtain-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/reception-room-curtain-parent",
+      "approved_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186"
     },
     {
       "family": "directors_wall_cattle2",
@@ -5585,31 +5652,54 @@
     },
     {
       "family": "directors_vertical_american_flag",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/directors-vertical-american-flag-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/directors-vertical-american-flag-parent",
+      "approved_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186"
     },
     {
       "family": "directors_boss_chair1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/directors-boss-chair1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/directors-boss-chair1-parent",
+      "approved_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186"
     },
     {
       "family": "reception_room_table1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/reception-room-table1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/reception-room-table1-parent",
+      "approved_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186"
     },
     {
       "family": "reception_grocery_rack2",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/reception-grocery-rack2-parent"
+    },
+    {
+      "family": "boiler_room_device3",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/boiler-room-device3-parent"
+    },
+    {
+      "family": "boiler_room_device1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/boiler-room-device1-parent"
+    },
+    {
+      "family": "reception_grocery_rack1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/reception-grocery-rack1-parent"
+    },
+    {
+      "family": "directors_vertical_police_flag",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/directors-vertical-police-flag-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine reception desks bookcases tables and stored furniture committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "ef931850126667d0dfb876104d87887f17ba53f1",
-    "last_approved_asset_commit": "ef931850126667d0dfb876104d87887f17ba53f1",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-reception-desks-bookcases-and-tables-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-reception-desks-bookcases-and-tables-v1-build.log"
+    "status": "Refine flag curtains swivel chair and reception table vignette committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186",
+    "last_approved_asset_commit": "b2481d713bfc4293ec2898d3f3108eb1fb25d186",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-flags-curtains-and-reception-seating-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-flags-curtains-and-reception-seating-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",
