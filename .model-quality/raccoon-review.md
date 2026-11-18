@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **364/568 families and 1,100/1,621 variants reviewed.**
+2026-11-18. **368/568 families and 1,105/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-204 families and 521 variants are not yet completed. In-game checks remain pending.
+200 families and 516 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,718,758 triangles, maximum 4,992, 26 atlas pages, 262,512,640 RGBA
+budget: 1,725,678 triangles, maximum 4,992, 26 atlas pages, 262,512,640 RGBA
 bytes with four mip levels (250.35 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3687,3 +3687,43 @@ Rollback `.runtime/model-quality/raccoon-refined-library-wall-painting-before-20
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-library-wall-painting integration: `5a2e8c3d3f9c436be8bbd3b9df02aba5799c45b0`.
+
+
+# Parent approval: round water cooler and braced stand
+
+Parent rejected the boxed cooler body, coarse domed jug, floating spigot and open outlet-wall edges. Rebuilt a round white tank with observed shoulder/bands, a flatter source cap and thin rim, twelve finer jug ribs with physical azimuth normals, corrected E spigot orientation and real case connection, and closed annular outlet walls. Reduced bracing and stand width against the original silhouette. Source grime maps onto the actual visible casing; hardware/transparent pixels are excluded. Label-free inferred rear paint joins the two actual observed finish seams at matching physical heights. Real normals and bounded exposure remain; no emission or invented rear labels. Bottle sides use24 segments to keep source-scale curvature with bounded geometry.
+
+Final continuous-paint-v8 native load passes2 bindings /6,864 triangles (3,432 each). Exact serialized geometry/normals equal independently probed cap-rim-stand-v7. Each has28 positive closed consistently wound parts, no duplicate/degenerate/unpaired/multiple edges,51/50 actual contacts and four grounded pads. Both bores have clear actual mouth rays whose first backing hit is .62857143 of the tested segment, depth .01394/.01445. Native Cooker floor areas .000986925353/.000775643803,24 downward triangles each, heights0..1.224670053/1.269474983. Source/cache/localUV cold/warm/reversed checks pass. All final source-scale and actual FRS views personally inspected; source masks .781/.785 include thin stand/low-alpha painting differences; major case/jug bounds are within a few pixels. Hidden stand/rear paint is conservative inference. Original IDs/art/properties unchanged. No remaining static findings; in-game placement/pickup/lighting and measured frame times remain untested.
+
+
+# Parent approval: source-corner cabinet and open receptacle
+
+Parent independently corrected a mismatch that whole bounds had hidden: carcass front/side widths, top height and bin placement. The cabinet now follows the observed original floor/cap corners; the skewed receptacle follows its own projected lower/rim corners rather than an axis-aligned guessed box. Removed floating alpha skins, hidden duplicate panels and nonmanifold four-box bin corners. Finishes belong directly to closed supported surfaces, retain original gray wear/rust and tan folds, exclude transparent RGB and use bounded physical exposure. Its real shallow interior remains empty; exact hidden liner depth/material are inferred. Small source-owned crops bound texture memory. Cabinet1/2 share the measured shell builder with independent source specs and material namespaces.
+
+Final observed-rust-v8 loads1 binding /64 triangles. Exact geometry/normals equal independently probed source-finish-v7. Actual4 positive closed consistently wound parts,3 physical contacts,grounded base,zero duplicate/degenerate/unpaired/multiple edges. The actual mouth ray first hits floor1.69 at segment fraction .46666667; rim1.81 gives .12 open depth. Native floor area .432128906250,2 downward triangles,height0..1.809999943. Source/cache/localUV cold/warm/reversed checks pass. Original source, final actual whole FRS and fixed-source body/opening views personally inspected; source IoU .9811 and exact overall bounds. Original IDs/art/properties unchanged. No remaining static findings; game placement/pickup/lighting/performance remain untested. A second SHA-verified mod/config rollback was taken before the reopened corner correction.
+
+
+# Parent approval: cabinet with navy pulls and open receptacle
+
+Parent rebuilt the carcass/receptacle from original observed floor/cap/rim corners, removed guessed door panel divisions, nonmanifold box-wall joins and unsupported invented paper contents. The observed navy handles are real supported standoffs and vertical grips, with measured source positions, lengths, depth/width and pale sampled end caps. Their mounting stems penetrate the closed metal shell and overlap the grips. Shared source-corner shell code keeps the two genuine cabinet variants consistent while their art, geometry specs and texture namespaces stay distinct. Hidden rear and liner depth are restrained inference.
+
+Final observed-rust-v4 loads1 binding /136 triangles. Exact geometry/normals equal independently probed source-pulls-v3. Actual10 positive closed consistently wound parts,11 physical contacts,grounded base,zero duplicate/degenerate/unpaired/multiple edges. Actual mouth ray first hits real floor1.67 at fraction .825; rim1.79 gives .12 open depth. Native floor area .450927734375,2 downward triangles,height0..1.789999962. Source/cache/localUV cold/warm/reversed checks pass. All original source, actual FRS and independent source-camera views personally inspected; source IoU .9570 with exact bounds. Original IDs/art/properties unchanged. No remaining static findings; game placement/pickup/lighting/performance remain untested.
+
+
+# Parent approval: rust-edged blue-gray cabinet
+
+Parent removed six floating rear rust boxes; corrosion remains sampled finish on finite cabinet surfaces. Corrected the physical front/side width split and foot anchor from the original corner positions, recovered the actual rusted corner seam, and mapped top/base paint onto their real surfaces with the source-camera sampler. The base is a thinner supported folded lip, with observed blue paint/rust instead of a uniform brown skirt. Source-projected front exposure uses real normals; hidden rear finish is restrained inference. No handle or open contents were invented.
+
+Final observed-base-v4 native load:1 binding /100 triangles. Actual7 positive closed consistently wound parts,14 physical contacts,one grounded base; no duplicates/degenerate/unpaired/multiple edges. Native floor area .146891491634,2 downward triangles,height0..1.509999990. Source/cache/localUV cold/warm/reversed checks pass. Original source, every final actual FRS and fixed-camera view personally inspected; source mask IoU .9408,anchor within1–2pixels. Original source IDs/properties/art unchanged. No remaining static findings; game placement/pickup/lighting/performance remain untested.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,725,678
+triangles, max 4,992, 26 pages and 250.35 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-water-cooler-and-office-cabinets-geometry-delta.json` verifies all 1,612 outside-target
+vertex/normal streams and source metadata against 5a2e8c3d3f9c436be8bbd3b9df02aba5799c45b0. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-water-cooler-and-office-cabinets-before-20261118-033956` contains 1,684 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-water-cooler-and-office-cabinets integration: `5267d2d9e619d5eb3fb9fd8496fec72ece7a4338`.

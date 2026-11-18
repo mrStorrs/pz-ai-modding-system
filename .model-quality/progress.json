@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "5a2e8c3d3f9c436be8bbd3b9df02aba5799c45b0",
+      "review_commit": "5267d2d9e619d5eb3fb9fd8496fec72ece7a4338",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -16732,8 +16732,9 @@
             "shisan_rpd6_86",
             "shisan_rpd6_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-water-cooler-and-office-cabinets-pack-review-v1",
+          "review_commit": "5267d2d9e619d5eb3fb9fd8496fec72ece7a4338"
         },
         "05af4b1d79f6": {
           "label": "shisan_rpd6 / Police station / air-conditioning",
@@ -16818,24 +16819,27 @@
           "sprites": [
             "shisan_rpd6_97"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-water-cooler-and-office-cabinets-pack-review-v1",
+          "review_commit": "5267d2d9e619d5eb3fb9fd8496fec72ece7a4338"
         },
         "e795ab999ff5": {
           "label": "shisan_rpd6 / West District Office / Cabinet2",
           "sprites": [
             "shisan_rpd6_98"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-water-cooler-and-office-cabinets-pack-review-v1",
+          "review_commit": "5267d2d9e619d5eb3fb9fd8496fec72ece7a4338"
         },
         "98d7711afe67": {
           "label": "shisan_rpd6 / West District Office / Cabinet3",
           "sprites": [
             "shisan_rpd6_99"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-water-cooler-and-office-cabinets-pack-review-v1",
+          "review_commit": "5267d2d9e619d5eb3fb9fd8496fec72ece7a4338"
         },
         "da9386faccf2": {
           "label": "shisan_rpd6 / West District Office / Table1",

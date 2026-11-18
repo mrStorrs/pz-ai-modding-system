@@ -31,3 +31,5 @@ For source-projected finishes, use pixel-center raster samples and the actual te
 Actual OBJ UVs read back from an atlas are globally normalized; sample u*width,v*height within the owning page rectangle directly, retaining page offsets when combining atlases. The local-material half-texel transform must not be applied twice. Use the corrected shared renderer and regenerate final QA after sampler changes.
 
 Use an independent original-camera check for every individual section: `U=64+64*(X-Y)`, `V=224+32*(X+Y)-78.383666*Z`. When composing original 128x256 canvases, add only `64*(gx-gy),32*(gx+gy)` to the shared canvas origin; the source image already contains its 64-pixel local anchor. An extra 64 on both source and model can hide a half-tile placement error. Confirm individual local bounds separately from whole/fitted previews.
+
+Check corresponding floor, cap, rim and panel-corner positions as well as the overall silhouette. Matching outer bounds can hide a wrong front/side depth split or carcass height. Recover the observed source corners at a common physical floor/height, verify real support independently, and retain the original grid ownership.

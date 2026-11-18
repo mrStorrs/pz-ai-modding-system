@@ -341,6 +341,12 @@ from raccoon_reception_grocery_rack1 import (
 from raccoon_reception_grocery_rack2 import (
     make as raccoon_reception_grocery_rack2_model,
 )
+from raccoon_police_station_water_dispenser import (
+    make as raccoon_police_station_water_dispenser_model,
+)
+from raccoon_west_office_cabinet1 import make as raccoon_west_office_cabinet1_model
+from raccoon_west_office_cabinet2 import make as raccoon_west_office_cabinet2_model
+from raccoon_west_office_cabinet3 import make as raccoon_west_office_cabinet3_model
 from raccoon_library_wall_painting import make as raccoon_library_wall_painting_model
 from raccoon_conference_room_platform import (
     make as raccoon_conference_room_platform_model,
@@ -1056,6 +1062,10 @@ def build(owner, update=False, output=None):
             partial(raccoon_boiler_room_device5_model, source_art=art),
             partial(raccoon_reception_grocery_rack2_model, source_art=art),
             partial(raccoon_reception_grocery_rack1_model, source_art=art),
+            partial(raccoon_police_station_water_dispenser_model, source_art=art),
+            partial(raccoon_west_office_cabinet1_model, source_art=art),
+            partial(raccoon_west_office_cabinet2_model, source_art=art),
+            partial(raccoon_west_office_cabinet3_model, source_art=art),
             partial(raccoon_library_wall_painting_model, source_art=art),
             partial(raccoon_conference_room_platform_model, source_art=art),
             partial(raccoon_boiler_room_device6_model, source_art=art),
