@@ -2585,7 +2585,7 @@
     },
     "cjsErikasTiles3DModels": {
       "source": "cjsErikasTiles3DModels",
-      "review_commit": "0aea7ea6839065a421b0d56ab36059925602afbf",
+      "review_commit": "739177dfc0167a820e6a761cca91349b13f4cd40",
       "installed_commit": "de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47",
       "runtime": "pending",
       "families": {
@@ -2709,8 +2709,9 @@
             "trash_erika_01_8",
             "trash_erika_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/erikas-refined-litter-objects-pack-review-v1",
+          "review_commit": "739177dfc0167a820e6a761cca91349b13f4cd40"
         }
       }
     },

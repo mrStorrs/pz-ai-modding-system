@@ -1,11 +1,11 @@
 # cjsErikasTiles3DModels source quality review
 
-2026-11-18. **5/6 families and 20/76 variants reviewed.**
+2026-11-18. **6/6 families and 76/76 variants reviewed.**
 
-1 families and 56 variants are not yet completed. In-game checks remain pending.
+0 families and 0 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 15,872 triangles, maximum 1,712, 1 atlas pages, 5,570,560 RGBA
-bytes with four mip levels (5.31 MiB).
+Current native budget: 50,982 triangles, maximum 3,424, 1 atlas pages, 11,141,120 RGBA
+bytes with four mip levels (10.62 MiB).
 These are static asset checks; in-game checks remain pending.
 All 310 offline regressions.
 
@@ -99,3 +99,25 @@ Rollback `.runtime/model-quality/erikas-refined-molded-folding-chairs-before-202
 before integration. No live, source, map, load-list or save changes. Live commit `de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47` unchanged.
 
 Approved refined-molded-folding-chairs integration: `0aea7ea6839065a421b0d56ab36059925602afbf`.
+
+
+### Erika litter: parent reconstruction and final review
+
+Completed all 56 trash_erika_01 variants from the original packed art. I replaced the shallow candidate slabs with separate supported cans and recessed ends, actual bottles with shoulders/necks/caps and fallen orientations, crumpled and folded papers, printed packets, hollow snack and paper bags, an open food tray with individual contents, joined woody stems, two/four stones and curved individual fallen leaves. The final paper19/21 correction inserts a real single crease into both caps and boundary; actual exported tops fit two planes within 4.9e-8 world units, eliminating rear-view triangulation artifacts. All object parts use finite physical surfaces and real outward normals.
+
+Personally inspected every original and all 56 actual front/rear/side exports plus fixed-scale original-camera pairs. Serialized final geometry passes directed closed-shell, positive-volume, duplicate and finite-normal checks. All 56 final vertex/normal streams exactly match the independently probed supported candidates (54 from final-shaped-litter-v7 and corrected19/21 from single-crease-v9). Candidate probes establish finite floor contact and actual part connectivity; ray intersections verify tray/bag cavities, snack mouths, recessed can ends, and the original six twig group counts. Source/cache/reverse-order/localUV checks pass for all56; production and tested generators are AST-identical. Final metadata/source hashes/native loader pass. All60 actual front/rear/side renders of the already approved20 shelves/chairs are pixel-identical to the SHA rollback, despite repacked UVs.
+
+Opaque sampled bottle finish, unseen backs, thickness and organic folds are inferred from the available single sprites. These remain lightweight reconstructions; tiny printed/organic silhouettes are approximations, not exact recovered source geometry. Fixed-camera alpha IoU ranges roughly .595–.980 across the56; rounded cans, crumpled paper and twigs retain small contour differences. Own-surface exposure uses shared fields; no emission, false normals, alpha-hidden bodies or per-frame work. Four lying bottle/packet finishes were adjusted after lit comparison, with improved measured footprint RGB error and unchanged geometry. Bright baked source art cannot be reproduced under every light; measured saturation and final per-sprite source/camera metrics are recorded under erikas-trash-parent/fixed-final. Hidden surfaces remain an honest source limitation.
+
+Evidence: erikas-trash-parent/parent-final-serialized-geometry-v9.json, parent-single-crease-v9.json, parent-source-cache.json, parent-production-equivalence-v9.json, parent-geometry-support.json, parent-native-floor.json, parent-openings-and-joins.json, independent-source-wood-components.json, parent-approved-20-appearance-v9.json; final actual pack comparisons erikas-refined-litter-objects-pack-review-v1/00..11.png. Full native build log erikas-refined-litter-objects-v9-build.log;310-test log erikas-refined-litter-objects-v9-tests.log. No remaining fixable static review findings; no claim of in-game validation or measured game performance.
+
+Full native loading passes 76 bindings, zero unresolved, 50,982
+triangles, max 3,424, 1 pages and 10.62 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`erikas-refined-litter-objects-geometry-delta.json` verifies all 20 outside-target
+vertex/normal streams and source metadata against 0aea7ea6839065a421b0d56ab36059925602afbf. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/erikas-refined-litter-objects-before-20261118-114831` contains 91 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47` unchanged.
+
+Approved refined-litter-objects integration: `739177dfc0167a820e6a761cca91349b13f4cd40`.

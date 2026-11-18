@@ -15,7 +15,7 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsCathayaValley3DModels | 0/88 | 0/256 | Queued | Baseline installed | pending |
 | cjsCommunityTilePack3DModels | 0/50 | 0/468 | Queued | Baseline installed | pending |
 | cjsConstown3DModels | 0/91 | 0/231 | Queued | Baseline installed | pending |
-| cjsErikasTiles3DModels | 5/6 | 20/76 | In progress | Pending update | pending |
+| cjsErikasTiles3DModels | 6/6 | 76/76 | Model-complete | Pending update | pending |
 | cjsEstate393DModels | 0/188 | 0/610 | Queued | Baseline installed | pending |
 | cjsGrapeseed3DModels | 0/82 | 0/267 | Queued | Baseline installed | pending |
 | cjsHavenFall3DModels | 0/252 | 0/836 | Queued | Baseline installed | pending |
@@ -27,7 +27,7 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsRoccosTiles3DModels | 269/269 | 1007/1007 | Model-complete | Yes | pending |
 | cjsWillowbrookBastion3DModels | 0/147 | 0/986 | Queued | Baseline installed | pending |
 
-**3/14 packs model-complete.**
+**4/14 packs model-complete.**
 
 Current pack: Raccoon City, followed by
 HavenFall, Estate 39, Community, Willowbrook, Cathaya, Constown, Grapeseed
