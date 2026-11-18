@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **362/568 families and 1,090/1,621 variants reviewed.**
+2026-11-18. **363/568 families and 1,092/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-206 families and 531 variants are not yet completed. In-game checks remain pending.
+205 families and 529 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,716,614 triangles, maximum 4,992, 26 atlas pages, 262,512,640 RGBA
+budget: 1,718,646 triangles, maximum 4,992, 26 atlas pages, 262,512,640 RGBA
 bytes with four mip levels (250.35 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3647,3 +3647,22 @@ Rollback `.runtime/model-quality/raccoon-refined-control-cabinet-crate-and-notic
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-control-cabinet-crate-and-noticeboard integration: `46ee0fdc9a67e7e8f8108ebce25f076d3a1f4859`.
+
+
+# Parent approval: conference lectern and laptop
+
+Parent independently inspected both original facings, then corrected the backward laptop, closed inverted screen shell, wrong desktop pitch, inverted crown side faces, edge-pinched cabinet, unsupported perimeter rails and microphone, and a rounding-sized door-pull gap. Rebuilt the lid/display and finite keyboard, fitted the source-visible equipment to the final supported worktop, and removed bright foreground pixels from gray laptop finish. Each facing owns stable finishes; reversed build order no longer changes the atlas. The two true open cubbies, sloped crown, back rim, side panel and small microphone are finite geometry. Hidden rear joinery is restrained inference.
+
+Fresh own-gray-v9 native loading passes 2 bindings / 2,080 triangles. Both actual serialized models have 69 positive consistently wound closed components, no duplicate/unpaired/multiple edges, 97/105 actual contacts and all parts connected to one finite grounded plinth. Two independent mouth rays per facing traverse each open cubby and first hit the real back wall at segment fraction .9203125. Native Cooker floor area .237669126435 each, height 0..1.118552804. Source/cache/localUV cold/warm/reverse checks pass. Every original-source, actual front/rear/side and fixed-camera view personally inspected; source silhouette IoU .895/.905. Observed grain is sampled from each facing's own wood; small pixel-level paint/edge differences remain in the low-resolution source interpretation. No remaining static findings. Original IDs/art/properties unchanged; in-game placement/pickup, lighting and measured frame times remain untested.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,718,646
+triangles, max 4,992, 26 pages and 250.35 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-conference-lectern-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against 46ee0fdc9a67e7e8f8108ebce25f076d3a1f4859. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-conference-lectern-before-20261118-025817` contains 1,684 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-conference-lectern integration: `0b091ea42c64f9359a5220d7b5b71bc0e3cb55ca`.

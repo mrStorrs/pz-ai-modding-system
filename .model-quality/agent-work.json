@@ -5682,10 +5682,10 @@
         "shisan_rpd6_89"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/conference_room_platform",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "0b091ea42c64f9359a5220d7b5b71bc0e3cb55ca",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -5846,7 +5846,7 @@
         "shisan_rpd6_21"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/library_high_bookshelf",
       "parent_findings": [],
       "approved_commit": null,
@@ -5906,7 +5906,7 @@
         "shisan_rpd6_39"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/library_table2",
       "parent_findings": [],
       "approved_commit": null,
@@ -5946,7 +5946,7 @@
         "shisan_rpd6_7"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/library_wall_painting",
       "parent_findings": [],
       "approved_commit": null,
@@ -5978,7 +5978,7 @@
         "shisan_rpd6_109"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/police_station_toolbox",
       "parent_findings": [],
       "approved_commit": null,
@@ -6009,7 +6009,7 @@
         "shisan_rpd6_96"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/police_station_coat_hanger",
       "parent_findings": [],
       "approved_commit": null,
@@ -6042,8 +6042,115 @@
         "shisan_rpd6_91"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/west_office_table",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "west_office_boss_desk2",
+      "family": "shisan_rpd6 / West District Office / Boss desk2",
+      "sprites": [
+        "shisan_rpd6_100",
+        "shisan_rpd6_101",
+        "shisan_rpd6_102",
+        "shisan_rpd6_103"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/west_office_boss_desk2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "west_office_desk2",
+      "family": "shisan_rpd6 / West District Office / office desk2",
+      "sprites": [
+        "shisan_rpd6_112",
+        "shisan_rpd6_113",
+        "shisan_rpd6_114",
+        "shisan_rpd6_115",
+        "shisan_rpd6_116",
+        "shisan_rpd6_117",
+        "shisan_rpd6_118",
+        "shisan_rpd6_119"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/west_office_desk2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "directors_rpd6_lockers2",
+      "family": "shisan_rpd6 / Director's / Lockers2",
+      "sprites": [
+        "shisan_rpd6_46",
+        "shisan_rpd6_47"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_rpd6_lockers2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "police_station_vending1",
+      "family": "shisan_rpd6 / Police station / vending machine1",
+      "sprites": [
+        "shisan_rpd6_56",
+        "shisan_rpd6_57",
+        "shisan_rpd6_58",
+        "shisan_rpd6_59"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/police_station_vending1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "west_office_cabinet1",
+      "family": "shisan_rpd6 / West District Office / Cabinet1",
+      "sprites": [
+        "shisan_rpd6_97"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/west_office_cabinet1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "police_station_vending2",
+      "family": "shisan_rpd6 / Police station / vending machine2",
+      "sprites": [
+        "shisan_rpd6_60",
+        "shisan_rpd6_61",
+        "shisan_rpd6_62",
+        "shisan_rpd6_63"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/police_station_vending2",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -6847,8 +6954,9 @@
     },
     {
       "family": "conference_room_platform",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/conference-room-platform-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/conference-room-platform-parent",
+      "approved_commit": "0b091ea42c64f9359a5220d7b5b71bc0e3cb55ca"
     },
     {
       "family": "library_short_bookshelf",
@@ -6874,14 +6982,44 @@
       "family": "library_chair1",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/library-chair1-parent"
+    },
+    {
+      "family": "library_table2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/library-table2-parent"
+    },
+    {
+      "family": "library_high_bookshelf",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/library-high-bookshelf-parent"
+    },
+    {
+      "family": "police_station_coat_hanger",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/police-station-coat-hanger-parent"
+    },
+    {
+      "family": "library_wall_painting",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/library-wall-painting-parent"
+    },
+    {
+      "family": "west_office_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/west-office-table-parent"
+    },
+    {
+      "family": "police_station_toolbox",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/police-station-toolbox-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine control cabinet hardware military crate and office noticeboard committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "46ee0fdc9a67e7e8f8108ebce25f076d3a1f4859",
-    "last_approved_asset_commit": "46ee0fdc9a67e7e8f8108ebce25f076d3a1f4859",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-control-cabinet-crate-and-noticeboard-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-control-cabinet-crate-and-noticeboard-v1-build.log"
+    "status": "Refine source pitched conference lectern laptop and microphone committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "0b091ea42c64f9359a5220d7b5b71bc0e3cb55ca",
+    "last_approved_asset_commit": "0b091ea42c64f9359a5220d7b5b71bc0e3cb55ca",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-conference-lectern-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-conference-lectern-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

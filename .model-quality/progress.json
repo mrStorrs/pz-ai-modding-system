@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "46ee0fdc9a67e7e8f8108ebce25f076d3a1f4859",
+      "review_commit": "0b091ea42c64f9359a5220d7b5b71bc0e3cb55ca",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -16537,8 +16537,9 @@
             "shisan_rpd6_88",
             "shisan_rpd6_89"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-conference-lectern-pack-review-v1",
+          "review_commit": "0b091ea42c64f9359a5220d7b5b71bc0e3cb55ca"
         },
         "ccde69c9676d": {
           "label": "shisan_rpd6 / Conference Room / Table1",
