@@ -3951,10 +3951,10 @@
         "shisan_plant_45"
       ],
       "agent": "/root/vending_machine",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/plant8",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
     },
     {
       "slug": "plant9",
@@ -4001,10 +4001,10 @@
         "shisan_plant_49"
       ],
       "agent": "/root/frozen_display",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/plant12",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
     },
     {
       "slug": "plant13",
@@ -4013,10 +4013,10 @@
         "shisan_rpd4_35"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/plant13",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
     },
     {
       "slug": "wire_mesh_restricted1",
@@ -4109,10 +4109,10 @@
         "shisan_plant_37"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/fallen_leaves",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
     },
     {
       "slug": "hospital_sign1",
@@ -4124,10 +4124,10 @@
         "shisan_poster_35"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/hospital_sign1",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
     },
     {
       "slug": "hospital_sign2",
@@ -4139,10 +4139,10 @@
         "shisan_poster_39"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/hospital_sign2",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
     },
     {
       "slug": "seafood_sign1",
@@ -4334,7 +4334,7 @@
         "shisan_rpd4_7"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_office_cabinet",
       "parent_findings": [],
       "approved_commit": null
@@ -4394,6 +4394,19 @@
       "agent": "/root/metal_ladder",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_display_rack1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "directors_display_rack2",
+      "family": "shisan_rpd4 / Director's / Display Rack2",
+      "sprites": [
+        "shisan_rpd4_38",
+        "shisan_rpd4_39"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_display_rack2",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -4574,28 +4587,33 @@
     },
     {
       "family": "plant8",
-      "status": "Parent finishing / approved awaiting integration",
-      "artifacts": ".runtime/model-quality/plant8-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/plant8-parent",
+      "approved_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
     },
     {
       "family": "plant12",
-      "status": "Parent finishing / approved awaiting integration",
-      "artifacts": ".runtime/model-quality/plant12-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/plant12-parent",
+      "approved_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
     },
     {
       "family": "hospital_sign1",
-      "status": "Parent finishing / approved awaiting integration",
-      "artifacts": ".runtime/model-quality/hospital-sign1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/hospital-sign1-parent",
+      "approved_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
     },
     {
       "family": "fallen_leaves",
-      "status": "Parent finishing / approved awaiting integration",
-      "artifacts": ".runtime/model-quality/fallen-leaves-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/fallen-leaves-parent",
+      "approved_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
     },
     {
       "family": "hospital_sign2",
-      "status": "Parent finishing / approved awaiting integration",
-      "artifacts": ".runtime/model-quality/hospital-sign2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/hospital-sign2-parent",
+      "approved_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
     },
     {
       "family": "kunkun_poster1_1",
@@ -4609,8 +4627,9 @@
     },
     {
       "family": "plant13",
-      "status": "Parent finishing / approved awaiting integration",
-      "artifacts": ".runtime/model-quality/plant13-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/plant13-parent",
+      "approved_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
     },
     {
       "family": "kunkun_poster2_1",
@@ -4665,14 +4684,19 @@
       "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/kunkun-sign03-parent",
       "approved_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
+    },
+    {
+      "family": "directors_office_cabinet",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/directors-office-cabinet-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve leafy tree, three source-fit signs and supported fence ends committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8",
-    "last_approved_asset_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-v1-build.log"
+    "status": "Approve leaf scatters, three cane plants and clinic cutout signs committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509",
+    "last_approved_asset_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

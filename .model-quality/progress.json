@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8",
+      "review_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -14726,8 +14726,18 @@
             "shisan_plant_36",
             "shisan_plant_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/plant8-parent/first-v1",
+            ".runtime/model-quality/plant12-parent/first-v1",
+            ".runtime/model-quality/plant13-parent/first-v1",
+            ".runtime/model-quality/fallen-leaves-parent/first-v1",
+            ".runtime/model-quality/hospital-sign1-parent/first-v1",
+            ".runtime/model-quality/hospital-sign2-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-geometry-delta.json"
+          ],
+          "review_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
         },
         "77e7467d4f67": {
           "label": "shisan_plant / Eecorate / Plant10",
@@ -14768,8 +14778,18 @@
           "sprites": [
             "shisan_plant_49"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/plant8-parent/first-v1",
+            ".runtime/model-quality/plant12-parent/first-v1",
+            ".runtime/model-quality/plant13-parent/first-v1",
+            ".runtime/model-quality/fallen-leaves-parent/first-v1",
+            ".runtime/model-quality/hospital-sign1-parent/first-v1",
+            ".runtime/model-quality/hospital-sign2-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-geometry-delta.json"
+          ],
+          "review_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
         },
         "3379390c05bd": {
           "label": "shisan_plant / Eecorate / Plant3",
@@ -14850,8 +14870,18 @@
           "sprites": [
             "shisan_plant_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/plant8-parent/first-v1",
+            ".runtime/model-quality/plant12-parent/first-v1",
+            ".runtime/model-quality/plant13-parent/first-v1",
+            ".runtime/model-quality/fallen-leaves-parent/first-v1",
+            ".runtime/model-quality/hospital-sign1-parent/first-v1",
+            ".runtime/model-quality/hospital-sign2-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-geometry-delta.json"
+          ],
+          "review_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
         },
         "99f97fbf9f00": {
           "label": "shisan_plant / Eecorate / Plant9",
@@ -14905,8 +14935,18 @@
             "shisan_poster_34",
             "shisan_poster_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/plant8-parent/first-v1",
+            ".runtime/model-quality/plant12-parent/first-v1",
+            ".runtime/model-quality/plant13-parent/first-v1",
+            ".runtime/model-quality/fallen-leaves-parent/first-v1",
+            ".runtime/model-quality/hospital-sign1-parent/first-v1",
+            ".runtime/model-quality/hospital-sign2-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-geometry-delta.json"
+          ],
+          "review_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
         },
         "9c5a64104924": {
           "label": "shisan_poster / Hospital / Sign2",
@@ -14916,8 +14956,18 @@
             "shisan_poster_38",
             "shisan_poster_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/plant8-parent/first-v1",
+            ".runtime/model-quality/plant12-parent/first-v1",
+            ".runtime/model-quality/plant13-parent/first-v1",
+            ".runtime/model-quality/fallen-leaves-parent/first-v1",
+            ".runtime/model-quality/hospital-sign1-parent/first-v1",
+            ".runtime/model-quality/hospital-sign2-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-geometry-delta.json"
+          ],
+          "review_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
         },
         "2c41d1d0edd5": {
           "label": "shisan_poster / KunKun / Poster1-1",
@@ -15688,8 +15738,18 @@
           "sprites": [
             "shisan_rpd4_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/plant8-parent/first-v1",
+            ".runtime/model-quality/plant12-parent/first-v1",
+            ".runtime/model-quality/plant13-parent/first-v1",
+            ".runtime/model-quality/fallen-leaves-parent/first-v1",
+            ".runtime/model-quality/hospital-sign1-parent/first-v1",
+            ".runtime/model-quality/hospital-sign2-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-geometry-delta.json"
+          ],
+          "review_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509"
         },
         "b4fe543bb377": {
           "label": "shisan_rpd4 / Grocery / Rack",

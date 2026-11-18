@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **306/568 families and 937/1,621 variants reviewed.**
+2026-11-17. **312/568 families and 962/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-262 families and 684 variants are not yet completed. In-game checks remain pending.
+256 families and 659 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,494,496 triangles, maximum 4,992, 23 atlas pages, 213,073,920 RGBA
-bytes with four mip levels (203.20 MiB).
+budget: 1,530,222 triangles, maximum 4,992, 23 atlas pages, 220,037,120 RGBA
+bytes with four mip levels (209.84 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3335,3 +3335,17 @@ Rollback `.runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-be
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-leafy-tree-signs-and-barrier integration: `80d3ffbcf308125a96f1f57a9699596941bc89e8`.
+
+
+Six families/twenty-five original sprites independently parent-reviewed. Every frozen generator and exact parent fresh native OBJ/MTL/PNG verified against child independent native exports. Parent personally inspected all original/before/actual front/rear/side images, all multi-cell sections and fixed-source overlays. Parent reran actual source/cache/localUV/native/closure/winding/duplicates/intendedsupport/openings checks in isolated family-parent directories. Plant8 native4848:870 positive closed primitives,379 weldedgroups,869 actual intended positive interior joints root all 662 finite lanceleaves/171sprays/192twigs/14barkpaths through trueopenpedestalurn/soil into positive-area floorfoot. Allfinishesopaque/samplefootprints verified; source groundshadow alpha89 excludedphysical. Plant12 native4472:155 positiveclosedparts154actual intendedjoints connect 127 curved finitefrondskins/woodybranches/petioles/sourcebudroots/soil/openpot tofloor. Fine needle fringe uses exactlytwo shared originalalpha materialfields oncurvedskins;16structuralfieldsopaque. Trueplantermouth+fourmacrogeometricgaps raytested, no claimfinealpha detailisgeometricholes. Plant13 native3618:76positiveclosedparts/75actualsupportcontacts/62curvedlanceblades/fivepaleprimarycanes+sidebranch/sixnodes/openwhitepot andsoil, realbasenick/oppositewall ray andpositivefloorarea.01039586, threeclearintercrownrays; exact ownsurface sampledwhite/bark/leafmaterials. SourcefitIoU.784719 refinedfrom.573, oneviewhiddenleafdepthinferred. FallenLeaves native14/15736:14 distinctsourcegroundpatterns all retained,99closedpositiveleaf/overlapclumps eachwithactualdownwardpositivefloorcontactatZ0, no belowfloor/duplicate/Tjunctions;finite0.6mmboundary andfolds≤8.6mm. Fineinternalfringe/originalfractionalalpha preserved onsource-shaped finite groundcontours, notrectangularcards; installedshaderdither sourcechecked, alphaawareall14fixedIoU.988..9964/RGB2.09..3.04. Ordinary hardalpha previews andactualalpha-awareviews bothinspected;softedgemetricsnotfalse geometriccontourclaim. HospitalSign1 native4/3404:fivepositiveclosed turquoise/medicalgraphiccutoutparts withgenuinecounterholes/exclusive4cellcuts, rearX-.5/front-.475;parentactualfivewallcontacts/fourcounterrays/zerobindingoffsets/sourcecacheUV/wholeclosurepass. Thevialsareoriginalprintedmedicalillustrationonasigncutout, notfreestandingbottles. FinalfixedIoU.986785. HospitalSign2 native4/4128:13positiveclosedglyphparts allhavepositive-areaactualwallcontact atrearX-.5/front-.46875;minZ.0701677 nofloorlift. Fouractualcounterrays, allunitnormals/localUV/exclusive4sections, surfaceareaerror5.366e-8 andsourceprintroundtrip4.236e-6 pass. CorrectEsourceinverse uses256anchor, preservesallobservedlettering/fixtures andbounds. RawfixedIoU.962887;truefinitesilverrim/sourceAAdoesnotmatcheverypixel. Wallmount independently checkedfrominstalledrenderer center+.5/actualgeometric-.5/currentJARhash; source UV reference q notmistakenforgeometry. Unseenreversefinishes/depth/occludedleafrouting conservativeinferences; alpha/glyphAA/bakedshadows/lightinglimits honest. No finalfixes returnedtobuilders; no perframe/runtimecode or measuredgameFPSclaim. Originalmetadata/sourceart/trim/excludedfour unchanged; no live/save/config/source/map/loadlist mutation.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,530,222
+triangles, max 4,992, 23 pages and 209.84 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-geometry-delta.json` verifies all 1,592 outside-target
+vertex/normal streams and source metadata against 80d3ffbcf308125a96f1f57a9699596941bc89e8. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-clinic-signs-before-20261117-172422/` contains 1,678 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-leaf-scatters-cane-plants-and-clinic-signs integration: `58dd5a75415fb4fe9e4aa95ece66ca946ef80509`.

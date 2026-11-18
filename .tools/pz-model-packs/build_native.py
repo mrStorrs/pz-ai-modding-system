@@ -303,6 +303,12 @@ from raccoon_kunkun_sign01 import make as raccoon_kunkun_sign01_model
 from raccoon_kunkun_sign02 import make as raccoon_kunkun_sign02_model
 from raccoon_kunkun_sign03 import make as raccoon_kunkun_sign03_model
 from raccoon_wire_mesh_restricted1 import make as raccoon_wire_mesh_restricted1_model
+from raccoon_plant8 import make as raccoon_plant8_model
+from raccoon_plant12 import make as raccoon_plant12_model
+from raccoon_plant13 import make as raccoon_plant13_model
+from raccoon_fallen_leaves import make as raccoon_fallen_leaves_model
+from raccoon_hospital_sign1 import make as raccoon_hospital_sign1_model
+from raccoon_hospital_sign2 import make as raccoon_hospital_sign2_model
 from raccoon_plant4 import make as raccoon_plant4_model
 from raccoon_plant6 import make as raccoon_plant6_model
 from raccoon_vending_machine3 import make as raccoon_vending_machine3_model
@@ -946,6 +952,12 @@ def build(owner, update=False, output=None):
             partial(raccoon_kunkun_sign02_model, source_art=art),
             partial(raccoon_kunkun_sign03_model, source_art=art),
             partial(raccoon_wire_mesh_restricted1_model, source_art=art),
+            partial(raccoon_plant8_model, source_art=art),
+            partial(raccoon_plant12_model, source_art=art),
+            partial(raccoon_plant13_model, source_art=art),
+            partial(raccoon_fallen_leaves_model, source_art=art),
+            partial(raccoon_hospital_sign1_model, source_art=art),
+            partial(raccoon_hospital_sign2_model, source_art=art),
             partial(raccoon_plant4_model, source_art=art),
             partial(raccoon_plant6_model, source_art=art),
             partial(raccoon_vending_machine3_model, source_art=art),
