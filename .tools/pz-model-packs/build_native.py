@@ -288,6 +288,8 @@ from raccoon_industrial_searchlight import make as raccoon_industrial_searchligh
 from raccoon_wire_mesh_restricted2 import make as raccoon_wire_mesh_restricted2_model
 from raccoon_vending_machine2 import make as raccoon_vending_machine2_model
 from raccoon_plant7 import make as raccoon_plant7_model
+from raccoon_plant5 import make as raccoon_plant5_model
+from raccoon_plant4 import make as raccoon_plant4_model
 from raccoon_plant6 import make as raccoon_plant6_model
 from raccoon_vending_machine3 import make as raccoon_vending_machine3_model
 from raccoon_metal_locker import make as raccoon_metal_locker_model
@@ -919,6 +921,8 @@ def build(owner, update=False, output=None):
             partial(raccoon_wire_mesh_restricted2_model, source_art=art),
             partial(raccoon_vending_machine2_model, source_art=art),
             partial(raccoon_plant7_model, source_art=art),
+            partial(raccoon_plant5_model, source_art=art),
+            partial(raccoon_plant4_model, source_art=art),
             partial(raccoon_plant6_model, source_art=art),
             partial(raccoon_vending_machine3_model, source_art=art),
             partial(raccoon_metal_locker_model, source_art=art),

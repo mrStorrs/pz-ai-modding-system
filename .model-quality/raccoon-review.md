@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **294/568 families and 915/1,621 variants reviewed.**
+2026-11-17. **296/568 families and 917/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-274 families and 706 variants are not yet completed. In-game checks remain pending.
+272 families and 704 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,454,412 triangles, maximum 4,992, 22 atlas pages, 190,095,360 RGBA
+budget: 1,461,236 triangles, maximum 4,992, 22 atlas pages, 190,095,360 RGBA
 bytes with four mip levels (181.29 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3293,3 +3293,17 @@ Rollback `.runtime/model-quality/raccoon-refined-locker-dotted-vending-and-plant
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-locker-dotted-vending-and-planters integration: `e33f6039397f2381a8374edcd8f360198673742b`.
+
+
+Two independently self-refined families/two original sprites parent-reviewed. Plant4: seven finite curved split-leaf skins with originalpaledetails and alpha-tested fineapertures, actual visible petioles/branchedstem/finite openribbed brown-goldplanter/rim/innerfloor/recessedsoil/floor0. Parentfreshnative1/2984/exacttestedOBJMTLPNG/currentgeneratoridentity, actualFRS/truealpha-aware/allfoliage-only/fixed-source inspected. Parentreran rawandserialized31positiveclosedparts/no duplicates/unitoutwardnormals/localUV/sourcehash/trim/properties/coldwarmfresh/fullatlasidentity. Actual stem/petiole segmentintersections, rootembeddedsoil/firststem andall7leafroots withvisibleleafalpha, 7actualmaterialcutoutpassagerays and3clearplantermouthrays/floorarea/innerfloor .025 pass. Eachfineaperture usesactualtransparent exportedmaterialoncurvedfiniteclosedleafskin, explicitlynotagenuinelygeometricthrough-hole; allnonfoliagealpha255 and14foliagefields clear+opaque. SourcefixedIoU .9752042 from.8547, originalsourcebbox[27,114,123,229] retained; sourcebakedshadow excludedphysicalgeometry. Plant5:14finitecurvedvariegatedblades/petioles/crown/solidsoil/openwovenbasket withoriginalown-surfacefields. Parentfreshnative1/4120/exacttestedexports/generator; actualFRS/fixedsource inspected. Reran31positiveclosedparts/no dup/unpaired/multipleedges,108strictpositiveinterioroverlaplinks andall30intendedbasket-soil-crown-eachpetiole-itsOWNblade witnesses; fourconceptualsupportpathsgroundedby21actualfloorvertices/area.0482839153/floor0. Sourcecache/reverse/localUV/excluded-scopeguard pass. PhysicalmaskIoU .9067/boundswithin.5sourcepixel; identicalactualOBJleafexposuregain1.08 reducesRGBMAE7.220→5.953over52004pixels/no clippedchannels/emission. Sourceoneview limits leafdepth/hiddenorder/undersides/soil/rearweave; original highlights/AA/bakedshadow cannotbeuniquephysicalmeasurements. Parent removedunusedstandalone scratchreviewsetupfrompromotedPlant4; geometryunchanged. Buildersimmediatelyreceiveddifferentwirefamilies. Plant9needsparentcrown-depthcorrectionandCammyneedsparentanatomyfinish; neithercredited. No runtimecode/effects/scans or measuredgame-performanceclaim.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,461,236
+triangles, max 4,992, 22 pages and 181.29 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-split-and-variegated-leaf-planters-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against e33f6039397f2381a8374edcd8f360198673742b. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-split-and-variegated-leaf-planters-before-20261117-162752/` contains 1,676 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-split-and-variegated-leaf-planters integration: `e4ee253377289a86c83f3ace4e708a90ad391f6a`.

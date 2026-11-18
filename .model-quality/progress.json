@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "e33f6039397f2381a8374edcd8f360198673742b",
+      "review_commit": "e4ee253377289a86c83f3ace4e708a90ad391f6a",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -14736,16 +14736,28 @@
           "sprites": [
             "shisan_plant_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/plant4-parent/first-v1",
+            ".runtime/model-quality/plant5-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-split-and-variegated-leaf-planters-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-split-and-variegated-leaf-planters-geometry-delta.json"
+          ],
+          "review_commit": "e4ee253377289a86c83f3ace4e708a90ad391f6a"
         },
         "0f7f3d7f6981": {
           "label": "shisan_plant / Eecorate / Plant5",
           "sprites": [
             "shisan_plant_42"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/plant4-parent/first-v1",
+            ".runtime/model-quality/plant5-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-split-and-variegated-leaf-planters-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-split-and-variegated-leaf-planters-geometry-delta.json"
+          ],
+          "review_commit": "e4ee253377289a86c83f3ace4e708a90ad391f6a"
         },
         "9a142235cbbc": {
           "label": "shisan_plant / Eecorate / Plant6",

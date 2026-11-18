@@ -3685,7 +3685,7 @@
         "shisan_bar_79"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/kitchen_rack",
       "parent_findings": [],
       "approved_commit": null,
@@ -3895,10 +3895,12 @@
         "shisan_plant_41"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/plant4",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent fresh native/exacttested OBJMTLPNG/genidentity, allactualFRS/fixedsource/truealpha-aware inspected; actual closure/ground/intendedjoints/openmouth/actualalpha-visible leafroots+cutout rays/sourcecachelocalUV pass. No remainingstatic finding."
+      ],
+      "approved_commit": "e4ee253377289a86c83f3ace4e708a90ad391f6a"
     },
     {
       "slug": "plant5",
@@ -3907,10 +3909,12 @@
         "shisan_plant_42"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/plant5",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent fresh native/exacttested OBJMTLPNG/genidentity, allactualFRS/fixedsource inspected; actual closure/ground/intendedjoints/openmouth/30specific ownblade-petiole joints+108overlapgraph/sourcecachelocalUV pass. No remainingstatic finding."
+      ],
+      "approved_commit": "e4ee253377289a86c83f3ace4e708a90ad391f6a"
     },
     {
       "slug": "plant6",
@@ -3959,9 +3963,11 @@
         "shisan_plant_46"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / unapproved crown-depth correction",
       "artifacts": ".runtime/model-quality/agent-rolling/plant9",
-      "parent_findings": [],
+      "parent_findings": [
+        "Actual rear/side crown shears into tall oval despite source-facing fit; parent correcting depth basis and fork/canopy attachment. Remains unapproved."
+      ],
       "approved_commit": null
     },
     {
@@ -3971,7 +3977,7 @@
         "shisan_plant_47"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/plant10",
       "parent_findings": [],
       "approved_commit": null
@@ -3983,7 +3989,7 @@
         "shisan_plant_48"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/plant11",
       "parent_findings": [],
       "approved_commit": null
@@ -4032,8 +4038,109 @@
         "shisan_metalfence_4"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wire_mesh_restricted_corner",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "wire_mesh_restricted_pillar",
+      "family": "shisan_metalfence / Wire Mesh / Restricted Pillar",
+      "sprites": [
+        "shisan_metalfence_5"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/wire_mesh_restricted_pillar",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "ming_chu_billboard",
+      "family": "shisan_metalfence / Ming Chu / Billboard",
+      "sprites": [
+        "shisan_metalfence_24",
+        "shisan_metalfence_25",
+        "shisan_metalfence_26",
+        "shisan_metalfence_27"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/ming_chu_billboard",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "wooden_fence3",
+      "family": "shisan_otherfurniture / Obstacle / Wooden Fence3",
+      "sprites": [
+        "shisan_otherfurniture_8",
+        "shisan_otherfurniture_9",
+        "shisan_otherfurniture_10",
+        "shisan_otherfurniture_11",
+        "shisan_otherfurniture_12",
+        "shisan_otherfurniture_13",
+        "shisan_otherfurniture_14",
+        "shisan_otherfurniture_15"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wooden_fence3",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "fallen_leaves",
+      "family": "shisan_plant / Fallen Leaves",
+      "sprites": [
+        "shisan_plant_24",
+        "shisan_plant_25",
+        "shisan_plant_26",
+        "shisan_plant_27",
+        "shisan_plant_28",
+        "shisan_plant_29",
+        "shisan_plant_30",
+        "shisan_plant_31",
+        "shisan_plant_32",
+        "shisan_plant_33",
+        "shisan_plant_34",
+        "shisan_plant_35",
+        "shisan_plant_36",
+        "shisan_plant_37"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/fallen_leaves",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "hospital_sign1",
+      "family": "shisan_poster / Hospital / Sign1",
+      "sprites": [
+        "shisan_poster_32",
+        "shisan_poster_33",
+        "shisan_poster_34",
+        "shisan_poster_35"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/hospital_sign1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "hospital_sign2",
+      "family": "shisan_poster / Hospital / Sign2",
+      "sprites": [
+        "shisan_poster_36",
+        "shisan_poster_37",
+        "shisan_poster_38",
+        "shisan_poster_39"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/hospital_sign2",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -4166,21 +4273,53 @@
     },
     {
       "family": "plant5",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/plant5-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/plant5-parent",
+      "approved_commit": "e4ee253377289a86c83f3ace4e708a90ad391f6a"
     },
     {
       "family": "plant9",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/plant9-parent"
+    },
+    {
+      "family": "plant4",
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/plant4-parent",
+      "approved_commit": "e4ee253377289a86c83f3ace4e708a90ad391f6a"
+    },
+    {
+      "family": "plant11",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/plant11-parent"
+    },
+    {
+      "family": "wire_mesh_restricted_corner",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wire-mesh-restricted-corner-parent"
+    },
+    {
+      "family": "kitchen_rack",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/kitchen-rack-parent"
+    },
+    {
+      "family": "plant10",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/plant10-parent"
+    },
+    {
+      "family": "wire_mesh_restricted_pillar",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wire-mesh-restricted-pillar-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve detailed locker dotted vending machine and two supported planters committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "e33f6039397f2381a8374edcd8f360198673742b",
-    "last_approved_asset_commit": "e33f6039397f2381a8374edcd8f360198673742b",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-locker-dotted-vending-and-planters-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-locker-dotted-vending-and-planters-v1-build.log"
+    "status": "Approve split-leaf and variegated basket planters committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "e4ee253377289a86c83f3ace4e708a90ad391f6a",
+    "last_approved_asset_commit": "e4ee253377289a86c83f3ace4e708a90ad391f6a",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-split-and-variegated-leaf-planters-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-split-and-variegated-leaf-planters-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",
