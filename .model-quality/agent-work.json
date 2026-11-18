@@ -7842,10 +7842,10 @@
         "shisan_poster_53"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/god_xianbei",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "38fe6f7a20398f77f1532c363cccfdaa06614fb5",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -7936,7 +7936,7 @@
         "shisan_resident_56"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/resident_leon2",
       "parent_findings": [],
       "approved_commit": null,
@@ -7951,7 +7951,7 @@
         "shisan_resident_48"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/resident_ada1",
       "parent_findings": [],
       "approved_commit": null,
@@ -7966,7 +7966,7 @@
         "shisan_resident_57"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/resident_claire1",
       "parent_findings": [],
       "approved_commit": null,
@@ -7981,7 +7981,7 @@
         "shisan_resident_49"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/resident_ada2",
       "parent_findings": [],
       "approved_commit": null,
@@ -7996,7 +7996,7 @@
         "shisan_resident_58"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/resident_ashley1",
       "parent_findings": [],
       "approved_commit": null,
@@ -8011,7 +8011,7 @@
         "shisan_resident_59"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/resident_ashley2",
       "parent_findings": [],
       "approved_commit": null,
@@ -8026,7 +8026,7 @@
         "shisan_resident_54"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/resident_tifa1",
       "parent_findings": [],
       "approved_commit": null,
@@ -8041,9 +8041,11 @@
         "shisan_resident_50"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/resident_dimitrescu1",
-      "parent_findings": [],
+      "parent_findings": [
+        "Frozen draft has invalid ground cap: 38 +Z and76 -Z floor triangles. Flipping isolated faces breaks directed edges; parent must rebuild actual skirt hem/cap topology and fix arm/hat fidelity. Not promotable."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -8058,6 +8060,327 @@
       "agent": "/root/luna_resume_unicorn",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/resident_dimitrescu2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_tyrant1",
+      "family": "shisan_resident / Tyrant1",
+      "sprites": [
+        "shisan_resident_55"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_tyrant1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_hanging_corpse",
+      "family": "shisan_resident / Hang / Corpse1",
+      "sprites": [
+        "shisan_resident_14",
+        "shisan_resident_15"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_hanging_corpse",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "bar_yor_forger",
+      "family": "shisan_furniture_5 / Bar / Yor Forger",
+      "sprites": [
+        "shisan_furniture_5_48",
+        "shisan_furniture_5_49",
+        "shisan_furniture_5_50",
+        "shisan_furniture_5_51"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/bar_yor_forger",
+      "parent_findings": [
+        "Frozen draft requires final material repair: builder reports oblique rear/side texture distortion despite closer fixed source views; preserve all4 facing/content references and repair personally."
+      ],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "erikas_black_folding_chair",
+      "pack": "cjsErikasTiles3DModels",
+      "owner": "Erikas_Tiles",
+      "family": "furniture_seating_indoor_erika_03 / Black Folding / Chair",
+      "sprites": [
+        "furniture_seating_indoor_erika_03_20",
+        "furniture_seating_indoor_erika_03_21",
+        "furniture_seating_indoor_erika_03_22",
+        "furniture_seating_indoor_erika_03_23"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/erikas_black_folding_chair",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "erikas_grey_folding_chair",
+      "pack": "cjsErikasTiles3DModels",
+      "owner": "Erikas_Tiles",
+      "family": "furniture_seating_indoor_erika_03 / Grey Folding / Chair",
+      "sprites": [
+        "furniture_seating_indoor_erika_03_16",
+        "furniture_seating_indoor_erika_03_17",
+        "furniture_seating_indoor_erika_03_18",
+        "furniture_seating_indoor_erika_03_19"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/erikas_grey_folding_chair",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "erikas_dark_shelves",
+      "pack": "cjsErikasTiles3DModels",
+      "owner": "Erikas_Tiles",
+      "family": "furniture_shelving_erika_01 / Dark / Shelves",
+      "sprites": [
+        "furniture_shelving_erika_01_0",
+        "furniture_shelving_erika_01_1",
+        "furniture_shelving_erika_01_2",
+        "furniture_shelving_erika_01_3"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/erikas_dark_shelves",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "erikas_white_shelves",
+      "pack": "cjsErikasTiles3DModels",
+      "owner": "Erikas_Tiles",
+      "family": "furniture_shelving_erika_01 / White / Shelves",
+      "sprites": [
+        "furniture_shelving_erika_01_12",
+        "furniture_shelving_erika_01_13",
+        "furniture_shelving_erika_01_14",
+        "furniture_shelving_erika_01_15"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/erikas_white_shelves",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "erikas_oak_medium_shelves",
+      "pack": "cjsErikasTiles3DModels",
+      "owner": "Erikas_Tiles",
+      "family": "furniture_shelving_erika_01 / Oak / Medium Shelves",
+      "sprites": [
+        "furniture_shelving_erika_01_116",
+        "furniture_shelving_erika_01_117",
+        "furniture_shelving_erika_01_118",
+        "furniture_shelving_erika_01_119"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/erikas_oak_medium_shelves",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "erikas_trash",
+      "pack": "cjsErikasTiles3DModels",
+      "owner": "Erikas_Tiles",
+      "family": "trash_erika_01 / Trash",
+      "sprites": [
+        "trash_erika_01_0",
+        "trash_erika_01_1",
+        "trash_erika_01_10",
+        "trash_erika_01_11",
+        "trash_erika_01_12",
+        "trash_erika_01_13",
+        "trash_erika_01_14",
+        "trash_erika_01_15",
+        "trash_erika_01_16",
+        "trash_erika_01_17",
+        "trash_erika_01_18",
+        "trash_erika_01_19",
+        "trash_erika_01_2",
+        "trash_erika_01_20",
+        "trash_erika_01_21",
+        "trash_erika_01_22",
+        "trash_erika_01_23",
+        "trash_erika_01_24",
+        "trash_erika_01_25",
+        "trash_erika_01_26",
+        "trash_erika_01_27",
+        "trash_erika_01_28",
+        "trash_erika_01_29",
+        "trash_erika_01_3",
+        "trash_erika_01_30",
+        "trash_erika_01_31",
+        "trash_erika_01_32",
+        "trash_erika_01_33",
+        "trash_erika_01_34",
+        "trash_erika_01_35",
+        "trash_erika_01_36",
+        "trash_erika_01_37",
+        "trash_erika_01_38",
+        "trash_erika_01_39",
+        "trash_erika_01_4",
+        "trash_erika_01_40",
+        "trash_erika_01_41",
+        "trash_erika_01_42",
+        "trash_erika_01_43",
+        "trash_erika_01_44",
+        "trash_erika_01_45",
+        "trash_erika_01_46",
+        "trash_erika_01_47",
+        "trash_erika_01_48",
+        "trash_erika_01_49",
+        "trash_erika_01_5",
+        "trash_erika_01_50",
+        "trash_erika_01_51",
+        "trash_erika_01_52",
+        "trash_erika_01_53",
+        "trash_erika_01_54",
+        "trash_erika_01_55",
+        "trash_erika_01_6",
+        "trash_erika_01_7",
+        "trash_erika_01_8",
+        "trash_erika_01_9"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/erikas_trash",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "perts_barrels",
+      "pack": "cjsPertsPartyTiles3DModels",
+      "owner": "PertsPartyTiles",
+      "family": "pert_cyberdrive_systems_1 / Barrel",
+      "sprites": [
+        "pert_cyberdrive_systems_1_7",
+        "pert_cyberdrive_systems_1_15",
+        "pert_cyberdrive_systems_1_28",
+        "pert_cyberdrive_systems_1_29"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/perts_barrels",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "perts_stacked_desks",
+      "pack": "cjsPertsPartyTiles3DModels",
+      "owner": "PertsPartyTiles",
+      "family": "pert_re-phoenix_5 / Barricade / Stacked Desk",
+      "sprites": [
+        "pert_re-phoenix_5_30",
+        "pert_re-phoenix_5_31"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/perts_stacked_desks",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "perts_body_bags",
+      "pack": "cjsPertsPartyTiles3DModels",
+      "owner": "PertsPartyTiles",
+      "family": "pert_gross_stuff_01 / Body Bag / Garbage",
+      "sprites": [
+        "pert_gross_stuff_01_0",
+        "pert_gross_stuff_01_1",
+        "pert_gross_stuff_01_2",
+        "pert_gross_stuff_01_3"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/perts_body_bags",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "perts_containment_bags",
+      "pack": "cjsPertsPartyTiles3DModels",
+      "owner": "PertsPartyTiles",
+      "family": "pert_gross_stuff_01 / Containment Bag / Biohazard",
+      "sprites": [
+        "pert_gross_stuff_01_4",
+        "pert_gross_stuff_01_5",
+        "pert_gross_stuff_01_6",
+        "pert_gross_stuff_01_7"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/perts_containment_bags",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "perts_wrapped_sheet",
+      "pack": "cjsPertsPartyTiles3DModels",
+      "owner": "PertsPartyTiles",
+      "family": "pert_gross_stuff_01 / Wrapped Corpse / Sheet",
+      "sprites": [
+        "pert_gross_stuff_01_8",
+        "pert_gross_stuff_01_9",
+        "pert_gross_stuff_01_10",
+        "pert_gross_stuff_01_11"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/perts_wrapped_sheet",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -9462,8 +9785,9 @@
     },
     {
       "family": "god_xianbei",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/god-xianbei-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/god-xianbei-parent",
+      "approved_commit": "38fe6f7a20398f77f1532c363cccfdaa06614fb5"
     },
     {
       "family": "god_yiyan_dingzhen",
@@ -9519,14 +9843,84 @@
       "family": "solar_energy_sign1",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/solar-energy-sign1-parent"
+    },
+    {
+      "family": "resident_ashley1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-ashley1-parent"
+    },
+    {
+      "family": "resident_leon2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-leon2-parent"
+    },
+    {
+      "family": "resident_ada1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-ada1-parent"
+    },
+    {
+      "family": "resident_ada2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-ada2-parent"
+    },
+    {
+      "family": "resident_claire1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-claire1-parent"
+    },
+    {
+      "family": "resident_ashley2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-ashley2-parent"
+    },
+    {
+      "family": "resident_tifa1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-tifa1-parent"
+    },
+    {
+      "family": "resident_dimitrescu1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-dimitrescu1-parent"
+    },
+    {
+      "family": "resident_tyrant1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-tyrant1-parent"
+    },
+    {
+      "family": "erikas_dark_shelves",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/erikas-dark-shelves-parent"
+    },
+    {
+      "family": "erikas_white_shelves",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/erikas-white-shelves-parent"
+    },
+    {
+      "family": "erikas_black_folding_chair",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/erikas-black-folding-chair-parent"
+    },
+    {
+      "family": "bar_yor_forger",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/bar-yor-forger-parent"
+    },
+    {
+      "family": "perts_stacked_desks",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/perts-stacked-desks-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Rebuild office counter contents as real supported books and parcel committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "0366a37fe77c0aabd89d1423bcacc18d5c745971",
-    "last_approved_asset_commit": "0366a37fe77c0aabd89d1423bcacc18d5c745971",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-office-counter-contents-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-office-counter-contents-v1-build.log"
+    "status": "Close ornate portrait backs and add source-shaped gilt relief committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "38fe6f7a20398f77f1532c363cccfdaa06614fb5",
+    "last_approved_asset_commit": "38fe6f7a20398f77f1532c363cccfdaa06614fb5",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-closed-gilt-portrait-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-closed-gilt-portrait-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

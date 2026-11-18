@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **383/568 families and 1,130/1,621 variants reviewed.**
+2026-11-18. **384/568 families and 1,132/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-185 families and 491 variants are not yet completed. In-game checks remain pending.
+184 families and 489 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,736,692 triangles, maximum 4,992, 27 atlas pages, 281,313,280 RGBA
+budget: 1,739,428 triangles, maximum 4,992, 27 atlas pages, 281,313,280 RGBA
 bytes with four mip levels (268.28 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3949,3 +3949,24 @@ Rollback `.runtime/model-quality/raccoon-refined-office-counter-contents-before-
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-office-counter-contents integration: `0366a37fe77c0aabd89d1423bcacc18d5c745971`.
+
+
+# Parent approval: closed gilt portrait bodies and recessed print
+
+Parent replaced the draft's one-sided alpha sheet, approximate separate rails/bosses and cleats with a source-contoured finite gilt body, real beveled perimeter, continuous raised inner lip and opaque original portrait. Rear construction is a plain own-gilt-toned backing tapering to the actual wall plane; it does not mirror the portrait or leave an empty rear. Depth changes follow the physical wall normal. Split weakly simple source-contour touches before extrusion: coincident contour vertices had produced four-use edges despite loading successfully. Tiny antialias-scale contour artifacts are regularized; source does not establish rear carving or exact moulding depth. Source metadata lacks explicit wall-attachment semantics; this is a render-only wall-art interpretation, with no gameplay/property changes.
+
+Final separate-scrolls-v3 native loads2bindings/2744triangles. Each actual serialized facing has2 positive closed parts(body and genus1lip),1 real intersection and a finite wall-root backing; zero duplicate/degenerate/unpaired/multiple edges. Actual native loader confirms outward wall contacts: S214faces/1.302541410938area, E230faces/1.307385356093area at native+.5. Physical rays pass the inner window to retained print plane-.454,10mm below the highest lip. Original-photo footprint clipping measured.96085%S/10.40213%E with real normals and no emission; physical native diffuse lighting limits the brightest E backdrop highlights. Source/cache/cold/warm/reverse/localUV checks pass. Original and final actual front/rear/side plus both fixed-source views personally inspected: IoU.984678S/.968389E, bounds within1pixel. Hidden rear form and fine carved relief remain conservative inferences. No remaining static findings. Actual placement/pickup/lighting and frame times remain untested.
+
+Extended the rolling tracker to show each family's model pack and all pending parent findings. Freed builders now own separate Erika’s Tiles families while parent Raccoon City reviews continue; draft work is still uncredited.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,739,428
+triangles, max 4,992, 27 pages and 268.28 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-closed-gilt-portrait-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against 0366a37fe77c0aabd89d1423bcacc18d5c745971. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-closed-gilt-portrait-before-20261118-082400` contains 1,686 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-closed-gilt-portrait integration: `38fe6f7a20398f77f1532c363cccfdaa06614fb5`.

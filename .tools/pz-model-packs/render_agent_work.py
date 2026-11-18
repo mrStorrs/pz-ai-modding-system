@@ -28,21 +28,21 @@ lines = [
     "A draft is not a completed model. Only parent-approved commits enter [the completion ledger](MODEL_QUALITY_PROGRESS.md).",
     "Continuous workflow: after reviewing and finishing a handoff, immediately assign a different family to that released builder. Checkpoints do not stop the work.",
     "",
-    "## Rolling family assignments: Raccoon City",
+    "## Rolling family assignments",
     "",
-    "| Builder / refiner | Family | Variants | Status | Artifacts | Parent approval |",
-    "|---|---|---:|---|---|---|",
+    "| Builder / refiner | Pack | Family | Variants | Status | Artifacts | Parent approval |",
+    "|---|---|---|---:|---|---|---|",
 ]
 seen = set()
 for a in data["assignments"]:
     assert not seen.intersection(a["sprites"]), a["family"]
     seen.update(a["sprites"])
     lines.append(
-        f"| {a['agent']} | {a['family']} | {len(a['sprites'])} | {a['status']} | [{a['slug']}]({a['artifacts']}/REPORT.md) | {a['approved_commit'] or 'Pending'} |"
+        f"| {a['agent']} | {a.get('pack', 'cjsRaccoonCity3DModels')} | {a['family']} | {len(a['sprites'])} | {a['status']} | [{a['slug']}]({a['artifacts']}/REPORT.md) | {a['approved_commit'] or 'Pending'} |"
     )
 lines += ["", "## Pending parent findings", ""]
 for a in data["assignments"]:
-    if not a["status"].startswith(("Approved", "Excluded", "Parent finishing")):
+    if not a["status"].startswith(("Approved", "Excluded")):
         for finding in a.get("parent_findings", []):
             lines.append(f"- **{a['slug']}**: {finding}")
 lines += ["", "## Parent finishing queue", ""]
