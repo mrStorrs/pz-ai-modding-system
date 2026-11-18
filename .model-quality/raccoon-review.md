@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **326/568 families and 996/1,621 variants reviewed.**
+2026-11-17. **332/568 families and 1,010/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-242 families and 625 variants are not yet completed. In-game checks remain pending.
+236 families and 611 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,549,182 triangles, maximum 4,992, 23 atlas pages, 220,037,120 RGBA
-bytes with four mip levels (209.84 MiB).
+budget: 1,589,892 triangles, maximum 4,992, 25 atlas pages, 235,356,160 RGBA
+bytes with four mip levels (224.45 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3381,3 +3381,23 @@ Rollback `.runtime/model-quality/raccoon-refined-clocks-coat-tree-and-wall-art-b
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-clocks-coat-tree-and-wall-art integration: `778f4c61d67bee2467d3bdd11056b3ef29b8ce9a`.
+
+
+## Director's desk, display racks, flower cabinet and sculptures
+
+Six families /14 sprites received independent parent native/geometry/source/visual review after builder refinement. Display Rack1: turned two-shelf case rack with all eight cases, books, ribbed stack, two trophies and real hollow4mm hourglass glass; 118 closed positive components,195 actual support contacts,six grounded posts and all bays/grips/trophy loops/glass rays pass. Source fit .86043. Rack2 preserves crocodilian head with real open jaws/teeth and a physical mounted drip coffee maker with glass carafe, coffee/headspace and empty handle. Its measured source-column ownership X-Y=-.40625,302 opposing cut edges,134 positive components,209 actual supports,six feet and opening/containment probes pass; source whole .90651. All whole/section FRS, fixed and alpha-aware views checked against exact fresh native OBJ/MTL/PNG bytes.
+
+Parent restored eight source-visible finite gold strands on the two-antelope-head wood ornament, reduced radius after supersampled alpha-aware comparison; actual23 positive parts/74 contacts,1384 triangles, floor/horn/head openings pass. Thin source subpixel coverage is retained without invented arrowheads. Parent added conservative unobserved anterior contours to the classical bronze fragment while preserving observed back stance, source bounds,8 positive parts/eight true volumetric intended joins and2896 triangles; raw source fit .93851. Hidden anatomy/materials are inferred.
+
+Flower cabinet: parent rounded observed colored flower cores without extra triangles;2 facings4964 triangles each/264 actual supported positive parts,265 intended overlap witnesses,4 grounded feet,12 actual vase-mouth rays and two pull clearances pass. Source fit .94860/.95303. Desk:6 exact cells14822triangles,133/134 positive closed parts with208/215 actual support contacts and251/257 semantic witnesses, real clear kneehole/hollow banker shade,typewriter and supported raccoon contents; source .8918/.8856. Parent removed a pale source-photo bleed on the high rear crest, substituting clean own-desktop wood; all six serialized vertex/normal streams stayed identical, final native/UV/cache/source/finish checks passed. Source-specific accessory differences and exact original metadata preserved. Hidden reverse construction, blurred tiny details, alpha optics and finite source-edge limits documented. Static checks do not establish in-game placement, pickup, blending or measured performance.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,589,892
+triangles, max 4,992, 25 pages and 224.45 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-directors-desk-and-displays-geometry-delta.json` verifies all 1,603 outside-target
+vertex/normal streams and source metadata against 778f4c61d67bee2467d3bdd11056b3ef29b8ce9a. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-directors-desk-and-displays-before-20261117-190650` contains 1,678 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-directors-desk-and-displays integration: `56820f96850c72b7eab23bc4ec03b187c3001471`.

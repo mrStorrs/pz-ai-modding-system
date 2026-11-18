@@ -4307,10 +4307,12 @@
         "shisan_rpd4_5"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_office_desk",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent replaced source-photo cream bleed on rear crest with clean own-desktop wood; actual6 native14822tri/vertex+normal streams unchanged. All exact original sources/cache/localUV,133/134 positive closed parts,208/215 actual contacts,251/257 semantic joins,exclusive cuts/empty kneehole/hollow shade and own-source finish checks pass. Final whole FRS and all six fixed sections inspected; actual source fits .89176/.88559. Source variants preserved; hidden reverse inferred."
+      ],
+      "approved_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
     },
     {
       "slug": "police_reception_desk",
@@ -4379,10 +4381,12 @@
         "shisan_rpd4_31"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_lockers1",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent rounded red/purple/cream flower cores using same geometry budget; actual source fit .94860/.95303, unchanged bbox/floor. Fresh native2/9928;264 closed positive components/facing265 actual volumetric support joints,4 feet,12 actual mouth rays and both real pull gaps pass. All final actual FRS and fixed-source flowers/whole seen; hidden petals/finish inferred."
+      ],
+      "approved_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
     },
     {
       "slug": "directors_display_rack1",
@@ -4392,12 +4396,12 @@
         "shisan_rpd4_37"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Parent finishing / approved awaiting integration",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_display_rack1",
       "parent_findings": [
         "Independent fresh native2/6400, exact source/generator/OBJ/MTL/PNG identity,118 positive closed parts,195 actual contacts,6 grounded posts and all bay/pull/loop/hourglass rays pass. All whole/section actual front/rear/side, fixed overlay and alpha-aware glass inspected. Hidden rear conservative; in-game blend/performance pending."
       ],
-      "approved_commit": null
+      "approved_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
     },
     {
       "slug": "directors_display_rack2",
@@ -4407,10 +4411,12 @@
         "shisan_rpd4_39"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_display_rack2",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Independent fresh native2/6200 exact generator/OBJ/MTL/PNG;134 positive closed parts/209 actual supports/6 floor feet,302 opposing shared source-column cut edges, zero duplicate geometry. Mouth/U-jaw/carafe/case openings and coffee containment verified. All whole/sections/fixed/alpha FRS inspected. Hidden reverse inferred; source39 cut residual four pixels documented."
+      ],
+      "approved_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
     },
     {
       "slug": "directors_clothes_rack",
@@ -4471,10 +4477,12 @@
         "shisan_rpd4_40"
       ],
       "agent": "/root/frozen_display",
-      "status": "Parent finishing / faint gold strands missing",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_decorative_bucket",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent restored eight conservative finite 2mm gold strands from source-visible subpixel art, reduced radius after4x alpha-aware visual comparison. Fresh native1/1384;23 closed positive parts/74 actual contacts, all floor-connected; source/cache/localUV/exact OBJ/MTL/PNG and real horn/head openings pass. All actual FRS and supersampled fixed overlay inspected. Shaft identity and hidden roots inferred without invented arrowheads."
+      ],
+      "approved_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
     },
     {
       "slug": "directors_office_bookcase1",
@@ -4503,10 +4511,12 @@
         "shisan_rpd4_6"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_office_sculpture",
-      "parent_findings": [],
-      "approved_commit": null
+      "parent_findings": [
+        "Parent added conservative finite anterior chest/abdominal contours on unseen side without changing observed stance, floor, source bounds or triangle budget. Fresh native1/2896;8 positive parts/eight actual volumetric intended joints, floor/source/cache/localUV/byte gates pass. Original fixed-scale source IoU .9385/bounds identical. All actual FRS/fixed reviewed. Unseen anatomy/bronze distribution inferred from sole back view."
+      ],
+      "approved_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
     },
     {
       "slug": "directors_tiger",
@@ -4520,7 +4530,7 @@
         "shisan_rpd4_61"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_tiger",
       "parent_findings": [],
       "approved_commit": null
@@ -4563,9 +4573,11 @@
         "shisan_rpd4_81"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/reception_room_monitor",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent fresh native2/1632 exact source/generator/OBJ/MTL/PNG;14 positive parts/19 actual joints/facing, all ceiling connected. Independently compiled PackLoads probe verifies actual ceiling2.4494896/upwardcap/contact .00318037m2. Real9mm screen inset/hanger opening/rear casing, original green screen131/21pixels maxRGBerror1, source/cache/localUV pass. All actual FRS and raw fixedsource .898/.912 inspected; source yaw difference43.5degrees preserves labels, hidden rear inferred."
+      ],
       "approved_commit": null
     },
     {
@@ -4591,9 +4603,11 @@
         "shisan_rpd4_111"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/reception_room_carton1",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent independent fresh native2/152 and exact generator/OBJ/MTL/PNG identity. Both facings actual5 positive closed components/four hinge volumetric witnesses/floor .1113m2/empty mouth only floor0/.008/zero coplanar overlaps, source/cache/localUV pass. Every actual FRS and6x-AA fixed source comparison inspected; .9589/.9545IoU. E90 follows source. Hidden cardboard/plain back inferred."
+      ],
       "approved_commit": null
     },
     {
@@ -4603,9 +4617,11 @@
         "shisan_rpd4_112"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/reception_room_carton2",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent fresh native1/204/exact generator+OBJ/MTL/PNG identity. Actual two positive closed cartons,18 floor vertices/.1575m2 floor, broad upper/lower support714/1296 positive samples/.1217m2, crease/own-source/cardboard-print/cache/localUV pass. Actual all FRS and fixed source .9497 inspected. Unknown reverse printing omitted honestly; hidden finish inferred."
+      ],
       "approved_commit": null
     },
     {
@@ -4616,9 +4632,11 @@
         "shisan_rpd4_71"
       ],
       "agent": "/root/vending_machine",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/reception_room_speaker",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent exact fresh native2/2192 generator/OBJ/MTL/PNG, original source/cache/localUV/undo-E270 canonical equality. Actual7 positive parts/six intended volumetric contacts/facing, genuine through-baffle openings and recessed finite diaphragms/empty internal cavity/floor support pass. All both-facing source/before/actual FRS and fixed overlay seen. Source .9337/.9664; hidden rear electronics omitted."
+      ],
       "approved_commit": null
     },
     {
@@ -4676,7 +4694,7 @@
         "shisan_rpd5_41"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/reception_room_large_table1",
       "parent_findings": [],
       "approved_commit": null
@@ -4702,7 +4720,7 @@
         "shisan_rpd4_105"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/reception_room_table2",
       "parent_findings": [],
       "approved_commit": null
@@ -4714,7 +4732,7 @@
         "shisan_rpd4_106"
       ],
       "agent": "/root/frozen_display",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/reception_room_table3",
       "parent_findings": [],
       "approved_commit": null
@@ -4755,6 +4773,60 @@
       "agent": "/root/metal_ladder",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/police_folding_chair",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "directors_office_sofa1",
+      "family": "shisan_rpd4 / Office / sofa1",
+      "sprites": [
+        "shisan_rpd4_12",
+        "shisan_rpd4_13",
+        "shisan_rpd4_14",
+        "shisan_rpd4_15"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_office_sofa1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "directors_wall_cattle1",
+      "family": "shisan_rpd4 / Wall Decoration / Cattle1",
+      "sprites": [
+        "shisan_rpd4_48",
+        "shisan_rpd4_49"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_wall_cattle1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "directors_wall_cattle2",
+      "family": "shisan_rpd4 / Wall Decoration / Cattle2",
+      "sprites": [
+        "shisan_rpd4_52",
+        "shisan_rpd4_53"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_wall_cattle2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "directors_wall_sheep",
+      "family": "shisan_rpd4 / Wall Decoration / Sheep",
+      "sprites": [
+        "shisan_rpd4_54",
+        "shisan_rpd4_55"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_wall_sheep",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -5078,8 +5150,9 @@
     },
     {
       "family": "directors_display_rack1",
-      "status": "Parent finishing / approved awaiting integration",
-      "artifacts": ".runtime/model-quality/directors-display-rack1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/directors-display-rack1-parent",
+      "approved_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
     },
     {
       "family": "directors_antique_clock",
@@ -5094,23 +5167,27 @@
     },
     {
       "family": "directors_decorative_bucket",
-      "status": "Parent finishing / faint gold strands missing",
-      "artifacts": ".runtime/model-quality/directors-decorative-bucket-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/directors-decorative-bucket-parent",
+      "approved_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
     },
     {
       "family": "directors_lockers1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/directors-lockers1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/directors-lockers1-parent",
+      "approved_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
     },
     {
       "family": "directors_display_rack2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/directors-display-rack2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/directors-display-rack2-parent",
+      "approved_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
     },
     {
       "family": "directors_office_sculpture",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/directors-office-sculpture-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/directors-office-sculpture-parent",
+      "approved_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
     },
     {
       "family": "police_reception_desk",
@@ -5119,8 +5196,9 @@
     },
     {
       "family": "directors_office_desk",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/directors-office-desk-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/directors-office-desk-parent",
+      "approved_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
     },
     {
       "family": "directors_deer",
@@ -5139,17 +5217,17 @@
     },
     {
       "family": "reception_room_monitor",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/reception-room-monitor-parent"
     },
     {
       "family": "reception_room_carton1",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/reception-room-carton1-parent"
     },
     {
       "family": "reception_room_speaker",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/reception-room-speaker-parent"
     },
     {
@@ -5164,7 +5242,7 @@
     },
     {
       "family": "reception_room_carton2",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/reception-room-carton2-parent"
     },
     {
@@ -5176,14 +5254,34 @@
       "family": "reception_room_sundries",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/reception-room-sundries-parent"
+    },
+    {
+      "family": "reception_room_table3",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/reception-room-table3-parent"
+    },
+    {
+      "family": "directors_tiger",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/directors-tiger-parent"
+    },
+    {
+      "family": "reception_room_table2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/reception-room-table2-parent"
+    },
+    {
+      "family": "reception_room_large_table1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/reception-room-large-table1-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine reference clocks coat tree and wall art committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a",
-    "last_approved_asset_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-clocks-coat-tree-and-wall-art-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-clocks-coat-tree-and-wall-art-v1-build.log"
+    "status": "Refine directors desk trophy racks cabinet and sculptures committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "56820f96850c72b7eab23bc4ec03b187c3001471",
+    "last_approved_asset_commit": "56820f96850c72b7eab23bc4ec03b187c3001471",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-directors-desk-and-displays-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-directors-desk-and-displays-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

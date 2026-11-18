@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a",
+      "review_commit": "56820f96850c72b7eab23bc4ec03b187c3001471",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -15697,8 +15697,9 @@
           "sprites": [
             "shisan_rpd4_40"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-directors-desk-and-displays-pack-review-v1",
+          "review_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
         },
         "2e56aff937e9": {
           "label": "shisan_rpd4 / Director's / Deer",
@@ -15715,8 +15716,9 @@
             "shisan_rpd4_36",
             "shisan_rpd4_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-directors-desk-and-displays-pack-review-v1",
+          "review_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
         },
         "f8f8d4c10e24": {
           "label": "shisan_rpd4 / Director's / Display Rack2",
@@ -15724,8 +15726,9 @@
             "shisan_rpd4_38",
             "shisan_rpd4_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-directors-desk-and-displays-pack-review-v1",
+          "review_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
         },
         "65ddb3e3b917": {
           "label": "shisan_rpd4 / Director's / Lockers1",
@@ -15733,8 +15736,9 @@
             "shisan_rpd4_30",
             "shisan_rpd4_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-directors-desk-and-displays-pack-review-v1",
+          "review_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
         },
         "2d15c1fc8629": {
           "label": "shisan_rpd4 / Director's / Lockers2",
@@ -15770,8 +15774,9 @@
           "sprites": [
             "shisan_rpd4_6"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-directors-desk-and-displays-pack-review-v1",
+          "review_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
         },
         "6fbd2ea989c5": {
           "label": "shisan_rpd4 / Director's / Tiger",
@@ -15832,8 +15837,9 @@
             "shisan_rpd4_4",
             "shisan_rpd4_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-directors-desk-and-displays-pack-review-v1",
+          "review_commit": "56820f96850c72b7eab23bc4ec03b187c3001471"
         },
         "a99080a5abaa": {
           "label": "shisan_rpd4 / Eecorate / Plant13",

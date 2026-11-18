@@ -309,6 +309,20 @@ from raccoon_plant13 import make as raccoon_plant13_model
 from raccoon_fallen_leaves import make as raccoon_fallen_leaves_model
 from raccoon_hospital_sign1 import make as raccoon_hospital_sign1_model
 from raccoon_hospital_sign2 import make as raccoon_hospital_sign2_model
+from raccoon_directors_decorative_bucket import (
+    make as raccoon_directors_decorative_bucket_model,
+)
+from raccoon_directors_display_rack1 import (
+    make as raccoon_directors_display_rack1_model,
+)
+from raccoon_directors_display_rack2 import (
+    make as raccoon_directors_display_rack2_model,
+)
+from raccoon_directors_office_sculpture import (
+    make as raccoon_directors_office_sculpture_model,
+)
+from raccoon_directors_lockers1 import make as raccoon_directors_lockers1_model
+from raccoon_directors_office_desk import make as raccoon_directors_office_desk_model
 from raccoon_kunkun_sign04 import make as raccoon_kunkun_sign04_model
 from raccoon_seafood_sign1 import make as raccoon_seafood_sign1_model
 from raccoon_seafood_sign2 import make as raccoon_seafood_sign2_model
@@ -976,6 +990,12 @@ def build(owner, update=False, output=None):
             partial(raccoon_fallen_leaves_model, source_art=art),
             partial(raccoon_hospital_sign1_model, source_art=art),
             partial(raccoon_hospital_sign2_model, source_art=art),
+            partial(raccoon_directors_decorative_bucket_model, source_art=art),
+            partial(raccoon_directors_display_rack1_model, source_art=art),
+            partial(raccoon_directors_display_rack2_model, source_art=art),
+            partial(raccoon_directors_office_sculpture_model, source_art=art),
+            partial(raccoon_directors_lockers1_model, source_art=art),
+            partial(raccoon_directors_office_desk_model, source_art=art),
             partial(raccoon_kunkun_sign04_model, source_art=art),
             partial(raccoon_seafood_sign1_model, source_art=art),
             partial(raccoon_seafood_sign2_model, source_art=art),
