@@ -1,6 +1,7 @@
 """Joined, four-facing white painted bookcase for Erikas_Tiles."""
 
 import math
+import hashlib
 from collections import deque
 from statistics import median
 
@@ -45,8 +46,8 @@ def _inside(point, box):
     )
 
 
-def _union_mesh(matte_key):
-    boxes = _boxes()
+def _union_mesh(matte_key, boxes=None):
+    boxes = _boxes() if boxes is None else boxes
     xs = sorted({value for box in boxes for value in box[0:2]})
     ys = sorted({value for box in boxes for value in box[2:4]})
     zs = sorted({value for box in boxes for value in box[4:6]})
@@ -188,11 +189,13 @@ def sample(im, u, v):
     )
 
 
-def prepare(images, source_art, names, offsets, prefix, facings, fallback_override):
+def prepare(
+    images, source_art, names, offsets, prefix, facings, fallback_override, boxes=None
+):
     cache = prefix + "parent_geometry"
     if cache in images:
         return images[cache].info["data"]
-    base = _union_mesh("white")
+    base = _union_mesh("white", boxes)
     groups = {}
     face_groups = []
     for ps, key, uv in base.faces:
@@ -296,11 +299,22 @@ def make(owner, name, props, values, image, images, source_art=None):
 
 
 def build_bookcase(
-    name, images, source_art, names, offsets, prefix, facings, fallback_override=None
+    name,
+    images,
+    source_art,
+    names,
+    offsets,
+    prefix,
+    facings,
+    fallback_override=None,
+    boxes=None,
 ):
     expected = facings[name]
     base, groups, face_groups, gids, canvases, views, fallback = prepare(
-        images, source_art, names, offsets, prefix, facings, fallback_override
+        images, source_art, names, offsets, prefix, facings, fallback_override, boxes
+    )
+    paint_cache = images[prefix + "parent_geometry"].info.setdefault(
+        "plane_materials", {}
     )
     output = Mesh()
     degree = ROTATIONS[expected]
@@ -313,7 +327,8 @@ def build_bookcase(
         size = [max(2, math.ceil((b - a) * RES) + 1) for a, b in zip(lo, hi)]
         key = prefix + "parent_" + name + "_" + str(gids[group])
         mappings[group] = (key, dims, lo, hi)
-        if key in images:
+        if (name, group) in paint_cache:
+            mappings[group] = (paint_cache[name, group], dims, lo, hi)
             continue
         n = [0, 0, 0]
         n[axis] = sign
@@ -368,7 +383,16 @@ def build_bookcase(
                     tex.putpixel(q, rgb)
                     seen.add(q)
                     queue.append(q)
-        images[key] = tex
+        if all(lo == hi for lo, hi in tex.getextrema()):
+            tex = Image.new("RGBA", (1, 1), tex.getpixel((0, 0)))
+        digest = hashlib.sha256(
+            (str(tex.size) + tex.mode).encode() + tex.tobytes()
+        ).hexdigest()
+        key = prefix + "paint_" + digest
+        if key not in images:
+            images[key] = tex
+        paint_cache[name, group] = key
+        mappings[group] = (key, dims, lo, hi)
     for fi, (ps, k, st) in enumerate(base.faces):
         key, dims, lo, hi = mappings[face_groups[fi]]
         uv = [

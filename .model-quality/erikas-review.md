@@ -1,11 +1,11 @@
 # cjsErikasTiles3DModels source quality review
 
-2026-11-18. **2/6 families and 8/76 variants reviewed.**
+2026-11-18. **3/6 families and 12/76 variants reviewed.**
 
-4 families and 68 variants are not yet completed. In-game checks remain pending.
+3 families and 64 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 4,192 triangles, maximum 256, 1 atlas pages, 11,141,120 RGBA
-bytes with four mip levels (10.62 MiB).
+Current native budget: 4,224 triangles, maximum 256, 1 atlas pages, 5,570,560 RGBA
+bytes with four mip levels (5.31 MiB).
 These are static asset checks; in-game checks remain pending.
 All 310 offline regressions.
 
@@ -52,3 +52,29 @@ Rollback `.runtime/model-quality/erikas-refined-dark-three-bay-bookcase-before-2
 before integration. No live, source, map, load-list or save changes. Live commit `de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47` unchanged.
 
 Approved refined-dark-three-bay-bookcase integration: `d7f91d667eeeeb7123bbc45881d36cb14afe7e4e`.
+
+
+# Parent approval: two-bay medium oak bookcase and shared paint
+
+Independent original-grid inspection confirms TWO bays and ONE central shelf; the draft's three-bay/two-shelf construction was hidden by projected artwork and outer alpha scores. Parent rebuilt source-measured height1.480, top underside1.425, one shelf .700.. .755, grounded base top.105 and opening backingY-.29. Joined all boards into one closed finite carcass, retained source-facing origins and original properties/IDs/art, and recovered surface-owned opaque oak from all four original views. Opposite-side and rear grain/wear now come from those supplied references. Per-source visibility buffers restrict paint to its physical plane; hidden portions extend only that plane's observed finish. Hidden rear plenum/underside joinery remain inferred.
+
+Extended the existing explicit bookcase helper to accept this observed board layout. Shared byte-identical paint fields by deterministic content keys and collapsed uniform fields to identical one-pixel colors. Independently proved every face of all12 white/dark/oak variants retains exact vertices/normals/UV and identical material image size/RGBA bytes, except uniform images collapsed to the same constant color. White/dark generated images61->24 each and pixels284905->124148 each; oak53->22 images/213225->93924pixels. Cold/warm/reverse/source/localUV all12 pass. No per-frame work added. Actual full-pack allocated memory and before/after approved-surface views are checked separately.
+
+Final shared-paint-v2 isolated native4bindings/560triangles(140/facing). Each actual serialized facing is one positive closed consistently wound shell with finite ground root; zero duplicate/degenerate/unpaired/multiple edges. Actual native Cooker all4 confirms height1.480000019,12 outward floor triangles and.431256018561 contact area. Six normal rays/facing traverse the TWO real bays to backingY-.29;2 vertical rays/facing hit the actual shelf tops.755/.105. Nine independently marked sourceS interior/cap corners within1.6px. All original4facings/sourcegrid and actual front/rear/side/fixed-source pairs personally inspected. OutlineIoUs .985002/.984042/.986424/.985083, all bounds within1pixel. No remaining static findings. In-game placement/pickup/camera and measured frame times pending.
+
+
+Final full-pack allocation76bindings/4224triangles/max256 remains one atlas page, falling from11141120to5570560RGBAfour-mip bytes(10.625to5.3125MiB), a50%reduction while adding all4oak models. All72outside-target vertex/normal streams and original source metadata unchanged. All8previously approved white/dark actual before/after front/rear/side comparison rows personally inspected, alongside the final4oak rows.
+
+Actual approved serialized before/after appearance check renders all8white/dark models from front/rear/side: all24rendered images have0changedpixels and0RGBerror. The material sharing is a measured memory saving with identical actual exported appearance in those views.
+
+
+Full native loading passes 76 bindings, zero unresolved, 4,224
+triangles, max 256, 1 pages and 5.31 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`erikas-refined-two-bay-oak-bookcase-geometry-delta.json` verifies all 72 outside-target
+vertex/normal streams and source metadata against d7f91d667eeeeb7123bbc45881d36cb14afe7e4e. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/erikas-refined-two-bay-oak-bookcase-before-20261118-093255` contains 91 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47` unchanged.
+
+Approved refined-two-bay-oak-bookcase integration: `39d28c54b7dfaa6c521cebfe4c063bec49bb4879`.

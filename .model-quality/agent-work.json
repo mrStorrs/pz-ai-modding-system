@@ -8215,12 +8215,12 @@
         "furniture_shelving_erika_01_119"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/erikas_oak_medium_shelves",
       "parent_findings": [
         "Parent original-grid inspection confirms TWO source bays with ONE central shelf, not child three bays/two shelves. Parent rebuilding source-measured height1.480, actual midboard and opaque surface-owned finishes; high alpha IoU concealed the extra board."
       ],
-      "approved_commit": null,
+      "approved_commit": "39d28c54b7dfaa6c521cebfe4c063bec49bb4879",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -8550,9 +8550,11 @@
         "cathaya_furniture_01_45"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_gunstore_locker",
-      "parent_findings": [],
+      "parent_findings": [
+        "Frozen draft has four valence-four rail/frame edges per section and substantial source alignment/printed-side coverage errors; parent must resolve topology and physical source fit."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -8648,7 +8650,7 @@
         "cathaya_furniture_01_103"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_gun_shelves4",
       "parent_findings": [],
       "approved_commit": null,
@@ -8668,9 +8670,11 @@
         "cathaya_furniture_01_117"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_car_obstruction",
-      "parent_findings": [],
+      "parent_findings": [
+        "Frozen draft aggregate shared-seam directed-edge audit still reports52 cases; parent must rebuild actual seam topology and inspect physical six-hoop/base ownership."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -8688,7 +8692,7 @@
         "cathaya_furniture_01_19"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_hazardous_bin",
       "parent_findings": [],
       "approved_commit": null,
@@ -8708,7 +8712,7 @@
         "cathaya_furniture_01_27"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_kitchenwaste_bin",
       "parent_findings": [],
       "approved_commit": null,
@@ -8728,7 +8732,7 @@
         "cathaya_furniture_01_23"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_recyclable_bin",
       "parent_findings": [],
       "approved_commit": null,
@@ -8768,6 +8772,114 @@
       "agent": "/root/luna_resume_ladder",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_radioactive_barrel",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "cathaya_umbrella_bucket",
+      "pack": "cjsCathayaValley3DModels",
+      "owner": "Cathaya Valley 2.0 B42 version",
+      "family": "cathaya_furniture_01 / umbrella / bucket",
+      "sprites": [
+        "cathaya_furniture_01_6",
+        "cathaya_furniture_01_7"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/cathaya_umbrella_bucket",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "cathaya_military_crate1",
+      "pack": "cjsCathayaValley3DModels",
+      "owner": "Cathaya Valley 2.0 B42 version",
+      "family": "cathaya_furniture_01 / Military / crate1",
+      "sprites": [
+        "cathaya_furniture_01_124",
+        "cathaya_furniture_01_125"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/cathaya_military_crate1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "cathaya_military_goods",
+      "pack": "cjsCathayaValley3DModels",
+      "owner": "Cathaya Valley 2.0 B42 version",
+      "family": "cathaya_furniture_01 / Military / goods",
+      "sprites": [
+        "cathaya_furniture_01_40",
+        "cathaya_furniture_01_41"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/cathaya_military_goods",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "cathaya_well1",
+      "pack": "cjsCathayaValley3DModels",
+      "owner": "Cathaya Valley 2.0 B42 version",
+      "family": "cathaya_furniture_01 / Well / 1",
+      "sprites": [
+        "cathaya_furniture_01_56",
+        "cathaya_furniture_01_57"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/cathaya_well1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "cathaya_strange_fridge",
+      "pack": "cjsCathayaValley3DModels",
+      "owner": "Cathaya Valley 2.0 B42 version",
+      "family": "cathaya_furniture_01 / Strange / Fridge",
+      "sprites": [
+        "cathaya_furniture_01_58",
+        "cathaya_furniture_01_59"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/cathaya_strange_fridge",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "cathaya_warning_block1",
+      "pack": "cjsCathayaValley3DModels",
+      "owner": "Cathaya Valley 2.0 B42 version",
+      "family": "cathaya_furniture_01 / Warning / Block1",
+      "sprites": [
+        "cathaya_furniture_01_48",
+        "cathaya_furniture_01_49"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/cathaya_warning_block1",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -10330,8 +10442,9 @@
     },
     {
       "family": "erikas_oak_medium_shelves",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/erikas-oak-medium-shelves-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/erikas-oak-medium-shelves-parent",
+      "approved_commit": "39d28c54b7dfaa6c521cebfe4c063bec49bb4879"
     },
     {
       "family": "perts_barrels",
@@ -10402,14 +10515,44 @@
       "family": "cathaya_gun_shelves2",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/cathaya-gun-shelves2-parent"
+    },
+    {
+      "family": "cathaya_gun_shelves4",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/cathaya-gun-shelves4-parent"
+    },
+    {
+      "family": "cathaya_gunstore_locker",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/cathaya-gunstore-locker-parent"
+    },
+    {
+      "family": "cathaya_recyclable_bin",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/cathaya-recyclable-bin-parent"
+    },
+    {
+      "family": "cathaya_kitchenwaste_bin",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/cathaya-kitchenwaste-bin-parent"
+    },
+    {
+      "family": "cathaya_hazardous_bin",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/cathaya-hazardous-bin-parent"
+    },
+    {
+      "family": "cathaya_car_obstruction",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/cathaya-car-obstruction-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Recover dark bookcase planes and complete observed wood grain committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "d7f91d667eeeeb7123bbc45881d36cb14afe7e4e",
-    "last_approved_asset_commit": "d7f91d667eeeeb7123bbc45881d36cb14afe7e4e",
-    "visual_evidence": ".runtime/model-quality/erikas-refined-dark-three-bay-bookcase-pack-review-v1",
-    "native_log": ".runtime/model-quality/erikas-refined-dark-three-bay-bookcase-v1-build.log",
+    "status": "Recover two real oak shelf bays and share identical paint fields committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "39d28c54b7dfaa6c521cebfe4c063bec49bb4879",
+    "last_approved_asset_commit": "39d28c54b7dfaa6c521cebfe4c063bec49bb4879",
+    "visual_evidence": ".runtime/model-quality/erikas-refined-two-bay-oak-bookcase-pack-review-v1",
+    "native_log": ".runtime/model-quality/erikas-refined-two-bay-oak-bookcase-v1-build.log",
     "pack": "cjsErikasTiles3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

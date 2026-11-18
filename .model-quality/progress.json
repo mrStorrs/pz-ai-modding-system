@@ -2585,7 +2585,7 @@
     },
     "cjsErikasTiles3DModels": {
       "source": "cjsErikasTiles3DModels",
-      "review_commit": "d7f91d667eeeeb7123bbc45881d36cb14afe7e4e",
+      "review_commit": "39d28c54b7dfaa6c521cebfe4c063bec49bb4879",
       "installed_commit": "de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47",
       "runtime": "pending",
       "families": {
@@ -2631,8 +2631,9 @@
             "furniture_shelving_erika_01_118",
             "furniture_shelving_erika_01_119"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/erikas-refined-two-bay-oak-bookcase-pack-review-v1",
+          "review_commit": "39d28c54b7dfaa6c521cebfe4c063bec49bb4879"
         },
         "437181992c19": {
           "label": "furniture_shelving_erika_01 / White / Shelves",
