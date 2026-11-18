@@ -309,6 +309,16 @@ from raccoon_plant13 import make as raccoon_plant13_model
 from raccoon_fallen_leaves import make as raccoon_fallen_leaves_model
 from raccoon_hospital_sign1 import make as raccoon_hospital_sign1_model
 from raccoon_hospital_sign2 import make as raccoon_hospital_sign2_model
+from raccoon_kunkun_poster1_1 import make as raccoon_kunkun_poster1_1_model
+from raccoon_kunkun_poster1_2 import make as raccoon_kunkun_poster1_2_model
+from raccoon_kunkun_poster2_1 import make as raccoon_kunkun_poster2_1_model
+from raccoon_kunkun_poster2_2 import make as raccoon_kunkun_poster2_2_model
+from raccoon_kunkun_poster3_1 import make as raccoon_kunkun_poster3_1_model
+from raccoon_kunkun_poster3_2 import make as raccoon_kunkun_poster3_2_model
+from raccoon_ming_chu_billboard import make as raccoon_ming_chu_billboard_model
+from raccoon_directors_office_cabinet import (
+    make as raccoon_directors_office_cabinet_model,
+)
 from raccoon_plant4 import make as raccoon_plant4_model
 from raccoon_plant6 import make as raccoon_plant6_model
 from raccoon_vending_machine3 import make as raccoon_vending_machine3_model
@@ -958,6 +968,14 @@ def build(owner, update=False, output=None):
             partial(raccoon_fallen_leaves_model, source_art=art),
             partial(raccoon_hospital_sign1_model, source_art=art),
             partial(raccoon_hospital_sign2_model, source_art=art),
+            partial(raccoon_kunkun_poster1_1_model, source_art=art),
+            partial(raccoon_kunkun_poster1_2_model, source_art=art),
+            partial(raccoon_kunkun_poster2_1_model, source_art=art),
+            partial(raccoon_kunkun_poster2_2_model, source_art=art),
+            partial(raccoon_kunkun_poster3_1_model, source_art=art),
+            partial(raccoon_kunkun_poster3_2_model, source_art=art),
+            partial(raccoon_ming_chu_billboard_model, source_art=art),
+            partial(raccoon_directors_office_cabinet_model, source_art=art),
             partial(raccoon_plant4_model, source_art=art),
             partial(raccoon_plant6_model, source_art=art),
             partial(raccoon_vending_machine3_model, source_art=art),

@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "58dd5a75415fb4fe9e4aa95ece66ca946ef80509",
+      "review_commit": "f1746a7f06bc7041e44bb65f8f6d0d63f6d3ec7b",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -14096,8 +14096,20 @@
             "shisan_metalfence_26",
             "shisan_metalfence_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kunkun-poster1-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster1-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-2-parent/first-v1",
+            ".runtime/model-quality/ming-chu-billboard-parent/first-v1",
+            ".runtime/model-quality/directors-office-cabinet-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-geometry-delta.json"
+          ],
+          "review_commit": "f1746a7f06bc7041e44bb65f8f6d0d63f6d3ec7b"
         },
         "067757911288": {
           "label": "shisan_metalfence / Wire Mesh / Restricted Corner",
@@ -14975,8 +14987,20 @@
             "shisan_poster_16",
             "shisan_poster_17"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kunkun-poster1-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster1-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-2-parent/first-v1",
+            ".runtime/model-quality/ming-chu-billboard-parent/first-v1",
+            ".runtime/model-quality/directors-office-cabinet-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-geometry-delta.json"
+          ],
+          "review_commit": "f1746a7f06bc7041e44bb65f8f6d0d63f6d3ec7b"
         },
         "d6b96d223d43": {
           "label": "shisan_poster / KunKun / Poster1-2",
@@ -14985,8 +15009,20 @@
             "shisan_poster_19",
             "shisan_poster_20"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kunkun-poster1-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster1-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-2-parent/first-v1",
+            ".runtime/model-quality/ming-chu-billboard-parent/first-v1",
+            ".runtime/model-quality/directors-office-cabinet-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-geometry-delta.json"
+          ],
+          "review_commit": "f1746a7f06bc7041e44bb65f8f6d0d63f6d3ec7b"
         },
         "19ea6ae798c8": {
           "label": "shisan_poster / KunKun / Poster2-1",
@@ -14994,8 +15030,20 @@
             "shisan_poster_8",
             "shisan_poster_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kunkun-poster1-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster1-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-2-parent/first-v1",
+            ".runtime/model-quality/ming-chu-billboard-parent/first-v1",
+            ".runtime/model-quality/directors-office-cabinet-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-geometry-delta.json"
+          ],
+          "review_commit": "f1746a7f06bc7041e44bb65f8f6d0d63f6d3ec7b"
         },
         "2f101e60dd6e": {
           "label": "shisan_poster / KunKun / Poster2-2",
@@ -15004,8 +15052,20 @@
             "shisan_poster_11",
             "shisan_poster_12"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kunkun-poster1-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster1-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-2-parent/first-v1",
+            ".runtime/model-quality/ming-chu-billboard-parent/first-v1",
+            ".runtime/model-quality/directors-office-cabinet-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-geometry-delta.json"
+          ],
+          "review_commit": "f1746a7f06bc7041e44bb65f8f6d0d63f6d3ec7b"
         },
         "8088d9868783": {
           "label": "shisan_poster / KunKun / Poster3-1",
@@ -15013,8 +15073,20 @@
             "shisan_poster_0",
             "shisan_poster_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kunkun-poster1-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster1-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-2-parent/first-v1",
+            ".runtime/model-quality/ming-chu-billboard-parent/first-v1",
+            ".runtime/model-quality/directors-office-cabinet-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-geometry-delta.json"
+          ],
+          "review_commit": "f1746a7f06bc7041e44bb65f8f6d0d63f6d3ec7b"
         },
         "7378662189cf": {
           "label": "shisan_poster / KunKun / Poster3-2",
@@ -15023,8 +15095,20 @@
             "shisan_poster_3",
             "shisan_poster_4"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kunkun-poster1-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster1-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-2-parent/first-v1",
+            ".runtime/model-quality/ming-chu-billboard-parent/first-v1",
+            ".runtime/model-quality/directors-office-cabinet-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-geometry-delta.json"
+          ],
+          "review_commit": "f1746a7f06bc7041e44bb65f8f6d0d63f6d3ec7b"
         },
         "4e8b20a10945": {
           "label": "shisan_poster / KunKun / sign01",
@@ -15661,8 +15745,20 @@
           "sprites": [
             "shisan_rpd4_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kunkun-poster1-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster1-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster2-2-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-1-parent/first-v1",
+            ".runtime/model-quality/kunkun-poster3-2-parent/first-v1",
+            ".runtime/model-quality/ming-chu-billboard-parent/first-v1",
+            ".runtime/model-quality/directors-office-cabinet-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-geometry-delta.json"
+          ],
+          "review_commit": "f1746a7f06bc7041e44bb65f8f6d0d63f6d3ec7b"
         },
         "25298f71f18c": {
           "label": "shisan_rpd4 / Director's / Office Sculpture",

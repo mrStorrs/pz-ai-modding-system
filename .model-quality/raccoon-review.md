@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **312/568 families and 962/1,621 variants reviewed.**
+2026-11-17. **320/568 families and 982/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-256 families and 659 variants are not yet completed. In-game checks remain pending.
+248 families and 639 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,530,222 triangles, maximum 4,992, 23 atlas pages, 220,037,120 RGBA
+budget: 1,535,162 triangles, maximum 4,992, 23 atlas pages, 220,037,120 RGBA
 bytes with four mip levels (209.84 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3349,3 +3349,17 @@ Rollback `.runtime/model-quality/raccoon-refined-leaf-scatters-cane-plants-and-c
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-leaf-scatters-cane-plants-and-clinic-signs integration: `58dd5a75415fb4fe9e4aa95ece66ca946ef80509`.
+
+
+Eight families/twenty original sprites independently parent-reviewed. Exact current frozen generators/native-tested OBJ/MTL/PNG identity confirmed in parent fresh exports; parent inspected all original/installed-before/actualfront/rear/side whole assemblies and every section and fixed-source overlay. Reran actualserialized source/cache/localUV/properties, closure/outwardpositivevolumes/duplicates/seams/wallorfloorsupport/opening checks personally. SixKunKunPoster families retain original complete printedgraphics and plainhiddenreverse onfinite thinpanels/paper; no modeledhuman/text or inventedframe/backingbox. Poster1-1 sprites16/17 native20tri;Poster1-2 sprites18..20 native28tri: actualbackY-.5/front-.4921875,floor0/topbelowstorey,exclusivecells,onepositiveclosedwhole each,rawsourcefixedIoU1.0 eachwhole/section;physicallightgamut limits visiblebrightwhiteprint. Poster2-1 sprites8/9 native20,Poster2-2 sprites10..12 native28,Poster3-1 sprites0/1 native28,Poster3-2 sprites2..4 native28: actualsupported1mmpaper rearY-.5/front-.499,floor0/storeyheight2.4494896,exact2/3metrecellwidths,onepositiveclosedwhole each,novisibleinternalcaps/duplicates/Tjunctions,exclusivegridcuts/continuousUVandnormals,actualwallareas4.8989792or7.3484688/floorstripspositive. Sourcefullstoreyquad reflects q=-.4375 UVreference, independentlytracedinstalledMeshBuilder pXYZ actualwall-.5. Preserveoriginalgraphic/scale/physicalwallheight, document measuredraw (+3.936,-1.968)pixel displacementratherthaninventing6.25cmbackingortradingdepth/Z. Registered print diagnosticsseparatelylabeled; notclaimedrawIoU1. Poster2-1 rawwholeIoU.9001/registered.9880;Poster2-2 rawwhole.9209/registered.994819;Poster3-1 registered.992208/MAE.661(original Korean lime/pinktext,notperson);Poster3-2 raw.913724/registered.988480. SourcealphaAA/diffusehighlightgamut constraints explicitlyretained, noemission/false normals. MingChuBillboard native4/280tri: two whole facings each8positiveclosedparts with9actualsupportintersections, twoactualfloorrails/openunderboard+braces/supportedsolidprintedpanel+finiteannularmiterframe/uprights;sourcechef/car/textremainprintedart. OriginalEroles26chefgrid0,1/27vehiclegrid0,0retained. All4section+wholeactualFRS/fixedreviewed,exclusivegridcuts/12pairedUVcontinuousedges/conservedarea7.414e-8/nocaps/sourcecacheopaquechecks;sourcegroundstripeispaintedshadow,notinventedcrossbar. Hiddenreversewood inferred;sourcephotographicAA/lightinglimits honest. DirectorsOfficeCabinet exactrpd4_7 native1/4756: completevignettepaneledcabinet+beveltop/raisedlegs,turnedfloorlampwithrealopenshade/supports/bulb,realopenvase/24finitecurvedleaves/16cuppedmixedblooms/rootedstemsandfinitefloor-sidered-goldcase(originalmarking,identityambiguous). Parentactual113positiveclosedparts/878strictactualoverlapcontacts/threegroundedsupportgroups(106cabinet-vase-bouquet/6lamp/1redcase),sixpositiveZ0feet,actualshadecenteropen/radialwall/vaseinnerfloor/undercabairprobes/sourcecacheUVarea-volume/no dup allpass. FixedsourceIoU.88922 refinedfrom.8595,actualFRS/fixedpersonallyinspected. Woodbarrier3stillneedsparentfinishandCammyanatomyremainsunapproved;neithercredited. Buildersimmediatelyreassigned tootherfamilies;no finalfixesreturned. No live/save/config/source/map/loadlist changes or runtimecode/FPSclaim.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,535,162
+triangles, max 4,992, 23 pages and 209.84 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-wall-posters-billboard-and-cabinet-geometry-delta.json` verifies all 1,597 outside-target
+vertex/normal streams and source metadata against 58dd5a75415fb4fe9e4aa95ece66ca946ef80509. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-before-20261117-173355/` contains 1,678 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-wall-posters-billboard-and-cabinet integration: `f1746a7f06bc7041e44bb65f8f6d0d63f6d3ec7b`.
