@@ -6306,10 +6306,10 @@
         "shisan_rpd7_33"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/art_room_crate3",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "8d487787e54258fd1266e1447a0864bdbb56b68d",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -6552,9 +6552,11 @@
         "shisan_rpd7_115"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/garage_voltage_converter",
-      "parent_findings": [],
+      "parent_findings": [
+        "Frozen initial candidate v20 still has N/E shell silhouette overrun and aggregate closure/contact unproved. Parent must personally resolve before approval; plane-only source overlays/native loads are insufficient."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -6631,7 +6633,7 @@
         "shisan_rpd7_119"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/police_roadblocks",
       "parent_findings": [],
       "approved_commit": null,
@@ -6710,7 +6712,7 @@
         "shisan_rpd7_87"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/trash_bag2",
       "parent_findings": [],
       "approved_commit": null,
@@ -6742,6 +6744,52 @@
       "agent": "/root/luna_resume_sundries1",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_cabinet1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "back_room_cabinet2",
+      "family": "shisan_rpd7 / back room / Cabinet2",
+      "sprites": [
+        "shisan_rpd7_77",
+        "shisan_rpd7_78"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/back_room_cabinet2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "back_room_platform",
+      "family": "shisan_rpd7 / back room / Platform",
+      "sprites": [
+        "shisan_rpd7_74"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/back_room_platform",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "back_room_flowerpot1",
+      "family": "shisan_rpd7 / back room / flowerpot1",
+      "sprites": [
+        "shisan_rpd7_70"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/back_room_flowerpot1",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -7698,8 +7746,9 @@
     },
     {
       "family": "art_room_crate3",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/art-room-crate3-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/art-room-crate3-parent",
+      "approved_commit": "8d487787e54258fd1266e1447a0864bdbb56b68d"
     },
     {
       "family": "police_station_vending2",
@@ -7798,14 +7847,29 @@
       "family": "garage_oil_tank",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/garage-oil-tank-parent"
+    },
+    {
+      "family": "garage_voltage_converter",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/garage-voltage-converter-parent"
+    },
+    {
+      "family": "police_roadblocks",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/police-roadblocks-parent"
+    },
+    {
+      "family": "trash_bag2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/trash-bag2-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Recover measured timber crates with source board finishes committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "f247fa096faa51a3139fea83dade97409b6a8ce8",
-    "last_approved_asset_commit": "f247fa096faa51a3139fea83dade97409b6a8ce8",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-art-room-timber-crate-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-art-room-timber-crate-v1-build.log"
+    "status": "Rebuild two measured narrow art shipping cases committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "8d487787e54258fd1266e1447a0864bdbb56b68d",
+    "last_approved_asset_commit": "8d487787e54258fd1266e1447a0864bdbb56b68d",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-art-room-narrow-cases-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-art-room-narrow-cases-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

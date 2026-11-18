@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "f247fa096faa51a3139fea83dade97409b6a8ce8",
+      "review_commit": "8d487787e54258fd1266e1447a0864bdbb56b68d",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -16942,8 +16942,9 @@
           "sprites": [
             "shisan_rpd7_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-art-room-narrow-cases-pack-review-v1",
+          "review_commit": "8d487787e54258fd1266e1447a0864bdbb56b68d"
         },
         "2c3198b2d6a5": {
           "label": "shisan_rpd7 / Art Room / Crate4",

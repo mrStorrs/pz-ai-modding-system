@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **373/568 families and 1,113/1,621 variants reviewed.**
+2026-11-18. **374/568 families and 1,114/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-195 families and 508 variants are not yet completed. In-game checks remain pending.
+194 families and 507 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,726,714 triangles, maximum 4,992, 27 atlas pages, 273,653,760 RGBA
+budget: 1,726,850 triangles, maximum 4,992, 27 atlas pages, 273,653,760 RGBA
 bytes with four mip levels (260.98 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3772,3 +3772,22 @@ Rollback `.runtime/model-quality/raccoon-refined-art-room-timber-crate-before-20
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-art-room-timber-crate integration: `f247fa096faa51a3139fea83dade97409b6a8ce8`.
+
+
+# Parent approval: two narrow art shipping cases
+
+Parent replaced the single deep box and floating rails/nails with two independently grounded narrow art cases measured from original front floor/cap corners. Their long edges use the observed physical yaw, finite depth and independent anchors. Each has a closed core, continuous annular front rail with correct outward winding, recessed original panel, joined lid cleats and finite observed clips. The rear case is a distinct real object. The original UP stencil stays on the front case; its actual projected footprint is excluded from rear-case texture recovery. Rear finish is conservative own-source unlabelled timber, with stencil/corrosion pixels excluded and physical grain scale retained. Actual source-plane normals determine bounded paint exposure; no emission or view-ray shearing.
+
+Final wood-only-v7 loads1binding/208triangles. Exact serialized vertices/normals equal independently probed twin-fittings-v5 and native-floor-probed clean-rear-v6. Actual14 positive closed consistently wound parts,18 physical contacts,four finite grounded parts across both cases,zero duplicate/degenerate/unpaired/multiple edges. Native Cooker confirms0..0.955801010 height,8 downward floor triangles and .536238619094 finite contact area. Source/cache/cold/warm/reverse/localUV checks pass; source hashes unchanged. Original art, final actual FRS and fixed-source comparison personally inspected. IoU.9496, overall bounds within1pixel. Original IDs/properties/art unchanged. No remaining static findings; in-game placement/pickup/lighting and measured frame times remain untested.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,726,850
+triangles, max 4,992, 27 pages and 260.98 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-art-room-narrow-cases-geometry-delta.json` verifies all 1,616 outside-target
+vertex/normal streams and source metadata against f247fa096faa51a3139fea83dade97409b6a8ce8. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-art-room-narrow-cases-before-20261118-044410` contains 1,686 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-art-room-narrow-cases integration: `8d487787e54258fd1266e1447a0864bdbb56b68d`.
