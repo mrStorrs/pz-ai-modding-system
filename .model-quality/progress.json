@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "1a30353c926da5ec7cd12d8aba114ee771f93a03",
+      "review_commit": "f247fa096faa51a3139fea83dade97409b6a8ce8",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -16924,16 +16924,18 @@
             "shisan_rpd7_30",
             "shisan_rpd7_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-art-room-timber-crate-pack-review-v1",
+          "review_commit": "f247fa096faa51a3139fea83dade97409b6a8ce8"
         },
         "cbb4eeaf005b": {
           "label": "shisan_rpd7 / Art Room / Crate2",
           "sprites": [
             "shisan_rpd7_32"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-art-room-timber-crate-pack-review-v1",
+          "review_commit": "f247fa096faa51a3139fea83dade97409b6a8ce8"
         },
         "9ce849311c7e": {
           "label": "shisan_rpd7 / Art Room / Crate3",

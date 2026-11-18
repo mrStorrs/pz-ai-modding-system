@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **371/568 families and 1,108/1,621 variants reviewed.**
+2026-11-18. **373/568 families and 1,113/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-197 families and 513 variants are not yet completed. In-game checks remain pending.
+195 families and 508 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,725,774 triangles, maximum 4,992, 26 atlas pages, 268,083,200 RGBA
-bytes with four mip levels (255.66 MiB).
+budget: 1,726,714 triangles, maximum 4,992, 27 atlas pages, 273,653,760 RGBA
+bytes with four mip levels (260.98 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3746,3 +3746,29 @@ Rollback `.runtime/model-quality/raccoon-refined-art-room-portraits-before-20261
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-art-room-portraits integration: `1a30353c926da5ec7cd12d8aba114ee771f93a03`.
+
+
+# Parent approval: Art Room timber crate
+
+Parent recovered the true floor/cap corners, long/end aspect ratio, four original facing anchors and floor height. Replaced guessed dark swatches, repeated generic boards and disconnected/floating details with a finite core, fitted lid, grounded corner reinforcement, physically joined side/end runners and narrow raised lid braces. Original visible grain, labels, nails and iron stains remain on their own physical surfaces. Hidden opposing faces are recovered from the other actual source orientations; only the unseen underside and antialiased out-of-art margins use inferred timber paint. Real normals and bounded exposure recover source paint from the original observed face lighting; hidden export faces then receive their own physical lighting, with no emission. Exact serialized vertices/normals match independently probed measured-v3. Geometry remains 204 triangles per facing; texture work is offline only.
+
+Final observed-light-v4 native loader passes4bindings/816triangles. All4 actual serialized models have17 closed positive consistently wound solids,42 true contacts and one grounded root, no duplicates/degenerate/unpaired/multiple edges. Installed Cooker floor probe confirms0..0.573210001 height,2 downward floor triangles and .471699966955 finite contact area each. Source/cache cold/warm/reversed and localUV checks pass. All four source facings, actual exported front/rear/side and fixed-source original-camera comparisons personally inspected. Source silhouette IoU is approximately.96, with original floor/cap/panel corners retained to1–2pixels. Original source art/IDs/properties unchanged. No remaining static findings; in-game placement/pickup/lighting and measured frame times remain untested.
+
+
+# Parent approval: vertical-board banded crate
+
+Parent replaced generic flat median-colored planks, disconnected bands and invented latch/rivets with the actual source structure: a .5x.5x.7 vertical-board case, worn opaque lid and two slender continuous reinforcing loops. Individual shallow boards penetrate the closed core; both closed annular loops overlap the supported boards. Original source wood grain and gray bands map onto their actual physical surfaces with the pixel-center convention and observed-surface normal exposure. The sole source view leaves the opposite grain inferred from its own unlabelled wood, with real export lighting; no unseen label or latch is invented.
+
+Final measured-v2 native loads1binding/424triangles. Actual serialized proof:32 positive closed consistently wound solids,119 physical contacts,one finite grounded root,zero duplicate/degenerate/unpaired/multiple edges. Installed Cooker confirms0..0.699999988 height,2 downward floor triangles and .238144005352 floor contact area. Source/cache/cold/warm/reverse/localUV checks pass. Original source, actual FRS and fixed-camera source comparisons personally inspected. Source IoU.96038, overall bounds within1pixel. Source art/IDs/properties unchanged. No remaining static findings; in-game placement/pickup/lighting and measured frame times remain untested.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,726,714
+triangles, max 4,992, 27 pages and 260.98 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-art-room-timber-crate-geometry-delta.json` verifies all 1,612 outside-target
+vertex/normal streams and source metadata against 1a30353c926da5ec7cd12d8aba114ee771f93a03. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-art-room-timber-crate-before-20261118-043308` contains 1,684 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-art-room-timber-crate integration: `f247fa096faa51a3139fea83dade97409b6a8ce8`.
