@@ -6881,10 +6881,10 @@
         "shisan_resident_25"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/resident_clinic_sign",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "975d2d214d63ae4cfc28fd105420643d5931e4be",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -8151,7 +8151,9 @@
       "agent": "/root/luna_resume_friend_table2",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/erikas_grey_folding_chair",
-      "parent_findings": [],
+      "parent_findings": [
+        "Frozen chair fixed-camera IoU .3155-.3593; apparent scale/pose mismatch remains despite topology/native pass. Parent must independently inspect full source canvas and actual facing dimensions."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -8209,7 +8211,7 @@
         "furniture_shelving_erika_01_119"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/erikas_oak_medium_shelves",
       "parent_findings": [],
       "approved_commit": null,
@@ -8283,7 +8285,9 @@
       "agent": "/root/luna_resume_office_desk",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/erikas_trash",
-      "parent_findings": [],
+      "parent_findings": [
+        "56 frozen floor-graphic exports load but are generic slabs; parent must inspect actual FloorRug art and distinguish legitimate thin graphics from physical rubbish/carton parts."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -8301,7 +8305,7 @@
         "pert_cyberdrive_systems_1_29"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/perts_barrels",
       "parent_findings": [],
       "approved_commit": null,
@@ -8321,7 +8325,9 @@
       "agent": "/root/luna_resume_ladder",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/perts_stacked_desks",
-      "parent_findings": [],
+      "parent_findings": [
+        "Frozen draft has major shape/material mismatch; source-camera, directed closure and physical contact proofs incomplete. Parent must rebuild; native load alone is not approval."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -8381,7 +8387,9 @@
       "agent": "/root/luna_resume_ladder",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/perts_wrapped_sheet",
-      "parent_findings": [],
+      "parent_findings": [
+        "Frozen draft fails native winding audit; source-scale comparisons/support/whole seam proofs incomplete. Parent must rebuild before promotion."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -8448,8 +8456,66 @@
         "cathaya_furniture_01_47"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_caution_sign",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "cathaya_groceries_box1",
+      "pack": "cjsCathayaValley3DModels",
+      "owner": "Cathaya Valley 2.0 B42 version",
+      "family": "cathaya_furniture_01 / Groceries / box1",
+      "sprites": [
+        "cathaya_furniture_01_60",
+        "cathaya_furniture_01_61"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/cathaya_groceries_box1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "cathaya_goods_shelves1",
+      "pack": "cjsCathayaValley3DModels",
+      "owner": "Cathaya Valley 2.0 B42 version",
+      "family": "cathaya_furniture_01 / Goods / Shelves1",
+      "sprites": [
+        "cathaya_furniture_01_0",
+        "cathaya_furniture_01_1",
+        "cathaya_furniture_01_2",
+        "cathaya_furniture_01_3",
+        "cathaya_furniture_01_4",
+        "cathaya_furniture_01_5"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/cathaya_goods_shelves1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "cathaya_groceries_box2",
+      "pack": "cjsCathayaValley3DModels",
+      "owner": "Cathaya Valley 2.0 B42 version",
+      "family": "cathaya_furniture_01 / Groceries / box2",
+      "sprites": [
+        "cathaya_furniture_01_62",
+        "cathaya_furniture_01_63"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/cathaya_groceries_box2",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -9626,8 +9692,9 @@
     },
     {
       "family": "resident_clinic_sign",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/resident-clinic-sign-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/resident-clinic-sign-parent",
+      "approved_commit": "975d2d214d63ae4cfc28fd105420643d5931e4be"
     },
     {
       "family": "resident_skeleton1",
@@ -10004,14 +10071,29 @@
       "family": "erikas_grey_folding_chair",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/erikas-grey-folding-chair-parent"
+    },
+    {
+      "family": "erikas_oak_medium_shelves",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/erikas-oak-medium-shelves-parent"
+    },
+    {
+      "family": "perts_barrels",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/perts-barrels-parent"
+    },
+    {
+      "family": "cathaya_caution_sign",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/cathaya-caution-sign-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Shape carved portrait frames around original recessed prints committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "88990abc02201a02a3af8c4e03bd6c47631dcb19",
-    "last_approved_asset_commit": "88990abc02201a02a3af8c4e03bd6c47631dcb19",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-carved-portrait-pair-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-carved-portrait-pair-v1-build.log"
+    "status": "Rebuild clinic direction boards and grounded turned posts committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "975d2d214d63ae4cfc28fd105420643d5931e4be",
+    "last_approved_asset_commit": "975d2d214d63ae4cfc28fd105420643d5931e4be",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-clinic-direction-signs-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-clinic-direction-signs-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

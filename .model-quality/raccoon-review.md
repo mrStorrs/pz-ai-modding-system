@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **386/568 families and 1,136/1,621 variants reviewed.**
+2026-11-18. **387/568 families and 1,138/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-182 families and 485 variants are not yet completed. In-game checks remain pending.
+181 families and 483 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,743,508 triangles, maximum 4,992, 27 atlas pages, 281,313,280 RGBA
+budget: 1,744,268 triangles, maximum 4,992, 27 atlas pages, 281,313,280 RGBA
 bytes with four mip levels (268.28 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3989,3 +3989,22 @@ Rollback `.runtime/model-quality/raccoon-refined-carved-portrait-pair-before-202
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-carved-portrait-pair integration: `88990abc02201a02a3af8c4e03bd6c47631dcb19`.
+
+
+# Parent approval: clinic boards, arrows and finite turned posts
+
+Parent replaced the draft's square sloped shafts, rectangular lower boards, alpha-painted solids and misplaced caps. Measured actual upper plank outlines and pointed lower direction boards, modeled finite thin wood thickness along the physical normal, shaped two turned wooden posts per facing with worn pointed caps, true smooth geometric post normals and real ground disks. Both actual boards intersect both posts. Retained original wording/arrows/nails/weathering on opaque source-owned front fields, corrected pixel-center UVs and normal-dependent post exposure, excluded board foreground pixels from underlying post paint, and sampled own wood for inferred rear finishes. Source properties/art/IDs unchanged. Exact rear construction and fine worn edge form remain conservative inference.
+
+Final848triangles across2bindings. Each actual serialized facing has4 positive closed consistently wound parts,4 physical contacts and2 grounded roots; no degenerate/duplicate/unpaired/multiple edges. Native Cooker floor passes28 downward triangles/facing, area.011321304632S/.011321304182E and heights1.608294249/1.649221182. Original source, actual FRS and fixed-source comparisons personally inspected. Fixed silhouettes .904599S/.878751E, all bounds within1pixel; slightly different painted/smooth post edges and worn plank contours remain a source-raster limitation. Printed-board gamut clipping .5948%S/.6131%E, physical normals/no emission. Source/cache/cold/warm/reverse/localUV pass. Actual geometry and normals match support/native-probed v7 exactly after hidden-grain-only refinements. No remaining static findings. In-game placement/pickup/camera appearance and measured frame times pending.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,744,268
+triangles, max 4,992, 27 pages and 268.28 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-clinic-direction-signs-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against 88990abc02201a02a3af8c4e03bd6c47631dcb19. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-clinic-direction-signs-before-20261118-085132` contains 1,686 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-clinic-direction-signs integration: `975d2d214d63ae4cfc28fd105420643d5931e4be`.

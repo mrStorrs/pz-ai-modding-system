@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "88990abc02201a02a3af8c4e03bd6c47631dcb19",
+      "review_commit": "975d2d214d63ae4cfc28fd105420643d5931e4be",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -15486,8 +15486,9 @@
             "shisan_resident_24",
             "shisan_resident_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-clinic-direction-signs-pack-review-v1",
+          "review_commit": "975d2d214d63ae4cfc28fd105420643d5931e4be"
         },
         "057f1637f354": {
           "label": "shisan_resident / Sign / RaccoonCity",
