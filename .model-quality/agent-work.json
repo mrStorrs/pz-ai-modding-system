@@ -6337,10 +6337,10 @@
         "shisan_rpd7_36"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/art_room_crate5",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "cb39ba9f7403c6c0a070e85200eb371bf1998d3a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -6651,7 +6651,7 @@
         "shisan_rpd7_67"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_boss_table",
       "parent_findings": [],
       "approved_commit": null,
@@ -6727,7 +6727,7 @@
         "shisan_rpd7_75"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_display_cabinet",
       "parent_findings": [],
       "approved_commit": null,
@@ -6742,7 +6742,7 @@
         "shisan_rpd7_76"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_cabinet1",
       "parent_findings": [],
       "approved_commit": null,
@@ -6758,9 +6758,11 @@
         "shisan_rpd7_78"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_cabinet2",
-      "parent_findings": [],
+      "parent_findings": [
+        "Frozen v18 sprite77 has22px upper horn/case overrun and source-camera IoU.625; parent must personally reconstruct/finish those measured source shapes before approval. Sprite78.881 and total2672tri native pass do not waive this."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -6773,7 +6775,7 @@
         "shisan_rpd7_74"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_platform",
       "parent_findings": [],
       "approved_commit": null,
@@ -6788,7 +6790,7 @@
         "shisan_rpd7_70"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_flowerpot1",
       "parent_findings": [],
       "approved_commit": null,
@@ -6803,7 +6805,7 @@
         "shisan_rpd7_71"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_flowerpot2",
       "parent_findings": [],
       "approved_commit": null,
@@ -6818,7 +6820,7 @@
         "shisan_rpd7_68"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_sculpture1",
       "parent_findings": [],
       "approved_commit": null,
@@ -6833,8 +6835,295 @@
         "shisan_rpd7_69"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_sculpture2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_bucket",
+      "family": "shisan_resident / Bucket",
+      "sprites": [
+        "shisan_resident_31"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_bucket",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_owl",
+      "family": "shisan_resident / Owl",
+      "sprites": [
+        "shisan_resident_30"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_owl",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_clinic_sign",
+      "family": "shisan_resident / Sign / Moreau's Clinic",
+      "sprites": [
+        "shisan_resident_24",
+        "shisan_resident_25"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_clinic_sign",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_gatehouse_sign",
+      "family": "shisan_resident / Sign / Gatehouse",
+      "sprites": [
+        "shisan_resident_28",
+        "shisan_resident_29"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_gatehouse_sign",
+      "parent_findings": [
+        "Frozen sign has a projected alpha art plane and negative image-plane bounds; parent must replace with actual source board/post geometry and correct floor/anchor rather than approve native loading alone."
+      ],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_raccoon_city_sign",
+      "family": "shisan_resident / Sign / RaccoonCity",
+      "sprites": [
+        "shisan_resident_0",
+        "shisan_resident_1",
+        "shisan_resident_2",
+        "shisan_resident_3"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_raccoon_city_sign",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_knife_shelf",
+      "family": "shisan_resident / Resident Evil / Knife Shelf",
+      "sprites": [
+        "shisan_resident_4",
+        "shisan_resident_5",
+        "shisan_resident_6",
+        "shisan_resident_7"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_knife_shelf",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_scarecrow",
+      "family": "shisan_resident / Resident Evil / Scarecrow",
+      "sprites": [
+        "shisan_resident_8",
+        "shisan_resident_9",
+        "shisan_resident_10",
+        "shisan_resident_11"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_scarecrow",
+      "parent_findings": [
+        "Frozen source-camera IoUs.20-.35 require independent parent diagnosis of anchor/grid/body shape and actual source alpha/shadow footprint; do not accept omitted-shadows explanation without measuring source object separately."
+      ],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_cage",
+      "family": "shisan_resident / Resident Evil / Cage",
+      "sprites": [
+        "shisan_resident_40",
+        "shisan_resident_41",
+        "shisan_resident_42",
+        "shisan_resident_43"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_cage",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "medical_screen",
+      "family": "shisan_rpd2 / Medical screen",
+      "sprites": [
+        "shisan_rpd2_96",
+        "shisan_rpd2_97"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/medical_screen",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_shroud1",
+      "family": "shisan_resident / Shroud1",
+      "sprites": [
+        "shisan_resident_21"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_shroud1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "weapon_box",
+      "family": "shisan_rpd2 / Weapon / Box",
+      "sprites": [
+        "shisan_rpd2_85",
+        "shisan_rpd2_86"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/weapon_box",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "hall_table1",
+      "family": "shisan_rpd2 / Hall / Table1",
+      "sprites": [
+        "shisan_rpd2_83",
+        "shisan_rpd2_84"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/hall_table1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_ship",
+      "family": "shisan_resident / Resident Evil / Ship",
+      "sprites": [
+        "shisan_resident_32",
+        "shisan_resident_33",
+        "shisan_resident_34",
+        "shisan_resident_35",
+        "shisan_resident_36",
+        "shisan_resident_37"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_ship",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "rpd_city_sign",
+      "family": "shisan_rpd / Raccoon City / RPD sign",
+      "sprites": [
+        "shisan_rpd_40",
+        "shisan_rpd_41",
+        "shisan_rpd_42",
+        "shisan_rpd_43"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/rpd_city_sign",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_skeleton1",
+      "family": "shisan_resident / Skeleton1",
+      "sprites": [
+        "shisan_resident_16",
+        "shisan_resident_17"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_skeleton1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "military_gun_locker3",
+      "family": "shisan_rpd2 / Military / GunLocker3",
+      "sprites": [
+        "shisan_rpd2_120",
+        "shisan_rpd2_121"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/military_gun_locker3",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "rpd_flag",
+      "family": "shisan_rpd / RPD Flag",
+      "sprites": [
+        "shisan_rpd_46",
+        "shisan_rpd_47"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/rpd_flag",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -7825,8 +8114,9 @@
     },
     {
       "family": "art_room_crate5",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/art-room-crate5-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/art-room-crate5-parent",
+      "approved_commit": "cb39ba9f7403c6c0a070e85200eb371bf1998d3a"
     },
     {
       "family": "art_room_platform",
@@ -7923,14 +8213,99 @@
       "family": "back_room_small_bookshelf",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/back-room-small-bookshelf-parent"
+    },
+    {
+      "family": "back_room_flowerpot1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/back-room-flowerpot1-parent"
+    },
+    {
+      "family": "resident_bucket",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-bucket-parent"
+    },
+    {
+      "family": "back_room_platform",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/back-room-platform-parent"
+    },
+    {
+      "family": "back_room_display_cabinet",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/back-room-display-cabinet-parent"
+    },
+    {
+      "family": "back_room_boss_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/back-room-boss-table-parent"
+    },
+    {
+      "family": "back_room_sculpture1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/back-room-sculpture1-parent"
+    },
+    {
+      "family": "resident_owl",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-owl-parent"
+    },
+    {
+      "family": "back_room_cabinet1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/back-room-cabinet1-parent"
+    },
+    {
+      "family": "resident_gatehouse_sign",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-gatehouse-sign-parent"
+    },
+    {
+      "family": "back_room_flowerpot2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/back-room-flowerpot2-parent"
+    },
+    {
+      "family": "medical_screen",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/medical-screen-parent"
+    },
+    {
+      "family": "back_room_cabinet2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/back-room-cabinet2-parent"
+    },
+    {
+      "family": "back_room_sculpture2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/back-room-sculpture2-parent"
+    },
+    {
+      "family": "resident_raccoon_city_sign",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-raccoon-city-sign-parent"
+    },
+    {
+      "family": "resident_scarecrow",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-scarecrow-parent"
+    },
+    {
+      "family": "weapon_box",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/weapon-box-parent"
+    },
+    {
+      "family": "resident_clinic_sign",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-clinic-sign-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Recover three supported source framed art cases committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "d4e230286a68428d6b397233a564835e0a4dc7d3",
-    "last_approved_asset_commit": "d4e230286a68428d6b397233a564835e0a4dc7d3",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-stacked-art-cases-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-stacked-art-cases-v1-build.log"
+    "status": "Rebuild one continuous source draped crate assembly committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "cb39ba9f7403c6c0a070e85200eb371bf1998d3a",
+    "last_approved_asset_commit": "cb39ba9f7403c6c0a070e85200eb371bf1998d3a",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-continuous-draped-crate-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-continuous-draped-crate-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

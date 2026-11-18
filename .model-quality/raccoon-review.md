@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **375/568 families and 1,115/1,621 variants reviewed.**
+2026-11-18. **376/568 families and 1,117/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-193 families and 506 variants are not yet completed. In-game checks remain pending.
+192 families and 504 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,727,102 triangles, maximum 4,992, 27 atlas pages, 274,350,080 RGBA
+budget: 1,729,754 triangles, maximum 4,992, 27 atlas pages, 274,350,080 RGBA
 bytes with four mip levels (261.64 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3810,3 +3810,24 @@ Rollback `.runtime/model-quality/raccoon-refined-stacked-art-cases-before-202611
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-stacked-art-cases integration: `d4e230286a68428d6b397233a564835e0a4dc7d3`.
+
+
+# Parent approval: continuous cloth-covered crate assembly
+
+Parent replaced duplicated generic covered boxes, open cloth panels and incorrect grid anchoring with one continuous volumetric drape across both source cells. Measured original source floor hems on the actual Z0 plane; retained a rounded crown, lower right plateau, genuine pleated curtains and a folded front cape ledge. Corrected oversized crown/waist/hem and repaired angular floor ordering after the native floor probe exposed inward cap triangles. Actual triangle/corner-angle normals preserve soft fabric curvature with explicit splitting only at reversed creases. No emission or invented view-facing normals. Both local meshes own exclusive halves at worldX.5, without duplicate/internal caps; smooth normals and UVs interpolate exactly across the cut.
+
+The original cloth paint maps onto actual source-facing surfaces. Two bounded shared material fields replace per-triangle images; isolated atlas1024x2048 becomes1024x256 (87.5% less allocation) with identical serialized vertices/normals and effectively unchanged source-view color error. Hidden cloth/depth/folds are conservative source-owned fabric inference. White baked-reference highlights exceed physical eight-bit albedo in13509/34872 sampled source RGB channels; compensation is clamped, with real shade.65.. .999 and no emission. Actual source-camera overlap RGB MAE7.95; the remaining highlight and hidden-fold differences are disclosed rather than masked by fake lighting.
+
+Final shared-fields-v12 native loads2bindings/2772triangles (1354/1418). Exact vertex/normal equality to independently floor-probed ordered-floor-v11. Actual whole assembly is one closed positive genus0 shell, volume.741417222875, zero duplicate/degenerate/unpaired/multiple edges. All154 serialized seam edges and endpoint normals match exactly; individual open edges occur only on their shared plane. Installed Cooker confirms both feetZ0,110/114 downward triangles, finite floor areas.537831784617/.563517907355 and heights.932127416/.919083893. Source/cache/cold/warm/reverse/localUV checks pass. Every original source, final actual whole/section FRS and independent fixed-camera comparison personally inspected. Whole maskIoU.92299 and boundswithin1pixel; local partial-sprite masks.831/.878 include the different physical half-cut and inferred folds, with one3pixel cap-edge difference. Original IDs/properties/sourceart unchanged. No remaining static findings; in-game placement/pickup/lighting and measured frame times remain untested.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,729,754
+triangles, max 4,992, 27 pages and 261.64 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-continuous-draped-crate-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against d4e230286a68428d6b397233a564835e0a4dc7d3. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-continuous-draped-crate-before-20261118-052811` contains 1,686 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-continuous-draped-crate integration: `cb39ba9f7403c6c0a070e85200eb371bf1998d3a`.

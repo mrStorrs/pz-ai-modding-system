@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "d4e230286a68428d6b397233a564835e0a4dc7d3",
+      "review_commit": "cb39ba9f7403c6c0a070e85200eb371bf1998d3a",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -16961,8 +16961,9 @@
             "shisan_rpd7_35",
             "shisan_rpd7_36"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-continuous-draped-crate-pack-review-v1",
+          "review_commit": "cb39ba9f7403c6c0a070e85200eb371bf1998d3a"
         },
         "dbbccfd90532": {
           "label": "shisan_rpd7 / Art Room / Platform",
