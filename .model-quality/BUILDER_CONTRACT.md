@@ -25,3 +25,5 @@ A source-visible thin structure can have no pixels above alpha128 because of sub
 6. Hand over a self-refined candidate with source/actual-export comparisons, fixed-scale overlays, a short record of discrepancies corrected, counts and checks, and remaining evidence-based limitations. Distinguish inferred hidden details and genuinely unresolved source ambiguity from fixable unfinished work. If matching is blocked, report what you attempted and the concrete constraint; do not claim a match or bypass a check.
 
 The parent independently verifies the result and personally applies remaining final touches. Static/native validity does not establish measured game performance or in-game behavior.
+
+For source-projected finishes, use pixel-center raster samples and the actual texture sampler's half-texel convention consistently. Check actual-export source alignment; edge-coordinate sampling can shift small fittings and upholstery even when silhouettes agree.
