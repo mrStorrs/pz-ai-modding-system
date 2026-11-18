@@ -485,8 +485,8 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_friend_table1 | cjsRaccoonCity3DModels | shisan_wasteland / Discard / Obstacle6 | 4 | Parent finishing / independent review | [wasteland_discard_obstacle6](.runtime/model-quality/agent-rolling/wasteland_discard_obstacle6/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsRaccoonCity3DModels | shisan_wasteland / Discard / Obstacle7 | 6 | Parent finishing / independent review | [wasteland_discard_obstacle7](.runtime/model-quality/agent-rolling/wasteland_discard_obstacle7/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsRaccoonCity3DModels | shisan_wasteland / Display / Armor | 2 | Parent finishing / independent review | [wasteland_display_armor](.runtime/model-quality/agent-rolling/wasteland_display_armor/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsRaccoonCity3DModels | shisan_poster / Solar Energy / Sign1 | 3 | Parent finishing / independent review | [solar_energy_sign1](.runtime/model-quality/agent-rolling/solar_energy_sign1/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsRaccoonCity3DModels | shisan_poster / Solar Energy / Sign2 | 3 | Parent finishing / independent review | [solar_energy_sign2](.runtime/model-quality/agent-rolling/solar_energy_sign2/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsRaccoonCity3DModels | shisan_poster / Solar Energy / Sign1 | 3 | Approved / committed | [solar_energy_sign1](.runtime/model-quality/agent-rolling/solar_energy_sign1/REPORT.md) | a78e2c46fa5feb3049329096019ba89586d61848 |
+| /root/luna_resume_ladder | cjsRaccoonCity3DModels | shisan_poster / Solar Energy / Sign2 | 3 | Approved / committed | [solar_energy_sign2](.runtime/model-quality/agent-rolling/solar_energy_sign2/REPORT.md) | a78e2c46fa5feb3049329096019ba89586d61848 |
 | /root/luna_resume_oil_tank | cjsRaccoonCity3DModels | shisan_poster / God / XianBei | 2 | Approved / committed | [god_xianbei](.runtime/model-quality/agent-rolling/god_xianbei/REPORT.md) | 38fe6f7a20398f77f1532c363cccfdaa06614fb5 |
 | /root/luna_resume_office_desk | cjsRaccoonCity3DModels | shisan_poster / God / YiYanDingZhen | 2 | Approved / committed | [god_yiyan_dingzhen](.runtime/model-quality/agent-rolling/god_yiyan_dingzhen/REPORT.md) | 88990abc02201a02a3af8c4e03bd6c47631dcb19 |
 | /root/luna_resume_friend_table2 | cjsRaccoonCity3DModels | shisan_poster / God / AMiNuoSi | 2 | Approved / committed | [god_aminuosi](.runtime/model-quality/agent-rolling/god_aminuosi/REPORT.md) | 88990abc02201a02a3af8c4e03bd6c47631dcb19 |
@@ -501,7 +501,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_boiler_table | cjsRaccoonCity3DModels | shisan_resident / Ashley Graham2 | 1 | Parent finishing / independent review | [resident_ashley2](.runtime/model-quality/agent-rolling/resident_ashley2/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsRaccoonCity3DModels | shisan_resident / Tifa Lockhart1 | 1 | Parent finishing / independent review | [resident_tifa1](.runtime/model-quality/agent-rolling/resident_tifa1/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsRaccoonCity3DModels | shisan_resident / Lady Dimitrescu1 | 1 | Parent finishing / independent review | [resident_dimitrescu1](.runtime/model-quality/agent-rolling/resident_dimitrescu1/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsRaccoonCity3DModels | shisan_resident / Lady Dimitrescu2 | 1 | Refining / reference matching | [resident_dimitrescu2](.runtime/model-quality/agent-rolling/resident_dimitrescu2/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsRaccoonCity3DModels | shisan_resident / Lady Dimitrescu2 | 1 | Parent finishing / independent review | [resident_dimitrescu2](.runtime/model-quality/agent-rolling/resident_dimitrescu2/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsRaccoonCity3DModels | shisan_resident / Tyrant1 | 1 | Parent finishing / independent review | [resident_tyrant1](.runtime/model-quality/agent-rolling/resident_tyrant1/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsRaccoonCity3DModels | shisan_resident / Hang / Corpse1 | 2 | Parent finishing / independent review | [resident_hanging_corpse](.runtime/model-quality/agent-rolling/resident_hanging_corpse/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsRaccoonCity3DModels | shisan_furniture_5 / Bar / Yor Forger | 4 | Parent finishing / independent review | [bar_yor_forger](.runtime/model-quality/agent-rolling/bar_yor_forger/REPORT.md) | Pending |
@@ -514,15 +514,20 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_boiler_table | cjsPertsPartyTiles3DModels | pert_cyberdrive_systems_1 / Barrel | 4 | Parent finishing / independent review | [perts_barrels](.runtime/model-quality/agent-rolling/perts_barrels/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsPertsPartyTiles3DModels | pert_re-phoenix_5 / Barricade / Stacked Desk | 2 | Parent finishing / independent review | [perts_stacked_desks](.runtime/model-quality/agent-rolling/perts_stacked_desks/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsPertsPartyTiles3DModels | pert_gross_stuff_01 / Body Bag / Garbage | 4 | Refining / reference matching | [perts_body_bags](.runtime/model-quality/agent-rolling/perts_body_bags/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsPertsPartyTiles3DModels | pert_gross_stuff_01 / Containment Bag / Biohazard | 4 | Refining / reference matching | [perts_containment_bags](.runtime/model-quality/agent-rolling/perts_containment_bags/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsPertsPartyTiles3DModels | pert_gross_stuff_01 / Containment Bag / Biohazard | 4 | Parent finishing / independent review | [perts_containment_bags](.runtime/model-quality/agent-rolling/perts_containment_bags/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsPertsPartyTiles3DModels | pert_gross_stuff_01 / Wrapped Corpse / Sheet | 4 | Parent finishing / independent review | [perts_wrapped_sheet](.runtime/model-quality/agent-rolling/perts_wrapped_sheet/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | cjsPertsPartyTiles3DModels | pert_halloween_02 / Ghost / Lloyd | 1 | Refining / reference matching | [perts_ghost_lloyd](.runtime/model-quality/agent-rolling/perts_ghost_lloyd/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsPertsPartyTiles3DModels | pert_halloween_02 / Skeleton / Abe | 2 | Refining / reference matching | [perts_skeleton_abe](.runtime/model-quality/agent-rolling/perts_skeleton_abe/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | cjsPertsPartyTiles3DModels | pert_halloween_02 / Meat-man | 1 | Refining / reference matching | [perts_meat_man](.runtime/model-quality/agent-rolling/perts_meat_man/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsPertsPartyTiles3DModels | pert_halloween_02 / Ghost / Lloyd | 1 | Parent finishing / independent review | [perts_ghost_lloyd](.runtime/model-quality/agent-rolling/perts_ghost_lloyd/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsPertsPartyTiles3DModels | pert_halloween_02 / Skeleton / Abe | 2 | Parent finishing / independent review | [perts_skeleton_abe](.runtime/model-quality/agent-rolling/perts_skeleton_abe/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsPertsPartyTiles3DModels | pert_halloween_02 / Meat-man | 1 | Parent finishing / independent review | [perts_meat_man](.runtime/model-quality/agent-rolling/perts_meat_man/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_01 / Caution / sign | 1 | Parent finishing / independent review | [cathaya_caution_sign](.runtime/model-quality/agent-rolling/cathaya_caution_sign/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_01 / Groceries / box1 | 2 | Refining / reference matching | [cathaya_groceries_box1](.runtime/model-quality/agent-rolling/cathaya_groceries_box1/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsCathayaValley3DModels | cathaya_furniture_01 / Goods / Shelves1 | 6 | Refining / reference matching | [cathaya_goods_shelves1](.runtime/model-quality/agent-rolling/cathaya_goods_shelves1/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_01 / Groceries / box2 | 2 | Refining / reference matching | [cathaya_groceries_box2](.runtime/model-quality/agent-rolling/cathaya_groceries_box2/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsCathayaValley3DModels | cathaya_furniture_01 / Gunstore / locker | 4 | Refining / reference matching | [cathaya_gunstore_locker](.runtime/model-quality/agent-rolling/cathaya_gunstore_locker/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_01 / Double / knifes | 2 | Refining / reference matching | [cathaya_double_knives](.runtime/model-quality/agent-rolling/cathaya_double_knives/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsCathayaValley3DModels | cathaya_furniture_01 / Gun / Shelves1 | 4 | Refining / reference matching | [cathaya_gun_shelves1](.runtime/model-quality/agent-rolling/cathaya_gun_shelves1/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsCathayaValley3DModels | cathaya_furniture_01 / Gun / Shelves2 | 4 | Refining / reference matching | [cathaya_gun_shelves2](.runtime/model-quality/agent-rolling/cathaya_gun_shelves2/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsCathayaValley3DModels | cathaya_furniture_01 / Gun / Shelves3 | 4 | Refining / reference matching | [cathaya_gun_shelves3](.runtime/model-quality/agent-rolling/cathaya_gun_shelves3/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -545,11 +550,15 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **wasteland_discard_obstacle4**: Frozen final draft is not promotable: builder reports obvious sack/pallet/sign/pose mismatch, S/E whole IoU .573/.641; parent owns all remaining corrections. Native topology alone does not establish source match.
 - **resident_jill1**: Frozen draft minimumZ.000156 does not prove exact finite floor contact; parent must inspect real support/cap and native Cooker grounding, as well as pose/finish.
 - **resident_dimitrescu1**: Frozen draft has invalid ground cap: 38 +Z and76 -Z floor triangles. Flipping isolated faces breaks directed edges; parent must rebuild actual skirt hem/cap topology and fix arm/hat fidelity. Not promotable.
+- **resident_dimitrescu2**: Frozen native-passing draft source IoU .5692; anatomy/pose and oversized shape need parent fixes. Actual source has an updo and no hat.
 - **bar_yor_forger**: Frozen draft requires final material repair: builder reports oblique rear/side texture distortion despite closer fixed source views; preserve all4 facing/content references and repair personally.
 - **erikas_grey_folding_chair**: Frozen chair fixed-camera IoU .3155-.3593; apparent scale/pose mismatch remains despite topology/native pass. Parent must independently inspect full source canvas and actual facing dimensions.
 - **erikas_trash**: 56 frozen floor-graphic exports load but are generic slabs; parent must inspect actual FloorRug art and distinguish legitimate thin graphics from physical rubbish/carton parts.
 - **perts_stacked_desks**: Frozen draft has major shape/material mismatch; source-camera, directed closure and physical contact proofs incomplete. Parent must rebuild; native load alone is not approval.
+- **perts_containment_bags**: Frozen native-passing draft still projects isometric art onto hidden rear/sides. Parent must replace those fields with surface-owned finishes and independently inspect actual rounded support/zipper geometry.
 - **perts_wrapped_sheet**: Frozen draft fails native winding audit; source-scale comparisons/support/whole seam proofs incomplete. Parent must rebuild before promotion.
+- **perts_skeleton_abe**: Frozen native-passing draft fixed-source IoU .526/.531; limb/clothing/pose/source-shape mismatch needs parent refinement before promotion.
+- **perts_meat_man**: Frozen native-passing draft source IoU approximately .54; 55 closed shells do not establish physical joint support. Parent must verify actual anatomy/contacts and fix source shape.
 
 ## Parent finishing queue
 
@@ -819,9 +828,9 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **resident_skeleton3** — Parent finishing / independent review; `.runtime/model-quality/resident-skeleton3-parent`.
 - **resident_leon1** — Parent finishing / independent review; `.runtime/model-quality/resident-leon1-parent`.
 - **wasteland_discard_obstacle4** — Parent finishing / independent review; `.runtime/model-quality/wasteland-discard-obstacle4-parent`.
-- **solar_energy_sign2** — Parent finishing / independent review; `.runtime/model-quality/solar-energy-sign2-parent`.
+- **solar_energy_sign2** — Approved / committed; `.runtime/model-quality/solar-energy-sign2-parent`.
 - **resident_jill1** — Parent finishing / independent review; `.runtime/model-quality/resident-jill1-parent`.
-- **solar_energy_sign1** — Parent finishing / independent review; `.runtime/model-quality/solar-energy-sign1-parent`.
+- **solar_energy_sign1** — Approved / committed; `.runtime/model-quality/solar-energy-sign1-parent`.
 - **resident_ashley1** — Parent finishing / independent review; `.runtime/model-quality/resident-ashley1-parent`.
 - **resident_leon2** — Parent finishing / independent review; `.runtime/model-quality/resident-leon2-parent`.
 - **resident_ada1** — Parent finishing / independent review; `.runtime/model-quality/resident-ada1-parent`.
@@ -843,6 +852,11 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **erikas_oak_medium_shelves** — Parent finishing / independent review; `.runtime/model-quality/erikas-oak-medium-shelves-parent`.
 - **perts_barrels** — Parent finishing / independent review; `.runtime/model-quality/perts-barrels-parent`.
 - **cathaya_caution_sign** — Parent finishing / independent review; `.runtime/model-quality/cathaya-caution-sign-parent`.
+- **perts_ghost_lloyd** — Parent finishing / independent review; `.runtime/model-quality/perts-ghost-lloyd-parent`.
+- **perts_containment_bags** — Parent finishing / independent review; `.runtime/model-quality/perts-containment-bags-parent`.
+- **resident_dimitrescu2** — Parent finishing / independent review; `.runtime/model-quality/resident-dimitrescu2-parent`.
+- **perts_skeleton_abe** — Parent finishing / independent review; `.runtime/model-quality/perts-skeleton-abe-parent`.
+- **perts_meat_man** — Parent finishing / independent review; `.runtime/model-quality/perts-meat-man-parent`.
 
 ## Gate before immediate reassignment
 

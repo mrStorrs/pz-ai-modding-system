@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **387/568 families and 1,138/1,621 variants reviewed.**
+2026-11-18. **389/568 families and 1,144/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-181 families and 483 variants are not yet completed. In-game checks remain pending.
+179 families and 477 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,744,268 triangles, maximum 4,992, 27 atlas pages, 281,313,280 RGBA
+budget: 1,753,028 triangles, maximum 4,992, 27 atlas pages, 281,313,280 RGBA
 bytes with four mip levels (268.28 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -4008,3 +4008,22 @@ Rollback `.runtime/model-quality/raccoon-refined-clinic-direction-signs-before-2
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-clinic-direction-signs integration: `975d2d214d63ae4cfc28fd105420643d5931e4be`.
+
+
+# Parent approval: continuous six-cell Solar Energy wall logo
+
+Inspected all six original canvases and complete composite: Sign1 and Sign2 form one Raccoon Solar Energy logo. Parent replaced draft Sign1 coarse 3pixel block contours, screen-ray sheared thickness and incorrect UV convention; corrected Sign2 half-tile wall gap and independently built family seams. Reconstructed the complete six-cell lettering/mascot/panel/cables from supersampled source contours with real counters, finite normal-only depth(frontY-.475/backY-.5), opaque own-source print, observed pale edges and inferred neutral backing. Partitioned the continuous geometry exclusively at the actual source trim joins(U124+64*i), retaining original per-family three-cell grid metadata and IDs. No duplicated full-object sections or internal cut caps. Rear construction/thickness are inferred wall-logo relief; no backing board or unsupported stand invented.
+
+Final source-seams-v2 native6bindings/8784triangles, each below5000; whole actual export5 positive closed consistently wound parts,14 total genus/counter openings, zero degenerate/duplicate/unpaired/multiple edges, each component has finite outward wall root. Actual normal ray tests through14 original counters/cable windows all clear. All six native sections have outward contacts at wall+.5, areas1.438060058287/1.061464794789/.803375475086/.653822056953/.681260581429/.367189142778. Source/cache/cold/warm/reverse/localUV pass. Full original source, both family comparisons, every actual section FRS/fixed-source pair and complete actual front/rear/side/fixed assembly personally inspected. Whole fixed-source silhouette .990027 with exact bounds. Section IoUs .996065/.988265/.987740/.985187/.982374/.974395; a tiny source29 top-edge sliver is produced by the neighboring section's physical edge in the closed assembly. No missing whole-logo pixels at that seam. Original bright yellow/white artwork is diffuse-gamut limited: approximately32.07% source-footprint RGB channels clip at physical .79 shade, overlapRGB MAE10.03. Retained real normals and no emission; do not claim exact photometric equality. Unseen backing finish inferred. No remaining static findings. In-game placement/pickup/camera appearance and measured frame times pending.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,753,028
+triangles, max 4,992, 27 pages and 268.28 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-continuous-solar-logo-geometry-delta.json` verifies all 1,611 outside-target
+vertex/normal streams and source metadata against 975d2d214d63ae4cfc28fd105420643d5931e4be. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-continuous-solar-logo-before-20261118-085959` contains 1,686 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-continuous-solar-logo integration: `a78e2c46fa5feb3049329096019ba89586d61848`.
