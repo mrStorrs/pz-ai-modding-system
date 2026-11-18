@@ -1,11 +1,11 @@
 # cjsCathayaValley3DModels source quality review
 
-2026-11-18. **46/88 families and 131/256 variants reviewed.**
+2026-11-18. **50/88 families and 147/256 variants reviewed.**
 
-42 families and 125 variants are not yet completed. In-game checks remain pending.
+38 families and 109 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 92,476 triangles, maximum 4,604, 5 atlas pages, 44,564,480 RGBA
-bytes with four mip levels (42.50 MiB).
+Current native budget: 106,708 triangles, maximum 4,604, 6 atlas pages, 55,705,600 RGBA
+bytes with four mip levels (53.12 MiB).
 These are static asset checks; in-game checks remain pending.
 All 310 offline regressions.
 
@@ -168,3 +168,27 @@ Rollback `.runtime/model-quality/cathaya-grocery-perforated-cages-before-2026111
 before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
 
 Approved grocery-perforated-cages integration: `b332936913092bd62fdb9f0a1fd7184ed3ad5071`.
+
+
+### Four wheelie-bin families: parent reconstruction
+
+Rebuilt all16 red hazardous, blue recyclable, green kitchenwaste and gray otherwaste facings. Parent recovered the shorter front/longer side profile and a gradual full-height taper, replacing the old straight body and incorrect front/side split. Actual source glyphs and worn plastic are retained, including the original white X, three-arrow marks and kitchenwaste symbol; no invented triangle geometry substitutes for them. The finite hollow body has a closed raised-rim lid, real recessed handhold floor, connected rear handle, paired compressed tire contact patches, a continuous axle, actual hubs and body-mounted brackets. Parent fixed the old wheel/bracket flotation and the radial air gap between hubs and tire rings. Source-specific front/rear standing profiles follow the visibly differing authored facings; all tire/axle/handle cross-sections remain round in object space, with global uniform scaling for the complete running gear. No screen-ray inflation or false normals are used.
+
+Own-surface depth ownership and corrected half-texel cropped fields retain the original paint/labels. Observed opposite-facing art supplies the known reverse finish instead of leaving those sides plain. Hidden underside/construction, small plastic wall thicknesses and contact compression are inferred. All13 front-mode and12 rear-mode parts are closed positive-volume directed shells with no duplicate/degenerate/non-manifold geometry and a connected actual triangle-contact graph from three finite floor roots. Independent actual serialized rays first hit the recessed grip floor .025*profile-height below the cap; all effective geometric/smooth normals point outward. Actual final full-pack PackLoads/Recipe/Cook confirms floorZ0 and finite contact area for all16, minimum .0179673.
+
+Personally reviewed all16 original images against actual full-pack front/rear/side and fixed-camera exports. Final32 individual/whole comparisons give alpha128 IoU .8599–.9203 and matched RGB error1.74–3.46 on0–255; maximum saturated albedo channels2.07%. These are bounded low-poly reconstructions, not pixel-exact copies: original facings differ slightly in shape/anchor, and small silhouette/wheel/molding deviations remain. Native lighting/white-ink gamut and hidden construction are documented limitations. All visible identifying hardware, content variants and markings are present. A higher-segment rounded-corner alternative exceeded the family atlas budget for negligible silhouette gain and was rejected; the final8-corner profile keeps916/904 triangles per front/rear variant and14,560 total for the16.
+
+Final production generator is AST-equivalent to the independently checked candidate; final serialized vertex/normal streams exactly match it. Source/cold/warm/reverse-order/cache/localUV checks pass. All240 outside-target geometry streams and all original properties/source metadata/IDs remain unchanged. Full native loading passes256 bindings/0unresolved,106708 triangles/max4604, six atlas pages/55705600 four-mip RGBA bytes. All310 offline tests, Black24.10.0 and Ruff F821/F823 pass; no runtime Lua or game logic changed. Measured in-game frame times and placement/pickup/camera checks remain pending.
+
+Evidence: cathaya-containers-parent/wheeled-bin-originals.png, bins-structure-v9.json, bins-recess-normals-v9.json, bins-native-floor-final.json, bins-final-equivalence.json, bins-production-cache.json/log, parent-fixed-bins-final.json, fixed-bins-final/*, and cathaya-source-wheelie-bins-pack-review-v1/00..03.png. Latest relevant console/live-link review is cathaya-source-wheelie-bins-live-review.json; the new payload is not live, so existing-game logs do not certify it. No remaining static findings. Primary/live pack unchanged; no task edits to saves, maps or load lists. Installation waits for the completed pack.
+
+Full native loading passes 256 bindings, zero unresolved, 106,708
+triangles, max 4,604, 6 pages and 53.12 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`cathaya-source-wheelie-bins-geometry-delta.json` verifies all 240 outside-target
+vertex/normal streams and source metadata against b332936913092bd62fdb9f0a1fd7184ed3ad5071. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/cathaya-source-wheelie-bins-before-20261118-154254` contains 279 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
+
+Approved source-wheelie-bins integration: `e76720b0f84d067770bcaf3398d92dd6b45a9a4d`.

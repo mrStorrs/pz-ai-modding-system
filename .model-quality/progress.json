@@ -3,7 +3,7 @@
   "packs": {
     "cjsCathayaValley3DModels": {
       "source": "cjsCathayaValley3DModels",
-      "review_commit": "b332936913092bd62fdb9f0a1fd7184ed3ad5071",
+      "review_commit": "e76720b0f84d067770bcaf3398d92dd6b45a9a4d",
       "installed_commit": "a14ce31ca3994b17038971f2feeb5814b180f683",
       "runtime": "pending",
       "families": {
@@ -140,8 +140,9 @@
             "cathaya_furniture_01_18",
             "cathaya_furniture_01_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-source-wheelie-bins-pack-review-v1",
+          "review_commit": "e76720b0f84d067770bcaf3398d92dd6b45a9a4d"
         },
         "4a3f90c18feb": {
           "label": "cathaya_furniture_01 / Helicopter / model",
@@ -162,8 +163,9 @@
             "cathaya_furniture_01_26",
             "cathaya_furniture_01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-source-wheelie-bins-pack-review-v1",
+          "review_commit": "e76720b0f84d067770bcaf3398d92dd6b45a9a4d"
         },
         "9b33e67d48b7": {
           "label": "cathaya_furniture_01 / Military / crate1",
@@ -201,8 +203,9 @@
             "cathaya_furniture_01_30",
             "cathaya_furniture_01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-source-wheelie-bins-pack-review-v1",
+          "review_commit": "e76720b0f84d067770bcaf3398d92dd6b45a9a4d"
         },
         "4ef050818402": {
           "label": "cathaya_furniture_01 / Radioactive / Barrel",
@@ -231,8 +234,9 @@
             "cathaya_furniture_01_22",
             "cathaya_furniture_01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-source-wheelie-bins-pack-review-v1",
+          "review_commit": "e76720b0f84d067770bcaf3398d92dd6b45a9a4d"
         },
         "161db736f51d": {
           "label": "cathaya_furniture_01 / Small / crate",
