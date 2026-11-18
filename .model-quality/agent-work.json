@@ -9707,10 +9707,10 @@
         "cathaya_furniture_02_3"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9727,10 +9727,10 @@
         "cathaya_furniture_02_7"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_baihe_frame",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9751,10 +9751,10 @@
         "cathaya_furniture_02_15"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster2",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9769,10 +9769,10 @@
         "cathaya_furniture_02_17"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster3",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9787,10 +9787,10 @@
         "cathaya_furniture_02_19"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster4",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9805,10 +9805,10 @@
         "cathaya_furniture_02_21"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster5",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9823,10 +9823,10 @@
         "cathaya_furniture_02_23"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster6",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9841,10 +9841,10 @@
         "cathaya_furniture_02_27"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster8",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9859,10 +9859,10 @@
         "cathaya_furniture_02_29"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster9",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9877,10 +9877,10 @@
         "cathaya_furniture_02_31"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster10",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9895,10 +9895,10 @@
         "cathaya_furniture_02_33"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster11",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9913,10 +9913,10 @@
         "cathaya_furniture_02_35"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster12",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9931,10 +9931,10 @@
         "cathaya_furniture_02_37"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster13",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9949,10 +9949,10 @@
         "cathaya_furniture_02_39"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster14",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -9973,10 +9973,10 @@
         "cathaya_furniture_02_47"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster15",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -10045,7 +10045,7 @@
         "cathaya_furniture_02_71"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster18",
       "parent_findings": [],
       "approved_commit": null,
@@ -10069,7 +10069,7 @@
         "cathaya_furniture_02_87"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_poster19",
       "parent_findings": [],
       "approved_commit": null,
@@ -10123,7 +10123,7 @@
         "cathaya_furniture_03_105"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_emoji_windchill",
       "parent_findings": [],
       "approved_commit": null,
@@ -10178,6 +10178,59 @@
       "agent": "/root/luna_resume_boiler_chair",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/community_garden_step_ladder",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_stacked_wooden_cases",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "DylansGardenStuff01 / Stacked Wooden Cases",
+      "sprites": [
+        "DylansGardenStuff01_18"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_stacked_wooden_cases",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_wooden_containers",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "DylansGardenStuff01 / Wooden containers",
+      "sprites": [
+        "DylansGardenStuff01_19",
+        "DylansGardenStuff01_21"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_wooden_containers",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_red_lawnmower",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "DylansGardenStuff01 / Red / Lawnmower",
+      "sprites": [
+        "DylansGardenStuff01_32",
+        "DylansGardenStuff01_33"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_red_lawnmower",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -12094,8 +12147,9 @@
     },
     {
       "family": "cathaya_poster1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-poster1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-poster1-parent",
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c"
     },
     {
       "family": "cathaya_corpse1",
@@ -12109,43 +12163,51 @@
     },
     {
       "family": "cathaya_poster5",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-poster5-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-poster5-parent",
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c"
     },
     {
       "family": "cathaya_baihe_frame",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-baihe-frame-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-baihe-frame-parent",
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c"
     },
     {
       "family": "cathaya_poster3",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-poster3-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-poster3-parent",
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c"
     },
     {
       "family": "cathaya_poster2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-poster2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-poster2-parent",
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c"
     },
     {
       "family": "cathaya_poster4",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-poster4-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-poster4-parent",
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c"
     },
     {
       "family": "cathaya_poster11",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-poster11-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-poster11-parent",
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c"
     },
     {
       "family": "cathaya_poster9",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-poster9-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-poster9-parent",
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c"
     },
     {
       "family": "cathaya_poster8",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-poster8-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-poster8-parent",
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c"
     },
     {
       "family": "cathaya_plastic_hazmat",
@@ -12154,18 +12216,21 @@
     },
     {
       "family": "cathaya_poster10",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-poster10-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-poster10-parent",
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c"
     },
     {
       "family": "cathaya_poster14",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-poster14-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-poster14-parent",
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c"
     },
     {
       "family": "cathaya_poster6",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-poster6-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-poster6-parent",
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c"
     },
     {
       "family": "cathaya_head1",
@@ -12174,13 +12239,15 @@
     },
     {
       "family": "cathaya_poster12",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-poster12-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-poster12-parent",
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c"
     },
     {
       "family": "cathaya_poster13",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-poster13-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-poster13-parent",
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c"
     },
     {
       "family": "cathaya_emoji_unhappy",
@@ -12189,17 +12256,33 @@
     },
     {
       "family": "cathaya_poster15",
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-poster15-parent",
+      "approved_commit": "2424f3316397490afbedf51997021b8ebd20820c"
+    },
+    {
+      "family": "cathaya_emoji_windchill",
       "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-poster15-parent"
+      "artifacts": ".runtime/model-quality/cathaya-emoji-windchill-parent"
+    },
+    {
+      "family": "cathaya_poster18",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/cathaya-poster18-parent"
+    },
+    {
+      "family": "cathaya_poster19",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/cathaya-poster19-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Reconstruct all Erika litter with supported source-shaped debris and shared paint committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "739177dfc0167a820e6a761cca91349b13f4cd40",
-    "last_approved_asset_commit": "739177dfc0167a820e6a761cca91349b13f4cd40",
-    "visual_evidence": ".runtime/model-quality/erikas-refined-litter-objects-pack-review-v1",
-    "native_log": ".runtime/model-quality/erikas-refined-litter-objects-v1-build.log",
-    "pack": "cjsErikasTiles3DModels"
+    "status": "Refine Cathaya wall prints and framed calligraphy with supported finite sheets committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "2424f3316397490afbedf51997021b8ebd20820c",
+    "last_approved_asset_commit": "2424f3316397490afbedf51997021b8ebd20820c",
+    "visual_evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+    "native_log": ".runtime/model-quality/cathaya-wall-print-families-v1-build.log",
+    "pack": "cjsCathayaValley3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

@@ -350,6 +350,21 @@ from erikas_dark_shelves import make as erikas_dark_shelves_model
 from erikas_oak_medium_shelves import make as erikas_oak_medium_shelves_model
 from erikas_folding_chairs import make as erikas_folding_chairs_model
 from erikas_litter import make as erikas_litter_model
+from cathaya_poster1 import make as cathaya_poster1_model
+from cathaya_baihe_frame import make as cathaya_baihe_frame_model
+from cathaya_poster2 import make as cathaya_poster2_model
+from cathaya_poster3 import make as cathaya_poster3_model
+from cathaya_poster4 import make as cathaya_poster4_model
+from cathaya_poster5 import make as cathaya_poster5_model
+from cathaya_poster6 import make as cathaya_poster6_model
+from cathaya_poster8 import make as cathaya_poster8_model
+from cathaya_poster9 import make as cathaya_poster9_model
+from cathaya_poster10 import make as cathaya_poster10_model
+from cathaya_poster11 import make as cathaya_poster11_model
+from cathaya_poster12 import make as cathaya_poster12_model
+from cathaya_poster13 import make as cathaya_poster13_model
+from cathaya_poster14 import make as cathaya_poster14_model
+from cathaya_poster15 import make as cathaya_poster15_model
 from raccoon_east_office_lockers2 import make as raccoon_east_office_lockers2_model
 from raccoon_east_office_printer import make as raccoon_east_office_printer_model
 from raccoon_wasteland_boulders import make as raccoon_wasteland_boulders_model
@@ -1094,6 +1109,21 @@ def build(owner, update=False, output=None):
             partial(erikas_oak_medium_shelves_model, source_art=art),
             partial(erikas_folding_chairs_model, source_art=art),
             partial(erikas_litter_model, source_art=art),
+            partial(cathaya_poster1_model, source_art=art),
+            partial(cathaya_baihe_frame_model, source_art=art),
+            partial(cathaya_poster2_model, source_art=art),
+            partial(cathaya_poster3_model, source_art=art),
+            partial(cathaya_poster4_model, source_art=art),
+            partial(cathaya_poster5_model, source_art=art),
+            partial(cathaya_poster6_model, source_art=art),
+            partial(cathaya_poster8_model, source_art=art),
+            partial(cathaya_poster9_model, source_art=art),
+            partial(cathaya_poster10_model, source_art=art),
+            partial(cathaya_poster11_model, source_art=art),
+            partial(cathaya_poster12_model, source_art=art),
+            partial(cathaya_poster13_model, source_art=art),
+            partial(cathaya_poster14_model, source_art=art),
+            partial(cathaya_poster15_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
             partial(raccoon_wasteland_boulders_model, source_art=art),

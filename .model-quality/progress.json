@@ -3,7 +3,7 @@
   "packs": {
     "cjsCathayaValley3DModels": {
       "source": "cjsCathayaValley3DModels",
-      "review_commit": "a14ce31ca3994b17038971f2feeb5814b180f683",
+      "review_commit": "2424f3316397490afbedf51997021b8ebd20820c",
       "installed_commit": "a14ce31ca3994b17038971f2feeb5814b180f683",
       "runtime": "pending",
       "families": {
@@ -290,8 +290,9 @@
             "cathaya_furniture_02_30",
             "cathaya_furniture_02_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+          "review_commit": "2424f3316397490afbedf51997021b8ebd20820c"
         },
         "97995e12cfbf": {
           "label": "cathaya_furniture_02 / Cathaya / Poster11",
@@ -299,8 +300,9 @@
             "cathaya_furniture_02_32",
             "cathaya_furniture_02_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+          "review_commit": "2424f3316397490afbedf51997021b8ebd20820c"
         },
         "d17ffd0973a7": {
           "label": "cathaya_furniture_02 / Cathaya / Poster12",
@@ -308,8 +310,9 @@
             "cathaya_furniture_02_34",
             "cathaya_furniture_02_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+          "review_commit": "2424f3316397490afbedf51997021b8ebd20820c"
         },
         "5d9804b4b978": {
           "label": "cathaya_furniture_02 / Cathaya / Poster13",
@@ -317,8 +320,9 @@
             "cathaya_furniture_02_36",
             "cathaya_furniture_02_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+          "review_commit": "2424f3316397490afbedf51997021b8ebd20820c"
         },
         "0f7c43830521": {
           "label": "cathaya_furniture_02 / Cathaya / Poster14",
@@ -326,8 +330,9 @@
             "cathaya_furniture_02_38",
             "cathaya_furniture_02_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+          "review_commit": "2424f3316397490afbedf51997021b8ebd20820c"
         },
         "8f2f0960bbbc": {
           "label": "cathaya_furniture_02 / Cathaya / Poster15",
@@ -341,8 +346,9 @@
             "cathaya_furniture_02_46",
             "cathaya_furniture_02_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+          "review_commit": "2424f3316397490afbedf51997021b8ebd20820c"
         },
         "fe0bc54b3930": {
           "label": "cathaya_furniture_02 / Cathaya / Poster16",
@@ -416,8 +422,9 @@
             "cathaya_furniture_02_8",
             "cathaya_furniture_02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+          "review_commit": "2424f3316397490afbedf51997021b8ebd20820c"
         },
         "ca29c1246bf2": {
           "label": "cathaya_furniture_02 / Cathaya / Poster3",
@@ -425,8 +432,9 @@
             "cathaya_furniture_02_16",
             "cathaya_furniture_02_17"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+          "review_commit": "2424f3316397490afbedf51997021b8ebd20820c"
         },
         "42fb0ab1b5da": {
           "label": "cathaya_furniture_02 / Cathaya / Poster4",
@@ -434,8 +442,9 @@
             "cathaya_furniture_02_18",
             "cathaya_furniture_02_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+          "review_commit": "2424f3316397490afbedf51997021b8ebd20820c"
         },
         "87f42c2eeb34": {
           "label": "cathaya_furniture_02 / Cathaya / Poster5",
@@ -443,8 +452,9 @@
             "cathaya_furniture_02_20",
             "cathaya_furniture_02_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+          "review_commit": "2424f3316397490afbedf51997021b8ebd20820c"
         },
         "305e560451c3": {
           "label": "cathaya_furniture_02 / Cathaya / Poster6",
@@ -452,8 +462,9 @@
             "cathaya_furniture_02_22",
             "cathaya_furniture_02_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+          "review_commit": "2424f3316397490afbedf51997021b8ebd20820c"
         },
         "32f6e782ca2d": {
           "label": "cathaya_furniture_02 / Cathaya / Poster8",
@@ -461,8 +472,9 @@
             "cathaya_furniture_02_26",
             "cathaya_furniture_02_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+          "review_commit": "2424f3316397490afbedf51997021b8ebd20820c"
         },
         "3a08c8a232cb": {
           "label": "cathaya_furniture_02 / Cathaya / Poster9",
@@ -470,8 +482,9 @@
             "cathaya_furniture_02_28",
             "cathaya_furniture_02_29"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+          "review_commit": "2424f3316397490afbedf51997021b8ebd20820c"
         },
         "e3c677d00e72": {
           "label": "cathaya_furniture_02 / Cathaya / poster1",
@@ -481,8 +494,9 @@
             "cathaya_furniture_02_2",
             "cathaya_furniture_02_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+          "review_commit": "2424f3316397490afbedf51997021b8ebd20820c"
         },
         "7cc2ff3ed514": {
           "label": "cathaya_furniture_02 / Guangzhou / baihe",
@@ -492,8 +506,9 @@
             "cathaya_furniture_02_6",
             "cathaya_furniture_02_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-wall-print-families-pack-review-v1",
+          "review_commit": "2424f3316397490afbedf51997021b8ebd20820c"
         },
         "7eef9b9dd63c": {
           "label": "cathaya_furniture_03 / Bloodly / bathtub",

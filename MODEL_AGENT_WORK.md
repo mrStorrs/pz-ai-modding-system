@@ -585,31 +585,34 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_boiler_table | cjsCathayaValley3DModels | cathaya_furniture_03 / head / 1 | 2 | Parent finishing / independent review | [cathaya_head1](.runtime/model-quality/agent-rolling/cathaya_head1/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_03 / Plastic / model2 | 2 | Parent finishing / independent review | [cathaya_plastic_skeleton](.runtime/model-quality/agent-rolling/cathaya_plastic_skeleton/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsCathayaValley3DModels | cathaya_furniture_03 / Plastic / model1 | 2 | Parent finishing / independent review | [cathaya_plastic_hazmat](.runtime/model-quality/agent-rolling/cathaya_plastic_hazmat/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / poster1 | 4 | Parent finishing / independent review | [cathaya_poster1](.runtime/model-quality/agent-rolling/cathaya_poster1/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsCathayaValley3DModels | cathaya_furniture_02 / Guangzhou / baihe | 4 | Parent finishing / independent review | [cathaya_baihe_frame](.runtime/model-quality/agent-rolling/cathaya_baihe_frame/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster2 | 8 | Parent finishing / independent review | [cathaya_poster2](.runtime/model-quality/agent-rolling/cathaya_poster2/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster3 | 2 | Parent finishing / independent review | [cathaya_poster3](.runtime/model-quality/agent-rolling/cathaya_poster3/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster4 | 2 | Parent finishing / independent review | [cathaya_poster4](.runtime/model-quality/agent-rolling/cathaya_poster4/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster5 | 2 | Parent finishing / independent review | [cathaya_poster5](.runtime/model-quality/agent-rolling/cathaya_poster5/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster6 | 2 | Parent finishing / independent review | [cathaya_poster6](.runtime/model-quality/agent-rolling/cathaya_poster6/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster8 | 2 | Parent finishing / independent review | [cathaya_poster8](.runtime/model-quality/agent-rolling/cathaya_poster8/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster9 | 2 | Parent finishing / independent review | [cathaya_poster9](.runtime/model-quality/agent-rolling/cathaya_poster9/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster10 | 2 | Parent finishing / independent review | [cathaya_poster10](.runtime/model-quality/agent-rolling/cathaya_poster10/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster11 | 2 | Parent finishing / independent review | [cathaya_poster11](.runtime/model-quality/agent-rolling/cathaya_poster11/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster12 | 2 | Parent finishing / independent review | [cathaya_poster12](.runtime/model-quality/agent-rolling/cathaya_poster12/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster13 | 2 | Parent finishing / independent review | [cathaya_poster13](.runtime/model-quality/agent-rolling/cathaya_poster13/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster14 | 2 | Parent finishing / independent review | [cathaya_poster14](.runtime/model-quality/agent-rolling/cathaya_poster14/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster15 | 8 | Parent finishing / independent review | [cathaya_poster15](.runtime/model-quality/agent-rolling/cathaya_poster15/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / poster1 | 4 | Approved / committed | [cathaya_poster1](.runtime/model-quality/agent-rolling/cathaya_poster1/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
+| /root/luna_resume_unicorn | cjsCathayaValley3DModels | cathaya_furniture_02 / Guangzhou / baihe | 4 | Approved / committed | [cathaya_baihe_frame](.runtime/model-quality/agent-rolling/cathaya_baihe_frame/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
+| /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster2 | 8 | Approved / committed | [cathaya_poster2](.runtime/model-quality/agent-rolling/cathaya_poster2/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
+| /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster3 | 2 | Approved / committed | [cathaya_poster3](.runtime/model-quality/agent-rolling/cathaya_poster3/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
+| /root/luna_resume_oil_tank | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster4 | 2 | Approved / committed | [cathaya_poster4](.runtime/model-quality/agent-rolling/cathaya_poster4/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
+| /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster5 | 2 | Approved / committed | [cathaya_poster5](.runtime/model-quality/agent-rolling/cathaya_poster5/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
+| /root/luna_resume_sundries1 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster6 | 2 | Approved / committed | [cathaya_poster6](.runtime/model-quality/agent-rolling/cathaya_poster6/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
+| /root/luna_resume_ladder | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster8 | 2 | Approved / committed | [cathaya_poster8](.runtime/model-quality/agent-rolling/cathaya_poster8/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
+| /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster9 | 2 | Approved / committed | [cathaya_poster9](.runtime/model-quality/agent-rolling/cathaya_poster9/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
+| /root/luna_resume_unicorn | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster10 | 2 | Approved / committed | [cathaya_poster10](.runtime/model-quality/agent-rolling/cathaya_poster10/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
+| /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster11 | 2 | Approved / committed | [cathaya_poster11](.runtime/model-quality/agent-rolling/cathaya_poster11/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
+| /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster12 | 2 | Approved / committed | [cathaya_poster12](.runtime/model-quality/agent-rolling/cathaya_poster12/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
+| /root/luna_resume_oil_tank | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster13 | 2 | Approved / committed | [cathaya_poster13](.runtime/model-quality/agent-rolling/cathaya_poster13/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
+| /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster14 | 2 | Approved / committed | [cathaya_poster14](.runtime/model-quality/agent-rolling/cathaya_poster14/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
+| /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster15 | 8 | Approved / committed | [cathaya_poster15](.runtime/model-quality/agent-rolling/cathaya_poster15/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
 | /root/luna_resume_ladder | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster16 | 8 | Refining / reference matching | [cathaya_poster16](.runtime/model-quality/agent-rolling/cathaya_poster16/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster17 | 8 | Refining / reference matching | [cathaya_poster17](.runtime/model-quality/agent-rolling/cathaya_poster17/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster18 | 8 | Refining / reference matching | [cathaya_poster18](.runtime/model-quality/agent-rolling/cathaya_poster18/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster19 | 8 | Refining / reference matching | [cathaya_poster19](.runtime/model-quality/agent-rolling/cathaya_poster19/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster18 | 8 | Parent finishing / independent review | [cathaya_poster18](.runtime/model-quality/agent-rolling/cathaya_poster18/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster19 | 8 | Parent finishing / independent review | [cathaya_poster19](.runtime/model-quality/agent-rolling/cathaya_poster19/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsCathayaValley3DModels | cathaya_furniture_03 / Emoji / Unhappy | 2 | Parent finishing / independent review | [cathaya_emoji_unhappy](.runtime/model-quality/agent-rolling/cathaya_emoji_unhappy/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsCathayaValley3DModels | cathaya_furniture_03 / Emoji / Wet | 2 | Refining / reference matching | [cathaya_emoji_wet](.runtime/model-quality/agent-rolling/cathaya_emoji_wet/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_03 / Emoji / Windchill | 2 | Refining / reference matching | [cathaya_emoji_windchill](.runtime/model-quality/agent-rolling/cathaya_emoji_windchill/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_03 / Emoji / Windchill | 2 | Parent finishing / independent review | [cathaya_emoji_windchill](.runtime/model-quality/agent-rolling/cathaya_emoji_windchill/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansClutter01 / Desk Lamp | 1 | Refining / reference matching | [community_desk_lamp](.runtime/model-quality/agent-rolling/community_desk_lamp/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Spade | 2 | Refining / reference matching | [community_garden_spades](.runtime/model-quality/agent-rolling/community_garden_spades/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Step ladder | 2 | Refining / reference matching | [community_garden_step_ladder](.runtime/model-quality/agent-rolling/community_garden_step_ladder/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Stacked Wooden Cases | 1 | Refining / reference matching | [community_stacked_wooden_cases](.runtime/model-quality/agent-rolling/community_stacked_wooden_cases/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Wooden containers | 2 | Refining / reference matching | [community_wooden_containers](.runtime/model-quality/agent-rolling/community_wooden_containers/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Red / Lawnmower | 2 | Refining / reference matching | [community_red_lawnmower](.runtime/model-quality/agent-rolling/community_red_lawnmower/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -1003,26 +1006,29 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **cathaya_corpse2** — Parent finishing / independent review; `.runtime/model-quality/cathaya-corpse2-parent`.
 - **cathaya_plastic_skeleton** — Parent finishing / independent review; `.runtime/model-quality/cathaya-plastic-skeleton-parent`.
 - **cathaya_emoji_restricted** — Parent finishing / independent review; `.runtime/model-quality/cathaya-emoji-restricted-parent`.
-- **cathaya_poster1** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster1-parent`.
+- **cathaya_poster1** — Approved / committed; `.runtime/model-quality/cathaya-poster1-parent`.
 - **cathaya_corpse1** — Parent finishing / independent review; `.runtime/model-quality/cathaya-corpse1-parent`.
 - **cathaya_corpse3** — Parent finishing / independent review; `.runtime/model-quality/cathaya-corpse3-parent`.
-- **cathaya_poster5** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster5-parent`.
-- **cathaya_baihe_frame** — Parent finishing / independent review; `.runtime/model-quality/cathaya-baihe-frame-parent`.
-- **cathaya_poster3** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster3-parent`.
-- **cathaya_poster2** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster2-parent`.
-- **cathaya_poster4** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster4-parent`.
-- **cathaya_poster11** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster11-parent`.
-- **cathaya_poster9** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster9-parent`.
-- **cathaya_poster8** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster8-parent`.
+- **cathaya_poster5** — Approved / committed; `.runtime/model-quality/cathaya-poster5-parent`.
+- **cathaya_baihe_frame** — Approved / committed; `.runtime/model-quality/cathaya-baihe-frame-parent`.
+- **cathaya_poster3** — Approved / committed; `.runtime/model-quality/cathaya-poster3-parent`.
+- **cathaya_poster2** — Approved / committed; `.runtime/model-quality/cathaya-poster2-parent`.
+- **cathaya_poster4** — Approved / committed; `.runtime/model-quality/cathaya-poster4-parent`.
+- **cathaya_poster11** — Approved / committed; `.runtime/model-quality/cathaya-poster11-parent`.
+- **cathaya_poster9** — Approved / committed; `.runtime/model-quality/cathaya-poster9-parent`.
+- **cathaya_poster8** — Approved / committed; `.runtime/model-quality/cathaya-poster8-parent`.
 - **cathaya_plastic_hazmat** — Parent finishing / independent review; `.runtime/model-quality/cathaya-plastic-hazmat-parent`.
-- **cathaya_poster10** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster10-parent`.
-- **cathaya_poster14** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster14-parent`.
-- **cathaya_poster6** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster6-parent`.
+- **cathaya_poster10** — Approved / committed; `.runtime/model-quality/cathaya-poster10-parent`.
+- **cathaya_poster14** — Approved / committed; `.runtime/model-quality/cathaya-poster14-parent`.
+- **cathaya_poster6** — Approved / committed; `.runtime/model-quality/cathaya-poster6-parent`.
 - **cathaya_head1** — Parent finishing / independent review; `.runtime/model-quality/cathaya-head1-parent`.
-- **cathaya_poster12** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster12-parent`.
-- **cathaya_poster13** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster13-parent`.
+- **cathaya_poster12** — Approved / committed; `.runtime/model-quality/cathaya-poster12-parent`.
+- **cathaya_poster13** — Approved / committed; `.runtime/model-quality/cathaya-poster13-parent`.
 - **cathaya_emoji_unhappy** — Parent finishing / independent review; `.runtime/model-quality/cathaya-emoji-unhappy-parent`.
-- **cathaya_poster15** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster15-parent`.
+- **cathaya_poster15** — Approved / committed; `.runtime/model-quality/cathaya-poster15-parent`.
+- **cathaya_emoji_windchill** — Parent finishing / independent review; `.runtime/model-quality/cathaya-emoji-windchill-parent`.
+- **cathaya_poster18** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster18-parent`.
+- **cathaya_poster19** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster19-parent`.
 
 ## Gate before immediate reassignment
 
