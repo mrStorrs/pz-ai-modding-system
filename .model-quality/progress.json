@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "5267d2d9e619d5eb3fb9fd8496fec72ece7a4338",
+      "review_commit": "1a30353c926da5ec7cd12d8aba114ee771f93a03",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -16973,24 +16973,27 @@
           "sprites": [
             "shisan_rpd7_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-art-room-portraits-pack-review-v1",
+          "review_commit": "1a30353c926da5ec7cd12d8aba114ee771f93a03"
         },
         "621a39434c85": {
           "label": "shisan_rpd7 / Art Room / photo2",
           "sprites": [
             "shisan_rpd7_38"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-art-room-portraits-pack-review-v1",
+          "review_commit": "1a30353c926da5ec7cd12d8aba114ee771f93a03"
         },
         "db6abc6a230c": {
           "label": "shisan_rpd7 / Art Room / photo3",
           "sprites": [
             "shisan_rpd7_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-art-room-portraits-pack-review-v1",
+          "review_commit": "1a30353c926da5ec7cd12d8aba114ee771f93a03"
         },
         "ef8c7014837c": {
           "label": "shisan_rpd7 / Art Room / sculpture1",

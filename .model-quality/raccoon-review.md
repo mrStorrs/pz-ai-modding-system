@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **368/568 families and 1,105/1,621 variants reviewed.**
+2026-11-18. **371/568 families and 1,108/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-200 families and 516 variants are not yet completed. In-game checks remain pending.
+197 families and 513 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,725,678 triangles, maximum 4,992, 26 atlas pages, 262,512,640 RGBA
-bytes with four mip levels (250.35 MiB).
+budget: 1,725,774 triangles, maximum 4,992, 26 atlas pages, 268,083,200 RGBA
+bytes with four mip levels (255.66 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3727,3 +3727,22 @@ Rollback `.runtime/model-quality/raccoon-refined-water-cooler-and-office-cabinet
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-water-cooler-and-office-cabinets integration: `5267d2d9e619d5eb3fb9fd8496fec72ece7a4338`.
+
+
+# Parent approval: three measured Art Room portraits
+
+Parent replaced open/disconnected rails, random swatches, a detached backing and coincident rear caps with one continuous source-carved shell per portrait. Raised two-stage frame rings, recessed original prints, finite beveled edges and full wall-contact backing form one outward positive closed component each. Real normal-depth extrusion keeps lateral coordinates fixed rather than shearing along the camera ray. Source corners and openings are independently measured; no print or carved frame is replaced by a generic texture. Actual original-source projection uses the established half-texel convention and real normal shading with bounded exposure, documented per physical face in parent-exposure.json. Hidden backing finish is inferred from the source wood; no emission is used.
+
+Native loading passes 3 bindings /108 triangles (36 each). Serialized topology independently passes positive volume, consistent winding, no open/multiple/duplicate/degenerate edges and one continuous component per model. The installed native loader confirms finite outward wall contact for E axis0 and S axis2 at native0.5, areas .376052115910/.541180342493/.335364477015. Source/cache/localUV cold/warm/reverse checks pass with unchanged source hashes. All source art, actual exported front/rear/side and fixed-scale source comparisons personally inspected. Silhouette IoU .9271/.9121/.9688, source corners within1pixel overall; source antialiasing and finite sides account for residual contour differences. Original IDs/metadata/art remain unchanged. No remaining static findings. In-game placement/pickup/lighting and measured frame times remain untested.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,725,774
+triangles, max 4,992, 26 pages and 255.66 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-art-room-portraits-geometry-delta.json` verifies all 1,614 outside-target
+vertex/normal streams and source metadata against 5267d2d9e619d5eb3fb9fd8496fec72ece7a4338. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-art-room-portraits-before-20261118-042623` contains 1,684 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-art-room-portraits integration: `1a30353c926da5ec7cd12d8aba114ee771f93a03`.

@@ -6383,10 +6383,10 @@
         "shisan_rpd7_37"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/art_room_photo1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "1a30353c926da5ec7cd12d8aba114ee771f93a03",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -6423,9 +6423,11 @@
         "shisan_rpd7_23"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/art_room_sculpture1",
-      "parent_findings": [],
+      "parent_findings": [
+        "Independently verify view-specific rotations: both S/E showing the front does not alone justify S/E=0; standard S0/E270 also shows two front quadrants. Check actual source pose/geometry, not a material-only silhouette fit."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -6438,10 +6440,10 @@
         "shisan_rpd7_38"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/art_room_photo2",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "1a30353c926da5ec7cd12d8aba114ee771f93a03",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -6485,10 +6487,10 @@
         "shisan_rpd7_39"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/art_room_photo3",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "1a30353c926da5ec7cd12d8aba114ee771f93a03",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -6530,7 +6532,7 @@
         "shisan_rpd7_26"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/art_room_sculpture3",
       "parent_findings": [],
       "approved_commit": null,
@@ -6565,7 +6567,7 @@
         "shisan_rpd7_10"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/east_office_lockers2",
       "parent_findings": [],
       "approved_commit": null,
@@ -6580,7 +6582,7 @@
         "shisan_rpd7_27"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/art_room_sculpture4",
       "parent_findings": [],
       "approved_commit": null,
@@ -6631,6 +6633,70 @@
       "agent": "/root/luna_resume_friend_table2",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/police_roadblocks",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "back_room_boss_table",
+      "family": "shisan_rpd7 / back room / Boss table",
+      "sprites": [
+        "shisan_rpd7_64",
+        "shisan_rpd7_65",
+        "shisan_rpd7_66",
+        "shisan_rpd7_67"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/back_room_boss_table",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "back_room_bookshelf1",
+      "family": "shisan_rpd7 / back room / Bookshelf1",
+      "sprites": [
+        "shisan_rpd7_62",
+        "shisan_rpd7_63"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/back_room_bookshelf1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "garage_oil_tank",
+      "family": "shisan_rpd7 / Garage / oil tank",
+      "sprites": [
+        "shisan_rpd7_101"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/garage_oil_tank",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "back_room_small_bookshelf",
+      "family": "shisan_rpd7 / back room / Small bookshelf",
+      "sprites": [
+        "shisan_rpd7_73"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/back_room_small_bookshelf",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -7605,13 +7671,15 @@
     },
     {
       "family": "art_room_photo2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/art-room-photo2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/art-room-photo2-parent",
+      "approved_commit": "1a30353c926da5ec7cd12d8aba114ee771f93a03"
     },
     {
       "family": "art_room_photo1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/art-room-photo1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/art-room-photo1-parent",
+      "approved_commit": "1a30353c926da5ec7cd12d8aba114ee771f93a03"
     },
     {
       "family": "art_room_crate5",
@@ -7640,21 +7708,42 @@
     },
     {
       "family": "art_room_photo3",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/art-room-photo3-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/art-room-photo3-parent",
+      "approved_commit": "1a30353c926da5ec7cd12d8aba114ee771f93a03"
     },
     {
       "family": "east_office_desk3",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/east-office-desk3-parent"
+    },
+    {
+      "family": "art_room_sculpture1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/art-room-sculpture1-parent"
+    },
+    {
+      "family": "art_room_sculpture4",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/art-room-sculpture4-parent"
+    },
+    {
+      "family": "art_room_sculpture3",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/art-room-sculpture3-parent"
+    },
+    {
+      "family": "east_office_lockers2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/east-office-lockers2-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine round water cooler and source worn office cabinets committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "5267d2d9e619d5eb3fb9fd8496fec72ece7a4338",
-    "last_approved_asset_commit": "5267d2d9e619d5eb3fb9fd8496fec72ece7a4338",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-water-cooler-and-office-cabinets-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-water-cooler-and-office-cabinets-v1-build.log"
+    "status": "Rebuild source carved portraits with continuous supported frames committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "1a30353c926da5ec7cd12d8aba114ee771f93a03",
+    "last_approved_asset_commit": "1a30353c926da5ec7cd12d8aba114ee771f93a03",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-art-room-portraits-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-art-room-portraits-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",
