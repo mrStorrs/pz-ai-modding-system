@@ -4989,7 +4989,7 @@
         "shisan_rpd5_6"
       ],
       "agent": "/root/luna_device2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_device2",
       "parent_findings": [],
       "approved_commit": null,
@@ -5072,7 +5072,7 @@
         "shisan_rpd5_27"
       ],
       "agent": "/root/luna_grocery_rack2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_device7",
       "parent_findings": [],
       "approved_commit": null,
@@ -5121,14 +5121,14 @@
         "shisan_rpd5_14",
         "shisan_rpd5_15"
       ],
-      "agent": "/root/luna_grocery_rack1",
+      "agent": "/root/luna_resume_sundries1",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_sundries1",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
-      "model_configuration": "Existing explicit model session retained across family handoff"
+      "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
     },
     {
       "slug": "boiler_room_office_desk",
@@ -5137,14 +5137,14 @@
         "shisan_rpd5_16",
         "shisan_rpd5_17"
       ],
-      "agent": "/root/luna_police_flag",
+      "agent": "/root/luna_resume_office_desk",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_office_desk",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
-      "model_configuration": "Existing explicit model session retained across family handoff"
+      "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
     },
     {
       "slug": "boiler_room_table1",
@@ -5153,14 +5153,14 @@
         "shisan_rpd5_28",
         "shisan_rpd5_29"
       ],
-      "agent": "/root/luna_boss_chair1",
+      "agent": "/root/luna_resume_boiler_table",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_table1",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
-      "model_configuration": "Existing explicit model session retained across family handoff"
+      "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
     },
     {
       "slug": "boiler_room_chair1",
@@ -5168,14 +5168,14 @@
       "sprites": [
         "shisan_rpd5_18"
       ],
-      "agent": "/root/luna_device1",
+      "agent": "/root/luna_resume_boiler_chair",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_chair1",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
-      "model_configuration": "Existing explicit model session retained across family handoff"
+      "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
     },
     {
       "slug": "boiler_room_oil_tank",
@@ -5183,14 +5183,14 @@
       "sprites": [
         "shisan_rpd5_19"
       ],
-      "agent": "/root/luna_american_flag",
+      "agent": "/root/luna_resume_oil_tank",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_oil_tank",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
-      "model_configuration": "Existing explicit model session retained across family handoff"
+      "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
     },
     {
       "slug": "boiler_room_ladder",
@@ -5198,14 +5198,14 @@
       "sprites": [
         "shisan_rpd5_30"
       ],
-      "agent": "/root/luna_table1",
+      "agent": "/root/luna_resume_ladder",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_ladder",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
-      "model_configuration": "Existing explicit model session retained across family handoff"
+      "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
     },
     {
       "slug": "friendship_hall_unicorn",
@@ -5214,14 +5214,44 @@
         "shisan_rpd5_42",
         "shisan_rpd5_43"
       ],
-      "agent": "/root/luna_device3",
+      "agent": "/root/luna_resume_unicorn",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/friendship_hall_unicorn",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
-      "model_configuration": "Existing explicit model session retained across family handoff"
+      "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
+    },
+    {
+      "slug": "friendship_hall_table1",
+      "family": "shisan_rpd5 / Friendship hall / Table1",
+      "sprites": [
+        "shisan_rpd5_44"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/friendship_hall_table1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
+    },
+    {
+      "slug": "friendship_hall_table2",
+      "family": "shisan_rpd5 / Friendship hall / Table2",
+      "sprites": [
+        "shisan_rpd5_45"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/friendship_hall_table2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
     }
   ],
   "parent_queue": [
@@ -5798,6 +5828,16 @@
       "family": "police_blackboard",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/police-blackboard-parent"
+    },
+    {
+      "family": "boiler_room_device7",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/boiler-room-device7-parent"
+    },
+    {
+      "family": "boiler_room_device2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/boiler-room-device2-parent"
     }
   ],
   "finishing_checkpoint": {
