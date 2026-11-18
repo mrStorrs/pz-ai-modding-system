@@ -6569,10 +6569,10 @@
         "shisan_rpd7_10"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/east_office_lockers2",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "0366a37fe77c0aabd89d1423bcacc18d5c745971",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -7700,7 +7700,7 @@
         "shisan_wasteland_47"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_obstacle3",
       "parent_findings": [],
       "approved_commit": null,
@@ -7718,9 +7718,11 @@
         "shisan_wasteland_3"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_obstacle4",
-      "parent_findings": [],
+      "parent_findings": [
+        "Frozen final draft is not promotable: builder reports obvious sack/pallet/sign/pose mismatch, S/E whole IoU .573/.641; parent owns all remaining corrections. Native topology alone does not establish source match."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -7754,7 +7756,7 @@
         "shisan_wasteland_11"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_obstacle6",
       "parent_findings": [],
       "approved_commit": null,
@@ -7774,7 +7776,7 @@
         "shisan_wasteland_21"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_obstacle7",
       "parent_findings": [],
       "approved_commit": null,
@@ -7807,7 +7809,7 @@
         "shisan_poster_26"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/solar_energy_sign1",
       "parent_findings": [],
       "approved_commit": null,
@@ -7824,7 +7826,7 @@
         "shisan_poster_29"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/solar_energy_sign2",
       "parent_findings": [],
       "approved_commit": null,
@@ -7856,7 +7858,7 @@
         "shisan_poster_55"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/god_yiyan_dingzhen",
       "parent_findings": [],
       "approved_commit": null,
@@ -7872,7 +7874,7 @@
         "shisan_poster_63"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/god_aminuosi",
       "parent_findings": [],
       "approved_commit": null,
@@ -7887,8 +7889,175 @@
         "shisan_resident_20"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/resident_skeleton3",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_leon1",
+      "family": "shisan_resident / Leon Scott Kennedy1",
+      "sprites": [
+        "shisan_resident_52"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_leon1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_jill1",
+      "family": "shisan_resident / Jill Valentine1",
+      "sprites": [
+        "shisan_resident_53"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_jill1",
+      "parent_findings": [
+        "Frozen draft minimumZ.000156 does not prove exact finite floor contact; parent must inspect real support/cap and native Cooker grounding, as well as pose/finish."
+      ],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_leon2",
+      "family": "shisan_resident / Leon Scott Kennedy2",
+      "sprites": [
+        "shisan_resident_56"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_leon2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_ada1",
+      "family": "shisan_resident / Ada Wong1",
+      "sprites": [
+        "shisan_resident_48"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_ada1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_claire1",
+      "family": "shisan_resident / Claire Redfield1",
+      "sprites": [
+        "shisan_resident_57"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_claire1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_ada2",
+      "family": "shisan_resident / Ada Wong2",
+      "sprites": [
+        "shisan_resident_49"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_ada2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_ashley1",
+      "family": "shisan_resident / Ashley Graham1",
+      "sprites": [
+        "shisan_resident_58"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_ashley1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_ashley2",
+      "family": "shisan_resident / Ashley Graham2",
+      "sprites": [
+        "shisan_resident_59"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_ashley2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_tifa1",
+      "family": "shisan_resident / Tifa Lockhart1",
+      "sprites": [
+        "shisan_resident_54"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_tifa1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_dimitrescu1",
+      "family": "shisan_resident / Lady Dimitrescu1",
+      "sprites": [
+        "shisan_resident_50"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_dimitrescu1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_dimitrescu2",
+      "family": "shisan_resident / Lady Dimitrescu2",
+      "sprites": [
+        "shisan_resident_51"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_dimitrescu2",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -8931,8 +9100,9 @@
     },
     {
       "family": "east_office_lockers2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/east-office-lockers2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/east-office-lockers2-parent",
+      "approved_commit": "0366a37fe77c0aabd89d1423bcacc18d5c745971"
     },
     {
       "family": "trash_bag1",
@@ -9294,14 +9464,69 @@
       "family": "god_xianbei",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/god-xianbei-parent"
+    },
+    {
+      "family": "god_yiyan_dingzhen",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/god-yiyan-dingzhen-parent"
+    },
+    {
+      "family": "wasteland_discard_obstacle7",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-discard-obstacle7-parent"
+    },
+    {
+      "family": "wasteland_discard_obstacle3",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-discard-obstacle3-parent"
+    },
+    {
+      "family": "wasteland_discard_obstacle6",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-discard-obstacle6-parent"
+    },
+    {
+      "family": "god_aminuosi",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/god-aminuosi-parent"
+    },
+    {
+      "family": "resident_skeleton3",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-skeleton3-parent"
+    },
+    {
+      "family": "resident_leon1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-leon1-parent"
+    },
+    {
+      "family": "wasteland_discard_obstacle4",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-discard-obstacle4-parent"
+    },
+    {
+      "family": "solar_energy_sign2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/solar-energy-sign2-parent"
+    },
+    {
+      "family": "resident_jill1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/resident-jill1-parent"
+    },
+    {
+      "family": "solar_energy_sign1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/solar-energy-sign1-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Rebuild opaque copier with real paper cavities and molded supports committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "ab9214c04677ac6930258054f688d62d50655cc1",
-    "last_approved_asset_commit": "ab9214c04677ac6930258054f688d62d50655cc1",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-opaque-office-copier-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-opaque-office-copier-v1-build.log"
+    "status": "Rebuild office counter contents as real supported books and parcel committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "0366a37fe77c0aabd89d1423bcacc18d5c745971",
+    "last_approved_asset_commit": "0366a37fe77c0aabd89d1423bcacc18d5c745971",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-office-counter-contents-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-office-counter-contents-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

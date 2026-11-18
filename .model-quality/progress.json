@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "ab9214c04677ac6930258054f688d62d50655cc1",
+      "review_commit": "0366a37fe77c0aabd89d1423bcacc18d5c745971",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -17061,8 +17061,9 @@
           "sprites": [
             "shisan_rpd7_10"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-office-counter-contents-pack-review-v1",
+          "review_commit": "0366a37fe77c0aabd89d1423bcacc18d5c745971"
         },
         "60e33a3fd53b": {
           "label": "shisan_rpd7 / East District Office / office desk3",

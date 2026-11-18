@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **382/568 families and 1,129/1,621 variants reviewed.**
+2026-11-18. **383/568 families and 1,130/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-186 families and 492 variants are not yet completed. In-game checks remain pending.
+185 families and 491 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,736,500 triangles, maximum 4,992, 27 atlas pages, 275,742,720 RGBA
-bytes with four mip levels (262.97 MiB).
+budget: 1,736,692 triangles, maximum 4,992, 27 atlas pages, 281,313,280 RGBA
+bytes with four mip levels (268.28 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3930,3 +3930,22 @@ Rollback `.runtime/model-quality/raccoon-refined-opaque-office-copier-before-202
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-opaque-office-copier integration: `ab9214c04677ac6930258054f688d62d50655cc1`.
+
+
+# Parent approval: office wood counter with real leaning file and binders
+
+Parent corrected the misleading Lockers2 draft interpretation from its actual source: a wooden counter with stacked papers, a leaning red file, two upright navy binders and a cream parcel. Draft binder geometry projected onto the wrong side of the tile and its blue detail was printed on an oversized parcel. Rebuilt those as separate correctly placed volumes, narrowed/repositioned the parcel, modeled a closed leaning page block with red cover and its observed pale rear leaf, refit the paper stack and slender ground feet, and removed a fully hidden lower rail. The file is actually supported by its rear leaf and the countertop. Replaced samples outside the physical source silhouette and the alleged navy crop(which was brown); sampled true navy/pale paper/wood/cardboard patches. Underlying wood fields exclude foreground contents with a small border and retain only own wood-colored samples. All surfaces are opaque; exact source art is not used to hide wrong silhouette geometry. Hidden rear finish, rear-leaf depth and underlying tabletop grain are restrained inferences; the latter uses own front grain matched to observed clear-top color. Source IDs/properties/art remain unchanged.
+
+Final own-paper-v7 native loads1binding/204triangles. Actual serialized17 positive closed components,14 real support contacts and4 finite floor roots; zero duplicate/degenerate/unpaired/multiple edges. Native Cooker confirms floor0, height1.129999995,8 outward floor triangles and.014399999356 finite contact area. Source/cache/cold/warm/reverse/localUV checks pass. Personally inspected original, final actual front/rear/side and fixed-source pair. Whole source bounds0,140..93,254 versus actual0,140..92,253; IoU approximately.898, with original painted ground shadow excluded from geometry. Corresponding paper, box, cap and feet anchors were measured independently of fitted previews. Real normals retained, no emission; source-facing paint has bounded native-plane exposure compensation, whose lightest paper highlights can clip. No remaining static findings. In-game placement, pickup/container use and measured frame times remain pending.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,736,692
+triangles, max 4,992, 27 pages and 268.28 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-office-counter-contents-geometry-delta.json` verifies all 1,616 outside-target
+vertex/normal streams and source metadata against ab9214c04677ac6930258054f688d62d50655cc1. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-office-counter-contents-before-20261118-074801` contains 1,686 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-office-counter-contents integration: `0366a37fe77c0aabd89d1423bcacc18d5c745971`.
