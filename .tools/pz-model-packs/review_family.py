@@ -140,6 +140,14 @@ if __name__ == "__main__":
         default=ROOT
         / ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
     )
-    parser.add_argument("--before", type=Path, default=ROOT / "cjsRaccoonCity3DModels")
+    parser.add_argument(
+        "--before",
+        type=Path,
+        help="Baseline pack; defaults to the primary copy of --approved when available",
+    )
     args = parser.parse_args()
-    review(args.module.resolve(), args.sprites, args.output, args.approved, args.before)
+    baseline = args.before
+    if baseline is None:
+        primary = ROOT / args.approved.name
+        baseline = primary if (primary / "coverage.json").is_file() else args.approved
+    review(args.module.resolve(), args.sprites, args.output, args.approved, baseline)
