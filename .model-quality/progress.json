@@ -3,7 +3,7 @@
   "packs": {
     "cjsCathayaValley3DModels": {
       "source": "cjsCathayaValley3DModels",
-      "review_commit": "9caf09c26302c2ca3844d8cadeba599353daa87e",
+      "review_commit": "f36e8b3026d4bc72d4c7d4302df81081f495e558",
       "installed_commit": "a14ce31ca3994b17038971f2feeb5814b180f683",
       "runtime": "pending",
       "families": {
@@ -362,8 +362,9 @@
             "cathaya_furniture_02_54",
             "cathaya_furniture_02_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-final-wall-print-families-pack-review-v1",
+          "review_commit": "f36e8b3026d4bc72d4c7d4302df81081f495e558"
         },
         "000f22df1848": {
           "label": "cathaya_furniture_02 / Cathaya / Poster17",
@@ -377,8 +378,9 @@
             "cathaya_furniture_02_62",
             "cathaya_furniture_02_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-final-wall-print-families-pack-review-v1",
+          "review_commit": "f36e8b3026d4bc72d4c7d4302df81081f495e558"
         },
         "31970109a4b8": {
           "label": "cathaya_furniture_02 / Cathaya / Poster18",
@@ -392,8 +394,9 @@
             "cathaya_furniture_02_70",
             "cathaya_furniture_02_71"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-final-wall-print-families-pack-review-v1",
+          "review_commit": "f36e8b3026d4bc72d4c7d4302df81081f495e558"
         },
         "2c2b383f72ee": {
           "label": "cathaya_furniture_02 / Cathaya / Poster19",
@@ -407,8 +410,9 @@
             "cathaya_furniture_02_86",
             "cathaya_furniture_02_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-final-wall-print-families-pack-review-v1",
+          "review_commit": "f36e8b3026d4bc72d4c7d4302df81081f495e558"
         },
         "1d5e0fcab6ef": {
           "label": "cathaya_furniture_02 / Cathaya / Poster2",

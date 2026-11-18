@@ -600,22 +600,27 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_oil_tank | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster13 | 2 | Approved / committed | [cathaya_poster13](.runtime/model-quality/agent-rolling/cathaya_poster13/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
 | /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster14 | 2 | Approved / committed | [cathaya_poster14](.runtime/model-quality/agent-rolling/cathaya_poster14/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
 | /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster15 | 8 | Approved / committed | [cathaya_poster15](.runtime/model-quality/agent-rolling/cathaya_poster15/REPORT.md) | 2424f3316397490afbedf51997021b8ebd20820c |
-| /root/luna_resume_ladder | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster16 | 8 | Parent finishing / independent review | [cathaya_poster16](.runtime/model-quality/agent-rolling/cathaya_poster16/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster17 | 8 | Refining / reference matching | [cathaya_poster17](.runtime/model-quality/agent-rolling/cathaya_poster17/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster18 | 8 | Parent finishing / independent review | [cathaya_poster18](.runtime/model-quality/agent-rolling/cathaya_poster18/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster19 | 8 | Parent finishing / independent review | [cathaya_poster19](.runtime/model-quality/agent-rolling/cathaya_poster19/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster16 | 8 | Approved / committed | [cathaya_poster16](.runtime/model-quality/agent-rolling/cathaya_poster16/REPORT.md) | f36e8b3026d4bc72d4c7d4302df81081f495e558 |
+| /root/luna_resume_office_desk | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster17 | 8 | Approved / committed | [cathaya_poster17](.runtime/model-quality/agent-rolling/cathaya_poster17/REPORT.md) | f36e8b3026d4bc72d4c7d4302df81081f495e558 |
+| /root/luna_resume_unicorn | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster18 | 8 | Approved / committed | [cathaya_poster18](.runtime/model-quality/agent-rolling/cathaya_poster18/REPORT.md) | f36e8b3026d4bc72d4c7d4302df81081f495e558 |
+| /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_02 / Cathaya / Poster19 | 8 | Approved / committed | [cathaya_poster19](.runtime/model-quality/agent-rolling/cathaya_poster19/REPORT.md) | f36e8b3026d4bc72d4c7d4302df81081f495e558 |
 | /root/luna_resume_sundries1 | cjsCathayaValley3DModels | cathaya_furniture_03 / Emoji / Unhappy | 2 | Approved / committed | [cathaya_emoji_unhappy](.runtime/model-quality/agent-rolling/cathaya_emoji_unhappy/REPORT.md) | 9caf09c26302c2ca3844d8cadeba599353daa87e |
 | /root/luna_resume_boiler_table | cjsCathayaValley3DModels | cathaya_furniture_03 / Emoji / Wet | 2 | Approved / committed | [cathaya_emoji_wet](.runtime/model-quality/agent-rolling/cathaya_emoji_wet/REPORT.md) | 9caf09c26302c2ca3844d8cadeba599353daa87e |
 | /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_03 / Emoji / Windchill | 2 | Approved / committed | [cathaya_emoji_windchill](.runtime/model-quality/agent-rolling/cathaya_emoji_windchill/REPORT.md) | 9caf09c26302c2ca3844d8cadeba599353daa87e |
-| /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansClutter01 / Desk Lamp | 1 | Refining / reference matching | [community_desk_lamp](.runtime/model-quality/agent-rolling/community_desk_lamp/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Spade | 2 | Refining / reference matching | [community_garden_spades](.runtime/model-quality/agent-rolling/community_garden_spades/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Step ladder | 2 | Refining / reference matching | [community_garden_step_ladder](.runtime/model-quality/agent-rolling/community_garden_step_ladder/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Stacked Wooden Cases | 1 | Refining / reference matching | [community_stacked_wooden_cases](.runtime/model-quality/agent-rolling/community_stacked_wooden_cases/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansClutter01 / Desk Lamp | 1 | Parent finishing / independent review | [community_desk_lamp](.runtime/model-quality/agent-rolling/community_desk_lamp/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Spade | 2 | Parent finishing / independent review | [community_garden_spades](.runtime/model-quality/agent-rolling/community_garden_spades/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Step ladder | 2 | Parent finishing / independent review | [community_garden_step_ladder](.runtime/model-quality/agent-rolling/community_garden_step_ladder/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Stacked Wooden Cases | 1 | Parent finishing / independent review | [community_stacked_wooden_cases](.runtime/model-quality/agent-rolling/community_stacked_wooden_cases/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Wooden containers | 2 | Refining / reference matching | [community_wooden_containers](.runtime/model-quality/agent-rolling/community_wooden_containers/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Red / Lawnmower | 2 | Parent finishing / independent review | [community_red_lawnmower](.runtime/model-quality/agent-rolling/community_red_lawnmower/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | DylansClutter01 / Musical Instrument | 2 | Refining / reference matching | [community_musical_instruments](.runtime/model-quality/agent-rolling/community_musical_instruments/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Garden Gnome | 2 | Refining / reference matching | [community_garden_gnomes](.runtime/model-quality/agent-rolling/community_garden_gnomes/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Wheelbarrow | 4 | Refining / reference matching | [community_wheelbarrows](.runtime/model-quality/agent-rolling/community_wheelbarrows/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Used Cardboard Crates | 4 | Refining / reference matching | [community_used_cardboard_crates](.runtime/model-quality/agent-rolling/community_used_cardboard_crates/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Flowers Container | 2 | Refining / reference matching | [community_flower_containers](.runtime/model-quality/agent-rolling/community_flower_containers/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Flower Barrel | 5 | Refining / reference matching | [community_flower_barrels](.runtime/model-quality/agent-rolling/community_flower_barrels/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Green shelves | 2 | Refining / reference matching | [community_green_shelves](.runtime/model-quality/agent-rolling/community_green_shelves/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Garden Fencing | 6 | Refining / reference matching | [community_garden_fencing](.runtime/model-quality/agent-rolling/community_garden_fencing/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -1030,11 +1035,16 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **cathaya_emoji_unhappy** — Approved / committed; `.runtime/model-quality/cathaya-emoji-unhappy-parent`.
 - **cathaya_poster15** — Approved / committed; `.runtime/model-quality/cathaya-poster15-parent`.
 - **cathaya_emoji_windchill** — Approved / committed; `.runtime/model-quality/cathaya-emoji-windchill-parent`.
-- **cathaya_poster18** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster18-parent`.
-- **cathaya_poster19** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster19-parent`.
+- **cathaya_poster18** — Approved / committed; `.runtime/model-quality/cathaya-poster18-parent`.
+- **cathaya_poster19** — Approved / committed; `.runtime/model-quality/cathaya-poster19-parent`.
 - **cathaya_emoji_wet** — Approved / committed; `.runtime/model-quality/cathaya-emoji-wet-parent`.
-- **cathaya_poster16** — Parent finishing / independent review; `.runtime/model-quality/cathaya-poster16-parent`.
+- **cathaya_poster16** — Approved / committed; `.runtime/model-quality/cathaya-poster16-parent`.
 - **community_red_lawnmower** — Parent finishing / independent review; `.runtime/model-quality/community-red-lawnmower-parent`.
+- **cathaya_poster17** — Approved / committed; `.runtime/model-quality/cathaya-poster17-parent`.
+- **community_stacked_wooden_cases** — Parent finishing / independent review; `.runtime/model-quality/community-stacked-wooden-cases-parent`.
+- **community_garden_step_ladder** — Parent finishing / independent review; `.runtime/model-quality/community-garden-step-ladder-parent`.
+- **community_desk_lamp** — Parent finishing / independent review; `.runtime/model-quality/community-desk-lamp-parent`.
+- **community_garden_spades** — Parent finishing / independent review; `.runtime/model-quality/community-garden-spades-parent`.
 
 ## Gate before immediate reassignment
 

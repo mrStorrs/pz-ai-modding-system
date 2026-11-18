@@ -387,6 +387,10 @@ from cathaya_emoji_zombie import make as cathaya_emoji_zombie_model
 from cathaya_emoji_unhappy import make as cathaya_emoji_unhappy_model
 from cathaya_emoji_wet import make as cathaya_emoji_wet_model
 from cathaya_emoji_windchill import make as cathaya_emoji_windchill_model
+from cathaya_poster16 import make as cathaya_poster16_model
+from cathaya_poster18 import make as cathaya_poster18_model
+from cathaya_poster19 import make as cathaya_poster19_model
+from cathaya_poster17 import make as cathaya_poster17_model
 from raccoon_east_office_lockers2 import make as raccoon_east_office_lockers2_model
 from raccoon_east_office_printer import make as raccoon_east_office_printer_model
 from raccoon_wasteland_boulders import make as raccoon_wasteland_boulders_model
@@ -1168,6 +1172,10 @@ def build(owner, update=False, output=None):
             partial(cathaya_emoji_unhappy_model, source_art=art),
             partial(cathaya_emoji_wet_model, source_art=art),
             partial(cathaya_emoji_windchill_model, source_art=art),
+            partial(cathaya_poster16_model, source_art=art),
+            partial(cathaya_poster18_model, source_art=art),
+            partial(cathaya_poster19_model, source_art=art),
+            partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
             partial(raccoon_wasteland_boulders_model, source_art=art),

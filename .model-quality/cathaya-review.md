@@ -1,10 +1,10 @@
 # cjsCathayaValley3DModels source quality review
 
-2026-11-18. **37/88 families and 89/256 variants reviewed.**
+2026-11-18. **41/88 families and 121/256 variants reviewed.**
 
-51 families and 167 variants are not yet completed. In-game checks remain pending.
+47 families and 135 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 71,836 triangles, maximum 3,008, 4 atlas pages, 38,993,920 RGBA
+Current native budget: 72,020 triangles, maximum 3,008, 4 atlas pages, 38,993,920 RGBA
 bytes with four mip levels (37.19 MiB).
 These are static asset checks; in-game checks remain pending.
 All 310 offline regressions.
@@ -56,3 +56,27 @@ Rollback `.runtime/model-quality/cathaya-emoji-cutout-families-before-20261118-1
 before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
 
 Approved emoji-cutout-families integration: `9caf09c26302c2ca3844d8cadeba599353daa87e`.
+
+
+### Final four Cathaya multi-cell poster families
+
+Completed Poster16/17/18/19:32 sprites, eight full four-cell prints. Personally inspected original E/S art, complete metadata, all final source/previous/front/rear/side assemblies and32 individual fixed-scale source pairs. Original prints, text, contents and local/grid origins are preserved. The models use real finite2–3mm paper sheets and opaque source-sampled inferred backs, independently supported at wall X/Y=-0.5.
+
+Parent corrected section ownership on Poster16/17/19. Uniform64px or nominal world-cell cuts had assigned neighboring source artwork to some individual sprites even though the full prints looked correct. The final source-band cuts derive from original packed alpha bounds, original trim and world grid offsets, with each adjacent seam owned exclusively. Poster19 raw section silhouette minimum improved .8250 to .9958; Poster17 improved .8036 to .9822 and Poster16 .8695 to .9678. Remaining small Poster16 differences reflect intentional overlapping bleed in the original tile crops; retaining both overlapping copies would duplicate shared paper geometry. Whole assemblies remain aligned, with final source-camera IoU .9975–.9996; final individual IoU .9678–1.0. Parent also corrected source half-texel and front-depth UV sampling for Poster17/19, made Poster16's back opaque, normalized the descriptive return contract, removed unused draft contour helpers and scratch path dependencies, and restricted strict source checks to ignore only the known offline grid context fields.
+
+All32 final serialized geometry streams exactly match the reviewed candidates. Each of the eight actual assembled meshes is one consistently wound closed positive-volume component, without duplicate/degenerate faces or overused edges; intended cell seams have no overlapping interior caps. Every whole sheet has finite rear wall-support area. Cold/warm/reverse-order geometry, source hashes, textures and local UV checks pass; final production generators match the parent refinements. All224 outside-target geometry streams and original metadata/source references remain unchanged, including89 approved sprites.
+
+As in the original tile artwork, several full poster lower corners extend approximately.02–.08 world units below localZ=0 (exact values in parent-final-geometry.json); their source anchors and silhouettes are deliberately retained rather than shifted arbitrarily. In-game wall elevation/placement and floor clipping remain runtime checks. Paper thickness, hidden finish and mounting are inferred. Bright baked source art still darkens under the actual directional light; Poster18 has measured bounded highlight clipping from inverse exposure. Final per-print RGB errors and saturated-channel fractions are recorded. No emission, false normals or transparent backing used to hide an oversized sheet; no per-frame code or runtime extraction.
+
+Evidence: cathaya-final-posters-parent/parent-final-geometry.json, parent-production-equivalence.json, parent-source-cache.json, parent-fixed-final.json, parent-fixed-sheet0/1 and fixed-final/*, plus actual final comparison pages cathaya-final-wall-print-families-pack-review-v1/00/01.png. Full native catalogue256bindings72020tri/max3008/4pages38993920fourmipRGBA/0unresolved. Logs cathaya-final-wall-print-families-v1-build.log and310-test cathaya-final-wall-print-families-tests.log; Black/Ruff pass. No remaining fixable static findings within the source evidence. Game remains running, so live packs/configs/saves are unchanged and installation waits while catalogue work continues.
+
+Full native loading passes 256 bindings, zero unresolved, 72,020
+triangles, max 3,008, 4 pages and 37.19 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`cathaya-final-wall-print-families-geometry-delta.json` verifies all 224 outside-target
+vertex/normal streams and source metadata against 9caf09c26302c2ca3844d8cadeba599353daa87e. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/cathaya-final-wall-print-families-before-20261118-125158` contains 277 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
+
+Approved final-wall-print-families integration: `f36e8b3026d4bc72d4c7d4302df81081f495e558`.
