@@ -33,7 +33,7 @@ def assemble(root, names):
         image.paste(page, (0, y))
         rects[key] = (0, y, page.width, page.height)
         y += page.height
-    return mesh, SimpleNamespace(image=image, rects=rects)
+    return mesh, SimpleNamespace(image=image, rects=rects, normalized_uv=True)
 
 
 if __name__ == "__main__":

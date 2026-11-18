@@ -3491,3 +3491,8 @@ Rollback `.runtime/model-quality/raccoon-refined-flags-curtains-and-reception-se
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-flags-curtains-and-reception-seating integration: `b2481d713bfc4293ec2898d3f3108eb1fb25d186`.
+
+
+## Exported atlas preview follow-up
+
+Corrected both individual OBJ and assembled multi-page preview sampling to preserve globally normalized source-page UVs without a second local-material half-texel transform. One actual OBJ write/read render round-trip regression also checks preview_assembly. All310 offline tests and Ruff F821/F823 pass. Regenerated all17 facing/whole comparisons for the last32 committed sprites under `.runtime/model-quality/recent-commits-corrected-assembly-preview`; parent inspected all four PNG pages after the assembly correction. No new visual findings, model geometry, bindings, source data or live changes.

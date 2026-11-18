@@ -58,7 +58,7 @@ def render(mesh, atlas, rear=False):
             else [shade] * len(ps)
         )
         if getattr(atlas, "normalized_uv", False):
-            xx, yy, ww, hh = 0, 0, atlas.image.width, atlas.image.height
+            xx, yy, ww, hh = atlas.rects[material]
         else:
             xx, yy, ww, hh = atlas.rects[material]
             xx, yy, ww, hh = xx + 0.5, yy + 0.5, ww - 1, hh - 1

@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,6 +7,7 @@ from PIL import Image, ImageChops
 
 from model_geometry import Atlas, Mesh
 from preview_pack import read_obj
+from preview_assembly import assemble
 from render_preview import render
 
 
@@ -22,16 +24,24 @@ class PreviewAtlasRoundTripTests(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory(prefix="pz-preview-") as directory:
             root = Path(directory)
-            atlas.image.save(root / "placeables.png")
-            (root / "placeables.mtl").write_text(
+            models = root / "42.22/media/models"
+            models.mkdir(parents=True)
+            atlas.image.save(models / "placeables.png")
+            (models / "placeables.mtl").write_text(
                 "newmtl atlas\nmap_Kd placeables.png\n"
             )
-            mesh.write(root / "test.obj", atlas)
-            loaded, texture = read_obj(root / "test.obj")
+            mesh.write(models / "test.obj", atlas)
+            (root / "coverage.json").write_text(
+                json.dumps({"sprites": {"test": {"properties": {}}}})
+            )
+            loaded, texture = read_obj(models / "test.obj")
+            whole, combined = assemble(root, ["test"])
             expected = render(mesh, atlas)
             actual = render(loaded, texture)
+            assembled = render(whole, combined)
         self.assertGreater(len(expected.getcolors(expected.width * expected.height)), 5)
         self.assertIsNone(ImageChops.difference(expected, actual).getbbox())
+        self.assertIsNone(ImageChops.difference(expected, assembled).getbbox())
 
 
 if __name__ == "__main__":

@@ -28,4 +28,4 @@ The parent independently verifies the result and personally applies remaining fi
 
 For source-projected finishes, use pixel-center raster samples and the actual texture sampler's half-texel convention consistently. Check actual-export source alignment; edge-coordinate sampling can shift small fittings and upholstery even when silhouettes agree.
 
-Actual OBJ UVs read back from an atlas are globally normalized; sample u*texture.width,v*texture.height directly. The local-material half-texel transform must not be applied twice. Use the corrected shared renderer and regenerate final QA after sampler changes.
+Actual OBJ UVs read back from an atlas are globally normalized; sample u*width,v*height within the owning page rectangle directly, retaining page offsets when combining atlases. The local-material half-texel transform must not be applied twice. Use the corrected shared renderer and regenerate final QA after sampler changes.
