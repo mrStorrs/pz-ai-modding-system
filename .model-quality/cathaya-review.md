@@ -1,11 +1,11 @@
 # cjsCathayaValley3DModels source quality review
 
-2026-11-18. **44/88 families and 127/256 variants reviewed.**
+2026-11-18. **46/88 families and 131/256 variants reviewed.**
 
-44 families and 129 variants are not yet completed. In-game checks remain pending.
+42 families and 125 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 74,108 triangles, maximum 3,008, 4 atlas pages, 38,993,920 RGBA
-bytes with four mip levels (37.19 MiB).
+Current native budget: 92,476 triangles, maximum 4,604, 5 atlas pages, 44,564,480 RGBA
+bytes with four mip levels (42.50 MiB).
 These are static asset checks; in-game checks remain pending.
 All 310 offline regressions.
 
@@ -144,3 +144,27 @@ Rollback `.runtime/model-quality/cathaya-source-open-ammo-crates-before-20261118
 before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
 
 Approved source-open-ammo-crates integration: `20c9e777d19e425e600a509099f1a5bd21a8fc78`.
+
+
+### Green and gray grocery cages: parent reconstruction
+
+Rebuilt both original families, four facing/color variants, as tall rectangular metal cages with two perforated bays and a continuous red framed seven-board access panel. Parent replaced the diamond wire lattice and invalid coincident component seams with three continuous finite perforated metal sheets. Each side has36 source-positioned round through-holes and two actual rounded handle openings. The green source was rectified and its dark hole/handle clusters measured; sourceE/S alpha is an exact horizontal mirror, so opposite observed panels retain the matching layout. Hole cross-sections remain round in object space after recovering the actual rectangular width/depth and floor anchors. The original source has a wider access face than its metal side; parent corrected the initially assumed square footprint using shared physical X/Y/Z dimensions and independently checked original-camera corner bounds.
+
+The .012-thick perforated sheets have real reinforcing bands around the handle rows, bevel clearance at their apertures, four grounded posts, a supported solid lower tray, a finite red frame and seven supported wood slats. Parts overlap at intended structural joints; none floats unsupported. All22 actual serialized parts per variant are closed positive outward volumes with consistent directed edge pairs, no duplicated/degenerate/non-manifold geometry. Each main sheet has genus38, each handle collar and access frame genus1. Independent actual geometry rays pass through all114 round-hole/handle apertures per variant; effective normals point outward. Native PackLoads/Recipe/Cook testing confirms Z0 support, ten outward floor triangles and finite contact area .5278294 per variant. Parent contact graph reaches every component from five floor roots.
+
+Restored each variant's own original metal shading, handle wear, red paint and wood grain on its actual visible surfaces, using depth ownership, correct half-texel UVs and real geometric normals. Unobserved interior/rear paint and perforation continuation are inferred from its own finishes. Per-surface cropped fields and omission of unobserved fields halve the family atlas allocation from1024x2048 to1024x1024,5.33MiB with four mip levels. Offline triangulation uses a bounded cache keyed by explicit immutable geometry, never object identity. There is no runtime modeling or per-frame Lua. Each variant has4604 triangles, below the5000 ceiling; the complete pack has92476 triangles/max4604, five atlas pages/44564480 four-mip RGBA bytes. Measured in-game frame times remain pending.
+
+Personally compared all original art with actual full-pack front/rear/side exports and eight fixed-scale source/whole pairs. Silhouette IoU .9528–.9567, matched RGB error about1.12–1.43 on0–255, zero saturated albedo channels. The actual open interior/perforations can reveal background where the original pre-lit sprite painted opaque shadow; no false blocking sheet was added to conceal those real openings. Small original pixel-art asymmetries and baked lighting remain bounded fidelity limitations. Final production generator is AST-equivalent to the reviewed parent candidate; actual serialized geometry/normals match the independently closure/support/opening/native-floor-probed candidate exactly. Source/cold/warm/reverse-cache/localUV checks pass. All252 outside-target geometry streams and all original source metadata/properties/IDs remain unchanged.
+
+Evidence: cathaya-containers-parent/original60..63 zooms, grocery-hole-centers.png/json, grocery-physical-fit.json, grocery-structure-v9.json, grocery-openings-v9.json/log, grocery-native-floor-v9.json, grocery-production-equivalence.json, grocery-production-cache.json/log, grocery-final-geometry.json, parent-fixed-grocery-final.json, fixed-grocery-final/* and cathaya-grocery-perforated-cages-pack-review-v1/00.png. Full native256 bindings/0unresolved and310 offline tests, Black24.10.0 and Ruff F821/F823 pass. No remaining static findings. In-game placement/pickup/lighting remain pending. Game running, live pack/saves/configs unchanged.
+
+Full native loading passes 256 bindings, zero unresolved, 92,476
+triangles, max 4,604, 5 pages and 42.50 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`cathaya-grocery-perforated-cages-geometry-delta.json` verifies all 252 outside-target
+vertex/normal streams and source metadata against 20c9e777d19e425e600a509099f1a5bd21a8fc78. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/cathaya-grocery-perforated-cages-before-20261118-141639` contains 277 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
+
+Approved grocery-perforated-cages integration: `b332936913092bd62fdb9f0a1fd7184ed3ad5071`.

@@ -520,9 +520,9 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_ladder | cjsPertsPartyTiles3DModels | pert_halloween_02 / Skeleton / Abe | 2 | Parent finishing / independent review | [perts_skeleton_abe](.runtime/model-quality/agent-rolling/perts_skeleton_abe/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsPertsPartyTiles3DModels | pert_halloween_02 / Meat-man | 1 | Parent finishing / independent review | [perts_meat_man](.runtime/model-quality/agent-rolling/perts_meat_man/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_01 / Caution / sign | 1 | Parent finishing / independent review | [cathaya_caution_sign](.runtime/model-quality/agent-rolling/cathaya_caution_sign/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_01 / Groceries / box1 | 2 | Parent finishing / independent review | [cathaya_groceries_box1](.runtime/model-quality/agent-rolling/cathaya_groceries_box1/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_01 / Groceries / box1 | 2 | Approved / committed | [cathaya_groceries_box1](.runtime/model-quality/agent-rolling/cathaya_groceries_box1/REPORT.md) | b332936913092bd62fdb9f0a1fd7184ed3ad5071 |
 | /root/luna_resume_boiler_table | cjsCathayaValley3DModels | cathaya_furniture_01 / Goods / Shelves1 | 6 | Parent finishing / independent review | [cathaya_goods_shelves1](.runtime/model-quality/agent-rolling/cathaya_goods_shelves1/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_01 / Groceries / box2 | 2 | Parent finishing / independent review | [cathaya_groceries_box2](.runtime/model-quality/agent-rolling/cathaya_groceries_box2/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_01 / Groceries / box2 | 2 | Approved / committed | [cathaya_groceries_box2](.runtime/model-quality/agent-rolling/cathaya_groceries_box2/REPORT.md) | b332936913092bd62fdb9f0a1fd7184ed3ad5071 |
 | /root/luna_resume_sundries1 | cjsCathayaValley3DModels | cathaya_furniture_01 / Gunstore / locker | 4 | Parent finishing / independent review | [cathaya_gunstore_locker](.runtime/model-quality/agent-rolling/cathaya_gunstore_locker/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_01 / Double / knifes | 2 | Parent finishing / independent review | [cathaya_double_knives](.runtime/model-quality/agent-rolling/cathaya_double_knives/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsCathayaValley3DModels | cathaya_furniture_01 / Gun / Shelves1 | 4 | Parent finishing / independent review | [cathaya_gun_shelves1](.runtime/model-quality/agent-rolling/cathaya_gun_shelves1/REPORT.md) | Pending |
@@ -624,13 +624,16 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Garden Art | 2 | Parent finishing / independent review | [community_garden_art](.runtime/model-quality/agent-rolling/community_garden_art/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Plant Container | 9 | Parent finishing / independent review | [community_plant_containers1](.runtime/model-quality/agent-rolling/community_plant_containers1/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Plant Container | 28 | Refining / reference matching | [community_plant_containers2](.runtime/model-quality/agent-rolling/community_plant_containers2/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Orange / Bicycle | 4 | Refining / reference matching | [community_orange_bicycle](.runtime/model-quality/agent-rolling/community_orange_bicycle/REPORT.md) | Pending |
-| /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | DylansRandomFurniture02 / Computer | 12 | Refining / reference matching | [community_computers](.runtime/model-quality/agent-rolling/community_computers/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Orange / Bicycle | 4 | Parent finishing / independent review | [community_orange_bicycle](.runtime/model-quality/agent-rolling/community_orange_bicycle/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | DylansRandomFurniture02 / Computer | 12 | Parent finishing / independent review | [community_computers](.runtime/model-quality/agent-rolling/community_computers/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | DylansRandomFurniture02 / Safe | 4 | Refining / reference matching | [community_safes](.runtime/model-quality/agent-rolling/community_safes/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsCommunityTilePack3DModels | DylansJunkstacks01 / Junkpile | 64 | Refining / reference matching | [community_junkstacks1](.runtime/model-quality/agent-rolling/community_junkstacks1/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansRandomFurniture02 / Electronic Screens | 2 | Refining / reference matching | [community_electronic_screens](.runtime/model-quality/agent-rolling/community_electronic_screens/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansRandomFurniture02 / Electronic Screens | 2 | Parent finishing / independent review | [community_electronic_screens](.runtime/model-quality/agent-rolling/community_electronic_screens/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansWallDeco01 / Waterbeach Hills / Painting | 32 | Refining / reference matching | [community_waterbeach_paintings](.runtime/model-quality/agent-rolling/community_waterbeach_paintings/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansRandomFurniture02 / Photocopier | 4 | Refining / reference matching | [community_photocopier](.runtime/model-quality/agent-rolling/community_photocopier/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsCommunityTilePack3DModels | DylansRandomFurniture03 / Microscope | 4 | Refining / reference matching | [community_microscopes](.runtime/model-quality/agent-rolling/community_microscopes/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | DylansRandomFurniture02 / Recording Tower | 2 | Refining / reference matching | [community_recording_towers](.runtime/model-quality/agent-rolling/community_recording_towers/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansRandomFurniture02 / Electronic device | 2 | Refining / reference matching | [community_electronic_devices](.runtime/model-quality/agent-rolling/community_electronic_devices/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -660,8 +663,6 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **perts_wrapped_sheet**: Frozen draft fails native winding audit; source-scale comparisons/support/whole seam proofs incomplete. Parent must rebuild before promotion.
 - **perts_skeleton_abe**: Frozen native-passing draft fixed-source IoU .526/.531; limb/clothing/pose/source-shape mismatch needs parent refinement before promotion.
 - **perts_meat_man**: Frozen native-passing draft source IoU approximately .54; 55 closed shells do not establish physical joint support. Parent must verify actual anatomy/contacts and fix source shape.
-- **cathaya_groceries_box1**: Frozen native-passing lattice crate still has58 valence-four aggregate edges at coincident component shell joins; parent must resolve actual topology before approval.
-- **cathaya_groceries_box2**: Frozen native-passing crate uses diamond lattice where original has round perforations; parent must restore source round-hole panel geometry, plus actual support/closure review.
 - **cathaya_gunstore_locker**: Frozen draft has four valence-four rail/frame edges per section and substantial source alignment/printed-side coverage errors; parent must resolve topology and physical source fit.
 - **cathaya_car_obstruction**: Frozen draft aggregate shared-seam directed-edge audit still reports52 cases; parent must rebuild actual seam topology and inspect physical six-hoop/base ownership.
 
@@ -965,8 +966,8 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **cathaya_double_knives** — Parent finishing / independent review; `.runtime/model-quality/cathaya-double-knives-parent`.
 - **perts_body_bags** — Parent finishing / independent review; `.runtime/model-quality/perts-body-bags-parent`.
 - **cathaya_goods_shelves1** — Parent finishing / independent review; `.runtime/model-quality/cathaya-goods-shelves1-parent`.
-- **cathaya_groceries_box2** — Parent finishing / independent review; `.runtime/model-quality/cathaya-groceries-box2-parent`.
-- **cathaya_groceries_box1** — Parent finishing / independent review; `.runtime/model-quality/cathaya-groceries-box1-parent`.
+- **cathaya_groceries_box2** — Approved / committed; `.runtime/model-quality/cathaya-groceries-box2-parent`.
+- **cathaya_groceries_box1** — Approved / committed; `.runtime/model-quality/cathaya-groceries-box1-parent`.
 - **cathaya_gun_shelves1** — Parent finishing / independent review; `.runtime/model-quality/cathaya-gun-shelves1-parent`.
 - **cathaya_gun_shelves2** — Parent finishing / independent review; `.runtime/model-quality/cathaya-gun-shelves2-parent`.
 - **cathaya_gun_shelves4** — Parent finishing / independent review; `.runtime/model-quality/cathaya-gun-shelves4-parent`.
@@ -1065,6 +1066,9 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_garden_art** — Parent finishing / independent review; `.runtime/model-quality/community-garden-art-parent`.
 - **community_green_shelves** — Parent finishing / independent review; `.runtime/model-quality/community-green-shelves-parent`.
 - **community_plant_containers1** — Parent finishing / independent review; `.runtime/model-quality/community-plant-containers1-parent`.
+- **community_orange_bicycle** — Parent finishing / independent review; `.runtime/model-quality/community-orange-bicycle-parent`.
+- **community_computers** — Parent finishing / independent review; `.runtime/model-quality/community-computers-parent`.
+- **community_electronic_screens** — Parent finishing / independent review; `.runtime/model-quality/community-electronic-screens-parent`.
 
 ## Gate before immediate reassignment
 

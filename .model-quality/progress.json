@@ -3,7 +3,7 @@
   "packs": {
     "cjsCathayaValley3DModels": {
       "source": "cjsCathayaValley3DModels",
-      "review_commit": "20c9e777d19e425e600a509099f1a5bd21a8fc78",
+      "review_commit": "b332936913092bd62fdb9f0a1fd7184ed3ad5071",
       "installed_commit": "a14ce31ca3994b17038971f2feeb5814b180f683",
       "runtime": "pending",
       "families": {
@@ -54,8 +54,9 @@
             "cathaya_furniture_01_60",
             "cathaya_furniture_01_61"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-grocery-perforated-cages-pack-review-v1",
+          "review_commit": "b332936913092bd62fdb9f0a1fd7184ed3ad5071"
         },
         "63c8b502e6c3": {
           "label": "cathaya_furniture_01 / Groceries / box2",
@@ -63,8 +64,9 @@
             "cathaya_furniture_01_62",
             "cathaya_furniture_01_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-grocery-perforated-cages-pack-review-v1",
+          "review_commit": "b332936913092bd62fdb9f0a1fd7184ed3ad5071"
         },
         "cdf3be023d0d": {
           "label": "cathaya_furniture_01 / Gun / Shelves1",

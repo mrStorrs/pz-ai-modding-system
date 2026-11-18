@@ -8486,12 +8486,12 @@
         "cathaya_furniture_01_61"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_groceries_box1",
       "parent_findings": [
         "Frozen native-passing lattice crate still has58 valence-four aggregate edges at coincident component shell joins; parent must resolve actual topology before approval."
       ],
-      "approved_commit": null,
+      "approved_commit": "b332936913092bd62fdb9f0a1fd7184ed3ad5071",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -8528,12 +8528,12 @@
         "cathaya_furniture_01_63"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_groceries_box2",
       "parent_findings": [
         "Frozen native-passing crate uses diamond lattice where original has round perforations; parent must restore source round-hole panel geometry, plus actual support/closure review."
       ],
-      "approved_commit": null,
+      "approved_commit": "b332936913092bd62fdb9f0a1fd7184ed3ad5071",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -10491,7 +10491,7 @@
         "DylansGardenStuff01_51"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_orange_bicycle",
       "parent_findings": [],
       "approved_commit": null,
@@ -10519,7 +10519,7 @@
         "DylansRandomFurniture02_43"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_computers",
       "parent_findings": [],
       "approved_commit": null,
@@ -10637,7 +10637,7 @@
         "DylansRandomFurniture02_21"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_electronic_screens",
       "parent_findings": [],
       "approved_commit": null,
@@ -10707,6 +10707,62 @@
       "agent": "/root/luna_resume_friend_table2",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/community_photocopier",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_microscopes",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "DylansRandomFurniture03 / Microscope",
+      "sprites": [
+        "DylansRandomFurniture03_4",
+        "DylansRandomFurniture03_5",
+        "DylansRandomFurniture03_6",
+        "DylansRandomFurniture03_7"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_microscopes",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_recording_towers",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "DylansRandomFurniture02 / Recording Tower",
+      "sprites": [
+        "DylansRandomFurniture02_32",
+        "DylansRandomFurniture02_33"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_recording_towers",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_electronic_devices",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "DylansRandomFurniture02 / Electronic device",
+      "sprites": [
+        "DylansRandomFurniture02_34",
+        "DylansRandomFurniture02_35"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_electronic_devices",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -12328,13 +12384,15 @@
     },
     {
       "family": "cathaya_groceries_box2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-groceries-box2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-groceries-box2-parent",
+      "approved_commit": "b332936913092bd62fdb9f0a1fd7184ed3ad5071"
     },
     {
       "family": "cathaya_groceries_box1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/cathaya-groceries-box1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/cathaya-groceries-box1-parent",
+      "approved_commit": "b332936913092bd62fdb9f0a1fd7184ed3ad5071"
     },
     {
       "family": "cathaya_gun_shelves1",
@@ -12869,14 +12927,29 @@
       "family": "community_plant_containers1",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/community-plant-containers1-parent"
+    },
+    {
+      "family": "community_orange_bicycle",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-orange-bicycle-parent"
+    },
+    {
+      "family": "community_computers",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-computers-parent"
+    },
+    {
+      "family": "community_electronic_screens",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-electronic-screens-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Cathaya open ammunition crates with supported cavity and source-owned paint committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "20c9e777d19e425e600a509099f1a5bd21a8fc78",
-    "last_approved_asset_commit": "20c9e777d19e425e600a509099f1a5bd21a8fc78",
-    "visual_evidence": ".runtime/model-quality/cathaya-source-open-ammo-crates-pack-review-v1",
-    "native_log": ".runtime/model-quality/cathaya-source-open-ammo-crates-v1-build.log",
+    "status": "Rebuild Cathaya grocery cages with supported round perforations and source finishes committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "b332936913092bd62fdb9f0a1fd7184ed3ad5071",
+    "last_approved_asset_commit": "b332936913092bd62fdb9f0a1fd7184ed3ad5071",
+    "visual_evidence": ".runtime/model-quality/cathaya-grocery-perforated-cages-pack-review-v1",
+    "native_log": ".runtime/model-quality/cathaya-grocery-perforated-cages-v1-build.log",
     "pack": "cjsCathayaValley3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
