@@ -53,12 +53,15 @@ def simple_rings(mask):
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != OWNER or name not in NAMES:
         return None
-    axis = AXES[name]
+    return build_frame(name, props, values, image, images, AXES[name], PHOTO[name])
+
+
+def build_frame(name, props, values, image, images, axis, photo, prefix=None):
     if props.get("Facing") != ("S" if axis == 1 else "E"):
         raise ValueError("Portrait facing changed")
     source = Image.new("RGBA", tuple(values[-2:]))
     source.alpha_composite(image.convert("RGBA"), (values[4], values[5]))
-    prefix = "xianbei_closed_" + name + "_"
+    prefix = prefix or "xianbei_closed_" + name + "_"
     key = prefix + "source"
     edge = prefix + "gilt_edge"
     backkey = prefix + "hidden_back"
@@ -69,7 +72,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     if not rings:
         raise ValueError("No coherent portrait silhouette")
     portrait_mask = Image.new("L", source.size)
-    ImageDraw.Draw(portrait_mask).polygon(PHOTO[name], fill=255)
+    ImageDraw.Draw(portrait_mask).polygon(photo, fill=255)
     if key not in images:
         gilt = []
         for y in range(source.height):
@@ -137,7 +140,7 @@ def make(owner, name, props, values, image, images, source_art=None):
             face([inner[j], inner[i], outer[i], outer[j]], key, True)
             face([outer[j], outer[i], back[i], back[j]], edge)
     # A continuous annular lip raises the observed inner moulding above the print.
-    pixels = PHOTO[name]
+    pixels = photo
     cx = sum(p[0] for p in pixels) / 4
     cy = sum(p[1] for p in pixels) / 4
     inner = [point(u, v, axis, FRONT) for u, v in pixels]

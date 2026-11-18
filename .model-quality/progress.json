@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "38fe6f7a20398f77f1532c363cccfdaa06614fb5",
+      "review_commit": "88990abc02201a02a3af8c4e03bd6c47631dcb19",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -14918,8 +14918,9 @@
             "shisan_poster_62",
             "shisan_poster_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-carved-portrait-pair-pack-review-v1",
+          "review_commit": "88990abc02201a02a3af8c4e03bd6c47631dcb19"
         },
         "9cd60065127d": {
           "label": "shisan_poster / God / XianBei",
@@ -14937,8 +14938,9 @@
             "shisan_poster_54",
             "shisan_poster_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-carved-portrait-pair-pack-review-v1",
+          "review_commit": "88990abc02201a02a3af8c4e03bd6c47631dcb19"
         },
         "2cd20c943c7d": {
           "label": "shisan_poster / Hospital / Sign1",

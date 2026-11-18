@@ -342,6 +342,7 @@ from raccoon_reception_grocery_rack2 import (
     make as raccoon_reception_grocery_rack2_model,
 )
 from raccoon_god_xianbei import make as raccoon_god_xianbei_model
+from raccoon_god_portrait_frames import make as raccoon_god_portrait_frames_model
 from raccoon_east_office_lockers2 import make as raccoon_east_office_lockers2_model
 from raccoon_east_office_printer import make as raccoon_east_office_printer_model
 from raccoon_wasteland_boulders import make as raccoon_wasteland_boulders_model
@@ -1078,6 +1079,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_reception_grocery_rack2_model, source_art=art),
             partial(raccoon_reception_grocery_rack1_model, source_art=art),
             partial(raccoon_god_xianbei_model, source_art=art),
+            partial(raccoon_god_portrait_frames_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
             partial(raccoon_wasteland_boulders_model, source_art=art),

@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **384/568 families and 1,132/1,621 variants reviewed.**
+2026-11-18. **386/568 families and 1,136/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-184 families and 489 variants are not yet completed. In-game checks remain pending.
+182 families and 485 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,739,428 triangles, maximum 4,992, 27 atlas pages, 281,313,280 RGBA
+budget: 1,743,508 triangles, maximum 4,992, 27 atlas pages, 281,313,280 RGBA
 bytes with four mip levels (268.28 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3970,3 +3970,22 @@ Rollback `.runtime/model-quality/raccoon-refined-closed-gilt-portrait-before-202
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-closed-gilt-portrait integration: `38fe6f7a20398f77f1532c363cccfdaa06614fb5`.
+
+
+# Parent approval: source-contoured carved and gilt portrait frames
+
+Parent rebuilt both portrait families from draft photo-alpha rectangles, inaccurate openings and detached/thick frame boards. Each facing now has a closed source-contoured beveled body, continuous raised inner moulding, recessed original print, own observed edge tone and inferred plain rear backing tapering to the wall plane. Depth follows the physical wall normal. Measured photo apertures preserve the full portraits; DingZhen E no longer cuts across the picture. Wood/gilt finishes are sampled from each source independently. No source/ID/gameplay/property changes.
+
+All original canvases, four actual-export front/rear/side sets and all four fixed-source comparisons personally inspected. Native isolated build4bindings/4096triangles, all local UV/source/cache/reverse checks pass. Each actual serialized facing has2 positive closed parts, zero degenerate/duplicate/multiple/unpaired edges, one actual physical contact and finite outward wall root. Native wall areas S54=1.453027132885,E55=1.452219776798,S62=1.384242875995,E63=1.326438272247. Physical rays through all inner windows reach retained print plane-.454 below highest lip-.444. Fixed source IoU .984573/.992781/.991376/.985770, bounds within1pixel. Own-photo RGB clipping2.304%/14.809%/2.589%/9.137% with actual normals and no emission; brightest print highlights are diffuse-gamut limited. Shared explicit frame helper retains previously approved XianBei and all four scratch exports exactly: vertices/normals/UV/material names/image bytes verified equal. Hidden rear construction and fine carving depth inferred. No remaining static findings. In-game placement/pickup/lighting and frame times untested.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,743,508
+triangles, max 4,992, 27 pages and 268.28 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-carved-portrait-pair-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against 38fe6f7a20398f77f1532c363cccfdaa06614fb5. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-carved-portrait-pair-before-20261118-083745` contains 1,686 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-carved-portrait-pair integration: `88990abc02201a02a3af8c4e03bd6c47631dcb19`.
