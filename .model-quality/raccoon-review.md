@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **320/568 families and 982/1,621 variants reviewed.**
+2026-11-17. **326/568 families and 996/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-248 families and 639 variants are not yet completed. In-game checks remain pending.
+242 families and 625 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,535,162 triangles, maximum 4,992, 23 atlas pages, 220,037,120 RGBA
+budget: 1,549,182 triangles, maximum 4,992, 23 atlas pages, 220,037,120 RGBA
 bytes with four mip levels (209.84 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3363,3 +3363,21 @@ Rollback `.runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabi
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-wall-posters-billboard-and-cabinet integration: `f1746a7f06bc7041e44bb65f8f6d0d63f6d3ec7b`.
+
+
+## Refined clocks, coat tree and wall art
+
+Six families /14 sprites independently parent-reviewed after repeated builder refinement. Sign04 retains its direct lossless original graphic on a real 2mm wall sheet, observed lateral overhang and exclusive UV-continuous seam (raw source IoU .99198). Seafood1/2 preserve the continuous original Crab+SeafoodCity lettering, silver bevels/navy finish and wall mounting. Parent actual six-native join is closed two-manifold: 5,672 triangles, 8,508 paired edges, no orientation errors; all 14 positive components contact the wall. The unnecessary unified-generator trial is not integrated. Source IoU .9520/.9491; original per-section ownership stays intact.
+
+Four clock facings preserve wood case/plinth, recessed circular dial, alpha100 arched glass, crown and original rear finishes: 19 positive supported parts per facing, source IoU .9662–.9724. Coat tree has eight curled hooks, two forks, an open-hem draped coat, round floor base and 12 actual support joints; source fit .8705. Locker2 preserves its globe, open tray, 25 supported closed parts and four floor feet. Parent checks cover exact fresh native/OBJ/MTL/PNG identity, closure/positive volumes, intended support contacts and openings, floor/wall placement, original source/cache/local UV behavior. All original facings, whole/section front-rear-side exports and fixed overlays personally inspected. Hidden reverse finishes and attachments where source flags are absent remain explicitly inferred. No animation, emission or source-art edits. The unrelated ornament remains unapproved while the parent restores source-visible faint gold strands. Builder contract now forbids treating alpha128 as an object classifier.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,549,182
+triangles, max 4,992, 23 pages and 209.84 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-clocks-coat-tree-and-wall-art-geometry-delta.json` verifies all 1,603 outside-target
+vertex/normal streams and source metadata against f1746a7f06bc7041e44bb65f8f6d0d63f6d3ec7b. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-clocks-coat-tree-and-wall-art-before-20261117-185419` contains 1,678 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-clocks-coat-tree-and-wall-art integration: `778f4c61d67bee2467d3bdd11056b3ef29b8ce9a`.

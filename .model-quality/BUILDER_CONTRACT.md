@@ -11,6 +11,8 @@ Updated by CJ's instruction on 2026-11-17: keep nine builders plus the parent. B
 
 ## Refinement loop
 
+A source-visible thin structure can have no pixels above alpha128 because of subpixel coverage. Do not dismiss visible strands, pale details or hardware using an alpha cutoff alone. Inspect the alpha-composited original, spatial continuity and physical context; distinguish genuine structure from a cast shadow or fully transparent leftover RGB. Preserve supported thin structures with bounded real geometry and compare their actual alpha-aware exported appearance. Record genuinely unresolved source ambiguity.
+
 1. Inspect every original source facing/content variant and complete metadata. Make a checklist of visible silhouette, dimensions, pose, supports/openings, contents, colors and defining details. Names can be misleading.
 2. Build real finite reference-shaped geometry and original sampled finishes. Preserve known opposite-side details and actual content variants. Do not replace observable shapes with generic blocks, mannequins or a photo on a depth box. Restrict finish recovery/inpainting seeds to the physical surface footprint; matching colors elsewhere in a sprite can copy unrelated objects.
 3. Export the actual OBJ/MTL/PNG/bindings. Compare every facing and full multi-cell assembly with original art and installed-before models, including front, rear and side views. Use fixed-scale source-projection overlays to verify anchors and proportions; independently fitted thumbnails can hide errors.

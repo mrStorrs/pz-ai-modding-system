@@ -4153,10 +4153,10 @@
         "shisan_poster_58"
       ],
       "agent": "/root/vending_machine",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/seafood_sign1",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
     },
     {
       "slug": "seafood_sign2",
@@ -4167,10 +4167,10 @@
         "shisan_poster_61"
       ],
       "agent": "/root/frozen_display",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/seafood_sign2",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
     },
     {
       "slug": "kunkun_poster1_1",
@@ -4307,7 +4307,7 @@
         "shisan_rpd4_5"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_office_desk",
       "parent_findings": [],
       "approved_commit": null
@@ -4322,7 +4322,7 @@
         "shisan_rpd_99"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/police_reception_desk",
       "parent_findings": [],
       "approved_commit": null
@@ -4353,7 +4353,7 @@
         "shisan_rpd2_95"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/police_chair",
       "parent_findings": [],
       "approved_commit": null
@@ -4366,10 +4366,10 @@
         "shisan_poster_31"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kunkun_sign04",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
     },
     {
       "slug": "directors_lockers1",
@@ -4379,7 +4379,7 @@
         "shisan_rpd4_31"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_lockers1",
       "parent_findings": [],
       "approved_commit": null
@@ -4392,9 +4392,11 @@
         "shisan_rpd4_37"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_display_rack1",
-      "parent_findings": [],
+      "parent_findings": [
+        "Independent fresh native2/6400, exact source/generator/OBJ/MTL/PNG identity,118 positive closed parts,195 actual contacts,6 grounded posts and all bay/pull/loop/hourglass rays pass. All whole/section actual front/rear/side, fixed overlay and alpha-aware glass inspected. Hidden rear conservative; in-game blend/performance pending."
+      ],
       "approved_commit": null
     },
     {
@@ -4405,7 +4407,7 @@
         "shisan_rpd4_39"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_display_rack2",
       "parent_findings": [],
       "approved_commit": null
@@ -4417,10 +4419,10 @@
         "shisan_rpd4_41"
       ],
       "agent": "/root/vending_machine",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_clothes_rack",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
     },
     {
       "slug": "directors_antique_clock",
@@ -4432,8 +4434,327 @@
         "shisan_rpd4_47"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Refining / reference matching",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/directors_antique_clock",
+      "parent_findings": [],
+      "approved_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
+    },
+    {
+      "slug": "directors_lockers2",
+      "family": "shisan_rpd4 / Director's / Lockers2",
+      "sprites": [
+        "shisan_rpd4_42"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_lockers2",
+      "parent_findings": [],
+      "approved_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
+    },
+    {
+      "slug": "directors_deer",
+      "family": "shisan_rpd4 / Director's / Deer",
+      "sprites": [
+        "shisan_rpd4_62",
+        "shisan_rpd4_63"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_deer",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "directors_decorative_bucket",
+      "family": "shisan_rpd4 / Director's / Decorative bucket",
+      "sprites": [
+        "shisan_rpd4_40"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Parent finishing / faint gold strands missing",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_decorative_bucket",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "directors_office_bookcase1",
+      "family": "shisan_rpd4 / Director's / office Bookcase1",
+      "sprites": [
+        "shisan_rpd4_24",
+        "shisan_rpd4_25",
+        "shisan_rpd4_26",
+        "shisan_rpd4_27",
+        "shisan_rpd4_28",
+        "shisan_rpd4_29",
+        "shisan_rpd4_32",
+        "shisan_rpd4_33",
+        "shisan_rpd4_34"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_office_bookcase1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "directors_office_sculpture",
+      "family": "shisan_rpd4 / Director's / Office Sculpture",
+      "sprites": [
+        "shisan_rpd4_6"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_office_sculpture",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "directors_tiger",
+      "family": "shisan_rpd4 / Director's / Tiger",
+      "sprites": [
+        "shisan_rpd4_56",
+        "shisan_rpd4_57",
+        "shisan_rpd4_58",
+        "shisan_rpd4_59",
+        "shisan_rpd4_60",
+        "shisan_rpd4_61"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_tiger",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "directors_wolf",
+      "family": "shisan_rpd4 / Director's / Wolf",
+      "sprites": [
+        "shisan_rpd4_64",
+        "shisan_rpd4_65",
+        "shisan_rpd4_66",
+        "shisan_rpd4_67"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_wolf",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "reception_room_lamp",
+      "family": "shisan_rpd4 / Reception room / Lamp",
+      "sprites": [
+        "shisan_rpd4_72",
+        "shisan_rpd4_73",
+        "shisan_rpd4_74",
+        "shisan_rpd4_75"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/reception_room_lamp",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "reception_room_monitor",
+      "family": "shisan_rpd4 / Reception room / Monitor",
+      "sprites": [
+        "shisan_rpd4_80",
+        "shisan_rpd4_81"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/reception_room_monitor",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "reception_room_camera",
+      "family": "shisan_rpd4 / Reception room / Camera",
+      "sprites": [
+        "shisan_rpd4_84",
+        "shisan_rpd4_85",
+        "shisan_rpd4_86",
+        "shisan_rpd4_87"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/reception_room_camera",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "reception_room_carton1",
+      "family": "shisan_rpd4 / Reception room / Carton1",
+      "sprites": [
+        "shisan_rpd4_110",
+        "shisan_rpd4_111"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/reception_room_carton1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "reception_room_carton2",
+      "family": "shisan_rpd4 / Reception room / Carton2",
+      "sprites": [
+        "shisan_rpd4_112"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/reception_room_carton2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "reception_room_speaker",
+      "family": "shisan_rpd4 / Reception room / Speaker",
+      "sprites": [
+        "shisan_rpd4_70",
+        "shisan_rpd4_71"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/reception_room_speaker",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "reception_room_platform",
+      "family": "shisan_rpd4 / Reception room / Platform",
+      "sprites": [
+        "shisan_rpd4_90",
+        "shisan_rpd4_91",
+        "shisan_rpd4_92",
+        "shisan_rpd4_93",
+        "shisan_rpd4_94",
+        "shisan_rpd4_95"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/reception_room_platform",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "reception_room_sundries",
+      "family": "shisan_rpd4 / Reception room / Sundries",
+      "sprites": [
+        "shisan_rpd4_100",
+        "shisan_rpd4_101"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/reception_room_sundries",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "reception_room_curtain",
+      "family": "shisan_rpd4 / Reception room / curtain",
+      "sprites": [
+        "shisan_rpd4_82",
+        "shisan_rpd4_83"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/reception_room_curtain",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "reception_room_large_table1",
+      "family": "shisan_rpd5 / Reception room / Table1",
+      "sprites": [
+        "shisan_rpd5_36",
+        "shisan_rpd5_37",
+        "shisan_rpd5_38",
+        "shisan_rpd5_39",
+        "shisan_rpd5_40",
+        "shisan_rpd5_41"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/reception_room_large_table1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "reception_room_table1",
+      "family": "shisan_rpd4 / Reception room / Table1",
+      "sprites": [
+        "shisan_rpd4_102",
+        "shisan_rpd4_103"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/reception_room_table1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "reception_room_table2",
+      "family": "shisan_rpd4 / Reception room / Table2",
+      "sprites": [
+        "shisan_rpd4_104",
+        "shisan_rpd4_105"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/reception_room_table2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "reception_room_table3",
+      "family": "shisan_rpd4 / Reception room / Table3",
+      "sprites": [
+        "shisan_rpd4_106"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/reception_room_table3",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "reception_room_carton3",
+      "family": "shisan_rpd4 / Reception room / Carton3",
+      "sprites": [
+        "shisan_rpd4_113"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/reception_room_carton3",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "reception_room_table4",
+      "family": "shisan_rpd4 / Reception room / Table4",
+      "sprites": [
+        "shisan_rpd4_107"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/reception_room_table4",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "police_folding_chair",
+      "family": "shisan_rpd4 / Police / Folding chair",
+      "sprites": [
+        "shisan_rpd4_96",
+        "shisan_rpd4_97",
+        "shisan_rpd4_98",
+        "shisan_rpd4_99"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/police_folding_chair",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -4727,21 +5048,142 @@
     },
     {
       "family": "seafood_sign1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/seafood-sign1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/seafood-sign1-parent",
+      "approved_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
     },
     {
       "family": "kunkun_sign04",
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/kunkun-sign04-parent",
+      "approved_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
+    },
+    {
+      "family": "seafood_sign2",
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/seafood-sign2-parent",
+      "approved_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
+    },
+    {
+      "family": "directors_clothes_rack",
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/directors-clothes-rack-parent",
+      "approved_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
+    },
+    {
+      "family": "directors_lockers2",
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/directors-lockers2-parent",
+      "approved_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
+    },
+    {
+      "family": "directors_display_rack1",
+      "status": "Parent finishing / approved awaiting integration",
+      "artifacts": ".runtime/model-quality/directors-display-rack1-parent"
+    },
+    {
+      "family": "directors_antique_clock",
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/directors-antique-clock-parent",
+      "approved_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
+    },
+    {
+      "family": "police_chair",
       "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/kunkun-sign04-parent"
+      "artifacts": ".runtime/model-quality/police-chair-parent"
+    },
+    {
+      "family": "directors_decorative_bucket",
+      "status": "Parent finishing / faint gold strands missing",
+      "artifacts": ".runtime/model-quality/directors-decorative-bucket-parent"
+    },
+    {
+      "family": "directors_lockers1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/directors-lockers1-parent"
+    },
+    {
+      "family": "directors_display_rack2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/directors-display-rack2-parent"
+    },
+    {
+      "family": "directors_office_sculpture",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/directors-office-sculpture-parent"
+    },
+    {
+      "family": "police_reception_desk",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/police-reception-desk-parent"
+    },
+    {
+      "family": "directors_office_desk",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/directors-office-desk-parent"
+    },
+    {
+      "family": "directors_deer",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/directors-deer-parent"
+    },
+    {
+      "family": "directors_wolf",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/directors-wolf-parent"
+    },
+    {
+      "family": "directors_office_bookcase1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/directors-office-bookcase1-parent"
+    },
+    {
+      "family": "reception_room_monitor",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/reception-room-monitor-parent"
+    },
+    {
+      "family": "reception_room_carton1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/reception-room-carton1-parent"
+    },
+    {
+      "family": "reception_room_speaker",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/reception-room-speaker-parent"
+    },
+    {
+      "family": "reception_room_lamp",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/reception-room-lamp-parent"
+    },
+    {
+      "family": "reception_room_platform",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/reception-room-platform-parent"
+    },
+    {
+      "family": "reception_room_carton2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/reception-room-carton2-parent"
+    },
+    {
+      "family": "reception_room_camera",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/reception-room-camera-parent"
+    },
+    {
+      "family": "reception_room_sundries",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/reception-room-sundries-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve source-shaped cabinet vignette, billboard and six wall prints committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "f1746a7f06bc7041e44bb65f8f6d0d63f6d3ec7b",
-    "last_approved_asset_commit": "f1746a7f06bc7041e44bb65f8f6d0d63f6d3ec7b",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-wall-posters-billboard-and-cabinet-v1-build.log"
+    "status": "Refine reference clocks coat tree and wall art committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a",
+    "last_approved_asset_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-clocks-coat-tree-and-wall-art-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-clocks-coat-tree-and-wall-art-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

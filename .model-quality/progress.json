@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "f1746a7f06bc7041e44bb65f8f6d0d63f6d3ec7b",
+      "review_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -15173,8 +15173,9 @@
             "shisan_poster_30",
             "shisan_poster_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-clocks-coat-tree-and-wall-art-pack-review-v1",
+          "review_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
         },
         "2b9b555bd61b": {
           "label": "shisan_poster / Seafood / Sign1",
@@ -15183,8 +15184,9 @@
             "shisan_poster_57",
             "shisan_poster_58"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-clocks-coat-tree-and-wall-art-pack-review-v1",
+          "review_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
         },
         "45706f819224": {
           "label": "shisan_poster / Seafood / Sign2",
@@ -15193,8 +15195,9 @@
             "shisan_poster_60",
             "shisan_poster_61"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-clocks-coat-tree-and-wall-art-pack-review-v1",
+          "review_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
         },
         "83d35a482122": {
           "label": "shisan_poster / Sexy / Beauty Poster1",
@@ -15685,8 +15688,9 @@
             "shisan_rpd4_46",
             "shisan_rpd4_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-clocks-coat-tree-and-wall-art-pack-review-v1",
+          "review_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
         },
         "180f86bc7586": {
           "label": "shisan_rpd4 / Director's / Decorative bucket",
@@ -15737,8 +15741,9 @@
           "sprites": [
             "shisan_rpd4_42"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-clocks-coat-tree-and-wall-art-pack-review-v1",
+          "review_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
         },
         "8a58d28cf0fa": {
           "label": "shisan_rpd4 / Director's / Office Cabinet",
@@ -15797,8 +15802,9 @@
           "sprites": [
             "shisan_rpd4_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-clocks-coat-tree-and-wall-art-pack-review-v1",
+          "review_commit": "778f4c61d67bee2467d3bdd11056b3ef29b8ce9a"
         },
         "28da8bb3dd0a": {
           "label": "shisan_rpd4 / Director's / office Bookcase1",
