@@ -1,11 +1,11 @@
 # cjsErikasTiles3DModels source quality review
 
-2026-11-18. **1/6 families and 4/76 variants reviewed.**
+2026-11-18. **2/6 families and 8/76 variants reviewed.**
 
-5 families and 72 variants are not yet completed. In-game checks remain pending.
+4 families and 68 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 3,968 triangles, maximum 256, 1 atlas pages, 5,570,560 RGBA
-bytes with four mip levels (5.31 MiB).
+Current native budget: 4,192 triangles, maximum 256, 1 atlas pages, 11,141,120 RGBA
+bytes with four mip levels (10.62 MiB).
 These are static asset checks; in-game checks remain pending.
 All 310 offline regressions.
 
@@ -31,3 +31,24 @@ Rollback `.runtime/model-quality/erikas-refined-three-bay-white-bookcase-before-
 before integration. No live, source, map, load-list or save changes. Live commit `de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47` unchanged.
 
 Approved refined-three-bay-white-bookcase integration: `8034e699177a4d03f7a9cc5d6ed5b9150cf68bae`.
+
+
+# Parent approval: dark three-bay bookcase with observed wood surfaces
+
+Parent replaced draft overlapping boxes, slightly misplaced shelf/depth/cap landmarks, raw front alpha projection, and undifferentiated hidden rear finish. Original images establish the same three-bay carcass as the white case; built one joined closed body with two correctly positioned shelves, actual recessed back plane and finite grounded base. Recovered opaque plane-owned wood/grain from every original facing, including opposite-side and rear appearance. Source-camera visibility buffers restrict paint sampling to each physical plane and extend only that plane's own observed paint into hidden portions. This prevents foreground shelf projections and triangular finish ghosts across the rear/interior. Actual normals and physical source-view exposure retained. No source art/properties/IDs changed. Hidden rear plenum/underside construction remains inferred.
+
+Extracted an explicit shared bookcase build helper rather than duplicating the previously approved white generator. The four approved white variants preserve exact vertices/normals/UV/material names/image bytes across extraction, independently compared against the pre-refactor module. Dark wood fallback is sampled from the observed opaque outer-side wood, independently of white paint.
+
+Final three-observed-bays-v1 native4bindings/752triangles(188/facing). Each actual serialized facing is one positive closed consistently wound connected shell with finite ground root; zero duplicate/degenerate/unpaired/multiple edges. Native Cooker all4 confirms height2.003000021,12 outward floor triangles and.431256018561contact area. Nine normal rays/facing pass through all THREE bays to backingY-.29;3 vertical rays/facing hit the actual shelf tops1.431/.772/.105. Original source4facings/sourcegrid and all actual FRS/fixed-source pairs personally inspected. Fixed outlineIoUs .988470/.987729/.989557/.988407; all bounds within1pixel. Source/cache/cold/warm/reverse/localUV pass. No remaining static findings. In-game placement/pickup/camera and measured frame times pending.
+
+
+Full native loading passes 76 bindings, zero unresolved, 4,192
+triangles, max 256, 1 pages and 10.62 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`erikas-refined-dark-three-bay-bookcase-geometry-delta.json` verifies all 72 outside-target
+vertex/normal streams and source metadata against 8034e699177a4d03f7a9cc5d6ed5b9150cf68bae. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/erikas-refined-dark-three-bay-bookcase-before-20261118-092316` contains 91 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47` unchanged.
+
+Approved refined-dark-three-bay-bookcase integration: `d7f91d667eeeeb7123bbc45881d36cb14afe7e4e`.

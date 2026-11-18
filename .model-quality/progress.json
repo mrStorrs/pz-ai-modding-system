@@ -2585,7 +2585,7 @@
     },
     "cjsErikasTiles3DModels": {
       "source": "cjsErikasTiles3DModels",
-      "review_commit": "8034e699177a4d03f7a9cc5d6ed5b9150cf68bae",
+      "review_commit": "d7f91d667eeeeb7123bbc45881d36cb14afe7e4e",
       "installed_commit": "de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47",
       "runtime": "pending",
       "families": {
@@ -2619,8 +2619,9 @@
             "furniture_shelving_erika_01_2",
             "furniture_shelving_erika_01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/erikas-refined-dark-three-bay-bookcase-pack-review-v1",
+          "review_commit": "d7f91d667eeeeb7123bbc45881d36cb14afe7e4e"
         },
         "39d1901ab813": {
           "label": "furniture_shelving_erika_01 / Oak / Medium Shelves",

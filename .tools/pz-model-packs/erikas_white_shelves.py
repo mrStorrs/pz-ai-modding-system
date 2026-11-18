@@ -188,8 +188,8 @@ def sample(im, u, v):
     )
 
 
-def prepare(images, source_art):
-    cache = PREFIX + "parent_geometry"
+def prepare(images, source_art, names, offsets, prefix, facings, fallback_override):
+    cache = prefix + "parent_geometry"
     if cache in images:
         return images[cache].info["data"]
     base = _union_mesh("white")
@@ -204,11 +204,11 @@ def prepare(images, source_art):
     group_ids = {key: i for i, key in enumerate(groups)}
     canvases = {}
     views = {}
-    for name in sorted(NAMES):
+    for name in sorted(names):
         vals, im = source_art[name]
         canvas = _canvas(vals, im)
         canvases[name] = canvas
-        facing = {12: "S", 13: "E", 14: "W", 15: "N"}[int(name.rsplit("_", 1)[1])]
+        facing = facings[name]
         degree = ROTATIONS[facing]
         ids = [-1] * (128 * SS * 256 * SS)
         depth = [-1e20] * len(ids)
@@ -217,7 +217,7 @@ def prepare(images, source_art):
             if dot(nn, CAMERA) <= 0:
                 continue
             world = [
-                tuple(a + b for a, b in zip(rotate(p, degree), OFFSETS[name]))
+                tuple(a + b for a, b in zip(rotate(p, degree), offsets[name]))
                 for p in ps
             ]
             for jj in range(1, len(ps) - 1):
@@ -253,16 +253,19 @@ def prepare(images, source_art):
                             depth[offset] = z
                             ids[offset] = group_ids[face_groups[fi]]
         views[name] = (degree, ids)
-    bright = [
-        q[:3]
-        for canvas in canvases.values()
-        for q in canvas.getdata()
-        if q[3] >= 220 and min(q[:3]) >= 180 and max(q[:3]) - min(q[:3]) < 40
-    ]
-    if not bright:
-        raise ValueError("No observed white paint")
-    tone = tuple(median(q[i] for q in bright) for i in range(3))
-    fallback = tuple(round(c / max(tone) * 255) for c in tone) + (255,)
+    if fallback_override is None:
+        bright = [
+            q[:3]
+            for canvas in canvases.values()
+            for q in canvas.getdata()
+            if q[3] >= 220 and min(q[:3]) >= 180 and max(q[:3]) - min(q[:3]) < 40
+        ]
+        if not bright:
+            raise ValueError("No observed white paint")
+        tone = tuple(median(q[i] for q in bright) for i in range(3))
+        fallback = tuple(round(c / max(tone) * 255) for c in tone) + (255,)
+    else:
+        fallback = fallback_override
     data = (base, groups, face_groups, group_ids, canvases, views, fallback)
     images[cache] = Image.new("RGBA", (1, 1), (255, 255, 255, 255))
     images[cache].info["data"] = data
@@ -281,8 +284,23 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError("White shelf source identity changed")
     if source_art is None or not NAMES.issubset(source_art):
         raise ValueError("All four observed shelf facings required")
+    facings = {
+        f"furniture_shelving_erika_01_{i}": facing
+        for i, facing in [(12, "S"), (13, "E"), (14, "W"), (15, "N")]
+    }
+    output = build_bookcase(name, images, source_art, NAMES, OFFSETS, PREFIX, facings)
+    return (
+        output,
+        "Joined three-bay white bookcase with closed back, source-observed surfaces from all four facings, opaque plane-owned paint and finite floor support",
+    )
+
+
+def build_bookcase(
+    name, images, source_art, names, offsets, prefix, facings, fallback_override=None
+):
+    expected = facings[name]
     base, groups, face_groups, gids, canvases, views, fallback = prepare(
-        images, source_art
+        images, source_art, names, offsets, prefix, facings, fallback_override
     )
     output = Mesh()
     degree = ROTATIONS[expected]
@@ -293,7 +311,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         lo = [min(p[d] for ps in faces for p in ps) for d in dims]
         hi = [max(p[d] for ps in faces for p in ps) for d in dims]
         size = [max(2, math.ceil((b - a) * RES) + 1) for a, b in zip(lo, hi)]
-        key = PREFIX + "parent_" + name + "_" + str(gids[group])
+        key = prefix + "parent_" + name + "_" + str(gids[group])
         mappings[group] = (key, dims, lo, hi)
         if key in images:
             continue
@@ -322,7 +340,7 @@ def make(owner, name, props, values, image, images, source_art=None):
                     point[dims[0]] = lo[0] + x / (size[0] - 1) * (hi[0] - lo[0])
                     point[dims[1]] = lo[1] + y / (size[1] - 1) * (hi[1] - lo[1])
                     u, v = project(
-                        tuple(a + b for a, b in zip(rotate(point, r), OFFSETS[view]))
+                        tuple(a + b for a, b in zip(rotate(point, r), offsets[view]))
                     )
                     ix = math.floor(u * SS)
                     iy = math.floor(v * SS)
@@ -359,13 +377,10 @@ def make(owner, name, props, values, image, images, source_art=None):
         ]
         output.face(
             [
-                tuple(a + b for a, b in zip(rotate(p, degree), OFFSETS[name]))
+                tuple(a + b for a, b in zip(rotate(p, degree), offsets[name]))
                 for p in ps
             ],
             key,
             uv,
         )
-    return (
-        output,
-        "Joined three-bay white bookcase with closed back, source-observed surfaces from all four facings, opaque plane-owned paint and finite floor support",
-    )
+    return output

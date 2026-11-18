@@ -8173,10 +8173,10 @@
         "furniture_shelving_erika_01_3"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/erikas_dark_shelves",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "d7f91d667eeeeb7123bbc45881d36cb14afe7e4e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -8217,7 +8217,9 @@
       "agent": "/root/luna_resume_boiler_chair",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/erikas_oak_medium_shelves",
-      "parent_findings": [],
+      "parent_findings": [
+        "Parent original-grid inspection confirms TWO source bays with ONE central shelf, not child three bays/two shelves. Parent rebuilding source-measured height1.480, actual midboard and opaque surface-owned finishes; high alpha IoU concealed the extra board."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -8484,9 +8486,11 @@
         "cathaya_furniture_01_61"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_groceries_box1",
-      "parent_findings": [],
+      "parent_findings": [
+        "Frozen native-passing lattice crate still has58 valence-four aggregate edges at coincident component shell joins; parent must resolve actual topology before approval."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -8526,7 +8530,9 @@
       "agent": "/root/luna_resume_friend_table2",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_groceries_box2",
-      "parent_findings": [],
+      "parent_findings": [
+        "Frozen native-passing crate uses diamond lattice where original has round perforations; parent must restore source round-hole panel geometry, plus actual support/closure review."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -8582,7 +8588,7 @@
         "cathaya_furniture_01_83"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_gun_shelves1",
       "parent_findings": [],
       "approved_commit": null,
@@ -8602,7 +8608,7 @@
         "cathaya_furniture_01_87"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_gun_shelves2",
       "parent_findings": [],
       "approved_commit": null,
@@ -8704,6 +8710,64 @@
       "agent": "/root/luna_resume_friend_table2",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/cathaya_kitchenwaste_bin",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "cathaya_recyclable_bin",
+      "pack": "cjsCathayaValley3DModels",
+      "owner": "Cathaya Valley 2.0 B42 version",
+      "family": "cathaya_furniture_01 / Recyclable / Bin",
+      "sprites": [
+        "cathaya_furniture_01_20",
+        "cathaya_furniture_01_21",
+        "cathaya_furniture_01_22",
+        "cathaya_furniture_01_23"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/cathaya_recyclable_bin",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "cathaya_otherwaste_bin",
+      "pack": "cjsCathayaValley3DModels",
+      "owner": "Cathaya Valley 2.0 B42 version",
+      "family": "cathaya_furniture_01 / Otherwaste / Bin",
+      "sprites": [
+        "cathaya_furniture_01_28",
+        "cathaya_furniture_01_29",
+        "cathaya_furniture_01_30",
+        "cathaya_furniture_01_31"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/cathaya_otherwaste_bin",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "cathaya_radioactive_barrel",
+      "pack": "cjsCathayaValley3DModels",
+      "owner": "Cathaya Valley 2.0 B42 version",
+      "family": "cathaya_furniture_01 / Radioactive / Barrel",
+      "sprites": [
+        "cathaya_furniture_01_54",
+        "cathaya_furniture_01_55"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/cathaya_radioactive_barrel",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -10219,8 +10283,9 @@
     },
     {
       "family": "erikas_dark_shelves",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/erikas-dark-shelves-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/erikas-dark-shelves-parent",
+      "approved_commit": "d7f91d667eeeeb7123bbc45881d36cb14afe7e4e"
     },
     {
       "family": "erikas_white_shelves",
@@ -10322,14 +10387,29 @@
       "family": "cathaya_groceries_box2",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/cathaya-groceries-box2-parent"
+    },
+    {
+      "family": "cathaya_groceries_box1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/cathaya-groceries-box1-parent"
+    },
+    {
+      "family": "cathaya_gun_shelves1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/cathaya-gun-shelves1-parent"
+    },
+    {
+      "family": "cathaya_gun_shelves2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/cathaya-gun-shelves2-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Recover three real white-bookcase bays and observed rear wear committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "8034e699177a4d03f7a9cc5d6ed5b9150cf68bae",
-    "last_approved_asset_commit": "8034e699177a4d03f7a9cc5d6ed5b9150cf68bae",
-    "visual_evidence": ".runtime/model-quality/erikas-refined-three-bay-white-bookcase-pack-review-v1",
-    "native_log": ".runtime/model-quality/erikas-refined-three-bay-white-bookcase-v1-build.log",
+    "status": "Recover dark bookcase planes and complete observed wood grain committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "d7f91d667eeeeb7123bbc45881d36cb14afe7e4e",
+    "last_approved_asset_commit": "d7f91d667eeeeb7123bbc45881d36cb14afe7e4e",
+    "visual_evidence": ".runtime/model-quality/erikas-refined-dark-three-bay-bookcase-pack-review-v1",
+    "native_log": ".runtime/model-quality/erikas-refined-dark-three-bay-bookcase-v1-build.log",
     "pack": "cjsErikasTiles3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
