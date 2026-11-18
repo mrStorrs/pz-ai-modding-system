@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **301/568 families and 925/1,621 variants reviewed.**
+2026-11-17. **306/568 families and 937/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-267 families and 696 variants are not yet completed. In-game checks remain pending.
+262 families and 684 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,482,876 triangles, maximum 4,992, 23 atlas pages, 213,073,920 RGBA
+budget: 1,494,496 triangles, maximum 4,992, 23 atlas pages, 213,073,920 RGBA
 bytes with four mip levels (203.20 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3321,3 +3321,17 @@ Rollback `.runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiar
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-cookware-wire-pieces-and-topiaries integration: `4cd950481a90279ad620c2df79380f0ce974784d`.
+
+
+Five families/twelve original sprites independently parent-reviewed. Plant10 parent fresh native1/4944tri; exact final generator/OBJ/MTL/PNG and actual front/rear/side/fixed source inspected. Parent reran 340 positive closed parts, 45 branch/trunk and 289 leaf/ownbranch actual intersections plus soil/pot/trunk and all three foldedpanel/pot joints, three actual floor feet enclose load, actual soil .398 versus rim .412 and lower-opening rays pass, no dup/openedges/localUV/source/cache. Used installed Pillow10.2.0/numpy1.26.4 matching export toolchain; disposable Pillow12 changes polygon rasterization and correctly fails raw identity; no tolerance/assertion relaxation. KunKun signs01/02/03 are actual thin printed unframed sheets, preserve original artwork rather than extruding printed figures or text. Parent fresh native nine sections100tri total with exact generator/OBJ/MTL/PNG identity; actual whole/allsections/front/rear/side/fixed-source overlays inspected; source/cache/localUV/properties checks rerun. All three actual geometric backplanes Y=-.5 supported by installed renderer pXYZ-versus-qUV evidence and current JAR SHA; not misplaced at q=-.4375. Direct raw-source placement retains genuine measured lateral overhang, original grid/source-column roles, and positive above-floor/below-storey bounds without registration or Z trade. Each whole one positive closed sheet/no dup/seamcaps/Tjunctions, exact shared normals, exclusivecuts. Sign01 native28/wallarea4.30454818; sign02 native44/rawsourceIoU1.0 eachsectionandwhole/areaerror3.74e-7/printprojectionerror1.43e-14; sign03 native28/36actualthicknessandwallrays/wallarea4.651848075/conservation4.66e-12/rawIoU.99872. Source omits WallOverlay/attached flags for these signs: wallmount, hidden thickness/reverse inferred; supporting wall continuation behind observed overhang required. Original diffuse-lit bright print ceiling limits documented, no emission/false normals; unlit print diagnostic not substituted for actuallit fit. WireMesh Restricted1 native2/6772(3236S/3536E), exact source-end-specific geometry rather than naive facing rotation; parent actual everyview/fixedoverlay inspected, reran actual253S/278Epositiveclosedcomponents and fullygrounded intendedjointgraph, 293/318 intended positive overlap witnesses plus 569/709 actual overlap graph edges, true hollowfork mouths/sourcecachelocalUV/floor/metadata. Parent caught an ambiguous builder opacity boolean checking unused transparent atlas gutters; independently verified every actual generated material field equals its opaque exported atlas region. Actual whole-mesh rays verify all45 main-strand midpoints/facing and191S/217E upper-strand midpoints hit finite wire, with40main+40upper clear-passage rays/facing. No alpha cutout substitutes for mesh holes. Original photo AA/wiretwist highlights not exactly reproduced by finite wires, silhouette rawIoU .7567/.7372 and alphaaware regionalfinish errors honest. Originaltrim/sourceproperties/excluded4scope unchanged; no finalfixes returned tobuilders, no live/save/config/source/map changes or runtimeperformanceclaim.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,494,496
+triangles, max 4,992, 23 pages and 203.20 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-leafy-tree-signs-and-barrier-geometry-delta.json` verifies all 1,605 outside-target
+vertex/normal streams and source metadata against 4cd950481a90279ad620c2df79380f0ce974784d. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-before-20261117-171637/` contains 1,678 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-leafy-tree-signs-and-barrier integration: `80d3ffbcf308125a96f1f57a9699596941bc89e8`.

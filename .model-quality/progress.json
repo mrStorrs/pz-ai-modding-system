@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "4cd950481a90279ad620c2df79380f0ce974784d",
+      "review_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -14139,8 +14139,17 @@
             "shisan_metalfence_0",
             "shisan_metalfence_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/plant10-parent/first-v1",
+            ".runtime/model-quality/kunkun-sign01-parent/first-v1",
+            ".runtime/model-quality/kunkun-sign02-parent/first-v1",
+            ".runtime/model-quality/kunkun-sign03-parent/first-v1",
+            ".runtime/model-quality/wire-mesh-restricted1-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-geometry-delta.json"
+          ],
+          "review_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
         },
         "baeca7a842d4": {
           "label": "shisan_metalfence / Wire Mesh / Restricted2",
@@ -14725,8 +14734,17 @@
           "sprites": [
             "shisan_plant_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/plant10-parent/first-v1",
+            ".runtime/model-quality/kunkun-sign01-parent/first-v1",
+            ".runtime/model-quality/kunkun-sign02-parent/first-v1",
+            ".runtime/model-quality/kunkun-sign03-parent/first-v1",
+            ".runtime/model-quality/wire-mesh-restricted1-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-geometry-delta.json"
+          ],
+          "review_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
         },
         "445ddc310623": {
           "label": "shisan_plant / Eecorate / Plant11",
@@ -14965,8 +14983,17 @@
             "shisan_poster_6",
             "shisan_poster_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/plant10-parent/first-v1",
+            ".runtime/model-quality/kunkun-sign01-parent/first-v1",
+            ".runtime/model-quality/kunkun-sign02-parent/first-v1",
+            ".runtime/model-quality/kunkun-sign03-parent/first-v1",
+            ".runtime/model-quality/wire-mesh-restricted1-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-geometry-delta.json"
+          ],
+          "review_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
         },
         "476c5a3ad226": {
           "label": "shisan_poster / KunKun / sign02",
@@ -14975,8 +15002,17 @@
             "shisan_poster_14",
             "shisan_poster_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/plant10-parent/first-v1",
+            ".runtime/model-quality/kunkun-sign01-parent/first-v1",
+            ".runtime/model-quality/kunkun-sign02-parent/first-v1",
+            ".runtime/model-quality/kunkun-sign03-parent/first-v1",
+            ".runtime/model-quality/wire-mesh-restricted1-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-geometry-delta.json"
+          ],
+          "review_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
         },
         "108dba177969": {
           "label": "shisan_poster / KunKun / sign03",
@@ -14985,8 +15021,17 @@
             "shisan_poster_22",
             "shisan_poster_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/plant10-parent/first-v1",
+            ".runtime/model-quality/kunkun-sign01-parent/first-v1",
+            ".runtime/model-quality/kunkun-sign02-parent/first-v1",
+            ".runtime/model-quality/kunkun-sign03-parent/first-v1",
+            ".runtime/model-quality/wire-mesh-restricted1-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-geometry-delta.json"
+          ],
+          "review_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
         },
         "5dc8666592a5": {
           "label": "shisan_poster / KunKun / sign04",

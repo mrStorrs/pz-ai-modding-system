@@ -298,6 +298,11 @@ from raccoon_wire_mesh_restricted_corner import (
 )
 from raccoon_plant11 import make as raccoon_plant11_model
 from raccoon_plant9 import make as raccoon_plant9_model
+from raccoon_plant10 import make as raccoon_plant10_model
+from raccoon_kunkun_sign01 import make as raccoon_kunkun_sign01_model
+from raccoon_kunkun_sign02 import make as raccoon_kunkun_sign02_model
+from raccoon_kunkun_sign03 import make as raccoon_kunkun_sign03_model
+from raccoon_wire_mesh_restricted1 import make as raccoon_wire_mesh_restricted1_model
 from raccoon_plant4 import make as raccoon_plant4_model
 from raccoon_plant6 import make as raccoon_plant6_model
 from raccoon_vending_machine3 import make as raccoon_vending_machine3_model
@@ -936,6 +941,11 @@ def build(owner, update=False, output=None):
             partial(raccoon_wire_mesh_restricted_corner_model, source_art=art),
             partial(raccoon_plant11_model, source_art=art),
             partial(raccoon_plant9_model, source_art=art),
+            partial(raccoon_plant10_model, source_art=art),
+            partial(raccoon_kunkun_sign01_model, source_art=art),
+            partial(raccoon_kunkun_sign02_model, source_art=art),
+            partial(raccoon_kunkun_sign03_model, source_art=art),
+            partial(raccoon_wire_mesh_restricted1_model, source_art=art),
             partial(raccoon_plant4_model, source_art=art),
             partial(raccoon_plant6_model, source_art=art),
             partial(raccoon_vending_machine3_model, source_art=art),

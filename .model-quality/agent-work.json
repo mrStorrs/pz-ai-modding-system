@@ -3951,7 +3951,7 @@
         "shisan_plant_45"
       ],
       "agent": "/root/vending_machine",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/plant8",
       "parent_findings": [],
       "approved_commit": null
@@ -3977,10 +3977,10 @@
         "shisan_plant_47"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/plant10",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
     },
     {
       "slug": "plant11",
@@ -4001,7 +4001,7 @@
         "shisan_plant_49"
       ],
       "agent": "/root/frozen_display",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/plant12",
       "parent_findings": [],
       "approved_commit": null
@@ -4013,7 +4013,7 @@
         "shisan_rpd4_35"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/plant13",
       "parent_findings": [],
       "approved_commit": null
@@ -4026,10 +4026,10 @@
         "shisan_metalfence_3"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wire_mesh_restricted1",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
     },
     {
       "slug": "wire_mesh_restricted_corner",
@@ -4109,7 +4109,7 @@
         "shisan_plant_37"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/fallen_leaves",
       "parent_findings": [],
       "approved_commit": null
@@ -4124,7 +4124,7 @@
         "shisan_poster_35"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/hospital_sign1",
       "parent_findings": [],
       "approved_commit": null
@@ -4139,7 +4139,7 @@
         "shisan_poster_39"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/agent-rolling/hospital_sign2",
       "parent_findings": [],
       "approved_commit": null
@@ -4262,10 +4262,10 @@
         "shisan_poster_7"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kunkun_sign01",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
     },
     {
       "slug": "kunkun_sign02",
@@ -4276,10 +4276,10 @@
         "shisan_poster_15"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kunkun_sign02",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
     },
     {
       "slug": "kunkun_sign03",
@@ -4290,10 +4290,10 @@
         "shisan_poster_23"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kunkun_sign03",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
     },
     {
       "slug": "directors_office_desk",
@@ -4562,8 +4562,9 @@
     },
     {
       "family": "plant10",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/plant10-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/plant10-parent",
+      "approved_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
     },
     {
       "family": "wire_mesh_restricted_pillar",
@@ -4573,27 +4574,27 @@
     },
     {
       "family": "plant8",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/plant8-parent"
     },
     {
       "family": "plant12",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/plant12-parent"
     },
     {
       "family": "hospital_sign1",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/hospital-sign1-parent"
     },
     {
       "family": "fallen_leaves",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/fallen-leaves-parent"
     },
     {
       "family": "hospital_sign2",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/hospital-sign2-parent"
     },
     {
@@ -4608,7 +4609,7 @@
     },
     {
       "family": "plant13",
-      "status": "Parent finishing / independent review",
+      "status": "Parent finishing / approved awaiting integration",
       "artifacts": ".runtime/model-quality/plant13-parent"
     },
     {
@@ -4628,8 +4629,9 @@
     },
     {
       "family": "wire_mesh_restricted1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/wire-mesh-restricted1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/wire-mesh-restricted1-parent",
+      "approved_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
     },
     {
       "family": "kunkun_poster2_2",
@@ -4643,8 +4645,9 @@
     },
     {
       "family": "kunkun_sign01",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/kunkun-sign01-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/kunkun-sign01-parent",
+      "approved_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
     },
     {
       "family": "ming_chu_billboard",
@@ -4653,21 +4656,23 @@
     },
     {
       "family": "kunkun_sign02",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/kunkun-sign02-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/kunkun-sign02-parent",
+      "approved_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
     },
     {
       "family": "kunkun_sign03",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/kunkun-sign03-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/kunkun-sign03-parent",
+      "approved_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve cookware rack, wire corner and post, and rounded topiaries committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "4cd950481a90279ad620c2df79380f0ce974784d",
-    "last_approved_asset_commit": "4cd950481a90279ad620c2df79380f0ce974784d",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiaries-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiaries-v1-build.log"
+    "status": "Approve leafy tree, three source-fit signs and supported fence ends committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8",
+    "last_approved_asset_commit": "80d3ffbcf308125a96f1f57a9699596941bc89e8",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-leafy-tree-signs-and-barrier-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

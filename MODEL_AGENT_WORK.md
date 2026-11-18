@@ -247,20 +247,20 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe5 | shisan_plant / Eecorate / Plant5 | 1 | Approved / committed | [plant5](.runtime/model-quality/agent-rolling/plant5/REPORT.md) | e4ee253377289a86c83f3ace4e708a90ad391f6a |
 | /root/frozen_display | shisan_plant / Eecorate / Plant6 | 1 | Approved / committed | [plant6](.runtime/model-quality/agent-rolling/plant6/REPORT.md) | e33f6039397f2381a8374edcd8f360198673742b |
 | /root/wardrobe3 | shisan_plant / Eecorate / Plant7 | 1 | Approved / committed | [plant7](.runtime/model-quality/agent-rolling/plant7/REPORT.md) | e33f6039397f2381a8374edcd8f360198673742b |
-| /root/vending_machine | shisan_plant / Eecorate / Plant8 | 1 | Parent finishing / independent review | [plant8](.runtime/model-quality/agent-rolling/plant8/REPORT.md) | Pending |
+| /root/vending_machine | shisan_plant / Eecorate / Plant8 | 1 | Parent finishing / approved awaiting integration | [plant8](.runtime/model-quality/agent-rolling/plant8/REPORT.md) | Pending |
 | /root/metal_ladder | shisan_plant / Eecorate / Plant9 | 1 | Approved / committed | [plant9](.runtime/model-quality/agent-rolling/plant9/REPORT.md) | 4cd950481a90279ad620c2df79380f0ce974784d |
-| /root/wardrobe4 | shisan_plant / Eecorate / Plant10 | 1 | Parent finishing / independent review | [plant10](.runtime/model-quality/agent-rolling/plant10/REPORT.md) | Pending |
+| /root/wardrobe4 | shisan_plant / Eecorate / Plant10 | 1 | Approved / committed | [plant10](.runtime/model-quality/agent-rolling/plant10/REPORT.md) | 80d3ffbcf308125a96f1f57a9699596941bc89e8 |
 | /root/wardrobe3 | shisan_plant / Eecorate / Plant11 | 1 | Approved / committed | [plant11](.runtime/model-quality/agent-rolling/plant11/REPORT.md) | 4cd950481a90279ad620c2df79380f0ce974784d |
-| /root/frozen_display | shisan_plant / Eecorate / Plant12 | 1 | Parent finishing / independent review | [plant12](.runtime/model-quality/agent-rolling/plant12/REPORT.md) | Pending |
-| /root/wardrobe1 | shisan_rpd4 / Eecorate / Plant13 | 1 | Parent finishing / independent review | [plant13](.runtime/model-quality/agent-rolling/plant13/REPORT.md) | Pending |
-| /root/wardrobe5 | shisan_metalfence / Wire Mesh / Restricted1 | 2 | Parent finishing / independent review | [wire_mesh_restricted1](.runtime/model-quality/agent-rolling/wire_mesh_restricted1/REPORT.md) | Pending |
+| /root/frozen_display | shisan_plant / Eecorate / Plant12 | 1 | Parent finishing / approved awaiting integration | [plant12](.runtime/model-quality/agent-rolling/plant12/REPORT.md) | Pending |
+| /root/wardrobe1 | shisan_rpd4 / Eecorate / Plant13 | 1 | Parent finishing / approved awaiting integration | [plant13](.runtime/model-quality/agent-rolling/plant13/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_metalfence / Wire Mesh / Restricted1 | 2 | Approved / committed | [wire_mesh_restricted1](.runtime/model-quality/agent-rolling/wire_mesh_restricted1/REPORT.md) | 80d3ffbcf308125a96f1f57a9699596941bc89e8 |
 | /root/metal_ladder | shisan_metalfence / Wire Mesh / Restricted Corner | 1 | Approved / committed | [wire_mesh_restricted_corner](.runtime/model-quality/agent-rolling/wire_mesh_restricted_corner/REPORT.md) | 4cd950481a90279ad620c2df79380f0ce974784d |
 | /root/indoor_bin | shisan_metalfence / Wire Mesh / Restricted Pillar | 1 | Approved / committed | [wire_mesh_restricted_pillar](.runtime/model-quality/agent-rolling/wire_mesh_restricted_pillar/REPORT.md) | 4cd950481a90279ad620c2df79380f0ce974784d |
 | /root/wardrobe3 | shisan_metalfence / Ming Chu / Billboard | 4 | Parent finishing / independent review | [ming_chu_billboard](.runtime/model-quality/agent-rolling/ming_chu_billboard/REPORT.md) | Pending |
 | /root/metal_ladder | shisan_otherfurniture / Obstacle / Wooden Fence3 | 8 | Parent finishing / independent review | [wooden_fence3](.runtime/model-quality/agent-rolling/wooden_fence3/REPORT.md) | Pending |
-| /root/luxury_bed | shisan_plant / Fallen Leaves | 14 | Parent finishing / independent review | [fallen_leaves](.runtime/model-quality/agent-rolling/fallen_leaves/REPORT.md) | Pending |
-| /root/wardrobe4 | shisan_poster / Hospital / Sign1 | 4 | Parent finishing / independent review | [hospital_sign1](.runtime/model-quality/agent-rolling/hospital_sign1/REPORT.md) | Pending |
-| /root/indoor_bin | shisan_poster / Hospital / Sign2 | 4 | Parent finishing / independent review | [hospital_sign2](.runtime/model-quality/agent-rolling/hospital_sign2/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_plant / Fallen Leaves | 14 | Parent finishing / approved awaiting integration | [fallen_leaves](.runtime/model-quality/agent-rolling/fallen_leaves/REPORT.md) | Pending |
+| /root/wardrobe4 | shisan_poster / Hospital / Sign1 | 4 | Parent finishing / approved awaiting integration | [hospital_sign1](.runtime/model-quality/agent-rolling/hospital_sign1/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_poster / Hospital / Sign2 | 4 | Parent finishing / approved awaiting integration | [hospital_sign2](.runtime/model-quality/agent-rolling/hospital_sign2/REPORT.md) | Pending |
 | /root/vending_machine | shisan_poster / Seafood / Sign1 | 3 | Refining / reference matching | [seafood_sign1](.runtime/model-quality/agent-rolling/seafood_sign1/REPORT.md) | Pending |
 | /root/frozen_display | shisan_poster / Seafood / Sign2 | 3 | Refining / reference matching | [seafood_sign2](.runtime/model-quality/agent-rolling/seafood_sign2/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_poster / KunKun / Poster1-1 | 2 | Parent finishing / independent review | [kunkun_poster1_1](.runtime/model-quality/agent-rolling/kunkun_poster1_1/REPORT.md) | Pending |
@@ -269,9 +269,9 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe4 | shisan_poster / KunKun / Poster1-2 | 3 | Parent finishing / independent review | [kunkun_poster1_2](.runtime/model-quality/agent-rolling/kunkun_poster1_2/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_poster / KunKun / Poster2-2 | 3 | Parent finishing / independent review | [kunkun_poster2_2](.runtime/model-quality/agent-rolling/kunkun_poster2_2/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_poster / KunKun / Poster3-2 | 3 | Parent finishing / independent review | [kunkun_poster3_2](.runtime/model-quality/agent-rolling/kunkun_poster3_2/REPORT.md) | Pending |
-| /root/luxury_bed | shisan_poster / KunKun / sign01 | 3 | Parent finishing / independent review | [kunkun_sign01](.runtime/model-quality/agent-rolling/kunkun_sign01/REPORT.md) | Pending |
-| /root/indoor_bin | shisan_poster / KunKun / sign02 | 3 | Parent finishing / independent review | [kunkun_sign02](.runtime/model-quality/agent-rolling/kunkun_sign02/REPORT.md) | Pending |
-| /root/metal_ladder | shisan_poster / KunKun / sign03 | 3 | Parent finishing / independent review | [kunkun_sign03](.runtime/model-quality/agent-rolling/kunkun_sign03/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_poster / KunKun / sign01 | 3 | Approved / committed | [kunkun_sign01](.runtime/model-quality/agent-rolling/kunkun_sign01/REPORT.md) | 80d3ffbcf308125a96f1f57a9699596941bc89e8 |
+| /root/indoor_bin | shisan_poster / KunKun / sign02 | 3 | Approved / committed | [kunkun_sign02](.runtime/model-quality/agent-rolling/kunkun_sign02/REPORT.md) | 80d3ffbcf308125a96f1f57a9699596941bc89e8 |
+| /root/metal_ladder | shisan_poster / KunKun / sign03 | 3 | Approved / committed | [kunkun_sign03](.runtime/model-quality/agent-rolling/kunkun_sign03/REPORT.md) | 80d3ffbcf308125a96f1f57a9699596941bc89e8 |
 | /root/wardrobe5 | shisan_rpd4 / Director's / office desk | 6 | Refining / reference matching | [directors_office_desk](.runtime/model-quality/agent-rolling/directors_office_desk/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_rpd / Police / Reception desk | 4 | Refining / reference matching | [police_reception_desk](.runtime/model-quality/agent-rolling/police_reception_desk/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_rpd4 / Director's / Office Cabinet | 1 | Refining / reference matching | [directors_office_cabinet](.runtime/model-quality/agent-rolling/directors_office_cabinet/REPORT.md) | Pending |
@@ -312,26 +312,26 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **plant11** — Approved / committed; `.runtime/model-quality/plant11-parent`.
 - **wire_mesh_restricted_corner** — Approved / committed; `.runtime/model-quality/wire-mesh-restricted-corner-parent`.
 - **kitchen_rack** — Approved / committed; `.runtime/model-quality/kitchen-rack-parent`.
-- **plant10** — Parent finishing / independent review; `.runtime/model-quality/plant10-parent`.
+- **plant10** — Approved / committed; `.runtime/model-quality/plant10-parent`.
 - **wire_mesh_restricted_pillar** — Approved / committed; `.runtime/model-quality/wire-mesh-restricted-pillar-parent`.
-- **plant8** — Parent finishing / independent review; `.runtime/model-quality/plant8-parent`.
-- **plant12** — Parent finishing / independent review; `.runtime/model-quality/plant12-parent`.
-- **hospital_sign1** — Parent finishing / independent review; `.runtime/model-quality/hospital-sign1-parent`.
-- **fallen_leaves** — Parent finishing / independent review; `.runtime/model-quality/fallen-leaves-parent`.
-- **hospital_sign2** — Parent finishing / independent review; `.runtime/model-quality/hospital-sign2-parent`.
+- **plant8** — Parent finishing / approved awaiting integration; `.runtime/model-quality/plant8-parent`.
+- **plant12** — Parent finishing / approved awaiting integration; `.runtime/model-quality/plant12-parent`.
+- **hospital_sign1** — Parent finishing / approved awaiting integration; `.runtime/model-quality/hospital-sign1-parent`.
+- **fallen_leaves** — Parent finishing / approved awaiting integration; `.runtime/model-quality/fallen-leaves-parent`.
+- **hospital_sign2** — Parent finishing / approved awaiting integration; `.runtime/model-quality/hospital-sign2-parent`.
 - **kunkun_poster1_1** — Parent finishing / independent review; `.runtime/model-quality/kunkun-poster1-1-parent`.
 - **kunkun_poster1_2** — Parent finishing / independent review; `.runtime/model-quality/kunkun-poster1-2-parent`.
-- **plant13** — Parent finishing / independent review; `.runtime/model-quality/plant13-parent`.
+- **plant13** — Parent finishing / approved awaiting integration; `.runtime/model-quality/plant13-parent`.
 - **kunkun_poster2_1** — Parent finishing / independent review; `.runtime/model-quality/kunkun-poster2-1-parent`.
 - **kunkun_poster3_1** — Parent finishing / independent review; `.runtime/model-quality/kunkun-poster3-1-parent`.
 - **wooden_fence3** — Parent finishing / independent review; `.runtime/model-quality/wooden-fence3-parent`.
-- **wire_mesh_restricted1** — Parent finishing / independent review; `.runtime/model-quality/wire-mesh-restricted1-parent`.
+- **wire_mesh_restricted1** — Approved / committed; `.runtime/model-quality/wire-mesh-restricted1-parent`.
 - **kunkun_poster2_2** — Parent finishing / independent review; `.runtime/model-quality/kunkun-poster2-2-parent`.
 - **kunkun_poster3_2** — Parent finishing / independent review; `.runtime/model-quality/kunkun-poster3-2-parent`.
-- **kunkun_sign01** — Parent finishing / independent review; `.runtime/model-quality/kunkun-sign01-parent`.
+- **kunkun_sign01** — Approved / committed; `.runtime/model-quality/kunkun-sign01-parent`.
 - **ming_chu_billboard** — Parent finishing / independent review; `.runtime/model-quality/ming-chu-billboard-parent`.
-- **kunkun_sign02** — Parent finishing / independent review; `.runtime/model-quality/kunkun-sign02-parent`.
-- **kunkun_sign03** — Parent finishing / independent review; `.runtime/model-quality/kunkun-sign03-parent`.
+- **kunkun_sign02** — Approved / committed; `.runtime/model-quality/kunkun-sign02-parent`.
+- **kunkun_sign03** — Approved / committed; `.runtime/model-quality/kunkun-sign03-parent`.
 
 ## Gate before immediate reassignment
 
