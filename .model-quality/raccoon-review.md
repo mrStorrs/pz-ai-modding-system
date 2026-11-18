@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **374/568 families and 1,114/1,621 variants reviewed.**
+2026-11-18. **375/568 families and 1,115/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-194 families and 507 variants are not yet completed. In-game checks remain pending.
+193 families and 506 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,726,850 triangles, maximum 4,992, 27 atlas pages, 273,653,760 RGBA
-bytes with four mip levels (260.98 MiB).
+budget: 1,727,102 triangles, maximum 4,992, 27 atlas pages, 274,350,080 RGBA
+bytes with four mip levels (261.64 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3791,3 +3791,22 @@ Rollback `.runtime/model-quality/raccoon-refined-art-room-narrow-cases-before-20
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-art-room-narrow-cases integration: `8d487787e54258fd1266e1447a0864bdbb56b68d`.
+
+
+# Parent approval: three stacked art cases
+
+Parent corrected the source interpretation from two generic boxes to three separate cases: two tall framed crates and a shallow case turned across the top. Recovered individual floor/cap corners, physical yaw, dimensions and supported stack heights from the original art. Each case is a continuous closed shell with recessed front/rear/end/top boards; the two large cases also have finite supported central end rails. Original wood, metal fittings and panel paint land on actual source-facing surfaces. Higher-case silhouettes are excluded from lower-case finish recovery. Hidden rear boards and framing use separate conservative own-source timber tones/grain, with label/corrosion pixels filtered, consistent physical grain placement, real normal lighting and bounded original-view exposure. Hidden rear construction/material detail remains inferred.
+
+Final own-grain-v6 native loads1binding/324triangles; exact geometry/normals match independently probed own-timber-v5. Actual seven positive closed consistently wound components,six physical contacts,one finite grounded root; zero duplicate/degenerate/unpaired/multiple edges. Independent serialized triangle clipping proves finite area at both stack joints:.142224223239 atZ.7016768 and.056709605161 atZ1.326807. Native Cooker confirms0..1.518173456 height,2 downward floor triangles and.468107988184 finite contact area. Source/cache/cold/warm/reverse/localUV checks pass. All original art, actual final FRS and fixed-source comparison personally inspected. IoU.9648,overall bounds within1pixel; no view-ray shearing or per-view fitted thumbnails. Source art/IDs/properties unchanged. No remaining static findings; in-game placement/pickup/lighting and measured frame times remain untested.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,727,102
+triangles, max 4,992, 27 pages and 261.64 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-stacked-art-cases-geometry-delta.json` verifies all 1,616 outside-target
+vertex/normal streams and source metadata against 8d487787e54258fd1266e1447a0864bdbb56b68d. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-stacked-art-cases-before-20261118-045407` contains 1,686 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-stacked-art-cases integration: `d4e230286a68428d6b397233a564835e0a4dc7d3`.

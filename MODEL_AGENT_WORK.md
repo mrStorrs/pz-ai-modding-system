@@ -396,7 +396,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_sundries1 | shisan_rpd7 / Art Room / Crate1 | 4 | Approved / committed | [art_room_crate1](.runtime/model-quality/agent-rolling/art_room_crate1/REPORT.md) | f247fa096faa51a3139fea83dade97409b6a8ce8 |
 | /root/luna_resume_friend_table2 | shisan_rpd7 / Art Room / Crate2 | 1 | Approved / committed | [art_room_crate2](.runtime/model-quality/agent-rolling/art_room_crate2/REPORT.md) | f247fa096faa51a3139fea83dade97409b6a8ce8 |
 | /root/luna_resume_friend_table1 | shisan_rpd7 / Art Room / Crate3 | 1 | Approved / committed | [art_room_crate3](.runtime/model-quality/agent-rolling/art_room_crate3/REPORT.md) | 8d487787e54258fd1266e1447a0864bdbb56b68d |
-| /root/luna_resume_friend_table2 | shisan_rpd7 / Art Room / Crate4 | 1 | Parent finishing / independent review | [art_room_crate4](.runtime/model-quality/agent-rolling/art_room_crate4/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | shisan_rpd7 / Art Room / Crate4 | 1 | Approved / committed | [art_room_crate4](.runtime/model-quality/agent-rolling/art_room_crate4/REPORT.md) | d4e230286a68428d6b397233a564835e0a4dc7d3 |
 | /root/luna_resume_sundries1 | shisan_rpd7 / Art Room / Crate5 | 2 | Parent finishing / independent review | [art_room_crate5](.runtime/model-quality/agent-rolling/art_room_crate5/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | shisan_rpd7 / Art Room / Cabinet | 2 | Parent finishing / independent review | [art_room_cabinet](.runtime/model-quality/agent-rolling/art_room_cabinet/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | shisan_rpd7 / Art Room / Platform | 1 | Parent finishing / independent review | [art_room_platform](.runtime/model-quality/agent-rolling/art_room_platform/REPORT.md) | Pending |
@@ -413,19 +413,22 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_boiler_table | shisan_rpd7 / Garage / Voltageconverter | 6 | Parent finishing / independent review | [garage_voltage_converter](.runtime/model-quality/agent-rolling/garage_voltage_converter/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | shisan_rpd7 / East District Office / Lockers2 | 1 | Parent finishing / independent review | [east_office_lockers2](.runtime/model-quality/agent-rolling/east_office_lockers2/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | shisan_rpd7 / Art Room / sculpture4 | 1 | Parent finishing / independent review | [art_room_sculpture4](.runtime/model-quality/agent-rolling/art_room_sculpture4/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | shisan_rpd7 / Garage / Door opener | 2 | Refining / reference matching | [garage_door_opener](.runtime/model-quality/agent-rolling/garage_door_opener/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | shisan_rpd7 / Garage / Door opener | 2 | Parent finishing / independent review | [garage_door_opener](.runtime/model-quality/agent-rolling/garage_door_opener/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | shisan_rpd7 / Trash bag1 | 1 | Parent finishing / independent review | [trash_bag1](.runtime/model-quality/agent-rolling/trash_bag1/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | shisan_rpd7 / Police / Roadblocks | 4 | Parent finishing / independent review | [police_roadblocks](.runtime/model-quality/agent-rolling/police_roadblocks/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | shisan_rpd7 / back room / Boss table | 4 | Refining / reference matching | [back_room_boss_table](.runtime/model-quality/agent-rolling/back_room_boss_table/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | shisan_rpd7 / back room / Bookshelf1 | 2 | Refining / reference matching | [back_room_bookshelf1](.runtime/model-quality/agent-rolling/back_room_bookshelf1/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | shisan_rpd7 / back room / Bookshelf1 | 2 | Parent finishing / independent review | [back_room_bookshelf1](.runtime/model-quality/agent-rolling/back_room_bookshelf1/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | shisan_rpd7 / Garage / oil tank | 1 | Parent finishing / independent review | [garage_oil_tank](.runtime/model-quality/agent-rolling/garage_oil_tank/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | shisan_rpd7 / back room / Small bookshelf | 1 | Refining / reference matching | [back_room_small_bookshelf](.runtime/model-quality/agent-rolling/back_room_small_bookshelf/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | shisan_rpd7 / back room / Small bookshelf | 1 | Parent finishing / independent review | [back_room_small_bookshelf](.runtime/model-quality/agent-rolling/back_room_small_bookshelf/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | shisan_rpd7 / Trash bag2 | 1 | Parent finishing / independent review | [trash_bag2](.runtime/model-quality/agent-rolling/trash_bag2/REPORT.md) | Pending |
 | /root/luna_resume_ladder | shisan_rpd7 / back room / Display cabinet | 1 | Refining / reference matching | [back_room_display_cabinet](.runtime/model-quality/agent-rolling/back_room_display_cabinet/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | shisan_rpd7 / back room / Cabinet1 | 1 | Refining / reference matching | [back_room_cabinet1](.runtime/model-quality/agent-rolling/back_room_cabinet1/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | shisan_rpd7 / back room / Cabinet2 | 2 | Refining / reference matching | [back_room_cabinet2](.runtime/model-quality/agent-rolling/back_room_cabinet2/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | shisan_rpd7 / back room / Platform | 1 | Refining / reference matching | [back_room_platform](.runtime/model-quality/agent-rolling/back_room_platform/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | shisan_rpd7 / back room / flowerpot1 | 1 | Refining / reference matching | [back_room_flowerpot1](.runtime/model-quality/agent-rolling/back_room_flowerpot1/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | shisan_rpd7 / back room / flowerpot2 | 1 | Refining / reference matching | [back_room_flowerpot2](.runtime/model-quality/agent-rolling/back_room_flowerpot2/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | shisan_rpd7 / back room / sculpture1 | 1 | Refining / reference matching | [back_room_sculpture1](.runtime/model-quality/agent-rolling/back_room_sculpture1/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | shisan_rpd7 / back room / sculpture2 | 1 | Refining / reference matching | [back_room_sculpture2](.runtime/model-quality/agent-rolling/back_room_sculpture2/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -600,7 +603,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **toilet_cleaning_cabinet** — Parent finishing / independent review; `.runtime/model-quality/toilet-cleaning-cabinet-parent`.
 - **oxygen_cylinder2** — Parent finishing / independent review; `.runtime/model-quality/oxygen-cylinder2-parent`.
 - **west_office_safe** — Parent finishing / independent review; `.runtime/model-quality/west-office-safe-parent`.
-- **art_room_crate4** — Parent finishing / independent review; `.runtime/model-quality/art-room-crate4-parent`.
+- **art_room_crate4** — Approved / committed; `.runtime/model-quality/art-room-crate4-parent`.
 - **west_office_desk2** — Parent finishing / independent review; `.runtime/model-quality/west-office-desk2-parent`.
 - **art_room_crate3** — Approved / committed; `.runtime/model-quality/art-room-crate3-parent`.
 - **police_station_vending2** — Parent finishing / independent review; `.runtime/model-quality/police-station-vending2-parent`.
@@ -625,6 +628,9 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **garage_voltage_converter** — Parent finishing / independent review; `.runtime/model-quality/garage-voltage-converter-parent`.
 - **police_roadblocks** — Parent finishing / independent review; `.runtime/model-quality/police-roadblocks-parent`.
 - **trash_bag2** — Parent finishing / independent review; `.runtime/model-quality/trash-bag2-parent`.
+- **garage_door_opener** — Parent finishing / independent review; `.runtime/model-quality/garage-door-opener-parent`.
+- **back_room_bookshelf1** — Parent finishing / independent review; `.runtime/model-quality/back-room-bookshelf1-parent`.
+- **back_room_small_bookshelf** — Parent finishing / independent review; `.runtime/model-quality/back-room-small-bookshelf-parent`.
 
 ## Gate before immediate reassignment
 

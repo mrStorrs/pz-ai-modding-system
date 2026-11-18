@@ -6321,10 +6321,10 @@
         "shisan_rpd7_34"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/art_room_crate4",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "d4e230286a68428d6b397233a564835e0a4dc7d3",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -6600,7 +6600,7 @@
         "shisan_rpd7_103"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/garage_door_opener",
       "parent_findings": [],
       "approved_commit": null,
@@ -6667,7 +6667,7 @@
         "shisan_rpd7_63"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_bookshelf1",
       "parent_findings": [],
       "approved_commit": null,
@@ -6697,7 +6697,7 @@
         "shisan_rpd7_73"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_small_bookshelf",
       "parent_findings": [],
       "approved_commit": null,
@@ -6790,6 +6790,51 @@
       "agent": "/root/luna_resume_oil_tank",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_flowerpot1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "back_room_flowerpot2",
+      "family": "shisan_rpd7 / back room / flowerpot2",
+      "sprites": [
+        "shisan_rpd7_71"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/back_room_flowerpot2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "back_room_sculpture1",
+      "family": "shisan_rpd7 / back room / sculpture1",
+      "sprites": [
+        "shisan_rpd7_68"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/back_room_sculpture1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "back_room_sculpture2",
+      "family": "shisan_rpd7 / back room / sculpture2",
+      "sprites": [
+        "shisan_rpd7_69"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/back_room_sculpture2",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -7736,8 +7781,9 @@
     },
     {
       "family": "art_room_crate4",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/art-room-crate4-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/art-room-crate4-parent",
+      "approved_commit": "d4e230286a68428d6b397233a564835e0a4dc7d3"
     },
     {
       "family": "west_office_desk2",
@@ -7862,14 +7908,29 @@
       "family": "trash_bag2",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/trash-bag2-parent"
+    },
+    {
+      "family": "garage_door_opener",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/garage-door-opener-parent"
+    },
+    {
+      "family": "back_room_bookshelf1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/back-room-bookshelf1-parent"
+    },
+    {
+      "family": "back_room_small_bookshelf",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/back-room-small-bookshelf-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Rebuild two measured narrow art shipping cases committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "8d487787e54258fd1266e1447a0864bdbb56b68d",
-    "last_approved_asset_commit": "8d487787e54258fd1266e1447a0864bdbb56b68d",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-art-room-narrow-cases-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-art-room-narrow-cases-v1-build.log"
+    "status": "Recover three supported source framed art cases committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "d4e230286a68428d6b397233a564835e0a4dc7d3",
+    "last_approved_asset_commit": "d4e230286a68428d6b397233a564835e0a4dc7d3",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-stacked-art-cases-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-stacked-art-cases-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",
