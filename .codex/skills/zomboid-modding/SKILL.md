@@ -91,6 +91,7 @@ Rules:
 - Resolve Continue's current save from the active user-data `latestSave.ini` (save name, then game mode) on each loadout change; do not reuse a remembered save path or infer it from `mods.txt` modification times. Verify that save's ordered IDs against the intended default loadout.
 - Separate multiple `mod.info` dependency IDs with commas (for example `require=\GunsOfMarz,\ZombieBuddy`); concatenated backslash-prefixed IDs are not separate dependencies.
 - Search for existing entries before editing; do not duplicate an ID.
+- Parse the containing block when editing or auditing `mods.txt` and `default.txt`. A `mod =` entry inside `maps {}` is ignored by the game, even though a whole-file search finds it. Insert before the closing brace of `mods {}`, never the last brace in the file. Verify changed lists with the active game's `ActiveModsFile.read` parser and compare its ordered `getMods()` result, not just regex counts.
 - Preserve the existing load order. For additions, append near the matching tail of the active list or preset instead of alphabetizing.
 - Treat `Lua/saved_builds.txt` as character occupation/trait builds, not a mod load list.
 - Treat legacy B41/mod-manager files such as `Lua/saved_modlists.txt`, `Lua/modmanager-mods.txt`, and `Lua/saved_modlists_server.txt` as stale unless the user specifically names them.
