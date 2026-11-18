@@ -323,6 +323,18 @@ from raccoon_directors_office_sculpture import (
 )
 from raccoon_directors_lockers1 import make as raccoon_directors_lockers1_model
 from raccoon_directors_office_desk import make as raccoon_directors_office_desk_model
+from raccoon_reception_room_platform import (
+    make as raccoon_reception_room_platform_model,
+)
+from raccoon_police_reception_desk import make as raccoon_police_reception_desk_model
+from raccoon_directors_office_bookcase1 import (
+    make as raccoon_directors_office_bookcase1_model,
+)
+from raccoon_reception_room_table4 import make as raccoon_reception_room_table4_model
+from raccoon_reception_room_table3 import make as raccoon_reception_room_table3_model
+from raccoon_reception_room_sundries import (
+    make as raccoon_reception_room_sundries_model,
+)
 from raccoon_reception_room_carton1 import make as raccoon_reception_room_carton1_model
 from raccoon_reception_room_carton2 import make as raccoon_reception_room_carton2_model
 from raccoon_reception_room_carton3 import make as raccoon_reception_room_carton3_model
@@ -1003,6 +1015,12 @@ def build(owner, update=False, output=None):
             partial(raccoon_directors_office_sculpture_model, source_art=art),
             partial(raccoon_directors_lockers1_model, source_art=art),
             partial(raccoon_directors_office_desk_model, source_art=art),
+            partial(raccoon_reception_room_platform_model, source_art=art),
+            partial(raccoon_police_reception_desk_model, source_art=art),
+            partial(raccoon_directors_office_bookcase1_model, source_art=art),
+            partial(raccoon_reception_room_table4_model, source_art=art),
+            partial(raccoon_reception_room_table3_model, source_art=art),
+            partial(raccoon_reception_room_sundries_model, source_art=art),
             partial(raccoon_reception_room_carton1_model, source_art=art),
             partial(raccoon_reception_room_carton2_model, source_art=art),
             partial(raccoon_reception_room_carton3_model, source_art=art),

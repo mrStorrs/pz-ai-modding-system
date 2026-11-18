@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "9c8b7958c92dc94d6d581449bd4e45f57540f6ac",
+      "review_commit": "ef931850126667d0dfb876104d87887f17ba53f1",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -15538,8 +15538,9 @@
             "shisan_rpd_98",
             "shisan_rpd_99"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-reception-desks-bookcases-and-tables-pack-review-v1",
+          "review_commit": "ef931850126667d0dfb876104d87887f17ba53f1"
         },
         "4e472fa06c78": {
           "label": "shisan_rpd / Raccoon City / RPD sign",
@@ -15824,8 +15825,9 @@
             "shisan_rpd4_33",
             "shisan_rpd4_34"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-reception-desks-bookcases-and-tables-pack-review-v1",
+          "review_commit": "ef931850126667d0dfb876104d87887f17ba53f1"
         },
         "c1744a651a26": {
           "label": "shisan_rpd4 / Director's / office desk",
@@ -15986,8 +15988,9 @@
             "shisan_rpd4_94",
             "shisan_rpd4_95"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-reception-desks-bookcases-and-tables-pack-review-v1",
+          "review_commit": "ef931850126667d0dfb876104d87887f17ba53f1"
         },
         "964af7bd3d1c": {
           "label": "shisan_rpd4 / Reception room / Speaker",
@@ -16005,8 +16008,9 @@
             "shisan_rpd4_100",
             "shisan_rpd4_101"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-reception-desks-bookcases-and-tables-pack-review-v1",
+          "review_commit": "ef931850126667d0dfb876104d87887f17ba53f1"
         },
         "b41b6e602d5c": {
           "label": "shisan_rpd4 / Reception room / Table1",
@@ -16031,16 +16035,18 @@
           "sprites": [
             "shisan_rpd4_106"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-reception-desks-bookcases-and-tables-pack-review-v1",
+          "review_commit": "ef931850126667d0dfb876104d87887f17ba53f1"
         },
         "f5f05177a1e9": {
           "label": "shisan_rpd4 / Reception room / Table4",
           "sprites": [
             "shisan_rpd4_107"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-reception-desks-bookcases-and-tables-pack-review-v1",
+          "review_commit": "ef931850126667d0dfb876104d87887f17ba53f1"
         },
         "774f5d816f6b": {
           "label": "shisan_rpd4 / Reception room / curtain",

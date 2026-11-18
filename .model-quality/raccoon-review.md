@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **339/568 families and 1,026/1,621 variants reviewed.**
+2026-11-17. **345/568 families and 1,049/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-229 families and 595 variants are not yet completed. In-game checks remain pending.
+223 families and 572 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,612,898 triangles, maximum 4,992, 25 atlas pages, 246,497,280 RGBA
-bytes with four mip levels (235.08 MiB).
+budget: 1,639,816 triangles, maximum 4,992, 25 atlas pages, 253,460,480 RGBA
+bytes with four mip levels (241.72 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3425,3 +3425,31 @@ Rollback `.runtime/model-quality/raccoon-refined-reception-electronics-lights-an
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-reception-electronics-lights-and-cartons integration: `9c8b7958c92dc94d6d581449bd4e45f57540f6ac`.
+
+
+## Reception desks, bookcases, tables and stored furniture
+
+Six families /23 sprites independently parent-reviewed through fresh native exports, source hashes/cache/local UV checks, actual front/rear/side sections and complete assemblies, and fixed-scale original-art overlays. Source sprite IDs, original properties and bindings retained. Inferred hidden surfaces remain conservative and source based.
+
+Platform: six sections/4,620 triangles; two whole assemblies each50 positive parts/52 intended actual contacts. Five metal uprights, stepped wooden counter, stone surround, U-shaped rim and shield relief preserved. Parent independently proved every serialized native-assembly vertex and triangle centroid lies on the closed whole-witness surfaces, with matching surface area, no duplicate faces and valid open support boundaries. Source fit .9386/.9331; actual floor and component support verified.
+
+Police reception desk: four sections/4,742 triangles;54 positive parts/66 actual intended support overlaps, .91497 square-unit floor contact. Open staff gap, under-worktop space and fixture head loops retained. Parent reran coplanar/closure/connectivity and six physical cut-plane position/UV/normal seam checks. Whole source fit .96941; section fits .965/.928/.941/.833. Sprite99 owns the complete right overhanging fixture;98 is plain, matching original art. The isolated painted-cut/physical-ownership discrepancy is recorded, without changing IDs or metadata.
+
+Bookcase1: nine sections/9,524 triangles, max1,490, three genuinely distinct stocked E/W/S assemblies.148/88/151 closed positive parts,752 actual support witnesses across the three assemblies, four floor roots each;18 shelf apertures/18 U-grips, two organizer bins and bag-handle openings. Parent corrected texture sampling to true pixel centers and half-texel UV centers, retaining every native vertex/normal. All nine source-owned section cuts and original packages/lid/bag contents preserved. Raw whole fit .901/.898/.905; unlit overlays are geometric evidence, not a claim of lit photometric equality.
+
+Table4: one2,660-triangle model,11 positive parts/14 volumetric intended joints/four floor feet. Pierced heart pedestal, scalloped top, apron, beveled base and curved splayed feet modeled. Parent independently recompiled native PackLoads floor proof for all four pads and .68 height; actual heart-ray opening and350 outward cap triangles pass. Fixed-scale source fit .8995, low-alpha pale foot detail retained using composited source context.
+
+Table3: one2,404-triangle model,21 positive parts/34 actual support contacts/four feet. Turned wooden table with ivory mechanism, upright dark panel, ridged gray header, controls, lever and fastener; no unsupported function assigned. Parent filtered only recovered own-source tabletop and hidden bare wood to remove oversampled blotches. Native vertices/normals unchanged, hardware/controls unaltered. Fresh native validation and fixed/4x-alpha-aware actual comparison pass; geometric IoU .90087, source coverage within two pixels1.0/model .99334. Unknown reverse construction is inferred.
+
+Sundries: two sections/4,352 triangles;86 positive parts,193 actual contacts,23 ground roots. Three folded chairs with pale finite U-frames, six tied bag lobes/knots/tails, edge-on brown folding board and two nested silver frames. Parent reran actual support and opening proofs: mechanism-specific chair probes explicitly exclude foreground bags, while full assembly is separately inspected. Exclusive X-Y=.21875 bag cut has no caps or duplicates. Source fit .79795; unobserved board width and bag rear depth are documented conservative inferences. All whole/section front/rear/side and final fixed-scale views inspected. Static checks do not establish in-game placement, pickup or frame-time performance.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,639,816
+triangles, max 4,992, 25 pages and 241.72 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-reception-desks-bookcases-and-tables-geometry-delta.json` verifies all 1,594 outside-target
+vertex/normal streams and source metadata against 9c8b7958c92dc94d6d581449bd4e45f57540f6ac. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-reception-desks-bookcases-and-tables-before-20261117-195526` contains 1,682 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-reception-desks-bookcases-and-tables integration: `ef931850126667d0dfb876104d87887f17ba53f1`.
