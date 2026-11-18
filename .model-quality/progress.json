@@ -3,7 +3,7 @@
   "packs": {
     "cjsCathayaValley3DModels": {
       "source": "cjsCathayaValley3DModels",
-      "review_commit": "289c816ac431f382b2e32ebac87bff1daba28bf2",
+      "review_commit": "cf74e1014c538e0b668b205085c1c5b5fa2bce56",
       "installed_commit": "a14ce31ca3994b17038971f2feeb5814b180f683",
       "runtime": "pending",
       "families": {
@@ -282,8 +282,9 @@
             "cathaya_furniture_01_6",
             "cathaya_furniture_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-source-bark-tubes-pack-review-v1",
+          "review_commit": "cf74e1014c538e0b668b205085c1c5b5fa2bce56"
         },
         "1d30a585866b": {
           "label": "cathaya_furniture_02 / Cathaya / Poster10",

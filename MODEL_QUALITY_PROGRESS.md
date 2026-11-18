@@ -12,7 +12,7 @@ Shared libraries are reviewed once for every map that uses them.
 
 | Pack | Families reviewed | Sprite variants reviewed | Model status | Installed reviewed commit | In-game |
 |---|---:|---:|---|---|---|
-| cjsCathayaValley3DModels | 42/88 | 123/256 | In progress | Pending update | pending |
+| cjsCathayaValley3DModels | 43/88 | 125/256 | In progress | Pending update | pending |
 | cjsCommunityTilePack3DModels | 0/50 | 0/468 | Queued | Baseline installed | pending |
 | cjsConstown3DModels | 0/91 | 0/231 | Queued | Baseline installed | pending |
 | cjsErikasTiles3DModels | 6/6 | 76/76 | Model-complete | Pending update | pending |

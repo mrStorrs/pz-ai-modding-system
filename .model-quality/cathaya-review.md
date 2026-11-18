@@ -1,10 +1,10 @@
 # cjsCathayaValley3DModels source quality review
 
-2026-11-18. **42/88 families and 123/256 variants reviewed.**
+2026-11-18. **43/88 families and 125/256 variants reviewed.**
 
-46 families and 133 variants are not yet completed. In-game checks remain pending.
+45 families and 131 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 72,756 triangles, maximum 3,008, 4 atlas pages, 38,993,920 RGBA
+Current native budget: 73,628 triangles, maximum 3,008, 4 atlas pages, 38,993,920 RGBA
 bytes with four mip levels (37.19 MiB).
 These are static asset checks; in-game checks remain pending.
 All 310 offline regressions.
@@ -102,3 +102,23 @@ Rollback `.runtime/model-quality/cathaya-source-steel-drums-before-20261118-1312
 before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
 
 Approved source-steel-drums integration: `289c816ac431f382b2e32ebac87bff1daba28bf2`.
+
+
+### Bark umbrella buckets: parent reconstruction
+
+Rebuilt both original identical 6/7 variants as actual straight round bark tubes with source-fitted width, floor anchor and height. The thick annular rim and eccentric black opening follow the observed source cluster, rather than the oversized concentric opening in the initial handoff. The real cavity has supported inner floor at Z=.052 and a solid underside at Z=0. The nearest-sampled original bark finish follows the visible cylindrical surface; the hidden rear uses inferred continuation of its own label-free bark patch. Wrapped texture gutters and correct half-texel UVs remove the visible front seam. Canonical angular samples make the exact serialized wrap seam watertight, including decimal rounding ties.
+
+Each actual exported variant is one closed positive-volume genus0 solid, 576 triangles, no duplicated/degenerate/non-manifold faces, with consistent directed edges and outward effective normals. Independent rays reach the actual cavity floor at .052 and the solid annular rim at .5740992. Native PackLoads/Recipe/Cook testing confirms Z0 support with 48 floor triangles and finite contact area .13087674 per variant. Personally reviewed original-camera source pairs and actual final front/rear/side exports. Fixed-scale silhouette IoU is .975986, matched RGB error 6.503 on 0–255, saturated albedo channels zero. Hidden grain and unseen inner construction remain inferred; subpixel silhouette/lighting differences remain, not represented as pixel-exact fidelity.
+
+Final production generator is AST-equivalent to the probed parent candidate. Its actual serialized geometry/normals match that candidate exactly; cold/warm/reverse-order source and local-UV checks pass. All254 outside-target geometry streams and original source properties/metadata remain unchanged. All310 offline tests, Black24.10.0 and Ruff F821/F823 pass. Full native loading passes256 bindings/73628 triangles, max3008,4 atlas pages/38993920 four-mip RGBA bytes, zero unresolved. Evidence: cathaya-containers-parent/bark-geometry-v7.json, bark-native-floor-v7.json, bark-final-geometry.json, bark-production-cache.log, parent-fixed-bark-final.json, fixed-bark-final/*, and cathaya-source-bark-tubes-pack-review-v1/00.png. No remaining static findings. In-game placement, lighting, pickup and measured frame times remain pending. Game currently running under PID202518; live pack, saves and configs unchanged.
+
+Full native loading passes 256 bindings, zero unresolved, 73,628
+triangles, max 3,008, 4 pages and 37.19 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`cathaya-source-bark-tubes-geometry-delta.json` verifies all 254 outside-target
+vertex/normal streams and source metadata against 289c816ac431f382b2e32ebac87bff1daba28bf2. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/cathaya-source-bark-tubes-before-20261118-134112` contains 277 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
+
+Approved source-bark-tubes integration: `cf74e1014c538e0b668b205085c1c5b5fa2bce56`.
