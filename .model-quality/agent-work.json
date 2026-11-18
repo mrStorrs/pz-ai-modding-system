@@ -7421,10 +7421,10 @@
         "shisan_wasteland_68"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_rock5",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "4df0ea820dd0567684d702a27fd1e1f1fb457330",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -7439,7 +7439,7 @@
         "shisan_rpd3_83"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/police_decoration5",
       "parent_findings": [],
       "approved_commit": null,
@@ -7506,10 +7506,10 @@
         "shisan_wasteland_69"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_rock6",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "4df0ea820dd0567684d702a27fd1e1f1fb457330",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -7528,7 +7528,7 @@
         "shisan_wasteland_31"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_obstacle1",
       "parent_findings": [],
       "approved_commit": null,
@@ -7560,7 +7560,7 @@
         "shisan_wasteland_58"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_wire_mesh_barbed2",
       "parent_findings": [],
       "approved_commit": null,
@@ -7597,7 +7597,7 @@
         "shisan_wasteland_39"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_obstacle2",
       "parent_findings": [],
       "approved_commit": null,
@@ -7613,7 +7613,7 @@
         "shisan_wasteland_119"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_interrogation_chair1",
       "parent_findings": [],
       "approved_commit": null,
@@ -7644,7 +7644,7 @@
         "shisan_wasteland_23"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_tire1",
       "parent_findings": [],
       "approved_commit": null,
@@ -7664,6 +7664,134 @@
       "agent": "/root/luna_resume_oil_tank",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_anti_theft_wall",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_gravel_basin",
+      "family": "shisan_wasteland / Gravel / Basin",
+      "sprites": [
+        "shisan_wasteland_96",
+        "shisan_wasteland_97"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_gravel_basin",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_discard_obstacle3",
+      "family": "shisan_wasteland / Discard / Obstacle3",
+      "sprites": [
+        "shisan_wasteland_40",
+        "shisan_wasteland_41",
+        "shisan_wasteland_42",
+        "shisan_wasteland_43",
+        "shisan_wasteland_44",
+        "shisan_wasteland_45",
+        "shisan_wasteland_46",
+        "shisan_wasteland_47"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_obstacle3",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_discard_obstacle4",
+      "family": "shisan_wasteland / Discard / Obstacle4",
+      "sprites": [
+        "shisan_wasteland_0",
+        "shisan_wasteland_1",
+        "shisan_wasteland_2",
+        "shisan_wasteland_3"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_obstacle4",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_discard_obstacle5",
+      "family": "shisan_wasteland / Discard / Obstacle5",
+      "sprites": [
+        "shisan_wasteland_4",
+        "shisan_wasteland_5",
+        "shisan_wasteland_6",
+        "shisan_wasteland_7"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_obstacle5",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_discard_obstacle6",
+      "family": "shisan_wasteland / Discard / Obstacle6",
+      "sprites": [
+        "shisan_wasteland_8",
+        "shisan_wasteland_9",
+        "shisan_wasteland_10",
+        "shisan_wasteland_11"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_obstacle6",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_discard_obstacle7",
+      "family": "shisan_wasteland / Discard / Obstacle7",
+      "sprites": [
+        "shisan_wasteland_16",
+        "shisan_wasteland_17",
+        "shisan_wasteland_18",
+        "shisan_wasteland_19",
+        "shisan_wasteland_20",
+        "shisan_wasteland_21"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_obstacle7",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_display_armor",
+      "family": "shisan_wasteland / Display / Armor",
+      "sprites": [
+        "shisan_wasteland_116",
+        "shisan_wasteland_117"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_display_armor",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -8954,8 +9082,9 @@
     },
     {
       "family": "wasteland_rock5",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/wasteland-rock5-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/wasteland-rock5-parent",
+      "approved_commit": "4df0ea820dd0567684d702a27fd1e1f1fb457330"
     },
     {
       "family": "resident_ship",
@@ -8964,8 +9093,9 @@
     },
     {
       "family": "wasteland_rock6",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/wasteland-rock6-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/wasteland-rock6-parent",
+      "approved_commit": "4df0ea820dd0567684d702a27fd1e1f1fb457330"
     },
     {
       "family": "usa_flag",
@@ -9001,14 +9131,49 @@
       "family": "wasteland_barbed_pillar",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/wasteland-barbed-pillar-parent"
+    },
+    {
+      "family": "wasteland_discard_tire1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-discard-tire1-parent"
+    },
+    {
+      "family": "wasteland_wire_mesh_barbed2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-wire-mesh-barbed2-parent"
+    },
+    {
+      "family": "wasteland_interrogation_chair1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-interrogation-chair1-parent"
+    },
+    {
+      "family": "wasteland_discard_obstacle2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-discard-obstacle2-parent"
+    },
+    {
+      "family": "wasteland_discard_obstacle1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-discard-obstacle1-parent"
+    },
+    {
+      "family": "police_decoration5",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/police-decoration5-parent"
+    },
+    {
+      "family": "wasteland_gravel_basin",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-gravel-basin-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Sculpt finite beveled RPD badge with attached medallion relief committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "8c4de587bdae9615a9e16eb5da902b97e10a418c",
-    "last_approved_asset_commit": "8c4de587bdae9615a9e16eb5da902b97e10a418c",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-beveled-police-badge-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-beveled-police-badge-v1-build.log"
+    "status": "Give irregular wasteland boulders real depth and source stone finishes committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "4df0ea820dd0567684d702a27fd1e1f1fb457330",
+    "last_approved_asset_commit": "4df0ea820dd0567684d702a27fd1e1f1fb457330",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-solid-wasteland-boulders-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-solid-wasteland-boulders-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

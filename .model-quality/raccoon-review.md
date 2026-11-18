@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **379/568 families and 1,126/1,621 variants reviewed.**
+2026-11-18. **381/568 families and 1,128/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-189 families and 495 variants are not yet completed. In-game checks remain pending.
+187 families and 493 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,735,534 triangles, maximum 4,992, 27 atlas pages, 274,350,080 RGBA
-bytes with four mip levels (261.64 MiB).
+budget: 1,735,774 triangles, maximum 4,992, 27 atlas pages, 275,742,720 RGBA
+bytes with four mip levels (262.97 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3890,3 +3890,22 @@ Rollback `.runtime/model-quality/raccoon-refined-beveled-police-badge-before-202
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-beveled-police-badge integration: `8c4de587bdae9615a9e16eb5da902b97e10a418c`.
+
+
+# Parent approval: two finite irregular wasteland boulders
+
+Parent replaced the thin screen-facing draft forms with substantial three-dimensional stone bodies, retaining the taller left crown ofRock5 and lower right ridge ofRock6. Refit physical width, vertical profile and ground position without camera-ray depth shearing. Added finite floor footprints, correct padded half-texel material coordinates and source-facing paint. Replaced mirrored full-object rear paint, repeated checkerboard grain and stretched edge texture with a bounded opaque own-stone field, projected by the actual dominant physical surface axis. Only opaque source stone seeds fill unseen field margins; cast shadows do not add geometry. Hidden depth, backside grain arrangement and underside remain inferred from the one original view. Source IDs, properties and pixels unchanged. Verified full-build private _GridCells/_GridBounds enrichment is ignored only for the strict source-properties identity comparison; actual source-property changes still raise, and the enriched call produces identical geometry. Shared generator reproduces both reviewed individual meshes, normals, UVs and image bytes exactly; no added runtime work.
+
+Final bounded-stone-v10/combined-v1 native loads2bindings/432triangles(216each). Actual serialized shells are single closed positive genus0 volumes; zero duplicates, degenerate/unpaired/multiple edges. Actual floor caps18 outward triangles each, areas.234666986653/.340720385439. Native Cooker proves exact floor0, heights.577245712/.448677897 and finite native contact areas.234666979855/.340720390529. Source/cache/cold/warm/reverse/localUV checks pass. Personally inspected original source, all final actual front/rear/side and fixed-scale source pairs. Source bounds differ at most2pixels, IoU.869595/.854148 including painted shadow/edge differences. The broad observed silhouettes and distinct crown positions are retained; small source contour and unobserved rear-shape uncertainty remain disclosed. No remaining static findings. In-game placement, pickup and measured frame times remain untested.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,735,774
+triangles, max 4,992, 27 pages and 262.97 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-solid-wasteland-boulders-geometry-delta.json` verifies all 1,615 outside-target
+vertex/normal streams and source metadata against 8c4de587bdae9615a9e16eb5da902b97e10a418c. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-solid-wasteland-boulders-before-20261118-065505` contains 1,686 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-solid-wasteland-boulders integration: `4df0ea820dd0567684d702a27fd1e1f1fb457330`.

@@ -463,21 +463,28 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_office_desk | shisan_wasteland / Refueling / Pump | 4 | Parent finishing / independent review | [wasteland_refueling_pump](.runtime/model-quality/agent-rolling/wasteland_refueling_pump/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | shisan_rpd / Raccoon City / RPD sign2 | 2 | Parent finishing / independent review | [rpd_city_sign2](.runtime/model-quality/agent-rolling/rpd_city_sign2/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | shisan_rpd2 / USA Flag3 | 1 | Parent finishing / independent review | [usa_flag3](.runtime/model-quality/agent-rolling/usa_flag3/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | shisan_wasteland / Rock5 | 1 | Parent finishing / independent review | [wasteland_rock5](.runtime/model-quality/agent-rolling/wasteland_rock5/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | shisan_rpd3 / Police / Decoration5 | 4 | Refining / reference matching | [police_decoration5](.runtime/model-quality/agent-rolling/police_decoration5/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | shisan_wasteland / Rock5 | 1 | Approved / committed | [wasteland_rock5](.runtime/model-quality/agent-rolling/wasteland_rock5/REPORT.md) | 4df0ea820dd0567684d702a27fd1e1f1fb457330 |
+| /root/luna_resume_boiler_chair | shisan_rpd3 / Police / Decoration5 | 4 | Parent finishing / independent review | [police_decoration5](.runtime/model-quality/agent-rolling/police_decoration5/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | shisan_wasteland / Board / Pile | 2 | Parent finishing / independent review | [wasteland_board_pile](.runtime/model-quality/agent-rolling/wasteland_board_pile/REPORT.md) | Pending |
 | /root/luna_resume_ladder | shisan_wasteland / Discard / Bench | 4 | Refining / reference matching | [wasteland_discard_bench](.runtime/model-quality/agent-rolling/wasteland_discard_bench/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | shisan_wasteland / Prison / Torch | 4 | Parent finishing / independent review | [wasteland_prison_torch](.runtime/model-quality/agent-rolling/wasteland_prison_torch/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | shisan_wasteland / Rock6 | 1 | Parent finishing / independent review | [wasteland_rock6](.runtime/model-quality/agent-rolling/wasteland_rock6/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | shisan_wasteland / Discard / Obstacle1 | 8 | Refining / reference matching | [wasteland_discard_obstacle1](.runtime/model-quality/agent-rolling/wasteland_discard_obstacle1/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | shisan_wasteland / Rock6 | 1 | Approved / committed | [wasteland_rock6](.runtime/model-quality/agent-rolling/wasteland_rock6/REPORT.md) | 4df0ea820dd0567684d702a27fd1e1f1fb457330 |
+| /root/luna_resume_friend_table1 | shisan_wasteland / Discard / Obstacle1 | 8 | Parent finishing / independent review | [wasteland_discard_obstacle1](.runtime/model-quality/agent-rolling/wasteland_discard_obstacle1/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | shisan_wasteland / Wire Mesh / Barbed1 | 2 | Parent finishing / independent review | [wasteland_wire_mesh_barbed1](.runtime/model-quality/agent-rolling/wasteland_wire_mesh_barbed1/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | shisan_wasteland / Wire Mesh / Barbed2 | 2 | Refining / reference matching | [wasteland_wire_mesh_barbed2](.runtime/model-quality/agent-rolling/wasteland_wire_mesh_barbed2/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | shisan_wasteland / Wire Mesh / Barbed2 | 2 | Parent finishing / independent review | [wasteland_wire_mesh_barbed2](.runtime/model-quality/agent-rolling/wasteland_wire_mesh_barbed2/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | shisan_wasteland / Wire Mesh / Barbed Corner | 1 | Refining / reference matching | [wasteland_wire_mesh_corner](.runtime/model-quality/agent-rolling/wasteland_wire_mesh_corner/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | shisan_wasteland / Discard / Obstacle2 | 8 | Refining / reference matching | [wasteland_discard_obstacle2](.runtime/model-quality/agent-rolling/wasteland_discard_obstacle2/REPORT.md) | Pending |
-| /root/luna_resume_boiler_table | shisan_wasteland / Interrogation / Chair1 | 2 | Refining / reference matching | [wasteland_interrogation_chair1](.runtime/model-quality/agent-rolling/wasteland_interrogation_chair1/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | shisan_wasteland / Discard / Obstacle2 | 8 | Parent finishing / independent review | [wasteland_discard_obstacle2](.runtime/model-quality/agent-rolling/wasteland_discard_obstacle2/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | shisan_wasteland / Interrogation / Chair1 | 2 | Parent finishing / independent review | [wasteland_interrogation_chair1](.runtime/model-quality/agent-rolling/wasteland_interrogation_chair1/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | shisan_wasteland / Wire Mesh / Barbed Pillar | 1 | Parent finishing / independent review | [wasteland_barbed_pillar](.runtime/model-quality/agent-rolling/wasteland_barbed_pillar/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | shisan_wasteland / Discard / Tire1 | 2 | Refining / reference matching | [wasteland_discard_tire1](.runtime/model-quality/agent-rolling/wasteland_discard_tire1/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | shisan_wasteland / Discard / Tire1 | 2 | Parent finishing / independent review | [wasteland_discard_tire1](.runtime/model-quality/agent-rolling/wasteland_discard_tire1/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | shisan_wasteland / Anti Theft Wall / Barbed | 4 | Refining / reference matching | [wasteland_anti_theft_wall](.runtime/model-quality/agent-rolling/wasteland_anti_theft_wall/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | shisan_wasteland / Gravel / Basin | 2 | Parent finishing / independent review | [wasteland_gravel_basin](.runtime/model-quality/agent-rolling/wasteland_gravel_basin/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | shisan_wasteland / Discard / Obstacle3 | 8 | Refining / reference matching | [wasteland_discard_obstacle3](.runtime/model-quality/agent-rolling/wasteland_discard_obstacle3/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | shisan_wasteland / Discard / Obstacle4 | 4 | Refining / reference matching | [wasteland_discard_obstacle4](.runtime/model-quality/agent-rolling/wasteland_discard_obstacle4/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | shisan_wasteland / Discard / Obstacle5 | 4 | Refining / reference matching | [wasteland_discard_obstacle5](.runtime/model-quality/agent-rolling/wasteland_discard_obstacle5/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | shisan_wasteland / Discard / Obstacle6 | 4 | Refining / reference matching | [wasteland_discard_obstacle6](.runtime/model-quality/agent-rolling/wasteland_discard_obstacle6/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | shisan_wasteland / Discard / Obstacle7 | 6 | Refining / reference matching | [wasteland_discard_obstacle7](.runtime/model-quality/agent-rolling/wasteland_discard_obstacle7/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | shisan_wasteland / Display / Armor | 2 | Refining / reference matching | [wasteland_display_armor](.runtime/model-quality/agent-rolling/wasteland_display_armor/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -719,9 +726,9 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **rpd_flag3** — Parent finishing / independent review; `.runtime/model-quality/rpd-flag3-parent`.
 - **rpd_police_badge** — Approved / committed; `.runtime/model-quality/rpd-police-badge-parent`.
 - **wasteland_refueling_pump** — Parent finishing / independent review; `.runtime/model-quality/wasteland-refueling-pump-parent`.
-- **wasteland_rock5** — Parent finishing / independent review; `.runtime/model-quality/wasteland-rock5-parent`.
+- **wasteland_rock5** — Approved / committed; `.runtime/model-quality/wasteland-rock5-parent`.
 - **resident_ship** — Parent finishing / independent review; `.runtime/model-quality/resident-ship-parent`.
-- **wasteland_rock6** — Parent finishing / independent review; `.runtime/model-quality/wasteland-rock6-parent`.
+- **wasteland_rock6** — Approved / committed; `.runtime/model-quality/wasteland-rock6-parent`.
 - **usa_flag** — Parent finishing / independent review; `.runtime/model-quality/usa-flag-parent`.
 - **rpd_city_sign2** — Parent finishing / independent review; `.runtime/model-quality/rpd-city-sign2-parent`.
 - **wasteland_board_pile** — Parent finishing / independent review; `.runtime/model-quality/wasteland-board-pile-parent`.
@@ -729,6 +736,13 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **wasteland_wire_mesh_barbed1** — Parent finishing / independent review; `.runtime/model-quality/wasteland-wire-mesh-barbed1-parent`.
 - **wasteland_prison_torch** — Parent finishing / independent review; `.runtime/model-quality/wasteland-prison-torch-parent`.
 - **wasteland_barbed_pillar** — Parent finishing / independent review; `.runtime/model-quality/wasteland-barbed-pillar-parent`.
+- **wasteland_discard_tire1** — Parent finishing / independent review; `.runtime/model-quality/wasteland-discard-tire1-parent`.
+- **wasteland_wire_mesh_barbed2** — Parent finishing / independent review; `.runtime/model-quality/wasteland-wire-mesh-barbed2-parent`.
+- **wasteland_interrogation_chair1** — Parent finishing / independent review; `.runtime/model-quality/wasteland-interrogation-chair1-parent`.
+- **wasteland_discard_obstacle2** — Parent finishing / independent review; `.runtime/model-quality/wasteland-discard-obstacle2-parent`.
+- **wasteland_discard_obstacle1** — Parent finishing / independent review; `.runtime/model-quality/wasteland-discard-obstacle1-parent`.
+- **police_decoration5** — Parent finishing / independent review; `.runtime/model-quality/police-decoration5-parent`.
+- **wasteland_gravel_basin** — Parent finishing / independent review; `.runtime/model-quality/wasteland-gravel-basin-parent`.
 
 ## Gate before immediate reassignment
 

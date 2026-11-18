@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "8c4de587bdae9615a9e16eb5da902b97e10a418c",
+      "review_commit": "4df0ea820dd0567684d702a27fd1e1f1fb457330",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -17298,16 +17298,18 @@
           "sprites": [
             "shisan_wasteland_68"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-solid-wasteland-boulders-pack-review-v1",
+          "review_commit": "4df0ea820dd0567684d702a27fd1e1f1fb457330"
         },
         "b1a4636adbc6": {
           "label": "shisan_wasteland / Rock6",
           "sprites": [
             "shisan_wasteland_69"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-solid-wasteland-boulders-pack-review-v1",
+          "review_commit": "4df0ea820dd0567684d702a27fd1e1f1fb457330"
         },
         "c7840a0d33ba": {
           "label": "shisan_wasteland / Stone Column",
