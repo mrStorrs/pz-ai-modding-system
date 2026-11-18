@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "56820f96850c72b7eab23bc4ec03b187c3001471",
+      "review_commit": "9c8b7958c92dc94d6d581449bd4e45f57540f6ac",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -15922,8 +15922,9 @@
             "shisan_rpd4_86",
             "shisan_rpd4_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-reception-electronics-lights-and-cartons-pack-review-v1",
+          "review_commit": "9c8b7958c92dc94d6d581449bd4e45f57540f6ac"
         },
         "076d59e8f5da": {
           "label": "shisan_rpd4 / Reception room / Carton1",
@@ -15931,24 +15932,27 @@
             "shisan_rpd4_110",
             "shisan_rpd4_111"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-reception-electronics-lights-and-cartons-pack-review-v1",
+          "review_commit": "9c8b7958c92dc94d6d581449bd4e45f57540f6ac"
         },
         "96942f19e041": {
           "label": "shisan_rpd4 / Reception room / Carton2",
           "sprites": [
             "shisan_rpd4_112"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-reception-electronics-lights-and-cartons-pack-review-v1",
+          "review_commit": "9c8b7958c92dc94d6d581449bd4e45f57540f6ac"
         },
         "61d73179ee50": {
           "label": "shisan_rpd4 / Reception room / Carton3",
           "sprites": [
             "shisan_rpd4_113"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-reception-electronics-lights-and-cartons-pack-review-v1",
+          "review_commit": "9c8b7958c92dc94d6d581449bd4e45f57540f6ac"
         },
         "738d38ec0e0e": {
           "label": "shisan_rpd4 / Reception room / Lamp",
@@ -15958,8 +15962,9 @@
             "shisan_rpd4_74",
             "shisan_rpd4_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-reception-electronics-lights-and-cartons-pack-review-v1",
+          "review_commit": "9c8b7958c92dc94d6d581449bd4e45f57540f6ac"
         },
         "3aedcb69572b": {
           "label": "shisan_rpd4 / Reception room / Monitor",
@@ -15967,8 +15972,9 @@
             "shisan_rpd4_80",
             "shisan_rpd4_81"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-reception-electronics-lights-and-cartons-pack-review-v1",
+          "review_commit": "9c8b7958c92dc94d6d581449bd4e45f57540f6ac"
         },
         "9b103115d3a2": {
           "label": "shisan_rpd4 / Reception room / Platform",
@@ -15989,8 +15995,9 @@
             "shisan_rpd4_70",
             "shisan_rpd4_71"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-reception-electronics-lights-and-cartons-pack-review-v1",
+          "review_commit": "9c8b7958c92dc94d6d581449bd4e45f57540f6ac"
         },
         "bb353a10b4d4": {
           "label": "shisan_rpd4 / Reception room / Sundries",

@@ -323,6 +323,13 @@ from raccoon_directors_office_sculpture import (
 )
 from raccoon_directors_lockers1 import make as raccoon_directors_lockers1_model
 from raccoon_directors_office_desk import make as raccoon_directors_office_desk_model
+from raccoon_reception_room_carton1 import make as raccoon_reception_room_carton1_model
+from raccoon_reception_room_carton2 import make as raccoon_reception_room_carton2_model
+from raccoon_reception_room_carton3 import make as raccoon_reception_room_carton3_model
+from raccoon_reception_room_speaker import make as raccoon_reception_room_speaker_model
+from raccoon_reception_room_monitor import make as raccoon_reception_room_monitor_model
+from raccoon_reception_room_camera import make as raccoon_reception_room_camera_model
+from raccoon_reception_room_lamp import make as raccoon_reception_room_lamp_model
 from raccoon_kunkun_sign04 import make as raccoon_kunkun_sign04_model
 from raccoon_seafood_sign1 import make as raccoon_seafood_sign1_model
 from raccoon_seafood_sign2 import make as raccoon_seafood_sign2_model
@@ -996,6 +1003,13 @@ def build(owner, update=False, output=None):
             partial(raccoon_directors_office_sculpture_model, source_art=art),
             partial(raccoon_directors_lockers1_model, source_art=art),
             partial(raccoon_directors_office_desk_model, source_art=art),
+            partial(raccoon_reception_room_carton1_model, source_art=art),
+            partial(raccoon_reception_room_carton2_model, source_art=art),
+            partial(raccoon_reception_room_carton3_model, source_art=art),
+            partial(raccoon_reception_room_speaker_model, source_art=art),
+            partial(raccoon_reception_room_monitor_model, source_art=art),
+            partial(raccoon_reception_room_camera_model, source_art=art),
+            partial(raccoon_reception_room_lamp_model, source_art=art),
             partial(raccoon_kunkun_sign04_model, source_art=art),
             partial(raccoon_seafood_sign1_model, source_art=art),
             partial(raccoon_seafood_sign2_model, source_art=art),

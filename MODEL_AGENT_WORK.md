@@ -289,26 +289,29 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/wardrobe3 | shisan_rpd4 / Director's / Office Sculpture | 1 | Approved / committed | [directors_office_sculpture](.runtime/model-quality/agent-rolling/directors_office_sculpture/REPORT.md) | 56820f96850c72b7eab23bc4ec03b187c3001471 |
 | /root/luxury_bed | shisan_rpd4 / Director's / Tiger | 6 | Parent finishing / independent review | [directors_tiger](.runtime/model-quality/agent-rolling/directors_tiger/REPORT.md) | Pending |
 | /root/frozen_display | shisan_rpd4 / Director's / Wolf | 4 | Parent finishing / independent review | [directors_wolf](.runtime/model-quality/agent-rolling/directors_wolf/REPORT.md) | Pending |
-| /root/indoor_bin | shisan_rpd4 / Reception room / Lamp | 4 | Parent finishing / independent review | [reception_room_lamp](.runtime/model-quality/agent-rolling/reception_room_lamp/REPORT.md) | Pending |
-| /root/wardrobe1 | shisan_rpd4 / Reception room / Monitor | 2 | Parent finishing / approved awaiting integration | [reception_room_monitor](.runtime/model-quality/agent-rolling/reception_room_monitor/REPORT.md) | Pending |
-| /root/wardrobe3 | shisan_rpd4 / Reception room / Camera | 4 | Parent finishing / independent review | [reception_room_camera](.runtime/model-quality/agent-rolling/reception_room_camera/REPORT.md) | Pending |
-| /root/wardrobe4 | shisan_rpd4 / Reception room / Carton1 | 2 | Parent finishing / approved awaiting integration | [reception_room_carton1](.runtime/model-quality/agent-rolling/reception_room_carton1/REPORT.md) | Pending |
-| /root/wardrobe5 | shisan_rpd4 / Reception room / Carton2 | 1 | Parent finishing / approved awaiting integration | [reception_room_carton2](.runtime/model-quality/agent-rolling/reception_room_carton2/REPORT.md) | Pending |
-| /root/vending_machine | shisan_rpd4 / Reception room / Speaker | 2 | Parent finishing / approved awaiting integration | [reception_room_speaker](.runtime/model-quality/agent-rolling/reception_room_speaker/REPORT.md) | Pending |
-| /root/frozen_display | shisan_rpd4 / Reception room / Platform | 6 | Parent finishing / independent review | [reception_room_platform](.runtime/model-quality/agent-rolling/reception_room_platform/REPORT.md) | Pending |
+| /root/indoor_bin | shisan_rpd4 / Reception room / Lamp | 4 | Approved / committed | [reception_room_lamp](.runtime/model-quality/agent-rolling/reception_room_lamp/REPORT.md) | 9c8b7958c92dc94d6d581449bd4e45f57540f6ac |
+| /root/wardrobe1 | shisan_rpd4 / Reception room / Monitor | 2 | Approved / committed | [reception_room_monitor](.runtime/model-quality/agent-rolling/reception_room_monitor/REPORT.md) | 9c8b7958c92dc94d6d581449bd4e45f57540f6ac |
+| /root/wardrobe3 | shisan_rpd4 / Reception room / Camera | 4 | Approved / committed | [reception_room_camera](.runtime/model-quality/agent-rolling/reception_room_camera/REPORT.md) | 9c8b7958c92dc94d6d581449bd4e45f57540f6ac |
+| /root/wardrobe4 | shisan_rpd4 / Reception room / Carton1 | 2 | Approved / committed | [reception_room_carton1](.runtime/model-quality/agent-rolling/reception_room_carton1/REPORT.md) | 9c8b7958c92dc94d6d581449bd4e45f57540f6ac |
+| /root/wardrobe5 | shisan_rpd4 / Reception room / Carton2 | 1 | Approved / committed | [reception_room_carton2](.runtime/model-quality/agent-rolling/reception_room_carton2/REPORT.md) | 9c8b7958c92dc94d6d581449bd4e45f57540f6ac |
+| /root/vending_machine | shisan_rpd4 / Reception room / Speaker | 2 | Approved / committed | [reception_room_speaker](.runtime/model-quality/agent-rolling/reception_room_speaker/REPORT.md) | 9c8b7958c92dc94d6d581449bd4e45f57540f6ac |
+| /root/frozen_display | shisan_rpd4 / Reception room / Platform | 6 | Parent finishing / approved awaiting integration | [reception_room_platform](.runtime/model-quality/agent-rolling/reception_room_platform/REPORT.md) | Pending |
 | /root/metal_ladder | shisan_rpd4 / Reception room / Sundries | 2 | Parent finishing / independent review | [reception_room_sundries](.runtime/model-quality/agent-rolling/reception_room_sundries/REPORT.md) | Pending |
 | /root/wardrobe1 | shisan_rpd4 / Reception room / curtain | 2 | Refining / reference matching | [reception_room_curtain](.runtime/model-quality/agent-rolling/reception_room_curtain/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_rpd5 / Reception room / Table1 | 6 | Parent finishing / independent review | [reception_room_large_table1](.runtime/model-quality/agent-rolling/reception_room_large_table1/REPORT.md) | Pending |
 | /root/vending_machine | shisan_rpd4 / Reception room / Table1 | 2 | Refining / reference matching | [reception_room_table1](.runtime/model-quality/agent-rolling/reception_room_table1/REPORT.md) | Pending |
 | /root/indoor_bin | shisan_rpd4 / Reception room / Table2 | 2 | Parent finishing / independent review | [reception_room_table2](.runtime/model-quality/agent-rolling/reception_room_table2/REPORT.md) | Pending |
 | /root/frozen_display | shisan_rpd4 / Reception room / Table3 | 1 | Parent finishing / independent review | [reception_room_table3](.runtime/model-quality/agent-rolling/reception_room_table3/REPORT.md) | Pending |
-| /root/wardrobe5 | shisan_rpd4 / Reception room / Carton3 | 1 | Refining / reference matching | [reception_room_carton3](.runtime/model-quality/agent-rolling/reception_room_carton3/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_rpd4 / Reception room / Carton3 | 1 | Approved / committed | [reception_room_carton3](.runtime/model-quality/agent-rolling/reception_room_carton3/REPORT.md) | 9c8b7958c92dc94d6d581449bd4e45f57540f6ac |
 | /root/wardrobe3 | shisan_rpd4 / Reception room / Table4 | 1 | Refining / reference matching | [reception_room_table4](.runtime/model-quality/agent-rolling/reception_room_table4/REPORT.md) | Pending |
-| /root/metal_ladder | shisan_rpd4 / Police / Folding chair | 4 | Refining / reference matching | [police_folding_chair](.runtime/model-quality/agent-rolling/police_folding_chair/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_rpd4 / Police / Folding chair | 4 | Parent finishing / independent review | [police_folding_chair](.runtime/model-quality/agent-rolling/police_folding_chair/REPORT.md) | Pending |
 | /root/frozen_display | shisan_rpd4 / Office / sofa1 | 4 | Refining / reference matching | [directors_office_sofa1](.runtime/model-quality/agent-rolling/directors_office_sofa1/REPORT.md) | Pending |
-| /root/luxury_bed | shisan_rpd4 / Wall Decoration / Cattle1 | 2 | Refining / reference matching | [directors_wall_cattle1](.runtime/model-quality/agent-rolling/directors_wall_cattle1/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_rpd4 / Wall Decoration / Cattle1 | 2 | Parent finishing / independent review | [directors_wall_cattle1](.runtime/model-quality/agent-rolling/directors_wall_cattle1/REPORT.md) | Pending |
 | /root/indoor_bin | shisan_rpd4 / Wall Decoration / Cattle2 | 2 | Refining / reference matching | [directors_wall_cattle2](.runtime/model-quality/agent-rolling/directors_wall_cattle2/REPORT.md) | Pending |
 | /root/wardrobe4 | shisan_rpd4 / Wall Decoration / Sheep | 2 | Refining / reference matching | [directors_wall_sheep](.runtime/model-quality/agent-rolling/directors_wall_sheep/REPORT.md) | Pending |
+| /root/wardrobe5 | shisan_rpd4 / Grocery / Rack | 4 | Refining / reference matching | [reception_grocery_rack1](.runtime/model-quality/agent-rolling/reception_grocery_rack1/REPORT.md) | Pending |
+| /root/metal_ladder | shisan_rpd4 / Boss / Chair1 | 4 | Refining / reference matching | [directors_boss_chair1](.runtime/model-quality/agent-rolling/directors_boss_chair1/REPORT.md) | Pending |
+| /root/luxury_bed | shisan_rpd4 / Grocery / Rack2 | 4 | Refining / reference matching | [reception_grocery_rack2](.runtime/model-quality/agent-rolling/reception_grocery_rack2/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -380,18 +383,21 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **directors_deer** — Parent finishing / independent review; `.runtime/model-quality/directors-deer-parent`.
 - **directors_wolf** — Parent finishing / independent review; `.runtime/model-quality/directors-wolf-parent`.
 - **directors_office_bookcase1** — Parent finishing / independent review; `.runtime/model-quality/directors-office-bookcase1-parent`.
-- **reception_room_monitor** — Parent finishing / approved awaiting integration; `.runtime/model-quality/reception-room-monitor-parent`.
-- **reception_room_carton1** — Parent finishing / approved awaiting integration; `.runtime/model-quality/reception-room-carton1-parent`.
-- **reception_room_speaker** — Parent finishing / approved awaiting integration; `.runtime/model-quality/reception-room-speaker-parent`.
-- **reception_room_lamp** — Parent finishing / independent review; `.runtime/model-quality/reception-room-lamp-parent`.
-- **reception_room_platform** — Parent finishing / independent review; `.runtime/model-quality/reception-room-platform-parent`.
-- **reception_room_carton2** — Parent finishing / approved awaiting integration; `.runtime/model-quality/reception-room-carton2-parent`.
-- **reception_room_camera** — Parent finishing / independent review; `.runtime/model-quality/reception-room-camera-parent`.
+- **reception_room_monitor** — Approved / committed; `.runtime/model-quality/reception-room-monitor-parent`.
+- **reception_room_carton1** — Approved / committed; `.runtime/model-quality/reception-room-carton1-parent`.
+- **reception_room_speaker** — Approved / committed; `.runtime/model-quality/reception-room-speaker-parent`.
+- **reception_room_lamp** — Approved / committed; `.runtime/model-quality/reception-room-lamp-parent`.
+- **reception_room_platform** — Parent finishing / approved awaiting integration; `.runtime/model-quality/reception-room-platform-parent`.
+- **reception_room_carton2** — Approved / committed; `.runtime/model-quality/reception-room-carton2-parent`.
+- **reception_room_camera** — Approved / committed; `.runtime/model-quality/reception-room-camera-parent`.
 - **reception_room_sundries** — Parent finishing / independent review; `.runtime/model-quality/reception-room-sundries-parent`.
 - **reception_room_table3** — Parent finishing / independent review; `.runtime/model-quality/reception-room-table3-parent`.
 - **directors_tiger** — Parent finishing / independent review; `.runtime/model-quality/directors-tiger-parent`.
 - **reception_room_table2** — Parent finishing / independent review; `.runtime/model-quality/reception-room-table2-parent`.
 - **reception_room_large_table1** — Parent finishing / independent review; `.runtime/model-quality/reception-room-large-table1-parent`.
+- **reception_room_carton3** — Approved / committed; `.runtime/model-quality/reception-room-carton3-parent`.
+- **police_folding_chair** — Parent finishing / independent review; `.runtime/model-quality/police-folding-chair-parent`.
+- **directors_wall_cattle1** — Parent finishing / independent review; `.runtime/model-quality/directors-wall-cattle1-parent`.
 
 ## Gate before immediate reassignment
 

@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **332/568 families and 1,010/1,621 variants reviewed.**
+2026-11-17. **339/568 families and 1,026/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-236 families and 611 variants are not yet completed. In-game checks remain pending.
+229 families and 595 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,589,892 triangles, maximum 4,992, 25 atlas pages, 235,356,160 RGBA
-bytes with four mip levels (224.45 MiB).
+budget: 1,612,898 triangles, maximum 4,992, 25 atlas pages, 246,497,280 RGBA
+bytes with four mip levels (235.08 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3401,3 +3401,27 @@ Rollback `.runtime/model-quality/raccoon-refined-directors-desk-and-displays-bef
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-directors-desk-and-displays integration: `56820f96850c72b7eab23bc4ec03b187c3001471`.
+
+
+## Reception electronics, wall sconces and cartons
+
+Seven families /16 exact sprites independently parent-reviewed. Every current generator and independently native-tested OBJ/MTL/PNG matched the builder's frozen exports before reviewing actual source/before/front/rear/side and raw fixed-scale comparisons. Original metadata/art/source hashes/cache/local UV behavior preserved.
+
+Carton1: two76-triangle empty hollow cartons with four finite hinged flaps, five positive parts/facing, four actual hinge witnesses, floor .1113m2 and true open mouth, no coplanar overlaps. Source .9589/.9545. Carton2:204tri two angled closed scored cartons, actual broad upper/lower support714/1296 positive slices, two closed positive parts and true floor. Source .9497. Carton3:910tri thirteen individually posed cartons including separate ochre base under blue case and two genuinely hollow top trays;13 positive shells/nine intended support joins/all grounded; original pale rims/prints retained and 4x alpha-aware checked, source .9491. Unknown rear printing is not invented.
+
+Speakers: two1096tri shared physical cabinets, opposite wood finishes, actual through-baffle holes/finite recessed drivers/empty interior, seven positive parts/six intended volumetric joints/facing. Source .9337/.9664. Monitors: two816tri ceiling-suspended CRT/hanger assemblies,14 positive parts/19 actual joints/facing; parent recompiled native PackLoads proof verifies actual upward cap Z2.4494896 with .00318037m2 contact, every part connected to ceiling root. Original static green screen131/21 pixels maxRGBerror1, no emission; real9mm recess and hanger window. Observed noncardinal yaw differences preserved without changing original S/E labels. Source .8980/.9124.
+
+Camera: four2004tri complete camcorder/tripod variants,43 positive parts/54 volumetric intended joints/facing, real carry handle/objective19mm/finder7mm recesses and all observed opposite finishes/blue optic. Parent recompiled native PackLoads floor test verifies three separate downward .006-radius feet/facing, actual heights1.382..1.423. Thin-line strict IoU .585..641 with symmetric one-pixel source coverage91..96%; original painted shadow excluded and inferred finder articulation documented. No alpha-cutoff dismissal of supported pale hardware.
+
+Sconces: four2788tri fixtures with opaque opal globes, real hollow cups/curved arms/oval plate/finial;11 positive parts/10 intended actual overlap joints/six cup rays per facing. Parent recompiled installed edgeQuad→Cooker.emit and PackLoads→Recipe.model→Cooker.models proof in SAME final native basis: all192 back vertices per facing have zero wall-plane error. S/E use own north/west walls; N/W use south/east-adjacent walls. Raw source anchors retained, source .786..853. Missing source attachment flags are not changed; actual map neighbor wall presence/pickup behavior remains unproven. Original lightRGB/switch properties unchanged, no emission or runtime behavior added. All part sections/whole FRS/rawfixed reviewed. Hidden finishes/construction are conservative source-based inferences. These native/static checks do not prove in-game behavior, alpha optics or measured frame times. WoodenFence3 remains unapproved pending parent material correction and is not included.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,612,898
+triangles, max 4,992, 25 pages and 235.08 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-reception-electronics-lights-and-cartons-geometry-delta.json` verifies all 1,601 outside-target
+vertex/normal streams and source metadata against 56820f96850c72b7eab23bc4ec03b187c3001471. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-reception-electronics-lights-and-cartons-before-20261117-191801` contains 1,682 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-reception-electronics-lights-and-cartons integration: `9c8b7958c92dc94d6d581449bd4e45f57540f6ac`.
