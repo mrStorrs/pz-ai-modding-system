@@ -69,6 +69,7 @@ Run only the probes relevant to the changed files and user request.
 - For compile-only Java engine stubs, verify class versus interface ownership and emitted invocation opcodes against the active JAR. Matching descriptors and successful advice weaving alone do not prevent runtime `IncompatibleClassChangeError`.
 - Flag dynamic Java userdata probes such as `object[methodName]`, `if object.someMethod then`, or dot-style method guards. Known PZ userdata may not support them reliably.
 - Prefer direct colon calls only after verifying the method owner and signature. Be cautious with `pcall` ladders; Kahlua may still log Java binding errors.
+- For ISUI integration tests, load the active game's actual Lua wrappers where practical. Do not mock a Java method onto ISUIElement merely because UIElement exposes it; verify the Lua call path as well as the native descriptor.
 - For passive ISUIElement HUD overlays, explicitly return false from onRightMouseDown/onRightMouseUp. B42.22 native routing treats nil from inherited handlers as consumed even when setConsumeMouseEvents(false) is set. Verify world-input pass-through as well as rendering.
 
 - Treat global monkey-patches of vanilla UI, build, context-menu, timed-action, render, and inventory methods as high-risk. Trace an unrelated vanilla object through the fallback path.
