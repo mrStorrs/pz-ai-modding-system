@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **289/568 families and 901/1,621 variants reviewed.**
+2026-11-17. **290/568 families and 905/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-279 families and 720 variants are not yet completed. In-game checks remain pending.
+278 families and 716 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,422,626 triangles, maximum 4,986, 21 atlas pages, 178,954,240 RGBA
+budget: 1,424,666 triangles, maximum 4,986, 21 atlas pages, 178,954,240 RGBA
 bytes with four mip levels (170.66 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3265,3 +3265,17 @@ Rollback `.runtime/model-quality/raccoon-refined-supported-chain-link-barrier-be
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-supported-chain-link-barrier integration: `67017bbb4e2e4464ba7596fa570d4a5bd3a4d27f`.
+
+
+One self-refined family/four original sprites independently parent-reviewed. Yellow Kings Treasure Box prize vending cabinet: actual shared rounded lower case/finite projecting pale rounded bezel/recessed original illustrated panel, .100pickup well/.030payment pocket/.030beveled latch and20original selectorcaps .004proud. Printed header/instructions/originalJapanese/English graphics retained, no invented products/labels. Known original two side finishes/roofs retained, hidden rearplain. S16+17/E19+18 exclusive2cell ownership, nointernalcaps/duplicatewholes. Parentfresh native4/2088(220/824/220/824), exacttestedOBJ/MTL/PNG/currentgeneratoridentity; actualbothwhole/all4section front/rear/side andfixedsource overlays inspected. Parentreran serialized singleconnectedclosedpositive1044trianglemanifold/facing withbalancededges/zero duplicateworldtriangles, orientedflux<2e-6, independentlyintegratedvolume3.25482144/partitionerror<2.4e-7, actualfloor0positivecontactarea1.3617903. Actual24frontnormalrays/facing verify displaypickup/payment/beveledhousing/all20keys, plus two rounded bezel profile rays verify true inset-return/projection; localUV/unitcurvednormals/opaque/source-properties-images-coldwarmreversefresh/exactidentity pass. SourcefixedIoU .98705/.98403, boundsidenticalS/one Etop pixel. Recoveryseeds limitedphysicalsurfaces/pickupback/housing neutralpaint exclude foregroundfascia/text; nofalsegraphicsinventedbehindhardware orunknownrear. Hiddenrecess/projectiondimensions/mechanisms conservative, sourceAA/viewprojectionlimitsdocumented. Builder immediatelyassignedPlant9; parent finalreview/fixes only. No gameplay/illumination/runtimecodescans or measuredgameperformanceclaim.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,424,666
+triangles, max 4,986, 21 pages and 170.66 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-yellow-prize-vending-cabinet-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against 67017bbb4e2e4464ba7596fa570d4a5bd3a4d27f. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-yellow-prize-vending-cabinet-before-20261117-160041/` contains 1,674 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-yellow-prize-vending-cabinet integration: `6db9d22a32deb48268b7071cefe4b8c724a4e55e`.

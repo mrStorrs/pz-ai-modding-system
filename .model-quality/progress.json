@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "67017bbb4e2e4464ba7596fa570d4a5bd3a4d27f",
+      "review_commit": "6db9d22a32deb48268b7071cefe4b8c724a4e55e",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -11925,8 +11925,13 @@
             "shisan_furniture_3_18",
             "shisan_furniture_3_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/vending-machine2-parent/first-v1",
+            ".runtime/model-quality/raccoon-refined-yellow-prize-vending-cabinet-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-yellow-prize-vending-cabinet-geometry-delta.json"
+          ],
+          "review_commit": "6db9d22a32deb48268b7071cefe4b8c724a4e55e"
         },
         "2d01949a51e6": {
           "label": "shisan_furniture_3 / Vending / Machine3",

@@ -3704,7 +3704,7 @@
         "shisan_bar_69"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/metal_locker",
       "parent_findings": [],
       "approved_commit": null,
@@ -3810,10 +3810,12 @@
         "shisan_furniture_3_19"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/vending_machine2",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent fresh native4/2088 and exacttested OBJ/MTL/PNG/generator; bothwholes/all4section actualfront/rear/side andfixed source inspected. Reranactual singleclosedpositive1044triwhole/facing, exclusivepartition/volumearea flux/duplicate/winding/floor1.36179 and24feature+bezel rays/sourcecachelocalUV. No remainingstatic finding."
+      ],
+      "approved_commit": "6db9d22a32deb48268b7071cefe4b8c724a4e55e",
       "refinement_owner": "/root/metal_ladder",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3825,7 +3827,7 @@
         "shisan_furniture_3_21"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/vending_machine3",
       "parent_findings": [],
       "approved_commit": null,
@@ -3913,7 +3915,7 @@
         "shisan_plant_43"
       ],
       "agent": "/root/frozen_display",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/plant6",
       "parent_findings": [],
       "approved_commit": null
@@ -3925,7 +3927,7 @@
         "shisan_plant_44"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/plant7",
       "parent_findings": [],
       "approved_commit": null
@@ -3951,6 +3953,54 @@
       "agent": "/root/metal_ladder",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/plant9",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "plant10",
+      "family": "shisan_plant / Eecorate / Plant10",
+      "sprites": [
+        "shisan_plant_47"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/plant10",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "plant11",
+      "family": "shisan_plant / Eecorate / Plant11",
+      "sprites": [
+        "shisan_plant_48"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/plant11",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "plant12",
+      "family": "shisan_plant / Eecorate / Plant12",
+      "sprites": [
+        "shisan_plant_49"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/plant12",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "plant13",
+      "family": "shisan_rpd4 / Eecorate / Plant13",
+      "sprites": [
+        "shisan_rpd4_35"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/plant13",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -4053,16 +4103,37 @@
     },
     {
       "family": "vending_machine2",
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/vending-machine2-parent",
+      "approved_commit": "6db9d22a32deb48268b7071cefe4b8c724a4e55e"
+    },
+    {
+      "family": "vending_machine3",
       "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/vending-machine2-parent"
+      "artifacts": ".runtime/model-quality/vending-machine3-parent"
+    },
+    {
+      "family": "plant7",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/plant7-parent"
+    },
+    {
+      "family": "plant6",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/plant6-parent"
+    },
+    {
+      "family": "metal_locker",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/metal-locker-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve supported chain-link hazard barrier committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "67017bbb4e2e4464ba7596fa570d4a5bd3a4d27f",
-    "last_approved_asset_commit": "67017bbb4e2e4464ba7596fa570d4a5bd3a4d27f",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-supported-chain-link-barrier-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-supported-chain-link-barrier-v1-build.log"
+    "status": "Approve source-shaped yellow prize vending cabinet committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "6db9d22a32deb48268b7071cefe4b8c724a4e55e",
+    "last_approved_asset_commit": "6db9d22a32deb48268b7071cefe4b8c724a4e55e",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-yellow-prize-vending-cabinet-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-yellow-prize-vending-cabinet-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",
