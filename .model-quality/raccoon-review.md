@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-17. **296/568 families and 917/1,621 variants reviewed.**
+2026-11-17. **301/568 families and 925/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-272 families and 704 variants are not yet completed. In-game checks remain pending.
+267 families and 696 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,461,236 triangles, maximum 4,992, 22 atlas pages, 190,095,360 RGBA
-bytes with four mip levels (181.29 MiB).
+budget: 1,482,876 triangles, maximum 4,992, 23 atlas pages, 213,073,920 RGBA
+bytes with four mip levels (203.20 MiB).
 These are static counts, not measured frame times. All 309 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -3307,3 +3307,17 @@ Rollback `.runtime/model-quality/raccoon-refined-split-and-variegated-leaf-plant
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-split-and-variegated-leaf-planters integration: `e4ee253377289a86c83f3ace4e708a90ad391f6a`.
+
+
+Five families/eight original sprites independently reviewed by parent. KitchenRack actual four native sections/8110 triangles: all two whole facings and four section views/fixed details inspected; parent reran 35 positive parts/facing and 46 actual support joints/facing, five genuine pan mouths with 9mm floors, two ear apertures, no pan-pan collisions, shared-cut UV/normal continuity and source/cache/localUV checks. WireMesh pillar native496tri: four positive closed parts with actual fork/trunk/concrete joints, two hollow 6.5mm pipe walls, floor area .12086483. Wire corner native4120tri: 258 positive parts all supported through 1086 actual triangle-intersection witnesses, 40 aperture and 40 wire hit rays, exact floor/wall plane, no duplicate surfaces. Plant11 native4984tri: 146 positive closed parts/145 intended actual support joints, five spiky crowns with 134 finite leaves on three trunks/two forks, open pot and soil/floor checks; actual all views and fixed source inspected. Source fine-AA shadow limits raw IoU .5337, no misleading match metric. Plant9 parent personally corrected screen-aligned crown shear into genuinely rounded object-space depth while preserving source projection, cleaned transparent-black foliage RGB and trunk-contaminated planter fields, corrected branch positions and added one inferred hidden 3mm support branch for an isolated crown island. Final native4480tri, 160 positive closed parts all supported with 377 actual intersection witnesses, real planter mouth/soil depth .0663 and three floor contacts, source/cache/localUV/current generator versus actual OBJ/MTL/PNG verified. Final actual front/rear/side and fixed overlay inspected: raw physical-source IoU .8767097 with bounds within 1px. Dense foliage represented with finite leaflets and crown mass; hidden shape/branches inferred from one source view. All original properties, trim/source art and four excluded sprite scope preserved. No final fixes returned to builders; their next assignments continue independently. Static/native evidence does not establish runtime placement or measured frame times.
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,482,876
+triangles, max 4,992, 23 pages and 203.20 MiB four-mip RGBA.
+All 309 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-cookware-wire-pieces-and-topiaries-geometry-delta.json` verifies all 1,609 outside-target
+vertex/normal streams and source metadata against e4ee253377289a86c83f3ace4e708a90ad391f6a. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiaries-before-20261117-170800/` contains 1,676 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-cookware-wire-pieces-and-topiaries integration: `4cd950481a90279ad620c2df79380f0ce974784d`.

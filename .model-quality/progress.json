@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "e4ee253377289a86c83f3ace4e708a90ad391f6a",
+      "review_commit": "4cd950481a90279ad620c2df79380f0ce974784d",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10404,8 +10404,17 @@
             "shisan_bar_78",
             "shisan_bar_79"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kitchen-rack-parent/first-v1",
+            ".runtime/model-quality/wire-mesh-restricted-pillar-parent/first-v1",
+            ".runtime/model-quality/wire-mesh-restricted-corner-parent/first-v1",
+            ".runtime/model-quality/plant11-parent/first-v1",
+            ".runtime/model-quality/plant9-parent/supported-v6",
+            ".runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiaries-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiaries-geometry-delta.json"
+          ],
+          "review_commit": "4cd950481a90279ad620c2df79380f0ce974784d"
         },
         "3a056d928e51": {
           "label": "shisan_bar / Metal / Locker",
@@ -14095,16 +14104,34 @@
           "sprites": [
             "shisan_metalfence_4"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kitchen-rack-parent/first-v1",
+            ".runtime/model-quality/wire-mesh-restricted-pillar-parent/first-v1",
+            ".runtime/model-quality/wire-mesh-restricted-corner-parent/first-v1",
+            ".runtime/model-quality/plant11-parent/first-v1",
+            ".runtime/model-quality/plant9-parent/supported-v6",
+            ".runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiaries-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiaries-geometry-delta.json"
+          ],
+          "review_commit": "4cd950481a90279ad620c2df79380f0ce974784d"
         },
         "bfb95d3f8947": {
           "label": "shisan_metalfence / Wire Mesh / Restricted Pillar",
           "sprites": [
             "shisan_metalfence_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kitchen-rack-parent/first-v1",
+            ".runtime/model-quality/wire-mesh-restricted-pillar-parent/first-v1",
+            ".runtime/model-quality/wire-mesh-restricted-corner-parent/first-v1",
+            ".runtime/model-quality/plant11-parent/first-v1",
+            ".runtime/model-quality/plant9-parent/supported-v6",
+            ".runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiaries-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiaries-geometry-delta.json"
+          ],
+          "review_commit": "4cd950481a90279ad620c2df79380f0ce974784d"
         },
         "6dbd3d73ab68": {
           "label": "shisan_metalfence / Wire Mesh / Restricted1",
@@ -14706,8 +14733,17 @@
           "sprites": [
             "shisan_plant_48"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kitchen-rack-parent/first-v1",
+            ".runtime/model-quality/wire-mesh-restricted-pillar-parent/first-v1",
+            ".runtime/model-quality/wire-mesh-restricted-corner-parent/first-v1",
+            ".runtime/model-quality/plant11-parent/first-v1",
+            ".runtime/model-quality/plant9-parent/supported-v6",
+            ".runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiaries-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiaries-geometry-delta.json"
+          ],
+          "review_commit": "4cd950481a90279ad620c2df79380f0ce974784d"
         },
         "7fd3ecddd287": {
           "label": "shisan_plant / Eecorate / Plant12",
@@ -14804,8 +14840,17 @@
           "sprites": [
             "shisan_plant_46"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/model-quality/kitchen-rack-parent/first-v1",
+            ".runtime/model-quality/wire-mesh-restricted-pillar-parent/first-v1",
+            ".runtime/model-quality/wire-mesh-restricted-corner-parent/first-v1",
+            ".runtime/model-quality/plant11-parent/first-v1",
+            ".runtime/model-quality/plant9-parent/supported-v6",
+            ".runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiaries-pack-review-v1",
+            ".runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiaries-geometry-delta.json"
+          ],
+          "review_commit": "4cd950481a90279ad620c2df79380f0ce974784d"
         },
         "303f24d44a3d": {
           "label": "shisan_poster / God / AMiNuoSi",

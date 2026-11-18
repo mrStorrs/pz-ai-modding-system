@@ -289,6 +289,15 @@ from raccoon_wire_mesh_restricted2 import make as raccoon_wire_mesh_restricted2_
 from raccoon_vending_machine2 import make as raccoon_vending_machine2_model
 from raccoon_plant7 import make as raccoon_plant7_model
 from raccoon_plant5 import make as raccoon_plant5_model
+from raccoon_kitchen_rack import make as raccoon_kitchen_rack_model
+from raccoon_wire_mesh_restricted_pillar import (
+    make as raccoon_wire_mesh_restricted_pillar_model,
+)
+from raccoon_wire_mesh_restricted_corner import (
+    make as raccoon_wire_mesh_restricted_corner_model,
+)
+from raccoon_plant11 import make as raccoon_plant11_model
+from raccoon_plant9 import make as raccoon_plant9_model
 from raccoon_plant4 import make as raccoon_plant4_model
 from raccoon_plant6 import make as raccoon_plant6_model
 from raccoon_vending_machine3 import make as raccoon_vending_machine3_model
@@ -922,6 +931,11 @@ def build(owner, update=False, output=None):
             partial(raccoon_vending_machine2_model, source_art=art),
             partial(raccoon_plant7_model, source_art=art),
             partial(raccoon_plant5_model, source_art=art),
+            partial(raccoon_kitchen_rack_model, source_art=art),
+            partial(raccoon_wire_mesh_restricted_pillar_model, source_art=art),
+            partial(raccoon_wire_mesh_restricted_corner_model, source_art=art),
+            partial(raccoon_plant11_model, source_art=art),
+            partial(raccoon_plant9_model, source_art=art),
             partial(raccoon_plant4_model, source_art=art),
             partial(raccoon_plant6_model, source_art=art),
             partial(raccoon_vending_machine3_model, source_art=art),

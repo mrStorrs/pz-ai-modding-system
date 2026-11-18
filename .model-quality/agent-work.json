@@ -3685,10 +3685,10 @@
         "shisan_bar_79"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/kitchen_rack",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "4cd950481a90279ad620c2df79380f0ce974784d",
       "refinement_owner": "/root/luxury_bed",
       "handoff_gate": "Self-refined reference match and exact-family validation before parent final review"
     },
@@ -3951,7 +3951,7 @@
         "shisan_plant_45"
       ],
       "agent": "/root/vending_machine",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/plant8",
       "parent_findings": [],
       "approved_commit": null
@@ -3963,12 +3963,12 @@
         "shisan_plant_46"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Parent finishing / unapproved crown-depth correction",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/plant9",
       "parent_findings": [
         "Actual rear/side crown shears into tall oval despite source-facing fit; parent correcting depth basis and fork/canopy attachment. Remains unapproved."
       ],
-      "approved_commit": null
+      "approved_commit": "4cd950481a90279ad620c2df79380f0ce974784d"
     },
     {
       "slug": "plant10",
@@ -3989,10 +3989,10 @@
         "shisan_plant_48"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/plant11",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "4cd950481a90279ad620c2df79380f0ce974784d"
     },
     {
       "slug": "plant12",
@@ -4001,7 +4001,7 @@
         "shisan_plant_49"
       ],
       "agent": "/root/frozen_display",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/plant12",
       "parent_findings": [],
       "approved_commit": null
@@ -4013,7 +4013,7 @@
         "shisan_rpd4_35"
       ],
       "agent": "/root/wardrobe1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/plant13",
       "parent_findings": [],
       "approved_commit": null
@@ -4026,7 +4026,7 @@
         "shisan_metalfence_3"
       ],
       "agent": "/root/wardrobe5",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wire_mesh_restricted1",
       "parent_findings": [],
       "approved_commit": null
@@ -4038,10 +4038,10 @@
         "shisan_metalfence_4"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wire_mesh_restricted_corner",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "4cd950481a90279ad620c2df79380f0ce974784d"
     },
     {
       "slug": "wire_mesh_restricted_pillar",
@@ -4050,10 +4050,10 @@
         "shisan_metalfence_5"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wire_mesh_restricted_pillar",
       "parent_findings": [],
-      "approved_commit": null
+      "approved_commit": "4cd950481a90279ad620c2df79380f0ce974784d"
     },
     {
       "slug": "ming_chu_billboard",
@@ -4065,7 +4065,7 @@
         "shisan_metalfence_27"
       ],
       "agent": "/root/wardrobe3",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/ming_chu_billboard",
       "parent_findings": [],
       "approved_commit": null
@@ -4084,7 +4084,7 @@
         "shisan_otherfurniture_15"
       ],
       "agent": "/root/metal_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wooden_fence3",
       "parent_findings": [],
       "approved_commit": null
@@ -4109,7 +4109,7 @@
         "shisan_plant_37"
       ],
       "agent": "/root/luxury_bed",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/fallen_leaves",
       "parent_findings": [],
       "approved_commit": null
@@ -4124,7 +4124,7 @@
         "shisan_poster_35"
       ],
       "agent": "/root/wardrobe4",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/hospital_sign1",
       "parent_findings": [],
       "approved_commit": null
@@ -4139,8 +4139,261 @@
         "shisan_poster_39"
       ],
       "agent": "/root/indoor_bin",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/hospital_sign2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "seafood_sign1",
+      "family": "shisan_poster / Seafood / Sign1",
+      "sprites": [
+        "shisan_poster_56",
+        "shisan_poster_57",
+        "shisan_poster_58"
+      ],
+      "agent": "/root/vending_machine",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/seafood_sign1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "seafood_sign2",
+      "family": "shisan_poster / Seafood / Sign2",
+      "sprites": [
+        "shisan_poster_59",
+        "shisan_poster_60",
+        "shisan_poster_61"
+      ],
+      "agent": "/root/frozen_display",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/seafood_sign2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "kunkun_poster1_1",
+      "family": "shisan_poster / KunKun / Poster1-1",
+      "sprites": [
+        "shisan_poster_16",
+        "shisan_poster_17"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/kunkun_poster1_1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "kunkun_poster2_1",
+      "family": "shisan_poster / KunKun / Poster2-1",
+      "sprites": [
+        "shisan_poster_8",
+        "shisan_poster_9"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/kunkun_poster2_1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "kunkun_poster3_1",
+      "family": "shisan_poster / KunKun / Poster3-1",
+      "sprites": [
+        "shisan_poster_0",
+        "shisan_poster_1"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/kunkun_poster3_1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "kunkun_poster1_2",
+      "family": "shisan_poster / KunKun / Poster1-2",
+      "sprites": [
+        "shisan_poster_18",
+        "shisan_poster_19",
+        "shisan_poster_20"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/kunkun_poster1_2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "kunkun_poster2_2",
+      "family": "shisan_poster / KunKun / Poster2-2",
+      "sprites": [
+        "shisan_poster_10",
+        "shisan_poster_11",
+        "shisan_poster_12"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/kunkun_poster2_2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "kunkun_poster3_2",
+      "family": "shisan_poster / KunKun / Poster3-2",
+      "sprites": [
+        "shisan_poster_2",
+        "shisan_poster_3",
+        "shisan_poster_4"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/kunkun_poster3_2",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "kunkun_sign01",
+      "family": "shisan_poster / KunKun / sign01",
+      "sprites": [
+        "shisan_poster_5",
+        "shisan_poster_6",
+        "shisan_poster_7"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/kunkun_sign01",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "kunkun_sign02",
+      "family": "shisan_poster / KunKun / sign02",
+      "sprites": [
+        "shisan_poster_13",
+        "shisan_poster_14",
+        "shisan_poster_15"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/kunkun_sign02",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "kunkun_sign03",
+      "family": "shisan_poster / KunKun / sign03",
+      "sprites": [
+        "shisan_poster_21",
+        "shisan_poster_22",
+        "shisan_poster_23"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/kunkun_sign03",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "directors_office_desk",
+      "family": "shisan_rpd4 / Director's / office desk",
+      "sprites": [
+        "shisan_rpd4_0",
+        "shisan_rpd4_1",
+        "shisan_rpd4_2",
+        "shisan_rpd4_3",
+        "shisan_rpd4_4",
+        "shisan_rpd4_5"
+      ],
+      "agent": "/root/wardrobe5",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_office_desk",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "police_reception_desk",
+      "family": "shisan_rpd / Police / Reception desk",
+      "sprites": [
+        "shisan_rpd_96",
+        "shisan_rpd_97",
+        "shisan_rpd_98",
+        "shisan_rpd_99"
+      ],
+      "agent": "/root/wardrobe4",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/police_reception_desk",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "directors_office_cabinet",
+      "family": "shisan_rpd4 / Director's / Office Cabinet",
+      "sprites": [
+        "shisan_rpd4_7"
+      ],
+      "agent": "/root/wardrobe1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_office_cabinet",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "police_chair",
+      "family": "shisan_rpd2 / Police / Chair",
+      "sprites": [
+        "shisan_rpd2_88",
+        "shisan_rpd2_89",
+        "shisan_rpd2_90",
+        "shisan_rpd2_91",
+        "shisan_rpd2_92",
+        "shisan_rpd2_93",
+        "shisan_rpd2_94",
+        "shisan_rpd2_95"
+      ],
+      "agent": "/root/luxury_bed",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/police_chair",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "kunkun_sign04",
+      "family": "shisan_poster / KunKun / sign04",
+      "sprites": [
+        "shisan_poster_30",
+        "shisan_poster_31"
+      ],
+      "agent": "/root/wardrobe3",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/kunkun_sign04",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "directors_lockers1",
+      "family": "shisan_rpd4 / Director's / Lockers1",
+      "sprites": [
+        "shisan_rpd4_30",
+        "shisan_rpd4_31"
+      ],
+      "agent": "/root/indoor_bin",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_lockers1",
+      "parent_findings": [],
+      "approved_commit": null
+    },
+    {
+      "slug": "directors_display_rack1",
+      "family": "shisan_rpd4 / Director's / Display Rack1",
+      "sprites": [
+        "shisan_rpd4_36",
+        "shisan_rpd4_37"
+      ],
+      "agent": "/root/metal_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/directors_display_rack1",
       "parent_findings": [],
       "approved_commit": null
     }
@@ -4279,8 +4532,9 @@
     },
     {
       "family": "plant9",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/plant9-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/plant9-parent",
+      "approved_commit": "4cd950481a90279ad620c2df79380f0ce974784d"
     },
     {
       "family": "plant4",
@@ -4290,18 +4544,21 @@
     },
     {
       "family": "plant11",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/plant11-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/plant11-parent",
+      "approved_commit": "4cd950481a90279ad620c2df79380f0ce974784d"
     },
     {
       "family": "wire_mesh_restricted_corner",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/wire-mesh-restricted-corner-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/wire-mesh-restricted-corner-parent",
+      "approved_commit": "4cd950481a90279ad620c2df79380f0ce974784d"
     },
     {
       "family": "kitchen_rack",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/kitchen-rack-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/kitchen-rack-parent",
+      "approved_commit": "4cd950481a90279ad620c2df79380f0ce974784d"
     },
     {
       "family": "plant10",
@@ -4310,16 +4567,107 @@
     },
     {
       "family": "wire_mesh_restricted_pillar",
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/wire-mesh-restricted-pillar-parent",
+      "approved_commit": "4cd950481a90279ad620c2df79380f0ce974784d"
+    },
+    {
+      "family": "plant8",
       "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/wire-mesh-restricted-pillar-parent"
+      "artifacts": ".runtime/model-quality/plant8-parent"
+    },
+    {
+      "family": "plant12",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/plant12-parent"
+    },
+    {
+      "family": "hospital_sign1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/hospital-sign1-parent"
+    },
+    {
+      "family": "fallen_leaves",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/fallen-leaves-parent"
+    },
+    {
+      "family": "hospital_sign2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/hospital-sign2-parent"
+    },
+    {
+      "family": "kunkun_poster1_1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/kunkun-poster1-1-parent"
+    },
+    {
+      "family": "kunkun_poster1_2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/kunkun-poster1-2-parent"
+    },
+    {
+      "family": "plant13",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/plant13-parent"
+    },
+    {
+      "family": "kunkun_poster2_1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/kunkun-poster2-1-parent"
+    },
+    {
+      "family": "kunkun_poster3_1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/kunkun-poster3-1-parent"
+    },
+    {
+      "family": "wooden_fence3",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wooden-fence3-parent"
+    },
+    {
+      "family": "wire_mesh_restricted1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wire-mesh-restricted1-parent"
+    },
+    {
+      "family": "kunkun_poster2_2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/kunkun-poster2-2-parent"
+    },
+    {
+      "family": "kunkun_poster3_2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/kunkun-poster3-2-parent"
+    },
+    {
+      "family": "kunkun_sign01",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/kunkun-sign01-parent"
+    },
+    {
+      "family": "ming_chu_billboard",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/ming-chu-billboard-parent"
+    },
+    {
+      "family": "kunkun_sign02",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/kunkun-sign02-parent"
+    },
+    {
+      "family": "kunkun_sign03",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/kunkun-sign03-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Approve split-leaf and variegated basket planters committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "e4ee253377289a86c83f3ace4e708a90ad391f6a",
-    "last_approved_asset_commit": "e4ee253377289a86c83f3ace4e708a90ad391f6a",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-split-and-variegated-leaf-planters-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-split-and-variegated-leaf-planters-v1-build.log"
+    "status": "Approve cookware rack, wire corner and post, and rounded topiaries committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "4cd950481a90279ad620c2df79380f0ce974784d",
+    "last_approved_asset_commit": "4cd950481a90279ad620c2df79380f0ce974784d",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiaries-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-cookware-wire-pieces-and-topiaries-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",
