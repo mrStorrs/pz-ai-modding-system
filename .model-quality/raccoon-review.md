@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **378/568 families and 1,122/1,621 variants reviewed.**
+2026-11-18. **379/568 families and 1,126/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-190 families and 499 variants are not yet completed. In-game checks remain pending.
+189 families and 495 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,731,182 triangles, maximum 4,992, 27 atlas pages, 274,350,080 RGBA
+budget: 1,735,534 triangles, maximum 4,992, 27 atlas pages, 274,350,080 RGBA
 bytes with four mip levels (261.64 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3871,3 +3871,22 @@ Rollback `.runtime/model-quality/raccoon-refined-continuous-city-sign-before-202
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-continuous-city-sign integration: `527615ee0c21177bb1918da9815918af0ad72819`.
+
+
+# Parent approval: beveled wall badge and raised medallion
+
+Parent replaced the draft's camera-ray depth extrusion with real wall-normal thickness, added a continuous beveled ornate perimeter and tapered substrate, corrected half-texel source UVs and lit brass exposure, and rebuilt the medallion lip in the physical wall plane. Corrected inward torus winding. The original engraving remains exact source artwork; hidden rear, shallow thickness and relief depth are conservative inferences. The artwork does not resolve individual embossed letter outlines. Actual plane-light compensation clips1.03%/1.61% of opaque source RGB channels(S/E), measured and disclosed in parent-exposure-limits.json; no emission or altered normals. No invented text or decal transparency; source IDs/properties/finishes remain intact.
+
+Final tapered-body-v5 native loads4bindings/4368triangles. Each serialized assembled facing contains2 positive closed shells(beveled plate and genus1 medallion lip) with a verified real intersection; zero duplicate/degenerate/unpaired/multiple edges. Wall backs are exactly sourceX/Y=-.5: actual native loader confirms outward finite contact for all4 sections, contact areas .373369657526/.404540481518(S) and .367798808318/.410283773674(E). No floor furniture interpretation. Source/cache/cold/warm/reverse/localUV checks pass. Original full canvases, whole actual front/rear/side, all4 serialized section views and fixed source overlays personally inspected. Whole fixed IoU.961269(S)/.962793(E), section IoU0.967905/0.925451/0.967937/0.922952(see exact per-section receipts); outer discrepancies at most2pixels on visible filigree/edge thickness. Original facings preserve their own source material. No remaining static findings. In-game placement, pickup, wall appearance and measured frame times remain pending.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,735,534
+triangles, max 4,992, 27 pages and 261.64 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-beveled-police-badge-geometry-delta.json` verifies all 1,613 outside-target
+vertex/normal streams and source metadata against 527615ee0c21177bb1918da9815918af0ad72819. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-beveled-police-badge-before-20261118-064453` contains 1,686 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-beveled-police-badge integration: `8c4de587bdae9615a9e16eb5da902b97e10a418c`.

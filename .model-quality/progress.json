@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "527615ee0c21177bb1918da9815918af0ad72819",
+      "review_commit": "8c4de587bdae9615a9e16eb5da902b97e10a418c",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -15649,8 +15649,9 @@
             "shisan_rpd2_78",
             "shisan_rpd2_79"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-beveled-police-badge-pack-review-v1",
+          "review_commit": "8c4de587bdae9615a9e16eb5da902b97e10a418c"
         },
         "c100cf17fbd2": {
           "label": "shisan_rpd2 / Weapon / Box",

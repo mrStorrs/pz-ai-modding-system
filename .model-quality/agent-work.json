@@ -7230,10 +7230,10 @@
         "shisan_rpd2_79"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/rpd_police_badge",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "8c4de587bdae9615a9e16eb5da902b97e10a418c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -7628,7 +7628,7 @@
         "shisan_wasteland_103"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_barbed_pillar",
       "parent_findings": [],
       "approved_commit": null,
@@ -7646,6 +7646,24 @@
       "agent": "/root/luna_resume_office_desk",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_tire1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "wasteland_anti_theft_wall",
+      "family": "shisan_wasteland / Anti Theft Wall / Barbed",
+      "sprites": [
+        "shisan_wasteland_48",
+        "shisan_wasteland_49",
+        "shisan_wasteland_50",
+        "shisan_wasteland_51"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/wasteland_anti_theft_wall",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -8925,8 +8943,9 @@
     },
     {
       "family": "rpd_police_badge",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/rpd-police-badge-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/rpd-police-badge-parent",
+      "approved_commit": "8c4de587bdae9615a9e16eb5da902b97e10a418c"
     },
     {
       "family": "wasteland_refueling_pump",
@@ -8977,14 +8996,19 @@
       "family": "wasteland_prison_torch",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/wasteland-prison-torch-parent"
+    },
+    {
+      "family": "wasteland_barbed_pillar",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-barbed-pillar-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Rebuild continuous city signs with legible print and grounded posts committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "527615ee0c21177bb1918da9815918af0ad72819",
-    "last_approved_asset_commit": "527615ee0c21177bb1918da9815918af0ad72819",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-continuous-city-sign-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-continuous-city-sign-v1-build.log"
+    "status": "Sculpt finite beveled RPD badge with attached medallion relief committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "8c4de587bdae9615a9e16eb5da902b97e10a418c",
+    "last_approved_asset_commit": "8c4de587bdae9615a9e16eb5da902b97e10a418c",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-beveled-police-badge-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-beveled-police-badge-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",
