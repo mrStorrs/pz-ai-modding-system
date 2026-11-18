@@ -57,9 +57,13 @@ def render(mesh, atlas, rear=False):
             if normals is not None
             else [shade] * len(ps)
         )
-        xx, yy, ww, hh = atlas.rects[material]
+        if getattr(atlas, "normalized_uv", False):
+            xx, yy, ww, hh = 0, 0, atlas.image.width, atlas.image.height
+        else:
+            xx, yy, ww, hh = atlas.rects[material]
+            xx, yy, ww, hh = xx + 0.5, yy + 0.5, ww - 1, hh - 1
         points = [
-            project(p) + (xx + 0.5 + ut * (ww - 1), yy + 0.5 + vt * (hh - 1), light)
+            project(p) + (xx + ut * ww, yy + vt * hh, light)
             for p, (ut, vt), light in zip(ps, uv, vertex_shades)
         ]
         for j in range(1, len(points) - 1):

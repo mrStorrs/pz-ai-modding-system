@@ -8,6 +8,8 @@ from render_preview import render
 
 
 class Texture:
+    normalized_uv = True
+
     def __init__(self, image):
         self.image = image
         self.rects = {"texture": (0, 0, image.width, image.height)}

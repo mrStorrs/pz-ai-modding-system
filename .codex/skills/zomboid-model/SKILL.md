@@ -155,6 +155,8 @@ inspection rather than an assumed index-to-rotation rule.
   For source-projected finishes, rasterize at pixel centers `(x+0.5,y+0.5)`
   and match the texture sampler's half-texel convention. Verify round trips on
   the actual export; mismatched conventions shift small hardware and upholstery.
+  OBJ UVs read back from an atlas are already normalized globally: sample them
+  with `u*width,v*height`, without applying the local-material half texel twice.
   Check local material UV bounds before atlas packing; valid atlas coordinates
   can still sample a neighboring material when local UVs exceed their bounds.
   Assign explicit UVs to directional grain and labels; primitive defaults can
