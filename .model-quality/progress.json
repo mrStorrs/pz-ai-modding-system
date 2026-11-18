@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "0b091ea42c64f9359a5220d7b5b71bc0e3cb55ca",
+      "review_commit": "5a2e8c3d3f9c436be8bbd3b9df02aba5799c45b0",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -16713,8 +16713,9 @@
             "shisan_rpd6_6",
             "shisan_rpd6_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-library-wall-painting-pack-review-v1",
+          "review_commit": "5a2e8c3d3f9c436be8bbd3b9df02aba5799c45b0"
         },
         "2be8a855c434": {
           "label": "shisan_rpd6 / Police station / Tool Box1",

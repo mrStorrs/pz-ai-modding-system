@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **363/568 families and 1,092/1,621 variants reviewed.**
+2026-11-18. **364/568 families and 1,100/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-205 families and 529 variants are not yet completed. In-game checks remain pending.
+204 families and 521 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,718,646 triangles, maximum 4,992, 26 atlas pages, 262,512,640 RGBA
+budget: 1,718,758 triangles, maximum 4,992, 26 atlas pages, 262,512,640 RGBA
 bytes with four mip levels (250.35 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3666,3 +3666,24 @@ Rollback `.runtime/model-quality/raccoon-refined-conference-lectern-before-20261
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-conference-lectern integration: `0b091ea42c64f9359a5220d7b5b71bc0e3cb55ca`.
+
+
+# Parent approval: four-cell library painting
+
+Parent independently rejected the worker's apparent source fit: the model was shifted 64 local pixels, while a second 64 in the source composite masked that placement error. Original individual-camera projection found zero overlap for section0. Parent corrected the real local anchor/half-texel convention and rebuilt one continuous finite board per facing, with source-derived exclusive section cuts, parallel real wall backing and no internal caps or inter-section gaps. The full original S/E art is preserved in its authored order. Physically shaded original print receives bounded exposure compensation with gamut-limited highlights, no emission or altered normals. Hidden backing is a restrained source-palette inference.
+
+Fresh continuous-board-v3 passes native loading: 8 bindings / 144 triangles. Actual assembled S/E each have one closed consistently wound positive shell, no duplicate/degenerate/unpaired/multiple edges. Native loader verifies all eight sections have outward backfaces on wall .5 and positive support areas1.072..2.556. Source/cache/localUV cold/warm/reversed checks pass. Independent corrected whole source-camera silhouettes IoU .99651/.99773; source bounds differ only by half-pixel raster coverage. Independently projected all eight original local128x256 sprites, every whole/section front/rear/side and original-camera comparison were personally inspected. Local source IoUs .888..985 include finite end thickness beyond planar source art; the assembled print matches. Opaque front RGB mean absolute errors .554/.578, with larger edge/highlight outliers up to52/45; these are measured lit-export values, not a zero-error claim. The carved frame remains source print detail on finite frame backing. Original IDs/properties/art remain unchanged. No remaining static findings; game placement/pickup/lighting and measured frame times remain untested.
+
+The proven source-composite origin pitfall is now recorded in the model skill and builder contract and communicated to active builders. Frozen family fixes remained parent-owned.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,718,758
+triangles, max 4,992, 26 pages and 250.35 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-library-wall-painting-geometry-delta.json` verifies all 1,609 outside-target
+vertex/normal streams and source metadata against 0b091ea42c64f9359a5220d7b5b71bc0e3cb55ca. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-library-wall-painting-before-20261118-030918` contains 1,684 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-library-wall-painting integration: `5a2e8c3d3f9c436be8bbd3b9df02aba5799c45b0`.

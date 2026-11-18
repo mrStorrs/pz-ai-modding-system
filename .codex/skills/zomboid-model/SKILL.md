@@ -143,6 +143,10 @@ inspection rather than an assumed index-to-rotation rule.
   partition verified identical world geometry between grid cells to avoid overlap.
   Composite original grid sprites back-to-front by world grid depth (gx+gy), rather than numeric sprite IDs,
   to preserve source occlusion.
+  In source composites, add only grid offsets `64*(gx-gy),32*(gx+gy)` to
+  the shared origin: each 128x256 canvas already contains its local 64-pixel
+  anchor. Independently project individual sections; an extra 64 on the source
+  composite can conceal a half-tile model-placement error.
   Give faces exactly on a shared cell plane one owner; inclusive clipping alone
   can duplicate those surfaces in adjacent sections.
   For rounded surfaces, use opt-in smooth vertex normals after geometry edits;

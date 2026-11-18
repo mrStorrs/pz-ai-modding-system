@@ -341,6 +341,7 @@ from raccoon_reception_grocery_rack1 import (
 from raccoon_reception_grocery_rack2 import (
     make as raccoon_reception_grocery_rack2_model,
 )
+from raccoon_library_wall_painting import make as raccoon_library_wall_painting_model
 from raccoon_conference_room_platform import (
     make as raccoon_conference_room_platform_model,
 )
@@ -1055,6 +1056,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_boiler_room_device5_model, source_art=art),
             partial(raccoon_reception_grocery_rack2_model, source_art=art),
             partial(raccoon_reception_grocery_rack1_model, source_art=art),
+            partial(raccoon_library_wall_painting_model, source_art=art),
             partial(raccoon_conference_room_platform_model, source_art=art),
             partial(raccoon_boiler_room_device6_model, source_art=art),
             partial(raccoon_police_station_crate1_model, source_art=art),

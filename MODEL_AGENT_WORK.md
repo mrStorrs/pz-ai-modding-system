@@ -373,19 +373,28 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_friend_table1 | shisan_rpd6 / Library / Table1 | 4 | Parent finishing / independent review | [library_table1](.runtime/model-quality/agent-rolling/library_table1/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | shisan_rpd6 / Library / Table2 | 8 | Parent finishing / independent review | [library_table2](.runtime/model-quality/agent-rolling/library_table2/REPORT.md) | Pending |
 | /root/luna_resume_ladder | shisan_rpd6 / Library / Wall Lamp1 | 4 | Parent finishing / independent review | [library_wall_lamp1](.runtime/model-quality/agent-rolling/library_wall_lamp1/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | shisan_rpd6 / Library / wall painting | 8 | Parent finishing / independent review | [library_wall_painting](.runtime/model-quality/agent-rolling/library_wall_painting/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | shisan_rpd6 / Police station / Water dispenser | 2 | Refining / reference matching | [police_station_water_dispenser](.runtime/model-quality/agent-rolling/police_station_water_dispenser/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | shisan_rpd6 / Library / wall painting | 8 | Approved / committed | [library_wall_painting](.runtime/model-quality/agent-rolling/library_wall_painting/REPORT.md) | 5a2e8c3d3f9c436be8bbd3b9df02aba5799c45b0 |
+| /root/luna_resume_oil_tank | shisan_rpd6 / Police station / Water dispenser | 2 | Parent finishing / independent review | [police_station_water_dispenser](.runtime/model-quality/agent-rolling/police_station_water_dispenser/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | shisan_rpd6 / Police station / Tool Box1 | 2 | Parent finishing / independent review | [police_station_toolbox](.runtime/model-quality/agent-rolling/police_station_toolbox/REPORT.md) | Pending |
-| /root/luna_resume_ladder | shisan_rpd6 / Police station / air-conditioning | 2 | Refining / reference matching | [police_station_air_conditioner](.runtime/model-quality/agent-rolling/police_station_air_conditioner/REPORT.md) | Pending |
+| /root/luna_resume_ladder | shisan_rpd6 / Police station / air-conditioning | 2 | Parent finishing / independent review | [police_station_air_conditioner](.runtime/model-quality/agent-rolling/police_station_air_conditioner/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | shisan_rpd6 / Police station / coat hanger | 1 | Parent finishing / independent review | [police_station_coat_hanger](.runtime/model-quality/agent-rolling/police_station_coat_hanger/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | shisan_rpd6 / Police station / sofa1 | 4 | Refining / reference matching | [police_station_sofa](.runtime/model-quality/agent-rolling/police_station_sofa/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | shisan_rpd6 / Police station / sofa1 | 4 | Parent finishing / independent review | [police_station_sofa](.runtime/model-quality/agent-rolling/police_station_sofa/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | shisan_rpd6 / West District Office / Table1 | 1 | Parent finishing / independent review | [west_office_table](.runtime/model-quality/agent-rolling/west_office_table/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | shisan_rpd6 / West District Office / Boss desk2 | 4 | Refining / reference matching | [west_office_boss_desk2](.runtime/model-quality/agent-rolling/west_office_boss_desk2/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | shisan_rpd6 / West District Office / Boss desk2 | 4 | Parent finishing / independent review | [west_office_boss_desk2](.runtime/model-quality/agent-rolling/west_office_boss_desk2/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | shisan_rpd6 / West District Office / office desk2 | 8 | Refining / reference matching | [west_office_desk2](.runtime/model-quality/agent-rolling/west_office_desk2/REPORT.md) | Pending |
-| /root/luna_resume_boiler_table | shisan_rpd6 / Director's / Lockers2 | 2 | Refining / reference matching | [directors_rpd6_lockers2](.runtime/model-quality/agent-rolling/directors_rpd6_lockers2/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | shisan_rpd6 / Police station / vending machine1 | 4 | Refining / reference matching | [police_station_vending1](.runtime/model-quality/agent-rolling/police_station_vending1/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | shisan_rpd6 / West District Office / Cabinet1 | 1 | Refining / reference matching | [west_office_cabinet1](.runtime/model-quality/agent-rolling/west_office_cabinet1/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | shisan_rpd6 / Director's / Lockers2 | 2 | Parent finishing / independent review | [directors_rpd6_lockers2](.runtime/model-quality/agent-rolling/directors_rpd6_lockers2/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | shisan_rpd6 / Police station / vending machine1 | 4 | Parent finishing / independent review | [police_station_vending1](.runtime/model-quality/agent-rolling/police_station_vending1/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | shisan_rpd6 / West District Office / Cabinet1 | 1 | Parent finishing / independent review | [west_office_cabinet1](.runtime/model-quality/agent-rolling/west_office_cabinet1/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | shisan_rpd6 / Police station / vending machine2 | 4 | Refining / reference matching | [police_station_vending2](.runtime/model-quality/agent-rolling/police_station_vending2/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | shisan_rpd6 / West District Office / Cabinet2 | 1 | Parent finishing / independent review | [west_office_cabinet2](.runtime/model-quality/agent-rolling/west_office_cabinet2/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | shisan_rpd6 / West District Office / Cabinet3 | 1 | Refining / reference matching | [west_office_cabinet3](.runtime/model-quality/agent-rolling/west_office_cabinet3/REPORT.md) | Pending |
+| /root/luna_resume_ladder | shisan_rpd6 / West District Office / safe | 4 | Refining / reference matching | [west_office_safe](.runtime/model-quality/agent-rolling/west_office_safe/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | shisan_rpd6 / Toilet / cleaning cabinet | 1 | Refining / reference matching | [toilet_cleaning_cabinet](.runtime/model-quality/agent-rolling/toilet_cleaning_cabinet/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | shisan_rpd6 / Police station / vending machine3 | 2 | Refining / reference matching | [police_station_vending3](.runtime/model-quality/agent-rolling/police_station_vending3/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | shisan_rpd7 / Oxygen cylinder1 | 1 | Parent finishing / independent review | [oxygen_cylinder1](.runtime/model-quality/agent-rolling/oxygen_cylinder1/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | shisan_rpd7 / Oxygen cylinder2 | 1 | Refining / reference matching | [oxygen_cylinder2](.runtime/model-quality/agent-rolling/oxygen_cylinder2/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | shisan_rpd7 / Art Room / Crate1 | 4 | Refining / reference matching | [art_room_crate1](.runtime/model-quality/agent-rolling/art_room_crate1/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | shisan_rpd7 / Art Room / Crate2 | 1 | Refining / reference matching | [art_room_crate2](.runtime/model-quality/agent-rolling/art_room_crate2/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -542,9 +551,18 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **library_table2** — Parent finishing / independent review; `.runtime/model-quality/library-table2-parent`.
 - **library_high_bookshelf** — Parent finishing / independent review; `.runtime/model-quality/library-high-bookshelf-parent`.
 - **police_station_coat_hanger** — Parent finishing / independent review; `.runtime/model-quality/police-station-coat-hanger-parent`.
-- **library_wall_painting** — Parent finishing / independent review; `.runtime/model-quality/library-wall-painting-parent`.
+- **library_wall_painting** — Approved / committed; `.runtime/model-quality/library-wall-painting-parent`.
 - **west_office_table** — Parent finishing / independent review; `.runtime/model-quality/west-office-table-parent`.
 - **police_station_toolbox** — Parent finishing / independent review; `.runtime/model-quality/police-station-toolbox-parent`.
+- **west_office_boss_desk2** — Parent finishing / independent review; `.runtime/model-quality/west-office-boss-desk2-parent`.
+- **police_station_sofa** — Parent finishing / independent review; `.runtime/model-quality/police-station-sofa-parent`.
+- **police_station_air_conditioner** — Parent finishing / independent review; `.runtime/model-quality/police-station-air-conditioner-parent`.
+- **west_office_cabinet1** — Parent finishing / independent review; `.runtime/model-quality/west-office-cabinet1-parent`.
+- **police_station_water_dispenser** — Parent finishing / independent review; `.runtime/model-quality/police-station-water-dispenser-parent`.
+- **west_office_cabinet2** — Parent finishing / independent review; `.runtime/model-quality/west-office-cabinet2-parent`.
+- **directors_rpd6_lockers2** — Parent finishing / independent review; `.runtime/model-quality/directors-rpd6-lockers2-parent`.
+- **police_station_vending1** — Parent finishing / independent review; `.runtime/model-quality/police-station-vending1-parent`.
+- **oxygen_cylinder1** — Parent finishing / independent review; `.runtime/model-quality/oxygen-cylinder1-parent`.
 
 ## Gate before immediate reassignment
 
