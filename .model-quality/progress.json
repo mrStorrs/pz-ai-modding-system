@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "4df0ea820dd0567684d702a27fd1e1f1fb457330",
+      "review_commit": "ab9214c04677ac6930258054f688d62d50655cc1",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -17084,8 +17084,9 @@
           "sprites": [
             "shisan_rpd7_12"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-opaque-office-copier-pack-review-v1",
+          "review_commit": "ab9214c04677ac6930258054f688d62d50655cc1"
         },
         "9727546d82df": {
           "label": "shisan_rpd7 / Garage / Door opener",

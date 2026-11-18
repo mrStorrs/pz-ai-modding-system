@@ -138,6 +138,8 @@ inspection rather than an assumed index-to-rotation rule.
   Preserve usable composite source geometry; replacing a stacked-desk assembly
   with a generic table loses real parts. Thin disconnected panels can form a
   nonplanar object, so test each connected surface for two-sided rendering.
+  Edge valence two and positive total volume do not prove consistent winding:
+  require opposite directed edge pairs and check recess walls toward the void.
   Check that closed-shell edge faces point outward. Consistent triangle winding
   alone can pass while an entire backrest edge faces inward and disappears.
   Triangulate concave outlines explicitly; the loader's polygon fan can reverse

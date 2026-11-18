@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **381/568 families and 1,128/1,621 variants reviewed.**
+2026-11-18. **382/568 families and 1,129/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-187 families and 493 variants are not yet completed. In-game checks remain pending.
+186 families and 492 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,735,774 triangles, maximum 4,992, 27 atlas pages, 275,742,720 RGBA
+budget: 1,736,500 triangles, maximum 4,992, 27 atlas pages, 275,742,720 RGBA
 bytes with four mip levels (262.97 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3909,3 +3909,24 @@ Rollback `.runtime/model-quality/raccoon-refined-solid-wasteland-boulders-before
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-solid-wasteland-boulders integration: `4df0ea820dd0567684d702a27fd1e1f1fb457330`.
+
+
+# Parent approval: opaque office copier with real paper cavities
+
+Parent rebuilt the source-masked draft into opaque geometry. Refit cabinet width/depth/cover corners, enlarged the paper bay to the actual source opening, modeled a sloped open receiver and its separate thin projecting guide, restored both right-side trays, built a sloping feeder with a physical throat and supported paper fins, and replaced the raised green control box with a source-shaped sloped white bezel. Forward molded feet follow the source positions rather than guessed cabinet corners. Removed fully hidden duplicate rubber pads. Corrected cavity wall winding; edge valence2 and positive total volume had missed reversed surfaces in the draft. Own-source cream/brown fields exclude foreground feeder, basket, guide and control pixels from underlying paint. Hidden rear/underside, exact cavity depths and concealed support are restrained inferences. Source IDs, properties and artwork preserved.
+
+Final molded-feet-v15 native loads1binding /762triangles. Actual serialized geometry has17 positive closed parts,18 physical contacts and4 finite floor roots; zero duplicate/degenerate/unpaired/multiple edges. Native Cooker verifies exact floor0 and1.154999971 height, 16 outward floor triangles and0.055100002044 contact area. Ray checks pass through the real basket mouth to its sloped inner floorZ.203390808, through the paper bay toY.2675 and through the feeder throat toZ1.038. Source/cache/cold/warm/reverse/localUV checks pass. Original, actual final front/rear/side and fixed-source pair personally inspected: IoU.908010, source bounds7,119..122,249 versus actual7,119..123,247 (painted shadow excluded); measured case, tray and foot corners retain the observed source pose. Real normals retained; no emission. Exposure diagnostic over all opaque original channels records16.42%/10.97%/0% exceeding gamut at X/Y/Z gains; this is a conservative whole-source diagnostic, not a per-face exact print claim. Small baked-shading/edge-contrast and hidden-surface uncertainty remain disclosed.
+
+Cropped the shared projected fields to their used source regions: isolated atlas1024x1024→1024x512,50%allocated pixel reduction. Added the demonstrated directed-edge/cavity-winding requirement to model instructions. No remaining static findings. In-game placement, pickup, appearance and measured frame times remain pending.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,736,500
+triangles, max 4,992, 27 pages and 262.97 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-opaque-office-copier-geometry-delta.json` verifies all 1,616 outside-target
+vertex/normal streams and source metadata against 4df0ea820dd0567684d702a27fd1e1f1fb457330. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-opaque-office-copier-before-20261118-072419` contains 1,686 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-opaque-office-copier integration: `ab9214c04677ac6930258054f688d62d50655cc1`.

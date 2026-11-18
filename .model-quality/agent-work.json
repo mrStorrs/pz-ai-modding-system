@@ -6517,10 +6517,10 @@
         "shisan_rpd7_12"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/east_office_printer",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab9214c04677ac6930258054f688d62d50655cc1",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -7473,7 +7473,7 @@
         "shisan_wasteland_63"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_bench",
       "parent_findings": [],
       "approved_commit": null,
@@ -7575,7 +7575,7 @@
         "shisan_wasteland_102"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_wire_mesh_corner",
       "parent_findings": [],
       "approved_commit": null,
@@ -7662,7 +7662,7 @@
         "shisan_wasteland_51"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_anti_theft_wall",
       "parent_findings": [],
       "approved_commit": null,
@@ -7736,7 +7736,7 @@
         "shisan_wasteland_7"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_obstacle5",
       "parent_findings": [],
       "approved_commit": null,
@@ -7790,8 +7790,105 @@
         "shisan_wasteland_117"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_display_armor",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "solar_energy_sign1",
+      "family": "shisan_poster / Solar Energy / Sign1",
+      "sprites": [
+        "shisan_poster_24",
+        "shisan_poster_25",
+        "shisan_poster_26"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/solar_energy_sign1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "solar_energy_sign2",
+      "family": "shisan_poster / Solar Energy / Sign2",
+      "sprites": [
+        "shisan_poster_27",
+        "shisan_poster_28",
+        "shisan_poster_29"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/solar_energy_sign2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "god_xianbei",
+      "family": "shisan_poster / God / XianBei",
+      "sprites": [
+        "shisan_poster_52",
+        "shisan_poster_53"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/god_xianbei",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "god_yiyan_dingzhen",
+      "family": "shisan_poster / God / YiYanDingZhen",
+      "sprites": [
+        "shisan_poster_54",
+        "shisan_poster_55"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/god_yiyan_dingzhen",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "god_aminuosi",
+      "family": "shisan_poster / God / AMiNuoSi",
+      "sprites": [
+        "shisan_poster_62",
+        "shisan_poster_63"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/god_aminuosi",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "resident_skeleton3",
+      "family": "shisan_resident / Skeleton3",
+      "sprites": [
+        "shisan_resident_20"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/resident_skeleton3",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -8844,8 +8941,9 @@
     },
     {
       "family": "east_office_printer",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/east-office-printer-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/east-office-printer-parent",
+      "approved_commit": "ab9214c04677ac6930258054f688d62d50655cc1"
     },
     {
       "family": "garage_oil_tank",
@@ -9166,14 +9264,44 @@
       "family": "wasteland_gravel_basin",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/wasteland-gravel-basin-parent"
+    },
+    {
+      "family": "wasteland_wire_mesh_corner",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-wire-mesh-corner-parent"
+    },
+    {
+      "family": "wasteland_discard_bench",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-discard-bench-parent"
+    },
+    {
+      "family": "wasteland_anti_theft_wall",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-anti-theft-wall-parent"
+    },
+    {
+      "family": "wasteland_display_armor",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-display-armor-parent"
+    },
+    {
+      "family": "wasteland_discard_obstacle5",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/wasteland-discard-obstacle5-parent"
+    },
+    {
+      "family": "god_xianbei",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/god-xianbei-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Give irregular wasteland boulders real depth and source stone finishes committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "4df0ea820dd0567684d702a27fd1e1f1fb457330",
-    "last_approved_asset_commit": "4df0ea820dd0567684d702a27fd1e1f1fb457330",
-    "visual_evidence": ".runtime/model-quality/raccoon-refined-solid-wasteland-boulders-pack-review-v1",
-    "native_log": ".runtime/model-quality/raccoon-refined-solid-wasteland-boulders-v1-build.log"
+    "status": "Rebuild opaque copier with real paper cavities and molded supports committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "ab9214c04677ac6930258054f688d62d50655cc1",
+    "last_approved_asset_commit": "ab9214c04677ac6930258054f688d62d50655cc1",
+    "visual_evidence": ".runtime/model-quality/raccoon-refined-opaque-office-copier-pack-review-v1",
+    "native_log": ".runtime/model-quality/raccoon-refined-opaque-office-copier-v1-build.log"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",
