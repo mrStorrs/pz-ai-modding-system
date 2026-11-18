@@ -10,12 +10,19 @@ pending = [
 ]
 assert data["thread_limit"] <= 10 and len(pending) <= data["build_slots"] <= 9
 assert len({a["agent"] for a in pending}) == len(pending)
+if data.get("builder_model"):
+    assert all(
+        a.get("model") == data["builder_model"]
+        and a.get("reasoning_effort") == data["builder_reasoning_effort"]
+        for a in pending
+    )
 assert data["finishing_owner"] == "parent" and data["fixes_returned_to_agents"] is False
 lines = [
     "# Model agent work tracker",
     "",
     "User-authorized workflow: at most nine builders/refiners plus the parent (ten active threads total).",
     "Builders iteratively refine to the reference before handoff. The parent owns final independent review, final fixes, integration and commit.",
+    f"Current builder model: `{data.get('builder_model', 'inherited')}`; reasoning: `{data.get('builder_reasoning_effort', 'inherited')}`. Configure explicitly rather than relying on defaults.",
     "Builder refinement follows [the current contract](.model-quality/BUILDER_CONTRACT.md). Final-review fixes stay with the parent.",
     "",
     "A draft is not a completed model. Only parent-approved commits enter [the completion ledger](MODEL_QUALITY_PROGRESS.md).",

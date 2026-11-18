@@ -2,6 +2,10 @@
 
 Updated by CJ's instruction on 2026-11-17: keep nine builders plus the parent. Builders now build AND refine each assigned family against the original reference before final handoff. This supersedes earlier initial-draft-only instructions in task files and conversation history.
 
+## Builder model
+
+Use `gpt-6-luna` with reasoning effort `high`, explicitly configured when starting a builder. Do not rely on inherited/default settings. Keep nine builders plus the parent (ten active threads); the parent retains independent review and all final fixes. A model change resumes preserved, checkpointed work without returning final-review fixes to builders.
+
 ## Ownership and rolling delivery
 
 - Each builder owns only its assigned scratch directory. You are not alone; preserve other edits. Read your TASK.md for exact sprites and responsibility.
