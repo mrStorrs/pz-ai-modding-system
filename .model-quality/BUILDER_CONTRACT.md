@@ -34,6 +34,8 @@ Actual OBJ UVs read back from an atlas are globally normalized; sample u*width,v
 
 Use an independent original-camera check for every individual section: `U=64+64*(X-Y)`, `V=224+32*(X+Y)-78.383666*Z`. When composing original 128x256 canvases, add only `64*(gx-gy),32*(gx+gy)` to the shared canvas origin; the source image already contains its 64-pixel local anchor. An extra 64 on both source and model can hide a half-tile placement error. Confirm individual local bounds separately from whole/fitted previews.
 
+Count and mark each source bay, shelf and support on the original before modeling, then check those same interior landmarks on the serialized export. A high outer-silhouette IoU can hide extra shelves behind projected source paint.
+
 Check corresponding floor, cap, rim and panel-corner positions as well as the overall silhouette. Matching outer bounds can hide a wrong front/side depth split or carcass height. Recover the observed source corners at a common physical floor/height, verify real support independently, and retain the original grid ownership.
 
 Edge valence two and positive total volume do not prove consistent outward winding. Require opposite directed pairs on every shared edge, including cavity ceilings, floors and side walls; verify actual serialized openings with rays to their real inner surfaces.

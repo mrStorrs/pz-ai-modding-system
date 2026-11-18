@@ -121,6 +121,8 @@ inspection rather than an assumed index-to-rotation rule.
   treating an opposite surface as hidden or painting it plain.
   Check proportions and anchors with fixed-scale source-projection overlays;
   independently fitted thumbnails can hide an incorrect pose or placement.
+  Count and mark individual source bays, shelves and supports, then verify those
+  interior landmarks on the actual export; source projection can hide an extra shelf.
   Also measure corresponding floor/cap/rim/panel corners: equal outer bounds
   can conceal a wrong front/side depth split or carcass height.
   Never call a coarse depth proxy a finished model because it loads

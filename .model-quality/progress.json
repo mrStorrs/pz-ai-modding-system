@@ -2585,7 +2585,7 @@
     },
     "cjsErikasTiles3DModels": {
       "source": "cjsErikasTiles3DModels",
-      "review_commit": "de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47",
+      "review_commit": "8034e699177a4d03f7a9cc5d6ed5b9150cf68bae",
       "installed_commit": "de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47",
       "runtime": "pending",
       "families": {
@@ -2641,8 +2641,9 @@
             "furniture_shelving_erika_01_14",
             "furniture_shelving_erika_01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/erikas-refined-three-bay-white-bookcase-pack-review-v1",
+          "review_commit": "8034e699177a4d03f7a9cc5d6ed5b9150cf68bae"
         },
         "51ff04dd5e6b": {
           "label": "trash_erika_01 / Trash",

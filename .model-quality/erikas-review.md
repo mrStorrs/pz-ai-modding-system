@@ -1,0 +1,33 @@
+# cjsErikasTiles3DModels source quality review
+
+2026-11-18. **1/6 families and 4/76 variants reviewed.**
+
+5 families and 72 variants are not yet completed. In-game checks remain pending.
+
+Current native budget: 3,968 triangles, maximum 256, 1 atlas pages, 5,570,560 RGBA
+bytes with four mip levels (5.31 MiB).
+These are static asset checks; in-game checks remain pending.
+All 310 offline regressions.
+
+
+# Parent approval: three-bay white bookcase with observed surfaces
+
+Independent source-grid inspection found THREE real bays: the child four-bay geometry was hidden by raw projected paint and a high outer alpha IoU. Parent removed the false shelf, recovered actual two interior shelf heights and opening depth from source front/back corners, retained one joined closed carcass/back and grounded base, and corrected small observed E/N horizontal origin offsets without changing physical height or lifting the floor. Kept external overall dimensions, source IDs/properties and all four observed content/facing variants. Rear plenum depth/hidden construction remain inferred.
+
+Replaced front-only alpha photo mapping and uniform hidden surfaces with opaque physical-plane paint. All four original facings supply observed side/back/wear. Actual source-camera visibility buffers restrict sampling to each owning plane, and only that plane's observed paint seeds fill its unobserved portion. This removes projected foreground shelves and triangle ghosts on backing/interior walls, preserves rear weathering from supplied rear views, and avoids empty alpha surfaces. Actual geometric normals and source-view diffuse exposure are retained, with brightest white paint bounded by physical albedo; no emission or exact photometric-equality claim. Textures are cropped physical-plane fields with a shared per-build geometry/visibility cache, not per-triangle images or per-frame work.
+
+Final source-density-v5 isolated native4bindings/752triangles(188/facing),1024x1024atlas. Increased physical paint sampling from64to80pixels/metre to retain original vertical source detail; final full-pack atlas allocation must remain modest. Geometry/normals exactly equal independently support/native-probed v4. Each serialized facing is one positive closed consistently wound connected shell, zero duplicate/degenerate/unpaired/multiple edges, finite ground root. Native Cooker all4 confirms height2.003000021,12 outward floor triangles and.431256018561 contact area. Actual normal rays9/facing traverse all THREE bays to inner backingY-.29;3 vertical rays/facing hit true shelf topsZ1.431/.772/.105. Nine independently marked sourceS interior corners within1.6px. Original four source images, original source grid, all actual front/rear/side and fixed-source pairs personally inspected. Fixed outlineIoUs .988473/.987545/.989312/.988410 with all bounds within1pixel. Source/cache/cold/warm/reverse/localUV checks pass. No remaining static findings. Runtime placement/pickup/camera and measured frame times pending.
+
+Added explicit original bay/shelf/support counting and interior landmark checks to the model skill and builder contract, because high silhouette overlap had concealed an extra shelf.
+
+
+Full native loading passes 76 bindings, zero unresolved, 3,968
+triangles, max 256, 1 pages and 5.31 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`erikas-refined-three-bay-white-bookcase-geometry-delta.json` verifies all 72 outside-target
+vertex/normal streams and source metadata against de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/erikas-refined-three-bay-white-bookcase-before-20261118-091529` contains 90 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47` unchanged.
+
+Approved refined-three-bay-white-bookcase integration: `8034e699177a4d03f7a9cc5d6ed5b9150cf68bae`.

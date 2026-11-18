@@ -508,12 +508,12 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_oil_tank | cjsErikasTiles3DModels | furniture_seating_indoor_erika_03 / Black Folding / Chair | 4 | Parent finishing / independent review | [erikas_black_folding_chair](.runtime/model-quality/agent-rolling/erikas_black_folding_chair/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsErikasTiles3DModels | furniture_seating_indoor_erika_03 / Grey Folding / Chair | 4 | Parent finishing / independent review | [erikas_grey_folding_chair](.runtime/model-quality/agent-rolling/erikas_grey_folding_chair/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsErikasTiles3DModels | furniture_shelving_erika_01 / Dark / Shelves | 4 | Parent finishing / independent review | [erikas_dark_shelves](.runtime/model-quality/agent-rolling/erikas_dark_shelves/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsErikasTiles3DModels | furniture_shelving_erika_01 / White / Shelves | 4 | Parent finishing / independent review | [erikas_white_shelves](.runtime/model-quality/agent-rolling/erikas_white_shelves/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsErikasTiles3DModels | furniture_shelving_erika_01 / White / Shelves | 4 | Approved / committed | [erikas_white_shelves](.runtime/model-quality/agent-rolling/erikas_white_shelves/REPORT.md) | 8034e699177a4d03f7a9cc5d6ed5b9150cf68bae |
 | /root/luna_resume_boiler_chair | cjsErikasTiles3DModels | furniture_shelving_erika_01 / Oak / Medium Shelves | 4 | Parent finishing / independent review | [erikas_oak_medium_shelves](.runtime/model-quality/agent-rolling/erikas_oak_medium_shelves/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsErikasTiles3DModels | trash_erika_01 / Trash | 56 | Parent finishing / independent review | [erikas_trash](.runtime/model-quality/agent-rolling/erikas_trash/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsPertsPartyTiles3DModels | pert_cyberdrive_systems_1 / Barrel | 4 | Parent finishing / independent review | [perts_barrels](.runtime/model-quality/agent-rolling/perts_barrels/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsPertsPartyTiles3DModels | pert_re-phoenix_5 / Barricade / Stacked Desk | 2 | Parent finishing / independent review | [perts_stacked_desks](.runtime/model-quality/agent-rolling/perts_stacked_desks/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | cjsPertsPartyTiles3DModels | pert_gross_stuff_01 / Body Bag / Garbage | 4 | Refining / reference matching | [perts_body_bags](.runtime/model-quality/agent-rolling/perts_body_bags/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsPertsPartyTiles3DModels | pert_gross_stuff_01 / Body Bag / Garbage | 4 | Parent finishing / independent review | [perts_body_bags](.runtime/model-quality/agent-rolling/perts_body_bags/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsPertsPartyTiles3DModels | pert_gross_stuff_01 / Containment Bag / Biohazard | 4 | Parent finishing / independent review | [perts_containment_bags](.runtime/model-quality/agent-rolling/perts_containment_bags/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsPertsPartyTiles3DModels | pert_gross_stuff_01 / Wrapped Corpse / Sheet | 4 | Parent finishing / independent review | [perts_wrapped_sheet](.runtime/model-quality/agent-rolling/perts_wrapped_sheet/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsPertsPartyTiles3DModels | pert_halloween_02 / Ghost / Lloyd | 1 | Parent finishing / independent review | [perts_ghost_lloyd](.runtime/model-quality/agent-rolling/perts_ghost_lloyd/REPORT.md) | Pending |
@@ -521,13 +521,17 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_office_desk | cjsPertsPartyTiles3DModels | pert_halloween_02 / Meat-man | 1 | Parent finishing / independent review | [perts_meat_man](.runtime/model-quality/agent-rolling/perts_meat_man/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_01 / Caution / sign | 1 | Parent finishing / independent review | [cathaya_caution_sign](.runtime/model-quality/agent-rolling/cathaya_caution_sign/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsCathayaValley3DModels | cathaya_furniture_01 / Groceries / box1 | 2 | Refining / reference matching | [cathaya_groceries_box1](.runtime/model-quality/agent-rolling/cathaya_groceries_box1/REPORT.md) | Pending |
-| /root/luna_resume_boiler_table | cjsCathayaValley3DModels | cathaya_furniture_01 / Goods / Shelves1 | 6 | Refining / reference matching | [cathaya_goods_shelves1](.runtime/model-quality/agent-rolling/cathaya_goods_shelves1/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_01 / Groceries / box2 | 2 | Refining / reference matching | [cathaya_groceries_box2](.runtime/model-quality/agent-rolling/cathaya_groceries_box2/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsCathayaValley3DModels | cathaya_furniture_01 / Goods / Shelves1 | 6 | Parent finishing / independent review | [cathaya_goods_shelves1](.runtime/model-quality/agent-rolling/cathaya_goods_shelves1/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_01 / Groceries / box2 | 2 | Parent finishing / independent review | [cathaya_groceries_box2](.runtime/model-quality/agent-rolling/cathaya_groceries_box2/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsCathayaValley3DModels | cathaya_furniture_01 / Gunstore / locker | 4 | Refining / reference matching | [cathaya_gunstore_locker](.runtime/model-quality/agent-rolling/cathaya_gunstore_locker/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_01 / Double / knifes | 2 | Refining / reference matching | [cathaya_double_knives](.runtime/model-quality/agent-rolling/cathaya_double_knives/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_01 / Double / knifes | 2 | Parent finishing / independent review | [cathaya_double_knives](.runtime/model-quality/agent-rolling/cathaya_double_knives/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsCathayaValley3DModels | cathaya_furniture_01 / Gun / Shelves1 | 4 | Refining / reference matching | [cathaya_gun_shelves1](.runtime/model-quality/agent-rolling/cathaya_gun_shelves1/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsCathayaValley3DModels | cathaya_furniture_01 / Gun / Shelves2 | 4 | Refining / reference matching | [cathaya_gun_shelves2](.runtime/model-quality/agent-rolling/cathaya_gun_shelves2/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsCathayaValley3DModels | cathaya_furniture_01 / Gun / Shelves3 | 4 | Refining / reference matching | [cathaya_gun_shelves3](.runtime/model-quality/agent-rolling/cathaya_gun_shelves3/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsCathayaValley3DModels | cathaya_furniture_01 / Gun / Shelves4 | 4 | Refining / reference matching | [cathaya_gun_shelves4](.runtime/model-quality/agent-rolling/cathaya_gun_shelves4/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsCathayaValley3DModels | cathaya_furniture_01 / Car obstruction / device1 | 4 | Refining / reference matching | [cathaya_car_obstruction](.runtime/model-quality/agent-rolling/cathaya_car_obstruction/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsCathayaValley3DModels | cathaya_furniture_01 / Hazardous / Bin | 4 | Refining / reference matching | [cathaya_hazardous_bin](.runtime/model-quality/agent-rolling/cathaya_hazardous_bin/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_01 / Kitchenwaste / Bin | 4 | Refining / reference matching | [cathaya_kitchenwaste_bin](.runtime/model-quality/agent-rolling/cathaya_kitchenwaste_bin/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -841,7 +845,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **resident_dimitrescu1** — Parent finishing / independent review; `.runtime/model-quality/resident-dimitrescu1-parent`.
 - **resident_tyrant1** — Parent finishing / independent review; `.runtime/model-quality/resident-tyrant1-parent`.
 - **erikas_dark_shelves** — Parent finishing / independent review; `.runtime/model-quality/erikas-dark-shelves-parent`.
-- **erikas_white_shelves** — Parent finishing / independent review; `.runtime/model-quality/erikas-white-shelves-parent`.
+- **erikas_white_shelves** — Approved / committed; `.runtime/model-quality/erikas-white-shelves-parent`.
 - **erikas_black_folding_chair** — Parent finishing / independent review; `.runtime/model-quality/erikas-black-folding-chair-parent`.
 - **bar_yor_forger** — Parent finishing / independent review; `.runtime/model-quality/bar-yor-forger-parent`.
 - **perts_stacked_desks** — Parent finishing / independent review; `.runtime/model-quality/perts-stacked-desks-parent`.
@@ -857,6 +861,10 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **resident_dimitrescu2** — Parent finishing / independent review; `.runtime/model-quality/resident-dimitrescu2-parent`.
 - **perts_skeleton_abe** — Parent finishing / independent review; `.runtime/model-quality/perts-skeleton-abe-parent`.
 - **perts_meat_man** — Parent finishing / independent review; `.runtime/model-quality/perts-meat-man-parent`.
+- **cathaya_double_knives** — Parent finishing / independent review; `.runtime/model-quality/cathaya-double-knives-parent`.
+- **perts_body_bags** — Parent finishing / independent review; `.runtime/model-quality/perts-body-bags-parent`.
+- **cathaya_goods_shelves1** — Parent finishing / independent review; `.runtime/model-quality/cathaya-goods-shelves1-parent`.
+- **cathaya_groceries_box2** — Parent finishing / independent review; `.runtime/model-quality/cathaya-groceries-box2-parent`.
 
 ## Gate before immediate reassignment
 
