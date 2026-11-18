@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **376/568 families and 1,117/1,621 variants reviewed.**
+2026-11-18. **377/568 families and 1,118/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-192 families and 504 variants are not yet completed. In-game checks remain pending.
+191 families and 503 variants are not yet completed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,729,754 triangles, maximum 4,992, 27 atlas pages, 274,350,080 RGBA
+budget: 1,731,270 triangles, maximum 4,992, 27 atlas pages, 274,350,080 RGBA
 bytes with four mip levels (261.64 MiB).
 These are static counts, not measured frame times. All 310 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -3831,3 +3831,24 @@ Rollback `.runtime/model-quality/raccoon-refined-continuous-draped-crate-before-
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-continuous-draped-crate integration: `cb39ba9f7403c6c0a070e85200eb371bf1998d3a`.
+
+
+# Parent approval: weathered pail with lowered wire bail
+
+Parent restored the visible lowered forward bail that the draft omitted, replacing the original installed raised loop with a curved finite wire and two supported annular mounting eyes. Rebuilt the rim, subtle pressed body flutes and beaded inner wall. Replaced alpha/clamped body projection and front-only flat shading with opaque source-owned material fields, genuine curved normals and the correct source-camera facing test. The actual projected wire/eyes are excluded from underlying case paint and filled from bounded opaque own-metal neighbors, so the handle is not painted twice. Hidden rear finish uses an opaque clean body crop; unseen inner wall/floor use their own observed gray/dark metal tones instead of exterior olive paint or a second lighting compensation. The deep empty floor and exact hidden depth are inferred; the visible rim/wall bands and lowered handle are observed. Source IDs/properties/art are preserved.
+
+Final clean-cavity-v4 native loads1binding/1736triangles. Exact serialized vertices/normals match independently support-probed observed-bail-v3. Actual4 positive closed consistently wound components(body,two genus1 eyes,wire),5 physical contacts,one finite grounded body; zero duplicate/degenerate/unpaired/multiple edges. Both eye center holes are clear in actual serialized ray tests. Five clear mouth rays first hit real floorZ.06 at fraction.90769231, depth.442 below the.502 rim, proving an open cavity. Native Cooker floor probe confirms0..0.538999975 height,30 downward floor triangles and.070232490315 contact area. Source/cache/cold/warm/reverse/localUV checks pass. Original source and every final actual FRS/fixed-source view personally inspected; source IoU.95471,exactYbounds andXwithin1pixel. Hidden finish/depth remain conservative inference. No remaining static findings; in-game placement/pickup/lighting and measured frame times remain untested.
+
+Added the proven shared-texture memory guidance to the model skill/builder contract: measure allocated atlas pages, retain physical normals and verify color after shared exposure baking.
+
+
+Full native loading passes 1,617 bindings, zero unresolved, 1,731,270
+triangles, max 4,992, 27 pages and 261.64 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`raccoon-refined-lowered-bail-pail-geometry-delta.json` verifies all 1,616 outside-target
+vertex/normal streams and source metadata against cb39ba9f7403c6c0a070e85200eb371bf1998d3a. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/raccoon-refined-lowered-bail-pail-before-20261118-055953` contains 1,686 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live23726e0.
+
+Approved refined-lowered-bail-pail integration: `ff8f4f2b61246cc347cabf23a3f27f48337eda51`.

@@ -93,6 +93,10 @@ geometry; thin wall art or decals can use appropriately placed planar surfaces.
 Avoid per-frame Lua, scene scans, runtime texture extraction, or object mutation.
 Do not cache offline meshes by `id(images)`: Python can reuse object IDs between
 builds. Cache textures in the supplied per-build dictionary, or rebuild cheap meshes.
+Measure allocated atlas pages, not only source-image pixels: per-face padding and
+power-of-two sizing can dominate memory. Prefer shared cropped material fields
+over per-triangle images for a continuous surface; retain real normals and
+verify actual-export color alignment after shared exposure baking.
 Preserve user-confirmed models when expanding coverage.
 
 For planar art on the confirmed 128×256, 2× sprite canvas, the local projection

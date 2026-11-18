@@ -26,6 +26,8 @@ A source-visible thin structure can have no pixels above alpha128 because of sub
 
 The parent independently verifies the result and personally applies remaining final touches. Static/native validity does not establish measured game performance or in-game behavior.
 
+Measure actual atlas allocation as well as triangle count. Prefer shared cropped texture fields for continuous surfaces over per-triangle images: padding and power-of-two pages can dominate memory. Keep real normals and verify exported color/alignment after exposure baking.
+
 For source-projected finishes, use pixel-center raster samples and the actual texture sampler's half-texel convention consistently. Check actual-export source alignment; edge-coordinate sampling can shift small fittings and upholstery even when silhouettes agree.
 
 Actual OBJ UVs read back from an atlas are globally normalized; sample u*width,v*height within the owning page rectangle directly, retaining page offsets when combining atlases. The local-material half-texel transform must not be applied twice. Use the corrected shared renderer and regenerate final QA after sampler changes.

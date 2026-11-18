@@ -9715,7 +9715,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "cb39ba9f7403c6c0a070e85200eb371bf1998d3a",
+      "review_commit": "ff8f4f2b61246cc347cabf23a3f27f48337eda51",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -15303,8 +15303,9 @@
           "sprites": [
             "shisan_resident_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-refined-lowered-bail-pail-pack-review-v1",
+          "review_commit": "ff8f4f2b61246cc347cabf23a3f27f48337eda51"
         },
         "0b2b4cfdcded": {
           "label": "shisan_resident / Claire Redfield1",

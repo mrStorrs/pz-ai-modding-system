@@ -429,23 +429,36 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_boiler_chair | shisan_rpd7 / back room / flowerpot2 | 1 | Parent finishing / independent review | [back_room_flowerpot2](.runtime/model-quality/agent-rolling/back_room_flowerpot2/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | shisan_rpd7 / back room / sculpture1 | 1 | Parent finishing / independent review | [back_room_sculpture1](.runtime/model-quality/agent-rolling/back_room_sculpture1/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | shisan_rpd7 / back room / sculpture2 | 1 | Parent finishing / independent review | [back_room_sculpture2](.runtime/model-quality/agent-rolling/back_room_sculpture2/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | shisan_resident / Bucket | 1 | Parent finishing / independent review | [resident_bucket](.runtime/model-quality/agent-rolling/resident_bucket/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | shisan_resident / Bucket | 1 | Approved / committed | [resident_bucket](.runtime/model-quality/agent-rolling/resident_bucket/REPORT.md) | ff8f4f2b61246cc347cabf23a3f27f48337eda51 |
 | /root/luna_resume_oil_tank | shisan_resident / Owl | 1 | Parent finishing / independent review | [resident_owl](.runtime/model-quality/agent-rolling/resident_owl/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | shisan_resident / Sign / Moreau's Clinic | 2 | Parent finishing / independent review | [resident_clinic_sign](.runtime/model-quality/agent-rolling/resident_clinic_sign/REPORT.md) | Pending |
 | /root/luna_resume_ladder | shisan_resident / Sign / Gatehouse | 2 | Parent finishing / independent review | [resident_gatehouse_sign](.runtime/model-quality/agent-rolling/resident_gatehouse_sign/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | shisan_resident / Sign / RaccoonCity | 4 | Parent finishing / independent review | [resident_raccoon_city_sign](.runtime/model-quality/agent-rolling/resident_raccoon_city_sign/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | shisan_resident / Resident Evil / Knife Shelf | 4 | Refining / reference matching | [resident_knife_shelf](.runtime/model-quality/agent-rolling/resident_knife_shelf/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | shisan_resident / Resident Evil / Knife Shelf | 4 | Parent finishing / independent review | [resident_knife_shelf](.runtime/model-quality/agent-rolling/resident_knife_shelf/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | shisan_resident / Resident Evil / Scarecrow | 4 | Parent finishing / independent review | [resident_scarecrow](.runtime/model-quality/agent-rolling/resident_scarecrow/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | shisan_resident / Resident Evil / Cage | 4 | Refining / reference matching | [resident_cage](.runtime/model-quality/agent-rolling/resident_cage/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | shisan_resident / Resident Evil / Cage | 4 | Parent finishing / independent review | [resident_cage](.runtime/model-quality/agent-rolling/resident_cage/REPORT.md) | Pending |
 | /root/luna_resume_ladder | shisan_rpd2 / Medical screen | 2 | Parent finishing / independent review | [medical_screen](.runtime/model-quality/agent-rolling/medical_screen/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | shisan_resident / Shroud1 | 1 | Refining / reference matching | [resident_shroud1](.runtime/model-quality/agent-rolling/resident_shroud1/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | shisan_resident / Shroud1 | 1 | Parent finishing / independent review | [resident_shroud1](.runtime/model-quality/agent-rolling/resident_shroud1/REPORT.md) | Pending |
 | /root/luna_resume_ladder | shisan_rpd2 / Weapon / Box | 2 | Parent finishing / independent review | [weapon_box](.runtime/model-quality/agent-rolling/weapon_box/REPORT.md) | Pending |
-| /root/luna_resume_boiler_table | shisan_rpd2 / Hall / Table1 | 2 | Refining / reference matching | [hall_table1](.runtime/model-quality/agent-rolling/hall_table1/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | shisan_rpd2 / Hall / Table1 | 2 | Parent finishing / independent review | [hall_table1](.runtime/model-quality/agent-rolling/hall_table1/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | shisan_resident / Resident Evil / Ship | 6 | Refining / reference matching | [resident_ship](.runtime/model-quality/agent-rolling/resident_ship/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | shisan_rpd / Raccoon City / RPD sign | 4 | Refining / reference matching | [rpd_city_sign](.runtime/model-quality/agent-rolling/rpd_city_sign/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | shisan_resident / Skeleton1 | 2 | Refining / reference matching | [resident_skeleton1](.runtime/model-quality/agent-rolling/resident_skeleton1/REPORT.md) | Pending |
-| /root/luna_resume_ladder | shisan_rpd2 / Military / GunLocker3 | 2 | Refining / reference matching | [military_gun_locker3](.runtime/model-quality/agent-rolling/military_gun_locker3/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | shisan_rpd / RPD Flag | 2 | Refining / reference matching | [rpd_flag](.runtime/model-quality/agent-rolling/rpd_flag/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | shisan_resident / Skeleton1 | 2 | Parent finishing / independent review | [resident_skeleton1](.runtime/model-quality/agent-rolling/resident_skeleton1/REPORT.md) | Pending |
+| /root/luna_resume_ladder | shisan_rpd2 / Military / GunLocker3 | 2 | Parent finishing / independent review | [military_gun_locker3](.runtime/model-quality/agent-rolling/military_gun_locker3/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | shisan_rpd / RPD Flag | 2 | Parent finishing / independent review | [rpd_flag](.runtime/model-quality/agent-rolling/rpd_flag/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | shisan_resident / Skeleton2 | 2 | Parent finishing / independent review | [resident_skeleton2](.runtime/model-quality/agent-rolling/resident_skeleton2/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | shisan_rpd2 / Badge / Box | 4 | Parent finishing / independent review | [badge_box](.runtime/model-quality/agent-rolling/badge_box/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | shisan_rpd / USA Flag | 2 | Refining / reference matching | [usa_flag](.runtime/model-quality/agent-rolling/usa_flag/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | shisan_rpd2 / Hall table2 | 1 | Parent finishing / independent review | [hall_table2](.runtime/model-quality/agent-rolling/hall_table2/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | shisan_rpd / RPD Flag2 | 1 | Refining / reference matching | [rpd_flag2](.runtime/model-quality/agent-rolling/rpd_flag2/REPORT.md) | Pending |
+| /root/luna_resume_ladder | shisan_rpd2 / RPD / police badge | 4 | Refining / reference matching | [rpd_police_badge](.runtime/model-quality/agent-rolling/rpd_police_badge/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | shisan_wasteland / Rock1 | 1 | Parent finishing / independent review | [wasteland_rock1](.runtime/model-quality/agent-rolling/wasteland_rock1/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | shisan_wasteland / Metal / Tool table2 | 4 | Parent finishing / independent review | [wasteland_metal_tool_table2](.runtime/model-quality/agent-rolling/wasteland_metal_tool_table2/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | shisan_rpd2 / RPD Flag3 | 1 | Refining / reference matching | [rpd_flag3](.runtime/model-quality/agent-rolling/rpd_flag3/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | shisan_rpd / USA Flag2 | 1 | Refining / reference matching | [usa_flag2](.runtime/model-quality/agent-rolling/usa_flag2/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | shisan_wasteland / Rock2 | 1 | Parent finishing / independent review | [wasteland_rock2](.runtime/model-quality/agent-rolling/wasteland_rock2/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | shisan_wasteland / Stone Column | 1 | Refining / reference matching | [wasteland_stone_column](.runtime/model-quality/agent-rolling/wasteland_stone_column/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | shisan_wasteland / Rock3 | 1 | Refining / reference matching | [wasteland_rock3](.runtime/model-quality/agent-rolling/wasteland_rock3/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -649,7 +662,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **back_room_bookshelf1** — Parent finishing / independent review; `.runtime/model-quality/back-room-bookshelf1-parent`.
 - **back_room_small_bookshelf** — Parent finishing / independent review; `.runtime/model-quality/back-room-small-bookshelf-parent`.
 - **back_room_flowerpot1** — Parent finishing / independent review; `.runtime/model-quality/back-room-flowerpot1-parent`.
-- **resident_bucket** — Parent finishing / independent review; `.runtime/model-quality/resident-bucket-parent`.
+- **resident_bucket** — Approved / committed; `.runtime/model-quality/resident-bucket-parent`.
 - **back_room_platform** — Parent finishing / independent review; `.runtime/model-quality/back-room-platform-parent`.
 - **back_room_display_cabinet** — Parent finishing / independent review; `.runtime/model-quality/back-room-display-cabinet-parent`.
 - **back_room_boss_table** — Parent finishing / independent review; `.runtime/model-quality/back-room-boss-table-parent`.
@@ -665,6 +678,19 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **resident_scarecrow** — Parent finishing / independent review; `.runtime/model-quality/resident-scarecrow-parent`.
 - **weapon_box** — Parent finishing / independent review; `.runtime/model-quality/weapon-box-parent`.
 - **resident_clinic_sign** — Parent finishing / independent review; `.runtime/model-quality/resident-clinic-sign-parent`.
+- **resident_skeleton1** — Parent finishing / independent review; `.runtime/model-quality/resident-skeleton1-parent`.
+- **resident_knife_shelf** — Parent finishing / independent review; `.runtime/model-quality/resident-knife-shelf-parent`.
+- **resident_cage** — Parent finishing / independent review; `.runtime/model-quality/resident-cage-parent`.
+- **hall_table1** — Parent finishing / independent review; `.runtime/model-quality/hall-table1-parent`.
+- **resident_shroud1** — Parent finishing / independent review; `.runtime/model-quality/resident-shroud1-parent`.
+- **military_gun_locker3** — Parent finishing / independent review; `.runtime/model-quality/military-gun-locker3-parent`.
+- **resident_skeleton2** — Parent finishing / independent review; `.runtime/model-quality/resident-skeleton2-parent`.
+- **badge_box** — Parent finishing / independent review; `.runtime/model-quality/badge-box-parent`.
+- **rpd_flag** — Parent finishing / independent review; `.runtime/model-quality/rpd-flag-parent`.
+- **hall_table2** — Parent finishing / independent review; `.runtime/model-quality/hall-table2-parent`.
+- **wasteland_rock1** — Parent finishing / independent review; `.runtime/model-quality/wasteland-rock1-parent`.
+- **wasteland_metal_tool_table2** — Parent finishing / independent review; `.runtime/model-quality/wasteland-metal-tool-table2-parent`.
+- **wasteland_rock2** — Parent finishing / independent review; `.runtime/model-quality/wasteland-rock2-parent`.
 
 ## Gate before immediate reassignment
 
