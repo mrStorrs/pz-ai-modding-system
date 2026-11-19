@@ -428,6 +428,7 @@ from community_bollard_chains import make as community_bollard_chains_model
 from community_photocopier import make as community_photocopier_model
 from community_telescopes import make as community_telescopes_model
 from community_computers import make as community_computers_model
+from community_garden_art import make as community_garden_art_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1259,6 +1260,7 @@ def build(owner, update=False, output=None):
             partial(community_photocopier_model, source_art=art),
             partial(community_telescopes_model, source_art=art),
             partial(community_computers_model, source_art=art),
+            partial(community_garden_art_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1694,8 +1696,8 @@ def build(owner, update=False, output=None):
             elif start < detail_end:
                 count = min(count, detail_end - start)
             if owner == "UnofficialMappersCommunityTilePack" and start < 96:
-                # Measured prefix split avoids doubling the first atlas allocation.
-                count = min(count, 19 if start == 0 else 96 - start)
+                # Measured prefix split reduces allocation without shrinking textures.
+                count = min(count, 30 if start == 0 else 96 - start)
             while True:
                 group = items[start : start + count]
                 materials = {key for n, m in group for ps, key, uv in m.faces}

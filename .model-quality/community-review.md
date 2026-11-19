@@ -1,11 +1,11 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **35/50 families and 130/468 variants reviewed.**
+2026-11-19. **36/50 families and 132/468 variants reviewed.**
 
-15 families and 338 variants are not yet completed. In-game checks remain pending.
+14 families and 336 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 323,104 triangles, maximum 4,962, 8 atlas pages, 37,601,280 RGBA
-bytes with four mip levels (35.86 MiB).
+Current native budget: 328,920 triangles, maximum 4,962, 8 atlas pages, 38,993,920 RGBA
+bytes with four mip levels (37.19 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -945,3 +945,30 @@ Rollback `.runtime/model-quality/community-computers-before-20261119-102329` con
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved computers integration: `1881e6e1e32e9cc876acc044786e0d047942eda5`.
+
+
+### Hanging garden trellises — closed ivy, connected vines and exact wall support
+
+Independently inspected both original Garden Art canvases DylansGardenStuff02_38/E and_39/S and complete metadata: independent high wall objects, no grid, Surface or tabletop offset. Frozen builder relied on an open alpha-textured picture behind separate leaf beads. Parent personally replaced it with finite opaque geometry: four perimeter rails plus five slats,285 source-positioned pointed leaf blades, continuous hanging vines and individual petioles connecting every blade. There is no raster backing, alpha-created furniture outline or unsupported foliage. All nine wooden members contact the actual X/Y=-.5 wall plane. Leaves have finite biconvex volume and varied depth/tilt; source-measured positions/orientations retain their source variegation, with inferred unobserved undersides. Source pixels, keys, packing, IDs and properties are untouched.
+
+Serialized checks prove378/343 closed positive-volume components, opposite directed edges, no duplicate/over-valent/degenerate faces, outward unit fan normals and actual bidirectional/coplanar physical contacts. Every component reaches one of nine finite wall roots. Active PackLoads/Recipe/Cook proves18 actual native wall-contact triangles each and contact areas .138864/.141117, native wall planes at+.5, all geometry above the floor, heights1.10350–2.25388 /1.22905–2.25387. These hang on walls; no floor support or invented Surface compensation is claimed. Native placement uses a real single14-float instance, not unused buffer capacity.
+
+Parent personally inspected actual fixed-scale source pairs, textured front/rear/side views and opaque-neutral geometry; the neutral and textured silhouettes are identical. Initial physical leaves were too sparse, so blade width and rail thickness were refined. Selected fixed alpha128 IoU .63078/.62680 and lit matched RGB error8.2249/9.9858, zero measured albedo-channel saturation. Fine raster leaf edges, exact hidden leaf attachments and underside details remain approximate; moderate silhouette scores are recorded honestly. No claimed recovery of exact unseen joinery. Plain rails/stems use source-fitted uniform coatings; observed leaves retain their own source fields and native lighting.
+
+Tested lighter geometry reduces the two-model total8,652 to5,840 triangles (3,060/2,780),32.5% less, while slightly improving measured source overlap. Four-point closed blades and three-sided subpixel stem sections retain the reference appearance at actual scale. This is more geometry than the frozen3,472-triangle builder because it replaces the picture backing with real supported foliage; the whole pack remains below the existing4,962-triangle per-model maximum. No per-frame code or allocations are introduced; asset counts do not establish measured frame time.
+
+Exact size/mode/pixel hashing shares identical material images: used slots300->248 and278->229. Separate proof compares every face point, normal, local UV, description and every material pixel to the undeduplicated selected export. Cold/warm/reverse builds, every material byte, fully opaque pixels and local UV checks pass. Six changed-property/packing/pixel inputs plus an unexpected original-property input are rejected; only the three known offline planning attributes are ignored and tested to leave output exact. Source art remains immutable. Model skill now records exact material deduplication before paying repeated atlas gutters.
+
+A full measured prefix-split search1..95 selects30/66 for the first96 groups. Final eight-page allocation is38,993,920 four-mip RGBA bytes, a bounded1,392,640-byte (1.328125MiB) increase from the previous37,601,280, rather than the first build43,171,840. Failed one/two-group swaps and a three-prefix split were rejected; no texture pixels, resolution or geometry are reduced by packing. All17,520 actual target per-triangle RGBA samples and all points/normals equal selected refined-dedupe exports exactly, zero exclusions. All466 outside meshes/normals and323,080 actual RGBA samples remain exact, zero exclusions. Production bytes match the formatted inspected candidate; full468 native bindings, source/Lua packaging checks,316 regressions and Ruff pass. No live installation or save/load-list changes; the separate computer placement companion remains unlinked until the entire Community pack is complete. Nine Luna/high builders continue rolling while final review and fixes stay with the parent.
+
+
+Full native loading passes 468 bindings, zero unresolved, 328,920
+triangles, max 4,962, 8 pages and 37.19 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-garden-art-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against 1881e6e1e32e9cc876acc044786e0d047942eda5. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-garden-art-before-20261119-115459` contains 497 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved garden-art integration: `95a145bb310c51ee2468f87c047ede65cea5c46c`.

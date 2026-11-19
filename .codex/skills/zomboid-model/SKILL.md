@@ -105,6 +105,7 @@ geometry; thin wall art or decals can use appropriately placed planar surfaces.
 Avoid per-frame Lua, scene scans, runtime texture extraction, or object mutation.
 Do not cache offline meshes by `id(images)`: Python can reuse object IDs between
 builds. Cache textures in the supplied per-build dictionary, or rebuild cheap meshes.
+Deduplicate identical material images by exact size, mode and pixel bytes before paying atlas gutters for repeated coatings; prove local UVs and every material pixel remain unchanged.
 Measure allocated atlas pages, not only source-image pixels: per-face padding and
 power-of-two sizing can dominate memory. Prefer shared cropped material fields
 over per-triangle images for a continuous surface; retain real normals and

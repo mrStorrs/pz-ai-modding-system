@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "1881e6e1e32e9cc876acc044786e0d047942eda5",
+      "review_commit": "95a145bb310c51ee2468f87c047ede65cea5c46c",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1115,8 +1115,9 @@
             "DylansGardenStuff02_38",
             "DylansGardenStuff02_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-garden-art-pack-review-v1",
+          "review_commit": "95a145bb310c51ee2468f87c047ede65cea5c46c"
         },
         "d19721e897b3": {
           "label": "DylansGardenStuff02 / Garden Fencing",
