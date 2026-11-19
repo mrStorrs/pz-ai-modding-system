@@ -45,3 +45,5 @@ Edge valence two and positive total volume do not prove consistent outward windi
 Projected texture cache keys must distinguish source variants when base material names are shared; include the source/facing namespace and verify material pixel bytes in cold, warm and reverse build order.
 
 For solid furniture, always compare neutral opaque geometry in the fixed source camera and front/rear/side views. Source alpha must not conceal excess geometry or substitute for real openings.
+
+Audit every intended solid component separately, including finite leaf/flower volumes. Positive aggregate volume does not excuse open leaf sheets whose reverse faces disappear; use lean closed tetrahedra/prisms and reduce redundant leaf count to keep the triangle budget.

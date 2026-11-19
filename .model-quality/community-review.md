@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **21/50 families and 74/468 variants reviewed.**
+2026-11-19. **22/50 families and 78/468 variants reviewed.**
 
-29 families and 394 variants are not yet completed. In-game checks remain pending.
+28 families and 390 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 235,102 triangles, maximum 2,132, 7 atlas pages, 33,423,360 RGBA
+Current native budget: 237,494 triangles, maximum 2,132, 7 atlas pages, 33,423,360 RGBA
 bytes with four mip levels (31.88 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -566,3 +566,33 @@ Rollback `.runtime/model-quality/community-red-lawnmower-before-20261119-000226`
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved red-lawnmower integration: `edcb9d5a9b8dbd317f199ba3e1adad17e257a40e`.
+
+
+## Used cardboard stacks: physical worn walls, supported flaps and real carton openings
+
+Parent inspected all four unchanged originals, S/E/N/E properties, trim/packing and source-facing/floor anchors. The art shows a smaller worn upper carton resting on a lower carton, two folded flaps, pale wrapping bands and a narrow dark opening. No distinct contents are visible; the cavity remains empty rather than inventing cargo. Hidden wall finish, crease depth and back-side construction remain bounded inferences. No Surface/TableTop flags apply; actual floor0 is required.
+
+Parent retained the builder's source-measured per-variant footprints/heights/poses, then personally replaced the plain upper walls with finite shallow compressed panels and displaced corner/crease rings. Inner wall rings follow the same creases at inward thickness so dents cannot invert a straight inner lining. The two visibly more worn lower cartons also have finite crease rings; the less worn lower cartons retain straight walls. Every wall segment is explicit outward triangulated geometry, including closed cavity lining/floor/rim; source paint supplements physical folds rather than providing their only depth. Exact individual crumple depths cannot be uniquely recovered from one source angle and are not claimed as exact reconstruction.
+
+Parent extended both flap edges to physically meet their wall rims, retaining the actual central slit. The lower carton rests on its narrow paper band at floor0 instead of sharing a coplanar underside with that band's outer floor. Actual serialized topology gives six positive closed genus-zero components per variant, no duplicate/open/overused edges and valid outward finite normals. Bidirectional triangle contacts, containment and exact opposing-cap contact connect every wall, flap and band to the real floor-root band. Twelve independently cast complete-assembly rays pass the lid slit and reach cavity floors .349650/.354186/.337932/.347382. No alpha-cut opening, invisible supporting slab or placement-property change.
+
+Source hash/packed values and original properties are guarded. Internal _GridCells/_GridBounds augmentation initially exposed an overstrict metadata check during full integration; the final guard excludes only known internal build keys and still matches the complete original properties. Finish keys now include the actual source variant, fixing the draft's shared-neutral cache collision. Actual depth-owned original pixels are compensated using interpolated native vertex lighting, retaining original normals. Hidden cardboard/tape use conservative own-source samples; all supplied material alpha255. Atlas padding is deliberately excluded from material-opacity assertions. All actual used UV rectangles in the final packed models are opaque, and7464 per-triangle RGBA samples exactly match the isolated reviewed fields after repacking. Cold/warm/reversed builds retain every face/normal/description/material dimension/mode/pixel byte and original source keys/metadata/RGBA; local UVs pass.
+
+Parent personally inspected all four final fixed-source comparisons and actual opaque/textured front/rear/side sheet. Their actual alpha arrays match exactly. Same-camera alpha128 IoU draft .920633/.914515/.900395/.922693 becomes .926774/.918291/.901520/.920502; the last small silhouette decrease is retained for physically supported paper thickness and real lower creases. Lit RGB MAE19.2934/20.2850/19.0506/19.5374 improves to .96510/1.02280/1.02230/1.01457. Clipped albedo channel fraction is0/.000054/0/.000175. Final548/548/696/696 triangles,2488 total; extra triangles supply actual worn walls and closed lining rather than invisible detail. Installed PackLoads/Recipe/Cook proves floor0 and two real downward contact triangles per variant, contact area .044032622462/.044032622462/.040534778452/.038283295112 and heights .910250008/.921370029/.890940011/.904190004.
+
+All316 offline regressions, Ruff F821/F823 and full native468-model/binding validation pass, zero unresolved. Full237494 triangles/max2132; seven pages and33423360 four-mip RGBA bytes, exactly the prior allocation. The first placement doubled page0 despite the small fields. Measured separate/compact grouping also grew allocations; putting only the four new fields at the last regular batch keeps original page dimensions without downsampling or a new page. All464 outside-target vertex/normal streams and complete source metadata/properties remain exact against edcb9d5. Active42.22/common layout, dependencies and clean primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f unchanged. Partial Community remains private; no source/live/map/load-list/save changes.
+
+During rolling coordination an active plant builder reported hundreds of open leaf sheets despite positive aggregate volume. The parent caught this before handoff and directed completion of that current initial build; no frozen-family fixes were returned. The model skill and builder contract now require per-component intended-solid audits, including finite leaves, so aggregate pot volume cannot conceal open foliage. Other active plant builders confirmed their independent closed-shell checks.
+
+Evidence: .runtime/model-quality/community-used-cardboard-crates-parent/ builder-audit/, refined-v4/, support-packed-final.json, openings-packed-final.json, native-floor-packed-final.json, parent-source-cache-final.json, production-refined-equivalence.json, parent-final-equivalence.json, measured-partitions.log, measured-rebalanced-packing.json, parent-fixed-builder-final.json, parent-fixed-final.json, fixed-final/ and neutral-final-frs.png; full v3 build/test/integration logs under .runtime/model-quality/. Static asset checks do not prove in-game appearance, pickup, selection or frame times; these remain unverified.
+
+Full native loading passes 468 bindings, zero unresolved, 237,494
+triangles, max 2,132, 7 pages and 31.88 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-used-cardboard-crates-geometry-delta.json` verifies all 464 outside-target
+vertex/normal streams and source metadata against edcb9d5a9b8dbd317f199ba3e1adad17e257a40e. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-used-cardboard-crates-before-20261119-010144` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved used-cardboard-crates integration: `b4b18e4b058940a76d8772190135d028d94b2545`.

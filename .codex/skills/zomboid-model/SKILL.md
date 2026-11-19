@@ -157,6 +157,8 @@ inspection rather than an assumed index-to-rotation rule.
   nonplanar object, so test each connected surface for two-sided rendering.
   Edge valence two and positive total volume do not prove consistent winding:
   require opposite directed edge pairs and check recess walls toward the void.
+  Audit each intended solid component separately, including finite leaf/flower
+  volumes; positive aggregate volume must not conceal hundreds of open sheets.
   Check that closed-shell edge faces point outward. Consistent triangle winding
   alone can pass while an entire backrest edge faces inward and disappears.
   Triangulate concave outlines explicitly; the loader's polygon fan can reverse

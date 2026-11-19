@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "edcb9d5a9b8dbd317f199ba3e1adad17e257a40e",
+      "review_commit": "b4b18e4b058940a76d8772190135d028d94b2545",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1040,8 +1040,9 @@
             "DylansGardenStuff01_8",
             "DylansGardenStuff01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-used-cardboard-crates-pack-review-v1",
+          "review_commit": "b4b18e4b058940a76d8772190135d028d94b2545"
         },
         "2585b46cf26c": {
           "label": "DylansGardenStuff01 / Wheelbarrow",

@@ -412,6 +412,9 @@ from community_garden_gnomes import make as community_garden_gnomes_model
 from community_musical_instruments import make as community_musical_instruments_model
 from community_garden_step_ladder import make as community_garden_step_ladder_model
 from community_red_lawnmower import make as community_red_lawnmower_model
+from community_used_cardboard_crates import (
+    make as community_used_cardboard_crates_model,
+)
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1229,6 +1232,7 @@ def build(owner, update=False, output=None):
             partial(community_musical_instruments_model, source_art=art),
             partial(community_garden_step_ladder_model, source_art=art),
             partial(community_red_lawnmower_model, source_art=art),
+            partial(community_used_cardboard_crates_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1618,11 +1622,21 @@ def build(owner, update=False, output=None):
             else set()
         )
         if separate_details or compact_details:
+            # Carton fields fit the last regular batch without doubling its first page.
             items.sort(
                 key=lambda item: (
-                    2
-                    if item[0] in compact_details
-                    else 1 if item[0] in separate_details else 0
+                    (
+                        2
+                        if item[0] in compact_details
+                        else 1 if item[0] in separate_details else 0
+                    ),
+                    item[0]
+                    in {
+                        "DylansGardenStuff01_8",
+                        "DylansGardenStuff01_9",
+                        "DylansGardenStuff01_10",
+                        "DylansGardenStuff01_11",
+                    },
                 )
             )
         atlas_bytes = 0

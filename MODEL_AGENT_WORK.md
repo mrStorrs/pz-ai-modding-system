@@ -616,7 +616,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | DylansClutter01 / Musical Instrument | 2 | Approved / committed | [community_musical_instruments](.runtime/model-quality/agent-rolling/community_musical_instruments/REPORT.md) | f0bb0862665106037dabf4407060157724460dd1 |
 | /root/luna_resume_ladder | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Garden Gnome | 2 | Approved / committed | [community_garden_gnomes](.runtime/model-quality/agent-rolling/community_garden_gnomes/REPORT.md) | b3c3a44725ed4c313194505bcccb022c826ce08c |
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Wheelbarrow | 4 | Parent finishing / independent review | [community_wheelbarrows](.runtime/model-quality/agent-rolling/community_wheelbarrows/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Used Cardboard Crates | 4 | Parent finishing / independent review | [community_used_cardboard_crates](.runtime/model-quality/agent-rolling/community_used_cardboard_crates/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Used Cardboard Crates | 4 | Approved / committed | [community_used_cardboard_crates](.runtime/model-quality/agent-rolling/community_used_cardboard_crates/REPORT.md) | b4b18e4b058940a76d8772190135d028d94b2545 |
 | /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Flowers Container | 2 | Parent finishing / independent review | [community_flower_containers](.runtime/model-quality/agent-rolling/community_flower_containers/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Flower Barrel | 5 | Parent finishing / independent review | [community_flower_barrels](.runtime/model-quality/agent-rolling/community_flower_barrels/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Green shelves | 2 | Parent finishing / independent review | [community_green_shelves](.runtime/model-quality/agent-rolling/community_green_shelves/REPORT.md) | Pending |
@@ -782,17 +782,21 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_sundries1 | cjsEstate393DModels | robin_garden01 / FS-04 / Ro-Pergola | 2 | Parent finishing / independent review | [estate_garden_pergola_fs04](.runtime/model-quality/agent-rolling/estate_garden_pergola_fs04/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsEstate393DModels | robin_garden01 / FS-05 / Ro-Pergola | 2 | Parent finishing / independent review | [estate_garden_pergola_fs05](.runtime/model-quality/agent-rolling/estate_garden_pergola_fs05/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsEstate393DModels | robin_garden01 / FS-06 / Ro-Pergola | 2 | Parent finishing / independent review | [estate_garden_pergola_fs06](.runtime/model-quality/agent-rolling/estate_garden_pergola_fs06/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsEstate393DModels | robin_garden01 / FS-07 / Ro-Pergola | 2 | Refining / reference matching | [estate_garden_pergola_fs07](.runtime/model-quality/agent-rolling/estate_garden_pergola_fs07/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsEstate393DModels | robin_garden01 / FS-07 / Ro-Pergola | 2 | Parent finishing / independent review | [estate_garden_pergola_fs07](.runtime/model-quality/agent-rolling/estate_garden_pergola_fs07/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsEstate393DModels | robin_garden01 / FS-08 / Ro-Pergola | 2 | Parent finishing / independent review | [estate_garden_pergola_fs08](.runtime/model-quality/agent-rolling/estate_garden_pergola_fs08/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | cjsEstate393DModels | robin_garden02 / FS-09 / Ro-Pergola | 2 | Refining / reference matching | [estate_garden_pergola_fs09](.runtime/model-quality/agent-rolling/estate_garden_pergola_fs09/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsEstate393DModels | robin_garden02 / FS-09 / Ro-Pergola | 2 | Parent finishing / independent review | [estate_garden_pergola_fs09](.runtime/model-quality/agent-rolling/estate_garden_pergola_fs09/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsEstate393DModels | robin_garden02 / FS-10 / Ro-Pergola | 2 | Parent finishing / independent review | [estate_garden_pergola_fs10](.runtime/model-quality/agent-rolling/estate_garden_pergola_fs10/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsEstate393DModels | robin_garden01 / FV-03 / Ro-Floriculture | 2 | Refining / reference matching | [estate_garden_floriculture_fv03](.runtime/model-quality/agent-rolling/estate_garden_floriculture_fv03/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsEstate393DModels | robin_garden01 / FV-03 / Ro-Floriculture | 2 | Parent finishing / independent review | [estate_garden_floriculture_fv03](.runtime/model-quality/agent-rolling/estate_garden_floriculture_fv03/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsEstate393DModels | robin_garden02 / FV-05 / Ro-Floriculture | 2 | Refining / reference matching | [estate_garden_floriculture_fv05](.runtime/model-quality/agent-rolling/estate_garden_floriculture_fv05/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsEstate393DModels | robin_garden02 / FV-06 / Ro-Floriculture | 2 | Refining / reference matching | [estate_garden_floriculture_fv06](.runtime/model-quality/agent-rolling/estate_garden_floriculture_fv06/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | cjsEstate393DModels | robin_garden02 / FV-07 / Ro-Floriculture | 2 | Refining / reference matching | [estate_garden_floriculture_fv07](.runtime/model-quality/agent-rolling/estate_garden_floriculture_fv07/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsEstate393DModels | robin_garden02 / FV-07 / Ro-Floriculture | 2 | Parent finishing / independent review | [estate_garden_floriculture_fv07](.runtime/model-quality/agent-rolling/estate_garden_floriculture_fv07/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsEstate393DModels | robin_garden02 / Ro-TableFlower | 1 | Refining / reference matching | [estate_table_flower](.runtime/model-quality/agent-rolling/estate_table_flower/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsEstate393DModels | robin_furniture01 / Ro-Miku Pub-BT / Table | 4 | Refining / reference matching | [estate_pub_bar_table](.runtime/model-quality/agent-rolling/estate_pub_bar_table/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsEstate393DModels | robin_furniture04 / Ro-Miku SPA-LT / Bench | 4 | Refining / reference matching | [estate_spa_bench](.runtime/model-quality/agent-rolling/estate_spa_bench/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsEstate393DModels | robin_furniture_light01 / Miku CSL / Cabinet | 2 | Refining / reference matching | [estate_light_csl_cabinet](.runtime/model-quality/agent-rolling/estate_light_csl_cabinet/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsEstate393DModels | robin_furniture_light01 / Miku MSL / Cabinet | 2 | Refining / reference matching | [estate_light_msl_cabinet](.runtime/model-quality/agent-rolling/estate_light_msl_cabinet/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsEstate393DModels | robin_furniture_light01 / Miku VAX-1 / Cabinet | 2 | Refining / reference matching | [estate_light_vax_cabinet](.runtime/model-quality/agent-rolling/estate_light_vax_cabinet/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsEstate393DModels | robin_furniture02 / Ro-Miku MB-WS / Shelves | 2 | Refining / reference matching | [estate_bath_wall_shelves](.runtime/model-quality/agent-rolling/estate_bath_wall_shelves/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -1220,7 +1224,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_wooden_containers** — Parent finishing / independent review; `.runtime/model-quality/community-wooden-containers-parent`.
 - **community_garden_gnomes** — Approved / committed; `.runtime/model-quality/community-garden-gnomes-parent`.
 - **community_musical_instruments** — Approved / committed; `.runtime/model-quality/community-musical-instruments-parent`.
-- **community_used_cardboard_crates** — Parent finishing / independent review; `.runtime/model-quality/community-used-cardboard-crates-parent`.
+- **community_used_cardboard_crates** — Approved / committed; `.runtime/model-quality/community-used-cardboard-crates-parent`.
 - **community_garden_fencing** — Parent finishing / independent review; `.runtime/model-quality/community-garden-fencing-parent`.
 - **community_garden_art** — Parent finishing / independent review; `.runtime/model-quality/community-garden-art-parent`.
 - **community_green_shelves** — Parent finishing / independent review; `.runtime/model-quality/community-green-shelves-parent`.
@@ -1387,6 +1391,10 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **estate_garden_pergola_fs08** — Parent finishing / independent review; `.runtime/model-quality/estate-garden-pergola-fs08-parent`.
 - **estate_garden_pergola_fs06** — Parent finishing / independent review; `.runtime/model-quality/estate-garden-pergola-fs06-parent`.
 - **estate_garden_pergolas2** — Parent finishing / independent review; `.runtime/model-quality/estate-garden-pergolas2-parent`.
+- **estate_garden_pergola_fs09** — Parent finishing / independent review; `.runtime/model-quality/estate-garden-pergola-fs09-parent`.
+- **estate_garden_floriculture_fv03** — Parent finishing / independent review; `.runtime/model-quality/estate-garden-floriculture-fv03-parent`.
+- **estate_garden_floriculture_fv07** — Parent finishing / independent review; `.runtime/model-quality/estate-garden-floriculture-fv07-parent`.
+- **estate_garden_pergola_fs07** — Parent finishing / independent review; `.runtime/model-quality/estate-garden-pergola-fs07-parent`.
 
 ## Gate before immediate reassignment
 

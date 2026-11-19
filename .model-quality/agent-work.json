@@ -10311,10 +10311,12 @@
         "DylansGardenStuff01_9"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_used_cardboard_crates",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent physical creased outer/inner carton walls and worn lower variants; flap edges meet rims; stack rests on actual packing-band floor. All6 positive closed components supported;12 complete-assembly slit rays reach cavity floors; nativefloor0. Exact source/cache/localUV, used-material alpha and7464 actual repacked pixel samples pass. Final548/548/696/696tri, IoU .9015\u2013.9268, RGB .965\u20131.023;316tests/full468native, unchanged7pages33423360RGBAbytes after measured regular-tail grouping. All final fixes parent."
+      ],
+      "approved_commit": "b4b18e4b058940a76d8772190135d028d94b2545",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -13787,7 +13789,7 @@
         "robin_garden01_21"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs07",
       "parent_findings": [],
       "approved_commit": null,
@@ -13823,7 +13825,7 @@
         "robin_garden02_49"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs09",
       "parent_findings": [],
       "approved_commit": null,
@@ -13859,7 +13861,7 @@
         "robin_garden01_53"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_floriculture_fv03",
       "parent_findings": [],
       "approved_commit": null,
@@ -13913,7 +13915,7 @@
         "robin_garden02_42"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_floriculture_fv07",
       "parent_findings": [],
       "approved_commit": null,
@@ -13972,6 +13974,78 @@
       "agent": "/root/luna_resume_friend_table2",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_spa_bench",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_light_csl_cabinet",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_furniture_light01 / Miku CSL / Cabinet",
+      "sprites": [
+        "robin_furniture_light01_36",
+        "robin_furniture_light01_37"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_light_csl_cabinet",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_light_msl_cabinet",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_furniture_light01 / Miku MSL / Cabinet",
+      "sprites": [
+        "robin_furniture_light01_34",
+        "robin_furniture_light01_35"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_light_msl_cabinet",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_light_vax_cabinet",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_furniture_light01 / Miku VAX-1 / Cabinet",
+      "sprites": [
+        "robin_furniture_light01_32",
+        "robin_furniture_light01_33"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_light_vax_cabinet",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_bath_wall_shelves",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_furniture02 / Ro-Miku MB-WS / Shelves",
+      "sprites": [
+        "robin_furniture02_14",
+        "robin_furniture02_15"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_bath_wall_shelves",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -16125,8 +16199,9 @@
     },
     {
       "family": "community_used_cardboard_crates",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-used-cardboard-crates-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-used-cardboard-crates-parent",
+      "approved_commit": "b4b18e4b058940a76d8772190135d028d94b2545"
     },
     {
       "family": "community_garden_fencing",
@@ -16971,14 +17046,34 @@
       "family": "estate_garden_pergolas2",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/estate-garden-pergolas2-parent"
+    },
+    {
+      "family": "estate_garden_pergola_fs09",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs09-parent"
+    },
+    {
+      "family": "estate_garden_floriculture_fv03",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-floriculture-fv03-parent"
+    },
+    {
+      "family": "estate_garden_floriculture_fv07",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-floriculture-fv07-parent"
+    },
+    {
+      "family": "estate_garden_pergola_fs07",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs07-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community red mowers with solid supported wheels and measured rigid facings committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "edcb9d5a9b8dbd317f199ba3e1adad17e257a40e",
-    "last_approved_asset_commit": "edcb9d5a9b8dbd317f199ba3e1adad17e257a40e",
-    "visual_evidence": ".runtime/model-quality/community-red-lawnmower-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-red-lawnmower-v1-build.log",
+    "status": "Refine Community used cartons with physical creases and supported folded lids committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "b4b18e4b058940a76d8772190135d028d94b2545",
+    "last_approved_asset_commit": "b4b18e4b058940a76d8772190135d028d94b2545",
+    "visual_evidence": ".runtime/model-quality/community-used-cardboard-crates-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-used-cardboard-crates-v3-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
