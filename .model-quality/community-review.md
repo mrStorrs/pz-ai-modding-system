@@ -1,11 +1,11 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **30/50 families and 101/468 variants reviewed.**
+2026-11-19. **31/50 families and 106/468 variants reviewed.**
 
-20 families and 367 variants are not yet completed. In-game checks remain pending.
+19 families and 362 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 282,684 triangles, maximum 4,962, 7 atlas pages, 36,208,640 RGBA
-bytes with four mip levels (34.53 MiB).
+Current native budget: 296,176 triangles, maximum 4,962, 8 atlas pages, 37,601,280 RGBA
+bytes with four mip levels (35.86 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -812,3 +812,29 @@ Rollback `.runtime/model-quality/community-flower-containers-before-20261119-055
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved flower-containers integration: `f7f4120f2388f9a775d5d6bac492fa9e84dda670`.
+
+
+### Flower barrels — measured shared bodies, hollow handles and individual supported planting
+
+Reviewed all five original `DylansGardenStuff01_38..42` canvases, the frozen candidate and actual primary-before/front/rear/side exports. The old installed assets were solid cylinders carrying whole-object pictures. The draft still used foliage edges to estimate barrel height, gave the dense bush a false sideways anchor from transparent crop margins, treated the dirt-filled variant as empty, floated thin soil disks inside oversized openings and calculated strap radii in inconsistent height units. Parent rebuilt the shared body from visible empty-barrel landmarks and independently checked the lower wood pixels of each planted variant. The measured canvas translations are38(0,0),39(+1,0),40(-6,+1),41(-2,+1),42(-3,-1); their wood colors remain distinct. These crops are similar, not byte-identical.
+
+The new0.232-radius,0.39-high stave body has a flared0.45-high open rim, real inner walls and a0.035-high interior floor. Two finite iron straps follow the actual radius separately at both ends, penetrating the body enough to be supported. Empty and soil-only barrels have two tall elliptical wooden handles with genuine holes. The42 variant contains actual soil atZ0.42; all planted soil volumes overlap their floors/walls, rather than floating inside an open cavity. Visible finishes come from each original depth-owned source region; inferred rear wood uses a clean band-free original stave strip. No original source keys, values, properties or pixels are modified.
+
+Root replaced the broadleaf draft's long generic lobes and painted core with13 measured individual ivy-like outlines on independently tilted finite leaf planes, ear-clipped faces and attached stems, plus24 inferred radial interior/rear leaves. This preserves actual lobe shapes while giving the plant volume. Their unobserved depth and reverse arrangement are inferred. The pink crown now has80 finite five-lobed flower heads with sampled centers around the entire supported green core, rather than front-only shards over a bare magenta rear egg. The dense bush has120 attached leaves distributed around its whole core. All flowers/leaves are opaque geometry; source alpha does not hide excess shape or make holes.
+
+Personally inspected `refined-v7/comparisons/00.png`, `fixed-v7` and `neutral-v7-frs.png`, including actual rear and side views. Fixed-source IoU for38..42 improves frozen0.861/0.789/0.850/0.582/0.870 to0.905/0.823/0.917/0.896/0.905. Lit RGB MAE falls24.04/22.35/34.65/24.83/21.44 to2.65/5.37/13.52/4.09/2.42. The flower variant has1.76% sampled albedo-channel clipping; others zero. Remaining differences concern soft silhouettes, individual occluded leaves/petals, stylized source highlights and unseen plant/joinery depth. No claim of exact botanical reconstruction.
+
+All actual serialized solids are closed, consistently outward, positive-volume, duplicate-free and supported:5/78/173/125/6 components respectively, one floor root per barrel and no unsupported parts. Support checks test opposing edges both directions, containment and coplanar contact. Every polygon fan triangle and normal is outward. Rays verify four solid rim points per empty/soil-only model, the different real interior floors and both unobstructed handle holes bounded by solid wood. Installed native PackLoads/Recipe/Cook proves floor0,14 finite floor triangles and positive contact area0.116269 per barrel. Triangle counts732/3036/4432/4656/856 remain below5000.
+
+Original-source guards, local UV bounds, cold/warm/reverse geometry/normals/descriptions/material determinism and all-opaque materials pass. Production AST matches the reviewed candidate. The final texture optimization stores uniform coatings as1x1 fields and collapses their UVs;41,136 actual per-triangle RGBA samples match the reviewed export exactly with zero boundary exclusions and identical geometry/normals. Visible leaf/petal finishes share depth-owned fields while hidden materials retain their own sampled colors. Final packed equivalence, opening/fan-normal and native floor probes pass. The unsplit build allocated41,779,200 four-mip RGBA bytes. Tested model-grouping swaps and wider pages did not produce a smaller measured fit. Measuring all95 boundaries of the first96-model group found a19/77 split: eight pages allocate37,601,280 bytes, an increase of1,392,640 bytes over the prior seven-page36,208,640-byte pack. This retains source detail while avoiding the much larger doubled first page; no geometry, object order or texture pixels change. `measured-split.json` records actual group allocations. No texture detail is downsampled and no per-frame code is added. The final repack also preserves all463 outside-target meshes/normals and282,464 actual per-triangle RGBA samples exactly, with zero boundary exclusions. Full final native loading covers468 models; the final316-test suite and Ruff checks pass.
+
+Full native loading passes 468 bindings, zero unresolved, 296,176
+triangles, max 4,962, 8 pages and 35.86 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-flower-barrels-geometry-delta.json` verifies all 463 outside-target
+vertex/normal streams and source metadata against f7f4120f2388f9a775d5d6bac492fa9e84dda670. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-flower-barrels-before-20261119-065427` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved flower-barrels integration: `8caaee6b953013fbed8c92db15319cb9d7555cd1`.

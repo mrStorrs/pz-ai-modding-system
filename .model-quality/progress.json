@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "f7f4120f2388f9a775d5d6bac492fa9e84dda670",
+      "review_commit": "8caaee6b953013fbed8c92db15319cb9d7555cd1",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -965,8 +965,9 @@
             "DylansGardenStuff01_41",
             "DylansGardenStuff01_42"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-flower-barrels-pack-review-v1",
+          "review_commit": "8caaee6b953013fbed8c92db15319cb9d7555cd1"
         },
         "a29e05d105ee": {
           "label": "DylansGardenStuff01 / Flowers Container",

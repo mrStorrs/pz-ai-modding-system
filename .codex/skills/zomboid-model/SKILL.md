@@ -46,6 +46,8 @@ container to retain pale petals and derive mounting from the container itself.
 For colour variants, compare unchanged body pixels independently of foliage;
 identical body crops can establish shared geometry and an exact canvas offset.
 Trailing foliage bounds must not shift its box, and painted green boxes are not leaves.
+For broadleaf plants, measure individual lobe outlines as well as the canopy.
+Build finite stem-supported leaves; a matching outer crown can hide the wrong leaf shape.
 
 Record every requested sprite as modeled, already supported, or explicitly
 unresolved. Do not claim complete coverage from family counts alone. Separate
