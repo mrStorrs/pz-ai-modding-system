@@ -1,11 +1,11 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **24/50 families and 82/468 variants reviewed.**
+2026-11-19. **25/50 families and 88/468 variants reviewed.**
 
-26 families and 386 variants are not yet completed. In-game checks remain pending.
+25 families and 380 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 252,682 triangles, maximum 4,962, 7 atlas pages, 33,423,360 RGBA
-bytes with four mip levels (31.88 MiB).
+Current native budget: 257,842 triangles, maximum 4,962, 7 atlas pages, 36,208,640 RGBA
+bytes with four mip levels (34.53 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -660,3 +660,33 @@ Rollback `.runtime/model-quality/community-green-shelves-before-20261119-021004`
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved green-shelves integration: `9860606782e2ae4aca3cfefaf4ac710b7f5dc70e`.
+
+
+## Garden fences: measured solid posts and open-grid rods in all six original variants
+
+Parent inspected every original DylansGardenStuff02_8..13 canvas and complete property set. They are independent brown/white WallWTrans, WallNTrans and WallNWTrans panels/corners with no Facing or grid metadata. Each straight run has seven posts and twelve horizontal strands; each corner shares one real post between its two runs,13 posts total. These are finite floor-supported fences, not floorless wall posters. Every original source value, RGBA hash and property is guarded; source keys and metadata stay unchanged.
+
+The frozen candidate contained the observed grid but source alpha masked portions of the rods. Parent replaced front/source alpha with fully opaque depth-owned exposure-compensated original finishes, retaining circular object-space rod sections. Direct source gap scans recover all twelve strand rows. Separate measurements of alpha-column post centers expose subtle irregular spacing, including the brown corner's shorter-looking right run and the clipped/narrow first brown post. Parent fits the observed post centers rather than relying on uniformly spaced poles. The shared corner stays one physical post, with both runs anchored to it. Source-derived per-facing strand rows retain small original painted differences, without shearing rods or changing camera projection. Unknown wiring depth and unseen fabrication remain inferred.
+
+Actual same-camera alpha128 IoU after removing alpha masking and measuring positions is .880668/.897311/.881563 brown and .938838/.952227/.950741 white. The intermediate opaque but evenly spaced candidate was .796688/.761521/.761377 on brown. Lit matched RGB MAE is2.73038/2.71489/2.72126 brown and5.14337/6.05749/5.58157 white. Brown saturated albedo channels are0..0.000583; white.2202..0.2630 because the source's baked bright paint exceeds a physically lit255 albedo at some normals. No emission or fabricated lighting normals conceal that limit. Fixed-scale source pairs and actual textured/neutral front/rear/side exports were personally inspected; their source-camera alpha is identical. Rounded caps, thin antialiased edges and source paint remain low-resolution cosmetic limits.
+
+All serialized solids close with opposite directed pairs, positive volume and no duplicate/overused/open edges. Each straight panel has19 positive closed components, seven actual floor roots; each corner37 components,13 floor roots. Explicit actual edge/surface contacts in both directions, containment and opposing-face overlap connect every strand to grounded posts. Independent complete-mesh rays verify528 empty grid openings,576 solid strand sections and actual solid posts; the shared corner post is deliberately probed once from each arm. Every actual vertex normal points outward. Installed PackLoads/Recipe/Cook proves floor0, height2.299999952,56/104 real downward floor triangles and finite native floor area about.01851524/.03438545 for straight/corner sections. No artificial base slab.
+
+Source finishes were initially cropped separately for each rod. Actual material measurements show162 used fields/303491 pixels/668851 padded rectangle pixels. Sharing one continuous observed post field and one strand field per source reduces this to24 fields/213556 pixels/278884 padded pixels, about58% less padded area. Geometry and normals remain exact; all six final source-camera IoU/RGB metrics are identical across this memory refinement. The full pack retains seven pages and allocates36208640 four-mip RGBA bytes, up2785280 from the prior33423360. The first unoptimized pass used41779200. This bounded static increase is disclosed; no runtime scanning, per-frame work, extra bindings or extra page is introduced. Grouping-only trials that grew other detail pages were rejected; no speculative atlas changes or source downsampling are used.
+
+Final824 triangles per straight panel and1592 per corner,6480 total. Cold/warm/reverse builds preserve every face, normal, description and material byte; all used materials/UV rectangles are opaque. Formatted production AST matches independently reviewed scratch. Actual repacked per-triangle RGBA samples match the reviewed fields, with only explicitly recorded integer-boundary serialization samples excluded. All316 regressions and Ruff F821/F823 pass. Full native468 bindings have zero unresolved and257842 triangles/max4962. All462 outside-target vertex/normal streams and original properties/source metadata remain exact against9860606782e2ae4aca3cfefaf4ac710b7f5dc70e.
+
+Community remains incomplete/private. Active42.22/common layout and unchanged primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f are retained. No live/source/map/load-list/save mutation. Actual in-game appearance, connection/placement/pickup and measured frame times remain unverified.
+
+Evidence: .runtime/model-quality/community-garden-fencing-parent/ original frozen generator/report, builder-audit/, source.png, measured-strand-heights.json, measured-corner-strand-heights.json, measured-post-alpha-centers.json, refined-v5/, fixed-refined-v5/, neutral-final-frs.png, shared-finish-measurement.json, parent-source-cache-final.json, production-refined-equivalence.json, support-packed-final.json, openings-packed-final.json, native-floor-packed-final.json and parent-final-equivalence.json. Full build/test/integration receipts under .runtime/model-quality/.
+
+Full native loading passes 468 bindings, zero unresolved, 257,842
+triangles, max 4,962, 7 pages and 34.53 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-garden-fencing-geometry-delta.json` verifies all 462 outside-target
+vertex/normal streams and source metadata against 9860606782e2ae4aca3cfefaf4ac710b7f5dc70e. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-garden-fencing-before-20261119-032340` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved garden-fencing integration: `063c2e8414255bb22b2c29ff084da035e5dca3de`.

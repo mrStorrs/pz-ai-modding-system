@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "9860606782e2ae4aca3cfefaf4ac710b7f5dc70e",
+      "review_commit": "063c2e8414255bb22b2c29ff084da035e5dca3de",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1125,8 +1125,9 @@
             "DylansGardenStuff02_8",
             "DylansGardenStuff02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-garden-fencing-pack-review-v1",
+          "review_commit": "063c2e8414255bb22b2c29ff084da035e5dca3de"
         },
         "2c3cc1a21db0": {
           "label": "DylansGardenStuff02 / Green shelves",

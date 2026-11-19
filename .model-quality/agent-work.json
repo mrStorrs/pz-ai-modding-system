@@ -10394,10 +10394,10 @@
         "DylansGardenStuff02_9"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_garden_fencing",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "063c2e8414255bb22b2c29ff084da035e5dca3de",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -14492,7 +14492,7 @@
         "robin_furniture02_55"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_desk_agm",
       "parent_findings": [],
       "approved_commit": null,
@@ -14554,7 +14554,7 @@
         "robin_furniture02_7"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_bath_sink_mbcs",
       "parent_findings": [],
       "approved_commit": null,
@@ -14634,7 +14634,7 @@
         "robin_furniture01_30"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_drawers_roca",
       "parent_findings": [],
       "approved_commit": null,
@@ -14694,6 +14694,60 @@
       "agent": "/root/luna_resume_ladder",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_bath_mbc",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_pallet_glpg",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_furniture02 / Ro-Miku MF-Mail / Box",
+      "sprites": [
+        "robin_furniture02_38",
+        "robin_furniture02_39"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_pallet_glpg",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_furniture02_30",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_furniture02 / Ro-Miku WB / Bin",
+      "sprites": [
+        "robin_furniture02_30",
+        "robin_furniture02_31"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture02_30",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_furniture03_46",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_furniture03 / Ro-Miku SGT-BCM / Counter",
+      "sprites": [
+        "robin_furniture03_46",
+        "robin_furniture03_47"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture03_46",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -16854,8 +16908,9 @@
     },
     {
       "family": "community_garden_fencing",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-garden-fencing-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-garden-fencing-parent",
+      "approved_commit": "063c2e8414255bb22b2c29ff084da035e5dca3de"
     },
     {
       "family": "community_garden_art",
@@ -17881,14 +17936,29 @@
       "family": "estate_bath_counter_mbcm",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/estate-bath-counter-mbcm-parent"
+    },
+    {
+      "family": "estate_desk_agm",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-desk-agm-parent"
+    },
+    {
+      "family": "estate_bath_sink_mbcs",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-bath-sink-mbcs-parent"
+    },
+    {
+      "family": "estate_drawers_roca",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-drawers-roca-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community wall shelves with measured tiers, solid pots and seed trays committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "9860606782e2ae4aca3cfefaf4ac710b7f5dc70e",
-    "last_approved_asset_commit": "9860606782e2ae4aca3cfefaf4ac710b7f5dc70e",
-    "visual_evidence": ".runtime/model-quality/community-green-shelves-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-green-shelves-v3-build.log",
+    "status": "Refine Community garden fences with measured post spacing and solid open-grid rods committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "063c2e8414255bb22b2c29ff084da035e5dca3de",
+    "last_approved_asset_commit": "063c2e8414255bb22b2c29ff084da035e5dca3de",
+    "visual_evidence": ".runtime/model-quality/community-garden-fencing-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-garden-fencing-v2-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
