@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **16/50 families and 65/468 variants reviewed.**
+2026-11-18. **17/50 families and 66/468 variants reviewed.**
 
-34 families and 403 variants are not yet completed. In-game checks remain pending.
+33 families and 402 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 225,030 triangles, maximum 1,578, 7 atlas pages, 33,423,360 RGBA
+Current native budget: 226,982 triangles, maximum 2,132, 7 atlas pages, 33,423,360 RGBA
 bytes with four mip levels (31.88 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -424,3 +424,29 @@ Rollback `.runtime/model-quality/community-desk-lamp-before-20261118-214404` con
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved desk-lamp integration: `5c3997869122b1e96a43cfdc91c1d320647be777`.
+
+
+## Stacked wooden cases: physical woodwork, clean opaque finishes and bounded solid geometry
+
+Parent inspected the unchanged115x188 original: three vertically stacked wooden cases, three-board framed bays, corner posts, broad horizontal ties, small dark nail marks and a genuinely open top with visible interior floor. Rear construction and hidden lower interiors are inferred. Original IDs/properties/source images remain unchanged; no new placement flags.
+
+The builder projected full-canvas alpha over a dense voxel union; its reported .9967 silhouette depended on those alpha margins. Parent uses fully opaque finite source-own finishes and measures honest actual geometry. Source camera, scale and origin stay fixed. Outside-art RGB previously produced black marks on the solid edge; parent extends nearest original opaque wood into only the derived field margins. Actual native lighting exposure is baked on observed surfaces; sampled hidden wood retains normal lighting. No synthetic noise or alpha holes. The three panel boards now have real narrow recessed seams; an X/Y coordinate error in the first panel construction is corrected. Tiny nail marks remain the original finish because the pixels do not establish measurable protrusion.
+
+Parent removes four inaccessible sealed cavity boundaries by filling the invisible lower interior; the actual open top and interior floor remain. Exact union surfaces form one positive closed genus-zero solid rather than disconnected negative cavities. Greedy coplanar rectangle grouping retains every neighboring boundary vertex and explicitly triangulates its perimeter, reducing2468 to2132 triangles without T-junctions or visual changes. Directed edge pairs, positive volume1.0350012, zero duplicates/degenerates/open/overused edges pass on the actual exported OBJ. A real downward center ray first hits the cavity floor at1.24, with floor0 and height1.66. Actual installed PackLoads/Recipe/Cook confirms native floor0,52 downward floor triangles and .810000010729 contact area. Single connected geometry supplies every visible support.
+
+Parent inspected final textured and opaque-neutral source/reverse views; their silhouettes match exactly. Honest raw alpha128 IoU .946531, matched lit RGB MAE .855311 and zero highlight clipping. Fine source edge antialias and small frame irregularities remain; no alpha mask or fitted camera conceals the residual. The source-defined three-case structure, corner posts, framed bays, board seams and top opening are genuine geometry. Cold/warm/repeated dictionary builds retain every face/normal/description/material dimension/mode/RGBA, with original source keys/metadata/pixels exact and local UVs valid. Formatted production AST and final serialized face/normal/vertex streams equal refined-v3.
+
+The first full build expanded a regular page. Parent places this measured small detail family in the existing compact group, restoring seven pages/33423360 four-mip RGBA bytes with no texture downsampling or allocation increase. Full pack468 bindings, zero unresolved,226982 triangles/max2132. All467 outside-target vertex/normal streams, properties and source metadata remain exact; all316 regressions and Ruff F821/F823 pass. Other owners have unchanged grouping. These are static geometry/allocation checks, not frame-time measurements.
+
+Evidence: .runtime/model-quality/community-stacked-wooden-cases-parent/ original-source-3x.png, refined-v3/, support-final.json, native-floor-final.json, parent-source-cache-final.json, production-refined-equivalence.json, parent-final-equivalence.json, parent-fixed-final.json, fixed-final/ and neutral-final-frs.png. Full v2 build/test/integration receipts under .runtime/model-quality/. Current42.22/common metadata/dependencies/registration/source hashes verified. Partial Community remains private; clean primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f unchanged. No live/source/map/load-list/save changes. In-game placement/pickup/pack selection and measured frame times remain unverified.
+
+Full native loading passes 468 bindings, zero unresolved, 226,982
+triangles, max 2,132, 7 pages and 31.88 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-stacked-wooden-cases-geometry-delta.json` verifies all 467 outside-target
+vertex/normal streams and source metadata against 5c3997869122b1e96a43cfdc91c1d320647be777. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-stacked-wooden-cases-before-20261118-222209` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved stacked-wooden-cases integration: `493f37fb65216e7e306ad5237cb7aca00d8492ee`.

@@ -10193,10 +10193,10 @@
         "DylansGardenStuff01_18"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_stacked_wooden_cases",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "493f37fb65216e7e306ad5237cb7aca00d8492ee",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15417,8 +15417,9 @@
     },
     {
       "family": "community_stacked_wooden_cases",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-stacked-wooden-cases-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-stacked-wooden-cases-parent",
+      "approved_commit": "493f37fb65216e7e306ad5237cb7aca00d8492ee"
     },
     {
       "family": "community_garden_step_ladder",
@@ -16148,11 +16149,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community desk lamp with supported hollow shade and correct placement committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "5c3997869122b1e96a43cfdc91c1d320647be777",
-    "last_approved_asset_commit": "5c3997869122b1e96a43cfdc91c1d320647be777",
-    "visual_evidence": ".runtime/model-quality/community-desk-lamp-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-desk-lamp-v1-build.log",
+    "status": "Refine Community stacked wooden cases with solid framing and open top committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "493f37fb65216e7e306ad5237cb7aca00d8492ee",
+    "last_approved_asset_commit": "493f37fb65216e7e306ad5237cb7aca00d8492ee",
+    "visual_evidence": ".runtime/model-quality/community-stacked-wooden-cases-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-stacked-wooden-cases-v2-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

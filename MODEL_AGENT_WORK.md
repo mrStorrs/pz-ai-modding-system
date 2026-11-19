@@ -610,7 +610,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansClutter01 / Desk Lamp | 1 | Approved / committed | [community_desk_lamp](.runtime/model-quality/agent-rolling/community_desk_lamp/REPORT.md) | 5c3997869122b1e96a43cfdc91c1d320647be777 |
 | /root/luna_resume_sundries1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Spade | 2 | Approved / committed | [community_garden_spades](.runtime/model-quality/agent-rolling/community_garden_spades/REPORT.md) | ebf9430e4438a74dac4c9f2e4cd0548eebe836ea |
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Step ladder | 2 | Parent finishing / independent review | [community_garden_step_ladder](.runtime/model-quality/agent-rolling/community_garden_step_ladder/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Stacked Wooden Cases | 1 | Parent finishing / independent review | [community_stacked_wooden_cases](.runtime/model-quality/agent-rolling/community_stacked_wooden_cases/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Stacked Wooden Cases | 1 | Approved / committed | [community_stacked_wooden_cases](.runtime/model-quality/agent-rolling/community_stacked_wooden_cases/REPORT.md) | 493f37fb65216e7e306ad5237cb7aca00d8492ee |
 | /root/luna_resume_unicorn | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Wooden containers | 2 | Parent finishing / independent review | [community_wooden_containers](.runtime/model-quality/agent-rolling/community_wooden_containers/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Red / Lawnmower | 2 | Parent finishing / independent review | [community_red_lawnmower](.runtime/model-quality/agent-rolling/community_red_lawnmower/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | DylansClutter01 / Musical Instrument | 2 | Parent finishing / independent review | [community_musical_instruments](.runtime/model-quality/agent-rolling/community_musical_instruments/REPORT.md) | Pending |
@@ -1178,7 +1178,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **cathaya_poster16** — Approved / committed; `.runtime/model-quality/cathaya-poster16-parent`.
 - **community_red_lawnmower** — Parent finishing / independent review; `.runtime/model-quality/community-red-lawnmower-parent`.
 - **cathaya_poster17** — Approved / committed; `.runtime/model-quality/cathaya-poster17-parent`.
-- **community_stacked_wooden_cases** — Parent finishing / independent review; `.runtime/model-quality/community-stacked-wooden-cases-parent`.
+- **community_stacked_wooden_cases** — Approved / committed; `.runtime/model-quality/community-stacked-wooden-cases-parent`.
 - **community_garden_step_ladder** — Parent finishing / independent review; `.runtime/model-quality/community-garden-step-ladder-parent`.
 - **community_desk_lamp** — Approved / committed; `.runtime/model-quality/community-desk-lamp-parent`.
 - **community_garden_spades** — Approved / committed; `.runtime/model-quality/community-garden-spades-parent`.

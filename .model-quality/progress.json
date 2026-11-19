@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "5c3997869122b1e96a43cfdc91c1d320647be777",
+      "review_commit": "493f37fb65216e7e306ad5237cb7aca00d8492ee",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1016,8 +1016,9 @@
           "sprites": [
             "DylansGardenStuff01_18"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-stacked-wooden-cases-pack-review-v1",
+          "review_commit": "493f37fb65216e7e306ad5237cb7aca00d8492ee"
         },
         "c58a45cadf81": {
           "label": "DylansGardenStuff01 / Step ladder",
