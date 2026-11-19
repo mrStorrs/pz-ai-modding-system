@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "063c2e8414255bb22b2c29ff084da035e5dca3de",
+      "review_commit": "3c0870de26a873c43632d56078ed49008a3e7fec",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1619,8 +1619,9 @@
             "furniture_storage_ddd_01_30",
             "furniture_storage_ddd_01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-sloped-metal-shelves-pack-review-v1",
+          "review_commit": "3c0870de26a873c43632d56078ed49008a3e7fec"
         },
         "3e4d40ea3897": {
           "label": "industry_ddd_01 / Crate",

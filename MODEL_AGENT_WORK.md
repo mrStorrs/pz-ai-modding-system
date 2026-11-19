@@ -634,7 +634,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_ladder | cjsCommunityTilePack3DModels | DylansRandomFurniture03 / Microscope | 4 | Parent finishing / independent review | [community_microscopes](.runtime/model-quality/agent-rolling/community_microscopes/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | DylansRandomFurniture02 / Recording Tower | 2 | Approved / committed | [community_recording_towers](.runtime/model-quality/agent-rolling/community_recording_towers/REPORT.md) | 741b34943738aff30a7bcba3f9a77d8cd74f4d71 |
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansRandomFurniture02 / Electronic device | 2 | Approved / committed | [community_electronic_devices](.runtime/model-quality/agent-rolling/community_electronic_devices/REPORT.md) | 5b3c20789a7d48efe9632851b3e6c587f84f4794 |
-| /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | furniture_storage_ddd_01 / Dirkies Sloped Metal / Shelf | 2 | Parent finishing / independent review | [community_sloped_metal_shelves](.runtime/model-quality/agent-rolling/community_sloped_metal_shelves/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | furniture_storage_ddd_01 / Dirkies Sloped Metal / Shelf | 2 | Approved / committed | [community_sloped_metal_shelves](.runtime/model-quality/agent-rolling/community_sloped_metal_shelves/REPORT.md) | 3c0870de26a873c43632d56078ed49008a3e7fec |
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Yellow / Lawnmower | 4 | Parent finishing / independent review | [community_yellow_lawnmowers](.runtime/model-quality/agent-rolling/community_yellow_lawnmowers/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsCommunityTilePack3DModels | DylansRandomFurniture03 / Telescopes | 4 | Parent finishing / independent review | [community_telescopes](.runtime/model-quality/agent-rolling/community_telescopes/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | industry_tk_02 / Fire Extinguisher / Box | 2 | Approved / committed | [community_fire_extinguisher_boxes](.runtime/model-quality/agent-rolling/community_fire_extinguisher_boxes/REPORT.md) | f67fd3624c2f59dfc5959995d4fa1faa9b20998b |
@@ -824,15 +824,17 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_ladder | cjsEstate393DModels | robin_furniture02 / Ro-Miku MB-CM / Counter | 4 | Parent finishing / independent review | [estate_bath_counter_mbcm](.runtime/model-quality/agent-rolling/estate_bath_counter_mbcm/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsEstate393DModels | robin_furniture02 / Ro-Miku MB-CS / Sink | 4 | Parent finishing / independent review | [estate_bath_sink_mbcs](.runtime/model-quality/agent-rolling/estate_bath_sink_mbcs/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsEstate393DModels | robin_furniture02 / Curtain | 8 | Refining / reference matching | [estate_curtain_furniture02](.runtime/model-quality/agent-rolling/estate_curtain_furniture02/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | cjsEstate393DModels | robin_furniture02 / Ro-Miku GLC-01 / Box | 2 | Refining / reference matching | [estate_box_glc01](.runtime/model-quality/agent-rolling/estate_box_glc01/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsEstate393DModels | robin_furniture02 / Ro-Miku GLC-01 / Box | 2 | Parent finishing / independent review | [estate_box_glc01](.runtime/model-quality/agent-rolling/estate_box_glc01/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsEstate393DModels | robin_furniture02 / Ro-Miku GLC-02 / Box | 2 | Refining / reference matching | [estate_box_glc02](.runtime/model-quality/agent-rolling/estate_box_glc02/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsEstate393DModels | robin_furniture01 / Ro-MG GL-DD / Locker | 4 | Parent finishing / independent review | [estate_drawers_roca](.runtime/model-quality/agent-rolling/estate_drawers_roca/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsEstate393DModels | robin_furniture02 | 4 | Refining / reference matching | [estate_bed_m3n2](.runtime/model-quality/agent-rolling/estate_bed_m3n2/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsEstate393DModels | robin_furniture02 | 4 | Parent finishing / independent review | [estate_bed_m3n2](.runtime/model-quality/agent-rolling/estate_bed_m3n2/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsEstate393DModels | robin_furniture03 / Ro-Miku RR-CM / Locker | 2 | Refining / reference matching | [estate_shelves_fsbr](.runtime/model-quality/agent-rolling/estate_shelves_fsbr/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsEstate393DModels | robin_furniture02 / Ro-Miku MD-BWP / Dec | 4 | Refining / reference matching | [estate_bath_mbc](.runtime/model-quality/agent-rolling/estate_bath_mbc/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsEstate393DModels | robin_furniture02 / Ro-Miku MF-Mail / Box | 2 | Refining / reference matching | [estate_pallet_glpg](.runtime/model-quality/agent-rolling/estate_pallet_glpg/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsEstate393DModels | robin_furniture02 / Ro-Miku WB / Bin | 2 | Refining / reference matching | [estate_furniture02_30](.runtime/model-quality/agent-rolling/estate_furniture02_30/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsEstate393DModels | robin_furniture03 / Ro-Miku SGT-BCM / Counter | 2 | Refining / reference matching | [estate_furniture03_46](.runtime/model-quality/agent-rolling/estate_furniture03_46/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsEstate393DModels | robin_furniture03 / Ro-Miku SGT-MT / Counter | 2 | Refining / reference matching | [estate_furniture03_54](.runtime/model-quality/agent-rolling/estate_furniture03_54/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsEstate393DModels | robin_furniture03 / Ro-Miku RR-SingerCM / Locker | 2 | Refining / reference matching | [estate_furniture03_56](.runtime/model-quality/agent-rolling/estate_furniture03_56/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -1283,7 +1285,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_industrial_cartboxes** — Approved / committed; `.runtime/model-quality/community-industrial-cartboxes-parent`.
 - **community_industrial_machines** — Approved / committed; `.runtime/model-quality/community-industrial-machines-parent`.
 - **community_jelly_test_tube** — Parent finishing / independent review; `.runtime/model-quality/community-jelly-test-tube-parent`.
-- **community_sloped_metal_shelves** — Parent finishing / independent review; `.runtime/model-quality/community-sloped-metal-shelves-parent`.
+- **community_sloped_metal_shelves** — Approved / committed; `.runtime/model-quality/community-sloped-metal-shelves-parent`.
 - **community_short_plastic_bins** — Approved / committed; `.runtime/model-quality/community-short-plastic-bins-parent`.
 - **community_large_plastic_bins** — Approved / committed; `.runtime/model-quality/community-large-plastic-bins-parent`.
 - **community_closed_green_dumpsters** — Parent finishing / independent review; `.runtime/model-quality/community-closed-green-dumpsters-parent`.
@@ -1468,6 +1470,8 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **estate_desk_agm** — Parent finishing / independent review; `.runtime/model-quality/estate-desk-agm-parent`.
 - **estate_bath_sink_mbcs** — Parent finishing / independent review; `.runtime/model-quality/estate-bath-sink-mbcs-parent`.
 - **estate_drawers_roca** — Parent finishing / independent review; `.runtime/model-quality/estate-drawers-roca-parent`.
+- **estate_bed_m3n2** — Parent finishing / independent review; `.runtime/model-quality/estate-bed-m3n2-parent`.
+- **estate_box_glc01** — Parent finishing / independent review; `.runtime/model-quality/estate-box-glc01-parent`.
 
 ## Gate before immediate reassignment
 

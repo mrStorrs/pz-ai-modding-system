@@ -10789,10 +10789,10 @@
         "furniture_storage_ddd_01_31"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_sloped_metal_shelves",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "3c0870de26a873c43632d56078ed49008a3e7fec",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -14596,7 +14596,7 @@
         "robin_furniture02_49"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_box_glc01",
       "parent_findings": [],
       "approved_commit": null,
@@ -14654,7 +14654,7 @@
         "robin_furniture02_63"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_bed_m3n2",
       "parent_findings": [],
       "approved_commit": null,
@@ -14748,6 +14748,42 @@
       "agent": "/root/luna_resume_sundries1",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture03_46",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_furniture03_54",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_furniture03 / Ro-Miku SGT-MT / Counter",
+      "sprites": [
+        "robin_furniture03_54",
+        "robin_furniture03_55"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture03_54",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_furniture03_56",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_furniture03 / Ro-Miku RR-SingerCM / Locker",
+      "sprites": [
+        "robin_furniture03_56",
+        "robin_furniture03_58"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture03_56",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -17023,8 +17059,9 @@
     },
     {
       "family": "community_sloped_metal_shelves",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-sloped-metal-shelves-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-sloped-metal-shelves-parent",
+      "approved_commit": "3c0870de26a873c43632d56078ed49008a3e7fec"
     },
     {
       "family": "community_short_plastic_bins",
@@ -17905,7 +17942,8 @@
     {
       "family": "estate_shelves_cpw",
       "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-shelves-cpw-parent"
+      "artifacts": ".runtime/model-quality/estate-shelves-cpw-parent",
+      "handoff_drift": "Late CP-W report/QA after freeze; parent snapshot remains authoritative. Builder redirected to current curtain lane; see parent/HANDOFF_DRIFT.json."
     },
     {
       "family": "estate_light_arsenal_counter_h",
@@ -17951,14 +17989,24 @@
       "family": "estate_drawers_roca",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/estate-drawers-roca-parent"
+    },
+    {
+      "family": "estate_bed_m3n2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-bed-m3n2-parent"
+    },
+    {
+      "family": "estate_box_glc01",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-box-glc01-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community garden fences with measured post spacing and solid open-grid rods committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "063c2e8414255bb22b2c29ff084da035e5dca3de",
-    "last_approved_asset_commit": "063c2e8414255bb22b2c29ff084da035e5dca3de",
-    "visual_evidence": ".runtime/model-quality/community-garden-fencing-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-garden-fencing-v2-build.log",
+    "status": "Rebuild Community metal racks from joint frame landmarks with supported open end handles committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "3c0870de26a873c43632d56078ed49008a3e7fec",
+    "last_approved_asset_commit": "3c0870de26a873c43632d56078ed49008a3e7fec",
+    "visual_evidence": ".runtime/model-quality/community-sloped-metal-shelves-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-sloped-metal-shelves-v1-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

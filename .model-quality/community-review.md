@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **25/50 families and 88/468 variants reviewed.**
+2026-11-19. **26/50 families and 90/468 variants reviewed.**
 
-25 families and 380 variants are not yet completed. In-game checks remain pending.
+24 families and 378 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 257,842 triangles, maximum 4,962, 7 atlas pages, 36,208,640 RGBA
+Current native budget: 257,826 triangles, maximum 4,962, 7 atlas pages, 36,208,640 RGBA
 bytes with four mip levels (34.53 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -690,3 +690,33 @@ Rollback `.runtime/model-quality/community-garden-fencing-before-20261119-032340
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved garden-fencing integration: `063c2e8414255bb22b2c29ff084da035e5dca3de`.
+
+
+## Sloped metal racks: joint measured frame, supported shelves and raised end handles
+
+Parent inspected both exact furniture_storage_ddd_01_30/31 source images and all properties. They are E/S floor-standing four-tier metal racks, not tabletop/wall items. Every source value, RGBA byte hash and original property is guarded, including both reference facings when building either variant. No source or metadata changes.
+
+The frozen native-passing candidate had constant-size folded rear lips,16 added brace rods and an image-direction shear of9.7 pixels on E. The original shows a frame widening toward the floor and two raised open handles at the ends of the top tier. Parent replaces that construction with four actual splayed square uprights, four finite supported plates following those uprights, and two closed end rails. Fourteen independently picked visible top/floor landmarks from both source facings solve one shared rectangular top frame, four actual floor feet and a small rigid E XY placement offset. Maximum landmark residual1.0464 source pixels; shared height1.8199742. No sheared geometry, camera fitting or floating feet. Unseen rear construction remains conservatively inferred.
+
+A bounded joint scan of four physical shelf heights against both source silhouettes refines the actual levels to1.755,1.3375,.805,.3125. Each plate touches all four uprights at its actual corner section; no extra invented brackets are required. Source-faithful narrow top rails leave actual handle openings. Serialized geometry has ten positive closed components per facing, paired opposite directed edges, no open/overused/duplicate triangles and outward vertex normals. Explicit edge/surface intersections in both directions, containment and opposing-face overlap connect every component to four actual floor roots. Twenty-six independent complete-mesh probes verify six open inter-tier bays, four open end handles, eight distinct actual plate top heights and eight real solid posts across the two variants. Installed PackLoads/Recipe/Cook proves floor0, height1.819974184, eight downward floor triangles and native finite support area.002500000447 per facing.
+
+Parent personally inspected fixed original-camera source pairs and actual textured/neutral front/rear/side exports. Same-camera source alpha128 IoU improves from frozen.766074/.682662 to.919250/.868434; lit matched RGB MAE24.63084/21.06603 becomes2.19996/1.95326. Final saturated albedo channel fraction.0000741/.0025537. Remaining subpixel metal edges, the weaker S fit and hidden fabrication are cosmetic limits; no pixel-exact recovery is claimed. Textured and fully opaque neutral masks are identical. The actual original art has no dark cast-shadow pixels at alpha>=128, so those scalar comparisons do not excuse silhouette differences as shadow geometry.
+
+The new offline projected_solid_finish helper bakes depth-owned original paint with actual interpolated normal exposure into opaque shared fields. A source-pixel acceptance callback keeps bright shelf paint off gray frame members, and inferred rear metal uses separately sampled frame/plate palettes. Observed fields retain original painted shading; unsupported rear graphics or logos are not invented. It adds no runtime code or scanning. Cold/warm/reverse faces/normals/descriptions/material bytes, untouched original source dictionaries, opacity and local UV bounds pass. Formatted production AST matches independently reviewed scratch. All720 repacked actual per-triangle RGBA samples match exactly, with zero integer-boundary exclusions, and every addressed material UV rectangle is opaque.
+
+Final120 triangles per facing,240 total versus frozen448 each/896 total, about73% fewer. Full Community pack468 bindings passes native loading with zero unresolved,257826 total triangles/max4962, seven pages and36208640 four-mip RGBA bytes, unchanged texture allocation from the preceding fence approval. All316 regressions and Ruff F821/F823 pass. Integration preserves466 outside-target vertex/normal streams and every original property/source metadata value against063c2e8414255bb22b2c29ff084da035e5dca3de.
+
+Community remains partial/private, with active42.22/common layout and unchanged primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f. No live, source, map, load-list or save changes. In-game selection, appearance, placement/pickup/container access and measured frame times remain unverified.
+
+Evidence: .runtime/model-quality/community-sloped-metal-shelves-parent/ frozen generator/report, builder-audit/, source.png, joint-frame-landmarks.json, measured-level-fit.json, refined-v2/, fixed-refined-v2/, neutral-v2-frs.png, parent-fixed-builder.json, parent-source-cache-final.json, production-refined-equivalence.json, support-packed-final.json, openings-packed-final.json, native-floor-packed-final.json and parent-final-equivalence.json. Full build/test/integration logs under .runtime/model-quality/.
+
+Full native loading passes 468 bindings, zero unresolved, 257,826
+triangles, max 4,962, 7 pages and 34.53 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-sloped-metal-shelves-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against 063c2e8414255bb22b2c29ff084da035e5dca3de. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-sloped-metal-shelves-before-20261119-033814` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved sloped-metal-shelves integration: `3c0870de26a873c43632d56078ed49008a3e7fec`.
