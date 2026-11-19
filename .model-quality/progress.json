@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "f67fd3624c2f59dfc5959995d4fa1faa9b20998b",
+      "review_commit": "5b3c20789a7d48efe9632851b3e6c587f84f4794",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1410,8 +1410,9 @@
             "DylansRandomFurniture02_34",
             "DylansRandomFurniture02_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-paneled-electronic-appliances-pack-review-v1",
+          "review_commit": "5b3c20789a7d48efe9632851b3e6c587f84f4794"
         },
         "7fa4ceeb1ac9": {
           "label": "DylansRandomFurniture02 / Photocopier",

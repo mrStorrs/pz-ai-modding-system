@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **3/50 families and 38/468 variants reviewed.**
+2026-11-18. **4/50 families and 40/468 variants reviewed.**
 
-47 families and 430 variants are not yet completed. In-game checks remain pending.
+46 families and 428 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 212,096 triangles, maximum 1,578, 5 atlas pages, 25,067,520 RGBA
+Current native budget: 212,120 triangles, maximum 1,578, 5 atlas pages, 25,067,520 RGBA
 bytes with four mip levels (23.91 MiB).
 These are static asset checks; in-game checks remain pending.
 All 310 offline regressions.
@@ -76,3 +76,25 @@ Rollback `.runtime/model-quality/community-recessed-extinguisher-cabinets-before
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved recessed-extinguisher-cabinets integration: `f67fd3624c2f59dfc5959995d4fa1faa9b20998b`.
+
+
+## Two electronic appliance cabinets: separate covers and front panels
+
+Parent inspected both original DylansRandomFurniture02_34/35 sources, metadata and source-facing details. These are broad closed electronic appliance cabinets with a pale top cover, nearly full-width control strip, outlined lower front access panel and plain side casing. The exact appliance function is not established by the pixels, so the builder's scanner/photocopier interpretation is not treated as authoritative. No paper outlet, drawers, contents or unseen functional parts are invented. All original properties/IDs are unchanged.
+
+Parent adds a separate finite top cover with a real case joint, distinct lower access panel, and a complete source-measured control fascia instead of the builder's partial-width strip on an undivided box. All four solid components overlap at their intended joints. Original colored indicator, strip markings, panel outline and casing finishes use correct projected pixel-center sampling and opaque edge extension. Hidden neutral casing colors are sampled from an actual 5x5 opaque source-side patch per facing, not hard-coded alternate colors. Actual-normal Lambert compensation lowers independently measured lit RGB error from 23.6202 to .76602; no emission, false normals or per-frame work. The two facings retain their own observed control placement.
+
+Four independent section/whole source comparisons give IoU .974630..981847, with small outer-edge differences from the physical raised panels. All final front/rear/side and both exact-scale source pairs were personally viewed by the parent. Each actual OBJ has four directed closed positive genus-zero components, no duplicates/degenerate/nonmanifold faces, outward effective normals and finite floor contact area .7056 at Z=0. Triangle-contact graph proves all covers/panels/strips connect to the floor-supported casing. Rays hit the real front access panel at +.425 in the appropriate facing axis. Source hashes, local UVs and cold/warm/reverse geometry/material determinism pass; final vertices/normals and formatted generator AST match the independently reviewed refined-v3 candidate.
+
+Evidence: .runtime/model-quality/community-electronic-devices-parent/parent-geometry-v3.json, parent-source-cache-v3.json, parent-final-equivalence.json, parent-fixed-final.json, fixed-final/ and community-paneled-electronic-appliances-pack-review-v1/. 48 triangles per sprite. Full pack preserves the preceding five-page, 25,067,520-byte four-mip RGBA allocation. All 466 outside-target vertex/normal streams, original metadata and source properties remain exact against the previous cabinet commit. Current 42.22/common layout, registration/dependencies and live primary are retained. Partial pack remains in the private checkout while the game runs; no live/source/map/load-list/save changes. Static/native checks do not establish in-game placement/interaction or measured frame times.
+
+Full native loading passes 468 bindings, zero unresolved, 212,120
+triangles, max 1,578, 5 pages and 23.91 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-paneled-electronic-appliances-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against f67fd3624c2f59dfc5959995d4fa1faa9b20998b. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-paneled-electronic-appliances-before-20261118-162709` contains 491 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved paneled-electronic-appliances integration: `5b3c20789a7d48efe9632851b3e6c587f84f4794`.

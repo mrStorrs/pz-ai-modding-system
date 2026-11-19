@@ -10761,10 +10761,10 @@
         "DylansRandomFurniture02_35"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_electronic_devices",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "5b3c20789a7d48efe9632851b3e6c587f84f4794",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -11302,7 +11302,7 @@
         "trash_containers_tk_01_3"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_tall_plastic_bins",
       "parent_findings": [],
       "approved_commit": null,
@@ -11393,6 +11393,26 @@
       "agent": "/root/luna_resume_boiler_chair",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/community_garden_objects2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_grey_big_safe",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_containers / Grey big / Safe",
+      "sprites": [
+        "pineville_containers_36",
+        "pineville_containers_37",
+        "pineville_containers_38",
+        "pineville_containers_39"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_grey_big_safe",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -13595,8 +13615,9 @@
     },
     {
       "family": "community_electronic_devices",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-electronic-devices-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-electronic-devices-parent",
+      "approved_commit": "5b3c20789a7d48efe9632851b3e6c587f84f4794"
     },
     {
       "family": "community_recording_towers",
@@ -13694,14 +13715,19 @@
       "family": "community_overgrown_objects",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/community-overgrown-objects-parent"
+    },
+    {
+      "family": "community_tall_plastic_bins",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-tall-plastic-bins-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Rebuild Community extinguisher cabinets with real recesses and fitted latches committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "f67fd3624c2f59dfc5959995d4fa1faa9b20998b",
-    "last_approved_asset_commit": "f67fd3624c2f59dfc5959995d4fa1faa9b20998b",
-    "visual_evidence": ".runtime/model-quality/community-recessed-extinguisher-cabinets-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-recessed-extinguisher-cabinets-v1-build.log",
+    "status": "Refine Community electronic appliances with separate panels and original finishes committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "5b3c20789a7d48efe9632851b3e6c587f84f4794",
+    "last_approved_asset_commit": "5b3c20789a7d48efe9632851b3e6c587f84f4794",
+    "visual_evidence": ".runtime/model-quality/community-paneled-electronic-appliances-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-paneled-electronic-appliances-v1-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

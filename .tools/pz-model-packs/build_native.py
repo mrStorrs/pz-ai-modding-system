@@ -396,6 +396,7 @@ from cathaya_military_crate1 import make as cathaya_military_crate1_model
 from cathaya_grocery_cages import make as cathaya_grocery_cages_model
 from cathaya_wheelie_bins import make as cathaya_wheelie_bins_model
 from community_waterbeach_paintings import make as community_waterbeach_paintings_model
+from community_electronic_devices import make as community_electronic_devices_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_fire_extinguisher_boxes import (
     make as community_fire_extinguisher_boxes_model,
@@ -1193,6 +1194,7 @@ def build(owner, update=False, output=None):
             partial(community_waterbeach_paintings_model, source_art=art),
             partial(community_short_plastic_bins_model, source_art=art),
             partial(community_fire_extinguisher_boxes_model, source_art=art),
+            partial(community_electronic_devices_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
