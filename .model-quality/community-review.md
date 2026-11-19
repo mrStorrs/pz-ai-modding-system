@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **17/50 families and 66/468 variants reviewed.**
+2026-11-18. **18/50 families and 68/468 variants reviewed.**
 
-33 families and 402 variants are not yet completed. In-game checks remain pending.
+32 families and 400 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 226,982 triangles, maximum 2,132, 7 atlas pages, 33,423,360 RGBA
+Current native budget: 229,050 triangles, maximum 2,132, 7 atlas pages, 33,423,360 RGBA
 bytes with four mip levels (31.88 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -450,3 +450,31 @@ Rollback `.runtime/model-quality/community-stacked-wooden-cases-before-20261118-
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved stacked-wooden-cases integration: `493f37fb65216e7e306ad5237cb7aca00d8492ee`.
+
+
+## Garden gnomes: opaque rounded sculptures, corrected beard relief and bounded geometry
+
+Parent inspected both unchanged16x37 original images, complete flags and trim positions. They are mirrored red bent hats, pale faces/beards, green coats, belts and dark footwear/base pixels. No Facing/Grid/Surface flags are invented. Source packing/properties/RGBA hashes are now exact guarded constants. Single-facing depth and reverse construction remain inferred; source paint is retained without inventing unseen facial features.
+
+The builder used2132 triangles each and a relief centered too low on the green coat. Parent simplifies the loft's linear profile within .35 source pixel, uses16 radial sides and a12x6 beard ellipsoid, and positions the beard from the original pale-pixel centroid. Sampling physical alpha128 rather than the alpha16 fringe corrects the observed silhouette while retaining a fully opaque actual solid. Native smooth normals preserve rounded cap/body/beard forms. Final1044 triangles each,2088 total, about51% below the builder4264.
+
+Parent replaces transparent projected finishes with actual-depth-owned original paint and interpolated vertex-lighting exposure. Subpixel facets initially inherited black transparent RGB where no raster sample existed; complete nearest-original-color fields now cover every field texel, eliminating those black gaps. Hat/beard/base colors are sampled from their actual original regions rather than hardcoded replacements; conservative reverse row palettes retain the observed color bands. Per-sprite derived keys prevent cap/base field collisions across mirrored facings, proved by cold/warm/reverse multi-sprite builds. All final material alpha255; actual opaque-neutral and textured source silhouettes match exactly. No fake openings, camera shifts, emission or flattened normals.
+
+Actual serialized closure proves two positive genus-zero components per gnome,924 body +120 beard triangles, zero duplicate/nonmanifold/open/degenerate faces and finite outward unit normals. Independent triangle intersection/containment proves each beard physically penetrates its core. Installed PackLoads/Recipe/Cook gives exact floor0, height .452900499,14 downward base triangles each and finite contact areas .000051385955/.000051385945. Tiny source-defined base contact and inferred reverse contours are retained honestly; there is no placement-property change. In-game interaction remains untested.
+
+Parent inspected final actual source pairs and opaque/textured front/reverse views. Honest fixed-camera alpha128 IoU .9790419 each; lit RGB MAE2.81448/2.80326, clipping .00503/.00306. The low-resolution antialiased hat/coat/base edge and pale highlight limit retain residuals. Original builder alpha-dependent metrics used a different threshold and are not claimed equivalent. All source keys/properties/RGBA remain exact; cold/warm/reverse faces/normals/descriptions/every material dimension/mode/pixel byte match. Local UVs, formatted production AST and final serialized face/vertex/normal equivalence pass.
+
+Ruff F821/F823 and all316 regressions pass. Full native468 bindings, zero unresolved,229050 triangles/max2132; seven pages/33423360 four-mip RGBA bytes unchanged. All466 outside-target vertex/normal streams and all original metadata/source hashes remain exact. Current42.22/common layout/dependencies/registration verified. No added runtime work; native parsing/allocation checks do not measure frame times. Partial Community remains private; clean primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f unchanged. No live/source/map/load-list/save changes.
+
+Evidence: .runtime/model-quality/community-garden-gnomes-parent/ both original source PNGs, refined-v5/, support-final.json, native-floor-final.json, parent-source-cache-final.json, production-refined-equivalence.json, parent-final-equivalence.json, parent-fixed-final.json, fixed-final/, neutral-final-frs.png and neutral-final-geometry.json. Full native/test/integration logs under .runtime/model-quality/. In-game placement/pickup/pack selection and measured frame times remain unverified.
+
+Full native loading passes 468 bindings, zero unresolved, 229,050
+triangles, max 2,132, 7 pages and 31.88 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-garden-gnomes-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against 493f37fb65216e7e306ad5237cb7aca00d8492ee. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-garden-gnomes-before-20261118-223024` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved garden-gnomes integration: `b3c3a44725ed4c313194505bcccb022c826ce08c`.

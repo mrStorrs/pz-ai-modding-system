@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "493f37fb65216e7e306ad5237cb7aca00d8492ee",
+      "review_commit": "b3c3a44725ed4c313194505bcccb022c826ce08c",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -982,8 +982,9 @@
             "DylansGardenStuff01_34",
             "DylansGardenStuff01_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-garden-gnomes-pack-review-v1",
+          "review_commit": "b3c3a44725ed4c313194505bcccb022c826ce08c"
         },
         "817684625e7b": {
           "label": "DylansGardenStuff01 / Plant Container",

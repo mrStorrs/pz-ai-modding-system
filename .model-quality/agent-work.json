@@ -10265,10 +10265,10 @@
         "DylansGardenStuff01_35"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_garden_gnomes",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "b3c3a44725ed4c313194505bcccb022c826ce08c",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15455,8 +15455,9 @@
     },
     {
       "family": "community_garden_gnomes",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-garden-gnomes-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-garden-gnomes-parent",
+      "approved_commit": "b3c3a44725ed4c313194505bcccb022c826ce08c"
     },
     {
       "family": "community_musical_instruments",
@@ -16149,11 +16150,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community stacked wooden cases with solid framing and open top committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "493f37fb65216e7e306ad5237cb7aca00d8492ee",
-    "last_approved_asset_commit": "493f37fb65216e7e306ad5237cb7aca00d8492ee",
-    "visual_evidence": ".runtime/model-quality/community-stacked-wooden-cases-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-stacked-wooden-cases-v2-build.log",
+    "status": "Refine Community garden gnomes with opaque rounded sculpture and supported beards committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "b3c3a44725ed4c313194505bcccb022c826ce08c",
+    "last_approved_asset_commit": "b3c3a44725ed4c313194505bcccb022c826ce08c",
+    "visual_evidence": ".runtime/model-quality/community-garden-gnomes-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-garden-gnomes-v1-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
