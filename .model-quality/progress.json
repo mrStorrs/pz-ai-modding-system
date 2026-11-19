@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "95a145bb310c51ee2468f87c047ede65cea5c46c",
+      "review_commit": "7c5784dff3fef4873f82695864f4b8781b0a15c2",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1054,8 +1054,9 @@
             "DylansGardenStuff01_6",
             "DylansGardenStuff01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-wheelbarrows-pack-review-v1",
+          "review_commit": "7c5784dff3fef4873f82695864f4b8781b0a15c2"
         },
         "589e439073f6": {
           "label": "DylansGardenStuff01 / Wooden containers",

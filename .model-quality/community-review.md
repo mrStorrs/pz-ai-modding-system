@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **36/50 families and 132/468 variants reviewed.**
+2026-11-19. **37/50 families and 136/468 variants reviewed.**
 
-14 families and 336 variants are not yet completed. In-game checks remain pending.
+13 families and 332 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 328,920 triangles, maximum 4,962, 8 atlas pages, 38,993,920 RGBA
+Current native budget: 331,784 triangles, maximum 4,962, 8 atlas pages, 38,993,920 RGBA
 bytes with four mip levels (37.19 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -972,3 +972,32 @@ Rollback `.runtime/model-quality/community-garden-art-before-20261119-115459` co
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved garden-art integration: `95a145bb310c51ee2468f87c047ede65cea5c46c`.
+
+
+### Wheelbarrows — source-shaped open trays and supported running gear
+
+Independently inspected all four original DylansGardenStuff01_2/S,_3/E,_6/N,_7/W canvases, packing and authoritative properties. Only2 contains the small ochre load;3/6/7 remain empty. Exact load identity is unresolved and no specific tool/plant claim is made. These are independent floor-standing moveables without Surface/tabletop/grid offsets. The installed-before models were box carts. Frozen builder had a more recognizable barrow but its14-section wheel hovered above Z0, hub plates missed the tire, frame/fork heights were inconsistent after blanket Z compression, handles sat too low and the load floated above the actual tray floor. Parent personally corrected all geometry, coatings, poses and integration.
+
+The selected model has a closed thin tapered octagonal tray shell with actual inner walls/floor and open rim, black handles with finite grips, connected gray-green underframe, wheel forks/axle, a curved front wheel guard, joined U-shaped foot frame and two finite feet. The16-section pneumatic tire now has a small finite flat ground patch; hub plates overlap the tire, with a separate small axle cap. The eight load pieces physically reach the tray floor or supported neighboring pieces. Nonplanar quad fans were explicitly triangulated to give each actual triangle its correct outward normal. Actual serialized audits prove37 closed positive-volume components for2 and29 each for3/6/7, opposite directed edges, no duplicates/over-valent/degenerate faces, outward unit fan normals and true bidirectional contacts. Every part reaches one of exactly three finite floor roots: tire and two feet.
+
+Real PackLoads/Recipe/Cook proves Z0,12 actual floor triangles per variant, finite native contact area .00295243 for S/E and .00313494 for N/W, and heights .458451/.586363 tile units. The fixture verifies the actual single14-float instance rather than mistaking unused buffer capacity for another transform. Eighteen first-hit rays on the exact serialized empty3/6/7 exports distinguish the open cavity floor at canonical Z.27295 from the raised rim at.417375. Captured actual fit matrices transform these probes; no guessed camera or pixel-derived support claim.
+
+A full360-degree/15-degree native-source projection scan independently confirms S90/E0/N270/W180, rejecting the draft's45-degree rear rotations. Geometry is fitted by uniform3D scale and small XY anchor changes with Z0 retained; wheels are not camera-flattened. The two bright rear source drawings receive5% scale and measured handle-pose differences, explicitly preserving source-facing differences rather than claiming one exact rigid manufacturing blueprint. The dark S/E and bright N/W coatings come from their own exact original artwork. Removed pseudo-random tiled green noise. Selected body weathering stays on its own shell/interior surfaces; the pale source stripe is confined to the rear interior wall as a sampled coating, without claiming a separate brace/tool. A projected tire coating looked patchy in other views and was rejected for consistent native-lit rubber; dark hub plates and small gray-green caps remain separate actual hardware. No emission, alpha-created furniture or fake normals.
+
+Personally inspected source-scale pairs, full front/rear/side selected and packed renders and opaque-neutral geometry. Final padded alpha128 IoU .60999/.60982/.71897/.71919 improves independently re-exported frozen .45290/.45125/.44489/.44397. Matched lit RGB errors improve18.588/13.905/19.958/19.251 to7.6293/4.6473/3.6279/3.5553; measured albedo clipping0%. Moderate front silhouette scores honestly retain differences in small handle/leg curves, rim illustration and source shadows; hidden joins and load details remain inferred. A preliminary unpadded large-scale fit was rejected because clipping extra geometry falsely improved overlap. Final source checks pad64pixels, assert the entire projected mesh is visible, and count geometry beyond the original source canvas. Model skill now requires this guard.
+
+Final3,968 triangles:1,184 for the loaded variant and928 for each empty one,10.2% above the3,600-triangle frozen builder while adding missing physical frame/support features. All original source keys/properties/packing/pixels are immutable;12 altered-source inputs plus an unexpected original-property input are rejected. Cold/warm/reverse geometry, normals, descriptions and every material byte are identical; local UVs, fully opaque materials and the known computed-metadata pass-through are verified. Production generator bytes match the formatted inspected candidate. Full468 native loading, source/Lua packaging,316 regressions and Ruff pass.
+
+The first integration grew one atlas allocation to44,564,480 four-mip RGBA bytes. An exhaustive measured first-prefix split selects31/65 and restores the prior eight-page38,993,920-byte budget without reducing resolution or changing material pixels. Final11,904 target per-triangle RGBA samples, all points and normals exactly match selected refined-v7 exports; zero exclusions. All464 outside meshes/normals and327,816 actual RGBA samples remain exact, zero exclusions. No live/source/load-list/save changes. The Community computer-placement companion stays unlinked until the entire model pack is complete. Nine retained Luna/high builders continue rolling; final review and all fixes remain parent-owned.
+
+
+Full native loading passes 468 bindings, zero unresolved, 331,784
+triangles, max 4,962, 8 pages and 37.19 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-wheelbarrows-geometry-delta.json` verifies all 464 outside-target
+vertex/normal streams and source metadata against 95a145bb310c51ee2468f87c047ede65cea5c46c. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-wheelbarrows-before-20261119-121517` contains 497 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved wheelbarrows integration: `7c5784dff3fef4873f82695864f4b8781b0a15c2`.

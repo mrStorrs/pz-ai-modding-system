@@ -49,6 +49,8 @@ Trailing foliage bounds must not shift its box, and painted green boxes are not 
 For broadleaf plants, measure individual lobe outlines as well as the canopy.
 Build finite stem-supported leaves; a matching outer crown can hide the wrong leaf shape.
 
+Pad fixed-camera comparisons to contain the entire projected model and assert those bounds. A clipped source canvas can falsely improve overlap by hiding excess geometry during scale or position fitting.
+
 Record every requested sprite as modeled, already supported, or explicitly
 unresolved. Do not claim complete coverage from family counts alone. Separate
 wall signs/art, floor decals, freestanding objects, and multi-square pieces.
