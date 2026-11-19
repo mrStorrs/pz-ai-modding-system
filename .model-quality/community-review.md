@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **27/50 families and 94/468 variants reviewed.**
+2026-11-19. **28/50 families and 95/468 variants reviewed.**
 
-23 families and 374 variants are not yet completed. In-game checks remain pending.
+22 families and 373 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 263,202 triangles, maximum 4,962, 7 atlas pages, 36,208,640 RGBA
+Current native budget: 264,822 triangles, maximum 4,962, 7 atlas pages, 36,208,640 RGBA
 bytes with four mip levels (34.53 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -742,3 +742,25 @@ Rollback `.runtime/model-quality/community-microscopes-before-20261119-035333` c
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved microscopes integration: `2680b39e70203cc48ffe54a573c04f6993a209c9`.
+
+
+### Jelly test tubes — corrected six-vessel arrangement and native tabletop placement
+
+The original 25x28-pixel crop has six distinct pale rims in two diagonal rows of three, not the frozen candidate's four vessels. Counted and inspected each rim and corrected the actual finite geometry, preserving the original single N-facing sprite `DylansRandomFurniture03_2` and all metadata. Measured rim centres establish a shared 0.09375-unit lattice pitch, circular shells and equal heights. Each tube has a sealed beveled bottom, finite glass wall and rim, a real annular gap, and a separately closed teal fill seated on the inner floor. Hidden rear glass finish is inferred from the original sampled coating; no rack or substitute object was added.
+
+Corrected Surface34 authoring from floor-zero and the approximate comparison-only 34*0.0254 lift to the verified 34/96*2.4494896 native placement path. Actual PackLoads/Recipe/Cook tests pass floor and table heights 34/42. All six sealed bases bear on the common intended surface; 12 positive closed components have six supported roots and every fill reaches its corresponding floor. Six centre rays hit the recessed fill, six annular-gap rays remain empty below that fill, six rim rays hit physical top surfaces, six underside probes confirm finite bases, and all actual normals point outward. No alpha masking creates the cavities.
+
+Removed the source-dictionary palette mutation and replaced a full-canvas nearest-pixel finish search with cropped depth-owned source fields on the actual visible surfaces. All used materials are opaque, local UVs are valid, and cold/warm/reverse builds retain identical geometry, normals, descriptions and materials with original source keys/metadata/pixels unchanged. The source fit improves from IoU 0.684 / RGB MAE 31.35 for the frozen four-vessel geometry with comparison-only correct lift to IoU 0.80176 / MAE 7.67 for six physical tubes. Remaining differences are subpixel glass boundaries and baked source highlights; 25.0% sampled albedo channels reach white clipping under native exposure compensation, so the source's brightest glass is approximate. No exact color or hidden-side claim.
+
+Personally inspected the actual fixed-scale source pair and opaque/textured front/rear/side exports in `community-jelly-test-tube-parent/fixed-v1` and `neutral-v1-frs.png`. Production `refined-final` preserves those geometry/material results. Final packed geometry and normals match the reviewed export exactly; all 5,724 per-triangle RGBA samples match with zero exclusions and every used material rectangle is opaque. Packed closure/support/opening/native placement probes pass again. The model uses 1,908 triangles total, modest cropped materials and no additional atlas pages or allocated four-mip bytes. Source atlas/IDs/properties, other geometry, live install and saves are unchanged. Added the rim-counting check to the model skill.
+
+Full native loading passes 468 bindings, zero unresolved, 264,822
+triangles, max 4,962, 7 pages and 34.53 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-jelly-test-tube-geometry-delta.json` verifies all 467 outside-target
+vertex/normal streams and source metadata against 2680b39e70203cc48ffe54a573c04f6993a209c9. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-jelly-test-tube-before-20261119-052218` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved jelly-test-tube integration: `66ad5a04d8cafd98444029ace1d8474640d17c32`.

@@ -640,7 +640,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | industry_tk_02 / Fire Extinguisher / Box | 2 | Approved / committed | [community_fire_extinguisher_boxes](.runtime/model-quality/agent-rolling/community_fire_extinguisher_boxes/REPORT.md) | f67fd3624c2f59dfc5959995d4fa1faa9b20998b |
 | /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | industry_tk_02 / Machine | 4 | Approved / committed | [community_industrial_machines](.runtime/model-quality/agent-rolling/community_industrial_machines/REPORT.md) | c9963bb044a49dd73c50d5788037356945ecfad0 |
 | /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | industry_tk_02 / Cartbox | 3 | Approved / committed | [community_industrial_cartboxes](.runtime/model-quality/agent-rolling/community_industrial_cartboxes/REPORT.md) | 9c220088d87db647093548c2be0ebb9e883c7aad |
-| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansRandomFurniture03 / Jelly Test Tubes | 1 | Parent finishing / independent review | [community_jelly_test_tube](.runtime/model-quality/agent-rolling/community_jelly_test_tube/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansRandomFurniture03 / Jelly Test Tubes | 1 | Approved / committed | [community_jelly_test_tube](.runtime/model-quality/agent-rolling/community_jelly_test_tube/REPORT.md) | 66ad5a04d8cafd98444029ace1d8474640d17c32 |
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansJunkstacks02 / Junkpile | 64 | Parent finishing / independent review | [community_junkstacks2](.runtime/model-quality/agent-rolling/community_junkstacks2/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Large Plastic Bin | 2 | Approved / committed | [community_large_plastic_bins](.runtime/model-quality/agent-rolling/community_large_plastic_bins/REPORT.md) | 71d80596300ec1cf2bce0c3cbf449445e8e80231 |
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansOvergrown01 / Overgrown Object | 64 | Parent finishing / independent review | [community_overgrown_objects](.runtime/model-quality/agent-rolling/community_overgrown_objects/REPORT.md) | Pending |
@@ -856,12 +856,14 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_unicorn | cjsEstate393DModels | robin_furniture04 / Ro-Miku MD-LD / Record Box | 2 | Parent finishing / independent review | [estate_furniture04_22](.runtime/model-quality/agent-rolling/estate_furniture04_22/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsEstate393DModels | robin_furniture04 / Ro-Miku MD-PHP / Dec | 4 | Refining / reference matching | [estate_furniture04_28](.runtime/model-quality/agent-rolling/estate_furniture04_28/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsEstate393DModels | robin_furniture04 / Ro-Miku SPA-MBT / Dec | 2 | Refining / reference matching | [estate_furniture04_40](.runtime/model-quality/agent-rolling/estate_furniture04_40/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsEstate393DModels | robin_furniture04 / Ro-Miku SPA-MB / Bed | 4 | Refining / reference matching | [estate_furniture04_42](.runtime/model-quality/agent-rolling/estate_furniture04_42/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsEstate393DModels | robin_furniture04 / Ro-Miku SPA-MB / Bed | 4 | Parent finishing / independent review | [estate_furniture04_42](.runtime/model-quality/agent-rolling/estate_furniture04_42/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsEstate393DModels | robin_furniture04 / Ro-Miku MD-BR / Record Box | 1 | Refining / reference matching | [estate_furniture04_46](.runtime/model-quality/agent-rolling/estate_furniture04_46/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsEstate393DModels | robin_furniture04 / Ro-Miku VAX-M / Dec | 2 | Refining / reference matching | [estate_furniture04_48](.runtime/model-quality/agent-rolling/estate_furniture04_48/REPORT.md) | Pending |
-| /root/luna_resume_boiler_table | cjsEstate393DModels | robin_furniture04 / Ro-Miku Matrix / Painting | 2 | Refining / reference matching | [estate_furniture04_56](.runtime/model-quality/agent-rolling/estate_furniture04_56/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsEstate393DModels | robin_furniture04 / Ro-Miku Matrix / Painting | 2 | Parent finishing / independent review | [estate_furniture04_56](.runtime/model-quality/agent-rolling/estate_furniture04_56/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsEstate393DModels | robin_furniture04 / Ro-Miku VAX-MB / Record Box | 1 | Refining / reference matching | [estate_furniture04_47](.runtime/model-quality/agent-rolling/estate_furniture04_47/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsEstate393DModels | robin / Rella-Miku / Painting | 4 | Refining / reference matching | [estate_robin_0](.runtime/model-quality/agent-rolling/estate_robin_0/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsEstate393DModels | robin / Ro-2B / Painting | 2 | Refining / reference matching | [estate_robin_22](.runtime/model-quality/agent-rolling/estate_robin_22/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsEstate393DModels | robin / Ro-Aladin / Painting | 2 | Refining / reference matching | [estate_robin_14](.runtime/model-quality/agent-rolling/estate_robin_14/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -1311,7 +1313,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_plant_containers2** — Parent finishing / independent review; `.runtime/model-quality/community-plant-containers2-parent`.
 - **community_industrial_cartboxes** — Approved / committed; `.runtime/model-quality/community-industrial-cartboxes-parent`.
 - **community_industrial_machines** — Approved / committed; `.runtime/model-quality/community-industrial-machines-parent`.
-- **community_jelly_test_tube** — Parent finishing / independent review; `.runtime/model-quality/community-jelly-test-tube-parent`.
+- **community_jelly_test_tube** — Approved / committed; `.runtime/model-quality/community-jelly-test-tube-parent`.
 - **community_sloped_metal_shelves** — Approved / committed; `.runtime/model-quality/community-sloped-metal-shelves-parent`.
 - **community_short_plastic_bins** — Approved / committed; `.runtime/model-quality/community-short-plastic-bins-parent`.
 - **community_large_plastic_bins** — Approved / committed; `.runtime/model-quality/community-large-plastic-bins-parent`.
@@ -1526,6 +1528,8 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **estate_furniture04_24** — Parent finishing / independent review; `.runtime/model-quality/estate-furniture04-24-parent`.
 - **estate_furniture04_22** — Parent finishing / independent review; `.runtime/model-quality/estate-furniture04-22-parent`.
 - **estate_furniture04_16** — Parent finishing / independent review; `.runtime/model-quality/estate-furniture04-16-parent`.
+- **estate_furniture04_56** — Parent finishing / independent review; `.runtime/model-quality/estate-furniture04-56-parent`.
+- **estate_furniture04_42** — Parent finishing / independent review; `.runtime/model-quality/estate-furniture04-42-parent`.
 
 ## Gate before immediate reassignment
 

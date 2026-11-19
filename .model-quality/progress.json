@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "2680b39e70203cc48ffe54a573c04f6993a209c9",
+      "review_commit": "66ad5a04d8cafd98444029ace1d8474640d17c32",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1464,8 +1464,9 @@
           "sprites": [
             "DylansRandomFurniture03_2"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-jelly-test-tube-pack-review-v1",
+          "review_commit": "66ad5a04d8cafd98444029ace1d8474640d17c32"
         },
         "222d5aa69383": {
           "label": "DylansRandomFurniture03 / Microscope",

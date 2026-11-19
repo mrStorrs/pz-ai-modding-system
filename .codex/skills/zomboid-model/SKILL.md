@@ -136,6 +136,8 @@ inspection rather than an assumed index-to-rotation rule.
   three vertices alone can make a correct volume appear mostly empty.
   Count and mark individual source bays, shelves and supports, then verify those
   interior landmarks on the actual export; source projection can hide an extra shelf.
+  Count distinct rims and contents in occluded clusters before inferring a grid;
+  hidden bases can conceal extra vessels even when the overall bounds match.
   Match solid platform area and measured apertures: a dark painted patch does not
   establish a broad opening. Check other facings and the actual rim geometry.
   Check that source features hit their actual modeled parts, such as hub pixels

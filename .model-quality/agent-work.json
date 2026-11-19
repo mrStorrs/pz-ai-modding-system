@@ -10903,10 +10903,10 @@
         "DylansRandomFurniture03_2"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_jelly_test_tube",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "66ad5a04d8cafd98444029ace1d8474640d17c32",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15198,7 +15198,7 @@
         "robin_furniture04_45"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture04_42",
       "parent_findings": [],
       "approved_commit": null,
@@ -15251,7 +15251,7 @@
         "robin_furniture04_57"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture04_56",
       "parent_findings": [],
       "approved_commit": null,
@@ -15290,6 +15290,42 @@
       "agent": "/root/luna_resume_boiler_chair",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_0",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_robin_22",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin / Ro-2B / Painting",
+      "sprites": [
+        "robin_22",
+        "robin_23"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_22",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_robin_14",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin / Ro-Aladin / Painting",
+      "sprites": [
+        "robin_14",
+        "robin_15"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_14",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -17561,8 +17597,9 @@
     },
     {
       "family": "community_jelly_test_tube",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-jelly-test-tube-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-jelly-test-tube-parent",
+      "approved_commit": "66ad5a04d8cafd98444029ace1d8474640d17c32"
     },
     {
       "family": "community_sloped_metal_shelves",
@@ -18641,14 +18678,24 @@
       "family": "estate_furniture04_16",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/estate-furniture04-16-parent"
+    },
+    {
+      "family": "estate_furniture04_56",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-furniture04-56-parent"
+    },
+    {
+      "family": "estate_furniture04_42",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-furniture04-42-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Rebuild Community microscopes with supported optics, round eyecups and correct tabletop placement committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "2680b39e70203cc48ffe54a573c04f6993a209c9",
-    "last_approved_asset_commit": "2680b39e70203cc48ffe54a573c04f6993a209c9",
-    "visual_evidence": ".runtime/model-quality/community-microscopes-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-microscopes-v1-build.log",
+    "status": "Correct Community jelly test-tube count, physical openings and tabletop placement committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "66ad5a04d8cafd98444029ace1d8474640d17c32",
+    "last_approved_asset_commit": "66ad5a04d8cafd98444029ace1d8474640d17c32",
+    "visual_evidence": ".runtime/model-quality/community-jelly-test-tube-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-jelly-test-tube-v2-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
