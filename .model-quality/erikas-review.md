@@ -121,3 +121,10 @@ Rollback `.runtime/model-quality/erikas-refined-litter-objects-before-20261118-1
 before integration. No live, source, map, load-list or save changes. Live commit `de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47` unchanged.
 
 Approved refined-litter-objects integration: `739177dfc0167a820e6a761cca91349b13f4cd40`.
+
+
+## Completed pack installation
+
+The closed-game installation fast-forwarded the clean primary and existing live symlink to approved `739177dfc0167a820e6a761cca91349b13f4cd40`. All 76 variants across six families are reviewed. Every installed file matches the private reviewed worktree byte-for-byte. Active native parser, source hashes, registration, 42.22/common packaging and dependencies pass again on the installed path; 76 bindings, 50,982 triangles, zero unresolved. No game was launched; in-game behavior and measured frame times remain pending.
+
+Rollback `.runtime/model-quality/erikas-preinstall-20261118-202848` contains 90 previous mod files and seven configuration files, all SHA-verified. All seven live configuration files remain unchanged. No map, load-list or save changes. Receipt `.runtime/model-quality/erikas-install-rollback.json`; installed validation `.runtime/model-quality/erikas-installed-validation.log`.

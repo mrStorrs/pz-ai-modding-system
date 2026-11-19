@@ -15,7 +15,7 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsCathayaValley3DModels | 50/88 | 147/256 | In progress | Pending update | pending |
 | cjsCommunityTilePack3DModels | 11/50 | 51/468 | In progress | Pending update | pending |
 | cjsConstown3DModels | 0/91 | 0/231 | Queued | Baseline installed | pending |
-| cjsErikasTiles3DModels | 6/6 | 76/76 | Model-complete | Pending update | pending |
+| cjsErikasTiles3DModels | 6/6 | 76/76 | Model-complete | Yes | pending |
 | cjsEstate393DModels | 0/188 | 0/610 | Queued | Baseline installed | pending |
 | cjsGrapeseed3DModels | 0/82 | 0/267 | Queued | Baseline installed | pending |
 | cjsHavenFall3DModels | 0/252 | 0/836 | Queued | Baseline installed | pending |

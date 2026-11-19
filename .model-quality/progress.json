@@ -2647,7 +2647,7 @@
     "cjsErikasTiles3DModels": {
       "source": "cjsErikasTiles3DModels",
       "review_commit": "739177dfc0167a820e6a761cca91349b13f4cd40",
-      "installed_commit": "de5de1a7ccd9d4a6a1614dd4abcd6b902558ee47",
+      "installed_commit": "739177dfc0167a820e6a761cca91349b13f4cd40",
       "runtime": "pending",
       "families": {
         "0a5089165dfb": {
