@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "66ad5a04d8cafd98444029ace1d8474640d17c32",
+      "review_commit": "5cba3cff517c7cb833e9a4aec958dbb28a16fced",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1094,8 +1094,9 @@
             "DylansGardenStuff01_62",
             "DylansGardenStuff01_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-yellow-lawnmowers-pack-review-v1",
+          "review_commit": "5cba3cff517c7cb833e9a4aec958dbb28a16fced"
         },
         "ac529d13216a": {
           "label": "DylansGardenStuff02",

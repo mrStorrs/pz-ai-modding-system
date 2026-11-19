@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **28/50 families and 95/468 variants reviewed.**
+2026-11-19. **29/50 families and 99/468 variants reviewed.**
 
-22 families and 373 variants are not yet completed. In-game checks remain pending.
+21 families and 369 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 264,822 triangles, maximum 4,962, 7 atlas pages, 36,208,640 RGBA
+Current native budget: 274,428 triangles, maximum 4,962, 7 atlas pages, 36,208,640 RGBA
 bytes with four mip levels (34.53 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -764,3 +764,27 @@ Rollback `.runtime/model-quality/community-jelly-test-tube-before-20261119-05221
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved jelly-test-tube integration: `66ad5a04d8cafd98444029ace1d8474640d17c32`.
+
+
+### Yellow lawnmowers — four measured rigid facings, sloped deck and supported catcher
+
+Personally inspected all original `DylansGardenStuff01_60..63` canvases and source properties, then the actual exported textured/opaque front/rear/side and fixed-scale source comparisons. Rebuilt the draft's overwide, tall constant-height deck as a rounded rectangular pressed shell with a low sloping front toe. Replaced the small rounded rear shroud with the observed sloped pale cover and original printed label; corrected the lower orange motor, black recoil cap, chamfered crankcase and finite pale front/side casing details. The black undercarriage stays below the deck. Source deck markings remain source-owned paint, rather than an unsupported floating sticker box.
+
+Moved and reshaped the grass catcher behind the cover with its observed rising rear profile and finite hollow interior. Actual bidirectional intersection/containment/coplanar contact checks caught floating draft supports; rebuilt the two under-bag rails and handle bases into the deck and catcher. Every final facing has 49 positive closed components, four tire roots and no unsupported component. Rays through each actual mouth enter the real cavity and first hit its deep inner rear cap at canonical Y=-0.704; offset rays hit the finite mouth rim. Normals are outward on all serialized faces. No source alpha hides geometry or makes an opening.
+
+Counted the four wheels and replaced hollow torus proxies with solid closed four-ring tire profiles, real side caps, hubs and axles. Each tire is genus zero; inverse-transform measurements preserve circular radii to below 1.5e-7. Native PackLoads/Recipe/Cook verifies floor0, height0.638655305, eight tire tangent vertices and stance area0.1961981 in every facing. No invented flat floor or placement-property change. Jointly fitted original ground tangencies and grip endpoints across all four facings: common wheel/handle dimensions, proper rigid yaw and XY anchor translations only; landmark residuals are 0.56–2.49 source pixels. Actual final exports undo to the same geometry within 1.5e-7, without height-dependent shearing or source-camera changes.
+
+Fixed-scale source IoU improves draft0.50870/0.53065/0.62050/0.59239 to0.82449/0.82449/0.74903/0.74912. Lit RGB MAE improves49.78/46.69/32.69/36.87 to17.72/17.51/23.27/22.79. Remaining differences include soft fabric/paint boundaries, small hardware highlights and the source's slightly inconsistent opposing-view dimensions; hidden joinery/finishes are inferred. Source-fitted uniform coatings keep unprinted motor, rubber and metal clean, while cropped depth-owned fields retain deck/cover markings and fabric variation. Highlight clipping is below0.07% of sampled albedo channels. Geometry is2,428 triangles per facing, 9,712 total, versus3,312 each in the frozen draft (26.7% fewer).
+
+Final visual evidence is `community-yellow-lawnmowers-parent/refined-final-v2`, `fixed-final-v2` and `neutral-final-v2-frs.png`. Original source keys, metadata, pixels and properties remain unchanged. Strict source hashes/packing and source-sampled material guards reject unexpected art; cold/warm/reverse geometry, normals, descriptions and material bytes match, local UVs pass, every material is opaque, and production AST matches the reviewed candidate. Final packed geometry/normals match exactly and all29,136 per-triangle RGBA samples agree with zero boundary exclusions. Used packed UV rectangles are opaque; constant-coating faces collapse to a single opaque UV, avoiding mip-gradient issues. Packed closure/support, cavity, circular tire/rigid-facing and native stance checks all pass again. Full-pack pages and four-mip allocation remain unchanged; no per-frame Lua or runtime scan was added.
+
+Full native loading passes 468 bindings, zero unresolved, 274,428
+triangles, max 4,962, 7 pages and 34.53 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-yellow-lawnmowers-geometry-delta.json` verifies all 464 outside-target
+vertex/normal streams and source metadata against 66ad5a04d8cafd98444029ace1d8474640d17c32. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-yellow-lawnmowers-before-20261119-052905` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved yellow-lawnmowers integration: `5cba3cff517c7cb833e9a4aec958dbb28a16fced`.

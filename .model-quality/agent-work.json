@@ -10809,10 +10809,10 @@
         "DylansGardenStuff01_63"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_yellow_lawnmowers",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "5cba3cff517c7cb833e9a4aec958dbb28a16fced",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15122,7 +15122,7 @@
         "robin_furniture04_35"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture04_32",
       "parent_findings": [],
       "approved_commit": null,
@@ -15160,7 +15160,7 @@
         "robin_furniture04_31"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture04_28",
       "parent_findings": [],
       "approved_commit": null,
@@ -15178,7 +15178,7 @@
         "robin_furniture04_41"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture04_40",
       "parent_findings": [],
       "approved_commit": null,
@@ -15215,7 +15215,7 @@
         "robin_furniture04_46"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture04_46",
       "parent_findings": [],
       "approved_commit": null,
@@ -15233,7 +15233,7 @@
         "robin_furniture04_49"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture04_48",
       "parent_findings": [],
       "approved_commit": null,
@@ -15268,7 +15268,7 @@
         "robin_furniture04_47"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture04_47",
       "parent_findings": [],
       "approved_commit": null,
@@ -15288,7 +15288,7 @@
         "robin_3"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_0",
       "parent_findings": [],
       "approved_commit": null,
@@ -15306,7 +15306,7 @@
         "robin_23"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_22",
       "parent_findings": [],
       "approved_commit": null,
@@ -15324,8 +15324,254 @@
         "robin_15"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_14",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_robin_20",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin / Ro-Bath AP01 / Painting",
+      "sprites": [
+        "robin_20",
+        "robin_21"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_20",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_robin_52",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin / Ro-Bath AP02 / Painting",
+      "sprites": [
+        "robin_52",
+        "robin_53"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_52",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_robin_54",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin / Ro-Bath AP03 / Painting",
+      "sprites": [
+        "robin_54",
+        "robin_55"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_54",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_robin_38",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin / Ro-Bunny Girl / Painting",
+      "sprites": [
+        "robin_38",
+        "robin_39"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_38",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_robin_34",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin / Ro-Madame Curie / Painting",
+      "sprites": [
+        "robin_34",
+        "robin_35"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_34",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_robin_56",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin / Ro-Miku AP / Painting",
+      "sprites": [
+        "robin_56",
+        "robin_57",
+        "robin_58",
+        "robin_59"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_56",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_robin_36",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin / Ro-Miku Cheongsam / Painting",
+      "sprites": [
+        "robin_36",
+        "robin_37"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_36",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_robin_40",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin / Ro-Miku Dancer / Painting",
+      "sprites": [
+        "robin_40",
+        "robin_41"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_40",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_robin_44",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin / Ro-Miku PorscheCGT / Painting",
+      "sprites": [
+        "robin_44",
+        "robin_45",
+        "robin_46",
+        "robin_47"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_44",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_robin_8",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin / Ro-Miku Singer / Painting",
+      "sprites": [
+        "robin_8",
+        "robin_9",
+        "robin_10",
+        "robin_11",
+        "robin_12",
+        "robin_13"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_8",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_robin_48",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin / Ro-Miku TAB / Painting",
+      "sprites": [
+        "robin_48",
+        "robin_49",
+        "robin_50",
+        "robin_51"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_48",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_robin_16",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin / Ro-Periodic Table / Painting",
+      "sprites": [
+        "robin_16",
+        "robin_17",
+        "robin_18",
+        "robin_19"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_16",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_robin_32",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin / Ro-Quiet / Painting",
+      "sprites": [
+        "robin_32",
+        "robin_33"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_32",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -17575,8 +17821,9 @@
     },
     {
       "family": "community_yellow_lawnmowers",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-yellow-lawnmowers-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-yellow-lawnmowers-parent",
+      "approved_commit": "5cba3cff517c7cb833e9a4aec958dbb28a16fced"
     },
     {
       "family": "community_plant_containers2",
@@ -18688,14 +18935,79 @@
       "family": "estate_furniture04_42",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/estate-furniture04-42-parent"
+    },
+    {
+      "family": "estate_furniture04_48",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-furniture04-48-parent"
+    },
+    {
+      "family": "estate_robin_22",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-robin-22-parent"
+    },
+    {
+      "family": "estate_furniture04_47",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-furniture04-47-parent"
+    },
+    {
+      "family": "estate_robin_14",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-robin-14-parent"
+    },
+    {
+      "family": "estate_robin_52",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-robin-52-parent"
+    },
+    {
+      "family": "estate_robin_38",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-robin-38-parent"
+    },
+    {
+      "family": "estate_robin_20",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-robin-20-parent"
+    },
+    {
+      "family": "estate_furniture04_32",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-furniture04-32-parent"
+    },
+    {
+      "family": "estate_robin_0",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-robin-0-parent"
+    },
+    {
+      "family": "estate_furniture04_46",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-furniture04-46-parent"
+    },
+    {
+      "family": "estate_furniture04_40",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-furniture04-40-parent"
+    },
+    {
+      "family": "estate_robin_34",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-robin-34-parent"
+    },
+    {
+      "family": "estate_furniture04_28",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-furniture04-28-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Correct Community jelly test-tube count, physical openings and tabletop placement committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "66ad5a04d8cafd98444029ace1d8474640d17c32",
-    "last_approved_asset_commit": "66ad5a04d8cafd98444029ace1d8474640d17c32",
-    "visual_evidence": ".runtime/model-quality/community-jelly-test-tube-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-jelly-test-tube-v2-build.log",
+    "status": "Rebuild Community yellow mowers with measured deck, catcher, handle and solid tires committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "5cba3cff517c7cb833e9a4aec958dbb28a16fced",
+    "last_approved_asset_commit": "5cba3cff517c7cb833e9a4aec958dbb28a16fced",
+    "visual_evidence": ".runtime/model-quality/community-yellow-lawnmowers-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-yellow-lawnmowers-v1-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
