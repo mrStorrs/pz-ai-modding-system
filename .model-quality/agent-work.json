@@ -11164,10 +11164,10 @@
         "trash_containers_tk_01_7"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_short_plastic_bins",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "cd3ad79edc52aaa4d4562461e08086db448f0ac5",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -11236,7 +11236,7 @@
         "trash_containers_tk_01_63"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_closed_brown_dumpsters",
       "parent_findings": [],
       "approved_commit": null,
@@ -11260,7 +11260,7 @@
         "trash_containers_tk_01_55"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_tipped_brown_dumpsters",
       "parent_findings": [],
       "approved_commit": null,
@@ -11324,6 +11324,40 @@
       "agent": "/root/luna_resume_boiler_table",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/community_bollard_chains",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_domed_garbage_bin",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "trash_containers_tk_01 / Domed Garbage Bin",
+      "sprites": [
+        "trash_containers_tk_01_10"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_domed_garbage_bin",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_industrial_crate",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "industry_ddd_01 / Crate",
+      "sprites": [
+        "industry_ddd_01_9"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_industrial_crate",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -13586,8 +13620,9 @@
     },
     {
       "family": "community_short_plastic_bins",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-short-plastic-bins-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-short-plastic-bins-parent",
+      "approved_commit": "cd3ad79edc52aaa4d4562461e08086db448f0ac5"
     },
     {
       "family": "community_large_plastic_bins",
@@ -13603,14 +13638,24 @@
       "family": "community_open_green_dumpsters",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/community-open-green-dumpsters-parent"
+    },
+    {
+      "family": "community_closed_brown_dumpsters",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-closed-brown-dumpsters-parent"
+    },
+    {
+      "family": "community_tipped_brown_dumpsters",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-tipped-brown-dumpsters-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community paintings with source-fitted finite frames and original art committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "68c4a7ac2a357c1f602e71d474291259fda71076",
-    "last_approved_asset_commit": "68c4a7ac2a357c1f602e71d474291259fda71076",
-    "visual_evidence": ".runtime/model-quality/community-framed-waterbeach-paintings-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-framed-waterbeach-paintings-v1-build.log",
+    "status": "Refine Community open bins with true cavities and surface-specific finishes committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "cd3ad79edc52aaa4d4562461e08086db448f0ac5",
+    "last_approved_asset_commit": "cd3ad79edc52aaa4d4562461e08086db448f0ac5",
+    "visual_evidence": ".runtime/model-quality/community-hollow-short-plastic-bins-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-hollow-short-plastic-bins-v1-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

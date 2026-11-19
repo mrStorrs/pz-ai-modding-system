@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "68c4a7ac2a357c1f602e71d474291259fda71076",
+      "review_commit": "cd3ad79edc52aaa4d4562461e08086db448f0ac5",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1669,8 +1669,9 @@
             "trash_containers_tk_01_6",
             "trash_containers_tk_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-hollow-short-plastic-bins-pack-review-v1",
+          "review_commit": "cd3ad79edc52aaa4d4562461e08086db448f0ac5"
         },
         "4cefdcc9d8cc": {
           "label": "trash_containers_tk_01 / Tall Plastic Bin",
