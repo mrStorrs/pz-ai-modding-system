@@ -1,11 +1,11 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **5/50 families and 42/468 variants reviewed.**
+2026-11-18. **6/50 families and 43/468 variants reviewed.**
 
-45 families and 426 variants are not yet completed. In-game checks remain pending.
+44 families and 425 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 212,764 triangles, maximum 1,578, 5 atlas pages, 25,067,520 RGBA
-bytes with four mip levels (23.91 MiB).
+Current native budget: 213,434 triangles, maximum 1,578, 6 atlas pages, 26,460,160 RGBA
+bytes with four mip levels (25.23 MiB).
 These are static asset checks; in-game checks remain pending.
 All 310 offline regressions.
 
@@ -122,3 +122,31 @@ Rollback `.runtime/model-quality/community-rounded-tall-plastic-bins-before-2026
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved rounded-tall-plastic-bins integration: `9d927698af6e1d7253734bee14c008ad6a5d132d`.
+
+
+## Framed wooden crate: real seams, opaque geometry and authored surface
+
+Parent reviewed industry_ddd_01_9 original pixels and all metadata: closed wooden shipping crate with five top boards, five side planks per side, corner stiles, upper/lower rails and pale folded protectors. No Facing/grid is authored; this is one independently placed object, not a grid assembly. All container/stack/table properties remain exact.
+
+Parent opens actual narrow plank seams backed by a load-bearing core instead of overlapping all planks flush. Timbers and corner protectors meet through finite intersections. The recessed five-board top now matches the actual Surface=32 placement plane, .816496495 high, below the raised rim/caps. The reported .408-height concern assumed tile scale1; active stock Core.getTileScale bytecode returns constant2. The installed TileGeometryEditor formula and five independent actual-OBJ rays verify the correct plane; flags are unchanged. Parent fits the actual solid geometry to the original alpha silhouette while preserving both Z=0 and this authored tabletop plane. No source alpha is used to trim away excess geometry or create holes.
+
+Source ownership/raster visibility keeps metal paint on protectors and wood grain on wood, extending each inferred hidden finish from its own sampled surface. Hidden board grain is rectified from source surface coordinates and follows each board/rail direction. Original full-detail visible grain is retained; a half-resolution trial and a flat-metal trial were rejected for inferior appearance. Pixel-center/padded-UV sampling and compensation with real geometric normals improve independent lit RGB error from 14.1582 to 2.49530. Actual source silhouette IoU improves from .946517 to .959486. Small pixel-edge/corner-shoe deviations and inferred hidden grain remain; about .00575 of sampled albedo channels clip at the native lighting gamut, without emission or false normals.
+
+All 58 actual serialized components have directed closed positive genus-zero shells, no duplicate/degenerate/nonmanifold faces and outward effective normals. Triangle contact graphs connect every part to a finite ground support; all five top-board rays hit the exact authored surface. Installed PackLoads/Recipe/Cook probing of the actual final asset gives floor Z=0, 18 downward floor triangles with area .590312522907, and native height .855829179 including raised caps. Actual exported neutral and textured fixed-camera alpha arrays are pixel-exact, proving transparent art conceals no geometry. Parent personally viewed actual neutral F/R/S, final textured F/R/S and the fixed-scale original/final pair.
+
+Full-detail fields share visible wood by orientation, retain small protector patches, and reuse directional inferred grain. Giving this single texture-heavy crate its own small atlas avoids doubling the previous shared page's width. Full pack now uses six pages / 26,460,160 four-mip RGBA bytes: +1,392,640 bytes (+1.328125 MiB), instead of the rejected +5,570,560-byte shared-page layout. The offline exception is scoped to this Community sprite; other owners and their packing are unchanged. One extra atlas page is an explicit texture/batching tradeoff, not a measured frame-time claim. Geometry remains 680 triangles with no runtime scans or Lua changes.
+
+Evidence: .runtime/model-quality/community-industrial-crate-parent/parent-geometry-v6.json, parent-source-cache-v6.json, parent-final-equivalence.json, neutral-final-geometry.json, neutral-final-fixed.png, neutral-final-frs.png, native-floor-final.json, surface-placement-review.json, silhouette-fit.json, parent-fixed-final.json, fixed-final/ and community-framed-wooden-crate-pack-review-v1/. Final geometry/normals equal the reviewed full-detail refined-v6 candidate and formatted production AST is equivalent. Cold/warm geometry/materials, local UVs and original source hashes pass. All 467 outside-target vertex/normal streams and source metadata remain exact. Updated BUILDER_CONTRACT makes neutral opaque source/FRS checks mandatory; every currently refining lane was notified without returning any frozen-family fix to agents.
+
+Current 42.22/common layout, registration and target/Viewpoint dependencies retained. Primary/live remains clean at de4dffdd0b3116add33460e0f9fd4b85d19a9c7f; the game is running and partial Community stays private. No live/source/map/load-list/save writes. Static/native checks do not establish in-game placement, stacking behavior or measured frame times.
+
+Full native loading passes 468 bindings, zero unresolved, 213,434
+triangles, max 1,578, 6 pages and 25.23 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-framed-wooden-crate-geometry-delta.json` verifies all 467 outside-target
+vertex/normal streams and source metadata against 9d927698af6e1d7253734bee14c008ad6a5d132d. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-framed-wooden-crate-before-20261118-165130` contains 491 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved framed-wooden-crate integration: `2ebc49e026478024a7fb8adf3b93819ee8f99026`.

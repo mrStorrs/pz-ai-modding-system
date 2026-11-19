@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "9d927698af6e1d7253734bee14c008ad6a5d132d",
+      "review_commit": "2ebc49e026478024a7fb8adf3b93819ee8f99026",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1612,8 +1612,9 @@
           "sprites": [
             "industry_ddd_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-framed-wooden-crate-pack-review-v1",
+          "review_commit": "2ebc49e026478024a7fb8adf3b93819ee8f99026"
         },
         "6d9fd54b8bc2": {
           "label": "industry_tk_02 / Cartbox",

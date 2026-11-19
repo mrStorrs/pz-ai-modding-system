@@ -10619,7 +10619,7 @@
         "DylansJunkstacks01_9"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_junkstacks1",
       "parent_findings": [],
       "approved_commit": null,
@@ -10973,7 +10973,7 @@
         "DylansJunkstacks02_9"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_junkstacks2",
       "parent_findings": [],
       "approved_commit": null,
@@ -11322,7 +11322,7 @@
         "city_deco_tk_01_9"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_bollard_chains",
       "parent_findings": [],
       "approved_commit": null,
@@ -11339,7 +11339,7 @@
         "trash_containers_tk_01_10"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_domed_garbage_bin",
       "parent_findings": [],
       "approved_commit": null,
@@ -11356,10 +11356,10 @@
         "industry_ddd_01_9"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_industrial_crate",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "2ebc49e026478024a7fb8adf3b93819ee8f99026",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -11373,7 +11373,7 @@
         "city_deco_tk_01_8"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_yellow_bollard_post",
       "parent_findings": [],
       "approved_commit": null,
@@ -11391,7 +11391,7 @@
         "DylansGardenStuff02_53"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_garden_objects2",
       "parent_findings": [],
       "approved_commit": null,
@@ -11411,7 +11411,7 @@
         "pineville_containers_39"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_grey_big_safe",
       "parent_findings": [],
       "approved_commit": null,
@@ -11431,8 +11431,266 @@
         "pineville_containers_35"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_red_steel_toolbox",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_grey_wall_locker",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_containers / Grey Wall / Locker",
+      "sprites": [
+        "pineville_containers_4",
+        "pineville_containers_5",
+        "pineville_containers_6",
+        "pineville_containers_7"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_grey_wall_locker",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_white_metal_locker",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_containers / White metal / Locker",
+      "sprites": [
+        "pineville_containers_16",
+        "pineville_containers_17",
+        "pineville_containers_18",
+        "pineville_containers_19"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_white_metal_locker",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_grey_open_wall_locker",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_containers / Grey Wall / Locker Without door",
+      "sprites": [
+        "pineville_containers_20",
+        "pineville_containers_21",
+        "pineville_containers_22",
+        "pineville_containers_23"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_grey_open_wall_locker",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_red_open_wall_locker",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_containers / Red Wall / Locker Without door",
+      "sprites": [
+        "pineville_containers_12",
+        "pineville_containers_13",
+        "pineville_containers_14",
+        "pineville_containers_15"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_red_open_wall_locker",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_large_vhs_shelves",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_containers / Large VHS / Shelves",
+      "sprites": [
+        "pineville_containers_40",
+        "pineville_containers_41",
+        "pineville_containers_42",
+        "pineville_containers_43",
+        "pineville_containers_44",
+        "pineville_containers_45",
+        "pineville_containers_46",
+        "pineville_containers_47"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_large_vhs_shelves",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_small_military_chest",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_tiles_02 / Small wooden / military chest",
+      "sprites": [
+        "pineville_tiles_02_42",
+        "pineville_tiles_02_43"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_small_military_chest",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_stacked_military_chests",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_tiles_02 / Small wooden / military chest x2",
+      "sprites": [
+        "pineville_tiles_02_50",
+        "pineville_tiles_02_51"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_stacked_military_chests",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_ice_fridge",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_tiles_03 / Ice / Fridge",
+      "sprites": [
+        "pineville_tiles_03_40",
+        "pineville_tiles_03_41"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_ice_fridge",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_old_grey_shelves",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_tiles_02 / Light gray / old shelves",
+      "sprites": [
+        "pineville_tiles_02_36",
+        "pineville_tiles_02_37",
+        "pineville_tiles_02_38",
+        "pineville_tiles_02_39"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_old_grey_shelves",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_light_grey_drawers1",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_tiles_02 / Light gray / drawers 01",
+      "sprites": [
+        "pineville_tiles_02_52",
+        "pineville_tiles_02_53",
+        "pineville_tiles_02_54",
+        "pineville_tiles_02_55"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_light_grey_drawers1",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_light_grey_drawers2",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_tiles_02 / Light gray / drawers 02",
+      "sprites": [
+        "pineville_tiles_02_44",
+        "pineville_tiles_02_45",
+        "pineville_tiles_02_46",
+        "pineville_tiles_02_47"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_light_grey_drawers2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_grey_coffee_machine",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_tiles_02 / Gray / coffee machine",
+      "sprites": [
+        "pineville_tiles_02_68",
+        "pineville_tiles_02_69",
+        "pineville_tiles_02_70",
+        "pineville_tiles_02_71"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_grey_coffee_machine",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_valutech_vinyl_player",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_table_tiles_01 / ValuTech / vinyl player",
+      "sprites": [
+        "pineville_table_tiles_01_1",
+        "pineville_table_tiles_01_2",
+        "pineville_table_tiles_01_3",
+        "pineville_table_tiles_01_4"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_valutech_vinyl_player",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -13744,16 +14002,82 @@
     },
     {
       "family": "community_industrial_crate",
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-industrial-crate-parent",
+      "approved_commit": "2ebc49e026478024a7fb8adf3b93819ee8f99026"
+    },
+    {
+      "family": "community_bollard_chains",
       "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-industrial-crate-parent"
+      "artifacts": ".runtime/model-quality/community-bollard-chains-parent"
+    },
+    {
+      "family": "community_yellow_bollard_post",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-yellow-bollard-post-parent"
+    },
+    {
+      "family": "constown_grey_big_safe",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-grey-big-safe-parent"
+    },
+    {
+      "family": "constown_red_steel_toolbox",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-red-steel-toolbox-parent"
+    },
+    {
+      "family": "community_garden_objects2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-garden-objects2-parent"
+    },
+    {
+      "family": "community_junkstacks2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-junkstacks2-parent"
+    },
+    {
+      "family": "constown_grey_wall_locker",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-grey-wall-locker-parent"
+    },
+    {
+      "family": "community_domed_garbage_bin",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-domed-garbage-bin-parent"
+    },
+    {
+      "family": "constown_grey_open_wall_locker",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-grey-open-wall-locker-parent"
+    },
+    {
+      "family": "constown_white_metal_locker",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-white-metal-locker-parent"
+    },
+    {
+      "family": "constown_stacked_military_chests",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-stacked-military-chests-parent"
+    },
+    {
+      "family": "constown_large_vhs_shelves",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-large-vhs-shelves-parent"
+    },
+    {
+      "family": "community_junkstacks1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-junkstacks1-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community tall bins with symmetric shells and source-specific finishes committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "9d927698af6e1d7253734bee14c008ad6a5d132d",
-    "last_approved_asset_commit": "9d927698af6e1d7253734bee14c008ad6a5d132d",
-    "visual_evidence": ".runtime/model-quality/community-rounded-tall-plastic-bins-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-rounded-tall-plastic-bins-v1-build.log",
+    "status": "Refine Community wooden crate with real plank seams and authored tabletop height committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "2ebc49e026478024a7fb8adf3b93819ee8f99026",
+    "last_approved_asset_commit": "2ebc49e026478024a7fb8adf3b93819ee8f99026",
+    "visual_evidence": ".runtime/model-quality/community-framed-wooden-crate-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-framed-wooden-crate-v1-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

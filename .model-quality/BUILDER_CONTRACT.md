@@ -43,3 +43,5 @@ Check corresponding floor, cap, rim and panel-corner positions as well as the ov
 Edge valence two and positive total volume do not prove consistent outward winding. Require opposite directed pairs on every shared edge, including cavity ceilings, floors and side walls; verify actual serialized openings with rays to their real inner surfaces.
 
 Projected texture cache keys must distinguish source variants when base material names are shared; include the source/facing namespace and verify material pixel bytes in cold, warm and reverse build order.
+
+For solid furniture, always compare neutral opaque geometry in the fixed source camera and front/rear/side views. Source alpha must not conceal excess geometry or substitute for real openings.
