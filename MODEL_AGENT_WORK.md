@@ -613,7 +613,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Stacked Wooden Cases | 1 | Approved / committed | [community_stacked_wooden_cases](.runtime/model-quality/agent-rolling/community_stacked_wooden_cases/REPORT.md) | 493f37fb65216e7e306ad5237cb7aca00d8492ee |
 | /root/luna_resume_unicorn | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Wooden containers | 2 | Parent finishing / independent review | [community_wooden_containers](.runtime/model-quality/agent-rolling/community_wooden_containers/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Red / Lawnmower | 2 | Parent finishing / independent review | [community_red_lawnmower](.runtime/model-quality/agent-rolling/community_red_lawnmower/REPORT.md) | Pending |
-| /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | DylansClutter01 / Musical Instrument | 2 | Parent finishing / independent review | [community_musical_instruments](.runtime/model-quality/agent-rolling/community_musical_instruments/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | DylansClutter01 / Musical Instrument | 2 | Approved / committed | [community_musical_instruments](.runtime/model-quality/agent-rolling/community_musical_instruments/REPORT.md) | f0bb0862665106037dabf4407060157724460dd1 |
 | /root/luna_resume_ladder | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Garden Gnome | 2 | Approved / committed | [community_garden_gnomes](.runtime/model-quality/agent-rolling/community_garden_gnomes/REPORT.md) | b3c3a44725ed4c313194505bcccb022c826ce08c |
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Wheelbarrow | 4 | Parent finishing / independent review | [community_wheelbarrows](.runtime/model-quality/agent-rolling/community_wheelbarrows/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Used Cardboard Crates | 4 | Parent finishing / independent review | [community_used_cardboard_crates](.runtime/model-quality/agent-rolling/community_used_cardboard_crates/REPORT.md) | Pending |
@@ -748,18 +748,26 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_sundries1 | cjsConstown3DModels | pineville_tiles_03 / Strip stand | 1 | Parent finishing / independent review | [constown_strip_stand](.runtime/model-quality/agent-rolling/constown_strip_stand/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsConstown3DModels | pineville_tiles_01 / Orgy today! / poster | 2 | Parent finishing / independent review | [constown_party_poster](.runtime/model-quality/agent-rolling/constown_party_poster/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsConstown3DModels | pineville_tiles_03 / Strip stand with stairs | 1 | Parent finishing / independent review | [constown_strip_stand_stairs](.runtime/model-quality/agent-rolling/constown_strip_stand_stairs/REPORT.md) | Pending |
-| /root/luna_resume_boiler_table | cjsEstate393DModels | robin_cooking01 / Ro-Miku Lab-CC / Counter | 4 | Refining / reference matching | [estate_lab_corner_counter](.runtime/model-quality/agent-rolling/estate_lab_corner_counter/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsEstate393DModels | robin_cooking01 / Ro-Miku Lab-CC / Counter | 4 | Parent finishing / independent review | [estate_lab_corner_counter](.runtime/model-quality/agent-rolling/estate_lab_corner_counter/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsEstate393DModels | robin_cooking01 / Ro-Miku Lab-CM / Counter | 4 | Parent finishing / independent review | [estate_lab_middle_counter](.runtime/model-quality/agent-rolling/estate_lab_middle_counter/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsEstate393DModels | robin_cooking01 / Ro-Miku Lab-CS / Sink | 2 | Refining / reference matching | [estate_lab_sink](.runtime/model-quality/agent-rolling/estate_lab_sink/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsEstate393DModels | robin_cooking01 / Ro-Miku Lab-CS / Sink | 2 | Parent finishing / independent review | [estate_lab_sink](.runtime/model-quality/agent-rolling/estate_lab_sink/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsEstate393DModels | robin_cooking01 / Ro-Miku MK-BCC / Counter | 4 | Parent finishing / independent review | [estate_black_corner_counter](.runtime/model-quality/agent-rolling/estate_black_corner_counter/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsEstate393DModels | robin_cooking01 / Ro-Miku MK-BCM / Counter | 4 | Parent finishing / independent review | [estate_black_middle_counter](.runtime/model-quality/agent-rolling/estate_black_middle_counter/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | cjsEstate393DModels | robin_cooking01 / Ro-Miku MK-WCC / Counter | 4 | Refining / reference matching | [estate_white_corner_counter](.runtime/model-quality/agent-rolling/estate_white_corner_counter/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsEstate393DModels | robin_cooking01 / Ro-Miku MK-WCM / Counter | 4 | Refining / reference matching | [estate_white_middle_counter](.runtime/model-quality/agent-rolling/estate_white_middle_counter/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsEstate393DModels | robin_cooking01 / Ro-Miku MK-WCC / Counter | 4 | Parent finishing / independent review | [estate_white_corner_counter](.runtime/model-quality/agent-rolling/estate_white_corner_counter/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsEstate393DModels | robin_cooking01 / Ro-Miku MK-WCM / Counter | 4 | Parent finishing / independent review | [estate_white_middle_counter](.runtime/model-quality/agent-rolling/estate_white_middle_counter/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsEstate393DModels | robin_cooking01 / Ro-Miku MK-WCS / Sink | 4 | Refining / reference matching | [estate_white_sink_counter](.runtime/model-quality/agent-rolling/estate_white_sink_counter/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsEstate393DModels | robin_cooking01 / Ro-Miku MK-WCH / Counter | 2 | Refining / reference matching | [estate_white_wall_counter](.runtime/model-quality/agent-rolling/estate_white_wall_counter/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | cjsEstate393DModels | robin_cooking01 / Ro-Miku Pub-BC / Counter | 4 | Refining / reference matching | [estate_pub_corner_counter](.runtime/model-quality/agent-rolling/estate_pub_corner_counter/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | cjsEstate393DModels | robin_cooking01 / Ro-Miku Pub-BM / Counter | 4 | Refining / reference matching | [estate_pub_middle_counter](.runtime/model-quality/agent-rolling/estate_pub_middle_counter/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsEstate393DModels | robin_cooking01 / Ro-Miku Pub-HC / Chair | 4 | Refining / reference matching | [estate_pub_chair](.runtime/model-quality/agent-rolling/estate_pub_chair/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsEstate393DModels | robin_cooking01 / Ro-Miku MK-WCH / Counter | 2 | Parent finishing / independent review | [estate_white_wall_counter](.runtime/model-quality/agent-rolling/estate_white_wall_counter/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsEstate393DModels | robin_cooking01 / Ro-Miku Pub-BC / Counter | 4 | Parent finishing / independent review | [estate_pub_corner_counter](.runtime/model-quality/agent-rolling/estate_pub_corner_counter/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsEstate393DModels | robin_cooking01 / Ro-Miku Pub-BM / Counter | 4 | Parent finishing / independent review | [estate_pub_middle_counter](.runtime/model-quality/agent-rolling/estate_pub_middle_counter/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsEstate393DModels | robin_cooking01 / Ro-Miku Pub-HC / Chair | 4 | Parent finishing / independent review | [estate_pub_chair](.runtime/model-quality/agent-rolling/estate_pub_chair/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsEstate393DModels | robin_decoration01 / Ro-Miku Longyue / Record Box | 2 | Refining / reference matching | [estate_longyue_record_box](.runtime/model-quality/agent-rolling/estate_longyue_record_box/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsEstate393DModels | robin_decoration01 / Ro-Miku Sakura / Record Box | 2 | Refining / reference matching | [estate_sakura_record_box](.runtime/model-quality/agent-rolling/estate_sakura_record_box/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsEstate393DModels | robin_decoration01 / Ro-Miku WFM / Locker | 2 | Refining / reference matching | [estate_wfm_locker](.runtime/model-quality/agent-rolling/estate_wfm_locker/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsEstate393DModels | robin_decoration01 / Ro-Miku WSN / Locker | 2 | Refining / reference matching | [estate_wsn_locker](.runtime/model-quality/agent-rolling/estate_wsn_locker/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsEstate393DModels | robin_decoration01 / Miku Billiards | 1 | Refining / reference matching | [estate_billiards](.runtime/model-quality/agent-rolling/estate_billiards/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsEstate393DModels | robin_garden01 / Ro-Pottery | 4 | Refining / reference matching | [estate_garden_pottery](.runtime/model-quality/agent-rolling/estate_garden_pottery/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsEstate393DModels | robin_garden01 / P01 / Ro-Pottery | 4 | Refining / reference matching | [estate_garden_pottery_p01](.runtime/model-quality/agent-rolling/estate_garden_pottery_p01/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsEstate393DModels | robin_garden01 / Ro-Garden TT-BW / Table | 4 | Refining / reference matching | [estate_garden_table](.runtime/model-quality/agent-rolling/estate_garden_table/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -1186,7 +1194,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_flower_containers** — Parent finishing / independent review; `.runtime/model-quality/community-flower-containers-parent`.
 - **community_wooden_containers** — Parent finishing / independent review; `.runtime/model-quality/community-wooden-containers-parent`.
 - **community_garden_gnomes** — Approved / committed; `.runtime/model-quality/community-garden-gnomes-parent`.
-- **community_musical_instruments** — Parent finishing / independent review; `.runtime/model-quality/community-musical-instruments-parent`.
+- **community_musical_instruments** — Approved / committed; `.runtime/model-quality/community-musical-instruments-parent`.
 - **community_used_cardboard_crates** — Parent finishing / independent review; `.runtime/model-quality/community-used-cardboard-crates-parent`.
 - **community_garden_fencing** — Parent finishing / independent review; `.runtime/model-quality/community-garden-fencing-parent`.
 - **community_garden_art** — Parent finishing / independent review; `.runtime/model-quality/community-garden-art-parent`.
@@ -1321,6 +1329,14 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **estate_black_middle_counter** — Parent finishing / independent review; `.runtime/model-quality/estate-black-middle-counter-parent`.
 - **estate_lab_middle_counter** — Parent finishing / independent review; `.runtime/model-quality/estate-lab-middle-counter-parent`.
 - **estate_black_corner_counter** — Parent finishing / independent review; `.runtime/model-quality/estate-black-corner-counter-parent`.
+- **estate_lab_sink** — Parent finishing / independent review; `.runtime/model-quality/estate-lab-sink-parent`.
+- **estate_white_middle_counter** — Parent finishing / independent review; `.runtime/model-quality/estate-white-middle-counter-parent`.
+- **estate_white_corner_counter** — Parent finishing / independent review; `.runtime/model-quality/estate-white-corner-counter-parent`.
+- **estate_white_wall_counter** — Parent finishing / independent review; `.runtime/model-quality/estate-white-wall-counter-parent`.
+- **estate_lab_corner_counter** — Parent finishing / independent review; `.runtime/model-quality/estate-lab-corner-counter-parent`.
+- **estate_pub_chair** — Parent finishing / independent review; `.runtime/model-quality/estate-pub-chair-parent`.
+- **estate_pub_corner_counter** — Parent finishing / independent review; `.runtime/model-quality/estate-pub-corner-counter-parent`.
+- **estate_pub_middle_counter** — Parent finishing / independent review; `.runtime/model-quality/estate-pub-middle-counter-parent`.
 
 ## Gate before immediate reassignment
 

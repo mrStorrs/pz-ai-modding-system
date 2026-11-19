@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **18/50 families and 68/468 variants reviewed.**
+2026-11-18. **19/50 families and 70/468 variants reviewed.**
 
-32 families and 400 variants are not yet completed. In-game checks remain pending.
+31 families and 398 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 229,050 triangles, maximum 2,132, 7 atlas pages, 33,423,360 RGBA
+Current native budget: 230,562 triangles, maximum 2,132, 7 atlas pages, 33,423,360 RGBA
 bytes with four mip levels (31.88 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -478,3 +478,31 @@ Rollback `.runtime/model-quality/community-garden-gnomes-before-20261118-223024`
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved garden-gnomes integration: `b3c3a44725ed4c313194505bcccb022c826ce08c`.
+
+
+## Banjos: physical rim depth, clean wall contact and genuinely supported hardware
+
+Parent inspected both original22x65/66 images and WallObject/attachedW/attachedN properties: leaning banjos with pale drum heads, rounded wooden pots, shaped neck/headstocks, tiny hardware and dark bridge marks. Hidden back/side finishes and wall straps remain inferred. Exact original properties/packing/RGBA guards remain, including original source-art identity checks. No source/live/placement-property changes.
+
+The initial candidate extruded along the camera ray, shearing the rear depth relative to the cap plane. Parent extrudes all pot/head/neck profiles perpendicular to their actual object plane, retaining genuine round-section hardware. The floor pose is solved against the actual transformed rim normal rather than interpreting camera-ray depth as physical thickness. The two art views imply different lean angles: actual source-V lengths .72349/.71596 with nearly equal per-pixel scales .01130/.01119; apparent height differences reflect those source poses rather than a change in neck scale. Rear construction remains a source-limited inference.
+
+Independent support review caught original headstock/neck geometry penetrating the wall by .00936/.00314. Parent moves the supported head region within the fixed original projection and reconstructs its inferred strap, leaving all world X/Y coordinates on or in front of the proper -.5 wall plane. The actual pot lower rim remains tangent to floor0; a rounded rim need not have an invented flat platform. Native PackLoads/Recipe/Cook confirms minima0 and heights .706319/.592148, two outward wall triangles per strap with contact areas .002691091038/.002691088244 and no wall penetration. Actual triangle intersections/containment/opposing-cap overlap connect every one of19 positive closed components per sprite to the wall root: pot, head, neck, strap, strings, frets, tuners and bridge. No floating hardware.
+
+Parent reduces pixel-step boundaries within .8 source pixel and uses20 head perimeter segments rather than40; final780 triangles per sprite versus1124 initial,1560 total. Actual directed closure has no open/overused/duplicate/degenerate faces; finite outward unit normals and positive volumes pass. Opaque derived own-surface crops replace alpha-dependent full canvases, so original source fringes cannot conceal unwanted geometry. Original source pixels are extended into derived solid margins only; observed native exposure is baked on real normals while conservative sampled rear finishes retain native lighting. Removed an invented cosine stripe in the hidden wood sampling. Actual opaque-neutral/textured silhouettes are identical.
+
+Parent inspected final fixed original-camera pairs and reverse views: IoU .945227/.957278, lit RGB MAE2.53753/2.62259 and no clipping. The small antialiased rim/headstock irregularities and source-specific lean retain visible residuals; no independently fitted camera/anchor hides them. Tiny hardware placement is inferred from the low-resolution marks, rather than claiming recovered mechanical detail.
+
+The first atlas trials expanded shared pages. Parent proves exact per-face vertex/normal/UV/description/material-dimension/mode/RGBA equality before merging byte-identical fields:195/192 materials become11/11, raw textures55956 to3846 pixels. The measured compact group now holds both with no downsampling or allocation increase. Full pack468 bindings, zero unresolved,230562 triangles/max2132, seven pages/33423360 four-mip RGBA bytes unchanged. All466 outside-target vertex/normal streams and every source/property value stay exact. Cold/warm/reverse determinism, local UVs, formatted production AST and final serialized geometry/normal equality pass; Ruff F821/F823 and all316 regressions pass. Current42.22/common layout/dependencies/registration verified. Static allocation/parsing does not establish measured frame times.
+
+Evidence: .runtime/model-quality/community-musical-instruments-parent/ original source PNGs, refined-v4/, support-refined-v3.json, NativeWallSupportProbe.java, native-wall-floor-final.json, parent-source-cache-final.json, dedup-exact-equivalence.json, measured-packing.json, production-refined-equivalence.json, parent-final-equivalence.json, parent-fixed-final.json, fixed-final/ and neutral-final-frs.png. Full v3 build/test/integration logs under .runtime/model-quality/. Partial Community remains private; clean primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f unchanged. No live/source/map/load-list/save changes. In-game placement/pickup/pack selection and measured frame times remain unverified.
+
+Full native loading passes 468 bindings, zero unresolved, 230,562
+triangles, max 2,132, 7 pages and 31.88 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-musical-instruments-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against b3c3a44725ed4c313194505bcccb022c826ce08c. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-musical-instruments-before-20261118-223558` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved musical-instruments integration: `f0bb0862665106037dabf4407060157724460dd1`.
