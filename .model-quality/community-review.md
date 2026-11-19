@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **15/50 families and 64/468 variants reviewed.**
+2026-11-18. **16/50 families and 65/468 variants reviewed.**
 
-35 families and 404 variants are not yet completed. In-game checks remain pending.
+34 families and 403 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 224,358 triangles, maximum 1,578, 7 atlas pages, 33,423,360 RGBA
+Current native budget: 225,030 triangles, maximum 1,578, 7 atlas pages, 33,423,360 RGBA
 bytes with four mip levels (31.88 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -398,3 +398,29 @@ Rollback `.runtime/model-quality/community-safes-before-20261118-205912` contain
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved safes integration: `b277a8735bd435910ce60eaa3924cd2a7ba4e6e6`.
+
+
+## Desk lamp: supported arm, genuinely hollow shade and verified tabletop placement
+
+Parent inspected the untouched original source and final actual exported fixed-source, textured and opaque neutral reverse views. The reference is a chamfered metal foot, upright with pivot, slightly rising horizontal arm, small top mount and dark curved bell shade. The builder had compensated Surface34 only in texture/QA coordinates; its actual floor-authored mesh would land below the placement plane. Parent authors the real base at34/96*sqrt(6), retaining IsTableTop/IsSurfaceOffset and all original properties. The installed PackLoads/Recipe/Cook path proves floor min .000000060 and table64 min1.632993102, six actual downward contact triangles and .019022001020 floor area. Static placement evidence does not certify in-game interaction.
+
+Parent corrects the arm angle/end joint, base silhouette and source anchor, post radius, shade mounting colors, and curved shade profile. Sixteen radial shade segments retain a real annular lower mouth and inner wall. Smooth normals follow rounded surfaces; no geometry or shading is flattened to fake the projection. Original observed paint is cropped by actual surface/depth ownership and baked using actual interpolated vertex lighting; unseen metal and shade finishes use source-sampled albedo. All final material alpha is255, so texture transparency cannot conceal extra structure or manufacture holes. Original art/metadata/keys remain exact.
+
+Actual serialized directed closure proves732 nondegenerate triangles, six positive closed components with genera0/0/0/0/0/1, zero duplicate/open/overused edges. Triangle intersections, containment and independently tested opposing-cap overlap connect every component to the foot. An upward center ray passes through the shade opening to the mounting cap at1.4140276; an offset ray hits the actual rim at1.1397776, independently proving .27425 of open depth. Actual neutral/textured source silhouettes are identical. Parent visually inspected the final source pair and reverse geometry.
+
+Fixed original-camera IoU improves .689852 after honest placement correction to .8504326; final lit RGB MAE3.44913 and zero highlight clipping. Parent bounded the remaining placement fit without changing the camera. Low-resolution curved edges and softly shaded source regions retain visible residuals; these are documented rather than hidden by alpha. The real observed structure and support chain are modeled. Final732 triangles versus builder588 remains small; full-pack225030 triangles/max1578/468 bindings, zero unresolved, seven atlas pages/33423360 four-mip RGBA bytes, no allocation increase. No added runtime work; frame-time measurement remains unperformed.
+
+Cold/warm/repeated independent dictionaries reproduce faces/normals/descriptions/material dimensions/modes/RGBA exactly; all local UVs pass. Formatted production AST and all final serialized face/vertex/normal streams equal reviewed refined-v4. Ruff F821/F823 and316 regressions pass. Full integration preserves467 outside-target vertex/normal streams, every original property and all source hashes/metadata. Current42.22/common packaging/dependencies/registration verified. Partial Community stays private; clean primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f is unchanged. No source/live/map/load-list/save changes.
+
+Evidence: .runtime/model-quality/community-desk-lamp-parent/ refined-v4/, support-final.json, parent-source-cache-final.json, native-placement-0.json, native-placement-64.json, bounded-placement-fit.json, parent-fixed-final.json, fixed-final/, neutral-final-frs.png, neutral-final-geometry.json, production-refined-equivalence.json and parent-final-equivalence.json; full build/test/integration logs under .runtime/model-quality/. In-game placement/pickup/viewpoint pack selection and measured frame times remain unverified.
+
+Full native loading passes 468 bindings, zero unresolved, 225,030
+triangles, max 1,578, 7 pages and 31.88 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-desk-lamp-geometry-delta.json` verifies all 467 outside-target
+vertex/normal streams and source metadata against b277a8735bd435910ce60eaa3924cd2a7ba4e6e6. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-desk-lamp-before-20261118-214404` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved desk-lamp integration: `5c3997869122b1e96a43cfdc91c1d320647be777`.

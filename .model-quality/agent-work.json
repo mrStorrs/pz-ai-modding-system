@@ -10140,10 +10140,10 @@
         "DylansClutter01_16"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_desk_lamp",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "5c3997869122b1e96a43cfdc91c1d320647be777",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -12958,7 +12958,7 @@
         "pineville_signs_03_11"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_e_sign",
       "parent_findings": [],
       "approved_commit": null,
@@ -13009,7 +13009,7 @@
         "pineville_signs_03_10"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_t_sign",
       "parent_findings": [],
       "approved_commit": null,
@@ -13026,7 +13026,7 @@
         "pineville_industry_40"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_industry_fixture",
       "parent_findings": [],
       "approved_commit": null,
@@ -13043,7 +13043,7 @@
         "pineville_tiles_03_9"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_strip_stand",
       "parent_findings": [],
       "approved_commit": null,
@@ -13061,7 +13061,7 @@
         "pineville_tiles_01_69"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_party_poster",
       "parent_findings": [],
       "approved_commit": null,
@@ -13078,7 +13078,7 @@
         "pineville_tiles_03_8"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_strip_stand_stairs",
       "parent_findings": [],
       "approved_commit": null,
@@ -13118,7 +13118,7 @@
         "robin_cooking01_7"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_lab_middle_counter",
       "parent_findings": [],
       "approved_commit": null,
@@ -13138,6 +13138,184 @@
       "agent": "/root/luna_resume_ladder",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_lab_sink",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_black_corner_counter",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_cooking01 / Ro-Miku MK-BCC / Counter",
+      "sprites": [
+        "robin_cooking01_8",
+        "robin_cooking01_10",
+        "robin_cooking01_12",
+        "robin_cooking01_14"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_black_corner_counter",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_black_middle_counter",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_cooking01 / Ro-Miku MK-BCM / Counter",
+      "sprites": [
+        "robin_cooking01_9",
+        "robin_cooking01_11",
+        "robin_cooking01_13",
+        "robin_cooking01_15"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_black_middle_counter",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_white_corner_counter",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_cooking01 / Ro-Miku MK-WCC / Counter",
+      "sprites": [
+        "robin_cooking01_40",
+        "robin_cooking01_42",
+        "robin_cooking01_44",
+        "robin_cooking01_46"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_white_corner_counter",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_white_middle_counter",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_cooking01 / Ro-Miku MK-WCM / Counter",
+      "sprites": [
+        "robin_cooking01_41",
+        "robin_cooking01_43",
+        "robin_cooking01_45",
+        "robin_cooking01_47"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_white_middle_counter",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_white_sink_counter",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_cooking01 / Ro-Miku MK-WCS / Sink",
+      "sprites": [
+        "robin_cooking01_48",
+        "robin_cooking01_49",
+        "robin_cooking01_50",
+        "robin_cooking01_51"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_white_sink_counter",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_white_wall_counter",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_cooking01 / Ro-Miku MK-WCH / Counter",
+      "sprites": [
+        "robin_cooking01_52",
+        "robin_cooking01_53"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_white_wall_counter",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_pub_corner_counter",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_cooking01 / Ro-Miku Pub-BC / Counter",
+      "sprites": [
+        "robin_cooking01_16",
+        "robin_cooking01_18",
+        "robin_cooking01_20",
+        "robin_cooking01_22"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_pub_corner_counter",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_pub_middle_counter",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_cooking01 / Ro-Miku Pub-BM / Counter",
+      "sprites": [
+        "robin_cooking01_17",
+        "robin_cooking01_19",
+        "robin_cooking01_21",
+        "robin_cooking01_23"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_pub_middle_counter",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_pub_chair",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_cooking01 / Ro-Miku Pub-HC / Chair",
+      "sprites": [
+        "robin_cooking01_24",
+        "robin_cooking01_25",
+        "robin_cooking01_26",
+        "robin_cooking01_27"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_pub_chair",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -15249,8 +15427,9 @@
     },
     {
       "family": "community_desk_lamp",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-desk-lamp-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-desk-lamp-parent",
+      "approved_commit": "5c3997869122b1e96a43cfdc91c1d320647be777"
     },
     {
       "family": "community_garden_spades",
@@ -15921,14 +16100,59 @@
       "family": "constown_o_sign",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/constown-o-sign-parent"
+    },
+    {
+      "family": "constown_e_sign",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-e-sign-parent"
+    },
+    {
+      "family": "constown_strip_stand",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-strip-stand-parent"
+    },
+    {
+      "family": "constown_t_sign",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-t-sign-parent"
+    },
+    {
+      "family": "constown_party_poster",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-party-poster-parent"
+    },
+    {
+      "family": "constown_industry_fixture",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-industry-fixture-parent"
+    },
+    {
+      "family": "constown_strip_stand_stairs",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-strip-stand-stairs-parent"
+    },
+    {
+      "family": "estate_black_middle_counter",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-black-middle-counter-parent"
+    },
+    {
+      "family": "estate_lab_middle_counter",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-lab-middle-counter-parent"
+    },
+    {
+      "family": "estate_black_corner_counter",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-black-corner-counter-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community safes with supported interiors and real recessed door panels committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "b277a8735bd435910ce60eaa3924cd2a7ba4e6e6",
-    "last_approved_asset_commit": "b277a8735bd435910ce60eaa3924cd2a7ba4e6e6",
-    "visual_evidence": ".runtime/model-quality/community-safes-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-safes-v1-build.log",
+    "status": "Refine Community desk lamp with supported hollow shade and correct placement committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "5c3997869122b1e96a43cfdc91c1d320647be777",
+    "last_approved_asset_commit": "5c3997869122b1e96a43cfdc91c1d320647be777",
+    "visual_evidence": ".runtime/model-quality/community-desk-lamp-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-desk-lamp-v1-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

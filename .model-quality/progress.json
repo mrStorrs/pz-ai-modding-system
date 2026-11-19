@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "b277a8735bd435910ce60eaa3924cd2a7ba4e6e6",
+      "review_commit": "5c3997869122b1e96a43cfdc91c1d320647be777",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -942,8 +942,9 @@
           "sprites": [
             "DylansClutter01_16"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-desk-lamp-pack-review-v1",
+          "review_commit": "5c3997869122b1e96a43cfdc91c1d320647be777"
         },
         "8fb6972933ec": {
           "label": "DylansClutter01 / Musical Instrument",

@@ -607,7 +607,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_sundries1 | cjsCathayaValley3DModels | cathaya_furniture_03 / Emoji / Unhappy | 2 | Approved / committed | [cathaya_emoji_unhappy](.runtime/model-quality/agent-rolling/cathaya_emoji_unhappy/REPORT.md) | 9caf09c26302c2ca3844d8cadeba599353daa87e |
 | /root/luna_resume_boiler_table | cjsCathayaValley3DModels | cathaya_furniture_03 / Emoji / Wet | 2 | Approved / committed | [cathaya_emoji_wet](.runtime/model-quality/agent-rolling/cathaya_emoji_wet/REPORT.md) | 9caf09c26302c2ca3844d8cadeba599353daa87e |
 | /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_03 / Emoji / Windchill | 2 | Approved / committed | [cathaya_emoji_windchill](.runtime/model-quality/agent-rolling/cathaya_emoji_windchill/REPORT.md) | 9caf09c26302c2ca3844d8cadeba599353daa87e |
-| /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansClutter01 / Desk Lamp | 1 | Parent finishing / independent review | [community_desk_lamp](.runtime/model-quality/agent-rolling/community_desk_lamp/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansClutter01 / Desk Lamp | 1 | Approved / committed | [community_desk_lamp](.runtime/model-quality/agent-rolling/community_desk_lamp/REPORT.md) | 5c3997869122b1e96a43cfdc91c1d320647be777 |
 | /root/luna_resume_sundries1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Spade | 2 | Approved / committed | [community_garden_spades](.runtime/model-quality/agent-rolling/community_garden_spades/REPORT.md) | ebf9430e4438a74dac4c9f2e4cd0548eebe836ea |
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Step ladder | 2 | Parent finishing / independent review | [community_garden_step_ladder](.runtime/model-quality/agent-rolling/community_garden_step_ladder/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Stacked Wooden Cases | 1 | Parent finishing / independent review | [community_stacked_wooden_cases](.runtime/model-quality/agent-rolling/community_stacked_wooden_cases/REPORT.md) | Pending |
@@ -740,17 +740,26 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_oil_tank | cjsConstown3DModels | pineville_tiles_02 / Two / skateboards 02 | 1 | Parent finishing / independent review | [constown_two_skateboards_02](.runtime/model-quality/agent-rolling/constown_two_skateboards_02/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsConstown3DModels | pineville_tiles_02 / Target / artwork | 1 | Parent finishing / independent review | [constown_target_artwork](.runtime/model-quality/agent-rolling/constown_target_artwork/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsConstown3DModels | pineville_signs_03 / M / Sign | 1 | Parent finishing / independent review | [constown_m_sign](.runtime/model-quality/agent-rolling/constown_m_sign/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsConstown3DModels | pineville_signs_03 / E / Sign | 1 | Refining / reference matching | [constown_e_sign](.runtime/model-quality/agent-rolling/constown_e_sign/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsConstown3DModels | pineville_signs_03 / E / Sign | 1 | Parent finishing / independent review | [constown_e_sign](.runtime/model-quality/agent-rolling/constown_e_sign/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsConstown3DModels | pineville_signs_03 / L / Sign | 1 | Parent finishing / independent review | [constown_l_sign](.runtime/model-quality/agent-rolling/constown_l_sign/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsConstown3DModels | pineville_signs_03 / O / Sign | 1 | Parent finishing / independent review | [constown_o_sign](.runtime/model-quality/agent-rolling/constown_o_sign/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | cjsConstown3DModels | pineville_signs_03 / T / Sign | 1 | Refining / reference matching | [constown_t_sign](.runtime/model-quality/agent-rolling/constown_t_sign/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsConstown3DModels | pineville_industry | 1 | Refining / reference matching | [constown_industry_fixture](.runtime/model-quality/agent-rolling/constown_industry_fixture/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | cjsConstown3DModels | pineville_tiles_03 / Strip stand | 1 | Refining / reference matching | [constown_strip_stand](.runtime/model-quality/agent-rolling/constown_strip_stand/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsConstown3DModels | pineville_tiles_01 / Orgy today! / poster | 2 | Refining / reference matching | [constown_party_poster](.runtime/model-quality/agent-rolling/constown_party_poster/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsConstown3DModels | pineville_tiles_03 / Strip stand with stairs | 1 | Refining / reference matching | [constown_strip_stand_stairs](.runtime/model-quality/agent-rolling/constown_strip_stand_stairs/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsConstown3DModels | pineville_signs_03 / T / Sign | 1 | Parent finishing / independent review | [constown_t_sign](.runtime/model-quality/agent-rolling/constown_t_sign/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsConstown3DModels | pineville_industry | 1 | Parent finishing / independent review | [constown_industry_fixture](.runtime/model-quality/agent-rolling/constown_industry_fixture/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsConstown3DModels | pineville_tiles_03 / Strip stand | 1 | Parent finishing / independent review | [constown_strip_stand](.runtime/model-quality/agent-rolling/constown_strip_stand/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsConstown3DModels | pineville_tiles_01 / Orgy today! / poster | 2 | Parent finishing / independent review | [constown_party_poster](.runtime/model-quality/agent-rolling/constown_party_poster/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsConstown3DModels | pineville_tiles_03 / Strip stand with stairs | 1 | Parent finishing / independent review | [constown_strip_stand_stairs](.runtime/model-quality/agent-rolling/constown_strip_stand_stairs/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsEstate393DModels | robin_cooking01 / Ro-Miku Lab-CC / Counter | 4 | Refining / reference matching | [estate_lab_corner_counter](.runtime/model-quality/agent-rolling/estate_lab_corner_counter/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | cjsEstate393DModels | robin_cooking01 / Ro-Miku Lab-CM / Counter | 4 | Refining / reference matching | [estate_lab_middle_counter](.runtime/model-quality/agent-rolling/estate_lab_middle_counter/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsEstate393DModels | robin_cooking01 / Ro-Miku Lab-CM / Counter | 4 | Parent finishing / independent review | [estate_lab_middle_counter](.runtime/model-quality/agent-rolling/estate_lab_middle_counter/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsEstate393DModels | robin_cooking01 / Ro-Miku Lab-CS / Sink | 2 | Refining / reference matching | [estate_lab_sink](.runtime/model-quality/agent-rolling/estate_lab_sink/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsEstate393DModels | robin_cooking01 / Ro-Miku MK-BCC / Counter | 4 | Parent finishing / independent review | [estate_black_corner_counter](.runtime/model-quality/agent-rolling/estate_black_corner_counter/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsEstate393DModels | robin_cooking01 / Ro-Miku MK-BCM / Counter | 4 | Parent finishing / independent review | [estate_black_middle_counter](.runtime/model-quality/agent-rolling/estate_black_middle_counter/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsEstate393DModels | robin_cooking01 / Ro-Miku MK-WCC / Counter | 4 | Refining / reference matching | [estate_white_corner_counter](.runtime/model-quality/agent-rolling/estate_white_corner_counter/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsEstate393DModels | robin_cooking01 / Ro-Miku MK-WCM / Counter | 4 | Refining / reference matching | [estate_white_middle_counter](.runtime/model-quality/agent-rolling/estate_white_middle_counter/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsEstate393DModels | robin_cooking01 / Ro-Miku MK-WCS / Sink | 4 | Refining / reference matching | [estate_white_sink_counter](.runtime/model-quality/agent-rolling/estate_white_sink_counter/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsEstate393DModels | robin_cooking01 / Ro-Miku MK-WCH / Counter | 2 | Refining / reference matching | [estate_white_wall_counter](.runtime/model-quality/agent-rolling/estate_white_wall_counter/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsEstate393DModels | robin_cooking01 / Ro-Miku Pub-BC / Counter | 4 | Refining / reference matching | [estate_pub_corner_counter](.runtime/model-quality/agent-rolling/estate_pub_corner_counter/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsEstate393DModels | robin_cooking01 / Ro-Miku Pub-BM / Counter | 4 | Refining / reference matching | [estate_pub_middle_counter](.runtime/model-quality/agent-rolling/estate_pub_middle_counter/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsEstate393DModels | robin_cooking01 / Ro-Miku Pub-HC / Chair | 4 | Refining / reference matching | [estate_pub_chair](.runtime/model-quality/agent-rolling/estate_pub_chair/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -1171,7 +1180,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **cathaya_poster17** — Approved / committed; `.runtime/model-quality/cathaya-poster17-parent`.
 - **community_stacked_wooden_cases** — Parent finishing / independent review; `.runtime/model-quality/community-stacked-wooden-cases-parent`.
 - **community_garden_step_ladder** — Parent finishing / independent review; `.runtime/model-quality/community-garden-step-ladder-parent`.
-- **community_desk_lamp** — Parent finishing / independent review; `.runtime/model-quality/community-desk-lamp-parent`.
+- **community_desk_lamp** — Approved / committed; `.runtime/model-quality/community-desk-lamp-parent`.
 - **community_garden_spades** — Approved / committed; `.runtime/model-quality/community-garden-spades-parent`.
 - **community_wheelbarrows** — Parent finishing / independent review; `.runtime/model-quality/community-wheelbarrows-parent`.
 - **community_flower_containers** — Parent finishing / independent review; `.runtime/model-quality/community-flower-containers-parent`.
@@ -1303,6 +1312,15 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **constown_m_sign** — Parent finishing / independent review; `.runtime/model-quality/constown-m-sign-parent`.
 - **constown_double_barrel_moulage** — Parent finishing / independent review; `.runtime/model-quality/constown-double-barrel-moulage-parent`.
 - **constown_o_sign** — Parent finishing / independent review; `.runtime/model-quality/constown-o-sign-parent`.
+- **constown_e_sign** — Parent finishing / independent review; `.runtime/model-quality/constown-e-sign-parent`.
+- **constown_strip_stand** — Parent finishing / independent review; `.runtime/model-quality/constown-strip-stand-parent`.
+- **constown_t_sign** — Parent finishing / independent review; `.runtime/model-quality/constown-t-sign-parent`.
+- **constown_party_poster** — Parent finishing / independent review; `.runtime/model-quality/constown-party-poster-parent`.
+- **constown_industry_fixture** — Parent finishing / independent review; `.runtime/model-quality/constown-industry-fixture-parent`.
+- **constown_strip_stand_stairs** — Parent finishing / independent review; `.runtime/model-quality/constown-strip-stand-stairs-parent`.
+- **estate_black_middle_counter** — Parent finishing / independent review; `.runtime/model-quality/estate-black-middle-counter-parent`.
+- **estate_lab_middle_counter** — Parent finishing / independent review; `.runtime/model-quality/estate-lab-middle-counter-parent`.
+- **estate_black_corner_counter** — Parent finishing / independent review; `.runtime/model-quality/estate-black-corner-counter-parent`.
 
 ## Gate before immediate reassignment
 
