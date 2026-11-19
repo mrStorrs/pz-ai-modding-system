@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "7c5784dff3fef4873f82695864f4b8781b0a15c2",
+      "review_commit": "7c9989160ce925d643750ca55fdf2e783e97ea8f",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1107,8 +1107,9 @@
             "DylansGardenStuff02_48",
             "DylansGardenStuff02_53"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-garden-objects2-pack-review-v1",
+          "review_commit": "7c9989160ce925d643750ca55fdf2e783e97ea8f"
         },
         "a3884b376fe7": {
           "label": "DylansGardenStuff02 / Garden Art",

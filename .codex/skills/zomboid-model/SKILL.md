@@ -48,6 +48,7 @@ identical body crops can establish shared geometry and an exact canvas offset.
 Trailing foliage bounds must not shift its box, and painted green boxes are not leaves.
 For broadleaf plants, measure individual lobe outlines as well as the canopy.
 Build finite stem-supported leaves; a matching outer crown can hide the wrong leaf shape.
+For filled pots and planters, a soil disk that misses both walls and floor is unsupported. Fill down to the supporting base and prove that every leaf reaches the ground through stems, soil and the container. Avoid orienting every leaf toward the source camera; inspect the canopy volume from opposite views. A connected support graph can also conceal unintended intersections: independently check clearance between separate containers and keep openings unobstructed after camera fitting.
 
 Pad fixed-camera comparisons to contain the entire projected model and assert those bounds. A clipped source canvas can falsely improve overlap by hiding excess geometry during scale or position fitting.
 

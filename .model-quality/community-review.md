@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **37/50 families and 136/468 variants reviewed.**
+2026-11-19. **38/50 families and 138/468 variants reviewed.**
 
-13 families and 332 variants are not yet completed. In-game checks remain pending.
+12 families and 330 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 331,784 triangles, maximum 4,962, 8 atlas pages, 38,993,920 RGBA
+Current native budget: 338,542 triangles, maximum 4,962, 8 atlas pages, 38,993,920 RGBA
 bytes with four mip levels (37.19 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -1001,3 +1001,30 @@ Rollback `.runtime/model-quality/community-wheelbarrows-before-20261119-121517` 
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved wheelbarrows integration: `7c5784dff3fef4873f82695864f4b8781b0a15c2`.
+
+
+## Garden cartons, pots and plants — parent final review
+
+DylansGardenStuff02_48/53: replaced unsupported soil discs with volumes reaching container bases and walls; rebuilt the rectangular planter as one continuous closed hollow shell. Every actual serialized component has positive volume, opposite directed edges, outward triangle normals and a real support path:259 components for48,86 for53. Flat floors remain Z0 with three independent floor roots for48 and one for53. Native Cook verifies26/2 finite floor triangles, areas.486464925/.184900006, and heights1.298555851/.924002528.
+
+Root personally refined fluted terracotta bodies and rolled rims, folded paper packets, the dense oval shrub with192 finite varied-angle stem-supported leaves, the upright variegated rosette, and the brown-trunk bonsai in its shallow rectangular pot. Rejected the sparse horizontal foliage and repaired the tilted-leaf attachment gaps revealed by the full contact audit. Four-sided subpixel shrub stems keep48 at4,632 triangles;53 has2,296, total6,928. Whole-pack maximum remains4,962.
+
+Added the actual left carton paper strip and a blind elliptical recessed right carry slot with a backing and physical cut walls. Source-matched carton height initially put the independent floor pot into a carton; root moved the assembly consistently, retained measured.0924/.0055 separating-axis clearances, and balanced the source projection globally. Contact graphs alone do not prove clearance; added this recurring guard and supported-soil guidance to the model skill. Ten actual empty-pot floor rays, two rim rays, two carry-slot/rim depth rays, visible planter/bonsai soil probes and below-foliage soil probes all pass on selected and actual packed exports. The grip is a blind recess; no unsupported claim of a through-hole or known carton contents.
+
+Removed noisy forced-opaque photo patches. All coatings are sampled from their own source art, with uniform native-lit materials and bounded16x16 high-frequency paper/wood grain, rather than projected scene shadows. No camera-biased leaf normals, emission, alpha-defined furniture or false support planes. Original properties, packing, RGBA pixels and source dictionary keys remain exact; six altered-source cases and unexpected original properties reject. Cold/warm/reverse faces, normals, descriptions and all material bytes match, known computed planning metadata passes through, local UV and opaque material checks pass.
+
+Personally inspected original-camera comparisons and packed front/rear plus neutral renders. Padded full-geometry IoU.834944/.820183, matched RGB error22.653/18.584, albedo clipping0%. Remaining illustration shading, small pot/flap details and leaf arrangement differ; hidden surfaces are inferred. The original-source comparison is not an in-game performance measurement.
+
+Full468-model build, catalogue/source/Lua checks,316 regressions and Ruff pass. Exact20,784 target triangle RGBA samples and all actual geometry/normals match refined-v12, zero boundary exclusions. All466 outside geometry/normal streams and331,614 actual RGBA samples remain exact, zero exclusions. Measured first-prefix32/64 restores the existing eight-page38,993,920-byte four-mip allocation without reducing resolution or changing pixels. The prior31/65 split needed44,564,480 bytes. Fresh rollback verified497 mod files and seven configs; no save backup or mutation. Live pack and load lists stay unchanged; the computer companion remains unlinked until Community is complete. Nine Luna/high builders continue immediate rolling handoffs; parent retains all final fixes.
+
+
+Full native loading passes 468 bindings, zero unresolved, 338,542
+triangles, max 4,962, 8 pages and 37.19 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-garden-objects2-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against 7c5784dff3fef4873f82695864f4b8781b0a15c2. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-garden-objects2-before-20261119-125527` contains 497 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved garden-objects2 integration: `7c9989160ce925d643750ca55fdf2e783e97ea8f`.
