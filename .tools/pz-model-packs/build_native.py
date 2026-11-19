@@ -402,6 +402,7 @@ from community_yellow_bollard_post import make as community_yellow_bollard_post_
 from community_domed_garbage_bin import make as community_domed_garbage_bin_model
 from community_large_plastic_bins import make as community_large_plastic_bins_model
 from community_recording_towers import make as community_recording_towers_model
+from community_industrial_cartboxes import make as community_industrial_cartboxes_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1209,6 +1210,7 @@ def build(owner, update=False, output=None):
             partial(community_domed_garbage_bin_model, source_art=art),
             partial(community_large_plastic_bins_model, source_art=art),
             partial(community_recording_towers_model, source_art=art),
+            partial(community_industrial_cartboxes_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1578,6 +1580,9 @@ def build(owner, update=False, output=None):
                 "trash_containers_tk_01_9",
                 "DylansRandomFurniture02_32",
                 "DylansRandomFurniture02_33",
+                "industry_tk_02_31",
+                "industry_tk_02_32",
+                "industry_tk_02_33",
             }
             & meshes.keys()
             if owner == "UnofficialMappersCommunityTilePack"

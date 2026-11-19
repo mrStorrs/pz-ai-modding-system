@@ -25,11 +25,27 @@ def finish_projected_surfaces(
     *,
     texture_prefix="",
     group_by_material=False,
+    source_point=None,
+    hidden_is_albedo=False,
 ):
-    """Bake each source-facing surface without painting foreground fixtures underneath."""
+    """Bake observed pixels without changing geometry or normals.
+
+    source_point maps a mesh point to its original reference space for UVs.
+    hidden_is_albedo retains native shading on supplied unobserved paint.
+    """
     ox, oy, width, height = values[4], values[5], values[2], values[3]
     source = images[source_key]
     camera = (0.6123724357, 0.6123724357, 0.5)
+
+    def projected_point(point):
+        q = source_point(point) if source_point is not None else point
+        x, y, z = q
+        return (
+            64 + 64 * (x - y) - ox,
+            224 + 32 * (x + y) - 78.383666 * z - oy,
+            sum(q[i] * camera[i] for i in range(3)),
+        )
+
     depth = {}
     owners = {}
     face_data = []
@@ -38,6 +54,9 @@ def finish_projected_surfaces(
         length = math.sqrt(sum(x * x for x in n))
         normal = tuple(x / length for x in n)
         visible = sum(normal[i] * camera[i] for i in range(3)) > 0
+        if source_point is not None:
+            reference_normal = _normal([source_point(p) for p in points])
+            visible = sum(reference_normal[i] * camera[i] for i in range(3)) > 0
         group_material = (
             f"source_metal_{face_index}"
             if visible and material.endswith("_metal")
@@ -55,15 +74,7 @@ def finish_projected_surfaces(
         face_data.append((points, material, uv, normal, visible, group))
         if not visible:
             continue
-        projected = [
-            (
-                64 + 64 * (x - y) - ox,
-                224 + 32 * (x + y) - 78.383666 * z - oy,
-                sum(p[i] * camera[i] for i in range(3)),
-            )
-            for p in points
-            for x, y, z in (p,)
-        ]
+        projected = [projected_point(p) for p in points]
         for j in range(1, len(points) - 1):
             a, b, c = [projected[k] for k in (0, j, j + 1)]
             den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
@@ -100,8 +111,8 @@ def finish_projected_surfaces(
         group_points = [
             p for ps, mat, u, n, v, g in face_data if g == group for p in ps
         ]
-        xx = [64 + 64 * (x - y) - ox for x, y, z in group_points]
-        yy = [224 + 32 * (x + y) - 78.383666 * z - oy for x, y, z in group_points]
+        xx = [projected_point(p)[0] for p in group_points]
+        yy = [projected_point(p)[1] for p in group_points]
         rect = (
             max(0, math.floor(min(xx))),
             max(0, math.floor(min(yy))),
@@ -113,21 +124,30 @@ def finish_projected_surfaces(
             samples = (
                 [p for p, g in owners.items() if g == group] if projected_finish else []
             )
-            field = (
-                Image.new("RGBA", (width, height))
-                if samples
-                else images[material].copy()
-            )
             if samples:
-                # Occluded areas continue this surface's finish, never foreground frame or protector paint.
-                nearest = nearest_pixels(samples, width, height)
-                for y in range(height):
-                    for x in range(width):
-                        field.putpixel((x, y), source.getpixel(nearest[y * width + x]))
-            if projected_finish:
-                field = field.crop(rect)
+                # Shifted seeds preserve exact nearest-pixel ties while avoiding unused canvas work.
+                left, top, right, bottom = rect
+                fw, fh = right - left, bottom - top
+                local = [(x - left, y - top) for x, y in samples]
+                nearest = nearest_pixels(local, fw, fh)
+                field = Image.new("RGBA", (fw, fh))
+                for y in range(fh):
+                    for x in range(fw):
+                        sx, sy = nearest[y * fw + x]
+                        field.putpixel((x, y), source.getpixel((sx + left, sy + top)))
+            else:
+                field = images[material].copy()
             adjusted = Image.new("RGBA", field.size)
-            adjusted.putdata([expose(p[:3], normal) for p in field.getdata()])
+            adjusted.putdata(
+                [
+                    (
+                        expose(p[:3], normal)
+                        if projected_finish or not hidden_is_albedo
+                        else p
+                    )
+                    for p in field.getdata()
+                ]
+            )
             if not projected_finish and all(
                 lo == hi for lo, hi in adjusted.getextrema()
             ):
@@ -138,12 +158,12 @@ def finish_projected_surfaces(
             w, h = right - left, bottom - top
             uv = [
                 field_uv(
-                    (64 + 64 * (x - y) - ox - left) / w,
-                    (224 + 32 * (x + y) - 78.383666 * z - oy - top) / h,
+                    (projected_point(p)[0] - left) / w,
+                    (projected_point(p)[1] - top) / h,
                     images[key].width - 2,
                     images[key].height - 2,
                 )
-                for x, y, z in points
+                for p in points
             ]
         else:
             field = images[material]

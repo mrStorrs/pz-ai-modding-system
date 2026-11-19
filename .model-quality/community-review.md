@@ -1,13 +1,13 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **11/50 families and 51/468 variants reviewed.**
+2026-11-18. **12/50 families and 54/468 variants reviewed.**
 
-39 families and 417 variants are not yet completed. In-game checks remain pending.
+38 families and 414 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 219,052 triangles, maximum 1,578, 7 atlas pages, 30,638,080 RGBA
-bytes with four mip levels (29.22 MiB).
+Current native budget: 220,668 triangles, maximum 1,578, 7 atlas pages, 33,423,360 RGBA
+bytes with four mip levels (31.88 MiB).
 These are static asset checks; in-game checks remain pending.
-All 313 offline regressions.
+All 316 offline regressions.
 
 
 ## Waterbeach Hills framed paintings: 32 original prints
@@ -282,3 +282,33 @@ Rollback `.runtime/model-quality/community-recording-equipment-cabinets-before-2
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved recording-equipment-cabinets integration: `741b34943738aff30a7bcba3f9a77d8cd74f4d71`.
+
+
+## Industrial cargo: complete carton tiers and supported sealed drums
+
+Parent inspected all three unchanged restored originals, source landmark grids and actual exported fixed-camera/textured/opaque-neutral front/rear/side views. industry_tk_02_31 is four sealed brown fiber drums with rolled gray metal rims and flat lids; _32 has a two-by-two footprint and FOUR tiers (sixteen cartons, eight source-visible handling arrows), and _33 has eight cartons in two tiers. The builder incorrectly used six cartons on a non-square footprint for _32; fitting only the outer bounds hid a wrong front/side corner. Parent rebuilds the full tiers around a square footprint and source corner U64, with two finite wrapping straps aligned to source columns U26/U52. There are no invented wheels, cart, openings or contents.
+
+Each carton is a closed economical beveled solid with a smaller bottom cap, allowing actual opposing-cap support without duplicated shared faces. Horizontal and vertical seams are real geometry. Strap segments overlap at finite joints without coincident floor edges. Each drum is one closed 28-sided profiled shell with a sealed flat lid, small rolled rim and real smooth normals. Increased center spacing prevents adjacent rims intersecting. Paper, rim and lid own separate source-projected material fields; gray cap pixels no longer spill onto the paper sides. Unseen paper continues between observed plain-paint boundary colors, preserving native shading. Hidden construction/finish remains inferred.
+
+The active stock IsoObject bytecode establishes that getSurfaceOffsetNoTable includes Surface even without IsTable, and addItemToObjectSurface uses it. Existing tile-scale/Viewpoint conversion makes authored Surface32 equal Z0.8164964952. Both the drum flat lids and short carton stack top are put at that actual support plane; floor stays Z0 and the drum rolled rim rises only to .8262425. The raw source artwork instead implies lower tops (.72/.78 approximately). This is an explicit source-art versus authored-placement discrepancy: parent preserves the original gameplay properties and physical support, with a reversible texture reference correspondence and balanced XY anchor. The raw fixed-camera comparison retains the resulting height mismatch; it is not hidden by moving the camera or adding an invisible platform. No source flags or source artwork are changed.
+
+Serialized directed-closure QA finds four positive drum components, twenty-four positive tall-stack components (16 cartons/8 strap segments) and eight positive short-stack components, no duplicate/nonmanifold/degenerate faces, finite outward unit normals and valid local UVs. Actual triangle contact/intersection and independently checked opposing coplanar triangle-overlap prove every part is supported from the ground. Real flat Surface32 support areas exceed .4 on drums and .61 on the short stack. Native PackLoads/Recipe/Cook confirms floor Z0 and finite downward floor areas .539611/.615340/.577260, heights .826242507/1.640957355/.816496491. The family uses 1,328/800/352 triangles (2,480 total), under the per-sprite cap.
+
+Independent fixed-scale actual-export comparison improves tall-stack IoU .942677 to .996036 and lit RGB MAE20.1801 to2.42905; short-stack IoU .973980 to .963357 due to the required support-height change, RGB18.5365 to4.70397. Drums IoU .983713 to .917557 for the same declared-height reason, RGB14.2447 to8.43976. Zero measured albedo highlight clipping. Parent personally inspected all final textured/neutral views and source pairs; actual opaque-neutral and textured source-camera alpha arrays are identical. Remaining raw-reference silhouette residuals and hidden finish uncertainty are recorded, rather than counting a shifted-camera score as source agreement.
+
+Shared opaque finishing gains opt-in reference-space correspondence and raw hidden albedo. Default output stays exact for all four already approved terminals/recording cabinets: all faces, normals, local UVs, descriptions, material names/sizes/modes and pixel bytes. Cropped nearest-field generation is independently checked against a brute-force full-canvas oracle including seed-order ties. Three meaningful regression tests cover correspondence, hidden-albedo lighting and exact cropped fields; the full 316-test suite passes. Source keys/metadata/art hashes remain exact and cold/warm/reversed builds retain identical geometry, descriptions and all material bytes. Formatted production AST and final serialized geometry/normal streams equal the independently reviewed candidate.
+
+Full native pack loads 468 bindings, zero unresolved, 220,668 triangles, maximum1,578. The first packing used36,208,640 four-mip RGBA bytes; a measured compact group with the existing bins/recorders reduces this to33,423,360 over seven pages, preserving every source detail. Increase over the previous family is2,785,280 bytes instead of5,570,560. Other owners' packing order is unchanged. This is measured allocation, not measured FPS.
+
+Evidence: .runtime/model-quality/community-industrial-cartboxes-parent/ refined-v4/, parent-geometry-refined-v4.json, parent-source-cache-final.json, parent-fixed-builder-final.json, parent-fixed-final.json, fixed-final/, neutral-final-frs.png, neutral-final-geometry.json, native-floor-final.json, parent-final-equivalence.json, production-refined-equivalence.json, shared-default-equivalence.json, compact-page-fit.json and placement/IsoObject-active-bytecode.txt. Integration delta preserves all465 outside-target vertex/normal streams and all original source metadata/properties. Current42.22/common packaging, dependencies, registration and source hashes pass. Partial Community remains private; clean primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f stays unchanged. No live/source/map/load-list/save changes. In-game placement, interaction and measured frame times remain unverified.
+
+Full native loading passes 468 bindings, zero unresolved, 220,668
+triangles, max 1,578, 7 pages and 31.88 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-industrial-cargo-geometry-delta.json` verifies all 465 outside-target
+vertex/normal streams and source metadata against 741b34943738aff30a7bcba3f9a77d8cd74f4d71. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-industrial-cargo-before-20261118-200850` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved industrial-cargo integration: `9c220088d87db647093548c2be0ebb9e883c7aad`.

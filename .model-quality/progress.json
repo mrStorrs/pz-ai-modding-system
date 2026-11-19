@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "741b34943738aff30a7bcba3f9a77d8cd74f4d71",
+      "review_commit": "9c220088d87db647093548c2be0ebb9e883c7aad",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1626,8 +1626,9 @@
             "industry_tk_02_32",
             "industry_tk_02_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-industrial-cargo-pack-review-v1",
+          "review_commit": "9c220088d87db647093548c2be0ebb9e883c7aad"
         },
         "46477bc593e6": {
           "label": "industry_tk_02 / Machine",
