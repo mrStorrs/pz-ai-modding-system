@@ -41,3 +41,5 @@ Count and mark each source bay, shelf and support on the original before modelin
 Check corresponding floor, cap, rim and panel-corner positions as well as the overall silhouette. Matching outer bounds can hide a wrong front/side depth split or carcass height. Recover the observed source corners at a common physical floor/height, verify real support independently, and retain the original grid ownership.
 
 Edge valence two and positive total volume do not prove consistent outward winding. Require opposite directed pairs on every shared edge, including cavity ceilings, floors and side walls; verify actual serialized openings with rays to their real inner surfaces.
+
+Projected texture cache keys must distinguish source variants when base material names are shared; include the source/facing namespace and verify material pixel bytes in cold, warm and reverse build order.

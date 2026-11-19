@@ -651,13 +651,14 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Closed / Brown Dumpster | 8 | Parent finishing / independent review | [community_closed_brown_dumpsters](.runtime/model-quality/agent-rolling/community_closed_brown_dumpsters/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Tipped Open / Brown Dumpster | 8 | Parent finishing / independent review | [community_tipped_brown_dumpsters](.runtime/model-quality/agent-rolling/community_tipped_brown_dumpsters/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Tipped Open / Green Dumpster | 8 | Parent finishing / independent review | [community_tipped_green_dumpsters](.runtime/model-quality/agent-rolling/community_tipped_green_dumpsters/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Tall Plastic Bin | 2 | Parent finishing / independent review | [community_tall_plastic_bins](.runtime/model-quality/agent-rolling/community_tall_plastic_bins/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Tall Plastic Bin | 2 | Approved / committed | [community_tall_plastic_bins](.runtime/model-quality/agent-rolling/community_tall_plastic_bins/REPORT.md) | 9d927698af6e1d7253734bee14c008ad6a5d132d |
 | /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | city_deco_tk_01 / Yellow Bollard / Chain | 4 | Refining / reference matching | [community_bollard_chains](.runtime/model-quality/agent-rolling/community_bollard_chains/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Domed Garbage Bin | 1 | Refining / reference matching | [community_domed_garbage_bin](.runtime/model-quality/agent-rolling/community_domed_garbage_bin/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | industry_ddd_01 / Crate | 1 | Refining / reference matching | [community_industrial_crate](.runtime/model-quality/agent-rolling/community_industrial_crate/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | industry_ddd_01 / Crate | 1 | Parent finishing / independent review | [community_industrial_crate](.runtime/model-quality/agent-rolling/community_industrial_crate/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsCommunityTilePack3DModels | city_deco_tk_01 / Yellow Bollard / Post | 1 | Refining / reference matching | [community_yellow_bollard_post](.runtime/model-quality/agent-rolling/community_yellow_bollard_post/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff02 | 2 | Refining / reference matching | [community_garden_objects2](.runtime/model-quality/agent-rolling/community_garden_objects2/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsConstown3DModels | pineville_containers / Grey big / Safe | 4 | Refining / reference matching | [constown_grey_big_safe](.runtime/model-quality/agent-rolling/constown_grey_big_safe/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsConstown3DModels | pineville_containers / Steel Red / Tool Box | 4 | Refining / reference matching | [constown_red_steel_toolbox](.runtime/model-quality/agent-rolling/constown_red_steel_toolbox/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -1116,7 +1117,8 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_tipped_brown_dumpsters** — Parent finishing / independent review; `.runtime/model-quality/community-tipped-brown-dumpsters-parent`.
 - **community_tipped_green_dumpsters** — Parent finishing / independent review; `.runtime/model-quality/community-tipped-green-dumpsters-parent`.
 - **community_overgrown_objects** — Parent finishing / independent review; `.runtime/model-quality/community-overgrown-objects-parent`.
-- **community_tall_plastic_bins** — Parent finishing / independent review; `.runtime/model-quality/community-tall-plastic-bins-parent`.
+- **community_tall_plastic_bins** — Approved / committed; `.runtime/model-quality/community-tall-plastic-bins-parent`.
+- **community_industrial_crate** — Parent finishing / independent review; `.runtime/model-quality/community-industrial-crate-parent`.
 
 ## Gate before immediate reassignment
 

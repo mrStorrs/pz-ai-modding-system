@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "5b3c20789a7d48efe9632851b3e6c587f84f4794",
+      "review_commit": "9d927698af6e1d7253734bee14c008ad6a5d132d",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1681,8 +1681,9 @@
             "trash_containers_tk_01_2",
             "trash_containers_tk_01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-rounded-tall-plastic-bins-pack-review-v1",
+          "review_commit": "9d927698af6e1d7253734bee14c008ad6a5d132d"
         },
         "8bbfe962c128": {
           "label": "trash_containers_tk_01 / Closed / Brown Dumpster",

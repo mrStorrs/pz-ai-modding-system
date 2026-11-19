@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **4/50 families and 40/468 variants reviewed.**
+2026-11-18. **5/50 families and 42/468 variants reviewed.**
 
-46 families and 428 variants are not yet completed. In-game checks remain pending.
+45 families and 426 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 212,120 triangles, maximum 1,578, 5 atlas pages, 25,067,520 RGBA
+Current native budget: 212,764 triangles, maximum 1,578, 5 atlas pages, 25,067,520 RGBA
 bytes with four mip levels (23.91 MiB).
 These are static asset checks; in-game checks remain pending.
 All 310 offline regressions.
@@ -98,3 +98,27 @@ Rollback `.runtime/model-quality/community-paneled-electronic-appliances-before-
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved paneled-electronic-appliances integration: `5b3c20789a7d48efe9632851b3e6c587f84f4794`.
+
+
+## Two tall plastic bins: symmetric hollow forms and independent finishes
+
+Parent reviewed both original trash_containers_tk_01_2/3 sprites and audited properties: empty pale-gray tapered bins with rounded corners, rolled rim and four small molded lugs. No lid, bag, wheels or contents are observed or invented. Source ground shadow remains texture art, not a fake support. All original properties and sprite IDs are retained.
+
+Parent restores the accidentally omitted rounded-corner segment, giving a symmetric sixteen-vertex rounded rectangle instead of the builder's asymmetrical fifteen-vertex loop. The folded rim, inward return, actual recessed floor, body taper and finite molded lugs remain separate real surfaces. Parent removes invented random hidden-surface mottling, uses sampled neutral plastic, and corrects actual geometric-normal lighting through source-owned surface finishes. True openings and all intended lug/body joints are verified on the serialized geometry. The source-art dictionary is no longer mutated for palette/verification caches, production-only metadata extras are normalized narrowly, and model descriptions are strings as required by the production API.
+
+The parent caught an actual cache-order color bug: shared base material names reused E-facing projected fields for S and vice versa. Projected texture keys now carry the source-facing namespace. Cold, warm and reverse generator builds match geometry, local UVs and all material pixel bytes with unchanged source hashes and unchanged source-art keys. This evidence-backed requirement is added to BUILDER_CONTRACT.md. Shared open-container finish extraction also preserves every prior approved short-bin vertex, normal, local UV and material pixel byte for all four variants; the explicit baseline snapshot/equivalence audit is retained. It avoids copying the already-verified visibility/exposure/cropped-field implementation into another bin generator.
+
+Independent four section/whole lit source comparisons have IoU .958054..958601 and mean matched RGB error 3.38242, improved from the builder export's 32.7489 lit error. Small upper-shoulder/base contour differences, simpler hidden finish and low-poly corner shading remain explicit. Parent personally viewed both final source pairs and complete native front/rear/side page00. Each actual exported bin has five directed closed positive genus-zero components with no duplicate/degenerate/nonmanifold faces and outward effective normals. Actual triangle-contact graphs prove all four lugs connect to the body; finite underside contact is at Z=0, and center rays through the real opening reach the inner floor at .09975. Final geometry/normals and both formatted production ASTs match independently audited refined-v3.
+
+Evidence: .runtime/model-quality/community-tall-plastic-bins-parent/parent-geometry-v3.json, parent-source-cache-v3.json, parent-final-equivalence.json, shared-finish-equivalence.json, short-baseline/, parent-fixed-final.json, fixed-final/ and community-rounded-tall-plastic-bins-pack-review-v1/. 332 triangles per variant. Full pack retains the preceding five pages and 25,067,520 four-mip RGBA bytes. All 466 outside-target vertex/normal streams, original properties and source metadata remain exact. Current 42.22/common layout and registration/dependencies retained. Partial pack stays private while the game runs; no live/source/map/load-list/save changes. Static/native checks do not establish in-game interaction/placement or measured frame times.
+
+Full native loading passes 468 bindings, zero unresolved, 212,764
+triangles, max 1,578, 5 pages and 23.91 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-rounded-tall-plastic-bins-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against 5b3c20789a7d48efe9632851b3e6c587f84f4794. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-rounded-tall-plastic-bins-before-20261118-163444` contains 491 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved rounded-tall-plastic-bins integration: `9d927698af6e1d7253734bee14c008ad6a5d132d`.
