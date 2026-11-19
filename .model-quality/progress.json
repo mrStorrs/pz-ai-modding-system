@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "7c9989160ce925d643750ca55fdf2e783e97ea8f",
+      "review_commit": "bedb927eed8f6b943599e61860a4594dd3ca9f50",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1076,8 +1076,9 @@
             "DylansGardenStuff01_50",
             "DylansGardenStuff01_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-orange-bicycle-pack-review-v1",
+          "review_commit": "bedb927eed8f6b943599e61860a4594dd3ca9f50"
         },
         "fba030be5e61": {
           "label": "DylansGardenStuff01 / Red / Lawnmower",

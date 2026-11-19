@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **38/50 families and 138/468 variants reviewed.**
+2026-11-19. **39/50 families and 142/468 variants reviewed.**
 
-12 families and 330 variants are not yet completed. In-game checks remain pending.
+11 families and 326 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 338,542 triangles, maximum 4,962, 8 atlas pages, 38,993,920 RGBA
+Current native budget: 347,990 triangles, maximum 4,962, 8 atlas pages, 38,993,920 RGBA
 bytes with four mip levels (37.19 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -1028,3 +1028,30 @@ Rollback `.runtime/model-quality/community-garden-objects2-before-20261119-12552
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved garden-objects2 integration: `7c9989160ce925d643750ca55fdf2e783e97ea8f`.
+
+
+## Orange bicycle — parent final review
+
+All four DylansGardenStuff01_48..51 sections represent two complete S/E bicycles. Root replaced the draft's differently stretched front frames with one shared physical wheelbase and blueprint; only rigid facing rotation and measured XY anchors differ. Original Facing, SpriteGridPos, ForceSingleItem and every other source property remain exact. Corrected crank placement, head-tube slope, saddle/seat-post position, fork finish, frame thickness and the wheel radius against actual original-camera landmarks. Both source-owned two-cell assemblies are inspected, not just independent trimmed sections.
+
+Root independently found floating handlebar/brake fittings, point-only tire floor contact, spokes missing their hub flanges, body parts crossing the tires, and unsupported decorative sidewall rings. Added connected finite hub flanges, real crank/one-sided drive with rear sprocket, flared stays and forks, rim-reaching caliper arms with compact bridges above the tire contours, and finite flattened tire footprints. Replaced separate sidewall rings with coatings on the continuous actual tire surface, sharing the tire normals across paint boundaries. Actual primitive face ranges captured by semantic construction calls prove zero unintended intersections across98 bidirectional tire/frame/drive/brake solid pairs. This check uses the fully scaled whole geometry; common floor flattening affects only the tire bottoms, and rigid facing transforms preserve clearance.
+
+Final actual serialized assemblies each have190 closed positive-volume components, zero unpaired/duplicate/over-valent edges, all parts connected through real triangle contacts to exactly two tire floor roots, and outward unit normals (minimum smooth-normal/face dot.2623). Six actual horizontal aperture rays pass through the upper frame voids on selected and packed exports. Native PackLoads/Recipe/Cook on all four grid sections verifies Z0, two finite floor triangles per section, actual floor area.001112428 and section heights.932/.981582. Native part contacts and source projection are distinct checks; neither substitutes for the other.
+
+Personally inspected whole original-camera pairs and packed textured/neutral front/rear/side views. Full padded alpha128 IoU improves independently re-exported frozen .25153/.25399 to.42854/.42556. Moderate scores honestly retain painterly spokes, small fittings and contour differences; hidden side treatments are inferred. Matched lit RGB errors37.454/33.003, clipping0%. A16-position shared spoke-phase scan gave only a negligible mean gain and was rejected to retain the inspected geometry. No image-plane backing, emission, camera-flattened wheels or fake normals. Selected own-source coatings remain fully opaque; solid colors use1x1 images rather than redundant8x8 fields.
+
+Final11,264 triangles (2,972/2,712/2,840/2,740), below frozen builder11,552 while adding missing connections and correcting clearance. The prior live/basic target had1,816 triangles; this is an explicit9,448-triangle refinement cost. Complete468-model pack now347,990 triangles, maximum4,962. Measured first-prefix32/64 retains eight pages and38,993,920 four-mip RGBA bytes without reducing source detail. All original source keys/metadata/pixels stay immutable;12 altered-source tests plus unexpected original properties reject, known planning metadata passes, and cold/warm/reverse faces/normals/descriptions/all material bytes match. Production generator SHA70eac90f072162468ff4328879a37ba974e1ebaf29171e0c96f50e3183ef47a6 matches the selected reviewed candidate exactly.
+
+Full native catalogue/source/Lua checks,316 regressions and Ruff pass. All33,792 target actual triangle RGBA samples plus geometry/normals match selected refined-v15 exactly, zero boundary exclusions. All464 outside meshes/normals and336,726 actual RGBA samples remain exact, zero exclusions. Fresh rollback verified497 mod files and seven configs. No live/source/load-list/save mutation or save backup; Community remains private until complete, and its computer placement companion stays unlinked. Nine Luna/high builders retain continuous individual handoffs; final review and all repairs remain root-owned.
+
+
+Full native loading passes 468 bindings, zero unresolved, 347,990
+triangles, max 4,962, 8 pages and 37.19 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-orange-bicycle-geometry-delta.json` verifies all 464 outside-target
+vertex/normal streams and source metadata against 7c9989160ce925d643750ca55fdf2e783e97ea8f. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-orange-bicycle-before-20261119-140446` contains 497 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved orange-bicycle integration: `bedb927eed8f6b943599e61860a4594dd3ca9f50`.

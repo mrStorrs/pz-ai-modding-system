@@ -431,6 +431,7 @@ from community_computers import make as community_computers_model
 from community_garden_art import make as community_garden_art_model
 from community_wheelbarrows import make as community_wheelbarrows_model
 from community_garden_objects2 import make as community_garden_objects2_model
+from community_orange_bicycle import make as community_orange_bicycle_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1265,6 +1266,7 @@ def build(owner, update=False, output=None):
             partial(community_garden_art_model, source_art=art),
             partial(community_wheelbarrows_model, source_art=art),
             partial(community_garden_objects2_model, source_art=art),
+            partial(community_orange_bicycle_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
