@@ -1789,7 +1789,22 @@
           "status": "unreviewed",
           "evidence": []
         }
-      }
+      },
+      "companion_mods": [
+        {
+          "mod": "communityTilePackCjsTweaks",
+          "review_commit": "0bcc33ccdbd2aac9ca18b74fcee33c719ad9a643",
+          "installed": false,
+          "installation": "Not installed; enable only alongside the completed refined Community model pack.",
+          "evidence": "communityTilePackCjsTweaks/VALIDATION.md",
+          "sprites": [
+            "DylansRandomFurniture02_16",
+            "DylansRandomFurniture02_17",
+            "DylansRandomFurniture02_18",
+            "DylansRandomFurniture02_19"
+          ]
+        }
+      ]
     },
     "cjsConstown3DModels": {
       "source": "cjsConstown3DModels",

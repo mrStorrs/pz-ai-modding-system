@@ -14,25 +14,23 @@ Shared libraries are reviewed once for every map that uses them.
 |---|---:|---:|---|---|---|
 | cjsCathayaValley3DModels | 50/88 | 147/256 | In progress | Pending update | pending |
 | cjsCommunityTilePack3DModels | 34/50 | 118/468 | In progress | Pending update | pending |
-| cjsConstown3DModels | 0/91 | 0/231 | Queued | Baseline installed | pending |
+| cjsConstown3DModels | 0/91 | 0/231 | Not reviewed | Baseline installed | pending |
 | cjsErikasTiles3DModels | 6/6 | 76/76 | Model-complete | Yes | pending |
-| cjsEstate393DModels | 0/188 | 0/610 | Queued | Baseline installed | pending |
-| cjsGrapeseed3DModels | 0/82 | 0/267 | Queued | Baseline installed | pending |
-| cjsHavenFall3DModels | 0/252 | 0/836 | Queued | Baseline installed | pending |
+| cjsEstate393DModels | 0/188 | 0/610 | Not reviewed | Baseline installed | pending |
+| cjsGrapeseed3DModels | 0/82 | 0/267 | Not reviewed | Baseline installed | pending |
+| cjsHavenFall3DModels | 0/252 | 0/836 | Not reviewed | Baseline installed | pending |
 | cjsLiuDingTiles3DModels | 50/50 | 232/232 | Model-complete | Yes | pending |
-| cjsMelosTilesForMiles3DModels | 0/50 | 0/479 | Queued | Baseline installed | pending |
-| cjsPertsPartyTiles3DModels | 0/8 | 0/22 | Queued | Baseline installed | pending |
+| cjsMelosTilesForMiles3DModels | 0/50 | 0/479 | Not reviewed | Baseline installed | pending |
+| cjsPertsPartyTiles3DModels | 0/8 | 0/22 | Not reviewed | Baseline installed | pending |
 | cjsRaccoonCity3DModels | 389/568 | 1144/1621 | In progress | Pending update | pending |
 | cjsRavenCreek3DModels | 1/1 | 4/4 | Model-complete | Yes | pending |
 | cjsRoccosTiles3DModels | 269/269 | 1007/1007 | Model-complete | Yes | pending |
-| cjsWillowbrookBastion3DModels | 0/147 | 0/986 | Queued | Baseline installed | pending |
+| cjsWillowbrookBastion3DModels | 0/147 | 0/986 | Not reviewed | Baseline installed | pending |
 
 **4/14 packs model-complete.**
 
-Current pack: Raccoon City, followed by
-HavenFall, Estate 39, Community, Willowbrook, Cathaya, Constown, Grapeseed
-expansion, Perts, Erika and Melos. Raven Creek is checked separately as a small
-sign-only pack. Keep the original three Grapeseed models unchanged.
+Current family, parent review queue and rolling builder assignments:
+[agent ledger](MODEL_AGENT_WORK.md). Keep the original three Grapeseed models unchanged.
 
 The structured [family ledger](.model-quality/progress.json) records exact
 sprite membership, status and review evidence. A family remains unreviewed until
@@ -48,8 +46,16 @@ only task files locally, and do not push.
 - [LiuDing review](.model-quality/liuding-review.md): all 232 variants model-complete.
 - [Rocco review](.model-quality/rocco-review.md): all 1,007 variants model-complete.
 - [Raccoon review](.model-quality/raccoon-review.md): approved checkpoints and remaining work.
+- [Community review](.model-quality/community-review.md): approved checkpoints and remaining work.
+- [Cathaya review](.model-quality/cathaya-review.md): approved checkpoints and remaining work.
+- [Erika review](.model-quality/erikas-review.md): completed model review and installation evidence.
+- [Raven Creek review](.model-quality/raven-creek-review.md): completed model review and installation evidence.
 - [Begonia first pass](BEGONIA_MODEL_QUALITY.md): original 160-variant review and install history.
 - Initial installed payload and pack inventory: [rollout](MODEL_MOD_ROLLOUT.md).
+
+## Companion placement repairs
+
+- cjsCommunityTilePack3DModels: [communityTilePackCjsTweaks](communityTilePackCjsTweaks/VALIDATION.md), reviewed commit `0bcc33ccdbd2aac9ca18b74fcee33c719ad9a643`. Not installed; enable only alongside the completed refined Community model pack.
 
 ## Unresolved exclusions
 

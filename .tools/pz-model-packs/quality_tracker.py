@@ -99,7 +99,7 @@ def render():
         total = sum(len(v["sprites"]) for v in fs.values())
         done = len(reviewed) == len(fs)
         complete += done
-        state = "Model-complete" if done else "In progress" if reviewed else "Queued"
+        state = "Model-complete" if done else "In progress" if reviewed else "Not reviewed"
         installed = (
             (
                 "Yes"
@@ -116,10 +116,8 @@ def render():
         "",
         f'**{complete}/{len(data["packs"])} packs model-complete.**',
         "",
-        "Current pack: Raccoon City, followed by",
-        "HavenFall, Estate 39, Community, Willowbrook, Cathaya, Constown, Grapeseed",
-        "expansion, Perts, Erika and Melos. Raven Creek is checked separately as a small",
-        "sign-only pack. Keep the original three Grapeseed models unchanged.",
+        "Current family, parent review queue and rolling builder assignments:",
+        "[agent ledger](MODEL_AGENT_WORK.md). Keep the original three Grapeseed models unchanged.",
         "",
         "The structured [family ledger](.model-quality/progress.json) records exact",
         "sprite membership, status and review evidence. A family remains unreviewed until",
@@ -135,9 +133,25 @@ def render():
         "- [LiuDing review](.model-quality/liuding-review.md): all 232 variants model-complete.",
         "- [Rocco review](.model-quality/rocco-review.md): all 1,007 variants model-complete.",
         "- [Raccoon review](.model-quality/raccoon-review.md): approved checkpoints and remaining work.",
+        "- [Community review](.model-quality/community-review.md): approved checkpoints and remaining work.",
+        "- [Cathaya review](.model-quality/cathaya-review.md): approved checkpoints and remaining work.",
+        "- [Erika review](.model-quality/erikas-review.md): completed model review and installation evidence.",
+        "- [Raven Creek review](.model-quality/raven-creek-review.md): completed model review and installation evidence.",
         "- [Begonia first pass](BEGONIA_MODEL_QUALITY.md): original 160-variant review and install history.",
         "- Initial installed payload and pack inventory: [rollout](MODEL_MOD_ROLLOUT.md).",
     ]
+    companions = [
+        (mod, companion)
+        for mod, pack in data["packs"].items()
+        for companion in pack.get("companion_mods", [])
+    ]
+    if companions:
+        text += ["", "## Companion placement repairs", ""]
+        for mod, companion in companions:
+            text.append(
+                f"- {mod}: [{companion['mod']}]({companion['evidence']}), "
+                f"reviewed commit `{companion['review_commit']}`. {companion['installation']}"
+            )
     blocked = [
         (mod, family)
         for mod, pack in data["packs"].items()
