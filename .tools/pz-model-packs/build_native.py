@@ -411,6 +411,7 @@ from community_stacked_wooden_cases import make as community_stacked_wooden_case
 from community_garden_gnomes import make as community_garden_gnomes_model
 from community_musical_instruments import make as community_musical_instruments_model
 from community_garden_step_ladder import make as community_garden_step_ladder_model
+from community_red_lawnmower import make as community_red_lawnmower_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1227,6 +1228,7 @@ def build(owner, update=False, output=None):
             partial(community_garden_gnomes_model, source_art=art),
             partial(community_musical_instruments_model, source_art=art),
             partial(community_garden_step_ladder_model, source_art=art),
+            partial(community_red_lawnmower_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1594,6 +1596,8 @@ def build(owner, update=False, output=None):
         )
         compact_details = (
             {
+                "DylansGardenStuff01_32",
+                "DylansGardenStuff01_33",
                 "DylansClutter01_4",
                 "DylansClutter01_5",
                 "DylansGardenStuff01_18",

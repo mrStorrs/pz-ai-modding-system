@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "3a8236f349eacfffeb20d65c96d795e9475f9fa6",
+      "review_commit": "edcb9d5a9b8dbd317f199ba3e1adad17e257a40e",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1080,8 +1080,9 @@
             "DylansGardenStuff01_32",
             "DylansGardenStuff01_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-red-lawnmower-pack-review-v1",
+          "review_commit": "edcb9d5a9b8dbd317f199ba3e1adad17e257a40e"
         },
         "5c7df7b7bb16": {
           "label": "DylansGardenStuff01 / Yellow / Lawnmower",

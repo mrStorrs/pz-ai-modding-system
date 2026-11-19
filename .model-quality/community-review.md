@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **20/50 families and 72/468 variants reviewed.**
+2026-11-19. **21/50 families and 74/468 variants reviewed.**
 
-30 families and 396 variants are not yet completed. In-game checks remain pending.
+29 families and 394 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 232,458 triangles, maximum 2,132, 7 atlas pages, 33,423,360 RGBA
+Current native budget: 235,102 triangles, maximum 2,132, 7 atlas pages, 33,423,360 RGBA
 bytes with four mip levels (31.88 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -538,3 +538,31 @@ Rollback `.runtime/model-quality/community-garden-step-ladder-before-20261118-23
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved garden-step-ladder integration: `3a8236f349eacfffeb20d65c96d795e9475f9fa6`.
+
+
+## Red lawnmowers: supported solid wheels and source-measured rigid facings
+
+Parent inspected both original sprites, complete metadata and actual exported textured/opaque source/front/rear/side views. The red pressed blade housing, narrow rear chassis/hood, low gray motor, four profiled rubber wheels, exposed gray hubcaps, axles, parallel handle rails and lower folding brace are finite geometry. No Surface/table flags apply; actual authored/native floor is zero. Hidden rear construction remains inferred from the source structure.
+
+Parent independently rebuilt the draft's overwide housing and tall motor, source-measured handle lines/widths and wheel centers. Solid profiled tires replace hollow torus sections whose undersized hubcaps left central gaps. Each tire has four axial circular rings (.080/.092/.092/.080 radii), real side caps, physically overlapping hub/shaft and connected axles. The second facing uses a metric-preserving world reflection plus source anchor, with corrected normals/winding; this is explicitly a reflection, not a proper rotation. It preserves circular sections and dimensions instead of the draft's height-dependent body warp. Actual serialized reflection vertex residual is below 1.2e-16 with exact mapped normals.
+
+A semantic depth audit caught gray rear hub paint landing on red housing: only6/54 bright rear-hub source pixels reached actual hub faces. Narrowing the chassis exposes the cap; final51/54 pixels hit actual hub geometry, with three boundary pixels on rubber. Front caps similarly own49/52 and51/54 bright pixels. Actual gray motor owns240/241 of263 ROI pixels; remaining red-edge/background residual is explicit. Source-owned finish sampling now rejects gray engine/hub paint on red panels and red paint on rubber/metal. This intentionally accepts modest extra RGB error rather than disguising incorrect geometry. Hidden finishes are original sampled conservative albedo; material alpha255 throughout and no alpha-made holes.
+
+Final actual serialized topology contains26 positive genus-zero closed components per facing, no open/overused/duplicate edges and valid finite outward normals. Independently checked bidirectional contact/intersection/containment joins every component to four actual floor-root tires [5,8,12,15]. Each tire has a .028-long ground tangent edge; ideal round tires do not require invented flat floor triangles. Four-ring radius variation is below2e-7. Installed PackLoads/Recipe/Cook on final packed assets proves floor0, height1.023000002, eight ground-contact vertices and native stance polygon .147133266902 per facing. No invisible platform or property change.
+
+Parent personally inspected final fixed source pairs and opaque/textured front/rear/side exports; their alpha arrays are exact matches. Honest identical-camera alpha128 IoU improves draft .387682/.393139 to .831410/.831410, lit RGB MAE28.7374/25.7962 to4.07007/4.12510, clipping0. Source low-resolution contours, motor/hood edge fringe and unseen construction retain documented cosmetic uncertainty. Final1336 triangles each/2672 total versus draft1524 each/3048 total, about12% lower. Cold/warm/reversed builds preserve all faces, normals, descriptions and material mode/dimensions/RGBA bytes; originals keys, metadata, pixels unchanged and local UVs valid. Formatted production AST and final packed geometry/normal streams match reviewed refined-v5 exactly.
+
+All316 regressions and Ruff F821/F823 pass. Full native pack468 bindings, zero unresolved,235102 triangles/max2132, seven atlas pages/33423360 four-mip RGBA bytes. Measured compact-detail grouping avoids an extra atlas allocation with no downsampling. Integration preserves466 outside-target vertex/normal streams and all original properties/source metadata. Skill adds full-ngon QA rasterization and source-feature geometry ownership checks. Active42.22/common layout, dependencies and unchanged clean primary/live link remain checked. Partial Community pack stays private. Static checks do not prove in-game appearance, pickup or frame times; these remain unverified. No source/live/map/load-list/save changes.
+
+Evidence: .runtime/model-quality/community-red-lawnmower-parent/ refined-v5/, builder-audit/, handle-measurements.json, roles-refined-v2.json, roles-refined-v3.json, support-packed-final.json, native-stance-packed-final.json, rigid-facing-proof.json, parent-source-cache-final.json, measured-rebalanced-packing.json, production-refined-equivalence.json, parent-final-equivalence.json, parent-fixed-builder-final.json, parent-fixed-final.json, fixed-final/ and neutral-final-frs.png. Full build/test/integration logs under .runtime/model-quality/.
+
+Full native loading passes 468 bindings, zero unresolved, 235,102
+triangles, max 2,132, 7 pages and 31.88 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-red-lawnmower-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against 3a8236f349eacfffeb20d65c96d795e9475f9fa6. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-red-lawnmower-before-20261119-000226` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved red-lawnmower integration: `edcb9d5a9b8dbd317f199ba3e1adad17e257a40e`.

@@ -10233,10 +10233,12 @@
         "DylansGardenStuff01_33"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_red_lawnmower",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent rebuilt narrower real chassis/low motor, four solid circular tires and physically connected hubs/axles, measured steel handle. Semantic depth audit fixed gray hub paint on red housing; actual final51/54 bright rear hub pixels hit hub faces. Both actual26-part assemblies connected to four native floor-tangent tires; rigid reflection exact. Final1336tri each, IoU .831410, all316 tests/full468 native/source/cache/UV/support checks pass; unchanged seven-page33423360 budget. Final fixes exclusively parent."
+      ],
+      "approved_commit": "edcb9d5a9b8dbd317f199ba3e1adad17e257a40e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -13496,7 +13498,7 @@
         "robin_garden01_61"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_floriculture",
       "parent_findings": [],
       "approved_commit": null,
@@ -13583,7 +13585,7 @@
         "robin_garden02_9"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_japanese_rock_garden",
       "parent_findings": [],
       "approved_commit": null,
@@ -13604,7 +13606,7 @@
         "robin_garden02_28"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergolas2",
       "parent_findings": [],
       "approved_commit": null,
@@ -13659,7 +13661,7 @@
         "robin_garden01_49"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_floriculture_fv01",
       "parent_findings": [],
       "approved_commit": null,
@@ -13677,7 +13679,7 @@
         "robin_garden01_51"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_floriculture_fv02",
       "parent_findings": [],
       "approved_commit": null,
@@ -13695,7 +13697,7 @@
         "robin_garden01_11"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs02",
       "parent_findings": [],
       "approved_commit": null,
@@ -13713,7 +13715,7 @@
         "robin_garden01_13"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs03",
       "parent_findings": [],
       "approved_commit": null,
@@ -13731,7 +13733,7 @@
         "robin_garden01_15"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs04",
       "parent_findings": [],
       "approved_commit": null,
@@ -13749,8 +13751,227 @@
         "robin_garden01_17"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs05",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_pergola_fs06",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden01 / FS-06 / Ro-Pergola",
+      "sprites": [
+        "robin_garden01_18",
+        "robin_garden01_19"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs06",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_pergola_fs07",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden01 / FS-07 / Ro-Pergola",
+      "sprites": [
+        "robin_garden01_20",
+        "robin_garden01_21"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs07",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_pergola_fs08",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden01 / FS-08 / Ro-Pergola",
+      "sprites": [
+        "robin_garden01_22",
+        "robin_garden01_23"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs08",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_pergola_fs09",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden02 / FS-09 / Ro-Pergola",
+      "sprites": [
+        "robin_garden02_48",
+        "robin_garden02_49"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs09",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_pergola_fs10",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden02 / FS-10 / Ro-Pergola",
+      "sprites": [
+        "robin_garden02_50",
+        "robin_garden02_51"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs10",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_floriculture_fv03",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden01 / FV-03 / Ro-Floriculture",
+      "sprites": [
+        "robin_garden01_52",
+        "robin_garden01_53"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_floriculture_fv03",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_floriculture_fv05",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden02 / FV-05 / Ro-Floriculture",
+      "sprites": [
+        "robin_garden02_34",
+        "robin_garden02_35"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_floriculture_fv05",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_floriculture_fv06",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden02 / FV-06 / Ro-Floriculture",
+      "sprites": [
+        "robin_garden02_36",
+        "robin_garden02_37"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_floriculture_fv06",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_floriculture_fv07",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden02 / FV-07 / Ro-Floriculture",
+      "sprites": [
+        "robin_garden02_41",
+        "robin_garden02_42"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_floriculture_fv07",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_table_flower",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden02 / Ro-TableFlower",
+      "sprites": [
+        "robin_garden02_52"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_table_flower",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_pub_bar_table",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_furniture01 / Ro-Miku Pub-BT / Table",
+      "sprites": [
+        "robin_furniture01_20",
+        "robin_furniture01_21",
+        "robin_furniture01_22",
+        "robin_furniture01_23"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_pub_bar_table",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_spa_bench",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_furniture04 / Ro-Miku SPA-LT / Bench",
+      "sprites": [
+        "robin_furniture04_36",
+        "robin_furniture04_37",
+        "robin_furniture04_38",
+        "robin_furniture04_39"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_spa_bench",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -15841,8 +16062,9 @@
     },
     {
       "family": "community_red_lawnmower",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-red-lawnmower-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-red-lawnmower-parent",
+      "approved_commit": "edcb9d5a9b8dbd317f199ba3e1adad17e257a40e"
     },
     {
       "family": "cathaya_poster17",
@@ -16689,14 +16911,74 @@
       "family": "estate_garden_pergola_fs01",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/estate-garden-pergola-fs01-parent"
+    },
+    {
+      "family": "estate_garden_floriculture",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-floriculture-parent"
+    },
+    {
+      "family": "estate_garden_pergola_fs02",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs02-parent"
+    },
+    {
+      "family": "estate_garden_floriculture_fv02",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-floriculture-fv02-parent"
+    },
+    {
+      "family": "estate_japanese_rock_garden",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-japanese-rock-garden-parent"
+    },
+    {
+      "family": "estate_garden_pergola_fs04",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs04-parent"
+    },
+    {
+      "family": "estate_garden_pergola_fs03",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs03-parent"
+    },
+    {
+      "family": "estate_garden_pergola_fs05",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs05-parent"
+    },
+    {
+      "family": "estate_garden_floriculture_fv01",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-floriculture-fv01-parent"
+    },
+    {
+      "family": "estate_garden_pergola_fs10",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs10-parent"
+    },
+    {
+      "family": "estate_garden_pergola_fs08",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs08-parent"
+    },
+    {
+      "family": "estate_garden_pergola_fs06",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs06-parent"
+    },
+    {
+      "family": "estate_garden_pergolas2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-pergolas2-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community platform ladders with measured supports and four real treads committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "3a8236f349eacfffeb20d65c96d795e9475f9fa6",
-    "last_approved_asset_commit": "3a8236f349eacfffeb20d65c96d795e9475f9fa6",
-    "visual_evidence": ".runtime/model-quality/community-garden-step-ladder-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-garden-step-ladder-v3-build.log",
+    "status": "Refine Community red mowers with solid supported wheels and measured rigid facings committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "edcb9d5a9b8dbd317f199ba3e1adad17e257a40e",
+    "last_approved_asset_commit": "edcb9d5a9b8dbd317f199ba3e1adad17e257a40e",
+    "visual_evidence": ".runtime/model-quality/community-red-lawnmower-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-red-lawnmower-v1-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

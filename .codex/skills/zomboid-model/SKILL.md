@@ -132,8 +132,12 @@ inspection rather than an assumed index-to-rotation rule.
   treating an opposite surface as hidden or painting it plain.
   Check proportions and anchors with fixed-scale source-projection overlays;
   independently fitted thumbnails can hide an incorrect pose or placement.
+  QA rasterizers must draw every fan triangle of each OBJ polygon; its first
+  three vertices alone can make a correct volume appear mostly empty.
   Count and mark individual source bays, shelves and supports, then verify those
   interior landmarks on the actual export; source projection can hide an extra shelf.
+  Check that source features hit their actual modeled parts, such as hub pixels
+  hitting hub faces: low RGB error can conceal hardware painted onto a wrong surface.
   Also measure corresponding floor/cap/rim/panel corners: equal outer bounds
   can conceal a wrong front/side depth split or carcass height.
   Never call a coarse depth proxy a finished model because it loads
