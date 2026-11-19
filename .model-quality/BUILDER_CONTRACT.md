@@ -30,6 +30,8 @@ Measure actual atlas allocation as well as triangle count. Prefer shared cropped
 
 For source-projected finishes, use pixel-center raster samples and the actual texture sampler's half-texel convention consistently. Check actual-export source alignment; edge-coordinate sampling can shift small fittings and upholstery even when silhouettes agree.
 
+`Mesh.face` local UVs use image-top-origin V. `Atlas.uv()` flips V once when writing OBJ, and `read_obj()` restores image-top-origin sampling; do not preflip source V. If opaque geometry looks missing in a textured export, compare a neutral opaque render before changing source-measured dimensions.
+
 Actual OBJ UVs read back from an atlas are globally normalized; sample u*width,v*height within the owning page rectangle directly, retaining page offsets when combining atlases. The local-material half-texel transform must not be applied twice. Use the corrected shared renderer and regenerate final QA after sampler changes.
 
 Use an independent original-camera check for every individual section: `U=64+64*(X-Y)`, `V=224+32*(X+Y)-78.383666*Z`. When composing original 128x256 canvases, add only `64*(gx-gy),32*(gx+gy)` to the shared canvas origin; the source image already contains its 64-pixel local anchor. An extra 64 on both source and model can hide a half-tile placement error. Confirm individual local bounds separately from whole/fitted previews.
