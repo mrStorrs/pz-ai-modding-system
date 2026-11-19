@@ -49,3 +49,5 @@ For solid furniture, always compare neutral opaque geometry in the fixed source 
 Audit every intended solid component separately, including finite leaf/flower volumes. Positive aggregate volume does not excuse open leaf sheets whose reverse faces disappear; use lean closed tetrahedra/prisms and reduce redundant leaf count to keep the triangle budget.
 
 Solve corresponding physical landmarks jointly across genuinely matching source facings before fitting contents or carcass depth. A diagonal arrangement in an isometric image does not imply staggered world depth; verify tier heights and distinct container sizes independently.
+
+A final report must account for every major source-visible feature in its initial checklist, with the actual export evidence. A substantially wrong observed crown, console, pose or finish remains unfinished work; iteration count or slow improvement alone is not an external constraint. Continue refining the current unfrozen assignment before handoff. Never reopen a frozen family to satisfy this rule.

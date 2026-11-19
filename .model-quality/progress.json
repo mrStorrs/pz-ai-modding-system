@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "8caaee6b953013fbed8c92db15319cb9d7555cd1",
+      "review_commit": "89005454734894b7364fcd343a5dfd125a861b0d",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1606,8 +1606,9 @@
             "city_deco_tk_01_12",
             "city_deco_tk_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-bollard-chains-pack-review-v1",
+          "review_commit": "89005454734894b7364fcd343a5dfd125a861b0d"
         },
         "e30f273b620e": {
           "label": "city_deco_tk_01 / Yellow Bollard / Post",

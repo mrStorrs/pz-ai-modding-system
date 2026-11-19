@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **31/50 families and 106/468 variants reviewed.**
+2026-11-19. **32/50 families and 110/468 variants reviewed.**
 
-19 families and 362 variants are not yet completed. In-game checks remain pending.
+18 families and 358 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 296,176 triangles, maximum 4,962, 8 atlas pages, 37,601,280 RGBA
+Current native budget: 306,864 triangles, maximum 4,962, 8 atlas pages, 37,601,280 RGBA
 bytes with four mip levels (35.86 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -838,3 +838,33 @@ Rollback `.runtime/model-quality/community-flower-barrels-before-20261119-065427
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved flower-barrels integration: `8caaee6b953013fbed8c92db15319cb9d7555cd1`.
+
+
+### Suspended bollard chains — real interlocking, wire clearance and native neighboring supports
+
+Reviewed the four original `city_deco_tk_01_9..12` canvases and their exact properties, together with the source post/context sprites8/13. These are chain-only independent spans, with E variants9/10 and S variants11/12; no posts or duplicate grid sections are added to their bindings. The installed-before proxy was a deeply sagging smooth tube, inconsistent with the nearly straight original spans. The builder made34 closed links per sprite, but its alternating crosswise rings were not topologically interlocked: every measured adjacent centerline linking number was zero. Closed shells and center-distance margins had concealed that failure. Its independent source-fit origin also differed from the approved post center.
+
+Parent rebuilt every ring so its major axis follows the actual chain tangent, with perpendicular alternating link planes. Alpha-weighted original centerlines are fitted by a smooth quadratic carrier, removing link-pixel jitter from the load-bearing path. The source-facing link-plane angle is fixed at-40degrees; a measured rotation/pose comparison guided the visible ring shape. Wire radius0.0061, major/minor ellipse radii0.024/0.016 and30/31 links permit real holes without colliding wires. Ring counts/depth remain inferred from the tiny source. Measured per-variant translations are at most0.006 along the span and0.0032 high; these are physical pose adjustments, with no fitted-thumbnail scaling or false normals.
+
+The chain origin now derives from the already-approved yellow post's actual constants: center(-0.37491,-0.36709), body radius0.083. Heights are recovered at that world position, preserving the original source-camera carrier. Short source end crops are extended only enough to meet the real neighboring post at the adjacent E(0,1) or S(1,0) grid cell. Actual endpoint wire vertices lie inside each approved serialized support; those contacts were checked on the real meshes, not against moved proxy posts. The verified post geometry and its source artwork remain unchanged.
+
+Every actual ring is an individually closed, consistently outward, positive-volume genus-one shell, with no duplicates or unpaired/nonmanifold edges. Every neighboring polygon centerline pair has linking number+1/-1; all non-neighbor pairs have zero. Conservative bounds on actual serialized centerline segments minus twice the circumscribed wire radius prove no wire collisions: adjacent minimum clearance is0.00054666, and non-neighbor minimum0.0000975. This proves genuine linking rather than overlapping solids. All polygon fan triangles and smooth vertex normals face outward; the minimum normal/face dot is0.720137. Both end links of every span embed in the approved real post meshes.
+
+Personally inspected original/frozen/final front/rear/side views and four whole mounted assemblies using the actual exported post/chain atlases, fixed source projection and exclusive neighboring grid positions. `refined-uniform-final-mounted-frs.png` and the mounted-source pairs show the actual support relationship; `neutral-uniform-final-frs.png` independently checks opaque geometry. Final source-only silhouette IoU is0.668/0.669/0.673/0.658, versus frozen0.768/0.747/0.759/0.721; the old silhouette advantage came with false wire overlap and no real linking. The finite open rings, support-reaching end extensions and soft tiny source fringes leave a documented raster difference. Lit RGB error improves19.11/19.92/25.16/25.74 to16.89/15.63/16.20/15.90. The original artwork does not uniquely establish hidden twist, exact wire stock or physical ring count; no pixel-exact reconstruction claim.
+
+Compared projected source shading with a source-fitted uniform steel coating in actual exports. The projected trial stamped high-frequency light/dark patches onto plain wire and increased allocated atlas memory to43,171,840 bytes. The selected plain sampled steel, with real native normals/light retained, avoids that artifact and holds the existing eight-page37,601,280-byte four-mip allocation. Uniform fields are1x1 with collapsed UVs and zero sampled albedo clipping. There is no procedural metal noise, alpha-made hole, emission or source mutation. Final counts2880/2880/2976/2976 total11,712 triangles,40.2% below the19,584-triangle frozen candidate.
+
+Installed PackLoads/Recipe/Cook validates four three-object assemblies: two grounded copies of the approved0.947-high post and one suspended chain, with the correct same-square and neighboring-square native transforms. Chain native heights span0.565064..0.683173. The probe checks the active Cook record's actual14-float stride and42-float three-instance count against current bytecode. Original source hashes/keys/metadata/properties, local UVs, cold/warm/reverse geometry/normals/descriptions/material bytes and opaque materials pass. Production AST matches the reviewed candidate. Packed geometry/normals and35,136 actual per-triangle RGBA samples match exactly, with zero boundary exclusions; all used UV rectangles are opaque. The repack also preserves all464 outside-target meshes/normals and295,152 actual RGBA samples exactly, with zero exclusions. Full final native loading,316 regressions and Ruff pass. No per-frame code is added.
+
+Builder contract now requires final evidence for every major observed checklist feature: a known substantial mismatch and slow iteration alone do not justify handoff. This applies only to current unfrozen assignments; every already-frozen family remains exclusively parent-owned for finishing fixes. The nine rolling builder lanes remain active.
+
+Full native loading passes 468 bindings, zero unresolved, 306,864
+triangles, max 4,962, 8 pages and 35.86 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-bollard-chains-geometry-delta.json` verifies all 464 outside-target
+vertex/normal streams and source metadata against 8caaee6b953013fbed8c92db15319cb9d7555cd1. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-bollard-chains-before-20261119-075229` contains 497 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved bollard-chains integration: `89005454734894b7364fcd343a5dfd125a861b0d`.
