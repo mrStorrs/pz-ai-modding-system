@@ -400,6 +400,7 @@ from community_electronic_devices import make as community_electronic_devices_mo
 from community_electronic_screens import make as community_electronic_screens_model
 from community_yellow_bollard_post import make as community_yellow_bollard_post_model
 from community_domed_garbage_bin import make as community_domed_garbage_bin_model
+from community_large_plastic_bins import make as community_large_plastic_bins_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1205,6 +1206,7 @@ def build(owner, update=False, output=None):
             partial(community_electronic_screens_model, source_art=art),
             partial(community_yellow_bollard_post_model, source_art=art),
             partial(community_domed_garbage_bin_model, source_art=art),
+            partial(community_large_plastic_bins_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1568,17 +1570,31 @@ def build(owner, update=False, output=None):
             if owner == "UnofficialMappersCommunityTilePack"
             else set()
         )
-        if separate_details:
-            items.sort(key=lambda item: item[0] in separate_details)
+        separate_bins = (
+            {"trash_containers_tk_01_8", "trash_containers_tk_01_9"} & meshes.keys()
+            if owner == "UnofficialMappersCommunityTilePack"
+            else set()
+        )
+        if separate_details or separate_bins:
+            items.sort(
+                key=lambda item: (
+                    2
+                    if item[0] in separate_bins
+                    else 1 if item[0] in separate_details else 0
+                )
+            )
         atlas_bytes = 0
         start = 0
         page = 0
         while start < len(items):
             count = min(96, len(items) - start)
-            # Keep these detailed finishes together without doubling a shared page's width.
-            regular_end = len(items) - len(separate_details)
+            # Small measured groups avoid doubling a full shared page's allocation.
+            detail_end = len(items) - len(separate_bins)
+            regular_end = detail_end - len(separate_details)
             if start < regular_end:
                 count = min(count, regular_end - start)
+            elif start < detail_end:
+                count = min(count, detail_end - start)
             while True:
                 group = items[start : start + count]
                 materials = {key for n, m in group for ps, key, uv in m.faces}

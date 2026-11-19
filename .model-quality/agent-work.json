@@ -10991,10 +10991,10 @@
         "trash_containers_tk_01_9"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_large_plastic_bins",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "71d80596300ec1cf2bce0c3cbf449445e8e80231",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -11773,7 +11773,7 @@
         "pineville_tiles_02_31"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_old_black_couch",
       "parent_findings": [],
       "approved_commit": null,
@@ -11847,7 +11847,7 @@
         "pineville_table_tiles_01_0"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_c13_microscope",
       "parent_findings": [],
       "approved_commit": null,
@@ -11882,7 +11882,7 @@
         "pineville_tiles_02_49"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_metal_rack_containers",
       "parent_findings": [],
       "approved_commit": null,
@@ -11917,7 +11917,7 @@
         "pineville_roofs_02_6"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_tv_antenna",
       "parent_findings": [],
       "approved_commit": null,
@@ -11935,7 +11935,7 @@
         "pineville_tiles_02_7"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_crow_skull_painting",
       "parent_findings": [],
       "approved_commit": null,
@@ -11953,7 +11953,7 @@
         "pineville_tiles_03_33"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_ananez_g131",
       "parent_findings": [],
       "approved_commit": null,
@@ -11989,7 +11989,7 @@
         "pineville_tiles_02_21"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_keys_toy_paintings",
       "parent_findings": [],
       "approved_commit": null,
@@ -12009,6 +12009,204 @@
       "agent": "/root/luna_resume_office_desk",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_no_second_chance_painting",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_cuckoo_painting",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_artworks / Cuckoo tell me when i die / Painting",
+      "sprites": [
+        "pineville_artworks_8",
+        "pineville_artworks_9"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_cuckoo_painting",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_deer_killed_deer_painting",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_artworks / Deer killed deer / Painting",
+      "sprites": [
+        "pineville_artworks_18",
+        "pineville_artworks_19"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_deer_killed_deer_painting",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_gas_mask_painting",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_artworks / Gas mask 666 / Painting",
+      "sprites": [
+        "pineville_artworks_4",
+        "pineville_artworks_5"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_gas_mask_painting",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_small_gas_mask_painting",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_artworks / Gas mask 666 / small painting",
+      "sprites": [
+        "pineville_artworks_10",
+        "pineville_artworks_11"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_small_gas_mask_painting",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_goat_god_painting",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_artworks / Goat god / Painting",
+      "sprites": [
+        "pineville_artworks_16",
+        "pineville_artworks_17"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_goat_god_painting",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_hypocrite_mask_painting",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_artworks / Hypocrite mask / Painting",
+      "sprites": [
+        "pineville_artworks_2",
+        "pineville_artworks_3"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_hypocrite_mask_painting",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_iwbs_painting",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_artworks / IWBS / Painting",
+      "sprites": [
+        "pineville_artworks_14",
+        "pineville_artworks_15"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_iwbs_painting",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_iwbs_shirt",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_artworks / IWBS / shirt",
+      "sprites": [
+        "pineville_artworks_22",
+        "pineville_artworks_23"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_iwbs_shirt",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_ohne_finger_painting",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_artworks / Ohne finger / Painting",
+      "sprites": [
+        "pineville_artworks_12",
+        "pineville_artworks_13"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_ohne_finger_painting",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_one_century_painting",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_artworks / One century and six years / Painting",
+      "sprites": [
+        "pineville_artworks_0",
+        "pineville_artworks_1"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_one_century_painting",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_rise_shine_painting",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_artworks / Rise and shine / Painting",
+      "sprites": [
+        "pineville_artworks_20",
+        "pineville_artworks_21"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_rise_shine_painting",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -14280,8 +14478,9 @@
     },
     {
       "family": "community_large_plastic_bins",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-large-plastic-bins-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-large-plastic-bins-parent",
+      "approved_commit": "71d80596300ec1cf2bce0c3cbf449445e8e80231"
     },
     {
       "family": "community_closed_green_dumpsters",
@@ -14476,14 +14675,69 @@
       "family": "constown_old_wheelchair",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/constown-old-wheelchair-parent"
+    },
+    {
+      "family": "constown_crow_skull_painting",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-crow-skull-painting-parent"
+    },
+    {
+      "family": "constown_old_black_couch",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-old-black-couch-parent"
+    },
+    {
+      "family": "constown_metal_rack_containers",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-metal-rack-containers-parent"
+    },
+    {
+      "family": "constown_ananez_g131",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-ananez-g131-parent"
+    },
+    {
+      "family": "constown_tv_antenna",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-tv-antenna-parent"
+    },
+    {
+      "family": "constown_cuckoo_painting",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-cuckoo-painting-parent"
+    },
+    {
+      "family": "constown_keys_toy_paintings",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-keys-toy-paintings-parent"
+    },
+    {
+      "family": "constown_c13_microscope",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-c13-microscope-parent"
+    },
+    {
+      "family": "constown_gas_mask_painting",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-gas-mask-painting-parent"
+    },
+    {
+      "family": "constown_deer_killed_deer_painting",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-deer-killed-deer-painting-parent"
+    },
+    {
+      "family": "constown_iwbs_painting",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-iwbs-painting-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community domed bin with smooth shell and real access opening committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "b968e34afe18b995b0faf64fc71d54431a1dbf27",
-    "last_approved_asset_commit": "b968e34afe18b995b0faf64fc71d54431a1dbf27",
-    "visual_evidence": ".runtime/model-quality/community-domed-refuse-bin-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-domed-refuse-bin-v1-build.log",
+    "status": "Refine Community large bins with real open interiors and source-fitted profiles committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "71d80596300ec1cf2bce0c3cbf449445e8e80231",
+    "last_approved_asset_commit": "71d80596300ec1cf2bce0c3cbf449445e8e80231",
+    "visual_evidence": ".runtime/model-quality/community-open-large-plastic-bins-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-open-large-plastic-bins-v2-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

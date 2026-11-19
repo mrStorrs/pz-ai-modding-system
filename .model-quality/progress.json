@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "b968e34afe18b995b0faf64fc71d54431a1dbf27",
+      "review_commit": "71d80596300ec1cf2bce0c3cbf449445e8e80231",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1664,8 +1664,9 @@
             "trash_containers_tk_01_8",
             "trash_containers_tk_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-open-large-plastic-bins-pack-review-v1",
+          "review_commit": "71d80596300ec1cf2bce0c3cbf449445e8e80231"
         },
         "055aa0918661": {
           "label": "trash_containers_tk_01 / Short Plastic Bin",

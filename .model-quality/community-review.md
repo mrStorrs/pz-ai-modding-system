@@ -1,11 +1,11 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **9/50 families and 47/468 variants reviewed.**
+2026-11-18. **10/50 families and 49/468 variants reviewed.**
 
-41 families and 421 variants are not yet completed. In-game checks remain pending.
+40 families and 419 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 215,916 triangles, maximum 1,578, 6 atlas pages, 27,852,800 RGBA
-bytes with four mip levels (26.56 MiB).
+Current native budget: 217,500 triangles, maximum 1,578, 7 atlas pages, 29,245,440 RGBA
+bytes with four mip levels (27.89 MiB).
 These are static asset checks; in-game checks remain pending.
 All 313 offline regressions.
 
@@ -226,3 +226,31 @@ Rollback `.runtime/model-quality/community-domed-refuse-bin-before-20261118-1830
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved domed-refuse-bin integration: `b968e34afe18b995b0faf64fc71d54431a1dbf27`.
+
+
+## Large plastic bins: true open interiors and source-fitted bodies
+
+Parent inspected both trash_containers_tk_01_8/9 original canvases, exact properties and source/actual/neutral views. These are two independent content/finish variants without Facing or grid metadata: a black-lined open bin and an uncovered gray open bin. The builder interpreted the gray interior as a solid lid and filled both openings with inserts. Parent removes those caps, preserving a real deep cavity and floor. The black liner's observed wrinkles follow the curved rim and true interior wall as a source finish, rather than a flat cover. Separate cloth thickness and unseen construction are not resolved by the source. Material/scrap property names do not justify inventing visible contents; every original property remains unchanged.
+
+Parent corrects the body from excessive taper to source-measured nearly straight sides and a wider rounded foot. Centering at the real tile origin removes a 1.28-pixel source-anchor error without floating the model. The side tabs are narrowed and lowered to their observed silhouette, with supported transverse pins. The uncovered gray rim is slightly lower, matching its own original. The inner rolled profile now joins the body continuously, with a finite structural overlap instead of a visible false ledge. The actual foot remains Z=0 throughout.
+
+Radial density falls from 64 to 24 while preserving the rolled rim, molded foot, body wall and ears. Separate inner-wall, floor and shoulder materials prevent UV collisions. Original paint, wear and black liner folds are sampled on actual source-visible surfaces with correct pixel-center/padded periodic coordinates. Occluded texels continue only their own surface's observed paint; hidden areas use sampled inferred plastic. Real interpolated smooth normals determine compensation, with zero observed albedo clipping. Random grain and approximate fixed exposure are removed. The original cache mutated source_art with derived images and keys; parent keeps all textures in the supplied per-build image dictionary. Both original art bytes and source keys stay exact under cold/warm/reversed generation.
+
+Independent actual source comparisons improve silhouette IoU .931704/.920483 to .971658/.969467. Matched lit RGB MAE improves 5.03498/4.40189 to 2.34041/1.48266. Parent personally viewed both final source pairs, textured/neutral front/rear/side and actual interiors. Neutral opaque/textured fixed-camera alpha arrays are identical; source transparency creates no shape or fake opening. Remaining small rim/ear edge differences and inferred rear/interior depth are documented.
+
+Each actual serialized model has six directed closed positive components: hollow body, annular rolled rim, two tabs and two pins. The rim is a genuine genus-one solid ring; the other components are genus zero. No duplicate/degenerate/nonmanifold faces. Actual triangle-contact graphs connect all six to the grounded body. Three independent vertical rays per model pass through the real opening to the interior floor at Z=.1. All effective normals are unit and outward. Native PackLoads/Recipe/Cook gives minZ0, heights .904999971/.880299985, 22 downward floor triangles each and finite contact area .279524511994. Local UVs, exact source hashes and cold/warm/reverse material/geometry determinism pass. Final geometry/normals equal independently reviewed refined-v6 and formatted production AST is equivalent.
+
+Combined geometry falls from the builder's 5,974 to 1,752 triangles, 876 per model. Full native pack: 468 bindings, 217,500 triangles, max 1,578. The first integration doubled a full shared atlas page, allocating 33,423,360 four-mip RGBA bytes. Keeping this detailed pair on a separate small page retains original detail at 29,245,440 bytes across seven pages: +1,392,640 (+1.328125 MiB) over the preceding family instead of +5,570,560. Combining all five detailed models into one page was measured and rejected as less memory-efficient. The extra page is an explicit texture/batching tradeoff, not a measured frame-time improvement. Other owners' packing is unchanged.
+
+Evidence: .runtime/model-quality/community-large-plastic-bins-parent/parent-geometry-v6.json, parent-source-cache-v6.json, parent-final-equivalence.json, native-floor-final.json, shared-page-fit.json, parent-fixed-initial.json, parent-fixed-final.json, fixed-final/, neutral-final-geometry.json, neutral-final-frs.png and community-open-large-plastic-bins-pack-review-v1/. All 466 outside-target vertex/normal streams and all original source metadata remain exact. Current 42.22/common packaging, registration and dependencies validated. Game remains running; clean primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f unchanged, partial Community stays private. No live/source/map/load-list/save changes. In-game placement/interaction and measured frame times remain unverified.
+
+Full native loading passes 468 bindings, zero unresolved, 217,500
+triangles, max 1,578, 7 pages and 27.89 MiB four-mip RGBA.
+All 313 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-open-large-plastic-bins-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against b968e34afe18b995b0faf64fc71d54431a1dbf27. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-open-large-plastic-bins-before-20261118-184729` contains 493 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved open-large-plastic-bins integration: `71d80596300ec1cf2bce0c3cbf449445e8e80231`.
