@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "2ebc49e026478024a7fb8adf3b93819ee8f99026",
+      "review_commit": "3322df5cbac4ec6b8921981892ae70ffb5c6bbd7",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1401,8 +1401,9 @@
             "DylansRandomFurniture02_20",
             "DylansRandomFurniture02_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-supported-electronic-terminals-pack-review-v1",
+          "review_commit": "3322df5cbac4ec6b8921981892ae70ffb5c6bbd7"
         },
         "ec3d759ea66e": {
           "label": "DylansRandomFurniture02 / Electronic device",

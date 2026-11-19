@@ -3,6 +3,7 @@
 import math
 
 from PIL import Image
+from nearest_pixels import nearest_pixels
 
 from model_geometry import Mesh
 from cathaya_radioactive_barrel import padded, field_uv, expose
@@ -428,16 +429,10 @@ def _finish_crate(
             )
             if samples:
                 # Occluded areas continue this surface's finish, never foreground frame or protector paint.
+                nearest = nearest_pixels(samples, width, height)
                 for y in range(height):
                     for x in range(width):
-                        nearest = (
-                            (x, y)
-                            if owners.get((x, y)) == group
-                            else min(
-                                samples, key=lambda p: (p[0] - x) ** 2 + (p[1] - y) ** 2
-                            )
-                        )
-                        field.putpixel((x, y), source.getpixel(nearest))
+                        field.putpixel((x, y), source.getpixel(nearest[y * width + x]))
             if projected_finish:
                 field = field.crop(rect)
             adjusted = Image.new("RGBA", field.size)
@@ -484,11 +479,21 @@ def make(owner, name, props, values, image, images, source_art=None):
         if canvas.getpixel((x, y))[3] >= 128
     ]
     opaque = canvas.copy()
-    for y in range(values[5], values[5] + values[3]):
-        for x in range(values[4], values[4] + values[2]):
-            if opaque.getpixel((x, y))[3] < 255:
-                q = min(pixels, key=lambda p: (p[0] - x) ** 2 + (p[1] - y) ** 2)
-                opaque.putpixel((x, y), canvas.getpixel(q)[:3] + (255,))
+    missing = [
+        (x, y)
+        for y in range(values[5], values[5] + values[3])
+        for x in range(values[4], values[4] + values[2])
+        if opaque.getpixel((x, y))[3] < 255
+    ]
+    if missing:
+        nearest = nearest_pixels(
+            [(x - values[4], y - values[5]) for x, y in pixels], values[2], values[3]
+        )
+        for x, y in missing:
+            nx, ny = nearest[(y - values[5]) * values[2] + x - values[4]]
+            opaque.putpixel(
+                (x, y), canvas.getpixel((nx + values[4], ny + values[5]))[:3] + (255,)
+            )
     images[source_key] = opaque
     _finish_crate(
         mesh,

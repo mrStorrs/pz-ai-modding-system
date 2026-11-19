@@ -2,6 +2,7 @@
 
 import math
 from PIL import Image
+from nearest_pixels import nearest_pixels
 from cathaya_radioactive_barrel import padded, field_uv, expose
 
 
@@ -122,16 +123,10 @@ def finish_open_container(
                 field = Image.new("RGBA", (8, 8), (*rgb, 255))
             elif samples:
                 # Occluded areas continue this surface's finish, never foreground rim paint.
+                nearest = nearest_pixels(samples, width, height)
                 for y in range(height):
                     for x in range(width):
-                        nearest = (
-                            (x, y)
-                            if owners.get((x, y)) == group
-                            else min(
-                                samples, key=lambda p: (p[0] - x) ** 2 + (p[1] - y) ** 2
-                            )
-                        )
-                        field.putpixel((x, y), source.getpixel(nearest))
+                        field.putpixel((x, y), source.getpixel(nearest[y * width + x]))
             if projected_finish:
                 field = field.crop(rect)
             adjusted = Image.new("RGBA", field.size)

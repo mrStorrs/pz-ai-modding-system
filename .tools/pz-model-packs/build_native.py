@@ -397,6 +397,7 @@ from cathaya_grocery_cages import make as cathaya_grocery_cages_model
 from cathaya_wheelie_bins import make as cathaya_wheelie_bins_model
 from community_waterbeach_paintings import make as community_waterbeach_paintings_model
 from community_electronic_devices import make as community_electronic_devices_model
+from community_electronic_screens import make as community_electronic_screens_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1199,6 +1200,7 @@ def build(owner, update=False, output=None):
             partial(community_industrial_crate_model, source_art=art),
             partial(community_fire_extinguisher_boxes_model, source_art=art),
             partial(community_electronic_devices_model, source_art=art),
+            partial(community_electronic_screens_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1552,20 +1554,27 @@ def build(owner, update=False, output=None):
         (staged / "common/.gitkeep").touch()
         manifest = ["id=" + modid, "name=CJS " + display + " 3D Models", "format=1"]
         items = list(meshes.items())
-        separate_crate = (
-            owner == "UnofficialMappersCommunityTilePack"
-            and "industry_ddd_01_9" in meshes
+        separate_details = (
+            {
+                "industry_ddd_01_9",
+                "DylansRandomFurniture02_20",
+                "DylansRandomFurniture02_21",
+            }
+            & meshes.keys()
+            if owner == "UnofficialMappersCommunityTilePack"
+            else set()
         )
-        if separate_crate:
-            items.sort(key=lambda item: item[0] == "industry_ddd_01_9")
+        if separate_details:
+            items.sort(key=lambda item: item[0] in separate_details)
         atlas_bytes = 0
         start = 0
         page = 0
         while start < len(items):
             count = min(96, len(items) - start)
-            # Isolating this detailed crate avoids doubling the shared page's width.
-            if separate_crate and start + count == len(items) and count > 1:
-                count -= 1
+            # Keep these detailed finishes together without doubling a shared page's width.
+            regular_end = len(items) - len(separate_details)
+            if start < regular_end:
+                count = min(count, regular_end - start)
             while True:
                 group = items[start : start + count]
                 materials = {key for n, m in group for ps, key, uv in m.faces}

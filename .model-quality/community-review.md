@@ -1,13 +1,13 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **6/50 families and 43/468 variants reviewed.**
+2026-11-18. **7/50 families and 45/468 variants reviewed.**
 
-44 families and 425 variants are not yet completed. In-game checks remain pending.
+43 families and 423 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 213,434 triangles, maximum 1,578, 6 atlas pages, 26,460,160 RGBA
-bytes with four mip levels (25.23 MiB).
+Current native budget: 214,322 triangles, maximum 1,578, 6 atlas pages, 27,852,800 RGBA
+bytes with four mip levels (26.56 MiB).
 These are static asset checks; in-game checks remain pending.
-All 310 offline regressions.
+All 313 offline regressions.
 
 
 ## Waterbeach Hills framed paintings: 32 original prints
@@ -150,3 +150,31 @@ Rollback `.runtime/model-quality/community-framed-wooden-crate-before-20261118-1
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved framed-wooden-crate integration: `2ebc49e026478024a7fb8adf3b93819ee8f99026`.
+
+
+## Electronic terminals: real console assemblies and source-positioned controls
+
+Parent reviewed both original DylansRandomFurniture02_20/21 canvases, metadata, source-facing previews and actual neutral/textured export views. Source objects are grounded freestanding electronic terminals with an upright green display, inclined control deck, three green deck fields, six small colored controls, three dark round fittings, a raised pale end pad and a lower service panel. Exact function is not established. The fine upper grille pattern is retained as printed source detail; it is not falsely described as a modeled aperture.
+
+Parent reconstructed the builder's oversized slanted screen plates as finite physical screen/bezel rectangles measured on the real front plane, removed floating false speaker-hole geometry and side cheeks, reshaped both pedestal footprints and monitor hoods, and added a continuous closed neck. The console overlaps the housing, and every field/frame/pad/control and service panel has a real joint. Three dark round fittings and all six colored controls are separately modeled with cap centers analytically placed at their original source pixel anchors; serialized projection errors are below .0002 pixels. Source foreground colors remain on their own surfaces instead of being projected onto underlying panels. Hidden case finishes are inferred; no unseen functional parts are invented.
+
+All 23 actual serialized components per facing are directed closed positive genus-zero shells with no duplicate/degenerate/nonmanifold faces. Actual triangle intersection graphs, checking edges in both directions for equal-size shell pairs, connect every component to the grounded pedestal. Source validation initially missed two valid panel joints because its equal-size test was asymmetric; correcting the validator proved the existing intersections without weakening contact criteria. Floor areas are .656600/.652800. Active installed PackLoads/Recipe/Cook probes confirm floor Z=0 and heights 1.969731/2.040556, with finite downward floor caps. All effective normals are genuinely outward. Neutral opaque and textured fixed-camera alpha arrays are identical, so source transparency conceals no excess solid geometry.
+
+Parent corrected half-texel/padded sampling, facing-specific color cache namespaces and normal/exposure compensation. Final exact source comparisons give silhouette IoU .950466..974856 and matched lit RGB MAE 1.61572/1.72239, without emission or false normals. Source-facing geometry, rear/side volumes, both fixed-scale original/final pairs and neutral views were personally inspected. Small outline/edge differences and hidden finish inference remain; these are static/native results, not in-game interaction or frame-time measurements.
+
+Exact nearest-pixel lookup now uses a separable squared-distance transform in bounded offline texture generation, retaining the original first-seed tie priority. Three meaningful regressions compare tie order, exhaustive randomized small grids and invalid inputs against brute force. Independent actual-model equivalence proves geometry/normals/local UVs/descriptions/material sizes and all pixel bytes exact across four approved short bins, two approved tall bins, the approved crate and both pre-packing terminal candidates. On those checks the crate falls from 10.91s to .44s and each terminal from 37-39s to .52-.54s; these are offline generation timings only. Original art bytes/keys and cold/warm/reverse generation remain exact.
+
+Canonicalizing signed-zero normal group keys removes duplicate coplanar texture fields. Solid-color fields now use one source texel without reducing print detail. Grouping the detailed crate and terminals on the final existing page avoids the initial shared-page allocation increase: final six pages allocate 27,852,800 four-mip RGBA bytes, +1,392,640 over the preceding crate commit rather than +5,570,560. Full pack loads 468 bindings and 214,322 triangles, max 1,578; each terminal has 468 triangles. All 466 outside-target vertex/normal streams and source metadata remain exact. No changes to other owners' packing.
+
+Evidence: .runtime/model-quality/community-electronic-screens-parent/parent-geometry-v9.json, parent-source-cache-v9.json, parent-final-equivalence.json, nearest-real-model-equivalence.json, nearest-benchmark.json, native-floor-final.json, neutral-final-geometry.json, neutral-final-frs.png, parent-fixed-final.json, fixed-final/ and community-supported-electronic-terminals-pack-review-v1/. Current 42.22/common layout, dependencies and registration remain validated. Game remains running; partial Community stays private and the clean primary/live commit de4dffdd0b3116add33460e0f9fd4b85d19a9c7f is unchanged. No source/map/load-list/save changes.
+
+Full native loading passes 468 bindings, zero unresolved, 214,322
+triangles, max 1,578, 6 pages and 26.56 MiB four-mip RGBA.
+All 313 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-supported-electronic-terminals-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against 2ebc49e026478024a7fb8adf3b93819ee8f99026. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-supported-electronic-terminals-before-20261118-180313` contains 493 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved supported-electronic-terminals integration: `3322df5cbac4ec6b8921981892ae70ffb5c6bbd7`.
