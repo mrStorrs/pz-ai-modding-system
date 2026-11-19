@@ -920,7 +920,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_ladder | cjsEstate393DModels | robin_light / Ro-Miku Main-L / Wall Lamp | 1 | Parent finishing / independent review | [estate_robin_light_44](.runtime/model-quality/agent-rolling/estate_robin_light_44/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsEstate393DModels | robin_light / Ro-Miku Pub-L / Wall Lamp | 1 | Parent finishing / independent review | [estate_robin_light_47](.runtime/model-quality/agent-rolling/estate_robin_light_47/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsEstate393DModels | robin_light / Ro-Miku RMSGT / Sign | 4 | Parent finishing / independent review | [estate_robin_light_32](.runtime/model-quality/agent-rolling/estate_robin_light_32/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsEstate393DModels | robin_light / Ro-Miku SPA-LG01 / Lights | 4 | Refining / reference matching | [estate_robin_light_24](.runtime/model-quality/agent-rolling/estate_robin_light_24/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsEstate393DModels | robin_light / Ro-Miku SPA-LG01 / Lights | 4 | Parent finishing / independent review | [estate_robin_light_24](.runtime/model-quality/agent-rolling/estate_robin_light_24/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsEstate393DModels | robin_light / Rusty Rifle / Sign | 2 | Parent finishing / independent review | [estate_robin_light_12](.runtime/model-quality/agent-rolling/estate_robin_light_12/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsEstate393DModels | robin_light / Track Light Lab / Wall Lamp | 2 | Parent finishing / independent review | [estate_robin_light_28](.runtime/model-quality/agent-rolling/estate_robin_light_28/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsEstate393DModels | robin_light / Track Light M / Wall Lamp | 2 | Parent finishing / independent review | [estate_robin_light_36](.runtime/model-quality/agent-rolling/estate_robin_light_36/REPORT.md) | Pending |
@@ -937,12 +937,17 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_office_desk | cjsEstate393DModels | robin_rugs01 / Ro-Miku SPA-Rug03 | 4 | Parent finishing / independent review | [estate_robin_rugs01_48](.runtime/model-quality/agent-rolling/estate_robin_rugs01_48/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsEstate393DModels | robin_stair01 / Railing | 20 | Refining / reference matching | [estate_robin_stair01_16](.runtime/model-quality/agent-rolling/estate_robin_stair01_16/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_Vegetable fall 01 | 8 | Refining / reference matching | [havenfall_storage01_48](.runtime/model-quality/agent-rolling/havenfall_storage01_48/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_Vegetable fall 02 | 2 | Refining / reference matching | [havenfall_storage01_56](.runtime/model-quality/agent-rolling/havenfall_storage01_56/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_Vegetable_Crate01 | 1 | Refining / reference matching | [havenfall_storage01_32](.runtime/model-quality/agent-rolling/havenfall_storage01_32/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_recordCrate01 | 1 | Refining / reference matching | [havenfall_storage01_80](.runtime/model-quality/agent-rolling/havenfall_storage01_80/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_Vegetable fall 02 | 2 | Parent finishing / independent review | [havenfall_storage01_56](.runtime/model-quality/agent-rolling/havenfall_storage01_56/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_Vegetable_Crate01 | 1 | Parent finishing / independent review | [havenfall_storage01_32](.runtime/model-quality/agent-rolling/havenfall_storage01_32/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_recordCrate01 | 1 | Parent finishing / independent review | [havenfall_storage01_80](.runtime/model-quality/agent-rolling/havenfall_storage01_80/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_recordDEC01 | 3 | Refining / reference matching | [havenfall_storage01_82](.runtime/model-quality/agent-rolling/havenfall_storage01_82/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_toycar01 | 1 | Refining / reference matching | [havenfall_storage01_85](.runtime/model-quality/agent-rolling/havenfall_storage01_85/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_Vegetable basket / GB01 | 1 | Refining / reference matching | [havenfall_storage01_34](.runtime/model-quality/agent-rolling/havenfall_storage01_34/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_Vegetable basket / GB01 | 1 | Parent finishing / independent review | [havenfall_storage01_34](.runtime/model-quality/agent-rolling/havenfall_storage01_34/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_Vegetable basket / GB02 | 1 | Refining / reference matching | [havenfall_storage01_35](.runtime/model-quality/agent-rolling/havenfall_storage01_35/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_Vegetable basket / GB03 | 1 | Refining / reference matching | [havenfall_storage01_36](.runtime/model-quality/agent-rolling/havenfall_storage01_36/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_Vegetable basket / GB04 | 1 | Refining / reference matching | [havenfall_storage01_37](.runtime/model-quality/agent-rolling/havenfall_storage01_37/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_Vegetable basket / GB05 | 1 | Refining / reference matching | [havenfall_storage01_38](.runtime/model-quality/agent-rolling/havenfall_storage01_38/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsHavenFall3DModels | HavenFall-Storage-01 / ESHF_Vegetable basket / GB06 | 1 | Refining / reference matching | [havenfall_storage01_39](.runtime/model-quality/agent-rolling/havenfall_storage01_39/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -1688,6 +1693,11 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **estate_robin_rugs01_48** — Parent finishing / independent review; `.runtime/model-quality/estate-robin-rugs01-48-parent`.
 - **estate_robin_light_0** — Parent finishing / independent review; `.runtime/model-quality/estate-robin-light-0-parent`.
 - **estate_robin_light_36** — Parent finishing / independent review; `.runtime/model-quality/estate-robin-light-36-parent`.
+- **estate_robin_light_24** — Parent finishing / independent review; `.runtime/model-quality/estate-robin-light-24-parent`.
+- **havenfall_storage01_32** — Parent finishing / independent review; `.runtime/model-quality/havenfall-storage01-32-parent`.
+- **havenfall_storage01_34** — Parent finishing / independent review; `.runtime/model-quality/havenfall-storage01-34-parent`.
+- **havenfall_storage01_80** — Parent finishing / independent review; `.runtime/model-quality/havenfall-storage01-80-parent`.
+- **havenfall_storage01_56** — Parent finishing / independent review; `.runtime/model-quality/havenfall-storage01-56-parent`.
 
 ## Gate before immediate reassignment
 
