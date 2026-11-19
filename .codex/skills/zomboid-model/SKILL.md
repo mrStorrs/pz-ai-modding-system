@@ -104,11 +104,15 @@ Measure allocated atlas pages, not only source-image pixels: per-face padding an
 power-of-two sizing can dominate memory. Prefer shared cropped material fields
 over per-triangle images for a continuous surface; retain real normals and
 verify actual-export color alignment after shared exposure baking.
+For separated tiny parts, compare individual finish crops with the mostly empty
+bounding box of one shared field; four small feet need not consume a frame-sized texture.
 Preserve user-confirmed models when expanding coverage.
 
 For planar art on the confirmed 128×256, 2× sprite canvas, the local projection
 is `screenX=64*(X-Y)+64`, `screenY=224+32*(X+Y)-78.383666*Z`. Retain packed trim
 offsets when deriving UVs/geometry; verify the projection for other scales.
+Mirror pixel indices with `width-1-index`, but continuous projected coordinates
+with `width-coordinate`; apply the pixel-center conversion exactly once.
 Grapeseed pole signs can carry wall-attachment flags despite standing on the
 ground. Inspect the pixels and object type before choosing a wall plane, and
 check the pole's visible base against Z=0. Missing `Facing` also needs artwork

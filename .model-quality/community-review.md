@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **19/50 families and 70/468 variants reviewed.**
+2026-11-19. **20/50 families and 72/468 variants reviewed.**
 
-31 families and 398 variants are not yet completed. In-game checks remain pending.
+30 families and 396 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 230,562 triangles, maximum 2,132, 7 atlas pages, 33,423,360 RGBA
+Current native budget: 232,458 triangles, maximum 2,132, 7 atlas pages, 33,423,360 RGBA
 bytes with four mip levels (31.88 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -506,3 +506,35 @@ Rollback `.runtime/model-quality/community-musical-instruments-before-20261118-2
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved musical-instruments integration: `f0bb0862665106037dabf4407060157724460dd1`.
+
+
+## Platform step ladders: measured frame, four real treads and actual side clearances
+
+Parent inspected both original108x141 crops, complete128x256 canvases and original properties. The source shows a metal platform ladder with curved upper handhold, front cross brace, broad landing, four descending sheet treads and narrow stair-frame clearances. Rear foot/undersides/concealed brackets remain inferred. No Surface/TableTop offset flags apply; authored support is floor0. Source IDs, facings, metadata, raw RGBA and packed values remain exact hash-guarded originals.
+
+The initial draft misplaced the three visible foot anchors and landing, omitted one tread, bowed straight rails through global spline interpolation and used mostly flat sampled gray. Parent independently measured source rail centers, widths, upper curve, platform edges, every tread and source-transparent clearances. Continuous-coordinate E reflection used width-1-u and shifted that facing by a pixel; parent fixes it to width-u, converting tube pixel centers exactly once. Straight legs stay straight; only the actual upper handhold is smoothly swept. Tube widths follow the measured roughly3.2-pixel metal sections, with circular object-space sections. A fourth concealed rear support is inferred from the frame/low stub rather than claimed directly recovered art.
+
+Parent rebuilds the landing and all four descending treads, finite riser infill, folding/stair rails, measured cross brace and supported brackets. Source-visible dark gaps were still filled by sheet thickness or a support rail even after the overall outline matched. Four finite concave side clearances, thinner steel treads, chamfered outer tread corners and an inset support beneath the steps now preserve those actual openings. Front/back notch triangles and inward void-side normals are explicit; alpha cannot manufacture an opening. Eight independent complete-assembly source-camera rays pass through all four reference clearances in both facings. Two tiny one/five-pixel source edge gaps and irregular antialiased metal boundaries retain cosmetic residual; no exact recovery of unseen construction is claimed.
+
+Global tube/cap smoothing had failed the native winding gate. Parent computes smooth normals independently for each sweep's sides, retaining hard outward caps and avoiding disconnected-joint averaging. Collinear stair spans initially produced coincident internal caps; merging their redundant intermediate control points removes those caps and reduces geometry. Actual final serialized closure finds31 positive genus-zero closed components per facing, no duplicate/open/overused edges and finite outward unit normals. Bidirectional exact triangle intersections, containment and independently tested opposing-cap overlap connect all62 components to five actual floor-root parts per facing. The landing, treads, risers, handhold and every bracket are physically supported; bounded notches remain actual open space.
+
+Installed PackLoads/Recipe/Cook on the actual packed models proves floor0, height1.389474869, ten downward floor triangles and .009885979511 contact area per facing. No invisible supporting platform or placement-property edits. Parent personally inspected the actual final fixed-source pair and opaque/textured reverse/oblique views; their source-camera alpha arrays match exactly. Final1172 triangles each/2344 total versus builder1912 each/3824 total, about39% lower despite the fourth tread and real clearances.
+
+Observed finishes use each unchanged source's depth-owned pixels and actual interpolated native vertex lighting. Hidden metal is conservative source-sampled albedo; low-alpha59 cast-shadow pixels are excluded from solid swatches instead of turning them into dark metal paint. All final material alpha255. Four tiny pads previously shared a mostly empty frame-sized finish box; individual crops and one-pixel truly uniform swatches cut that waste. Measured grouping with existing crate/terminal detail assets retains seven pages/33423360 four-mip RGBA bytes without downsampling or allocation increase. The model skill now records continuous versus pixel-index reflection and the sparse-part crop check.
+
+Independent same-camera/alpha128 comparisons improve builder IoU .354219/.361591 to .860693/.861393 and lit RGB MAE20.3838/19.6746 to3.05509/3.07400. Highlight clipping .000855/.000664. Remaining low-resolution outline, small clearance fringe and inferred rear shape are explicit; no camera or independently fitted scale conceals them. Cold/warm/reverse builds preserve every face/normal/description/material dimension/mode/pixel byte; original source keys/metadata/RGBA remain unchanged and all local UVs pass. Formatted production AST and all final serialized geometry/normal streams match reviewed refined-final.
+
+All316 regressions and Ruff F821/F823 pass. Full native pack468 bindings, zero unresolved,232458 triangles/max2132, seven atlas pages/33423360 four-mip RGBA bytes. Integration preserves466 outside-target vertex/normal streams and every original property/source-metadata value. Other owners' grouping stays unchanged. Current42.22/common layout, dependencies, registration, source hashes and clean primary/live link checked. Static geometry/allocation evidence does not measure frame times. Partial Community stays private; primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f unchanged. No source/live/map/load-list/save changes.
+
+Evidence: .runtime/model-quality/community-garden-step-ladder-parent/ original source grids and measurement scripts, refined-final/, support-packed-final.json, clearances-packed-final.json, native-floor-final.json, parent-source-cache-final.json, measured-rebalanced-packing.json, production-refined-equivalence.json, parent-final-equivalence.json, parent-fixed-builder-final.json, parent-fixed-final.json, fixed-final/ and neutral-final-frs.png. Full v3 build/test/integration logs under .runtime/model-quality/. In-game placement/pickup/pack selection and measured frame times remain unverified.
+
+Full native loading passes 468 bindings, zero unresolved, 232,458
+triangles, max 2,132, 7 pages and 31.88 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-garden-step-ladder-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against f0bb0862665106037dabf4407060157724460dd1. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-garden-step-ladder-before-20261118-230327` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved garden-step-ladder integration: `3a8236f349eacfffeb20d65c96d795e9475f9fa6`.

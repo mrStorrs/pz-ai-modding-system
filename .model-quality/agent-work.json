@@ -10176,10 +10176,14 @@
         "DylansGardenStuff01_44"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_garden_step_ladder",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Parent measured and corrected four feet, arched handrail, upper brace, landing, four descending treads, actual side clearances and circular tube widths from source.",
+        "Final31 positive closed components per facing all physically supported; four complete-assembly clearance rays clear on each facing.1172 triangles each; actual native floor0.",
+        "Cold/warm/reverse source/UV/opaque-paint checks, native468 bindings,316 regressions and final source/neutral/FRS review passed. Honest source IoU .8607/.8614; seven atlas pages/33423360 four-mip RGBA bytes unchanged."
+      ],
+      "approved_commit": "3a8236f349eacfffeb20d65c96d795e9475f9fa6",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -13236,7 +13240,7 @@
         "robin_cooking01_51"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_white_sink_counter",
       "parent_findings": [],
       "approved_commit": null,
@@ -13332,7 +13336,7 @@
         "robin_decoration01_9"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_longyue_record_box",
       "parent_findings": [],
       "approved_commit": null,
@@ -13350,7 +13354,7 @@
         "robin_decoration01_45"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_sakura_record_box",
       "parent_findings": [],
       "approved_commit": null,
@@ -13368,7 +13372,7 @@
         "robin_decoration01_13"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_wfm_locker",
       "parent_findings": [],
       "approved_commit": null,
@@ -13386,7 +13390,7 @@
         "robin_decoration01_15"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_wsn_locker",
       "parent_findings": [],
       "approved_commit": null,
@@ -13403,7 +13407,7 @@
         "robin_decoration01_22"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_billiards",
       "parent_findings": [],
       "approved_commit": null,
@@ -13423,7 +13427,7 @@
         "robin_garden01_47"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pottery",
       "parent_findings": [],
       "approved_commit": null,
@@ -13443,7 +13447,7 @@
         "robin_garden01_45"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pottery_p01",
       "parent_findings": [],
       "approved_commit": null,
@@ -13463,8 +13467,290 @@
         "robin_garden01_6"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_table",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_floriculture",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden01 / Ro-Floriculture",
+      "sprites": [
+        "robin_garden01_24",
+        "robin_garden01_25",
+        "robin_garden01_26",
+        "robin_garden01_27",
+        "robin_garden01_28",
+        "robin_garden01_29",
+        "robin_garden01_30",
+        "robin_garden01_56",
+        "robin_garden01_57",
+        "robin_garden01_58",
+        "robin_garden01_59",
+        "robin_garden01_60",
+        "robin_garden01_61"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_floriculture",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_pergolas",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden01 / Ro-Pergola",
+      "sprites": [
+        "robin_garden01_32",
+        "robin_garden01_33",
+        "robin_garden01_34",
+        "robin_garden01_35",
+        "robin_garden01_36",
+        "robin_garden01_37",
+        "robin_garden01_38",
+        "robin_garden01_39",
+        "robin_garden01_62",
+        "robin_garden01_63"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergolas",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_floriculture2",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden02 / Ro-Floriculture",
+      "sprites": [
+        "robin_garden02_23",
+        "robin_garden02_29",
+        "robin_garden02_30",
+        "robin_garden02_31",
+        "robin_garden02_38",
+        "robin_garden02_39",
+        "robin_garden02_40"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_floriculture2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_japanese_rock_garden",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden02 / Ro-JRG",
+      "sprites": [
+        "robin_garden02_0",
+        "robin_garden02_1",
+        "robin_garden02_10",
+        "robin_garden02_11",
+        "robin_garden02_12",
+        "robin_garden02_13",
+        "robin_garden02_14",
+        "robin_garden02_15",
+        "robin_garden02_16",
+        "robin_garden02_17",
+        "robin_garden02_18",
+        "robin_garden02_19",
+        "robin_garden02_2",
+        "robin_garden02_20",
+        "robin_garden02_21",
+        "robin_garden02_3",
+        "robin_garden02_4",
+        "robin_garden02_5",
+        "robin_garden02_6",
+        "robin_garden02_7",
+        "robin_garden02_8",
+        "robin_garden02_9"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_japanese_rock_garden",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_pergolas2",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden02 / Ro-Pergola",
+      "sprites": [
+        "robin_garden02_24",
+        "robin_garden02_25",
+        "robin_garden02_26",
+        "robin_garden02_27",
+        "robin_garden02_28"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergolas2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_pottery2",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden02 / Ro-Pottery",
+      "sprites": [
+        "robin_garden02_22",
+        "robin_garden02_32",
+        "robin_garden02_33"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pottery2",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_pergola_fs01",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden01 / FS-01 / Ro-Pergola",
+      "sprites": [
+        "robin_garden01_8",
+        "robin_garden01_9"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs01",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_floriculture_fv01",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden01 / FV-01 / Ro-Floriculture",
+      "sprites": [
+        "robin_garden01_48",
+        "robin_garden01_49"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_floriculture_fv01",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_floriculture_fv02",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden01 / FV-02 / Ro-Floriculture",
+      "sprites": [
+        "robin_garden01_50",
+        "robin_garden01_51"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_floriculture_fv02",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_pergola_fs02",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden01 / FS-02 / Ro-Pergola",
+      "sprites": [
+        "robin_garden01_10",
+        "robin_garden01_11"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs02",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_pergola_fs03",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden01 / FS-03 / Ro-Pergola",
+      "sprites": [
+        "robin_garden01_12",
+        "robin_garden01_13"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs03",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_pergola_fs04",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden01 / FS-04 / Ro-Pergola",
+      "sprites": [
+        "robin_garden01_14",
+        "robin_garden01_15"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs04",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "estate_garden_pergola_fs05",
+      "pack": "cjsEstate393DModels",
+      "owner": "Estate 39",
+      "family": "robin_garden01 / FS-05 / Ro-Pergola",
+      "sprites": [
+        "robin_garden01_16",
+        "robin_garden01_17"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs05",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -15572,8 +15858,9 @@
     },
     {
       "family": "community_garden_step_ladder",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-garden-step-ladder-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-garden-step-ladder-parent",
+      "approved_commit": "3a8236f349eacfffeb20d65c96d795e9475f9fa6"
     },
     {
       "family": "community_desk_lamp",
@@ -16337,14 +16624,79 @@
       "family": "estate_pub_middle_counter",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/estate-pub-middle-counter-parent"
+    },
+    {
+      "family": "estate_white_sink_counter",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-white-sink-counter-parent"
+    },
+    {
+      "family": "estate_longyue_record_box",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-longyue-record-box-parent"
+    },
+    {
+      "family": "estate_garden_pottery_p01",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-pottery-p01-parent"
+    },
+    {
+      "family": "estate_wfm_locker",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-wfm-locker-parent"
+    },
+    {
+      "family": "estate_wsn_locker",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-wsn-locker-parent"
+    },
+    {
+      "family": "estate_garden_pottery",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-pottery-parent"
+    },
+    {
+      "family": "estate_sakura_record_box",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-sakura-record-box-parent"
+    },
+    {
+      "family": "estate_billiards",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-billiards-parent"
+    },
+    {
+      "family": "estate_garden_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-table-parent"
+    },
+    {
+      "family": "estate_garden_pottery2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-pottery2-parent"
+    },
+    {
+      "family": "estate_garden_pergolas",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-pergolas-parent"
+    },
+    {
+      "family": "estate_garden_floriculture2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-floriculture2-parent"
+    },
+    {
+      "family": "estate_garden_pergola_fs01",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs01-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community banjos with supported hardware and clean wall contact committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "f0bb0862665106037dabf4407060157724460dd1",
-    "last_approved_asset_commit": "f0bb0862665106037dabf4407060157724460dd1",
-    "visual_evidence": ".runtime/model-quality/community-musical-instruments-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-musical-instruments-v3-build.log",
+    "status": "Refine Community platform ladders with measured supports and four real treads committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "3a8236f349eacfffeb20d65c96d795e9475f9fa6",
+    "last_approved_asset_commit": "3a8236f349eacfffeb20d65c96d795e9475f9fa6",
+    "visual_evidence": ".runtime/model-quality/community-garden-step-ladder-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-garden-step-ladder-v3-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
