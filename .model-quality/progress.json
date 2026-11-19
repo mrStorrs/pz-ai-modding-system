@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "9c220088d87db647093548c2be0ebb9e883c7aad",
+      "review_commit": "ebf9430e4438a74dac4c9f2e4cd0548eebe836ea",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1006,8 +1006,9 @@
             "DylansGardenStuff01_36",
             "DylansGardenStuff01_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-garden-spades-pack-review-v1",
+          "review_commit": "ebf9430e4438a74dac4c9f2e4cd0548eebe836ea"
         },
         "6ef06b1609fa": {
           "label": "DylansGardenStuff01 / Stacked Wooden Cases",

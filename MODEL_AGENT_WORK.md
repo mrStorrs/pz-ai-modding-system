@@ -608,7 +608,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_boiler_table | cjsCathayaValley3DModels | cathaya_furniture_03 / Emoji / Wet | 2 | Approved / committed | [cathaya_emoji_wet](.runtime/model-quality/agent-rolling/cathaya_emoji_wet/REPORT.md) | 9caf09c26302c2ca3844d8cadeba599353daa87e |
 | /root/luna_resume_friend_table2 | cjsCathayaValley3DModels | cathaya_furniture_03 / Emoji / Windchill | 2 | Approved / committed | [cathaya_emoji_windchill](.runtime/model-quality/agent-rolling/cathaya_emoji_windchill/REPORT.md) | 9caf09c26302c2ca3844d8cadeba599353daa87e |
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansClutter01 / Desk Lamp | 1 | Parent finishing / independent review | [community_desk_lamp](.runtime/model-quality/agent-rolling/community_desk_lamp/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Spade | 2 | Parent finishing / independent review | [community_garden_spades](.runtime/model-quality/agent-rolling/community_garden_spades/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Spade | 2 | Approved / committed | [community_garden_spades](.runtime/model-quality/agent-rolling/community_garden_spades/REPORT.md) | ebf9430e4438a74dac4c9f2e4cd0548eebe836ea |
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Step ladder | 2 | Parent finishing / independent review | [community_garden_step_ladder](.runtime/model-quality/agent-rolling/community_garden_step_ladder/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Stacked Wooden Cases | 1 | Parent finishing / independent review | [community_stacked_wooden_cases](.runtime/model-quality/agent-rolling/community_stacked_wooden_cases/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Wooden containers | 2 | Parent finishing / independent review | [community_wooden_containers](.runtime/model-quality/agent-rolling/community_wooden_containers/REPORT.md) | Pending |
@@ -707,7 +707,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_boiler_table | cjsConstown3DModels | pineville_signs_01 / Open / Sign | 2 | Parent finishing / independent review | [constown_open_sign](.runtime/model-quality/agent-rolling/constown_open_sign/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsConstown3DModels | pineville_signs_03 / Constown medical / Sign | 2 | Parent finishing / independent review | [constown_medical_sign](.runtime/model-quality/agent-rolling/constown_medical_sign/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsConstown3DModels | pineville_signs_03 / Flaming fingers / Sign | 4 | Parent finishing / independent review | [constown_flaming_fingers_sign](.runtime/model-quality/agent-rolling/constown_flaming_fingers_sign/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsConstown3DModels | pineville_signs_03 / Old Tire / Sign | 4 | Refining / reference matching | [constown_old_tire_sign](.runtime/model-quality/agent-rolling/constown_old_tire_sign/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsConstown3DModels | pineville_signs_03 / Old Tire / Sign | 4 | Parent finishing / independent review | [constown_old_tire_sign](.runtime/model-quality/agent-rolling/constown_old_tire_sign/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsConstown3DModels | pineville_tiles_03 / Shoping / cart | 4 | Parent finishing / independent review | [constown_shopping_cart](.runtime/model-quality/agent-rolling/constown_shopping_cart/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsConstown3DModels | pineville_tiles_01 / Black / Canopy | 2 | Parent finishing / independent review | [constown_black_canopy](.runtime/model-quality/agent-rolling/constown_black_canopy/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsConstown3DModels | pineville_tiles_03 / Ananez / S666 | 2 | Parent finishing / independent review | [constown_ananez_s666](.runtime/model-quality/agent-rolling/constown_ananez_s666/REPORT.md) | Pending |
@@ -716,7 +716,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_oil_tank | cjsConstown3DModels | pineville_tiles_01 / Colt Python / moulage | 2 | Refining / reference matching | [constown_colt_python_moulage](.runtime/model-quality/agent-rolling/constown_colt_python_moulage/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsConstown3DModels | pineville_tiles_01 / Grey / Canopy | 2 | Parent finishing / independent review | [constown_grey_canopy](.runtime/model-quality/agent-rolling/constown_grey_canopy/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsConstown3DModels | pineville_tiles_01 / Low / Toilet | 4 | Parent finishing / independent review | [constown_low_toilet](.runtime/model-quality/agent-rolling/constown_low_toilet/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsConstown3DModels | pineville_tiles_03 / Portable / barrier | 4 | Refining / reference matching | [constown_portable_barrier](.runtime/model-quality/agent-rolling/constown_portable_barrier/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsConstown3DModels | pineville_tiles_03 / Portable / barrier | 4 | Parent finishing / independent review | [constown_portable_barrier](.runtime/model-quality/agent-rolling/constown_portable_barrier/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsConstown3DModels | pineville_tiles_01 / Stacked Hay / Chair | 2 | Parent finishing / independent review | [constown_stacked_hay_chair](.runtime/model-quality/agent-rolling/constown_stacked_hay_chair/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsConstown3DModels | pineville_signs_03 / Minimarket / Sign | 4 | Parent finishing / independent review | [constown_minimarket_sign](.runtime/model-quality/agent-rolling/constown_minimarket_sign/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsConstown3DModels | pineville_tiles_03 / Blue / Canopy with stripes | 2 | Refining / reference matching | [constown_blue_striped_canopy](.runtime/model-quality/agent-rolling/constown_blue_striped_canopy/REPORT.md) | Pending |
@@ -725,6 +725,8 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_friend_table2 | cjsConstown3DModels | pineville_signs_03 / Summer tree / Sign | 4 | Refining / reference matching | [constown_summer_tree_sign](.runtime/model-quality/agent-rolling/constown_summer_tree_sign/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsConstown3DModels | pineville_tiles_01 / AK / moulage | 2 | Refining / reference matching | [constown_ak_moulage](.runtime/model-quality/agent-rolling/constown_ak_moulage/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsConstown3DModels | pineville_signs_03 / Liquor market / Sign | 2 | Refining / reference matching | [constown_liquor_market_sign](.runtime/model-quality/agent-rolling/constown_liquor_market_sign/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsConstown3DModels | pineville_signs_03 / The basement bar / Sign | 3 | Refining / reference matching | [constown_basement_bar_sign](.runtime/model-quality/agent-rolling/constown_basement_bar_sign/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsConstown3DModels | pineville_signs_03 / Hardware / Sign | 3 | Refining / reference matching | [constown_hardware_sign](.runtime/model-quality/agent-rolling/constown_hardware_sign/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -1146,7 +1148,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_stacked_wooden_cases** — Parent finishing / independent review; `.runtime/model-quality/community-stacked-wooden-cases-parent`.
 - **community_garden_step_ladder** — Parent finishing / independent review; `.runtime/model-quality/community-garden-step-ladder-parent`.
 - **community_desk_lamp** — Parent finishing / independent review; `.runtime/model-quality/community-desk-lamp-parent`.
-- **community_garden_spades** — Parent finishing / independent review; `.runtime/model-quality/community-garden-spades-parent`.
+- **community_garden_spades** — Approved / committed; `.runtime/model-quality/community-garden-spades-parent`.
 - **community_wheelbarrows** — Parent finishing / independent review; `.runtime/model-quality/community-wheelbarrows-parent`.
 - **community_flower_containers** — Parent finishing / independent review; `.runtime/model-quality/community-flower-containers-parent`.
 - **community_wooden_containers** — Parent finishing / independent review; `.runtime/model-quality/community-wooden-containers-parent`.
@@ -1251,6 +1253,8 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **constown_minimarket_sign** — Parent finishing / independent review; `.runtime/model-quality/constown-minimarket-sign-parent`.
 - **constown_stacked_hay_chair** — Parent finishing / independent review; `.runtime/model-quality/constown-stacked-hay-chair-parent`.
 - **constown_low_toilet** — Parent finishing / independent review; `.runtime/model-quality/constown-low-toilet-parent`.
+- **constown_portable_barrier** — Parent finishing / independent review; `.runtime/model-quality/constown-portable-barrier-parent`.
+- **constown_old_tire_sign** — Parent finishing / independent review; `.runtime/model-quality/constown-old-tire-sign-parent`.
 
 ## Gate before immediate reassignment
 

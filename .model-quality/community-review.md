@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **12/50 families and 54/468 variants reviewed.**
+2026-11-18. **13/50 families and 56/468 variants reviewed.**
 
-38 families and 414 variants are not yet completed. In-game checks remain pending.
+37 families and 412 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 220,668 triangles, maximum 1,578, 7 atlas pages, 33,423,360 RGBA
+Current native budget: 221,518 triangles, maximum 1,578, 7 atlas pages, 33,423,360 RGBA
 bytes with four mip levels (31.88 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -312,3 +312,29 @@ Rollback `.runtime/model-quality/community-industrial-cargo-before-20261118-2008
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved industrial-cargo integration: `9c220088d87db647093548c2be0ebb9e883c7aad`.
+
+
+## Garden spades: real round handles, open grip and grounded blade
+
+Parent inspected both unchanged restored source crops/canvases and actual exported source/textured/opaque-neutral front/rear/side views. DylansGardenStuff01_36/37 are mirrored standing spades with green through-opening D-grips, pale wooden handles, metal sockets/shafts and broad thin steel blades. No Facing/grid metadata is invented. Both original sprite properties, including the missing PickUpWeight on37, remain exact.
+
+The builder used densely sampled extruded pixel contours for all four parts. Independent coordinate-based closure found coincident four-valence edges at the adjacent handle caps, and the blade was slightly above the floor. Parent replaces both wooden and steel handle sections with economical twelve-sided tapered round sweeps, finite overlapping joints and original source paint on the observed surfaces. The grip uses24 radial samples instead of128 and the blade contour is simplified with bounded .55-source-pixel error. Its small bottom edge is flattened below Z.007 to the true floor plane without an added platform or offset. Printed shade variations remain source detail; the unseen plain surfaces use original sampled colors with native shading.
+
+The source image defines solid contours and the grip opening, while all actual model materials are now opaque: nearest original paint extends only the otherwise transparent texture margins. Atlas alpha cannot hide excess geometry or make the grip hole. Each exported spade has four directed closed positive components, exactly one genus-one grip shell, zero duplicates/degenerate/nonmanifold faces, finite outward unit normals and valid local UVs. Actual triangle-contact/inside tests prove grip/wood, wood/shaft and shaft/blade joins. A ray through the original grip-hole center remains empty through the entire solid, while a band ray hits the grip. Native PackLoads/Recipe/Cook confirms minZ0, maxZ1.105385303, two downward floor triangles and finite floor areas .000809545091/.000809655646. These are thin resting blade edges, not an invented foot.
+
+Both models use436 triangles instead of1292:872 total, a66.3% family reduction. Independent fixed-camera actual exports have IoU .950269 for both, lit RGB MAE1.81660/1.85243 and zero measured highlight clipping. The small source-edge residual includes the contour simplification and real handle cross-section; the raw fixed source camera is retained. Parent personally inspected both final source pairs and textured/neutral views; their source-camera alpha arrays are identical. Shape openings, surface depth and contact therefore do not depend on texture transparency. Hidden depth/construction remains inferred from the only two mirror references.
+
+Exact source keys/metadata/art hashes and cold/warm/reverse geometry, descriptions and every material byte pass. Formatted production AST and final serialized vertex/face/normal streams equal the independently reviewed refined-v2 candidate. Ruff F821/F823 and all316 offline regression tests pass. Full native pack loads468 bindings, zero unresolved,221518 triangles, max1578; texture allocation stays seven pages/33423360 four-mip RGBA bytes, with no increase from the previous family. Other owners packing is unchanged. This allocation/triangle evidence is not a measured FPS claim.
+
+Evidence: .runtime/model-quality/community-garden-spades-parent/ refined-v2/, parent-geometry-refined-v2.json, parent-source-cache-final.json, parent-fixed-final.json, fixed-final/, neutral-final-frs.png, neutral-final-geometry.json, native-floor-final.json, production-refined-equivalence.json and parent-final-equivalence.json. Full integration preserves all466 outside-target vertex/normal streams and all original source metadata/properties. Current42.22/common packaging, registration, dependencies and source hashes pass. Partial Community stays private; clean primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f is unchanged. No live/source/map/load-list/save changes. In-game placement/pickup and measured frame times remain unverified.
+
+Full native loading passes 468 bindings, zero unresolved, 221,518
+triangles, max 1,578, 7 pages and 31.88 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-garden-spades-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against 9c220088d87db647093548c2be0ebb9e883c7aad. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-garden-spades-before-20261118-203348` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved garden-spades integration: `ebf9430e4438a74dac4c9f2e4cd0548eebe836ea`.

@@ -10158,10 +10158,10 @@
         "DylansGardenStuff01_37"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_garden_spades",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ebf9430e4438a74dac4c9f2e4cd0548eebe836ea",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -12352,7 +12352,7 @@
         "pineville_signs_03_19"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_old_tire_sign",
       "parent_findings": [],
       "approved_commit": null,
@@ -12524,7 +12524,7 @@
         "pineville_tiles_03_63"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_portable_barrier",
       "parent_findings": [],
       "approved_commit": null,
@@ -12674,6 +12674,44 @@
       "agent": "/root/luna_resume_boiler_table",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_liquor_market_sign",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_basement_bar_sign",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_signs_03 / The basement bar / Sign",
+      "sprites": [
+        "pineville_signs_03_13",
+        "pineville_signs_03_14",
+        "pineville_signs_03_15"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_basement_bar_sign",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_hardware_sign",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_signs_03 / Hardware / Sign",
+      "sprites": [
+        "pineville_signs_03_33",
+        "pineville_signs_03_34",
+        "pineville_signs_03_35"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_hardware_sign",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -14790,8 +14828,9 @@
     },
     {
       "family": "community_garden_spades",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-garden-spades-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-garden-spades-parent",
+      "approved_commit": "ebf9430e4438a74dac4c9f2e4cd0548eebe836ea"
     },
     {
       "family": "community_wheelbarrows",
@@ -15324,14 +15363,24 @@
       "family": "constown_low_toilet",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/constown-low-toilet-parent"
+    },
+    {
+      "family": "constown_portable_barrier",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-portable-barrier-parent"
+    },
+    {
+      "family": "constown_old_tire_sign",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-old-tire-sign-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Rebuild Community cargo with full carton tiers and supported sealed drums committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "9c220088d87db647093548c2be0ebb9e883c7aad",
-    "last_approved_asset_commit": "9c220088d87db647093548c2be0ebb9e883c7aad",
-    "visual_evidence": ".runtime/model-quality/community-industrial-cargo-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-industrial-cargo-v2-build.log",
+    "status": "Refine Community spades with round handles and supported open grips committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "ebf9430e4438a74dac4c9f2e4cd0548eebe836ea",
+    "last_approved_asset_commit": "ebf9430e4438a74dac4c9f2e4cd0548eebe836ea",
+    "visual_evidence": ".runtime/model-quality/community-garden-spades-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-garden-spades-v1-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
