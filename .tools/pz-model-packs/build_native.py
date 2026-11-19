@@ -426,6 +426,7 @@ from community_flower_containers import make as community_flower_containers_mode
 from community_flower_barrels import make as community_flower_barrels_model
 from community_bollard_chains import make as community_bollard_chains_model
 from community_photocopier import make as community_photocopier_model
+from community_telescopes import make as community_telescopes_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1255,6 +1256,7 @@ def build(owner, update=False, output=None):
             partial(community_flower_barrels_model, source_art=art),
             partial(community_bollard_chains_model, source_art=art),
             partial(community_photocopier_model, source_art=art),
+            partial(community_telescopes_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1670,10 +1672,12 @@ def build(owner, update=False, output=None):
                 ("DylansGardenStuff02_36", "DylansJunkstacks02_44"),
                 ("DylansGardenStuff02_37", "DylansRandomFurniture03_4"),
                 ("DylansGardenStuff01_30", "city_deco_tk_01_10"),
+                ("DylansGardenStuff01_21", "DylansGardenStuff02_14"),
             ):
                 if left in positions and right in positions:
                     a, b = positions[left], positions[right]
                     items[a], items[b] = items[b], items[a]
+                    positions[left], positions[right] = b, a
         atlas_bytes = 0
         start = 0
         page = 0

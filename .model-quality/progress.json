@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "d4eddc3595aa45046c3b6b74f54034bf74ac0946",
+      "review_commit": "f54eb62fd06c557bce761a8116bd33905e337e19",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1492,8 +1492,9 @@
             "DylansRandomFurniture03_8",
             "DylansRandomFurniture03_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-telescopes-pack-review-v1",
+          "review_commit": "f54eb62fd06c557bce761a8116bd33905e337e19"
         },
         "a37c7160ac2b": {
           "label": "DylansToppledFurniture01 / Toppled Furniture",

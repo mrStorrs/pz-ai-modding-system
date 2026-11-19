@@ -10829,10 +10829,10 @@
         "DylansRandomFurniture03_9"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_telescopes",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f54eb62fd06c557bce761a8116bd33905e337e19",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16712,7 +16712,7 @@
         "robin_stair01_60"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_stair01_16",
       "parent_findings": [],
       "approved_commit": null,
@@ -16892,7 +16892,7 @@
         "HavenFall-Storage-01_37"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage01_37",
       "parent_findings": [],
       "approved_commit": null,
@@ -16928,6 +16928,46 @@
       "agent": "/root/luna_resume_sundries1",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage01_39",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_storage01_96",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-Storage-01 / ESHF_bookcase01 / Shelves",
+      "sprites": [
+        "HavenFall-Storage-01_96",
+        "HavenFall-Storage-01_97",
+        "HavenFall-Storage-01_100",
+        "HavenFall-Storage-01_101"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage01_96",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_storage01_104",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-Storage-01 / ESHF_bookcase02 / Shelves",
+      "sprites": [
+        "HavenFall-Storage-01_104",
+        "HavenFall-Storage-01_105",
+        "HavenFall-Storage-01_120",
+        "HavenFall-Storage-01_121"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage01_104",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -19175,8 +19215,9 @@
     },
     {
       "family": "community_telescopes",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-telescopes-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-telescopes-parent",
+      "approved_commit": "f54eb62fd06c557bce761a8116bd33905e337e19"
     },
     {
       "family": "community_yellow_lawnmowers",
@@ -20716,14 +20757,24 @@
       "family": "havenfall_storage01_56",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/havenfall-storage01-56-parent"
+    },
+    {
+      "family": "havenfall_storage01_37",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-storage01-37-parent"
+    },
+    {
+      "family": "estate_robin_stair01_16",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/estate-robin-stair01-16-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Rebuild Community photocopiers with source-matched supported controls and paper bays committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "d4eddc3595aa45046c3b6b74f54034bf74ac0946",
-    "last_approved_asset_commit": "d4eddc3595aa45046c3b6b74f54034bf74ac0946",
-    "visual_evidence": ".runtime/model-quality/community-photocopier-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-photocopier-v1-build.log",
+    "status": "Refine Community telescopes with source-measured stances and supported optics committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "f54eb62fd06c557bce761a8116bd33905e337e19",
+    "last_approved_asset_commit": "f54eb62fd06c557bce761a8116bd33905e337e19",
+    "visual_evidence": ".runtime/model-quality/community-telescopes-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-telescopes-v2-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **33/50 families and 114/468 variants reviewed.**
+2026-11-19. **34/50 families and 118/468 variants reviewed.**
 
-17 families and 354 variants are not yet completed. In-game checks remain pending.
+16 families and 350 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 307,712 triangles, maximum 4,962, 8 atlas pages, 37,601,280 RGBA
+Current native budget: 314,592 triangles, maximum 4,962, 8 atlas pages, 37,601,280 RGBA
 bytes with four mip levels (35.86 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -892,3 +892,29 @@ Rollback `.runtime/model-quality/community-photocopier-before-20261119-084649` c
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved photocopier integration: `d4eddc3595aa45046c3b6b74f54034bf74ac0946`.
+
+
+### Telescopes — source-measured stances, supported finder and real recessed optics
+
+Independently inspected all four original DylansRandomFurniture03_8..11 canvases and complete metadata, and re-exported the frozen builder for comparable fixed-camera measurements. These are independent N/W/S/E floor-standing telescopes, without grid, tabletop or Surface offsets. The installed-before meshes were coarse barrels and unsupported-looking tripod proxies. The frozen builder added mechanisms but still had an oversized barrel, misplaced collar bands, generic broad U-yoke, bent leg sections, no finder, and mutable palette/image caches inside source_art. Parent personally corrected the geometry, finish, source handling and integration.
+
+The final model has a source-sized tapered round shaft, two actual collar bands at measured positions, a finite annular objective rim with recessed glass, rear focuser/eyecup, small supported finder and two brackets, inclined bearing head, cross axle and supported adjustment rods/knobs. Source-facing camera landmarks establish each finite upper-body pose. Original drawings are not perfectly rigid four-way projections: physical measured shaft axes span0.8397–0.9126 units, with small pose/finder-flank differences preserved per independent source variant. No shared rigid-pose or exact hidden-mechanism claim. Round cross-sections remain in object space; no screen-depth inflation, false normals or thumbnail scaling.
+
+Measured original opaque dark ferrule components corrected hand-estimated feet that were wrong by as much as9pixels. Three straight telescoping metal struts now join real hinge/hub volumes, with finite collars and inclined rubber shoes clipped to a true horizontal Z=0 bottom. Exact serialized audits prove36 individually closed positive-volume components per sprite, opposite directed edges, no duplicates or over-valent edges, all outward unit normals and a minimum fan/vertex-normal dot0.435917. Every part reaches one of its three finite floor roots through independently checked bidirectional actual surface contacts. First-hit rays on every real export distinguish recessed objective glass at axis parameter1.012 from the annular front lip at1.035, proving an actual optical well. PackLoads/Recipe/Cook confirms Z=0,30 floor triangles per model, native contact area0.005806–0.005840 and height1.5942–1.5958.
+
+Personally inspected original-scale source pairs, opaque neutral geometry and actual selected/packed front, rear and side views. Final alpha128 IoU .704/.759/.704/.681 improves frozen .569/.516/.537/.533. Lit shared-pixel RGB error improves37.91/44.98/42.50/41.79 to24.10/24.07/28.12/29.37. The remaining differences include low-resolution edge paint, small mechanical ambiguities and source shadows; moderate silhouette scores are retained honestly. Full projected coatings reduced RGB error further but stamped blotchy shadows onto plain metal in other views, so they were rejected. Selected barrel coatings use source-fitted uniform facet fields, with source-fitted plain leg coatings, actual native smooth normals and lighting retained. Optics and small hardware preserve their own source fields; unseen surfaces use inferred sampled coatings. No emission or alpha-created shape. Maximum measured albedo-channel clipping is0.61%.
+
+Final1,892 triangles each,7,568 total, is4.2% above the7,264-triangle frozen builder while adding the missing finder, real optical well and physical stance/support fixes. The first full build doubled one page allocation to43,171,840 four-mip bytes. Actual packing measurements found one exact swap of current GardenStuff01_21 and GardenStuff02_14 material groups; position indices now update after every swap because that member participates in an earlier measured move. Final eight-page allocation is restored to37,601,280 bytes with no geometry, source texture resolution or material-pixel reduction. All22,704 target per-triangle RGBA samples and geometry/normals match selected exports exactly, zero boundary exclusions; all464 outside meshes/normals and307,024 actual RGBA samples remain exact, zero exclusions.
+
+Original source keys, packing, properties, pixels and hashes remain immutable. Twelve changed-property/packing/pixel inputs are rejected; local UV, fully opaque materials, cold/warm/reverse faces/normals/descriptions and material bytes all pass. Removed the builder's source-art cache mutation, unused generated source profiles, generic fallback colors and redundant transform helper. Production generator bytes match the inspected candidate. Full468 native loading,316 regressions and Ruff pass; no per-frame work is added. Nine retained Luna/high lanes continue on HavenFall after the last Estate39 initial railing handoff; frozen candidates remain parent-owned and unapproved until independently finished.
+
+Full native loading passes 468 bindings, zero unresolved, 314,592
+triangles, max 4,962, 8 pages and 35.86 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-telescopes-geometry-delta.json` verifies all 464 outside-target
+vertex/normal streams and source metadata against d4eddc3595aa45046c3b6b74f54034bf74ac0946. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-telescopes-before-20261119-094925` contains 497 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved telescopes integration: `f54eb62fd06c557bce761a8116bd33905e337e19`.
