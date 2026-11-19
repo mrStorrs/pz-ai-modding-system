@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **14/50 families and 60/468 variants reviewed.**
+2026-11-18. **15/50 families and 64/468 variants reviewed.**
 
-36 families and 408 variants are not yet completed. In-game checks remain pending.
+35 families and 404 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 223,070 triangles, maximum 1,578, 7 atlas pages, 33,423,360 RGBA
+Current native budget: 224,358 triangles, maximum 1,578, 7 atlas pages, 33,423,360 RGBA
 bytes with four mip levels (31.88 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -368,3 +368,33 @@ Rollback `.runtime/model-quality/community-industrial-machines-before-20261118-2
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved industrial-machines integration: `c9963bb044a49dd73c50d5788037356945ecfad0`.
+
+
+## Open and closed safes: visible supported contents, true recesses and correct tabletop offset
+
+Parent inspected all four restored original crops/canvases and grid landmarks, plus actual exported fixed-camera/textured/opaque-neutral front/rear/side views. DylansRandomFurniture02_24/25 are light-gray open safes with four right-hand drawers, a dark left item above pale contents, upper brass hardware and a hinged leaf with an inset panel.26/27 are closed charcoal safes with small dark dials and bright lock fittings. The exact identity of the indistinct contents and unseen interior construction remains inferred. All original IDs/properties/facings are retained.
+
+The initial candidate depended on raw projected source paint for much of its apparent interior, with foreground pixels smeared over the tops and reverse surfaces. Parent replaces synthetic jitter and smeared fields with unchanged originals' measured flat paint modes and sampled metal/brass/contents colors, retaining genuine normals and native shading. All materials are opaque one-pixel albedo fields shared by exact color, so alpha cannot manufacture the opening or conceal excess geometry. The source's plain flat top/side paint is retained; there are no invented labels, emission or flattening of normals. Hidden finishes remain conservative source-derived paint.
+
+Parent refits the open case proportions/anchors, gives the two source facings coherent .421006-high bodies after placement, and reconstructs the leaf's real horizontal/edge-on orientation and full width. The leaf now has a closed stepped shell and genuine shallow inset instead of a dark box protruding in front of it. Actual rays prove panel depths .00593256/.00589735 behind the outer face. Frame rails are narrowed to expose the source interior. Overlapping tray floors and drawer fronts previously filled the gaps; the four real trays/fronts now have separate visible spaces. The dark and pale contents are moved forward into the actual reference-visible bay and sit on real supporting solids; the upper fixture overlaps its mount. Closed-safe handle pegs are extended back into the door to fix independently confirmed floating parts. Circular lock and hinge cross-sections are corrected after the facing-specific scales rather than allowing elliptical cylinders.
+
+Actual serialized coordinate-based directed closure finds30 positive genus-zero components per open safe and five per closed safe, with no duplicate/nonmanifold/degenerate faces and finite outward unit normals. Exact triangle intersections/inside tests and independently checked opposing-cap overlap connect all70 components to their support base. All measured lock/pull/hinge cross-sections are circular within .0000002 model units. Both door inset rays hit the real backing behind the frame; no alpha is involved. Actual neutral and textured source-camera alpha arrays are identical for all four exports. Parent personally inspected every final source pair and textured/neutral view.
+
+All four have IsTableTop + IsSurfaceOffset + Surface34. Active vanilla ISMoveableSpriteProps subtracts34 from renderYOffset for floor placement; the installed WorldMesher.rise adds renderYOffset/96*2.4494896. The packed PackGather path passes that rise into Recipe.model without a second Surface lift. Therefore the correct authored base is34/96*sqrt(6), not zero or34 inches. Headless loading through actual PackLoads/Recipe/Cook proves floor bases at .000000060, six downward floor triangles each and finite floor areas .123539/.118637/.239559/.223855. On a64-pixel support the same actual models land at1.632993102, with no geometry or binding change. This is static installed-code/recipe evidence; in-game placing is still untested. The model skill now records this verified flag-dependent offset rule and the requirement to test both floor and table routes.
+
+Independent final fixed-camera comparisons improve open-safe IoU .840433/.759155 to .928797/.902616 and lit RGB MAE28.2500/28.7522 to14.3785/13.0159. Closed-safe IoU stays .951369/.924498 while RGB MAE6.48747/6.53102 improves to3.86989/3.46758. No measured highlight clipping. Open-source soft edges, tiny blurred fittings, the source's imperfect isometric top perspective and unknown contents retain visible residuals; no independently fitted camera or extra anchor hides them. The source-resolvable structure, four drawers, supports and bounded recesses are actual geometry.
+
+The family uses496 triangles per open safe and172 per closed safe:1336 total, only8 above the builder's1328 while adding two true inset wells and fixing all supports. Source keys/RGBA/metadata and cold/warm/reverse faces/normals/descriptions/all material pixels remain exact. Local UVs pass; formatted production AST and final serialized vertex/face/normal streams equal the independently reviewed refined-v9. Ruff F821/F823 and all316 offline regressions pass. Full native pack loads468 bindings, zero unresolved,224358 triangles, maximum1578, seven pages/33423360 four-mip RGBA bytes: no texture allocation increase. Other owners' packing is unchanged. These are static allocation/geometry checks, not measured frame times.
+
+Evidence: .runtime/model-quality/community-safes-parent/ all four source-grid images, refined-v9/, parent-geometry-refined-v9.json, support-refined-v9.json, parent-source-cache-final.json, native-floor-final.json, native-table64-final.json, NativeOffsetFloorProbe.java, PackGather-active.txt, parent-fixed-builder-final.json, parent-fixed-final.json, fixed-final/, neutral-final-frs.png, neutral-final-geometry.json, production-refined-equivalence.json and parent-final-equivalence.json. Active WorldMesher bytecode evidence is also retained in the frozen builder lane. Full integration preserves all464 outside-target vertex/normal streams and every original property/source-metadata value. Current42.22/common packaging, dependencies, registration and source hashes pass. Partial Community stays private; clean primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f is unchanged. No live/source/map/load-list/save changes. In-game interactions, placement and measured frame times remain unverified.
+
+Full native loading passes 468 bindings, zero unresolved, 224,358
+triangles, max 1,578, 7 pages and 31.88 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-safes-geometry-delta.json` verifies all 464 outside-target
+vertex/normal streams and source metadata against c9963bb044a49dd73c50d5788037356945ecfad0. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-safes-before-20261118-205912` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved safes integration: `b277a8735bd435910ce60eaa3924cd2a7ba4e6e6`.

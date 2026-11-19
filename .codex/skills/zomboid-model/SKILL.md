@@ -70,6 +70,13 @@ For a canonical south-facing model, confirmed turns are S=0, E=270, N=180, W=90.
 Verify against source art instead of inferring direction from index order.
 Offsets are world-space tile units. Keep the floor at Z=0 for floor-standing
 objects; account for wall and tabletop placement separately.
+For verified `IsTableTop` + `IsSurfaceOffset` items, vanilla placement subtracts
+`Surface` from `renderYOffset`; the installed `WorldMesher.rise` adds
+`renderYOffset / 96 * 2.4494896`. An authored base at
+`Surface / 96 * 2.4494896` therefore lands on the floor after that placement.
+Verify the active packed-model route before compensating, and test both floor
+and table offsets through `Recipe/Cook`. Do not interpret `Surface` as inches
+or apply this compensation to objects without those flags.
 The confirmed renderer centers tile-model origins at square X/Y plus 0.5. For
 verified north/west wall-mounted art, check local Y/X near -0.5 with appropriate
 face clearance (the established planar-art default is -0.47). A 2D source fit can

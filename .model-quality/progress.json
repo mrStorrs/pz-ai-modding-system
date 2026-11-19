@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "c9963bb044a49dd73c50d5788037356945ecfad0",
+      "review_commit": "b277a8735bd435910ce60eaa3924cd2a7ba4e6e6",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1445,8 +1445,9 @@
             "DylansRandomFurniture02_26",
             "DylansRandomFurniture02_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-safes-pack-review-v1",
+          "review_commit": "b277a8735bd435910ce60eaa3924cd2a7ba4e6e6"
         },
         "7800729af977": {
           "label": "DylansRandomFurniture03 / Jelly Test Tubes",
