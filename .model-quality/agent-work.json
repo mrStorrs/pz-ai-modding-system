@@ -10837,10 +10837,10 @@
         "industry_tk_02_26"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_fire_extinguisher_boxes",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f67fd3624c2f59dfc5959995d4fa1faa9b20998b",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -11071,7 +11071,7 @@
         "DylansOvergrown01_9"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_overgrown_objects",
       "parent_findings": [],
       "approved_commit": null,
@@ -11284,7 +11284,7 @@
         "trash_containers_tk_01_31"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_tipped_green_dumpsters",
       "parent_findings": [],
       "approved_commit": null,
@@ -11358,6 +11358,41 @@
       "agent": "/root/luna_resume_office_desk",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/community_industrial_crate",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_yellow_bollard_post",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "city_deco_tk_01 / Yellow Bollard / Post",
+      "sprites": [
+        "city_deco_tk_01_8"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_yellow_bollard_post",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_garden_objects2",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "DylansGardenStuff02",
+      "sprites": [
+        "DylansGardenStuff02_48",
+        "DylansGardenStuff02_53"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_garden_objects2",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -13580,8 +13615,9 @@
     },
     {
       "family": "community_fire_extinguisher_boxes",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-fire-extinguisher-boxes-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-fire-extinguisher-boxes-parent",
+      "approved_commit": "f67fd3624c2f59dfc5959995d4fa1faa9b20998b"
     },
     {
       "family": "community_telescopes",
@@ -13648,14 +13684,24 @@
       "family": "community_tipped_brown_dumpsters",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/community-tipped-brown-dumpsters-parent"
+    },
+    {
+      "family": "community_tipped_green_dumpsters",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-tipped-green-dumpsters-parent"
+    },
+    {
+      "family": "community_overgrown_objects",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-overgrown-objects-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community open bins with true cavities and surface-specific finishes committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "cd3ad79edc52aaa4d4562461e08086db448f0ac5",
-    "last_approved_asset_commit": "cd3ad79edc52aaa4d4562461e08086db448f0ac5",
-    "visual_evidence": ".runtime/model-quality/community-hollow-short-plastic-bins-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-hollow-short-plastic-bins-v1-build.log",
+    "status": "Rebuild Community extinguisher cabinets with real recesses and fitted latches committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "f67fd3624c2f59dfc5959995d4fa1faa9b20998b",
+    "last_approved_asset_commit": "f67fd3624c2f59dfc5959995d4fa1faa9b20998b",
+    "visual_evidence": ".runtime/model-quality/community-recessed-extinguisher-cabinets-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-recessed-extinguisher-cabinets-v1-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

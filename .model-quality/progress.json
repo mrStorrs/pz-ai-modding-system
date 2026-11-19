@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "cd3ad79edc52aaa4d4562461e08086db448f0ac5",
+      "review_commit": "f67fd3624c2f59dfc5959995d4fa1faa9b20998b",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1641,8 +1641,9 @@
             "industry_tk_02_25",
             "industry_tk_02_26"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-recessed-extinguisher-cabinets-pack-review-v1",
+          "review_commit": "f67fd3624c2f59dfc5959995d4fa1faa9b20998b"
         },
         "66d9d1c30fd7": {
           "label": "trash_containers_tk_01 / Domed Garbage Bin",

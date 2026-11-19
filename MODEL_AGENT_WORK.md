@@ -637,24 +637,26 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | furniture_storage_ddd_01 / Dirkies Sloped Metal / Shelf | 2 | Parent finishing / independent review | [community_sloped_metal_shelves](.runtime/model-quality/agent-rolling/community_sloped_metal_shelves/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Yellow / Lawnmower | 4 | Parent finishing / independent review | [community_yellow_lawnmowers](.runtime/model-quality/agent-rolling/community_yellow_lawnmowers/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsCommunityTilePack3DModels | DylansRandomFurniture03 / Telescopes | 4 | Parent finishing / independent review | [community_telescopes](.runtime/model-quality/agent-rolling/community_telescopes/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | industry_tk_02 / Fire Extinguisher / Box | 2 | Parent finishing / independent review | [community_fire_extinguisher_boxes](.runtime/model-quality/agent-rolling/community_fire_extinguisher_boxes/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | industry_tk_02 / Fire Extinguisher / Box | 2 | Approved / committed | [community_fire_extinguisher_boxes](.runtime/model-quality/agent-rolling/community_fire_extinguisher_boxes/REPORT.md) | f67fd3624c2f59dfc5959995d4fa1faa9b20998b |
 | /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | industry_tk_02 / Machine | 4 | Parent finishing / independent review | [community_industrial_machines](.runtime/model-quality/agent-rolling/community_industrial_machines/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | industry_tk_02 / Cartbox | 3 | Parent finishing / independent review | [community_industrial_cartboxes](.runtime/model-quality/agent-rolling/community_industrial_cartboxes/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansRandomFurniture03 / Jelly Test Tubes | 1 | Parent finishing / independent review | [community_jelly_test_tube](.runtime/model-quality/agent-rolling/community_jelly_test_tube/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansJunkstacks02 / Junkpile | 64 | Refining / reference matching | [community_junkstacks2](.runtime/model-quality/agent-rolling/community_junkstacks2/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Large Plastic Bin | 2 | Parent finishing / independent review | [community_large_plastic_bins](.runtime/model-quality/agent-rolling/community_large_plastic_bins/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansOvergrown01 / Overgrown Object | 64 | Refining / reference matching | [community_overgrown_objects](.runtime/model-quality/agent-rolling/community_overgrown_objects/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansOvergrown01 / Overgrown Object | 64 | Parent finishing / independent review | [community_overgrown_objects](.runtime/model-quality/agent-rolling/community_overgrown_objects/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsCommunityTilePack3DModels | DylansToppledFurniture01 / Toppled Furniture | 57 | Refining / reference matching | [community_toppled_furniture](.runtime/model-quality/agent-rolling/community_toppled_furniture/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Short Plastic Bin | 4 | Approved / committed | [community_short_plastic_bins](.runtime/model-quality/agent-rolling/community_short_plastic_bins/REPORT.md) | cd3ad79edc52aaa4d4562461e08086db448f0ac5 |
 | /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Open / Green Dumpster | 8 | Parent finishing / independent review | [community_open_green_dumpsters](.runtime/model-quality/agent-rolling/community_open_green_dumpsters/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Closed / Green Dumpster | 8 | Parent finishing / independent review | [community_closed_green_dumpsters](.runtime/model-quality/agent-rolling/community_closed_green_dumpsters/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Closed / Brown Dumpster | 8 | Parent finishing / independent review | [community_closed_brown_dumpsters](.runtime/model-quality/agent-rolling/community_closed_brown_dumpsters/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Tipped Open / Brown Dumpster | 8 | Parent finishing / independent review | [community_tipped_brown_dumpsters](.runtime/model-quality/agent-rolling/community_tipped_brown_dumpsters/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Tipped Open / Green Dumpster | 8 | Refining / reference matching | [community_tipped_green_dumpsters](.runtime/model-quality/agent-rolling/community_tipped_green_dumpsters/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Tipped Open / Green Dumpster | 8 | Parent finishing / independent review | [community_tipped_green_dumpsters](.runtime/model-quality/agent-rolling/community_tipped_green_dumpsters/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Tall Plastic Bin | 2 | Refining / reference matching | [community_tall_plastic_bins](.runtime/model-quality/agent-rolling/community_tall_plastic_bins/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | city_deco_tk_01 / Yellow Bollard / Chain | 4 | Refining / reference matching | [community_bollard_chains](.runtime/model-quality/agent-rolling/community_bollard_chains/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Domed Garbage Bin | 1 | Refining / reference matching | [community_domed_garbage_bin](.runtime/model-quality/agent-rolling/community_domed_garbage_bin/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | industry_ddd_01 / Crate | 1 | Refining / reference matching | [community_industrial_crate](.runtime/model-quality/agent-rolling/community_industrial_crate/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsCommunityTilePack3DModels | city_deco_tk_01 / Yellow Bollard / Post | 1 | Refining / reference matching | [community_yellow_bollard_post](.runtime/model-quality/agent-rolling/community_yellow_bollard_post/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff02 | 2 | Refining / reference matching | [community_garden_objects2](.runtime/model-quality/agent-rolling/community_garden_objects2/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -1097,7 +1099,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_recording_towers** — Parent finishing / independent review; `.runtime/model-quality/community-recording-towers-parent`.
 - **community_safes** — Parent finishing / independent review; `.runtime/model-quality/community-safes-parent`.
 - **community_photocopier** — Parent finishing / independent review; `.runtime/model-quality/community-photocopier-parent`.
-- **community_fire_extinguisher_boxes** — Parent finishing / independent review; `.runtime/model-quality/community-fire-extinguisher-boxes-parent`.
+- **community_fire_extinguisher_boxes** — Approved / committed; `.runtime/model-quality/community-fire-extinguisher-boxes-parent`.
 - **community_telescopes** — Parent finishing / independent review; `.runtime/model-quality/community-telescopes-parent`.
 - **community_yellow_lawnmowers** — Parent finishing / independent review; `.runtime/model-quality/community-yellow-lawnmowers-parent`.
 - **community_plant_containers2** — Parent finishing / independent review; `.runtime/model-quality/community-plant-containers2-parent`.
@@ -1111,6 +1113,8 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_open_green_dumpsters** — Parent finishing / independent review; `.runtime/model-quality/community-open-green-dumpsters-parent`.
 - **community_closed_brown_dumpsters** — Parent finishing / independent review; `.runtime/model-quality/community-closed-brown-dumpsters-parent`.
 - **community_tipped_brown_dumpsters** — Parent finishing / independent review; `.runtime/model-quality/community-tipped-brown-dumpsters-parent`.
+- **community_tipped_green_dumpsters** — Parent finishing / independent review; `.runtime/model-quality/community-tipped-green-dumpsters-parent`.
+- **community_overgrown_objects** — Parent finishing / independent review; `.runtime/model-quality/community-overgrown-objects-parent`.
 
 ## Gate before immediate reassignment
 

@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **2/50 families and 36/468 variants reviewed.**
+2026-11-18. **3/50 families and 38/468 variants reviewed.**
 
-48 families and 432 variants are not yet completed. In-game checks remain pending.
+47 families and 430 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 212,072 triangles, maximum 1,578, 5 atlas pages, 25,067,520 RGBA
+Current native budget: 212,096 triangles, maximum 1,578, 5 atlas pages, 25,067,520 RGBA
 bytes with four mip levels (23.91 MiB).
 These are static asset checks; in-game checks remain pending.
 All 310 offline regressions.
@@ -54,3 +54,25 @@ Rollback `.runtime/model-quality/community-hollow-short-plastic-bins-before-2026
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved hollow-short-plastic-bins integration: `cd3ad79edc52aaa4d4562461e08086db448f0ac5`.
+
+
+## Wall-mounted extinguisher cabinets: real recessed forms
+
+Parent reviewed industry_tk_02_25/26 original art and full metadata, retaining independent west/north attachment, original container behavior and all source properties. Source shows an empty gray cabinet with narrow rails, sill, mirror finish and a latch; no extinguisher or contents are invented. Its rear directly contacts local X/Y=-.5; observed body extends Z=.693..1.407, with front rails at wall depth .18. Hidden back/inner construction is inferred from the gray source casing.
+
+Parent replaces the builder's flat front image of a cavity with an actual .146-deep geometric recess: the opaque source mirror finish is on the recessed back at depth .034, supported by finite boards and sill, with distinct perimeter rails. Mirror finish remains opaque as observed; dynamic reflection or a clear door is not invented. Pane edges use opaque casing finish rather than default whole-canvas transparent UVs. Rear boards use their own casing finishes. Actual-source dark-pixel bounds determine physical latch width, height and anchor independently in each facing, correcting the oversized builder latch. Foreground latch paint and its two-pixel fringe are removed from underlying sampled art to avoid a second painted latch behind the real one. All source bytes are unchanged. Correct padded pixel-center sampling, opaque edge extension and compensation using real geometric normals improve lit RGB error from 31.1273 to 4.25517 without emission or false normals.
+
+All four section/whole comparisons retain IoU .995363 or higher (exact source alpha bounds); small pixel-edge/color and sampled mirror-finish differences remain. Parent viewed both final source pairs and native full-pack front/rear/side page00. Each actual serialized cabinet has thirteen directed closed positive genus-zero parts with no degenerate, duplicate or nonmanifold faces; all effective normals point outward. Actual triangle intersections prove every part is connected through the wall-supported assembly, not merely overlapping bounds. Cavity rays through the front reach depth .034, behind the .18 rails. Finite wall-contact area exceeds .2. Source hashes, cold/warm/reverse geometry/material determinism and local UV bounds pass. Final exported vertices/normals match reviewed refined-v5 exactly, with equivalent formatted production AST.
+
+Evidence: .runtime/model-quality/community-fire-extinguisher-boxes-parent/parent-geometry-v5.json, parent-source-cache-v5.json, parent-final-equivalence.json, parent-fixed-final.json, fixed-final/ and community-recessed-extinguisher-cabinets-pack-review-v1/. All 466 outside-target vertex/normal streams and original metadata remain exact against the previous bin commit. 156 triangles per sprite and unchanged 25,067,520-byte four-mip atlas allocation; no runtime scanning or per-frame work. Current 42.22/common packaging, registration and dependencies retained. Live symlink and clean primary remain at de4dffdd0b3116add33460e0f9fd4b85d19a9c7f, verified in community-recessed-extinguisher-cabinets-live-review.json. Partial pack stays private while the game runs. Static/native checks do not establish in-game placement, interactions or measured frame times.
+
+Full native loading passes 468 bindings, zero unresolved, 212,096
+triangles, max 1,578, 5 pages and 23.91 MiB four-mip RGBA.
+All 310 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-recessed-extinguisher-cabinets-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against cd3ad79edc52aaa4d4562461e08086db448f0ac5. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-recessed-extinguisher-cabinets-before-20261118-161953` contains 491 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved recessed-extinguisher-cabinets integration: `f67fd3624c2f59dfc5959995d4fa1faa9b20998b`.
