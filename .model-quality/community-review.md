@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **29/50 families and 99/468 variants reviewed.**
+2026-11-19. **30/50 families and 101/468 variants reviewed.**
 
-21 families and 369 variants are not yet completed. In-game checks remain pending.
+20 families and 367 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 274,428 triangles, maximum 4,962, 7 atlas pages, 36,208,640 RGBA
+Current native budget: 282,684 triangles, maximum 4,962, 7 atlas pages, 36,208,640 RGBA
 bytes with four mip levels (34.53 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -788,3 +788,27 @@ Rollback `.runtime/model-quality/community-yellow-lawnmowers-before-20261119-052
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved yellow-lawnmowers integration: `5cba3cff517c7cb833e9a4aec958dbb28a16fced`.
+
+
+### Pink and blue flower planters — measured carcass, original grain and finite rosettes
+
+Reviewed both original `DylansGardenStuff01_30/31` canvases, frozen candidate and actual installed-before/front/rear/side exports. The installed proxy had a plain box with three tall pink plants for both variants. Rebuilt the source's low, framed wooden container with three recessed planks and two narrow vertical battens per side, real corner posts, upper/lower rails, finite fasteners, a raised open rim and recessed soil. Rectified clean original wood patches supply inferred rear grain without copying printed fasteners or whole object pictures. Visible finishes recover their own source pixels on actual depth-owned surfaces; the draft's procedural grain and guessed flower colors were replaced by original sampled wood, foliage, petal and center colors.
+
+The two original lower wood-body crops (rows55–100) are byte-identical; the blue canvas is offset(-5,-1) pixels. That proves a shared0.86-square carcass with the measured separate XY anchors, rather than moving its bounds with foliage. The source-fit carcass height is0.56. Height adjustment happens before round stems/fasteners are constructed. Source yellow centers and colored petal groups guide40 pink and38 blue finite, five-lobed rosette clusters, including rooted stems, attached leaves and pale center volumes. Cluster splitting and hidden root depth remain inferred; no exact botanical/count claim. Fuller closed corollas replace sparse flat petal proxies. The blue and pink contents retain genuinely different original palettes and arrangements.
+
+Every actual serialized solid is closed, consistently outward, positive-volume and duplicate-free:227 pink /219 blue components, one floor root each, and all intended support joints reach that root through the soil/wood structure. All polygon fan triangles and normals pass orientation checks. Four rays per model hit the solid raised rim atZ0.56;47/54 independent clear gaps reach the real recessed soil atZ0.48409917. No material alpha creates those openings or hides excess geometry. Installed PackLoads/Recipe/Cook verifies nativefloor0, height0.606000006, two finite floor triangles and contact area0.67239998827 per planter.
+
+Personally inspected the actual opaque/textured fixed-scale source pairs and front/rear/side models in `community-flower-containers-parent/refined-v7`, `fixed-v7`, `neutral-v7-frs.png`, the equivalent guarded `refined-final`, and the final source/installed-before/packed comparison sheet. Source IoU improves frozen0.92032/0.85388 to0.97733/0.97733; lit RGB MAE29.31/29.58 to8.47/8.73. Sampled albedo-channel clipping is0.20%/0.056%. Remaining differences concern individual flower lobes, soft source fringes and unobserved rear construction, while the distinct body, grain, dense planting and colors now follow the reference. Final triangle counts4708/4524 stay below5000, versus4468 each in the frozen draft.
+
+Strict original source hash/packing/property guards pass; cold/warm/reversed geometry, normals, descriptions and material bytes are identical, local UVs are valid and all materials are opaque. Production AST and final packed geometry/normals match the reviewed candidate. All27,696 actual per-triangle RGBA samples match exactly with zero boundary exclusions; every used packed material rectangle is opaque. Packed closure/support, opening/fan-normal and native floor proofs pass again. The initial packing increased four-mip allocation to41,779,200 bytes; a measured grouping swap (sprite30 with city_deco_tk_01_10) restores36,208,640 bytes on the same seven pages with unchanged geometry and texture detail. No texture downsampling or per-frame work was added. `measured-atlas-swaps.json` records both actual group allocations. Model skill records the shared-body/canvas-offset check; builder contract now requires active-assignment verification before resumed writes so frozen work remains parent-owned.
+
+Full native loading passes 468 bindings, zero unresolved, 282,684
+triangles, max 4,962, 7 pages and 34.53 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-flower-containers-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against 5cba3cff517c7cb833e9a4aec958dbb28a16fced. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-flower-containers-before-20261119-055910` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved flower-containers integration: `f7f4120f2388f9a775d5d6bac492fa9e84dda670`.

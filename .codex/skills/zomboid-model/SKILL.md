@@ -43,6 +43,8 @@ sprites can contain large transparent margins. Check source pixels for each
 color variant; upstream color labels can disagree with the actual artwork.
 For planted variants, compare matching empty-container art: subtract the aligned
 container to retain pale petals and derive mounting from the container itself.
+For colour variants, compare unchanged body pixels independently of foliage;
+identical body crops can establish shared geometry and an exact canvas offset.
 Trailing foliage bounds must not shift its box, and painted green boxes are not leaves.
 
 Record every requested sprite as modeled, already supported, or explicitly

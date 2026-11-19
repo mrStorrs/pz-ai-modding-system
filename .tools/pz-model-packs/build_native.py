@@ -422,6 +422,7 @@ from community_sloped_metal_shelves import make as community_sloped_metal_shelve
 from community_microscopes import make as community_microscopes_model
 from community_jelly_test_tube import make as community_jelly_test_tube_model
 from community_yellow_lawnmowers import make as community_yellow_lawnmowers_model
+from community_flower_containers import make as community_flower_containers_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1247,6 +1248,7 @@ def build(owner, update=False, output=None):
             partial(community_microscopes_model, source_art=art),
             partial(community_jelly_test_tube_model, source_art=art),
             partial(community_yellow_lawnmowers_model, source_art=art),
+            partial(community_flower_containers_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1661,6 +1663,7 @@ def build(owner, update=False, output=None):
                 ("DylansGardenStuff01_21", "DylansRandomFurniture03_2"),
                 ("DylansGardenStuff02_36", "DylansJunkstacks02_44"),
                 ("DylansGardenStuff02_37", "DylansRandomFurniture03_4"),
+                ("DylansGardenStuff01_30", "city_deco_tk_01_10"),
             ):
                 if left in positions and right in positions:
                     a, b = positions[left], positions[right]
