@@ -183,6 +183,8 @@ inspection rather than an assumed index-to-rotation rule.
   Closed positive shells can still float apart. Verify intended limb/core,
   handle, bracket and fixture joints on the actual serialized geometry; floor
   contact and closed-edge checks alone do not prove a supported assembly.
+  Test edges of both parts against the opposing surfaces; a helper that reorders
+  by triangle count can make reversed calls repeat the same one-sided test.
   For source-projected finishes, rasterize at pixel centers `(x+0.5,y+0.5)`
   and match the texture sampler's half-texel convention. Verify round trips on
   the actual export; mismatched conventions shift small hardware and upholstery.

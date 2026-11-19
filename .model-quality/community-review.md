@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **22/50 families and 78/468 variants reviewed.**
+2026-11-19. **23/50 families and 80/468 variants reviewed.**
 
-28 families and 390 variants are not yet completed. In-game checks remain pending.
+27 families and 388 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 237,494 triangles, maximum 2,132, 7 atlas pages, 33,423,360 RGBA
+Current native budget: 243,050 triangles, maximum 4,962, 7 atlas pages, 33,423,360 RGBA
 bytes with four mip levels (31.88 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -596,3 +596,37 @@ Rollback `.runtime/model-quality/community-used-cardboard-crates-before-20261119
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved used-cardboard-crates integration: `b4b18e4b058940a76d8772190135d028d94b2545`.
+
+
+## Wooden planters: supported recessed joinery, closed soil and volumetric original-guided planting
+
+Parent inspected both original packed images, every property and the shared bare/planted crate landmarks. Exact DylansGardenStuff01_19/21 IDs, values, RGBA hashes and properties are guarded, including both source references even when one variant is built alone. Known internal build-only grid annotations are excluded from the original-property equality check. No Facing/Surface/TableTop flags apply. The bare crate remains the reference for wood concealed by planting; the planted crate retains its measured1/128-tile X offset. No source/map/gameplay metadata changed.
+
+The frozen draft's native test passed, but full actual-mesh closure exposed coincident butt edges with valence4, and its uneven soil was an open sheet over a separate box. Its floor used X limits on the Y axis. Parent independently repairs the floor footprint, closes the uneven soil into one finite supported fill, recesses upright planks .018 behind actual raised rails/posts and seats all embedded wood ends with bounded overlaps. A dense union prototype was rejected in favor of lean closed wooden members with tucked joints, avoiding coincident exterior/butt caps and needless subdivisions. Four corner posts reach floor0; lower rails clear them by .001. No invisible floor platform. Native hardware remains finite nail heads, conservatively five-sided at source-pixel scale.
+
+Parent rebuilt the planting beyond the draft's32 broad flat heads. Actual original orange connected regions are subdivided into82 measured centers with pixel-center conversion applied once. Each head is a finite domed flower with circular object-space rings, upper crown and closed lower cap; all have rooted stems. Early tilted-flat candidates appeared close only from the source direction and nearly vanished in reverse. Final upward domed heads retain real volume in both views. The inferred canopy is centered over the box with bounded camera-ray depth variation that preserves the fixed original projection; no camera fitting hides dimensions. Exact hidden plant depth/species is not recoverable and is explicitly inferred.
+
+The original saturated-green regions guide94 individual finite diamond leaves and their real petioles. Their directions and sizes follow per-region source moments; modest skyward normal variation preserves rear visibility. Each leaf is an eight-triangle closed volume. Every petiole physically enters a real rooted stem and the leaf interior. Source-owned finish masks keep orange bloom paint on bloom geometry and green paint on leaves/stems. An earlier parent candidate put only851/1291 thresholded orange samples on modeled flowers; the final actual packed depth audit places1099/1291 on flowers. Saturated-green ownership is958/1334 on leaves/stems; remaining low-resolution foliage samples primarily hit the box or silhouette fringe. These cosmetic coverage differences and the inferred rear are recorded rather than claimed as exact recovery.
+
+Actual serialized closure checks62 positive closed components for the bare variant and414 for the planted variant, no open/overused/duplicate edges and valid outward normals. Explicit intersections in both directions, containment and opposing-face overlap connect every component to four real ground roots. A QA defect initially missed16 thin leaf/petiole contacts: its helper reordered by triangle count, so two reversed calls examined the same component's edges. The corrected explicit two-direction test finds those actual joints and rejects a translated disjoint control; it does not weaken tolerances or add imaginary links. This evidence-backed trap is now recorded in the model skill. Seventeen independent complete-assembly rays prove nine soil hits (.98 plus bounded .004 surface relief), four actual open-rim/post heights and four correctly supported interior floor corners. Installed PackLoads/Recipe/Cook on final packed assets proves floor0, eight real downward floor triangles, area .022499992847 per variant and heights1.084409595/1.459756851.
+
+Parent personally inspected final actual fixed-source pairs and opaque/textured front/rear/side sheet. Their source-camera alpha arrays match exactly. Same-camera alpha128 IoU .958227/.932927 in the frozen draft becomes .958227/.946493; lit RGB MAE .71510/10.12290 becomes .70008/5.76687. Final clipping0/.0000717. Rear wood is rectified from the observed bare wood, with known front fastener footprints excluded; no invented rear logos or painted hardware. Final834/4962 triangles,5796 total versus frozen890/4858,5748 total: about0.8% aggregate increase for actual closed soil, more distinct domed blooms and supported source-placed leaves. Both stay below5000; static counts do not measure frame time.
+
+Observed source pixels are depth-owned and compensated for actual interpolated native vertex lighting. All supplied fields and every actually addressed final packed material texel are opaque. A field audit found three mostly overlapping wood-axis crops and a large empty shared nail crop. One continuous wood field per variant plus small individual nail crops and byte-stable shared inferred finishes reduce used RGBA pixels182177 to90661 without changing a single vertex or normal. Cold/warm/reversed builds preserve every face, normal, description and material mode/dimensions/pixel byte; original source keys/metadata/pixels and local UV bounds pass. Formatted production AST and final serialized geometry/normals match independently reviewed refined-final-v2. All17385 nonboundary per-triangle final RGBA samples match the reviewed fields exactly; three samples exactly at rounded8-decimal UV integer boundaries are explicitly excluded. Nearest-sampler opacity bounds test actual addressed pixels, excluding unused atlas padding.
+
+The first full packing grew allocation. Exact measured native material sets identify two swaps: planter19 with DylansJunkstacks02_55 and planted21 with DylansRandomFurniture03_2. These only change atlas grouping. The final full pack retains the original seven pages and33423360 four-mip RGBA bytes, with no downsampling or extra page. All468 models/bindings pass native loading, zero unresolved,243050 triangles/max4962. All316 regressions and Ruff F821/F823 pass. Integration preserves466 outside-target vertex/normal streams and every original property/source-metadata value against b4b18e4b058940a76d8772190135d028d94b2545. Other owners' grouping is unchanged.
+
+Active42.22/common layout, dependencies and clean primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f remain checked. Community is partial and stays private; no source/live/map/load-list/save changes. Source-facing low-resolution foliage residuals and unknown rear construction remain documented cosmetic limits. In-game appearance, pickup, pack selection and measured frame times are unverified.
+
+Evidence: .runtime/model-quality/community-wooden-containers-parent/ original frozen generator/report, builder-audit/, refined-final-v2/, parent-source-cache-final.json, support-packed-final.json, cavity-packed-final.json, native-floor-packed-final.json, roles-packed-final.json, actual-contact-regression.json, shared-cropped-finishes-measurement.json, measured-atlas-swaps.json, measured-swaps.log, production-refined-equivalence.json, parent-final-equivalence.json, parent-fixed-builder-final.json, parent-fixed-final.json, fixed-final/ and neutral-final-frs.png. Full v3 build/test/integration logs are under .runtime/model-quality/.
+
+Full native loading passes 468 bindings, zero unresolved, 243,050
+triangles, max 4,962, 7 pages and 31.88 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-wooden-containers-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against b4b18e4b058940a76d8772190135d028d94b2545. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-wooden-containers-before-20261119-011601` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved wooden-containers integration: `ba1bd321cbc9678852715e10e663e55a04f0471d`.
