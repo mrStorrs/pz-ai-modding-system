@@ -416,6 +416,7 @@ from community_used_cardboard_crates import (
     make as community_used_cardboard_crates_model,
 )
 from community_wooden_containers import make as community_wooden_containers_model
+from community_green_shelves import make as community_green_shelves_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1235,6 +1236,7 @@ def build(owner, update=False, output=None):
             partial(community_red_lawnmower_model, source_art=art),
             partial(community_used_cardboard_crates_model, source_art=art),
             partial(community_wooden_containers_model, source_art=art),
+            partial(community_green_shelves_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1642,11 +1644,13 @@ def build(owner, update=False, output=None):
                 )
             )
         if owner == "UnofficialMappersCommunityTilePack":
-            # Measured material swaps fit the planters inside existing atlas allocations.
+            # Measured material swaps retain existing atlas allocations.
             positions = {name: index for index, (name, mesh) in enumerate(items)}
             for left, right in (
                 ("DylansGardenStuff01_19", "DylansJunkstacks02_55"),
                 ("DylansGardenStuff01_21", "DylansRandomFurniture03_2"),
+                ("DylansGardenStuff02_36", "DylansJunkstacks02_44"),
+                ("DylansGardenStuff02_37", "DylansRandomFurniture03_4"),
             ):
                 if left in positions and right in positions:
                     a, b = positions[left], positions[right]

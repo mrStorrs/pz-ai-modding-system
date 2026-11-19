@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "ba1bd321cbc9678852715e10e663e55a04f0471d",
+      "review_commit": "9860606782e2ae4aca3cfefaf4ac710b7f5dc70e",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1134,8 +1134,9 @@
             "DylansGardenStuff02_36",
             "DylansGardenStuff02_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-green-shelves-pack-review-v1",
+          "review_commit": "9860606782e2ae4aca3cfefaf4ac710b7f5dc70e"
         },
         "eb9c31608d7c": {
           "label": "DylansGardenStuff02 / Plant Container",

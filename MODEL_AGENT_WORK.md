@@ -619,7 +619,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Used Cardboard Crates | 4 | Approved / committed | [community_used_cardboard_crates](.runtime/model-quality/agent-rolling/community_used_cardboard_crates/REPORT.md) | b4b18e4b058940a76d8772190135d028d94b2545 |
 | /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Flowers Container | 2 | Parent finishing / independent review | [community_flower_containers](.runtime/model-quality/agent-rolling/community_flower_containers/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Flower Barrel | 5 | Parent finishing / independent review | [community_flower_barrels](.runtime/model-quality/agent-rolling/community_flower_barrels/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Green shelves | 2 | Parent finishing / independent review | [community_green_shelves](.runtime/model-quality/agent-rolling/community_green_shelves/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Green shelves | 2 | Approved / committed | [community_green_shelves](.runtime/model-quality/agent-rolling/community_green_shelves/REPORT.md) | 9860606782e2ae4aca3cfefaf4ac710b7f5dc70e |
 | /root/luna_resume_sundries1 | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Garden Fencing | 6 | Parent finishing / independent review | [community_garden_fencing](.runtime/model-quality/agent-rolling/community_garden_fencing/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Garden Art | 2 | Parent finishing / independent review | [community_garden_art](.runtime/model-quality/agent-rolling/community_garden_art/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Plant Container | 9 | Parent finishing / independent review | [community_plant_containers1](.runtime/model-quality/agent-rolling/community_plant_containers1/REPORT.md) | Pending |
@@ -803,16 +803,33 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_friend_table1 | cjsEstate393DModels | robin_furniture_light01 / Miku M1-T1 / Jukebox | 2 | Parent finishing / independent review | [estate_light_jukebox_m1t1](.runtime/model-quality/agent-rolling/estate_light_jukebox_m1t1/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsEstate393DModels | robin_furniture_light01 / Miku M1-T2 / Jukebox | 2 | Parent finishing / independent review | [estate_light_jukebox_m1t2](.runtime/model-quality/agent-rolling/estate_light_jukebox_m1t2/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsEstate393DModels | robin_furniture_light01 / Ro-Miku MA-DDR2 / Fridge | 2 | Parent finishing / independent review | [estate_light_fridge_ddr2](.runtime/model-quality/agent-rolling/estate_light_fridge_ddr2/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsEstate393DModels | robin_furniture_light01 / Ro-MG ASS / Shelves | 2 | Refining / reference matching | [estate_light_arsenal_shelves](.runtime/model-quality/agent-rolling/estate_light_arsenal_shelves/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsEstate393DModels | robin_furniture_light01 / Ro-MG ASS / Shelves | 2 | Parent finishing / independent review | [estate_light_arsenal_shelves](.runtime/model-quality/agent-rolling/estate_light_arsenal_shelves/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsEstate393DModels | robin_furniture_light01 / Ro-Miku MA-VM01 / Machine | 2 | Parent finishing / independent review | [estate_light_vending_vm01](.runtime/model-quality/agent-rolling/estate_light_vending_vm01/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | cjsEstate393DModels | robin_furniture01 / Ro-Miku VSW / Wardrobe | 2 | Refining / reference matching | [estate_wardrobe_vsw](.runtime/model-quality/agent-rolling/estate_wardrobe_vsw/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | cjsEstate393DModels | robin_furniture_light01 / Ro-Miku MA-DT / Table | 4 | Refining / reference matching | [estate_light_table_madt](.runtime/model-quality/agent-rolling/estate_light_table_madt/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsEstate393DModels | robin_furniture01 / Ro-Miku MEC / Wardrobe | 2 | Refining / reference matching | [estate_wardrobe_mec](.runtime/model-quality/agent-rolling/estate_wardrobe_mec/REPORT.md) | Pending |
-| /root/luna_resume_boiler_table | cjsEstate393DModels | robin_furniture01 / Ro-Miku MF-LCT / Counter | 8 | Refining / reference matching | [estate_counter_lct](.runtime/model-quality/agent-rolling/estate_counter_lct/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | cjsEstate393DModels | robin_furniture_light01 / Ro-MG ASR-S / Counter | 2 | Refining / reference matching | [estate_light_arsenal_counter_s](.runtime/model-quality/agent-rolling/estate_light_arsenal_counter_s/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsEstate393DModels | robin_furniture_light01 / Ro-MG ASR-R / Counter | 2 | Refining / reference matching | [estate_light_arsenal_counter_r](.runtime/model-quality/agent-rolling/estate_light_arsenal_counter_r/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsEstate393DModels | robin_furniture01 / Ro-Miku MF-WE / Cabinet | 2 | Refining / reference matching | [estate_cabinet_mfwe](.runtime/model-quality/agent-rolling/estate_cabinet_mfwe/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsEstate393DModels | robin_furniture01 / Ro-Miku MF-MCT / Counter | 8 | Refining / reference matching | [estate_counter_mct](.runtime/model-quality/agent-rolling/estate_counter_mct/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsEstate393DModels | robin_furniture01 / Ro-Miku VSW / Wardrobe | 2 | Parent finishing / independent review | [estate_wardrobe_vsw](.runtime/model-quality/agent-rolling/estate_wardrobe_vsw/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsEstate393DModels | robin_furniture_light01 / Ro-Miku MA-DT / Table | 4 | Parent finishing / independent review | [estate_light_table_madt](.runtime/model-quality/agent-rolling/estate_light_table_madt/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsEstate393DModels | robin_furniture01 / Ro-Miku MEC / Wardrobe | 2 | Parent finishing / independent review | [estate_wardrobe_mec](.runtime/model-quality/agent-rolling/estate_wardrobe_mec/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsEstate393DModels | robin_furniture01 / Ro-Miku MF-LCT / Counter | 8 | Parent finishing / independent review | [estate_counter_lct](.runtime/model-quality/agent-rolling/estate_counter_lct/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsEstate393DModels | robin_furniture_light01 / Ro-MG ASR-S / Counter | 2 | Parent finishing / independent review | [estate_light_arsenal_counter_s](.runtime/model-quality/agent-rolling/estate_light_arsenal_counter_s/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsEstate393DModels | robin_furniture_light01 / Ro-MG ASR-R / Counter | 2 | Parent finishing / independent review | [estate_light_arsenal_counter_r](.runtime/model-quality/agent-rolling/estate_light_arsenal_counter_r/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsEstate393DModels | robin_furniture01 / Ro-Miku MF-WE / Cabinet | 2 | Parent finishing / independent review | [estate_cabinet_mfwe](.runtime/model-quality/agent-rolling/estate_cabinet_mfwe/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsEstate393DModels | robin_furniture01 / Ro-Miku MF-MCT / Counter | 8 | Parent finishing / independent review | [estate_counter_mct](.runtime/model-quality/agent-rolling/estate_counter_mct/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsEstate393DModels | robin_furniture01 / Ro-Miku MF-WB / Bed | 8 | Parent finishing / independent review | [estate_miku_bed_mfwb](.runtime/model-quality/agent-rolling/estate_miku_bed_mfwb/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsEstate393DModels | robin_furniture02 / Ro-Miku CP-W / Shelves | 6 | Parent finishing / independent review | [estate_shelves_cpw](.runtime/model-quality/agent-rolling/estate_shelves_cpw/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsEstate393DModels | robin_furniture02 / Ro-Miku M3-T2 / Desk | 6 | Parent finishing / independent review | [estate_desk_m3t2](.runtime/model-quality/agent-rolling/estate_desk_m3t2/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsEstate393DModels | robin_furniture_light01 / Ro-MG ASR-H / Counter | 2 | Parent finishing / independent review | [estate_light_arsenal_counter_h](.runtime/model-quality/agent-rolling/estate_light_arsenal_counter_h/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsEstate393DModels | robin_furniture01 / Ro-Miku MF-D01 / Drawers | 2 | Parent finishing / independent review | [estate_drawers_mfd01](.runtime/model-quality/agent-rolling/estate_drawers_mfd01/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsEstate393DModels | robin_furniture01 / Ro-Miku MF-D02 / Drawers | 2 | Parent finishing / independent review | [estate_drawers_mfd02](.runtime/model-quality/agent-rolling/estate_drawers_mfd02/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsEstate393DModels | robin_furniture02 / Ro-Miku AGM / Desk | 4 | Refining / reference matching | [estate_desk_agm](.runtime/model-quality/agent-rolling/estate_desk_agm/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsEstate393DModels | robin_furniture03 / Ro-Miku FS-BL / Shelves | 6 | Parent finishing / independent review | [estate_shelves_fsbl](.runtime/model-quality/agent-rolling/estate_shelves_fsbl/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsEstate393DModels | robin_furniture02 / Ro-Miku MB-CM / Counter | 4 | Parent finishing / independent review | [estate_bath_counter_mbcm](.runtime/model-quality/agent-rolling/estate_bath_counter_mbcm/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsEstate393DModels | robin_furniture02 / Ro-Miku MB-CS / Sink | 4 | Refining / reference matching | [estate_bath_sink_mbcs](.runtime/model-quality/agent-rolling/estate_bath_sink_mbcs/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsEstate393DModels | robin_furniture02 / Curtain | 8 | Refining / reference matching | [estate_curtain_furniture02](.runtime/model-quality/agent-rolling/estate_curtain_furniture02/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsEstate393DModels | robin_furniture02 / Ro-Miku GLC-01 / Box | 2 | Refining / reference matching | [estate_box_glc01](.runtime/model-quality/agent-rolling/estate_box_glc01/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsEstate393DModels | robin_furniture02 / Ro-Miku GLC-02 / Box | 2 | Refining / reference matching | [estate_box_glc02](.runtime/model-quality/agent-rolling/estate_box_glc02/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsEstate393DModels | robin_furniture01 / Ro-MG GL-DD / Locker | 4 | Refining / reference matching | [estate_drawers_roca](.runtime/model-quality/agent-rolling/estate_drawers_roca/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsEstate393DModels | robin_furniture02 | 4 | Refining / reference matching | [estate_bed_m3n2](.runtime/model-quality/agent-rolling/estate_bed_m3n2/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsEstate393DModels | robin_furniture03 / Ro-Miku RR-CM / Locker | 2 | Refining / reference matching | [estate_shelves_fsbr](.runtime/model-quality/agent-rolling/estate_shelves_fsbr/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsEstate393DModels | robin_furniture02 / Ro-Miku MD-BWP / Dec | 4 | Refining / reference matching | [estate_bath_mbc](.runtime/model-quality/agent-rolling/estate_bath_mbc/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -844,6 +861,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **perts_meat_man**: Frozen native-passing draft source IoU approximately .54; 55 closed shells do not establish physical joint support. Parent must verify actual anatomy/contacts and fix source shape.
 - **cathaya_gunstore_locker**: Frozen draft has four valence-four rail/frame edges per section and substantial source alignment/printed-side coverage errors; parent must resolve topology and physical source fit.
 - **cathaya_car_obstruction**: Frozen draft aggregate shared-seam directed-edge audit still reports52 cases; parent must rebuild actual seam topology and inspect physical six-hoop/base ownership.
+- **estate_wardrobe_vsw**: Old scratch generator/report changed after freeze; immutable parent snapshots remain authoritative. HANDOFF_DRIFT.json records both hash sets. Later old-lane work not adopted; builder redirected to current Desk M3T2 task.
 
 ## Parent finishing queue
 
@@ -1243,7 +1261,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_used_cardboard_crates** — Approved / committed; `.runtime/model-quality/community-used-cardboard-crates-parent`.
 - **community_garden_fencing** — Parent finishing / independent review; `.runtime/model-quality/community-garden-fencing-parent`.
 - **community_garden_art** — Parent finishing / independent review; `.runtime/model-quality/community-garden-art-parent`.
-- **community_green_shelves** — Parent finishing / independent review; `.runtime/model-quality/community-green-shelves-parent`.
+- **community_green_shelves** — Approved / committed; `.runtime/model-quality/community-green-shelves-parent`.
 - **community_plant_containers1** — Parent finishing / independent review; `.runtime/model-quality/community-plant-containers1-parent`.
 - **community_orange_bicycle** — Parent finishing / independent review; `.runtime/model-quality/community-orange-bicycle-parent`.
 - **community_computers** — Parent finishing / independent review; `.runtime/model-quality/community-computers-parent`.
@@ -1427,6 +1445,23 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **estate_light_msl_cabinet** — Parent finishing / independent review; `.runtime/model-quality/estate-light-msl-cabinet-parent`.
 - **estate_light_vending_vm01** — Parent finishing / independent review; `.runtime/model-quality/estate-light-vending-vm01-parent`.
 - **estate_light_jukebox_m1t2** — Parent finishing / independent review; `.runtime/model-quality/estate-light-jukebox-m1t2-parent`.
+- **estate_cabinet_mfwe** — Parent finishing / independent review; `.runtime/model-quality/estate-cabinet-mfwe-parent`.
+- **estate_light_arsenal_shelves** — Parent finishing / independent review; `.runtime/model-quality/estate-light-arsenal-shelves-parent`.
+- **estate_wardrobe_vsw** — Parent finishing / independent review; `.runtime/model-quality/estate-wardrobe-vsw-parent`.
+- **estate_light_table_madt** — Parent finishing / independent review; `.runtime/model-quality/estate-light-table-madt-parent`.
+- **estate_wardrobe_mec** — Parent finishing / independent review; `.runtime/model-quality/estate-wardrobe-mec-parent`.
+- **estate_counter_lct** — Parent finishing / independent review; `.runtime/model-quality/estate-counter-lct-parent`.
+- **estate_drawers_mfd01** — Parent finishing / independent review; `.runtime/model-quality/estate-drawers-mfd01-parent`.
+- **estate_counter_mct** — Parent finishing / independent review; `.runtime/model-quality/estate-counter-mct-parent`.
+- **estate_light_arsenal_counter_r** — Parent finishing / independent review; `.runtime/model-quality/estate-light-arsenal-counter-r-parent`.
+- **estate_miku_bed_mfwb** — Parent finishing / independent review; `.runtime/model-quality/estate-miku-bed-mfwb-parent`.
+- **estate_shelves_cpw** — Parent finishing / independent review; `.runtime/model-quality/estate-shelves-cpw-parent`.
+- **estate_light_arsenal_counter_h** — Parent finishing / independent review; `.runtime/model-quality/estate-light-arsenal-counter-h-parent`.
+- **estate_light_arsenal_counter_s** — Parent finishing / independent review; `.runtime/model-quality/estate-light-arsenal-counter-s-parent`.
+- **estate_desk_m3t2** — Parent finishing / independent review; `.runtime/model-quality/estate-desk-m3t2-parent`.
+- **estate_shelves_fsbl** — Parent finishing / independent review; `.runtime/model-quality/estate-shelves-fsbl-parent`.
+- **estate_drawers_mfd02** — Parent finishing / independent review; `.runtime/model-quality/estate-drawers-mfd02-parent`.
+- **estate_bath_counter_mbcm** — Parent finishing / independent review; `.runtime/model-quality/estate-bath-counter-mbcm-parent`.
 
 ## Gate before immediate reassignment
 

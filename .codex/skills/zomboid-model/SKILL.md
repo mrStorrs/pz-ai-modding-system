@@ -140,6 +140,8 @@ inspection rather than an assumed index-to-rotation rule.
   hitting hub faces: low RGB error can conceal hardware painted onto a wrong surface.
   Also measure corresponding floor/cap/rim/panel corners: equal outer bounds
   can conceal a wrong front/side depth split or carcass height.
+  Solve shared landmarks jointly across matching facings; a diagonal image
+  arrangement does not by itself establish staggered world depth.
   Never call a coarse depth proxy a finished model because it loads
   or has no empty-view flags. Use the original three Grapeseed storage models as
   the local baseline for solid surfaces and individually built details.

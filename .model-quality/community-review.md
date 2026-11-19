@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **23/50 families and 80/468 variants reviewed.**
+2026-11-19. **24/50 families and 82/468 variants reviewed.**
 
-27 families and 388 variants are not yet completed. In-game checks remain pending.
+26 families and 386 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 243,050 triangles, maximum 4,962, 7 atlas pages, 33,423,360 RGBA
+Current native budget: 252,682 triangles, maximum 4,962, 7 atlas pages, 33,423,360 RGBA
 bytes with four mip levels (31.88 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -630,3 +630,33 @@ Rollback `.runtime/model-quality/community-wooden-containers-before-20261119-011
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved wooden-containers integration: `ba1bd321cbc9678852715e10e663e55a04f0471d`.
+
+
+## Green wall shelves: jointly measured tiers and physically supported planting
+
+Parent inspected both original canvases and all source properties. DylansGardenStuff02_36/37 remain separate E/S wall objects with original IDs, values, pixels and metadata guarded. The long faint E shadow does not establish geometry; neither source has alpha>=64 furniture pixels below canvas Y125. No floor feet or floor compensation apply. Both actual exported meshes remain at Z1.3614..2.17 with their intended facing-specific wall plane at -0.5.
+
+The frozen native-passing draft used source alpha on solid side cheeks, contained coincident stile-knee caps, placed the upper tier too high, staggered its trays in depth and invented seedling grids. Parent replaced that geometry and opaque finishes. Bent stiles have one closed continuous shell. Three measured shelf tops are1.426/1.704/1.933; independent matching E/S pot/bush/tray centers solve shared world landmarks rather than interpreting diagonal image rows as depth. Four rear topiary pots and four front flowering pots occupy the upper tier, four flowering pots the bottom, and two recessed15-cell seed trays sit side by side on the middle tier. The source backboard is predominantly opaque; raised narrow members reproduce its vertical relief over a shallow backing, with distinct planes to avoid coincident rear surfaces. Source side lattice construction is conservatively inferred from visible bars. This does not claim an exact reconstruction of hidden joinery.
+
+Each pot has finite tapered sides, a real rim and recessed soil. Trays contain finite inner walls, a floor and15 closed tapered cells rather than painted holes. Flowers have rooted stems, closed finite leaves, separate centers and rounded finite petals. Measured bloom-size trials improve actual source-pink ownership from68/168 pixels to103/168 in E; remaining low-resolution pink samples mostly hit shelf or pot edges and are recorded cosmetic differences. Finish roles reject petal/white/brown colors on frame geometry. Source-facing exposure uses actual interpolated normals; all materials and addressed packed UV rectangles are fully opaque. Textured and constant-opaque exports have identical source-camera alpha, so geometry is not hidden by artwork alpha.
+
+Actual serialized closure checks238 positive closed components per facing with no open/overused/duplicate edges. Explicit triangle-edge intersections in BOTH directions, containment and opposing-face contacts connect every part to five actual wall-root components. Thirty-two independent rays hit recessed pot soil, seed-cell soil and lower tray floors at their measured heights. Installed PackLoads/Recipe/Cook proves mounted vertical range1.361400008..2.170000076, identity vertical placement,14 wall triangles and actual wall-contact area.096028455649 per facing. Every component remains above the floor intentionally.
+
+Parent personally inspected fixed-scale source pairs and actual textured/neutral front/rear/side exports. Final same-camera alpha128 IoU is.823776 E/.825543 S, lit matched RGB MAE8.61196/8.09496; clipped albedo channel fractions.01727/.01829. The frozen draft reports higher alpha fit while masking surplus geometry with source alpha, so that figure is not a solid-geometry quality comparison. Curved low-resolution foliage, softened source contours and partly inferred side/rear details remain cosmetic limits. Final4912 triangles per sprite versus4824 frozen, within5000.
+
+Per-object finish crops keep small separated pots, flowers, bushes and trays from occupying large empty shared fields. Used material pixels are12999/12807 per facing, with unchanged vertices/normals across that finish refinement. Exact measured material allocations identify swaps36 withDylansJunkstacks02_44 and37 withDylansRandomFurniture03_4, retaining the prior seven-page33423360-byte four-mip allocation without downsampling. Cold/warm/reverse source, cache, local UV and material-byte checks pass; formatted production AST matches the independently reviewed scratch. Final packed equivalence and final native tests are recorded in the evidence folder.
+
+All316 regressions and Ruff F821/F823 pass. Full pack468 bindings has zero unresolved; outside-target vertices/normals and original source metadata are unchanged againstba1bd321cbc9678852715e10e663e55a04f0471d. Community remains partial/private; primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f is unchanged. No save, source, map or load-list mutation. In-game selection, appearance, placement/pickup and frame times remain unverified.
+
+Evidence: .runtime/model-quality/community-green-shelves-parent/ frozen generator/report, builder-audit/, joint landmark JSONs, bloom-fit-results.json, refined-final-v4/, fixed-final-v4/, neutral-final-v4-frs.png, parent-source-cache-final.json, production-refined-equivalence.json, support-packed-final.json, cavity-packed-final.json, native-wall-packed-final.json, parent-final-equivalence.json, cropped-finish-measurement.json and measured-atlas-swaps.json. Full build/test/integration logs under .runtime/model-quality/.
+
+Full native loading passes 468 bindings, zero unresolved, 252,682
+triangles, max 4,962, 7 pages and 31.88 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-green-shelves-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against ba1bd321cbc9678852715e10e663e55a04f0471d. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-green-shelves-before-20261119-021004` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved green-shelves integration: `9860606782e2ae4aca3cfefaf4ac710b7f5dc70e`.

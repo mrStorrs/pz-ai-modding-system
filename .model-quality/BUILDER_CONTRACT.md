@@ -47,3 +47,5 @@ Projected texture cache keys must distinguish source variants when base material
 For solid furniture, always compare neutral opaque geometry in the fixed source camera and front/rear/side views. Source alpha must not conceal excess geometry or substitute for real openings.
 
 Audit every intended solid component separately, including finite leaf/flower volumes. Positive aggregate volume does not excuse open leaf sheets whose reverse faces disappear; use lean closed tetrahedra/prisms and reduce redundant leaf count to keep the triangle budget.
+
+Solve corresponding physical landmarks jointly across genuinely matching source facings before fitting contents or carcass depth. A diagonal arrangement in an isometric image does not imply staggered world depth; verify tier heights and distinct container sizes independently.
