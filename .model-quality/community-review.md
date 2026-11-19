@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **13/50 families and 56/468 variants reviewed.**
+2026-11-18. **14/50 families and 60/468 variants reviewed.**
 
-37 families and 412 variants are not yet completed. In-game checks remain pending.
+36 families and 408 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 221,518 triangles, maximum 1,578, 7 atlas pages, 33,423,360 RGBA
+Current native budget: 223,070 triangles, maximum 1,578, 7 atlas pages, 33,423,360 RGBA
 bytes with four mip levels (31.88 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -338,3 +338,33 @@ Rollback `.runtime/model-quality/community-garden-spades-before-20261118-203348`
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved garden-spades integration: `ebf9430e4438a74dac4c9f2e4cd0548eebe836ea`.
+
+
+## Yellow industrial machines: four original views, rectangular case and real controls
+
+Parent inspected all four restored source crops/canvases, measured top/case/fixture landmarks, and reviewed the actual exported fixed-camera, textured and fully opaque-neutral front/rear/side views. industry_tk_02_0..3 are S/W/N/E views of a yellow floor machine with a black adjustment knob, THREE red/green/red indicators, pale control panel, five rounded side louvers, two painted lower bands and a power cable on the opposite side. Its precise industrial function remains unclaimed. No source sprite/property/grid/facing changes are made.
+
+The draft's square .60x.60 case matched outer bounds while putting the front/side corner in the wrong place. Parent reconstructs the real rectangular .6875x.50 footprint, height58/78.383666=.739950, canonical bounds X[-.46875,.21875],Y[-.46875,.03125], and the original per-facing XY anchors. Every one of the16 declared source top corners agrees with its actual serialized counterpart within .0001 source pixels, including the44px/32px face split. These are measured source-pixel boundaries and serialization errors, not a claim of subpixel certainty in the original artwork. All three actual indicator cap centers likewise match the declared source landmarks. Floor stays Z0 and all four facings use one rigid coherent assembly.
+
+Parent removes an unsubstantiated extra small switch, rebuilds the source-positioned knob as one closed profiled solid, adds the missing third indicator, and places the real pale panel at its source position. The vent is rebuilt to its source height and width, with five closed rounded louver solids and real smooth normals. A ray hits a louver front .025 above the cabinet face; an adjacent gap ray reaches the actual blind backing .003 above it, proving .022 of real recess depth rather than an alpha hole. The cable/gland follow the observed opposite-side curve and attach to the case. Physical knob, cable and louver normals remain real; there is no emission or flattened lighting.
+
+The synthetic noisy swatches are replaced with original case paint, dirt, wear, rim lines and bands from all four views. Each facing prioritizes its own observed finish and recovers reverse finishes from the other actual references. Foreground fixtures are removed from the underlying paint field using source-colored paint neighbors, preventing doubled vent/dial/cable pixels on the case. Only derived fields are changed; original source keys, RGBA bytes and metadata remain exact. Rounded metal/cable surfaces use conservative own-source solid albedo with real shading. Exact hidden construction and unseen paint remain inferred.
+
+Actual coordinate-based directed closure finds22 positive genus-zero components per facing, no duplicate/nonmanifold/degenerate faces and finite outward unit normals. The canonical triangle-intersection/inside/opposing-cap contact graph connects every part to the grounded case; all four actual serialized assemblies independently match the same rigid geometry. Native PackLoads/Recipe/Cook proves minZ0, maxZ.739950120, six downward floor triangles and finite floor area.3493659997 per facing. The family uses532 triangles each/2128 total instead of the builder's roughly700 each, retaining all observed detail economically.
+
+Independent actual-export fixed-camera comparisons improve source IoU .911161/.896943/.909408/.892257 to .968499/.964000/.965471/.965017. Lit RGB MAE improves23.7203/29.7268/23.6243/26.6783 to6.29129/4.33454/3.29198/3.93302. Highlight clipping is zero except .0001293 of sampled channels on E. Small hardware/soft-edge/cable residuals remain. Parent personally inspected all final source pairs and actual textured/neutral views; all source-camera alpha arrays are identical with fully opaque materials, so source alpha cannot hide geometry or substitute for vent gaps.
+
+Original source keys/hashes, cold/warm/reverse faces/normals/descriptions and every material pixel pass. Local UVs pass; extended derived source fields retain original trim correspondence without UVs escaping their material. Formatted production AST and final serialized vertex/face/normal streams match the independently reviewed candidate. Ruff F821/F823 and all316 offline regressions pass. Native full pack loads468 bindings, zero unresolved,223070 triangles, maximum1578. Sharing identical inferred albedo fields avoids hundreds of padded per-normal duplicates without changing their color or actual normals. Measured compact packing fits the four machines on the existing page with bins/recorders/cargo: seven pages and33423360 four-mip RGBA bytes, ZERO allocation increase. An earlier packing attempt required doubling that page; it was rejected. Other owners' packing is unchanged. This is measured allocation and static geometry, not measured frame times.
+
+Evidence: .runtime/model-quality/community-industrial-machines-parent/ source-contact-4x.png, all four source-grid images, refined-v8/, source-landmarks-final.json, parent-geometry-refined-v8.json, parent-source-cache-final.json, native-floor-final.json, parent-fixed-builder-final.json, parent-fixed-final.json, fixed-final/, neutral-final-frs.png, neutral-final-geometry.json, compact-page-fit.json, production-refined-equivalence.json and parent-final-equivalence.json. Full integration delta preserves all464 outside-target vertex/normal streams and every original source property/metadata value. Current42.22/common packaging, registration, dependencies and source hashes pass. Partial Community remains private; clean primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f stays unchanged. No live/source/map/load-list/save changes. In-game placement/interaction and measured frame times remain unverified.
+
+Full native loading passes 468 bindings, zero unresolved, 223,070
+triangles, max 1,578, 7 pages and 31.88 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-industrial-machines-geometry-delta.json` verifies all 464 outside-target
+vertex/normal streams and source metadata against ebf9430e4438a74dac4c9f2e4cd0548eebe836ea. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-industrial-machines-before-20261118-203921` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved industrial-machines integration: `c9963bb044a49dd73c50d5788037356945ecfad0`.

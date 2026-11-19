@@ -10857,10 +10857,10 @@
         "industry_tk_02_3"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_industrial_machines",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "c9963bb044a49dd73c50d5788037356945ecfad0",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -12466,7 +12466,7 @@
         "pineville_tiles_01_15"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_colt_python_moulage",
       "parent_findings": [],
       "approved_commit": null,
@@ -12580,7 +12580,7 @@
         "pineville_tiles_03_21"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_blue_striped_canopy",
       "parent_findings": [],
       "approved_commit": null,
@@ -12598,7 +12598,7 @@
         "pineville_tiles_03_22"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_red_striped_canopy",
       "parent_findings": [],
       "approved_commit": null,
@@ -12616,7 +12616,7 @@
         "pineville_tiles_03_19"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_yellow_striped_canopy",
       "parent_findings": [],
       "approved_commit": null,
@@ -12654,7 +12654,7 @@
         "pineville_tiles_01_25"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_ak_moulage",
       "parent_findings": [],
       "approved_commit": null,
@@ -12672,7 +12672,7 @@
         "pineville_signs_03_57"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_liquor_market_sign",
       "parent_findings": [],
       "approved_commit": null,
@@ -12712,6 +12712,117 @@
       "agent": "/root/luna_resume_unicorn",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_hardware_sign",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_rogers_sign",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_signs_03 / Rogers / Sign",
+      "sprites": [
+        "pineville_signs_03_36",
+        "pineville_signs_03_37",
+        "pineville_signs_03_38"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_rogers_sign",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_uzi_moulage",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_tiles_01 / UZI / moulage",
+      "sprites": [
+        "pineville_tiles_01_12",
+        "pineville_tiles_01_13"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_uzi_moulage",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_starshine_vhs_sign",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_signs_03 / Starshine VHS store / Sign",
+      "sprites": [
+        "pineville_signs_03_5",
+        "pineville_signs_03_6",
+        "pineville_signs_03_7"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_starshine_vhs_sign",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_red_thread_sign",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_signs_03 / Red thread / Sign",
+      "sprites": [
+        "pineville_signs_03_29",
+        "pineville_signs_03_30",
+        "pineville_signs_03_31"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_red_thread_sign",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_constown_road_sign",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_signs_04 / Constown / roadsign",
+      "sprites": [
+        "pineville_signs_04_24",
+        "pineville_signs_04_25"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_constown_road_sign",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_double_barrel_moulage",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_tiles_01 / Double barrel / moulage",
+      "sprites": [
+        "pineville_tiles_01_4",
+        "pineville_tiles_01_5"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_double_barrel_moulage",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -14965,8 +15076,9 @@
     },
     {
       "family": "community_industrial_machines",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-industrial-machines-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-industrial-machines-parent",
+      "approved_commit": "c9963bb044a49dd73c50d5788037356945ecfad0"
     },
     {
       "family": "community_jelly_test_tube",
@@ -15373,14 +15485,44 @@
       "family": "constown_old_tire_sign",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/constown-old-tire-sign-parent"
+    },
+    {
+      "family": "constown_red_striped_canopy",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-red-striped-canopy-parent"
+    },
+    {
+      "family": "constown_colt_python_moulage",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-colt-python-moulage-parent"
+    },
+    {
+      "family": "constown_yellow_striped_canopy",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-yellow-striped-canopy-parent"
+    },
+    {
+      "family": "constown_blue_striped_canopy",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-blue-striped-canopy-parent"
+    },
+    {
+      "family": "constown_liquor_market_sign",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-liquor-market-sign-parent"
+    },
+    {
+      "family": "constown_ak_moulage",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-ak-moulage-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community spades with round handles and supported open grips committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "ebf9430e4438a74dac4c9f2e4cd0548eebe836ea",
-    "last_approved_asset_commit": "ebf9430e4438a74dac4c9f2e4cd0548eebe836ea",
-    "visual_evidence": ".runtime/model-quality/community-garden-spades-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-garden-spades-v1-build.log",
+    "status": "Rebuild Community industrial machines from all four source views committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "c9963bb044a49dd73c50d5788037356945ecfad0",
+    "last_approved_asset_commit": "c9963bb044a49dd73c50d5788037356945ecfad0",
+    "visual_evidence": ".runtime/model-quality/community-industrial-machines-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-industrial-machines-v1-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

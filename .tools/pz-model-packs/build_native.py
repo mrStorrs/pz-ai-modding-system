@@ -404,6 +404,7 @@ from community_large_plastic_bins import make as community_large_plastic_bins_mo
 from community_recording_towers import make as community_recording_towers_model
 from community_industrial_cartboxes import make as community_industrial_cartboxes_model
 from community_garden_spades import make as community_garden_spades_model
+from community_industrial_machines import make as community_industrial_machines_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1213,6 +1214,7 @@ def build(owner, update=False, output=None):
             partial(community_recording_towers_model, source_art=art),
             partial(community_industrial_cartboxes_model, source_art=art),
             partial(community_garden_spades_model, source_art=art),
+            partial(community_industrial_machines_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1585,6 +1587,10 @@ def build(owner, update=False, output=None):
                 "industry_tk_02_31",
                 "industry_tk_02_32",
                 "industry_tk_02_33",
+                "industry_tk_02_0",
+                "industry_tk_02_1",
+                "industry_tk_02_2",
+                "industry_tk_02_3",
             }
             & meshes.keys()
             if owner == "UnofficialMappersCommunityTilePack"

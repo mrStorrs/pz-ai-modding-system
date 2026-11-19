@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "ebf9430e4438a74dac4c9f2e4cd0548eebe836ea",
+      "review_commit": "c9963bb044a49dd73c50d5788037356945ecfad0",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1639,8 +1639,9 @@
             "industry_tk_02_2",
             "industry_tk_02_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-industrial-machines-pack-review-v1",
+          "review_commit": "c9963bb044a49dd73c50d5788037356945ecfad0"
         },
         "388f8af4773e": {
           "label": "industry_tk_02 / Fire Extinguisher / Box",
