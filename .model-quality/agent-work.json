@@ -10685,10 +10685,10 @@
         "DylansWallDeco01_9"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_waterbeach_paintings",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "68c4a7ac2a357c1f602e71d474291259fda71076",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -11188,7 +11188,7 @@
         "trash_containers_tk_01_23"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_open_green_dumpsters",
       "parent_findings": [],
       "approved_commit": null,
@@ -11304,6 +11304,26 @@
       "agent": "/root/luna_resume_friend_table2",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/community_tall_plastic_bins",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "community_bollard_chains",
+      "pack": "cjsCommunityTilePack3DModels",
+      "owner": "UnofficialMappersCommunityTilePack",
+      "family": "city_deco_tk_01 / Yellow Bollard / Chain",
+      "sprites": [
+        "city_deco_tk_01_10",
+        "city_deco_tk_01_11",
+        "city_deco_tk_01_12",
+        "city_deco_tk_01_9"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/community_bollard_chains",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -13490,8 +13510,9 @@
     },
     {
       "family": "community_waterbeach_paintings",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-waterbeach-paintings-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-waterbeach-paintings-parent",
+      "approved_commit": "68c4a7ac2a357c1f602e71d474291259fda71076"
     },
     {
       "family": "community_flower_barrels",
@@ -13577,15 +13598,20 @@
       "family": "community_closed_green_dumpsters",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/community-closed-green-dumpsters-parent"
+    },
+    {
+      "family": "community_open_green_dumpsters",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/community-open-green-dumpsters-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Rebuild Cathaya wheelie bins with supported running gear and original markings committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "e76720b0f84d067770bcaf3398d92dd6b45a9a4d",
-    "last_approved_asset_commit": "e76720b0f84d067770bcaf3398d92dd6b45a9a4d",
-    "visual_evidence": ".runtime/model-quality/cathaya-source-wheelie-bins-pack-review-v1",
-    "native_log": ".runtime/model-quality/cathaya-source-wheelie-bins-v1-build.log",
-    "pack": "cjsCathayaValley3DModels"
+    "status": "Refine Community paintings with source-fitted finite frames and original art committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "68c4a7ac2a357c1f602e71d474291259fda71076",
+    "last_approved_asset_commit": "68c4a7ac2a357c1f602e71d474291259fda71076",
+    "visual_evidence": ".runtime/model-quality/community-framed-waterbeach-paintings-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-framed-waterbeach-paintings-v1-build.log",
+    "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",
