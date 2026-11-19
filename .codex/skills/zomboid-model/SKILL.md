@@ -70,6 +70,7 @@ bind.example_tiles_0=cabinet,0,0,0,0,1
 A bind contains `model,degrees,x,y,z,scale`. OBJ coordinates are world X/Y with
 Z up. The installed loader transforms them to `(-x,z,-y)` and reverses triangle
 winding. Use outward source faces/normals and validate the loader's output.
+Record semantic part ranges when authoring them; never infer face indices from a primitive's triangle count. Check that glass and bezels remain inside their actual housings in opposite views: connectivity alone cannot detect a protruding screen.
 For a canonical south-facing model, confirmed turns are S=0, E=270, N=180, W=90.
 Verify against source art instead of inferring direction from index order.
 Offsets are world-space tile units. Keep the floor at Z=0 for floor-standing

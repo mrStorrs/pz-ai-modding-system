@@ -427,6 +427,7 @@ from community_flower_barrels import make as community_flower_barrels_model
 from community_bollard_chains import make as community_bollard_chains_model
 from community_photocopier import make as community_photocopier_model
 from community_telescopes import make as community_telescopes_model
+from community_computers import make as community_computers_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1257,6 +1258,7 @@ def build(owner, update=False, output=None):
             partial(community_bollard_chains_model, source_art=art),
             partial(community_photocopier_model, source_art=art),
             partial(community_telescopes_model, source_art=art),
+            partial(community_computers_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1673,6 +1675,7 @@ def build(owner, update=False, output=None):
                 ("DylansGardenStuff02_37", "DylansRandomFurniture03_4"),
                 ("DylansGardenStuff01_30", "city_deco_tk_01_10"),
                 ("DylansGardenStuff01_21", "DylansGardenStuff02_14"),
+                ("DylansRandomFurniture02_34", "industry_tk_02_33"),
             ):
                 if left in positions and right in positions:
                     a, b = positions[left], positions[right]
@@ -1842,6 +1845,7 @@ def build(owner, update=False, output=None):
 
 Separate Viewpoint model pack for {owner}. Requires that source mod and Viewpoint.
 No map payloads, save data, collision, containers or loot are changed.
+{'For correct floor/table placement after pickup of DylansRandomFurniture02_16..19, enable the separate Community Tile Pack CJS Tweaks companion. It restores four missing upstream tabletop flags; the model pack itself changes no gameplay properties.' if owner == 'UnofficialMappersCommunityTilePack' else ''}
 
 Catalogue: {len(meshes)} models, {len(supported)} already-supported floor variants,
 {len(out_of_scope)} explicit catalogue exclusions, {len(unresolved)} unresolved.

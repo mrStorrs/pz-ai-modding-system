@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **34/50 families and 118/468 variants reviewed.**
+2026-11-19. **35/50 families and 130/468 variants reviewed.**
 
-16 families and 350 variants are not yet completed. In-game checks remain pending.
+15 families and 338 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 314,592 triangles, maximum 4,962, 8 atlas pages, 37,601,280 RGBA
+Current native budget: 323,104 triangles, maximum 4,962, 8 atlas pages, 37,601,280 RGBA
 bytes with four mip levels (35.86 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -918,3 +918,30 @@ Rollback `.runtime/model-quality/community-telescopes-before-20261119-094925` co
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved telescopes integration: `f54eb62fd06c557bce761a8116bd33905e337e19`.
+
+
+### Computers — source-shaped cases, owned glass and real backed openings
+
+Independently reviewed all12 original DylansRandomFurniture02_16..19,28..31,40..43 canvases and authoritative metadata. Frozen builder exports were rechecked with the same fixed camera. Root personally rebuilt compact sloping CRTs, casing shapes, connected keyboards/mice/controls, source-owned material fields and the actual cube openings. The late beige computers now retain their green startup display on real glass, a separated numeric keypad, right-hand red key and wired mouse, and embedded right-hand monitor controls. Rear-only CRT sources receive explicitly inferred finite fronts;42/43 derive their hidden startup display from the matching40/41 source, without changing source_art or inventing unrelated artwork.
+
+The28 top rectangle and circle are actual backed recesses, with triangulated top holes, continuous walls and finite inset floors. Seven actual serialized first-hit probes distinguish both .64 floors from the .68 top rim, and29 raised vent ribs from their backing panels. These are blind recesses and backed vents, not claimed through-holes. Source-camera rays prove every one of66 and49 original green startup-display pixels first hits actual glass; casing and control pixels are excluded from the display coating. Measured glass interiors also corrected desktop screens that had incorrectly extended above their housings. Rejected intermediate sheared-case experiments; selected desktop cases have flat roofs and physically enclose the measured screen. Semantic face ranges replace hand-inferred primitive indices; model skill guidance now explicitly requires housing clearance in opposite views because connected geometry alone cannot prove correct enclosure.
+
+All12 serialized models pass opposite directed edges, no duplicate/over-valent faces, positive closed component volumes, outward unit fan normals, true bidirectional contacts and finite authored support. Components range17–80 per model and every part reaches a finite base. Final9,088 triangles versus frozen9,820; individual counts412/412/692/692/336/352/796/796/1168/1168/1132/1132. Uniform source-fitted plain coatings keep geometry readable in all views; glass retains its own source field. Cold/warm/reverse faces, normals, descriptions and every material byte are identical; all material pixels are opaque and local UVs valid. Original source keys, pixels, packing and properties remain exact;36 altered-property/packing/pixel inputs are rejected.
+
+Actual native tile loading identified an upstream fault:16..19 lack IsTableTop while the other8 have it; all12 have Surface34 and IsSurfaceOffset. Separate communityTilePackCjsTweaks commit0bcc33ccdbd2aac9ca18b74fcee33c719ad9a643 adds only those4 missing flags after preflighting all4. The real Kahlua event/Java bridge proves exactly4 flag changes across13,009 source sprites, every other flag stable, derived caches correct and repeat execution idempotent. Local Workshop tile data is byte-identical to installed source. This companion remains UNLINKED until the entire refined Community pack is ready to install, because the old live meshes lack the matching offsets. It is documented in the generated README; model dependencies remain target+Viewpoint only, and original coverage properties are untouched. Authored support34/96*sqrt6 cancels actual vanilla floor rise; real PackLoads/Recipe/Cook proves all12 land at0 on the floor and1.6329931 on H64, with finite native contact area .134777–.408405. The XY anchor repair preserves original projection without retaining the builder's false far-negative tile origin.
+
+Personally inspected actual source-scale pairs, final front/rear/side renders and opaque-neutral silhouettes. Fixed alpha128 IoU is .856/.857/.862/.857/.940/.947/.859/.849/.831/.825/.805/.754. Lit matched RGB errors are29.29/28.39/22.95/23.00/12.89/9.82/21.02/23.84/18.83/17.29/17.41/17.22, improving every frozen variant (notably white17 from114.14). Scores are retained honestly: pixel bevels, small controls, keyboard poses and inferred hidden surfaces are approximate, and a physical flat desktop roof extends beyond the painted silhouette. The very white17 source requires inverse-exposure clamping on23.29% of sampled albedo channels; other variants measure0%. No emission, alpha-shaped furniture, fake normals or claim of exact material recovery.
+
+The first full build grew one atlas page to43,171,840 four-mip RGBA bytes. Measured swapping of DylansRandomFurniture02_34 and industry_tk_02_33 material groups restores the existing eight-page37,601,280-byte allocation, without texture-resolution, geometry or pixel reduction. Final27,264 target per-triangle RGBA samples and all points/normals match selected refined-v16 exports exactly, zero exclusions. All456 outside meshes/normals and314,015 sampled RGBA colors remain exact; one eight-decimal UV integer-boundary sample is separately verified equal on both sides of its boundary. Production generator matches the formatted inspected candidate. Static packaging/registration/native loading and316 regressions pass; runtime placement/rotation/pickup, addon selection and measured frame times still need in-game validation. Nine retained Luna/high builders continue rolling on HavenFall; initial candidates are not counted as approved.
+
+
+Full native loading passes 468 bindings, zero unresolved, 323,104
+triangles, max 4,962, 8 pages and 35.86 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-computers-geometry-delta.json` verifies all 456 outside-target
+vertex/normal streams and source metadata against f54eb62fd06c557bce761a8116bd33905e337e19. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-computers-before-20261119-102329` contains 497 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved computers integration: `1881e6e1e32e9cc876acc044786e0d047942eda5`.

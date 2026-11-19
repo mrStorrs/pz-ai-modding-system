@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "f54eb62fd06c557bce761a8116bd33905e337e19",
+      "review_commit": "1881e6e1e32e9cc876acc044786e0d047942eda5",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1406,8 +1406,9 @@
             "DylansRandomFurniture02_42",
             "DylansRandomFurniture02_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-computers-pack-review-v1",
+          "review_commit": "1881e6e1e32e9cc876acc044786e0d047942eda5"
         },
         "b5c00ef59d90": {
           "label": "DylansRandomFurniture02 / Electronic Screens",
