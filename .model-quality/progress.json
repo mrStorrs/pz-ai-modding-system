@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "b893c598cd4a8991fc6b1ff3fc31a24d800c201e",
+      "review_commit": "b968e34afe18b995b0faf64fc71d54431a1dbf27",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1654,8 +1654,9 @@
           "sprites": [
             "trash_containers_tk_01_10"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-domed-refuse-bin-pack-review-v1",
+          "review_commit": "b968e34afe18b995b0faf64fc71d54431a1dbf27"
         },
         "344cd675bca2": {
           "label": "trash_containers_tk_01 / Large Plastic Bin",

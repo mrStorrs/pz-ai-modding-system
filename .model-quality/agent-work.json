@@ -11339,10 +11339,10 @@
         "trash_containers_tk_01_10"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_domed_garbage_bin",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "b968e34afe18b995b0faf64fc71d54431a1dbf27",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -11900,7 +11900,7 @@
         "pineville_tiles_02_19"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_old_wheelchair",
       "parent_findings": [],
       "approved_commit": null,
@@ -11991,6 +11991,24 @@
       "agent": "/root/luna_resume_boiler_chair",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_keys_toy_paintings",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "constown_no_second_chance_painting",
+      "pack": "cjsConstown3DModels",
+      "owner": "Constown42",
+      "family": "pineville_tiles_02 / No Second Chance / Painting",
+      "sprites": [
+        "pineville_tiles_02_22",
+        "pineville_tiles_02_23"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/constown_no_second_chance_painting",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -14345,8 +14363,9 @@
     },
     {
       "family": "community_domed_garbage_bin",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-domed-garbage-bin-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-domed-garbage-bin-parent",
+      "approved_commit": "b968e34afe18b995b0faf64fc71d54431a1dbf27"
     },
     {
       "family": "constown_grey_open_wall_locker",
@@ -14452,14 +14471,19 @@
       "family": "constown_grey_floor_lamp",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/constown-grey-floor-lamp-parent"
+    },
+    {
+      "family": "constown_old_wheelchair",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/constown-old-wheelchair-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community yellow bollard with rounded geometry and original worn paint committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "b893c598cd4a8991fc6b1ff3fc31a24d800c201e",
-    "last_approved_asset_commit": "b893c598cd4a8991fc6b1ff3fc31a24d800c201e",
-    "visual_evidence": ".runtime/model-quality/community-rounded-yellow-bollard-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-rounded-yellow-bollard-v1-build.log",
+    "status": "Refine Community domed bin with smooth shell and real access opening committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "b968e34afe18b995b0faf64fc71d54431a1dbf27",
+    "last_approved_asset_commit": "b968e34afe18b995b0faf64fc71d54431a1dbf27",
+    "visual_evidence": ".runtime/model-quality/community-domed-refuse-bin-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-domed-refuse-bin-v1-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

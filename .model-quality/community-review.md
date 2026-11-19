@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **8/50 families and 46/468 variants reviewed.**
+2026-11-18. **9/50 families and 47/468 variants reviewed.**
 
-42 families and 422 variants are not yet completed. In-game checks remain pending.
+41 families and 421 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 214,616 triangles, maximum 1,578, 6 atlas pages, 27,852,800 RGBA
+Current native budget: 215,916 triangles, maximum 1,578, 6 atlas pages, 27,852,800 RGBA
 bytes with four mip levels (26.56 MiB).
 These are static asset checks; in-game checks remain pending.
 All 313 offline regressions.
@@ -202,3 +202,27 @@ Rollback `.runtime/model-quality/community-rounded-yellow-bollard-before-2026111
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved rounded-yellow-bollard integration: `b893c598cd4a8991fc6b1ff3fc31a24d800c201e`.
+
+
+## Domed galvanized refuse bin: supported flap, true aperture and smooth shell
+
+Parent reviewed trash_containers_tk_01_10's original restored source and cap close-up, exact metadata, initial and final actual OBJ source-facing/neutral/textured views. The source shows a cylindrical galvanized bin, rounded crown and curved access flap with a dark outline. The four raised hinge/tab boxes on the builder's dome created two dark dots absent from the original; parent removes them. The physically closed flap remains seated through a real shell joint. No wheels, liner, handles or unobserved fasteners are invented; hidden rear/interior/underside finish is inferred.
+
+Parent reduces the over-dense 64-sided, 16-ring draft to a 24-sided, 12-ring shell while retaining the crown, rolled shoulder, real wall thickness, recessed floor and service aperture. Two closed components replace six; total triangles fall from 4,300 to 1,336. Genuine smooth outer normals continue across front/rear material boundaries, with the floor kept flat and outward. Native-light compensation uses actual interpolated vertex lighting; no false normals or emission. Source alpha no longer multiplies edge RGB over an invented gray field. Exact nearest-source continuation extends opaque physical finishes; all original art bytes stay untouched. Visible source fields are cropped to their actual projected footprint without reducing detail, and inferred rear/interior tones derive from observed body pixels.
+
+Independent source comparisons improve silhouette IoU .980577 to .983376 and matched lit RGB MAE 2.10506 to 1.40309. About .000874 of sampled albedo channels clip at the native lighting gamut. The remaining one-pixel curved outline/shadow deviations are documented rather than hidden by alpha. Parent personally viewed original/final pairs, neutral and textured front/rear/side volumes. Actual neutral opaque and textured fixed-camera alpha arrays match exactly.
+
+Both serialized components have directed closed positive genus-zero shells, no duplicate/degenerate/nonmanifold faces and unit outward effective normals. Symmetric actual triangle-contact testing proves the curved flap is supported by the grounded shell. Removing the flap from a physical ray lets the ray enter the real service cut and hit the rear interior; adding the flap hits its exterior first. A separate ray hits the recessed interior floor at Z=.024. Actual PackLoads/Recipe/Cook gives minZ0, maxZ1.042000055, 24 downward floor triangles and finite area .138274577539. Exact source hashes/keys, local UVs and cold/warm/fresh geometry/material determinism pass. Final serialized vertices/normals match independently reviewed refined-v3 and formatted production AST is equivalent.
+
+Evidence: .runtime/model-quality/community-domed-garbage-bin-parent/source-cap-detail.png, parent-geometry-v3.json, parent-final-equivalence.json, native-floor-final.json, parent-fixed-initial.json, parent-fixed-final.json, fixed-final/, neutral-final-geometry.json, neutral-final-frs.png and community-domed-refuse-bin-pack-review-v1/. All 467 outside-target geometry/normal streams and all source metadata remain exact. Full native pack: 468 models, 215,916 triangles, max 1,578; six pages and unchanged 27,852,800 four-mip RGBA bytes. Current 42.22/common packaging, dependencies and registration remain validated. The running game's clean primary/live commit de4dffdd0b3116add33460e0f9fd4b85d19a9c7f remains unchanged; partial Community stays private. No source/map/load-list/save changes. Native/static results do not prove in-game interaction, placement or measured frame times.
+
+Full native loading passes 468 bindings, zero unresolved, 215,916
+triangles, max 1,578, 6 pages and 26.56 MiB four-mip RGBA.
+All 313 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-domed-refuse-bin-geometry-delta.json` verifies all 467 outside-target
+vertex/normal streams and source metadata against b893c598cd4a8991fc6b1ff3fc31a24d800c201e. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-domed-refuse-bin-before-20261118-183038` contains 493 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved domed-refuse-bin integration: `b968e34afe18b995b0faf64fc71d54431a1dbf27`.

@@ -653,7 +653,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_ladder | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Tipped Open / Green Dumpster | 8 | Parent finishing / independent review | [community_tipped_green_dumpsters](.runtime/model-quality/agent-rolling/community_tipped_green_dumpsters/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Tall Plastic Bin | 2 | Approved / committed | [community_tall_plastic_bins](.runtime/model-quality/agent-rolling/community_tall_plastic_bins/REPORT.md) | 9d927698af6e1d7253734bee14c008ad6a5d132d |
 | /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | city_deco_tk_01 / Yellow Bollard / Chain | 4 | Parent finishing / independent review | [community_bollard_chains](.runtime/model-quality/agent-rolling/community_bollard_chains/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Domed Garbage Bin | 1 | Parent finishing / independent review | [community_domed_garbage_bin](.runtime/model-quality/agent-rolling/community_domed_garbage_bin/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Domed Garbage Bin | 1 | Approved / committed | [community_domed_garbage_bin](.runtime/model-quality/agent-rolling/community_domed_garbage_bin/REPORT.md) | b968e34afe18b995b0faf64fc71d54431a1dbf27 |
 | /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | industry_ddd_01 / Crate | 1 | Approved / committed | [community_industrial_crate](.runtime/model-quality/agent-rolling/community_industrial_crate/REPORT.md) | 2ebc49e026478024a7fb8adf3b93819ee8f99026 |
 | /root/luna_resume_ladder | cjsCommunityTilePack3DModels | city_deco_tk_01 / Yellow Bollard / Post | 1 | Approved / committed | [community_yellow_bollard_post](.runtime/model-quality/agent-rolling/community_yellow_bollard_post/REPORT.md) | b893c598cd4a8991fc6b1ff3fc31a24d800c201e |
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff02 | 2 | Parent finishing / independent review | [community_garden_objects2](.runtime/model-quality/agent-rolling/community_garden_objects2/REPORT.md) | Pending |
@@ -682,12 +682,13 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_friend_table1 | cjsConstown3DModels | pineville_table_tiles_01 / Microscope C13 | 1 | Refining / reference matching | [constown_c13_microscope](.runtime/model-quality/agent-rolling/constown_c13_microscope/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsConstown3DModels | pineville_tiles_02 / Black Table | 1 | Parent finishing / independent review | [constown_black_table](.runtime/model-quality/agent-rolling/constown_black_table/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsConstown3DModels | pineville_tiles_02 / Metal clothes / rack with containers | 2 | Refining / reference matching | [constown_metal_rack_containers](.runtime/model-quality/agent-rolling/constown_metal_rack_containers/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | cjsConstown3DModels | pineville_tiles_02 / Old / wheelchair | 2 | Refining / reference matching | [constown_old_wheelchair](.runtime/model-quality/agent-rolling/constown_old_wheelchair/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsConstown3DModels | pineville_tiles_02 / Old / wheelchair | 2 | Parent finishing / independent review | [constown_old_wheelchair](.runtime/model-quality/agent-rolling/constown_old_wheelchair/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsConstown3DModels | pineville_roofs_02 / TV / antenna | 1 | Refining / reference matching | [constown_tv_antenna](.runtime/model-quality/agent-rolling/constown_tv_antenna/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsConstown3DModels | pineville_tiles_02 / Crow and skull / Painting | 2 | Refining / reference matching | [constown_crow_skull_painting](.runtime/model-quality/agent-rolling/constown_crow_skull_painting/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsConstown3DModels | pineville_tiles_03 / Ananez / G131 | 2 | Refining / reference matching | [constown_ananez_g131](.runtime/model-quality/agent-rolling/constown_ananez_g131/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsConstown3DModels | pineville_tiles_02 / Hound pig / Painting | 2 | Refining / reference matching | [constown_hound_pig_painting](.runtime/model-quality/agent-rolling/constown_hound_pig_painting/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsConstown3DModels | pineville_tiles_02 / Keys and toy / Paintings | 2 | Refining / reference matching | [constown_keys_toy_paintings](.runtime/model-quality/agent-rolling/constown_keys_toy_paintings/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsConstown3DModels | pineville_tiles_02 / No Second Chance / Painting | 2 | Refining / reference matching | [constown_no_second_chance_painting](.runtime/model-quality/agent-rolling/constown_no_second_chance_painting/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -1155,7 +1156,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_garden_objects2** — Parent finishing / independent review; `.runtime/model-quality/community-garden-objects2-parent`.
 - **community_junkstacks2** — Parent finishing / independent review; `.runtime/model-quality/community-junkstacks2-parent`.
 - **constown_grey_wall_locker** — Parent finishing / independent review; `.runtime/model-quality/constown-grey-wall-locker-parent`.
-- **community_domed_garbage_bin** — Parent finishing / independent review; `.runtime/model-quality/community-domed-garbage-bin-parent`.
+- **community_domed_garbage_bin** — Approved / committed; `.runtime/model-quality/community-domed-garbage-bin-parent`.
 - **constown_grey_open_wall_locker** — Parent finishing / independent review; `.runtime/model-quality/constown-grey-open-wall-locker-parent`.
 - **constown_white_metal_locker** — Parent finishing / independent review; `.runtime/model-quality/constown-white-metal-locker-parent`.
 - **constown_stacked_military_chests** — Parent finishing / independent review; `.runtime/model-quality/constown-stacked-military-chests-parent`.
@@ -1177,6 +1178,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **constown_valutech_mdl13h** — Parent finishing / independent review; `.runtime/model-quality/constown-valutech-mdl13h-parent`.
 - **constown_round_table** — Parent finishing / independent review; `.runtime/model-quality/constown-round-table-parent`.
 - **constown_grey_floor_lamp** — Parent finishing / independent review; `.runtime/model-quality/constown-grey-floor-lamp-parent`.
+- **constown_old_wheelchair** — Parent finishing / independent review; `.runtime/model-quality/constown-old-wheelchair-parent`.
 
 ## Gate before immediate reassignment
 

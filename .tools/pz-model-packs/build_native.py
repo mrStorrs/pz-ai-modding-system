@@ -399,6 +399,7 @@ from community_waterbeach_paintings import make as community_waterbeach_painting
 from community_electronic_devices import make as community_electronic_devices_model
 from community_electronic_screens import make as community_electronic_screens_model
 from community_yellow_bollard_post import make as community_yellow_bollard_post_model
+from community_domed_garbage_bin import make as community_domed_garbage_bin_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1203,6 +1204,7 @@ def build(owner, update=False, output=None):
             partial(community_electronic_devices_model, source_art=art),
             partial(community_electronic_screens_model, source_art=art),
             partial(community_yellow_bollard_post_model, source_art=art),
+            partial(community_domed_garbage_bin_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
