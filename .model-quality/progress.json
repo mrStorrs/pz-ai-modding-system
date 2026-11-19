@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "3322df5cbac4ec6b8921981892ae70ffb5c6bbd7",
+      "review_commit": "b893c598cd4a8991fc6b1ff3fc31a24d800c201e",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1596,8 +1596,9 @@
           "sprites": [
             "city_deco_tk_01_8"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-rounded-yellow-bollard-pack-review-v1",
+          "review_commit": "b893c598cd4a8991fc6b1ff3fc31a24d800c201e"
         },
         "0a57eab9e80e": {
           "label": "furniture_storage_ddd_01 / Dirkies Sloped Metal / Shelf",

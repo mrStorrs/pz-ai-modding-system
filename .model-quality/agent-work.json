@@ -11373,10 +11373,10 @@
         "city_deco_tk_01_8"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_yellow_bollard_post",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "b893c598cd4a8991fc6b1ff3fc31a24d800c201e",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -14314,8 +14314,9 @@
     },
     {
       "family": "community_yellow_bollard_post",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-yellow-bollard-post-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-yellow-bollard-post-parent",
+      "approved_commit": "b893c598cd4a8991fc6b1ff3fc31a24d800c201e"
     },
     {
       "family": "constown_grey_big_safe",
@@ -14454,11 +14455,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community terminals with supported cabinets and source-fitted controls committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "3322df5cbac4ec6b8921981892ae70ffb5c6bbd7",
-    "last_approved_asset_commit": "3322df5cbac4ec6b8921981892ae70ffb5c6bbd7",
-    "visual_evidence": ".runtime/model-quality/community-supported-electronic-terminals-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-supported-electronic-terminals-v2-build.log",
+    "status": "Refine Community yellow bollard with rounded geometry and original worn paint committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "b893c598cd4a8991fc6b1ff3fc31a24d800c201e",
+    "last_approved_asset_commit": "b893c598cd4a8991fc6b1ff3fc31a24d800c201e",
+    "visual_evidence": ".runtime/model-quality/community-rounded-yellow-bollard-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-rounded-yellow-bollard-v1-build.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

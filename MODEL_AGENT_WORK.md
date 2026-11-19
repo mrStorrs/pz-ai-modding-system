@@ -655,7 +655,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | city_deco_tk_01 / Yellow Bollard / Chain | 4 | Parent finishing / independent review | [community_bollard_chains](.runtime/model-quality/agent-rolling/community_bollard_chains/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Domed Garbage Bin | 1 | Parent finishing / independent review | [community_domed_garbage_bin](.runtime/model-quality/agent-rolling/community_domed_garbage_bin/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | industry_ddd_01 / Crate | 1 | Approved / committed | [community_industrial_crate](.runtime/model-quality/agent-rolling/community_industrial_crate/REPORT.md) | 2ebc49e026478024a7fb8adf3b93819ee8f99026 |
-| /root/luna_resume_ladder | cjsCommunityTilePack3DModels | city_deco_tk_01 / Yellow Bollard / Post | 1 | Parent finishing / independent review | [community_yellow_bollard_post](.runtime/model-quality/agent-rolling/community_yellow_bollard_post/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsCommunityTilePack3DModels | city_deco_tk_01 / Yellow Bollard / Post | 1 | Approved / committed | [community_yellow_bollard_post](.runtime/model-quality/agent-rolling/community_yellow_bollard_post/REPORT.md) | b893c598cd4a8991fc6b1ff3fc31a24d800c201e |
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansGardenStuff02 | 2 | Parent finishing / independent review | [community_garden_objects2](.runtime/model-quality/agent-rolling/community_garden_objects2/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsConstown3DModels | pineville_containers / Grey big / Safe | 4 | Parent finishing / independent review | [constown_grey_big_safe](.runtime/model-quality/agent-rolling/constown_grey_big_safe/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsConstown3DModels | pineville_containers / Steel Red / Tool Box | 4 | Parent finishing / independent review | [constown_red_steel_toolbox](.runtime/model-quality/agent-rolling/constown_red_steel_toolbox/REPORT.md) | Pending |
@@ -1149,7 +1149,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_tall_plastic_bins** — Approved / committed; `.runtime/model-quality/community-tall-plastic-bins-parent`.
 - **community_industrial_crate** — Approved / committed; `.runtime/model-quality/community-industrial-crate-parent`.
 - **community_bollard_chains** — Parent finishing / independent review; `.runtime/model-quality/community-bollard-chains-parent`.
-- **community_yellow_bollard_post** — Parent finishing / independent review; `.runtime/model-quality/community-yellow-bollard-post-parent`.
+- **community_yellow_bollard_post** — Approved / committed; `.runtime/model-quality/community-yellow-bollard-post-parent`.
 - **constown_grey_big_safe** — Parent finishing / independent review; `.runtime/model-quality/constown-grey-big-safe-parent`.
 - **constown_red_steel_toolbox** — Parent finishing / independent review; `.runtime/model-quality/constown-red-steel-toolbox-parent`.
 - **community_garden_objects2** — Parent finishing / independent review; `.runtime/model-quality/community-garden-objects2-parent`.

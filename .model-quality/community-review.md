@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **7/50 families and 45/468 variants reviewed.**
+2026-11-18. **8/50 families and 46/468 variants reviewed.**
 
-43 families and 423 variants are not yet completed. In-game checks remain pending.
+42 families and 422 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 214,322 triangles, maximum 1,578, 6 atlas pages, 27,852,800 RGBA
+Current native budget: 214,616 triangles, maximum 1,578, 6 atlas pages, 27,852,800 RGBA
 bytes with four mip levels (26.56 MiB).
 These are static asset checks; in-game checks remain pending.
 All 313 offline regressions.
@@ -178,3 +178,27 @@ Rollback `.runtime/model-quality/community-supported-electronic-terminals-before
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved supported-electronic-terminals integration: `3322df5cbac4ec6b8921981892ae70ffb5c6bbd7`.
+
+
+## Yellow bollard: source-shaped crown and worn paint
+
+Parent reviewed the single city_deco_tk_01_8 source canvas and exact metadata. This is a slim round yellow post with a rounded crown, worn lower paint and a ground shadow. The old broad square base has no source support. Builder's physical source fit is retained: radius .083, crown top .947, circular floor at Z=0, center (-.37491,-.36709). Shadow pixels are excluded from solid geometry; no flange, chain or unseen hardware is invented.
+
+Parent replaces approximate height-based exposure and an incorrectly sampled source-plane finish with a bounded cylindrical texture field. Actual mesh triangle interpolation maps the original visible paint into periodic object-space UVs; real outward smooth vertex normals determine the native Lambert compensation. Genuine geometric face visibility, rather than interpolated shading normals, selects source-facing paint. Hidden rear continues a plain opaque yellow sampled from the body under the measured source-facing light, with native shading retained. A trial that inferred rear horizontal paint bands and left a false pale cap stripe was rejected. The unseen rear/underside finish remains inferred, not claimed as observed. Correct padded pixel-center sampling preserves the original lower wear. No source art or alpha is modified.
+
+Actual fixed-source comparisons give silhouette IoU .941079 including the original ground shadow; remaining shadow/raster edge differences are documented rather than converted into a broad solid foot. Mean lit RGB error improves from the independent builder-export measurement 7.67784 to 2.93122. About .052886 of sampled albedo channels clip at the native lighting gamut for this very bright yellow; no emission or false normals. Parent personally inspected source/final, textured and opaque-neutral export views. Fully opaque neutral/textured alpha arrays are identical, proving no hidden alpha cutout.
+
+The actual exported model has one directed closed positive genus-zero shell, 334 triangles, no duplicates/degenerate/nonmanifold faces, unit outward smooth normals and a finite circular floor cap. Native PackLoads/Recipe/Cook gives minZ0, maxZ.947000027 and 22 downward floor triangles of area .021396048259. Source hashes/keys are unchanged; local UVs and cold/warm/fresh geometry/material determinism pass. The strict source-property assertion accepts only the three known offline grid/standing annotations added by the pack builder; all actual original properties must remain exact.
+
+Evidence: .runtime/model-quality/community-yellow-bollard-post-parent/parent-geometry-v3.json, parent-final-equivalence.json, native-floor-final.json, parent-fixed-initial.json, parent-fixed-final.json, fixed-final/, neutral-final-geometry.json, neutral-final-frs.png and community-rounded-yellow-bollard-pack-review-v1/. Final serialized vertices/normals equal independently reviewed refined-v3 and production AST is equivalent. All 467 outside-target vertex/normal streams and source metadata remain exact. Full pack uses six pages and unchanged 27,852,800 four-mip RGBA bytes. Current 42.22/common, dependencies and registration validated; clean primary/live stays at de4dffdd0b3116add33460e0f9fd4b85d19a9c7f while the game runs. No live/source/map/load-list/save mutation. In-game interaction/placement and measured frame times remain unverified.
+
+Full native loading passes 468 bindings, zero unresolved, 214,616
+triangles, max 1,578, 6 pages and 26.56 MiB four-mip RGBA.
+All 313 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-rounded-yellow-bollard-geometry-delta.json` verifies all 467 outside-target
+vertex/normal streams and source metadata against 3322df5cbac4ec6b8921981892ae70ffb5c6bbd7. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-rounded-yellow-bollard-before-20261118-182420` contains 493 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved rounded-yellow-bollard integration: `b893c598cd4a8991fc6b1ff3fc31a24d800c201e`.
