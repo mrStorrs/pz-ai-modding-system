@@ -136,6 +136,8 @@ inspection rather than an assumed index-to-rotation rule.
   three vertices alone can make a correct volume appear mostly empty.
   Count and mark individual source bays, shelves and supports, then verify those
   interior landmarks on the actual export; source projection can hide an extra shelf.
+  Match solid platform area and measured apertures: a dark painted patch does not
+  establish a broad opening. Check other facings and the actual rim geometry.
   Check that source features hit their actual modeled parts, such as hub pixels
   hitting hub faces: low RGB error can conceal hardware painted onto a wrong surface.
   Also measure corresponding floor/cap/rim/panel corners: equal outer bounds
@@ -182,6 +184,9 @@ inspection rather than an assumed index-to-rotation rule.
   verify the native loader and actual OBJ assembly preview preserve them.
   Keep rounded cross-sections in object space; screen-aligned depth inflation
   can shear opposite views even when the reference-facing silhouette matches.
+  Apply height edits to tube axes before construction, retaining circular radii.
+  Compare a source-fitted uniform coating when projected shadows stamp patches
+  onto an unprinted curved part; retain actual printed art and observed wear.
   Closed positive shells can still float apart. Verify intended limb/core,
   handle, bracket and fixture joints on the actual serialized geometry; floor
   contact and closed-edge checks alone do not prove a supported assembly.

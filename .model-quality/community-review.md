@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **26/50 families and 90/468 variants reviewed.**
+2026-11-19. **27/50 families and 94/468 variants reviewed.**
 
-24 families and 378 variants are not yet completed. In-game checks remain pending.
+23 families and 374 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 257,826 triangles, maximum 4,962, 7 atlas pages, 36,208,640 RGBA
+Current native budget: 263,202 triangles, maximum 4,962, 7 atlas pages, 36,208,640 RGBA
 bytes with four mip levels (34.53 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -720,3 +720,25 @@ Rollback `.runtime/model-quality/community-sloped-metal-shelves-before-20261119-
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved sloped-metal-shelves integration: `3c0870de26a873c43632d56078ed49008a3e7fec`.
+
+
+### Microscopes — four facings, parent geometry and placement corrections
+
+Reviewed `DylansRandomFurniture03_4..7` against every original sprite and actual opaque/textured front/rear/side exports. Rebuilt the beveled foot with the measured X/Y depth split, the curved white support, binocular housing, circular eyetubes and focus knobs. A shared height adjustment now changes axes before round construction, retaining circular cross-sections and correct normals. Removed unobserved clamp/collar details. The black stage is a solid rectangular platform with a small real optical aperture, two silver objective barrels and measured air clearance. Each eyecup has a closed finite annular rim and glass recessed 0.007 units; geometry rays prove the mouth, stage solids, objective gap and rim/lens depths rather than relying on paint or alpha.
+
+Corrected the frozen candidate's floor-zero authoring for the verified IsTableTop/IsSurfaceOffset/Surface34 path. The native PackLoads/Recipe/Cook route now lands all four bases at floor Z ~0.00000006 and table surfaces 34/42 at 0.867527604/1.071651697, with actual floor-contact area ~0.090432. This is a native headless placement proof, not an in-game user confirmation. Per facing there are 1,480 triangles, 31 positive closed components, one floor root and a connected intended support graph. No source dictionary mutations or changed source pixels/properties remain; repeated cold/warm/reverse builds produce identical faces, normals, metadata, UVs and materials.
+
+Fixed-scale source IoU is 0.83015/0.79878/0.81143/0.78002, versus 0.59578/0.53957/0.51337/0.59797 for the frozen geometry with comparison-only correct Surface compensation. RGB MAE is 30.71/32.19/25.39/26.73 versus 42.80/54.93/55.07/48.00. Source sprites include baked lighting and subtly inconsistent perspective; finite physical geometry does not reproduce every edge pixel. Selected a hybrid finish: preserve original flat foot/housing/lens detail, fit source-owned uniform coatings on unprinted curved tubes/support and black hardware. This avoids patchy projected shadows on the curves. Highlight clipping remains 0.27–0.54%; no exact color-match claim. Hidden surfaces use the corresponding original sampled coating.
+
+Final evidence is `community-microscopes-parent/refined-final-v2`, `fixed-final-v2` and `neutral-final-v2-frs.png`. Packed geometry/normals match that reviewed candidate exactly; all 17,760 per-triangle RGBA samples match with zero boundary exclusions and every used material rectangle is opaque. All 551/551/560/560 constant-coating faces use a single collapsed packed UV, proving zero gradient under the installed textureGrad/mip route. Optional uniform-coating support leaves the previously approved metal racks byte-exact, including every default-path finish. Full pack atlas count and four-mip allocation remain unchanged. Packed support, optical rays and native floor/table placement pass again; no runtime scans or per-frame work were added.
+
+Full native loading passes 468 bindings, zero unresolved, 263,202
+triangles, max 4,962, 7 pages and 34.53 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-microscopes-geometry-delta.json` verifies all 464 outside-target
+vertex/normal streams and source metadata against 3c0870de26a873c43632d56078ed49008a3e7fec. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-microscopes-before-20261119-035333` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved microscopes integration: `2680b39e70203cc48ffe54a573c04f6993a209c9`.

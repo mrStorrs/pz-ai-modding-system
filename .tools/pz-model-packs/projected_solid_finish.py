@@ -7,8 +7,15 @@ K = 78.383666
 
 
 def finish_source_surfaces(
-    mesh, canvas, images, prefix, shift=(0, 0), accept_source_pixel=None
+    mesh,
+    canvas,
+    images,
+    prefix,
+    shift=(0, 0),
+    accept_source_pixel=None,
+    uniform_materials=None,
 ):
+    """Fit selected flat coatings; preserve source detail on other surfaces."""
     import numpy as np
     from community_large_plastic_bins import _pixels
     from nearest_pixels import nearest_pixels
@@ -88,6 +95,17 @@ def finish_source_surfaces(
         fallback = tuple(
             min(255, round(c / 0.8)) for c in images[original].getpixel((0, 0))[:3]
         )
+        if uniform_materials is not None and original in uniform_materials:
+            if seeds:
+                exposed = [
+                    tuple(min(255, max(0, round(c / pixels[xy][1]))) for c in rgb)
+                    for xy, rgb in seeds.items()
+                ]
+                color = tuple(int(np.median([p[c] for p in exposed])) for c in range(3))
+            else:
+                color = fallback
+            images[key] = Image.new("RGBA", (1, 1), color + (255,))
+            continue
         field = Image.new("RGBA", (w, h), fallback + (255,))
         if seeds:
             near = nearest_pixels([(x - left, y - top) for x, y in seeds], w, h)

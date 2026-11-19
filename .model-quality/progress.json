@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "3c0870de26a873c43632d56078ed49008a3e7fec",
+      "review_commit": "2680b39e70203cc48ffe54a573c04f6993a209c9",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1475,8 +1475,9 @@
             "DylansRandomFurniture03_6",
             "DylansRandomFurniture03_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-microscopes-pack-review-v1",
+          "review_commit": "2680b39e70203cc48ffe54a573c04f6993a209c9"
         },
         "8f44621c2bb6": {
           "label": "DylansRandomFurniture03 / Telescopes",
