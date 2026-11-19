@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "71d80596300ec1cf2bce0c3cbf449445e8e80231",
+      "review_commit": "741b34943738aff30a7bcba3f9a77d8cd74f4d71",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1432,8 +1432,9 @@
             "DylansRandomFurniture02_32",
             "DylansRandomFurniture02_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-recording-equipment-cabinets-pack-review-v1",
+          "review_commit": "741b34943738aff30a7bcba3f9a77d8cd74f4d71"
         },
         "8778719069b3": {
           "label": "DylansRandomFurniture02 / Safe",

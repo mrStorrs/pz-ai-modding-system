@@ -1,11 +1,11 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-18. **10/50 families and 49/468 variants reviewed.**
+2026-11-18. **11/50 families and 51/468 variants reviewed.**
 
-40 families and 419 variants are not yet completed. In-game checks remain pending.
+39 families and 417 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 217,500 triangles, maximum 1,578, 7 atlas pages, 29,245,440 RGBA
-bytes with four mip levels (27.89 MiB).
+Current native budget: 219,052 triangles, maximum 1,578, 7 atlas pages, 30,638,080 RGBA
+bytes with four mip levels (29.22 MiB).
 These are static asset checks; in-game checks remain pending.
 All 313 offline regressions.
 
@@ -254,3 +254,31 @@ Rollback `.runtime/model-quality/community-open-large-plastic-bins-before-202611
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved open-large-plastic-bins integration: `71d80596300ec1cf2bce0c3cbf449445e8e80231`.
+
+
+## Recording equipment cabinets: grounded case, real annular fixtures and original controls
+
+Parent inspected both DylansRandomFurniture02_32/33 restored originals, rectified front landmarks and actual source/neutral/textured exports. The source shows a closed gray equipment case, dark crown, framed upper label/display, four silver-ringed fixtures, blank bay, bright shelf rail, red console markings and two lower dark panels. The builder's dominant circular dial and reel spokes are not substantiated by the source and are removed. Fine console markings remain original printed detail. The exact equipment function and unseen rear construction are not claimed as known.
+
+Parent rebuilds the front around continuous jambs and single shared horizontal rails, finite recessed panels, four closed annular fixtures and recessed backing centers. This removes duplicated frame seams instead of hiding coplanar caps. The case is fitted to measured source width, crown, floor and side corners: crown1.89, body base.04 and small declared per-facing horizontal source-anchor corrections. Floor stays Z=0. Fixture circles are built after the case adjustment so their object-space cross-sections remain genuinely circular. Each cap center analytically projects to its declared source landmark; serialized round-trip errors are below .0002 pixels. Outer/inner radii .064/.038 are independently verified on all actual annuli.
+
+Each serialized model has 28 directed closed positive components, including four genuine genus-one annular solids, no duplicate/degenerate/nonmanifold faces and real outward unit normals. Actual triangle-intersection/inside tests and opposing coplanar triangle-overlap areas prove every part connects to the grounded plinth. The cap-contact validator is independently checked on overlapping/disjoint/edge-only/separated/same-normal and tilted cases; nested supporting caps are not mistaken for gaps by an edges-only test. Rays through all four fixture centers hit the actual dark backing .00675 behind the rim, while offset rays hit the solid annular front. These are shallow geometric recesses, not painted holes. Native PackLoads/Recipe/Cook confirms minZ0, maxZ1.889999986, two downward floor triangles and area .350548559269 per model.
+
+Parent replaces averaged/grainy side swatches with original visible wear and preserves each facing's source pixels in separate cache namespaces. Shared opaque-surface finishing now supports per-material provenance, so fixture paint stays off underlying panels. Real-normal exposure and padded pixel-center sampling preserve the original controls without emission. Independent actual comparisons improve silhouette IoU .943564/.943638 to .980550/.983098 and lit RGB MAE 24.47562/20.52735 to 1.57993/1.86019. Only about .000276 of sampled albedo channels clip on the second facing; the first has no clipping. Small edge/hardware discrepancies and hidden finish inference remain. Parent personally viewed both final fixed-scale source pairs and textured/neutral front/rear/side. Actual opaque-neutral/textured source-camera alpha arrays are identical.
+
+The finish helper is extracted from the already approved electronic-terminal generator with its default behavior retained. An exact four-model comparison preserves every face, normal, local UV, description, material key/dimension/mode and pixel byte for both approved terminals and both cabinet geometries when using the original versus shared function. Both original artwork bytes and source keys remain exact; cold/warm/reverse geometry/material generation and local UV checks pass. Final geometry/normals equal independently reviewed refined-v5 and formatted production AST is equivalent.
+
+The rebuilt cabinets use 800 triangles each instead of the builder's 1,840, retaining observed structure and reducing both to 1,600 total. Full native pack loads 468 bindings / 219,052 triangles, max 1,578. The initial integration doubled a shared page to 34,816,000 four-mip RGBA bytes. Sharing the existing compact large-bin page retains all source detail at 30,638,080 bytes over seven pages: +1,392,640 (+1.328125 MiB) over the previous family instead of +5,570,560. This is measured allocation, not measured FPS. Other owners' packing is unchanged.
+
+Evidence: .runtime/model-quality/community-recording-towers-parent/parent-geometry-v5.json, parent-source-cache-v5.json, parent-final-equivalence.json, shared-finish-equivalence.json, paired-page-fit.json, native-floor-final.json, parent-fixed-initial.json, parent-fixed-final.json, fixed-final/, neutral-final-geometry.json, neutral-final-frs.png and community-recording-equipment-cabinets-pack-review-v1/. All 466 outside-target vertex/normal streams and all original properties/source metadata stay exact. Current 42.22/common packaging, registration and dependencies validated. Running game's clean primary/live de4dffdd0b3116add33460e0f9fd4b85d19a9c7f remains unchanged; partial Community stays private. No live/source/map/load-list/save changes. In-game placement/interaction and measured frame times remain unverified.
+
+Full native loading passes 468 bindings, zero unresolved, 219,052
+triangles, max 1,578, 7 pages and 29.22 MiB four-mip RGBA.
+All 313 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-recording-equipment-cabinets-geometry-delta.json` verifies all 466 outside-target
+vertex/normal streams and source metadata against 71d80596300ec1cf2bce0c3cbf449445e8e80231. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-recording-equipment-cabinets-before-20261118-191230` contains 495 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved recording-equipment-cabinets integration: `741b34943738aff30a7bcba3f9a77d8cd74f4d71`.

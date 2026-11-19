@@ -401,6 +401,7 @@ from community_electronic_screens import make as community_electronic_screens_mo
 from community_yellow_bollard_post import make as community_yellow_bollard_post_model
 from community_domed_garbage_bin import make as community_domed_garbage_bin_model
 from community_large_plastic_bins import make as community_large_plastic_bins_model
+from community_recording_towers import make as community_recording_towers_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1207,6 +1208,7 @@ def build(owner, update=False, output=None):
             partial(community_yellow_bollard_post_model, source_art=art),
             partial(community_domed_garbage_bin_model, source_art=art),
             partial(community_large_plastic_bins_model, source_art=art),
+            partial(community_recording_towers_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1570,16 +1572,22 @@ def build(owner, update=False, output=None):
             if owner == "UnofficialMappersCommunityTilePack"
             else set()
         )
-        separate_bins = (
-            {"trash_containers_tk_01_8", "trash_containers_tk_01_9"} & meshes.keys()
+        compact_details = (
+            {
+                "trash_containers_tk_01_8",
+                "trash_containers_tk_01_9",
+                "DylansRandomFurniture02_32",
+                "DylansRandomFurniture02_33",
+            }
+            & meshes.keys()
             if owner == "UnofficialMappersCommunityTilePack"
             else set()
         )
-        if separate_details or separate_bins:
+        if separate_details or compact_details:
             items.sort(
                 key=lambda item: (
                     2
-                    if item[0] in separate_bins
+                    if item[0] in compact_details
                     else 1 if item[0] in separate_details else 0
                 )
             )
@@ -1589,7 +1597,7 @@ def build(owner, update=False, output=None):
         while start < len(items):
             count = min(96, len(items) - start)
             # Small measured groups avoid doubling a full shared page's allocation.
-            detail_end = len(items) - len(separate_bins)
+            detail_end = len(items) - len(compact_details)
             regular_end = detail_end - len(separate_details)
             if start < regular_end:
                 count = min(count, regular_end - start)
