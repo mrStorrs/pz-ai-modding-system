@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **32/50 families and 110/468 variants reviewed.**
+2026-11-19. **33/50 families and 114/468 variants reviewed.**
 
-18 families and 358 variants are not yet completed. In-game checks remain pending.
+17 families and 354 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 306,864 triangles, maximum 4,962, 8 atlas pages, 37,601,280 RGBA
+Current native budget: 307,712 triangles, maximum 4,962, 8 atlas pages, 37,601,280 RGBA
 bytes with four mip levels (35.86 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -868,3 +868,27 @@ Rollback `.runtime/model-quality/community-bollard-chains-before-20261119-075229
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved bollard-chains integration: `89005454734894b7364fcd343a5dfd125a861b0d`.
+
+
+### Photocopiers — shared upright and wide forms, real paper bays and visible controls
+
+Independently inspected the four original DylansRandomFurniture02_8..11 canvases, complete properties and frozen builder export. These are independent S/E upright and N/W wide copiers, without grid, wall or tabletop offsets. The original installed models were generic 36-triangle boxes. The frozen candidate fit outer bounds reasonably but its upright feeder was an open cup, controls sat about .09 units too low, several panels floated, and the wide LCD faced away from both source views. Parent personally rebuilt and finished these defects.
+
+The upright pair shares a conforming closed corner-output carcass, three supported cassette faces and pulls, two embedded side paper trays, shaped sloping ADF hood and supported top paper tray. Cyan strip and original yellow button are moved together onto their actual carrier. The wide pair shares a thin correctly oriented console, individually framed green LCD, original printed controls, narrow real output slot, service seam and maker plaque. Removed invented buttons and the unsupported broad white foot flange; the inset grounded plinth intersects the body. Console print skin is embedded in its frame and recessed behind its bezel, avoiding a coplanar screen surface. Shared landmarks across matching facings establish each pair's geometry and colored-feature placement; source Facing properties remain unchanged.
+
+Actual serialized closure, opposite directed edges, no duplicate/over-valent triangles, positive component volumes and all polygon-fan normals pass. Uprights have19 closed supported components each; wide forms11 each. Every part reaches its finite floor-contact root by actual bidirectional edge/surface intersections, containment or coplanar contact. First-hit rays independently prove the front/side paper recesses, wide slot floor versus surrounding top, cyan/yellow hardware on its carrier, visible green glass and maker-label plane. The source-view colored control centroid errors are .156/.373/.098/0 pixels; this gate detects the frozen draft's hidden-screen defect despite similar outer silhouette. Native PackLoads/Recipe/Cook proves Z=0 for all four, actual floor areas .2846443/.2846443/.5193222/.5193222 and heights1.09/1.09/1.036/1.036.
+
+Personally inspected exact exported original-scale source pairs, neutral geometry and actual packed front/rear/side views. Silhouette IoU is .928/.934/.914/.917, versus frozen .929/.922/.898/.907. Lit matched RGB error improves23.99/30.19/22.94/18.38 to6.31/9.50/2.34/1.88. Plain upward coatings use source-fitted uniform fields rather than toothy projected shadows; visible vertical body surfaces retain original wear, seams and print. All materials are opaque; apertures are geometry, with native lighting and real normals retained. Albedo clipping fractions are .36%/2.61%/0/0. Hidden internal mechanisms and the few-pixel original baked edge shadows remain inferred; no pixel-exact reconstruction claim. No source art, sprite IDs, gameplay properties, collision or per-frame code changes.
+
+Final332/332/164/164 triangles total992 is18.2% below the1,212-triangle frozen draft. Full pack retains8 allocated atlas pages and37,601,280 four-mip RGBA bytes. All2,976 target per-triangle RGBA samples and geometry match reviewed exports exactly, zero boundary exclusions; all464 outside meshes/normals and306,720 RGBA samples remain exact, zero exclusions. Original source keys, packing, hashes, properties and pixels, local UVs, opaque fields and cold/warm/reverse geometry/material/description bytes pass. Twelve altered-property/packing/pixel inputs are rejected. Production generator matches reviewed candidate bytes; unused aperture helpers removed after build do not alter geometry. Native full468 loading,316 regressions and Ruff pass. Generic model guidance now warns against deriving world assemblies from sheet coordinates alone, following independently bordered Estate rugs. The nine retained Luna/high lanes continue on unfrozen families; all final fixes remain parent-owned.
+
+Full native loading passes 468 bindings, zero unresolved, 307,712
+triangles, max 4,962, 8 pages and 35.86 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-photocopier-geometry-delta.json` verifies all 464 outside-target
+vertex/normal streams and source metadata against 89005454734894b7364fcd343a5dfd125a861b0d. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-photocopier-before-20261119-084649` contains 497 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved photocopier integration: `d4eddc3595aa45046c3b6b74f54034bf74ac0946`.

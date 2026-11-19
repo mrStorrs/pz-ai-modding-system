@@ -174,6 +174,8 @@ inspection rather than an assumed index-to-rotation rule.
   Triangulate concave outlines explicitly; the loader's polygon fan can reverse
   individual triangles inside an otherwise consistently wound face.
   Packed art can be uniformly translucent; alpha below 200 is not missing art.
+  Do not infer a world assembly from tileGeometry sheet coordinates alone;
+  complete per-sprite borders and absent world-grid metadata can establish independent rugs.
   Source `SpriteGridPos` values are world-oriented: undo `Facing` before choosing
   canonical end panels, arms or headboards. Preview whole assemblies as well as
   individual sections. Some depth files repeat the complete object per section;

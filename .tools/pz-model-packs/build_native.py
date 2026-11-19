@@ -425,6 +425,7 @@ from community_yellow_lawnmowers import make as community_yellow_lawnmowers_mode
 from community_flower_containers import make as community_flower_containers_model
 from community_flower_barrels import make as community_flower_barrels_model
 from community_bollard_chains import make as community_bollard_chains_model
+from community_photocopier import make as community_photocopier_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1253,6 +1254,7 @@ def build(owner, update=False, output=None):
             partial(community_flower_containers_model, source_art=art),
             partial(community_flower_barrels_model, source_art=art),
             partial(community_bollard_chains_model, source_art=art),
+            partial(community_photocopier_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
