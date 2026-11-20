@@ -243,6 +243,7 @@ def _body(mesh, spec, materials):
         _face(
             mesh,
             [toe[i], floor[i], floor[j], toe[j]],
+            materials["wood"],
             [
                 _uv(toe_pixels[0]),
                 _uv(floor_pixels[0]),
