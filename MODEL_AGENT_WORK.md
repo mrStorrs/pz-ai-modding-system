@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsCathayaValley3DModels` at reviewed asset commit `77d5214807b4075aa6402df481f4a0e4edd552e6`.
+**Current pack** `cjsCathayaValley3DModels` at reviewed asset commit `0fe1c7e58f453c95434100a1df6eebedb147cc79`.
 
-75/88 families reviewed and committed. Latest integration: fixtures-and-storage.
+88/88 families reviewed and committed. Latest integration: final-furniture.
 
-[Latest visual evidence](.runtime/model-quality/cathaya-fixtures-and-storage-pack-review-v1) · [Native verification](.runtime/model-quality/cathaya-final-parent/fixture-build.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/cathaya-final-furniture-pack-review-v1) · [Native verification](.runtime/model-quality/cathaya-final-parent/final-build.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

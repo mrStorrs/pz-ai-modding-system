@@ -467,6 +467,7 @@ from havenfall_final_placeables import make as havenfall_final_placeables_model
 from perts_party_models import make as perts_party_model
 from cathaya_steel_shelves import make as cathaya_steel_shelves_model
 from cathaya_fixtures import make as cathaya_fixtures_model
+from cathaya_final_furniture import make as cathaya_final_furniture_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1337,6 +1338,7 @@ def build(owner, update=False, output=None):
             partial(perts_party_model, source_art=art),
             partial(cathaya_steel_shelves_model, source_art=art),
             partial(cathaya_fixtures_model, source_art=art),
+            partial(cathaya_final_furniture_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),

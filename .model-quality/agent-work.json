@@ -25532,11 +25532,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "75/88 families reviewed and committed. Latest integration: fixtures-and-storage.",
-    "asset_commit": "77d5214807b4075aa6402df481f4a0e4edd552e6",
-    "last_approved_asset_commit": "77d5214807b4075aa6402df481f4a0e4edd552e6",
-    "visual_evidence": ".runtime/model-quality/cathaya-fixtures-and-storage-pack-review-v1",
-    "native_log": ".runtime/model-quality/cathaya-final-parent/fixture-build.log",
+    "status": "88/88 families reviewed and committed. Latest integration: final-furniture.",
+    "asset_commit": "0fe1c7e58f453c95434100a1df6eebedb147cc79",
+    "last_approved_asset_commit": "0fe1c7e58f453c95434100a1df6eebedb147cc79",
+    "visual_evidence": ".runtime/model-quality/cathaya-final-furniture-pack-review-v1",
+    "native_log": ".runtime/model-quality/cathaya-final-parent/final-build.log",
     "pack": "cjsCathayaValley3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",

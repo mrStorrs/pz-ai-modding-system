@@ -1,10 +1,10 @@
 # cjsCathayaValley3DModels source quality review
 
-2026-11-20. **75/88 families and 226/256 variants reviewed.**
+2026-11-20. **88/88 families and 256/256 variants reviewed.**
 
-13 families and 30 variants are not yet completed. In-game checks remain pending.
+0 families and 0 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 158,740 triangles, maximum 4,604, 6 atlas pages, 66,846,720 RGBA
+Current native budget: 213,622 triangles, maximum 4,764, 6 atlas pages, 66,846,720 RGBA
 bytes with four mip levels (63.75 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -224,3 +224,19 @@ Rollback `/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/catha
 before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
 
 Approved fixtures-and-storage integration: `77d5214807b4075aa6402df481f4a0e4edd552e6`.
+
+
+The final 30 Cathaya variants cover porcelain baths, toilets and urinals, tabletop displays, figures and wrapped floor props. The two-cell tub is continuous across the tile boundary and has a real rounded basin, mixing taps and a supported showerhead. Both toilet types have recessed bowls. The bare skulls, headphone display and plastic skeleton retain finite physical features and open gaps. The repaired mannequin boots, hoods and hoses, supported smaller details and joined posed-figure shells pass the geometry audit. The block and bundled figures keep their face artwork and exact property sets.
+
+All 26 final assembled or individual scenes pass closure and support checks across 911 components. The six porcelain facings average .843 fixed-camera silhouette overlap, with the two tubs at .885 and .902. The visibly thin skeleton reaches .513–.557 across its two facings, with differences in the smallest ribs and joint shapes. The two-cell bundles reach .941–.960. The 22 native ray probes verified recessed surfaces in both well facings and all six bathroom assemblies. All 180 tested source drifts were rejected and all 153 material fields reproduced in reverse build order. All 339,394 packed atlas samples matched the isolated or prior approved export, including 786 samples aligned at the same pixel boundary. Atlas memory stays at six pages and 63.75 MiB. The largest piece is a three-skull display at 4,764 triangles.
+
+Full native loading passes 256 bindings, zero unresolved, 213,622
+triangles, max 4,764, 6 pages and 63.75 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`cathaya-final-furniture-geometry-delta.json` verifies all 226 outside-target
+vertex/normal streams and source metadata against 77d5214807b4075aa6402df481f4a0e4edd552e6. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/cathaya-final-furniture-before-20261120-004204` contains 281 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
+
+Approved final-furniture integration: `0fe1c7e58f453c95434100a1df6eebedb147cc79`.
