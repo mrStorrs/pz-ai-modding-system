@@ -459,6 +459,7 @@ from havenfall_decorations import make as havenfall_decorations_model
 from havenfall_windows import make as havenfall_window_model
 from havenfall_paintings import make as havenfall_paintings_model
 from havenfall_shop_fixtures import make as havenfall_shop_fixtures_model
+from havenfall_awnings_and_door import make as havenfall_awnings_and_door_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1321,6 +1322,7 @@ def build(owner, update=False, output=None):
             partial(havenfall_window_model, source_art=art),
             partial(havenfall_paintings_model, source_art=art),
             partial(havenfall_shop_fixtures_model, source_art=art),
+            partial(havenfall_awnings_and_door_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),

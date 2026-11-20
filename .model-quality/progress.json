@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1",
+      "review_commit": "b48dc103f3c699688d809eeafc4d7773185462e7",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -6210,8 +6210,9 @@
             "HavenFall-canopy-01_8",
             "HavenFall-canopy-01_84"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-awnings-and-bookcase-door-pack-review-v1",
+          "review_commit": "b48dc103f3c699688d809eeafc4d7773185462e7"
         },
         "df65ace053e3": {
           "label": "HavenFall-canopy-01 / ESHF_dark blue02 / Canopy",
@@ -6227,8 +6228,9 @@
             "HavenFall-canopy-01_83",
             "HavenFall-canopy-01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-awnings-and-bookcase-door-pack-review-v1",
+          "review_commit": "b48dc103f3c699688d809eeafc4d7773185462e7"
         },
         "f64f8dc72f22": {
           "label": "HavenFall-canopy-01 / ESHF_dark blue03 / Canopy",
@@ -6244,8 +6246,9 @@
             "HavenFall-canopy-01_74",
             "HavenFall-canopy-01_82"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-awnings-and-bookcase-door-pack-review-v1",
+          "review_commit": "b48dc103f3c699688d809eeafc4d7773185462e7"
         },
         "5dcac36a1d4f": {
           "label": "HavenFall-canopy-01 / ESHF_dark blue04 / Canopy",
@@ -6261,8 +6264,9 @@
             "HavenFall-canopy-01_75",
             "HavenFall-canopy-01_81"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-awnings-and-bookcase-door-pack-review-v1",
+          "review_commit": "b48dc103f3c699688d809eeafc4d7773185462e7"
         },
         "87c4a7b4a78a": {
           "label": "HavenFall-canopy-01 / ESHF_dark blue05 / Canopy",
@@ -6278,8 +6282,9 @@
             "HavenFall-canopy-01_76",
             "HavenFall-canopy-01_80"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-awnings-and-bookcase-door-pack-review-v1",
+          "review_commit": "b48dc103f3c699688d809eeafc4d7773185462e7"
         },
         "60588ec470f8": {
           "label": "HavenFall-conuters-01 / ESHF_messy 01 / Counter",
@@ -7232,8 +7237,9 @@
             "HavenFall-doors-01_118",
             "HavenFall-doors-01_119"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-awnings-and-bookcase-door-pack-review-v1",
+          "review_commit": "b48dc103f3c699688d809eeafc4d7773185462e7"
         },
         "e94cfbb03d94": {
           "label": "HavenFall-f_wallvines-01 / ESHF_flower floor",

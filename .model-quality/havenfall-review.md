@@ -1,11 +1,11 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **195/252 families and 546/836 variants reviewed.**
+2026-11-19. **201/252 families and 600/836 variants reviewed.**
 
-57 families and 290 variants are not yet completed. In-game checks remain pending.
+51 families and 236 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 563,152 triangles, maximum 4,856, 14 atlas pages, 125,337,600 RGBA
-bytes with four mip levels (119.53 MiB).
+Current native budget: 587,920 triangles, maximum 4,856, 14 atlas pages, 139,264,000 RGBA
+bytes with four mip levels (132.81 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -406,3 +406,23 @@ Rollback `.runtime/model-quality/havenfall-seating-signs-and-freezer-before-2026
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved seating-signs-and-freezer integration: `52f3f7be9c025da369a65489231c85abcb18fcd1`.
+
+
+### HavenFall awnings and sliding bookcase door
+
+All 50 awnings use the measured sloped cloth, scalloped hem, and real metal brackets seated on the source wall plane. Original patches remain tied to their individual variants. The ten torn variants have physical holes. Packed-geometry probes found 30 clear aperture rays and 270 opaque fabric rays in intact or neighboring cloth. All 350 awning pieces are closed and supported. Source silhouette overlap averages .948 and RGB mean absolute error .54.
+
+The four bookshelf-door models have individual shelves, books, brass details, and a recessed sliding panel supported by its timber frame. The open states pass all 48 aperture probes, and all 72 solid probes intersect geometry in the closed states and remaining panel. All 604 pieces are closed and supported. The source camera check averages .934 silhouette overlap and RGB mean absolute error 2.38.
+
+The 54 standalone native exports use 27,008 triangles. The source guard rejected 324 drift cases and reproduced the same 69 material fields in reverse order. The atlas matched 80,987 target and 560,905 outside samples directly, plus 37 and seven at texel boundaries. Texture allocation grew by 13,926,400 four-mip RGBA bytes.
+
+Full native loading passes 836 bindings, zero unresolved, 587,920
+triangles, max 4,856, 14 pages and 132.81 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-awnings-and-bookcase-door-geometry-delta.json` verifies all 782 outside-target
+vertex/normal streams and source metadata against 52f3f7be9c025da369a65489231c85abcb18fcd1. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-awnings-and-bookcase-door-before-20261119-225653` contains 877 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved awnings-and-bookcase-door integration: `b48dc103f3c699688d809eeafc4d7773185462e7`.
