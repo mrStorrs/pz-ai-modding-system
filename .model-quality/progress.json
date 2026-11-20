@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "ce9ad99fc4e0d8d494d2b01fe64d460266bdf6b2",
+      "review_commit": "1298b69ba1ddc4c79ebab0801fad710278af02d8",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1251,8 +1251,9 @@
             "DylansJunkstacks01_8",
             "DylansJunkstacks01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-junkstacks1-pack-review-v1",
+          "review_commit": "1298b69ba1ddc4c79ebab0801fad710278af02d8"
         },
         "0b4797a1cb7d": {
           "label": "DylansJunkstacks02 / Junkpile",

@@ -10631,10 +10631,10 @@
         "DylansJunkstacks01_9"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_junkstacks1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "1298b69ba1ddc4c79ebab0801fad710278af02d8",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -19414,9 +19414,11 @@
         "HavenFall-decorate-03_9"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_8",
-      "parent_findings": [],
+      "parent_findings": [
+        "Whole E/S 0.865/0.861. Ten cord components in each facing remain disconnected. Recheck the exact rope contacts before integration."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -19476,9 +19478,11 @@
         "HavenFall-decorate-03_31"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_28",
-      "parent_findings": [],
+      "parent_findings": [
+        "Whole E/S silhouette overlap 0.252/0.208 and hide-shell seams remain open. Rebuild a single source-fitted global assembly and partition it after closure."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -19575,7 +19579,7 @@
         "HavenFall-f_wallvines-01_87"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines01_75",
       "parent_findings": [],
       "approved_commit": null,
@@ -19684,9 +19688,11 @@
         "HavenFall-f_wallvines-02_9"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines02_0",
-      "parent_findings": [],
+      "parent_findings": [
+        "Textured alpha high but opaque neutral mean 0.598. Inspect leaf profiles and source gap ownership before accepting the wall mounting and texture mask."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -19749,6 +19755,86 @@
       "agent": "/root/luna_resume_boiler_table",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines02_113",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_f_wallvines02_24",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-f_wallvines-02 / ESHF_flower bad01 / case",
+      "sprites": [
+        "HavenFall-f_wallvines-02_24",
+        "HavenFall-f_wallvines-02_25",
+        "HavenFall-f_wallvines-02_26",
+        "HavenFall-f_wallvines-02_27"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines02_24",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_f_wallvines02_28",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-f_wallvines-02 / ESHF_flower bad02 / case",
+      "sprites": [
+        "HavenFall-f_wallvines-02_28",
+        "HavenFall-f_wallvines-02_29",
+        "HavenFall-f_wallvines-02_30",
+        "HavenFall-f_wallvines-02_31"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines02_28",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_f_wallvines02_64",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-f_wallvines-02 / ESHF_flower bad03 / case",
+      "sprites": [
+        "HavenFall-f_wallvines-02_64",
+        "HavenFall-f_wallvines-02_65",
+        "HavenFall-f_wallvines-02_66",
+        "HavenFall-f_wallvines-02_67"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines02_64",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_f_wallvines02_104",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-f_wallvines-02 / ESHF_flower bad04 / case",
+      "sprites": [
+        "HavenFall-f_wallvines-02_104",
+        "HavenFall-f_wallvines-02_105",
+        "HavenFall-f_wallvines-02_106",
+        "HavenFall-f_wallvines-02_107"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines02_104",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -22167,8 +22253,9 @@
     },
     {
       "family": "community_junkstacks1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-junkstacks1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-junkstacks1-parent",
+      "approved_commit": "1298b69ba1ddc4c79ebab0801fad710278af02d8"
     },
     {
       "family": "constown_small_military_chest",
@@ -24272,14 +24359,34 @@
       "family": "havenfall_decorate03_24",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/havenfall-decorate03-24-parent"
+    },
+    {
+      "family": "havenfall_decorate03_28",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate03-28-parent"
+    },
+    {
+      "family": "havenfall_decorate03_8",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate03-8-parent"
+    },
+    {
+      "family": "havenfall_f_wallvines01_75",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-f-wallvines01-75-parent"
+    },
+    {
+      "family": "havenfall_f_wallvines02_0",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-f-wallvines02-0-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community tipped dumpsters with a raised ribbed lid and open cavity committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "ce9ad99fc4e0d8d494d2b01fe64d460266bdf6b2",
-    "last_approved_asset_commit": "ce9ad99fc4e0d8d494d2b01fe64d460266bdf6b2",
-    "visual_evidence": ".runtime/model-quality/community-tipped-dumpsters-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-tipped-brown-dumpsters-parent/build-v3.log",
+    "status": "Rebuild Community first junk stacks with supported furniture and opaque source finishes committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "1298b69ba1ddc4c79ebab0801fad710278af02d8",
+    "last_approved_asset_commit": "1298b69ba1ddc4c79ebab0801fad710278af02d8",
+    "visual_evidence": ".runtime/model-quality/community-junkstacks1-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-junkstacks1-parent/build-v10.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

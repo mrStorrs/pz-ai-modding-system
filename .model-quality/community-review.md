@@ -1,11 +1,11 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **46/50 families and 219/468 variants reviewed.**
+2026-11-19. **47/50 families and 283/468 variants reviewed.**
 
-4 families and 249 variants are not yet completed. In-game checks remain pending.
+3 families and 185 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 445,302 triangles, maximum 4,962, 9 atlas pages, 55,705,600 RGBA
-bytes with four mip levels (53.12 MiB).
+Current native budget: 420,240 triangles, maximum 4,962, 8 atlas pages, 64,061,440 RGBA
+bytes with four mip levels (61.09 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -1189,3 +1189,25 @@ Rollback `.runtime/model-quality/community-tipped-dumpsters-before-20261119-1853
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved tipped-dumpsters integration: `ce9ad99fc4e0d8d494d2b01fe64d460266bdf6b2`.
+
+
+### DylansJunkstacks01
+
+Independently reviewed the 64 original canvases and the serialized textures, opaque-neutral silhouettes, and front/rear/side views. Shared fixes seat drawer handles and appliance faces, join work-light housings, support rack decks and tray rims, attach bunting, and ground the coiled cable. Rebuilt the source-resolvable slatted timber chair, the molded chair with twin work lights, the steel filing cabinet and independent tripod, the braced rack with leaning door and open cone, the tall divider with gray counter, the CRT chair, and the nested chairs with a road cone. The CRT has a finite beveled housing and recessed screen. Source paint uses opaque extension only outside the original visible pixels, with hue-preserving highlight compensation. Identical underside colors share texture fields without changing sampled RGB.
+
+The frozen export had 101 unsupported components. The selected 27,668-triangle export has 1,261 positive-volume closed components, each tracing to a real floor contact. The native floor audit detected small below-floor tripod tips during refinement. The final endpoints preserve their contact pads and all 64 packed native floor probes pass. Reverse cooking reproduces the meshes, descriptions and all 332 opaque texture fields. The source guard rejected 384 changes to declared properties, packing, dimensions, mode, bytes, and missing art.
+
+Average actual fixed-source overlap improved from 0.734 to 0.832 and average opaque-neutral overlap from 0.680 to 0.832. The two rendered silhouettes now match for every sprite. Color error in the matched region rose from 7.87 to 8.11 while the clipped channel fraction fell from about 4.0% to 2.5%. The slatted chair remains the weakest contour at about 0.636. The work-light shades, CRT-chair upholstery, and unseen back surfaces remain approximations.
+
+The full pack drops from nine to eight atlas pages and grows from 55,705,600 to 64,061,440 bytes at four mip levels. The full triangle count decreases by 25,062. Geometry and normals match the family export. All 83,004 family RGBA samples and 392,569 outside-family samples matched. Three outside-family samples crossed an integer texel boundary at the stored OBJ UV precision.
+
+Full native loading passes 468 bindings, zero unresolved, 420,240
+triangles, max 4,962, 8 pages and 61.09 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-junkstacks1-geometry-delta.json` verifies all 404 outside-target
+vertex/normal streams and source metadata against ce9ad99fc4e0d8d494d2b01fe64d460266bdf6b2. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-junkstacks1-before-20261119-185936` contains 499 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved junkstacks1 integration: `1298b69ba1ddc4c79ebab0801fad710278af02d8`.
