@@ -1,10 +1,10 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **3/252 families and 6/836 variants reviewed.**
+2026-11-19. **4/252 families and 9/836 variants reviewed.**
 
-249 families and 830 variants are not yet completed. In-game checks remain pending.
+248 families and 827 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 63,668 triangles, maximum 748, 9 atlas pages, 61,276,160 RGBA
+Current native budget: 68,214 triangles, maximum 2,614, 9 atlas pages, 61,276,160 RGBA
 bytes with four mip levels (58.44 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -48,3 +48,23 @@ Rollback `.runtime/model-quality/havenfall-recessed-bookcase-pair-before-2026111
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved recessed-bookcase-pair integration: `d337661f0d1d38863ffabff4ec588c23872aec3a`.
+
+
+### HavenFall fireplace hutch and corner bookcase
+
+I compared both fireplace facings and the corner unit against all three original canvases. The original shelf rows, gilded arch and dark ash remain visible. A shallower grounded sill follows the source, with the corner unit kept open instead of filled volume. Both fireplace facings have an actual 0.077-unit recess behind the surround, and rays through both inside corner arms reach their backboards unobstructed. The ash geometry connects to the firebox bed. All three exports are outward closed grounded solids.
+
+After the corrected source projection, mean overlapping RGB error fell from 11.59 to 0.95 relative to the frozen exports, at 0.905–0.914 fixed-camera silhouette overlap. Neutral and painted silhouettes match. Lighting and the unseen grain on the back of each timber case remain inferred. Eighteen source drift cases were rejected, and all 25 opaque material fields and geometry rebuild identically in reverse order.
+
+Packed floor and recess checks pass. The final atlas matched 14,084 target RGBA samples and all 63,516 outside samples. Ten target samples fall on integer-texel boundaries after UV serialization. All 833 outside-family vertex and normal streams are unchanged.
+
+Full native loading passes 836 bindings, zero unresolved, 68,214
+triangles, max 2,614, 9 pages and 58.44 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-fireplace-corner-shelves-geometry-delta.json` verifies all 833 outside-target
+vertex/normal streams and source metadata against d337661f0d1d38863ffabff4ec588c23872aec3a. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-fireplace-corner-shelves-before-20261119-201012` contains 867 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved fireplace-corner-shelves integration: `d059673dec9f8ae9ddf58e2222d4e40f04a51c1e`.

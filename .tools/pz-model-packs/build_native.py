@@ -442,6 +442,7 @@ from community_overgrown_objects import make as community_overgrown_objects_mode
 from community_toppled_furniture import make as community_toppled_furniture_model
 from havenfall_storage02_crate_stacks import make as havenfall_storage02_crate_stacks_model
 from havenfall_storage02_recessed_bookcases import make as havenfall_storage02_recessed_bookcases_model
+from havenfall_storage02_fireplace import make as havenfall_storage02_fireplace_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1287,6 +1288,7 @@ def build(owner, update=False, output=None):
             partial(community_toppled_furniture_model, source_art=art),
             partial(havenfall_storage02_crate_stacks_model, source_art=art),
             partial(havenfall_storage02_recessed_bookcases_model, source_art=art),
+            partial(havenfall_storage02_fireplace_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),

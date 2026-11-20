@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "d337661f0d1d38863ffabff4ec588c23872aec3a",
+      "review_commit": "d059673dec9f8ae9ddf58e2222d4e40f04a51c1e",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -5948,8 +5948,9 @@
             "HavenFall-Storage-02_121",
             "HavenFall-Storage-02_124"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-fireplace-corner-shelves-pack-review-v1",
+          "review_commit": "d059673dec9f8ae9ddf58e2222d4e40f04a51c1e"
         },
         "1a890a76787a": {
           "label": "HavenFall-Storage-02 / ESHF_fish01 / box",
