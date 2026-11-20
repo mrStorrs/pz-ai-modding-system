@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **41/50 families and 179/468 variants reviewed.**
+2026-11-19. **42/50 families and 187/468 variants reviewed.**
 
-9 families and 289 variants are not yet completed. In-game checks remain pending.
+8 families and 281 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 438,202 triangles, maximum 4,962, 9 atlas pages, 54,312,960 RGBA
+Current native budget: 440,242 triangles, maximum 4,962, 9 atlas pages, 54,312,960 RGBA
 bytes with four mip levels (51.80 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -1105,3 +1105,23 @@ Rollback `.runtime/model-quality/community-plant-containers2-before-20261119-162
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved plant-containers2 integration: `bb1aa0de0b590ce87a21d7d79d76f8f81af18609`.
+
+
+### Closed green dumpsters
+
+Rebuilt the two-cell dumpsters with continuous tapered bodies, a ribbed closed lid, full-length skids, and galvanized hardware at both ends. The original side warnings and stencils stay on the same physical sides through rotation. The frozen generator mutated the source-art dictionary and produced missing materials in a fresh atlas. In the original assembled mesh, 13 coincident cap pairs per facing created 52 invalid edges. The refined sections meet at the grid plane without shared caps.
+
+Each of the four assembled facings contains 39 closed positive-volume components with consistent winding and a verified geometric support path to the floor. Each section has 60 open edges, all on its internal shared plane. Opaque neutral and textured silhouettes match for all sections and assembled facings. Actual packed whole-facing silhouette overlaps are 0.907 E, 0.910 S, 0.933 W and 0.929 N. The weakest individual section is 0.654. Mean whole-facing RGB error fell from 16.02 to 14.94. The original painted shadows and the shape of the lock covers remain approximate.
+
+Source checks rejected 48 intentional input changes. Reverse cooking reproduced the selected geometry, materials and descriptions. All eight bindings pass Viewpoint's native floor check. Packed geometry and normals match the selected 2,352-triangle export. All 7,056 family RGBA samples and 437,890 samples outside the family matched. The pack retains its previous nine-page texture allocation and byte budget.
+
+Full native loading passes 468 bindings, zero unresolved, 440,242
+triangles, max 4,962, 9 pages and 51.80 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-closed-green-dumpsters-geometry-delta.json` verifies all 460 outside-target
+vertex/normal streams and source metadata against bb1aa0de0b590ce87a21d7d79d76f8f81af18609. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-closed-green-dumpsters-before-20261119-182148` contains 499 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved closed-green-dumpsters integration: `6e16f569e320a75ea2ba3dd830380dec15f8c1d1`.

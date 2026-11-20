@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "bb1aa0de0b590ce87a21d7d79d76f8f81af18609",
+      "review_commit": "6e16f569e320a75ea2ba3dd830380dec15f8c1d1",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1748,8 +1748,9 @@
             "trash_containers_tk_01_38",
             "trash_containers_tk_01_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-closed-green-dumpsters-pack-review-v1",
+          "review_commit": "6e16f569e320a75ea2ba3dd830380dec15f8c1d1"
         },
         "666ca2d9b5c9": {
           "label": "trash_containers_tk_01 / Open / Green Dumpster",

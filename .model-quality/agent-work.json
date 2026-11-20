@@ -11224,12 +11224,12 @@
         "trash_containers_tk_01_39"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_closed_green_dumpsters",
       "parent_findings": [
         "Independent freeze audit confirmed dictionary description, mutable source-art verification/palette and seven missing materials on warm-art/fresh-atlas reuse. Each assembled facing has 13 coincident faces and 52 over-valent edges. Parent owns the API, cache and seam fixes."
       ],
-      "approved_commit": null,
+      "approved_commit": "6e16f569e320a75ea2ba3dd830380dec15f8c1d1",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -19354,7 +19354,7 @@
         "HavenFall-decorate-03_52"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_41",
       "parent_findings": [],
       "approved_commit": null,
@@ -19392,7 +19392,7 @@
         "HavenFall-decorate-03_21"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_20",
       "parent_findings": [],
       "approved_commit": null,
@@ -19492,7 +19492,7 @@
         "HavenFall-decorate-03_35"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_32",
       "parent_findings": [],
       "approved_commit": null,
@@ -19512,6 +19512,67 @@
       "agent": "/root/luna_resume_sundries1",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_46",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate03_48",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-03 / ESHF_sculpture02 / case",
+      "sprites": [
+        "HavenFall-decorate-03_48",
+        "HavenFall-decorate-03_49"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_48",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_doors01_116",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-doors-01 / ESHF_Door",
+      "sprites": [
+        "HavenFall-doors-01_116",
+        "HavenFall-doors-01_117",
+        "HavenFall-doors-01_118",
+        "HavenFall-doors-01_119"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_doors01_116",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_f_wallvines01_75",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-f_wallvines-01 / ESHF_flower floor",
+      "sprites": [
+        "HavenFall-f_wallvines-01_75",
+        "HavenFall-f_wallvines-01_76",
+        "HavenFall-f_wallvines-01_77",
+        "HavenFall-f_wallvines-01_78",
+        "HavenFall-f_wallvines-01_79",
+        "HavenFall-f_wallvines-01_86",
+        "HavenFall-f_wallvines-01_87"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines01_75",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -21819,8 +21880,9 @@
     },
     {
       "family": "community_closed_green_dumpsters",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-closed-green-dumpsters-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-closed-green-dumpsters-parent",
+      "approved_commit": "6e16f569e320a75ea2ba3dd830380dec15f8c1d1"
     },
     {
       "family": "community_open_green_dumpsters",
@@ -23985,14 +24047,29 @@
       "family": "havenfall_decorate02_98",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/havenfall-decorate02-98-parent"
+    },
+    {
+      "family": "havenfall_decorate03_41",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate03-41-parent"
+    },
+    {
+      "family": "havenfall_decorate03_32",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate03-32-parent"
+    },
+    {
+      "family": "havenfall_decorate03_20",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate03-20-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine Community garden containers, flowers and growing racks committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "bb1aa0de0b590ce87a21d7d79d76f8f81af18609",
-    "last_approved_asset_commit": "bb1aa0de0b590ce87a21d7d79d76f8f81af18609",
-    "visual_evidence": ".runtime/model-quality/community-plant-containers2-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-plant-containers2-parent/build-v27-final.log",
+    "status": "Refine Community closed green dumpsters and join both tile sections committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "6e16f569e320a75ea2ba3dd830380dec15f8c1d1",
+    "last_approved_asset_commit": "6e16f569e320a75ea2ba3dd830380dec15f8c1d1",
+    "visual_evidence": ".runtime/model-quality/community-closed-green-dumpsters-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-closed-green-dumpsters-parent/build-v7.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
