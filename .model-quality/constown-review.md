@@ -1,10 +1,10 @@
 # cjsConstown3DModels source quality review
 
-2026-11-20. **37/91 families and 120/231 variants reviewed.**
+2026-11-20. **45/91 families and 137/231 variants reviewed.**
 
-54 families and 111 variants are not yet completed. In-game checks remain pending.
+46 families and 94 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 78,968 triangles, maximum 1,488, 4 atlas pages, 38,993,920 RGBA
+Current native budget: 81,928 triangles, maximum 1,488, 4 atlas pages, 38,993,920 RGBA
 bytes with four mip levels (37.19 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -139,3 +139,32 @@ Rollback `.runtime/model-quality/constown-store-baskets-and-fixtures-before-2026
 and 7 verified configurations.
 
 Approved store-baskets-and-fixtures integration: `58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4`.
+
+
+## Exterior fixtures, canopies and directional signs
+
+The 17 variants include the folded black and grey canopies, the three striped
+awning colors, a grounded roof antenna, and the joined Summer Tree and Constown
+signs. The canopies have genuine panel thickness, hems, and wall supports.
+The grey cloth finish excludes the bracket colors from the fabric samples.
+The directional signs preserve the original printed panels over their joined
+cell boundaries and use physically supported posts.
+
+All 13 scenes passed support and closure across 125 components. The canopies
+reach .817–.918 fixed-camera overlap, and the signs reach .946 and .968.
+The antenna's thin spokes and source shadows yield .361 mask overlap. Its
+views show a finite mast, support feet, crossed booms and individual directors.
+
+The exact source check rejected 126 mutations and reproduced 57 material fields
+in reverse build order. The packed atlas matched 11,386 target and 78,130
+outside-target samples, with four exact results after boundary normalization.
+
+The native pack passed all 231 bindings at 81,928
+triangles, with a 1,488 triangle maximum and 4
+shared atlas pages. The four-mip unpadded budget is 37.19 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `constown-exterior-and-canopies-geometry-delta.json`.
+Rollback `.runtime/model-quality/constown-exterior-and-canopies-before-20261120-022618` holds 252 verified mod files
+and 7 verified configurations.
+
+Approved exterior-and-canopies integration: `4aa164cfc9210b05c1d628a82e22338e94c42e23`.

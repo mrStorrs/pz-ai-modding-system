@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsConstown3DModels` at reviewed asset commit `58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4`.
+**Current pack** `cjsConstown3DModels` at reviewed asset commit `4aa164cfc9210b05c1d628a82e22338e94c42e23`.
 
-37/91 families reviewed and committed. Latest integration: store-baskets-and-fixtures.
+45/91 families reviewed and committed. Latest integration: exterior-and-canopies.
 
-[Latest visual evidence](.runtime/model-quality/constown-reference/fixtures-approved/comparisons) · [Native verification](.runtime/model-quality/constown-reference/fixtures-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/constown-reference/exterior-approved/comparisons) · [Native verification](.runtime/model-quality/constown-reference/exterior-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

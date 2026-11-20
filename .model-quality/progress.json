@@ -1862,7 +1862,7 @@
     },
     "cjsConstown3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsConstown3DModels",
-      "review_commit": "58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4",
+      "review_commit": "4aa164cfc9210b05c1d628a82e22338e94c42e23",
       "installed_commit": "a05c303b81ff7c7b9f597d558273bab4ceb43476",
       "runtime": "pending",
       "families": {
@@ -2067,8 +2067,9 @@
           "sprites": [
             "pineville_roofs_02_6"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/exterior-approved/comparisons",
+          "review_commit": "4aa164cfc9210b05c1d628a82e22338e94c42e23"
         },
         "0e9ab26ab67a": {
           "label": "pineville_signs_01 / Carhartt / Sign",
@@ -2255,8 +2256,9 @@
             "pineville_signs_03_22",
             "pineville_signs_03_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/exterior-approved/comparisons",
+          "review_commit": "4aa164cfc9210b05c1d628a82e22338e94c42e23"
         },
         "edd16e816e3c": {
           "label": "pineville_signs_03 / T / Sign",
@@ -2282,8 +2284,9 @@
             "pineville_signs_04_24",
             "pineville_signs_04_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/exterior-approved/comparisons",
+          "review_commit": "4aa164cfc9210b05c1d628a82e22338e94c42e23"
         },
         "d3dd3c79e729": {
           "label": "pineville_table_tiles_01 / Microscope C13",
@@ -2321,8 +2324,9 @@
             "pineville_tiles_01_8",
             "pineville_tiles_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/exterior-approved/comparisons",
+          "review_commit": "4aa164cfc9210b05c1d628a82e22338e94c42e23"
         },
         "8e20b0c0aaf8": {
           "label": "pineville_tiles_01 / Colt Python / moulage",
@@ -2348,8 +2352,9 @@
             "pineville_tiles_01_10",
             "pineville_tiles_01_11"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/exterior-approved/comparisons",
+          "review_commit": "4aa164cfc9210b05c1d628a82e22338e94c42e23"
         },
         "f35403e317de": {
           "label": "pineville_tiles_01 / Low / Toilet",
@@ -2680,8 +2685,9 @@
             "pineville_tiles_03_11",
             "pineville_tiles_03_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/exterior-approved/comparisons",
+          "review_commit": "4aa164cfc9210b05c1d628a82e22338e94c42e23"
         },
         "522dcf2def33": {
           "label": "pineville_tiles_03 / Grey / floor lamp",
@@ -2723,8 +2729,9 @@
             "pineville_tiles_03_10",
             "pineville_tiles_03_22"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/exterior-approved/comparisons",
+          "review_commit": "4aa164cfc9210b05c1d628a82e22338e94c42e23"
         },
         "96af0d7b5d28": {
           "label": "pineville_tiles_03 / Red / floor lamp",
@@ -2768,8 +2775,9 @@
             "pineville_tiles_03_13",
             "pineville_tiles_03_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/exterior-approved/comparisons",
+          "review_commit": "4aa164cfc9210b05c1d628a82e22338e94c42e23"
         }
       }
     },
