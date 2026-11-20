@@ -1,10 +1,10 @@
 # cjsCathayaValley3DModels source quality review
 
-2026-11-20. **61/88 families and 193/256 variants reviewed.**
+2026-11-20. **75/88 families and 226/256 variants reviewed.**
 
-27 families and 63 variants are not yet completed. In-game checks remain pending.
+13 families and 30 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 143,492 triangles, maximum 4,604, 6 atlas pages, 66,846,720 RGBA
+Current native budget: 158,740 triangles, maximum 4,604, 6 atlas pages, 66,846,720 RGBA
 bytes with four mip levels (63.75 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -208,3 +208,19 @@ Rollback `/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/catha
 before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
 
 Approved steel-shelves integration: `2d5375900b7300b64d41b8114a6b7ffaf7b22136`.
+
+
+The 33 variants include continuous wood locker cabinets, an inset shelf display fridge, raised open crates, loaded pallets, a fitted timber shipping chest, a hollow stone well, a tabletop helicopter, and supported floor and wall fixtures. The locker windows, fridge graphics, advertising and warning prints use the originals. The crate blue floor and the timber walls use separate bounded paint regions. The helicopter replaces the generic skids with source-derived wheels and independently grounded gear, a recessed cabin profile and connected thin rotor blades. The well has a real basin, rim, connected crank and rope. Road fixtures use complete wire loops supported by a continuous floor frame. All 27 assembled or single facing comparisons pass native closure and support checks across 629 components.
+
+Fixed-source silhouette overlap is .966–.979 for the locker, .960–.971 for the fridge, .955–.964 for the shipping crate, and .737–.745 for the open crate. The well reaches .766–.816, the tabletop model .678 and paired road fixtures .677–.706. Thin detail and anti-aliasing around rails and rotors account for the largest shape differences. Matte white and saturated printed colors remain darker under the preview lighting on the wall placards. All 198 tested source changes were rejected, and all 93 material fields reproduce with reverse build order. All 198,108 atlas samples matched the approved export or prior texture, including two samples aligned at a shared OBJ UV rounding boundary.
+
+Full native loading passes 256 bindings, zero unresolved, 158,740
+triangles, max 4,604, 6 pages and 63.75 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`cathaya-fixtures-and-storage-geometry-delta.json` verifies all 223 outside-target
+vertex/normal streams and source metadata against 2d5375900b7300b64d41b8114a6b7ffaf7b22136. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/cathaya-fixtures-and-storage-before-20261120-002818` contains 281 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
+
+Approved fixtures-and-storage integration: `77d5214807b4075aa6402df481f4a0e4edd552e6`.
