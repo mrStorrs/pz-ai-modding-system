@@ -4804,7 +4804,7 @@
     },
     "cjsGrapeseed3DModels": {
       "source": "cjsGrapeseed3DModels",
-      "review_commit": "c40ded383db7d2de9719eecaefb0d23e5d4c1e28",
+      "review_commit": "7ec7eff529f2b33c25c6f580aa83e339b4b21948",
       "installed_commit": "c40ded383db7d2de9719eecaefb0d23e5d4c1e28",
       "runtime": "pending",
       "families": {
@@ -5353,8 +5353,9 @@
             "location_gas_paperco_01_6",
             "location_gas_paperco_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/floor-props-approved/comparisons",
+          "review_commit": "7ec7eff529f2b33c25c6f580aa83e339b4b21948"
         },
         "f7ba4aac9b02": {
           "label": "location_gas_paperco_01 / Toppled Furniture",
@@ -5371,8 +5372,9 @@
             "location_gas_paperco_01_11",
             "location_gas_paperco_01_12"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/floor-props-approved/comparisons",
+          "review_commit": "7ec7eff529f2b33c25c6f580aa83e339b4b21948"
         },
         "121156f636ab": {
           "label": "location_gas_paperco_01 / B.Myers / Road Sign",
@@ -5411,8 +5413,9 @@
             "location_gas_paperco_01_36",
             "location_gas_paperco_01_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/floor-props-approved/comparisons",
+          "review_commit": "7ec7eff529f2b33c25c6f580aa83e339b4b21948"
         },
         "69c00a7c4ce0": {
           "label": "location_gas_paperco_01 / Tristan's Secure / Safe",
@@ -5420,8 +5423,9 @@
             "location_gas_paperco_01_42",
             "location_gas_paperco_01_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/floor-pack-equivalence.json",
+          "review_commit": "7ec7eff529f2b33c25c6f580aa83e339b4b21948"
         },
         "0bd62329c2dc": {
           "label": "location_gas_paperco_01 / Tristan's Tool / Box",
@@ -5431,8 +5435,9 @@
             "location_gas_paperco_01_26",
             "location_gas_paperco_01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/floor-pack-equivalence.json",
+          "review_commit": "7ec7eff529f2b33c25c6f580aa83e339b4b21948"
         },
         "f2a3c891f4b0": {
           "label": "location_gas_paperco_01 / Tristan's Tools / Metal Cabinet",
@@ -5442,8 +5447,9 @@
             "location_gas_paperco_01_30",
             "location_gas_paperco_01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/floor-pack-equivalence.json",
+          "review_commit": "7ec7eff529f2b33c25c6f580aa83e339b4b21948"
         },
         "da03d5736876": {
           "label": "location_restaurant_cheese_01 / Burger Restaurant Carpet Piece",

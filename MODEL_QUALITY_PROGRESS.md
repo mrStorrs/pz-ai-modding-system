@@ -17,7 +17,7 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsConstown3DModels | 0/91 | 0/231 | Not reviewed | Baseline installed | pending |
 | cjsErikasTiles3DModels | 6/6 | 76/76 | Model-complete | Yes | pending |
 | cjsEstate393DModels | 0/188 | 0/610 | Not reviewed | Baseline installed | pending |
-| cjsGrapeseed3DModels | 0/82 | 0/267 | Not reviewed | Baseline installed | pending |
+| cjsGrapeseed3DModels | 6/82 | 24/267 | In progress | Pending update | pending |
 | cjsHavenFall3DModels | 252/252 | 836/836 | Model-complete | Yes | 836 bindings registered, 7 inventory probes passed |
 | cjsLiuDingTiles3DModels | 50/50 | 232/232 | Model-complete | Yes | pending |
 | cjsMelosTilesForMiles3DModels | 0/50 | 0/479 | Not reviewed | Baseline installed | pending |
@@ -48,6 +48,7 @@ only task files locally, and do not push.
 - [Raccoon review](.model-quality/raccoon-review.md): approved checkpoints and remaining work.
 - [Community review](.model-quality/community-review.md): approved checkpoints and remaining work.
 - [Cathaya review](.model-quality/cathaya-review.md): approved checkpoints and remaining work.
+- [Grapeseed review](.model-quality/grapeseed-review.md): original storage verification and remaining work.
 - [Erika review](.model-quality/erikas-review.md): completed model review and installation evidence.
 - [Raven Creek review](.model-quality/raven-creek-review.md): completed model review and installation evidence.
 - [Begonia first pass](BEGONIA_MODEL_QUALITY.md): original 160-variant review and install history.

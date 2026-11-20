@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Write authored Grapeseed revisions into its existing legacy Viewpoint package."""
+
+import argparse
+import json
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import grapeseed_floor_placeables
+from match_semantics import load_art
+from model_geometry import Atlas
+from review_family import validate_local_uv
+
+
+ROOT = Path(__file__).resolve().parents[2]
+AUDIT_PATH = ROOT / ".runtime/model-map-audit/audit.json"
+OWNER = "42Grapeseed"
+PACK_ID = "cjsGrapeseed3DModels"
+LIVE = (
+    Path("/home/cjstorrs/games/Project Zomboid Linux 42.20.0")
+    / "user-data/Zomboid/mods"
+    / PACK_ID
+)
+STAGES = (("floor-placeables", grapeseed_floor_placeables),)
+
+
+def legacy_catalog(report, output):
+    descriptor = (output / "42.22/mod.info").read_text().splitlines()
+    if f"id={PACK_ID}" not in descriptor:
+        raise ValueError(f"Incorrect Grapeseed output project: {output}")
+    coverage = json.loads((output / "coverage.json").read_text())
+    sprites = coverage["sprites"]
+    audited = {
+        name: row["properties"]
+        for name, row in report["custom_moveables"].items()
+        if row["owner"] == OWNER
+    }
+    if {name: row["properties"] for name, row in sprites.items()} != audited:
+        raise ValueError("Grapeseed moveable catalogue or source properties changed")
+    roots = [Path(root) / "media" for root in report["active_mods"][OWNER]["roots"]]
+    for rel, digest in (
+        ("grapeseedtiles.tiles", coverage["tiledef_sha256"]),
+        ("texturepacks/grapeseed.pack", coverage["texturepack_sha256"]),
+    ):
+        files = sorted(
+            {(root / rel).resolve() for root in roots if (root / rel).is_file()}
+        )
+        if len(files) != 1 or sha256(files[0].read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Grapeseed source asset changed: {rel}")
+    return coverage
+
+
+def build(output):
+    output = output.resolve(strict=True)
+    if output in (LIVE.resolve(), (ROOT / PACK_ID).resolve()):
+        raise ValueError("Update Grapeseed in an unlinked Git worktree")
+    report = json.loads(AUDIT_PATH.read_text())
+    coverage = legacy_catalog(report, output)
+    selected = {name for _, module in STAGES for name in module.NAMES}
+    source_art = load_art(report, OWNER, selected)
+    assets = output / "42.22/media/grapeseed-viewpoint"
+    manifest = set((assets / "package.properties").read_text().splitlines())
+    for name in selected:
+        if (
+            coverage["sprites"][name]["kind"] == "confirmed-storage"
+            or f"model.{name}={name}.obj" not in manifest
+            or f"bind.{name}={name},0,0,0,0,1" not in manifest
+        ):
+            raise ValueError(
+                f"Authoring would change an existing Grapeseed binding: {name}"
+            )
+
+    with TemporaryDirectory(prefix="grapeseed-reference-", dir=output) as temp:
+        staged = Path(temp)
+        for tag, module in STAGES:
+            textures, meshes = {}, {}
+            for name in sorted(module.NAMES):
+                entry = coverage["sprites"][name]
+                values, image = source_art[name]
+                mesh, description = module.make(
+                    OWNER,
+                    name,
+                    entry["properties"],
+                    values,
+                    image,
+                    textures,
+                    source_art,
+                )
+                validate_local_uv(mesh, name)
+                if mesh.triangles() > 1500:
+                    raise ValueError(
+                        f"Grapeseed per-object triangle budget exceeded: {name}"
+                    )
+                meshes[name] = mesh
+                entry.update(triangles=mesh.triangles(), authored_shape=description)
+            atlas = Atlas(textures)
+            stem = f"reference-{tag}"
+            atlas.image.save(staged / f"{stem}.png")
+            (staged / f"{stem}.mtl").write_text(
+                f"newmtl atlas\nKd 1 1 1\nd 1\nmap_Kd {stem}.png\n"
+            )
+            for name, mesh in meshes.items():
+                asset = staged / f"{name}.obj"
+                mesh.write(asset, atlas)
+                asset.write_text(
+                    asset.read_text().replace(
+                        "mtllib placeables.mtl", f"mtllib {stem}.mtl"
+                    )
+                )
+        for asset in sorted(staged.iterdir()):
+            asset.replace(assets / asset.name)
+        (output / "coverage.json").write_text(json.dumps(coverage, indent=2) + "\n")
+    print(f"Rebuilt {len(selected)} authored models in the original Grapeseed package")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output", required=True, type=Path, help="Unlinked Grapeseed worktree"
+    )
+    build(parser.parse_args().output)

@@ -135,6 +135,7 @@ def render():
         "- [Raccoon review](.model-quality/raccoon-review.md): approved checkpoints and remaining work.",
         "- [Community review](.model-quality/community-review.md): approved checkpoints and remaining work.",
         "- [Cathaya review](.model-quality/cathaya-review.md): approved checkpoints and remaining work.",
+        "- [Grapeseed review](.model-quality/grapeseed-review.md): original storage verification and remaining work.",
         "- [Erika review](.model-quality/erikas-review.md): completed model review and installation evidence.",
         "- [Raven Creek review](.model-quality/raven-creek-review.md): completed model review and installation evidence.",
         "- [Begonia first pass](BEGONIA_MODEL_QUALITY.md): original 160-variant review and install history.",

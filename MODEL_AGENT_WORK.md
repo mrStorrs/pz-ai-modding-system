@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsCathayaValley3DModels` at reviewed asset commit `0fe1c7e58f453c95434100a1df6eebedb147cc79`.
+**Current pack** `cjsGrapeseed3DModels` at reviewed asset commit `7ec7eff529f2b33c25c6f580aa83e339b4b21948`.
 
-88/88 families reviewed and committed. Latest integration: final-furniture.
+6/82 families reviewed and committed. Original three models retained.
 
-[Latest visual evidence](.runtime/model-quality/cathaya-final-furniture-pack-review-v1) · [Native verification](.runtime/model-quality/cathaya-final-parent/final-build.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/grapeseed-reference-parent/floor-props-approved/comparisons) · [Native verification](.runtime/model-quality/grapeseed-reference-parent/floor-props-approved.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
@@ -14,7 +14,7 @@ Read this checkpoint and query the current pack from the workspace root.
 Add `--family` with the ledger ID or exact sprite ID to show one family's evidence.
 
 ```sh
-python3 .tools/pz-model-packs/quality_tracker.py --pack cjsCathayaValley3DModels --limit 12
+python3 .tools/pz-model-packs/quality_tracker.py --pack cjsGrapeseed3DModels --limit 12
 ```
 
 - Compare every variant to its source and inspect the actual exported front, rear, side and assembled views. Run native loading and relevant geometry checks per family.
