@@ -18,7 +18,7 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsErikasTiles3DModels | 6/6 | 76/76 | Model-complete | Yes | pending |
 | cjsEstate393DModels | 0/188 | 0/610 | Not reviewed | Baseline installed | pending |
 | cjsGrapeseed3DModels | 0/82 | 0/267 | Not reviewed | Baseline installed | pending |
-| cjsHavenFall3DModels | 123/252 | 349/836 | In progress | Pending update | pending |
+| cjsHavenFall3DModels | 134/252 | 415/836 | In progress | Pending update | pending |
 | cjsLiuDingTiles3DModels | 50/50 | 232/232 | Model-complete | Yes | pending |
 | cjsMelosTilesForMiles3DModels | 0/50 | 0/479 | Not reviewed | Baseline installed | pending |
 | cjsPertsPartyTiles3DModels | 0/8 | 0/22 | Not reviewed | Baseline installed | pending |

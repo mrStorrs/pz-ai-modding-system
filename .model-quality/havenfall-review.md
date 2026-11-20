@@ -1,11 +1,11 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **123/252 families and 349/836 variants reviewed.**
+2026-11-19. **134/252 families and 415/836 variants reviewed.**
 
-129 families and 487 variants are not yet completed. In-game checks remain pending.
+118 families and 421 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 390,392 triangles, maximum 4,856, 14 atlas pages, 111,411,200 RGBA
-bytes with four mip levels (106.25 MiB).
+Current native budget: 483,332 triangles, maximum 4,856, 14 atlas pages, 119,767,040 RGBA
+bytes with four mip levels (114.22 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -348,3 +348,21 @@ Rollback `.runtime/model-quality/havenfall-decoration-sheet-one-before-20261119-
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved decoration-sheet-one integration: `0a5235f34a55625fb668935107201e773fb835e4`.
+
+
+### HavenFall window frames, glazing, and open states
+
+All 66 variants retain their source placement, trim, mullions, and the specific glazing and breakage state. Open and broken sections have physical gaps. Four lower tilted panes follow the source inclination. The assembly checks found 199 closed pieces supported at the source wall plane. Packed-mesh ray probes found no intersections across 995 empty aperture samples and physical glazing at 904 of 914 translucent source samples. The three source comparison groups average .973, .980 and .988 opaque-frame overlap.
+
+The 66 standalone exports use 93,600 triangles. The source guard rejected 396 altered cases and reproduced the same geometry and RGBA materials in reverse order. The repacked atlas preserved 280,512 target samples and 389,731 outside samples directly, with another 288 and one respectively verified at texel boundaries. Texture allocation grew by 8,355,840 four-mip RGBA bytes.
+
+Full native loading passes 836 bindings, zero unresolved, 483,332
+triangles, max 4,856, 14 pages and 114.22 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-window-states-geometry-delta.json` verifies all 770 outside-target
+vertex/normal streams and source metadata against 0a5235f34a55625fb668935107201e773fb835e4. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-window-states-before-20261119-222656` contains 877 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved window-states integration: `2bc0d75b8b06a601f653c43931ed8c8206216cd0`.

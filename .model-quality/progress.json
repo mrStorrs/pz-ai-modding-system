@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "0a5235f34a55625fb668935107201e773fb835e4",
+      "review_commit": "2bc0d75b8b06a601f653c43931ed8c8206216cd0",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -8252,8 +8252,9 @@
             "HavenFall-windows-01_95",
             "HavenFall-windows-01_99"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-window-states-pack-review-v1",
+          "review_commit": "2bc0d75b8b06a601f653c43931ed8c8206216cd0"
         },
         "6fa25d82c544": {
           "label": "HavenFall-windows-01 / ESHF_01 / Window",
@@ -8261,8 +8262,9 @@
             "HavenFall-windows-01_8",
             "HavenFall-windows-01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-window-states-pack-review-v1",
+          "review_commit": "2bc0d75b8b06a601f653c43931ed8c8206216cd0"
         },
         "230aa86f88ba": {
           "label": "HavenFall-windows-01 / ESHF_02 / Window",
@@ -8270,8 +8272,9 @@
             "HavenFall-windows-01_24",
             "HavenFall-windows-01_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-window-states-pack-review-v1",
+          "review_commit": "2bc0d75b8b06a601f653c43931ed8c8206216cd0"
         },
         "e583ab89a8e8": {
           "label": "HavenFall-windows-01 / ESHF_03 / Window",
@@ -8279,8 +8282,9 @@
             "HavenFall-windows-01_26",
             "HavenFall-windows-01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-window-states-pack-review-v1",
+          "review_commit": "2bc0d75b8b06a601f653c43931ed8c8206216cd0"
         },
         "0949087473f3": {
           "label": "HavenFall-windows-01 / ESHF_04 / Window",
@@ -8288,8 +8292,9 @@
             "HavenFall-windows-01_40",
             "HavenFall-windows-01_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-window-states-pack-review-v1",
+          "review_commit": "2bc0d75b8b06a601f653c43931ed8c8206216cd0"
         },
         "b4f61897979d": {
           "label": "HavenFall-windows-01 / ESHF_05 / Window",
@@ -8297,8 +8302,9 @@
             "HavenFall-windows-01_48",
             "HavenFall-windows-01_49"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-window-states-pack-review-v1",
+          "review_commit": "2bc0d75b8b06a601f653c43931ed8c8206216cd0"
         },
         "8a8a24c3cd5d": {
           "label": "HavenFall-windows-01 / ESHF_06 / Window",
@@ -8306,24 +8312,27 @@
             "HavenFall-windows-01_64",
             "HavenFall-windows-01_65"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-window-states-pack-review-v1",
+          "review_commit": "2bc0d75b8b06a601f653c43931ed8c8206216cd0"
         },
         "1bf356cd9948": {
           "label": "HavenFall-windows-01 / ESHF_07 / Window",
           "sprites": [
             "HavenFall-windows-01_81"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-window-states-pack-review-v1",
+          "review_commit": "2bc0d75b8b06a601f653c43931ed8c8206216cd0"
         },
         "45d468dd8987": {
           "label": "HavenFall-windows-01 / ESHF_08 / Window",
           "sprites": [
             "HavenFall-windows-01_89"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-window-states-pack-review-v1",
+          "review_commit": "2bc0d75b8b06a601f653c43931ed8c8206216cd0"
         },
         "225d288d45df": {
           "label": "HavenFall-windows-01 / ESHF_09 / Window",
@@ -8331,16 +8340,18 @@
             "HavenFall-windows-01_105",
             "HavenFall-windows-01_97"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-window-states-pack-review-v1",
+          "review_commit": "2bc0d75b8b06a601f653c43931ed8c8206216cd0"
         },
         "748617a76460": {
           "label": "HavenFall-windows-01 / ESHF_10 / Window",
           "sprites": [
             "HavenFall-windows-01_113"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-window-states-pack-review-v1",
+          "review_commit": "2bc0d75b8b06a601f653c43931ed8c8206216cd0"
         }
       }
     },
