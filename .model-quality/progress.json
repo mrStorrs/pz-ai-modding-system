@@ -9564,7 +9564,7 @@
     },
     "cjsMelosTilesForMiles3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsMelosTilesForMiles3DModels",
-      "review_commit": "126055b6e8d024e1dfd395dfffc718a4ac4f02dd",
+      "review_commit": "b05cad753117e84104880982766df7b676d389a6",
       "installed_commit": "502be9728cf74ea01e215eb9ab7ae3bd4bb283a0",
       "runtime": "pending",
       "families": {
@@ -9669,8 +9669,9 @@
             "melos_tiles_curtains_04_98",
             "melos_tiles_curtains_04_99"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/hung_curtains-approved/comparisons",
+          "review_commit": "b05cad753117e84104880982766df7b676d389a6"
         },
         "e77d69d0ac29": {
           "label": "melos_tiles_curtains_04 / Melos Grey / Curtain",
@@ -9680,8 +9681,9 @@
             "melos_tiles_curtains_04_46",
             "melos_tiles_curtains_04_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/hung_curtains-approved/comparisons",
+          "review_commit": "b05cad753117e84104880982766df7b676d389a6"
         },
         "5633785c1a15": {
           "label": "melos_tiles_curtains_04 / Melos Grey Long / Curtain",
@@ -9691,8 +9693,9 @@
             "melos_tiles_curtains_04_38",
             "melos_tiles_curtains_04_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/hung_curtains-approved/comparisons",
+          "review_commit": "b05cad753117e84104880982766df7b676d389a6"
         },
         "c69f3ec2ae02": {
           "label": "melos_tiles_curtains_04 / Melos White / Curtain",
@@ -9702,8 +9705,9 @@
             "melos_tiles_curtains_04_14",
             "melos_tiles_curtains_04_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/hung_curtains-approved/comparisons",
+          "review_commit": "b05cad753117e84104880982766df7b676d389a6"
         },
         "6cfbd1a29659": {
           "label": "melos_tiles_furniture_counters_01 / Olive Military / Counter",
