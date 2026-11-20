@@ -1,10 +1,10 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **45/252 families and 75/836 variants reviewed.**
+2026-11-19. **51/252 families and 81/836 variants reviewed.**
 
-207 families and 761 variants are not yet completed. In-game checks remain pending.
+201 families and 755 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 108,086 triangles, maximum 3,308, 9 atlas pages, 66,846,720 RGBA
+Current native budget: 124,034 triangles, maximum 3,824, 9 atlas pages, 66,846,720 RGBA
 bytes with four mip levels (63.75 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -188,3 +188,23 @@ Rollback `.runtime/model-quality/havenfall-fanzong-wall-art-final-before-2026111
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved fanzong-wall-art-final integration: `f30b1477b54a07e4b92a8b647a9be8bcf8346c43`.
+
+
+### HavenFall six green produce basket arrangements
+
+I compared all six original views and their neutral, front, rear and side renders. The original crates are empty. I rebuilt the two arrangements that had shallow trays and invented produce as actual tapered empty crates. The six source arrangements are represented as two, three or four separate baskets, with the visibly tipped crates turned and seated against the supporting rims. Each basket has real intersecting lattice, a thick upper rim and an open floor grating. The side and rear finish follows the green colors sampled from the source.
+
+The six exact exports use 17,208 triangles and 1,386 outward closed supported parts. All twelve base-basket rays reach their actual floor gratings through open mouths. The same support and cavity checks pass after packing. Thirty-six source drift cases were rejected, and the 54 opaque local material fields and all models rebuild identically in reverse order. Fixed-source overlap ranges from 0.745 to 0.804, averaging 0.779 with matched RGB error 3.48. The original dark painted interiors and fine lattice shadows read denser than the physically open side lattice.
+
+The packed atlas matched all 51,624 family RGBA samples and 106,785 outside-family samples. Forty-one outside samples are within integer-texel boundary tolerance after serialization. All 830 other geometry and normal streams remain unchanged.
+
+Full native loading passes 836 bindings, zero unresolved, 124,034
+triangles, max 3,824, 9 pages and 63.75 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-green-produce-baskets-geometry-delta.json` verifies all 830 outside-target
+vertex/normal streams and source metadata against f30b1477b54a07e4b92a8b647a9be8bcf8346c43. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-green-produce-baskets-before-20261119-205339` contains 867 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved green-produce-baskets integration: `acd0557e4f6553f0d7a26cabe2346523e33e8cd2`.

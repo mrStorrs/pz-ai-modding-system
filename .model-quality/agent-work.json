@@ -16845,10 +16845,10 @@
         "HavenFall-Storage-01_34"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage01_34",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16862,10 +16862,10 @@
         "HavenFall-Storage-01_35"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage01_35",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16879,10 +16879,10 @@
         "HavenFall-Storage-01_36"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage01_36",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16896,10 +16896,10 @@
         "HavenFall-Storage-01_37"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage01_37",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16913,10 +16913,10 @@
         "HavenFall-Storage-01_38"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage01_38",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16930,10 +16930,10 @@
         "HavenFall-Storage-01_39"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage01_39",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -24376,8 +24376,9 @@
     },
     {
       "family": "havenfall_storage01_34",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-storage01-34-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-storage01-34-parent",
+      "approved_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2"
     },
     {
       "family": "havenfall_storage01_80",
@@ -24391,8 +24392,9 @@
     },
     {
       "family": "havenfall_storage01_37",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-storage01-37-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-storage01-37-parent",
+      "approved_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2"
     },
     {
       "family": "estate_robin_stair01_16",
@@ -24411,13 +24413,15 @@
     },
     {
       "family": "havenfall_storage01_35",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-storage01-35-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-storage01-35-parent",
+      "approved_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2"
     },
     {
       "family": "havenfall_storage01_39",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-storage01-39-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-storage01-39-parent",
+      "approved_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2"
     },
     {
       "family": "havenfall_storage01_96",
@@ -24431,8 +24435,9 @@
     },
     {
       "family": "havenfall_storage01_36",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-storage01-36-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-storage01-36-parent",
+      "approved_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2"
     },
     {
       "family": "havenfall_storage01_108",
@@ -24446,8 +24451,9 @@
     },
     {
       "family": "havenfall_storage01_38",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-storage01-38-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-storage01-38-parent",
+      "approved_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2"
     },
     {
       "family": "havenfall_storage01_12",
@@ -25387,11 +25393,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Complete HavenFall Fanzong mural wall print catalogue committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "f30b1477b54a07e4b92a8b647a9be8bcf8346c43",
-    "last_approved_asset_commit": "f30b1477b54a07e4b92a8b647a9be8bcf8346c43",
-    "visual_evidence": ".runtime/model-quality/havenfall-fanzong-wall-art-final-pack-review-v1",
-    "native_log": ".runtime/model-quality/havenfall-fanzong-parent/full-build-v8.log",
+    "status": "Rebuild six HavenFall green basket families as supported empty lattice crates committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2",
+    "last_approved_asset_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2",
+    "visual_evidence": ".runtime/model-quality/havenfall-green-produce-baskets-pack-review-v1",
+    "native_log": ".runtime/model-quality/havenfall-green-baskets-parent/full-build-v3.log",
     "pack": "cjsHavenFall3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

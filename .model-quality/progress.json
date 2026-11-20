@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "f30b1477b54a07e4b92a8b647a9be8bcf8346c43",
+      "review_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -5682,48 +5682,54 @@
           "sprites": [
             "HavenFall-Storage-01_34"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-green-produce-baskets-pack-review-v1",
+          "review_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2"
         },
         "c8ceeab76690": {
           "label": "HavenFall-Storage-01 / ESHF_Vegetable basket / GB02",
           "sprites": [
             "HavenFall-Storage-01_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-green-produce-baskets-pack-review-v1",
+          "review_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2"
         },
         "eed316419b91": {
           "label": "HavenFall-Storage-01 / ESHF_Vegetable basket / GB03",
           "sprites": [
             "HavenFall-Storage-01_36"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-green-produce-baskets-pack-review-v1",
+          "review_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2"
         },
         "b57072c20cd6": {
           "label": "HavenFall-Storage-01 / ESHF_Vegetable basket / GB04",
           "sprites": [
             "HavenFall-Storage-01_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-green-produce-baskets-pack-review-v1",
+          "review_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2"
         },
         "daeb0f785b7d": {
           "label": "HavenFall-Storage-01 / ESHF_Vegetable basket / GB05",
           "sprites": [
             "HavenFall-Storage-01_38"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-green-produce-baskets-pack-review-v1",
+          "review_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2"
         },
         "781239ab5029": {
           "label": "HavenFall-Storage-01 / ESHF_Vegetable basket / GB06",
           "sprites": [
             "HavenFall-Storage-01_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-green-produce-baskets-pack-review-v1",
+          "review_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2"
         },
         "863f691ac8cb": {
           "label": "HavenFall-Storage-01 / ESHF_bookcase01 / Shelves",
