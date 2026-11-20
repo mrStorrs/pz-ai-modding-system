@@ -5616,8 +5616,8 @@
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
       "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537",
-      "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
-      "runtime": "pending",
+      "installed_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537",
+      "runtime": "836 bindings registered, 7 inventory probes passed",
       "families": {
         "13f62436ef55": {
           "label": "HavenFall-Storage-01 / ESHF_Vegetable fall 01",

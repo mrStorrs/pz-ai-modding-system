@@ -4,7 +4,7 @@ Codex handles the catalogue solo.
 
 **Current pack** `cjsHavenFall3DModels` at reviewed asset commit `b7345a0748cdd156bb89c91bb8a2b531f4cf6537`.
 
-252/252 families reviewed and committed. Latest integration: finish-catalogue.
+HavenFall installed. All 252 families and 836 variants reviewed. In-game registration and seven inventory probes passed.
 
 [Latest visual evidence](.runtime/model-quality/havenfall-finish-catalogue-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-trash-parent/complete-pack.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 

@@ -2,7 +2,7 @@
 
 2026-11-20. **252/252 families and 836/836 variants reviewed.**
 
-0 families and 0 variants are not yet completed. In-game checks remain pending.
+All families and variants passed source and native checks. Fresh-world registration and seven inventory probes passed.
 
 Current native budget: 896,042 triangles, maximum 4,964, 13 atlas pages, 128,122,880 RGBA
 bytes with four mip levels (122.19 MiB).
@@ -484,3 +484,9 @@ Rollback `.runtime/model-quality/havenfall-garden-and-florals-before-20261119-23
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved finish-catalogue integration: `b7345a0748cdd156bb89c91bb8a2b531f4cf6537`.
+
+## Live installation and fresh-world smoke test
+
+Installed commit `b7345a0748cdd156bb89c91bb8a2b531f4cf6537` by fast-forwarding the live-linked project with Project Zomboid closed. The loader registered all 836 models and 836 sprites in the isolated Build 42.22.2 HavenFall world. The first inventory probe attempted to construct a script item by tile name. The corrected probe constructed a Moveable and read the matching world sprite. All seven inventory checks passed with the installed commit. The offscreen graphics driver reported unreliable video-memory values, so placement, camera appearance and measured frame times remain pending. Test log `.runtime/model-quality/havenfall-offscreen-test/installed-smoke.log`.
+
+Live rollback `/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/havenfall-live-before-20261120-000208` contains 866 checked mod files and 7 checked configs. The configuration hashes match before and after installation. The isolated test used only its own cachedir and save.
