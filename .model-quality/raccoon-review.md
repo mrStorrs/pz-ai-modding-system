@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-20. **449/567 families and 1,286/1,617 variants reviewed.**
+2026-11-20. **464/567 families and 1,341/1,617 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-118 families and 331 variants remain. In-game checks remain pending.
+103 families and 276 variants remain. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,882,664 triangles, maximum 4,992, 30 atlas pages, 300,810,240 RGBA
-bytes with four mip levels (286.88 MiB).
+budget: 1,944,262 triangles, maximum 4,992, 30 atlas pages, 309,166,080 RGBA
+bytes with four mip levels (294.84 MiB).
 These are static counts, not measured frame times. All 316 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -4142,3 +4142,38 @@ Rollback `.runtime/model-quality/raccoon-seating-storage-and-fixtures-before-202
 and 7 verified configurations.
 
 Approved seating-storage-and-fixtures integration: `ac382eabd1e6af69c61fadda2c715d948773ee58`.
+
+
+## Conference worktops, office fixtures and site props
+
+Reviewed 14 families and 55 source variants. The five conference assemblies
+now carry the original papers, cabinet hardware and notices across continuous
+table frames. The scenes include a lined open case, pinned display board,
+archival binders, a floor fan, beverage cups, files and a desk phone. Thin
+items are seated on supporting surfaces. The archival carton and briefcase
+retain their physical openings.
+
+Reviewed the copper and frosted-glass wall sconces, Stars office award
+displays, guitar with its floor stand, carved library table with lamp, and
+West District executive desk. The garage tank has closed ends and two fitted
+saddles. The globe stand, timber barricade and cast-iron bench retain the
+source's visible shape and material groups. Several thin attachments, back
+faces and temporary fixture supports are inferred from the visible fronts.
+
+All 32 exported scenes passed outward-winding and physical-support checks.
+Verified 534 source mutation cases and identical output in reverse source order.
+Exact package checks matched 200,954 target samples and 1,874,388 samples across
+the other 1,562 bindings. A further 8,560 samples at atlas rounding boundaries
+matched after normalization. Installed model bindings and source properties
+were verified against the isolated export before commit. In-game placement,
+pickup and measured frame times remain pending.
+
+The native pack passed all 1,617 bindings at 1,944,262
+triangles, with a 4,992 triangle maximum and 30
+shared atlas pages. The four-mip unpadded budget is 294.84 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `raccoon-offices-and-site-props-geometry-delta.json`.
+Rollback `.runtime/model-quality/raccoon-offices-and-site-props-before-20261120-061048` holds 1,692 verified mod files
+and 7 verified configurations.
+
+Approved offices-and-site-props integration: `1b36301a4f1e4f689ad3a473c13745eb3b1a0b66`.
