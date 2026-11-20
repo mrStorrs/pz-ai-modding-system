@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989",
+      "review_commit": "79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -7945,8 +7945,9 @@
             "HavenFall-tables-01_12",
             "HavenFall-tables-01_8"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-tables-and-chairs-pack-review-v1",
+          "review_commit": "79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8"
         },
         "6b8a3996b874": {
           "label": "HavenFall-tables-01 / ESHF_furnitureDEC",
@@ -8001,8 +8002,9 @@
             "HavenFall-tables-01_36",
             "HavenFall-tables-01_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-tables-and-chairs-pack-review-v1",
+          "review_commit": "79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8"
         },
         "ba90c665fa30": {
           "label": "HavenFall-tables-01 / ESHF_green Plastic / Chair",
@@ -8012,8 +8014,9 @@
             "HavenFall-tables-01_42",
             "HavenFall-tables-01_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-tables-and-chairs-pack-review-v1",
+          "review_commit": "79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8"
         },
         "ec135c1c729a": {
           "label": "HavenFall-tables-01 / ESHF_hanging / singleBed",
@@ -8023,8 +8026,9 @@
             "HavenFall-tables-01_82",
             "HavenFall-tables-01_83"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-tables-and-chairs-pack-review-v1",
+          "review_commit": "79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8"
         },
         "fd47ae4271d0": {
           "label": "HavenFall-tables-01 / ESHF_n_blue Plastic / Chair",
@@ -8032,8 +8036,9 @@
             "HavenFall-tables-01_38",
             "HavenFall-tables-01_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-tables-and-chairs-pack-review-v1",
+          "review_commit": "79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8"
         },
         "6360a4118e7f": {
           "label": "HavenFall-tables-01 / ESHF_o_red Plastic / Chair",
@@ -8041,8 +8046,9 @@
             "HavenFall-tables-01_28",
             "HavenFall-tables-01_29"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-tables-and-chairs-pack-review-v1",
+          "review_commit": "79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8"
         },
         "59f3f4c3c5c3": {
           "label": "HavenFall-tables-01 / ESHF_p_yellow Plastic / Chair",
@@ -8050,8 +8056,9 @@
             "HavenFall-tables-01_30",
             "HavenFall-tables-01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-tables-and-chairs-pack-review-v1",
+          "review_commit": "79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8"
         },
         "b62345d9259f": {
           "label": "HavenFall-tables-01 / ESHF_purple Plastic / Chair",
@@ -8061,8 +8068,9 @@
             "HavenFall-tables-01_50",
             "HavenFall-tables-01_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-tables-and-chairs-pack-review-v1",
+          "review_commit": "79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8"
         },
         "72fa6b39a29d": {
           "label": "HavenFall-tables-01 / ESHF_red Plastic / Chair",
@@ -8072,8 +8080,9 @@
             "HavenFall-tables-01_26",
             "HavenFall-tables-01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-tables-and-chairs-pack-review-v1",
+          "review_commit": "79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8"
         },
         "6c3d34d5f6ef": {
           "label": "HavenFall-tables-01 / ESHF_restaurant wine / Shelves",
@@ -8081,8 +8090,9 @@
             "HavenFall-tables-01_68",
             "HavenFall-tables-01_69"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-tables-and-chairs-pack-review-v1",
+          "review_commit": "79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8"
         },
         "ff1d8cfa4bf8": {
           "label": "HavenFall-tables-01 / ESHF_yellow Plastic / Chair",
@@ -8092,8 +8102,9 @@
             "HavenFall-tables-01_34",
             "HavenFall-tables-01_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-tables-and-chairs-pack-review-v1",
+          "review_commit": "79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8"
         },
         "b3c391d60924": {
           "label": "HavenFall-trash-01 / ESHF_b_trash stones01",

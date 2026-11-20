@@ -1,11 +1,11 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **85/252 families and 192/836 variants reviewed.**
+2026-11-19. **96/252 families and 226/836 variants reviewed.**
 
-167 families and 644 variants are not yet completed. In-game checks remain pending.
+156 families and 610 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 168,904 triangles, maximum 3,980, 11 atlas pages, 75,202,560 RGBA
-bytes with four mip levels (71.72 MiB).
+Current native budget: 195,524 triangles, maximum 3,980, 11 atlas pages, 77,987,840 RGBA
+bytes with four mip levels (74.38 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -268,3 +268,23 @@ Rollback `.runtime/model-quality/havenfall-counters-before-20261119-213636` cont
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved counters integration: `a53a36e2216122da335d9aa1dfe64b5897ee9989`.
+
+
+### HavenFall molded chairs, pedestal tables, wine cart and hammock
+
+I built and compared all 34 exact placeable variants. The 24 molded chairs share a fitted low seat, four bent legs and a real opening in the molded back. Their red, green, blue, purple and yellow finishes and four original lettered designs stay distinct. The final fixed-camera overlap averages .782, with matched RGB error 2.15. Baked chair shadows are retained in the source data and excluded from the physical model. The four round pedestal tables have three grounded feet and source-specific physical edge breaks, including the loose plank supported at the pedestal on the most heavily damaged table. Their overlap averages .850 and matched RGB error .43.
+
+The two wine cart views have three open shelves, angled bottle supports, grouped dinner plates, framed stemware and the upper bottle display. I reduced the initial export to 3,800 triangles per facing and refitted the frame and anchor. Overlap improved from .592 to .669. Its finest printed labels and thin tableware remain approximate. The hammock uses a continuous finite cloth shell, bent timber beam and 20 suspension cords. The real per-cell cuts join without duplicate surfaces. Both assembled facings have 32 positive closed parts, two finite grounded braces and no unsupported parts. Whole-source overlap is .653, including the original thin rope and painted floor shadow. Hidden finishes remain inferred.
+
+All 30 independent models close and reach support through 389 finite parts. All 34 exact native exports use 30,340 triangles, reject 204 source disturbances and rebuild all 76 material fields identically in reverse order. The packed atlas matches 91,018 target and 165,182 outside samples directly. Two samples in each group also match after resolving their texel-boundary rounding.
+
+Full native loading passes 836 bindings, zero unresolved, 195,524
+triangles, max 3,980, 11 pages and 74.38 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-tables-and-chairs-geometry-delta.json` verifies all 802 outside-target
+vertex/normal streams and source metadata against a53a36e2216122da335d9aa1dfe64b5897ee9989. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-tables-and-chairs-before-20261119-215226` contains 871 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved tables-and-chairs integration: `79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8`.
