@@ -1,11 +1,11 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **48/50 families and 347/468 variants reviewed.**
+2026-11-19. **49/50 families and 411/468 variants reviewed.**
 
-2 families and 121 variants are not yet completed. In-game checks remain pending.
+1 families and 57 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 405,114 triangles, maximum 4,962, 9 atlas pages, 69,632,000 RGBA
-bytes with four mip levels (66.41 MiB).
+Current native budget: 492,322 triangles, maximum 4,962, 9 atlas pages, 75,202,560 RGBA
+bytes with four mip levels (71.72 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -1233,3 +1233,25 @@ Rollback `.runtime/model-quality/community-junkstacks2-before-20261119-192228` c
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved junkstacks2 integration: `48834d2598de32b3d7f696f4b3b8582819876f2b`.
+
+
+### DylansOvergrown01
+
+I independently compared all 64 original canvases, opaque-neutral silhouettes and textured views. Real connected branches, recessed stems and closed tapered leaves replace dozens of floating foliage clusters. Rebuilt barrier profiles preserve all four Hoppable facings. Cabinet doors, grilles, handles, shelves and fasteners now have contact with their host furniture. Two cage variants show the stone fill visible through their wire. Six matching junk-pile bases reuse the reviewed geometry at their own transforms and finishes. Solid surfaces and foreground ivy take their color from the audited original sprite, with opaque colors and local UVs.
+
+The final geometry has 138,268 triangles and 12,108 outward closed supported components. The frozen draft had 159,804 triangles and at least 5,659 unsupported components. All 64 native floor probes pass, as do 384 source drift cases and reverse-order determinism checks across 868 opaque material fields.
+
+Average fixed-source overlap improved from 0.617 to 0.854, with identical masks in the painted and opaque-neutral views. Mean matched-pixel RGB error fell from 45.51 to 14.30. The weakest overlap is 0.637 on a partly occluded wooden enclosure. Its complete modeled rear and the individual leaf shapes remain approximations, as do some small items in the piles.
+
+Packed positions and normals match the selected export. The nine-page atlas uses 75,202,560 RGBA bytes over four mip levels. The atlas check matched 414,803 family samples and all 354,054 outside samples. One family sample landed within the integer-texel boundary tolerance after UV serialization.
+
+Full native loading passes 468 bindings, zero unresolved, 492,322
+triangles, max 4,962, 9 pages and 71.72 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-overgrown-objects-geometry-delta.json` verifies all 404 outside-target
+vertex/normal streams and source metadata against 48834d2598de32b3d7f696f4b3b8582819876f2b. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-overgrown-objects-before-20261119-193705` contains 499 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved overgrown-objects integration: `0072c1b93637ea6d07971c58de1f6d35a17e7405`.
