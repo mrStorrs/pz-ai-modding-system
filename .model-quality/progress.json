@@ -2961,7 +2961,7 @@
     },
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
-      "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a",
+      "review_commit": "f1fea1d53fa7746438002acfb84da126b92f90e7",
       "installed_commit": "bd3a15cb8568f10ecdf146ab2e10e59afb80c7eb",
       "runtime": "pending",
       "families": {
@@ -3515,8 +3515,9 @@
             "robin_decoration01_14",
             "robin_decoration01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/showcase_casework-approved/comparisons",
+          "review_commit": "f1fea1d53fa7746438002acfb84da126b92f90e7"
         },
         "50f4207cc28c": {
           "label": "robin_decoration01 / Sakura Curtain / Door Curtain",
@@ -3538,8 +3539,9 @@
             "robin_furniture01_28",
             "robin_furniture01_30"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/showcase_casework-approved/comparisons",
+          "review_commit": "f1fea1d53fa7746438002acfb84da126b92f90e7"
         },
         "d2a44ca65d54": {
           "label": "robin_furniture01 / Ro-Miku MEC / Wardrobe",
@@ -3657,8 +3659,9 @@
             "robin_furniture01_16",
             "robin_furniture01_18"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/showcase_casework-approved/comparisons",
+          "review_commit": "f1fea1d53fa7746438002acfb84da126b92f90e7"
         },
         "816e02790ba3": {
           "label": "robin_furniture01 / Ro-PZ RF-BE01 / Shelves",
@@ -3683,8 +3686,9 @@
           "sprites": [
             "robin_furniture01_52"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/showcase_casework-approved/comparisons",
+          "review_commit": "f1fea1d53fa7746438002acfb84da126b92f90e7"
         },
         "0d55ea236743": {
           "label": "robin_furniture01 / Ro-PZ RF-BS02 / Shelves",
@@ -3731,8 +3735,9 @@
             "robin_furniture02_54",
             "robin_furniture02_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/showcase_casework-approved/comparisons",
+          "review_commit": "f1fea1d53fa7746438002acfb84da126b92f90e7"
         },
         "1fc376a8fe33": {
           "label": "robin_furniture02 / Ro-Miku CP-W / Shelves",
@@ -3821,8 +3826,9 @@
             "robin_furniture02_14",
             "robin_furniture02_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/showcase_casework-approved/comparisons",
+          "review_commit": "f1fea1d53fa7746438002acfb84da126b92f90e7"
         },
         "3598cd173cb7": {
           "label": "robin_furniture02 / Ro-Miku MD-BWP / Dec",
@@ -3864,8 +3870,9 @@
             "robin_furniture03_34",
             "robin_furniture03_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/showcase_casework-approved/comparisons",
+          "review_commit": "f1fea1d53fa7746438002acfb84da126b92f90e7"
         },
         "f44ba8ed7384": {
           "label": "robin_furniture03 / Ro-Miku FS-BL / Shelves",
@@ -3899,8 +3906,9 @@
             "robin_furniture03_36",
             "robin_furniture03_38"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/showcase_casework-approved/comparisons",
+          "review_commit": "f1fea1d53fa7746438002acfb84da126b92f90e7"
         },
         "0dd758133c4f": {
           "label": "robin_furniture03 / Ro-Miku RR-RacerCM / Locker",
@@ -3908,8 +3916,9 @@
             "robin_furniture03_60",
             "robin_furniture03_62"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/showcase_casework-approved/comparisons",
+          "review_commit": "f1fea1d53fa7746438002acfb84da126b92f90e7"
         },
         "9d5f7b1518ed": {
           "label": "robin_furniture03 / Ro-Miku RR-SingerCM / Locker",
@@ -3917,8 +3926,9 @@
             "robin_furniture03_56",
             "robin_furniture03_58"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/showcase_casework-approved/comparisons",
+          "review_commit": "f1fea1d53fa7746438002acfb84da126b92f90e7"
         },
         "49f0f9510218": {
           "label": "robin_furniture03 / Ro-Miku SGT-BCM / Counter",
@@ -3970,8 +3980,9 @@
             "robin_furniture03_10",
             "robin_furniture03_8"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/showcase_casework-approved/comparisons",
+          "review_commit": "f1fea1d53fa7746438002acfb84da126b92f90e7"
         },
         "9240f7f88339": {
           "label": "robin_furniture03 / Ro-Miku SGT-TR / Counter",
@@ -3981,8 +3992,9 @@
             "robin_furniture03_28",
             "robin_furniture03_30"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/showcase_casework-approved/comparisons",
+          "review_commit": "f1fea1d53fa7746438002acfb84da126b92f90e7"
         },
         "0c2e7b713818": {
           "label": "robin_furniture03 / Ro-Miku SGT-WR / Shelves",

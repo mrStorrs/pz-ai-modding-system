@@ -1,11 +1,11 @@
 # cjsEstate393DModels source quality review
 
-2026-11-20. **156/188 families and 519/610 variants reviewed.**
+2026-11-20. **168/188 families and 550/610 variants reviewed.**
 
-32 families and 91 variants remain. In-game checks remain pending.
+20 families and 60 variants remain. In-game checks remain pending.
 
-Current native budget: 310,402 triangles, maximum 1,500, 16 atlas pages, 172,687,360 RGBA
-bytes with four mip levels (164.69 MiB).
+Current native budget: 331,254 triangles, maximum 1,500, 16 atlas pages, 178,257,920 RGBA
+bytes with four mip levels (170.00 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -368,3 +368,29 @@ Rollback `.runtime/model-quality/estate-tabletop-ornaments-before-20261120-04114
 and 7 verified configurations.
 
 Approved tabletop-ornaments integration: `9e0efe5c4c17a22c71de29400c41dddf608ddb2a`.
+
+
+## Showcases, lockers and drafting desks
+
+Reviewed 12 families and 31 variants. The drafting desk has a blue
+print sampled from both source orientations, crossed legs and attached
+tools. Wall shelves carry towels and toiletries. The lockers have
+open or closed compartments as shown in the artwork, with rail-mounted
+doors and raised pulls. The two-cell counter preserves its drawers
+and pegboard holes across the seam. The shallow floral artwork uses
+a fitted frame and an opaque rear.
+
+All three native scopes passed, with 21,572 triangles and 1,264
+supported components across 27 scenes. Source guards rejected 272
+changes. Packed geometry and 64,714 sampled texels match the reviewed
+variants. All 579 other variants match the preceding package.
+
+The native pack passed all 610 bindings at 331,254
+triangles, with a 1,500 triangle maximum and 16
+shared atlas pages. The four-mip unpadded budget is 170.00 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `estate-showcase-casework-geometry-delta.json`.
+Rollback `.runtime/model-quality/estate-showcase-casework-before-20261120-042340` holds 655 verified mod files
+and 7 verified configurations.
+
+Approved showcase-casework integration: `f1fea1d53fa7746438002acfb84da126b92f90e7`.
