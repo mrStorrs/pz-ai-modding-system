@@ -82,5 +82,7 @@ across all eight variants on the floor and on the table from 11747, 7771, 0.
 Every other packaged asset retained its exact bytes. All 1,007 bindings and
 317 offline tests passed. See [placement audit](/home/cjstorrs/projects/game-mods/zomboid/.runtime/begonia-tv-diagnosis/placement-after.log).
 
-The live install is pending while the game runs. The verified rollback is
+The pre-change rollback is
 [rocco-tv-placement-before-20261120-123620](/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/rocco-tv-placement-before-20261120-123620).
+
+The placement correction was installed while Project Zomboid was running at the user's request. All updated files match the reviewed commit. In-game visibility still requires confirmation because Viewpoint may retain cached meshes. The [verified live rollback](/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/rocco-live-before-20261120-151237) contains 1,042 mod files and 7 configuration snapshots.

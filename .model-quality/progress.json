@@ -18586,7 +18586,7 @@
     "cjsRoccosTiles3DModels": {
       "source": "cjsRoccosTiles3DModels",
       "review_commit": "dc209a4d512187da79a09988e593d3126d5cb6dd",
-      "installed_commit": "6c1386a2422d88f3705455e06ccd6f426c6e700b",
+      "installed_commit": "dc209a4d512187da79a09988e593d3126d5cb6dd",
       "runtime": "pending",
       "families": {
         "874c66a2533e": {
@@ -22080,12 +22080,13 @@
           "evidence": ".runtime/begonia-tv-diagnosis/placement-after.log",
           "review_commit": "dc209a4d512187da79a09988e593d3126d5cb6dd"
         }
-      }
+      },
+      "live_link": "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods/cjsRoccosTiles3DModels"
     },
     "cjsWillowbrookBastion3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsWillowbrookBastion3DModels",
       "review_commit": "21e4eda28f6dff43a17b59cf2cf8d825d809e9f7",
-      "installed_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de",
+      "installed_commit": "21e4eda28f6dff43a17b59cf2cf8d825d809e9f7",
       "runtime": "pending",
       "families": {
         "8d4c70ac15bf": {

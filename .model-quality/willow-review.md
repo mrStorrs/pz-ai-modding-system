@@ -159,5 +159,7 @@ and one striped table lamp entirely below their supports. The export now
 compensates for the offsets recorded by the native tile loader. All ten
 floor and tabletop cases passed through stock Zomboid stacking and Viewpoint
 mesh placement. All 986 bindings and 317 offline tests passed. Asset commit
-21e4eda28f6dff43a17b59cf2cf8d825d809e9f7 is staged for installation after the game closes. See the
+21e4eda28f6dff43a17b59cf2cf8d825d809e9f7 was verified in the isolated worktree. See the
 [native placement audit](/home/cjstorrs/projects/game-mods/zomboid/.runtime/begonia-tv-diagnosis/willow-placement-after.log).
+
+The placement correction was installed while Project Zomboid was running at the user's request. All updated files match the reviewed commit. In-game visibility still requires confirmation because Viewpoint may retain cached meshes. The [verified live rollback](/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/willow-live-before-20261120-151237) contains 1,035 mod files and 7 configuration snapshots.
