@@ -1277,3 +1277,16 @@ Rollback `.runtime/model-quality/community-toppled-furniture-before-20261119-195
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved toppled-furniture integration: `b749fed559fd7604520e3035ef12baeb295d01ff`.
+
+### Live installation
+
+Installed the reviewed 50-family Community pack at `b749fed559fd7604520e3035ef12baeb295d01ff`.
+The direct live symlink resolves to the exact bytes of the validated checkout.
+The installed pack passed catalogue, source, Lua registration and native
+checks for all 468 bindings. The computer-placement companion is linked as a
+separate mod at `0bcc33ccdbd2aac9ca18b74fcee33c719ad9a643`. Existing load lists and saves
+were left unchanged, so the companion is available for activation. In-game
+placement and frame time validation remain pending.
+
+Rollback `/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/community-preinstall-20261119-200256` contains 490 verified
+model-pack files and 7 verified configuration files.

@@ -13,7 +13,7 @@ Shared libraries are reviewed once for every map that uses them.
 | Pack | Families reviewed | Sprite variants reviewed | Model status | Installed reviewed commit | In-game |
 |---|---:|---:|---|---|---|
 | cjsCathayaValley3DModels | 50/88 | 147/256 | In progress | Pending update | pending |
-| cjsCommunityTilePack3DModels | 50/50 | 468/468 | Model-complete | Pending update | pending |
+| cjsCommunityTilePack3DModels | 50/50 | 468/468 | Model-complete | Yes | pending |
 | cjsConstown3DModels | 0/91 | 0/231 | Not reviewed | Baseline installed | pending |
 | cjsErikasTiles3DModels | 6/6 | 76/76 | Model-complete | Yes | pending |
 | cjsEstate393DModels | 0/188 | 0/610 | Not reviewed | Baseline installed | pending |
@@ -55,7 +55,7 @@ only task files locally, and do not push.
 
 ## Companion placement repairs
 
-- cjsCommunityTilePack3DModels: [communityTilePackCjsTweaks](communityTilePackCjsTweaks/VALIDATION.md), reviewed commit `0bcc33ccdbd2aac9ca18b74fcee33c719ad9a643`. Not installed; enable only alongside the completed refined Community model pack.
+- cjsCommunityTilePack3DModels: [communityTilePackCjsTweaks](communityTilePackCjsTweaks/VALIDATION.md), reviewed commit `0bcc33ccdbd2aac9ca18b74fcee33c719ad9a643`. Linked as a separate local mod. Existing load lists remain unchanged, so the placement fix still needs activation in the intended loadout.
 
 ## Unresolved exclusions
 

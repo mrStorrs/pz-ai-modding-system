@@ -934,7 +934,7 @@
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
       "review_commit": "b749fed559fd7604520e3035ef12baeb295d01ff",
-      "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
+      "installed_commit": "b749fed559fd7604520e3035ef12baeb295d01ff",
       "runtime": "pending",
       "families": {
         "96afe2a80cc2": {
@@ -1810,8 +1810,8 @@
         {
           "mod": "communityTilePackCjsTweaks",
           "review_commit": "0bcc33ccdbd2aac9ca18b74fcee33c719ad9a643",
-          "installed": false,
-          "installation": "Not installed; enable only alongside the completed refined Community model pack.",
+          "installed": true,
+          "installation": "Linked as a separate local mod. Existing load lists remain unchanged, so the placement fix still needs activation in the intended loadout.",
           "evidence": "communityTilePackCjsTweaks/VALIDATION.md",
           "sprites": [
             "DylansRandomFurniture02_16",
