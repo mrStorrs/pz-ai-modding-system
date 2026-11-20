@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-20. **505/567 families and 1,451/1,617 variants reviewed.**
+2026-11-20. **536/567 families and 1,512/1,617 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-62 families and 166 variants remain. In-game checks remain pending.
+31 families and 105 variants remain. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 2,049,322 triangles, maximum 4,992, 34 atlas pages, 342,589,440 RGBA
+budget: 2,159,168 triangles, maximum 4,992, 34 atlas pages, 342,589,440 RGBA
 bytes with four mip levels (326.72 MiB).
-These are static counts, not measured frame times. All 316 offline regressions and
+These are static counts, not measured frame times. All 317 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -4243,3 +4243,46 @@ Rollback `.runtime/model-quality/raccoon-workshop-and-city-decor-before-20261120
 and 7 verified configurations.
 
 Approved workshop-and-city-decor integration: `7321ff2cbece1a69a8a5d6d0d19037afcade48f4`.
+
+
+## Office desks, utility fixtures, seating and painted figurines
+
+Reviewed 61 source variants across 31 families and 55 isolated scenes.
+The East Office desk now has working-room-sized drawer pedestals, files,
+open frames and paper trays. The review tool checks each source alternative
+independently when two variants occupy the same tile. The Stars office
+desk keeps the raised privacy rim, drawers, modesty panel and sculpted end.
+Its unseen faces use an inferred wooden finish. The conference chair has
+one writing tablet, and the director's cabinet has a supported vase,
+separate stems, and a framed front.
+
+The portable air conditioner has actual intake and outlet recesses and a
+closed flex duct. The vending machine retains its painted face, fitted
+controls, and rear service recess across all four facings. The measured
+barbed fence footing and coil use closed geometry. A continuous mesh for
+the straight coil reduces the complete fence section from 4,288 to 2,562
+triangles. Compared the corner and pillar sections alongside both straight
+facings, and retained the original visible tabletop finish on the West
+District table.
+
+The character-decor slots now use original painted figurines. The models
+follow the source's display footprint and broad pose or prop category.
+Their clothing, facial styling, accessories and finishes are original.
+They include standing musicians and travellers, a dancer, and seated
+figures on round stools or a banded barrel.
+
+Verified 518 altered source cases, deterministic material reuse, and
+native geometry and support for the isolated scenes. Packed verification
+matched 371,207 target samples and 2,035,015 samples across the other
+1,556 bindings. A further 418 samples matched after normalizing atlas
+texel boundaries.
+
+The native pack passed all 1,617 bindings at 2,159,168
+triangles, with a 4,992 triangle maximum and 34
+shared atlas pages. The four-mip unpadded budget is 326.72 MiB.
+All 317 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `raccoon-desks-seating-and-utilities-geometry-delta.json`.
+Rollback `.runtime/model-quality/raccoon-desks-seating-and-utilities-before-20261120-064903` holds 1,700 verified mod files
+and 7 verified configurations.
+
+Approved desks-seating-and-utilities integration: `649f4e179635561ce51e40be24eb59b52d46b0ed`.

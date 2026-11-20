@@ -10545,7 +10545,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4",
+      "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -10554,8 +10554,9 @@
           "sprites": [
             "shisan_bar_113"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "46be28b460b4": {
           "label": "shisan_bar / Crane",
@@ -10582,32 +10583,36 @@
           "sprites": [
             "shisan_bar_114"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "6f6b5e0d304e": {
           "label": "shisan_bar / SoyoNagasaki",
           "sprites": [
             "shisan_bar_116"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "253a0aca29be": {
           "label": "shisan_bar / TakamatsuTomori",
           "sprites": [
             "shisan_bar_112"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "33ceb479838b": {
           "label": "shisan_bar / TakiShiina",
           "sprites": [
             "shisan_bar_115"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "1d8fe4fa68ce": {
           "label": "shisan_bar / Arcade / Machine1",
@@ -13558,8 +13563,9 @@
             "shisan_furniture_5_34",
             "shisan_furniture_5_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "b816f07f422b": {
           "label": "shisan_furniture_5 / Bar / Kitagawa Marin",
@@ -13583,8 +13589,9 @@
             "shisan_furniture_5_42",
             "shisan_furniture_5_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "ebc8dca10cf2": {
           "label": "shisan_furniture_5 / Bar / Power",
@@ -13594,8 +13601,9 @@
             "shisan_furniture_5_46",
             "shisan_furniture_5_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "05662e7c94d9": {
           "label": "shisan_furniture_5 / Bar / Stool",
@@ -13622,8 +13630,9 @@
             "shisan_furniture_5_50",
             "shisan_furniture_5_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "c8af1a42b8ac": {
           "label": "shisan_furniture_5 / Black / Drum Stool",
@@ -16112,32 +16121,36 @@
           "sprites": [
             "shisan_resident_48"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "894cea33d1dc": {
           "label": "shisan_resident / Ada Wong2",
           "sprites": [
             "shisan_resident_49"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "3e7650d92b1d": {
           "label": "shisan_resident / Ashley Graham1",
           "sprites": [
             "shisan_resident_58"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "4bb75921e6ab": {
           "label": "shisan_resident / Ashley Graham2",
           "sprites": [
             "shisan_resident_59"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "db6443f762cc": {
           "label": "shisan_resident / Bucket",
@@ -16153,48 +16166,54 @@
           "sprites": [
             "shisan_resident_57"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "4edd0e7453af": {
           "label": "shisan_resident / Jill Valentine1",
           "sprites": [
             "shisan_resident_53"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "fea030725cf0": {
           "label": "shisan_resident / Lady Dimitrescu1",
           "sprites": [
             "shisan_resident_50"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "8c3bb4480d1a": {
           "label": "shisan_resident / Lady Dimitrescu2",
           "sprites": [
             "shisan_resident_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "56c0d8378587": {
           "label": "shisan_resident / Leon Scott Kennedy1",
           "sprites": [
             "shisan_resident_52"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "efd1d55c80d1": {
           "label": "shisan_resident / Leon Scott Kennedy2",
           "sprites": [
             "shisan_resident_56"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "59618d7c2481": {
           "label": "shisan_resident / Owl",
@@ -16244,16 +16263,18 @@
           "sprites": [
             "shisan_resident_54"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "ba8afce92597": {
           "label": "shisan_resident / Tyrant1",
           "sprites": [
             "shisan_resident_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "abb35ca5deb3": {
           "label": "shisan_resident / Hang / Corpse1",
@@ -17325,8 +17346,9 @@
             "shisan_rpd5_108",
             "shisan_rpd5_109"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "b2cfc6c7195d": {
           "label": "shisan_rpd5 / Stars office / Lockers",
@@ -17427,8 +17449,9 @@
           "sprites": [
             "shisan_rpd6_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "cd9fe385f962": {
           "label": "shisan_rpd6 / Conference Room / Platform",
@@ -17508,8 +17531,9 @@
             "shisan_rpd6_46",
             "shisan_rpd6_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "5825e9be4d39": {
           "label": "shisan_rpd6 / Library / Chair1",
@@ -17655,8 +17679,9 @@
             "shisan_rpd6_124",
             "shisan_rpd6_125"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "0f71db38c7cd": {
           "label": "shisan_rpd6 / Police station / coat hanger",
@@ -17699,8 +17724,9 @@
             "shisan_rpd6_62",
             "shisan_rpd6_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "c277818db825": {
           "label": "shisan_rpd6 / Police station / vending machine3",
@@ -17765,8 +17791,9 @@
           "sprites": [
             "shisan_rpd6_91"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "90eb08b15a4b": {
           "label": "shisan_rpd6 / West District Office / office desk2",
@@ -18004,8 +18031,9 @@
             "shisan_rpd7_6",
             "shisan_rpd7_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "ac6b8bf0a0ec": {
           "label": "shisan_rpd7 / East District Office / printer",
@@ -18468,16 +18496,18 @@
           "sprites": [
             "shisan_wasteland_102"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "2c3cce55b91b": {
           "label": "shisan_wasteland / Wire Mesh / Barbed Pillar",
           "sprites": [
             "shisan_wasteland_103"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "849ca88a7a6b": {
           "label": "shisan_wasteland / Wire Mesh / Barbed1",
@@ -18485,8 +18515,9 @@
             "shisan_wasteland_56",
             "shisan_wasteland_59"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
+          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
         },
         "43da2234508d": {
           "label": "shisan_wasteland / Wire Mesh / Barbed2",

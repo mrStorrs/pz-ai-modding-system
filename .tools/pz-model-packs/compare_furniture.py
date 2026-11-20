@@ -1,6 +1,7 @@
 """Compare source art and installed/rebuilt whole furniture assemblies."""
 
 import argparse, json
+from collections import defaultdict
 from pathlib import Path
 from PIL import Image, ImageDraw
 from match_semantics import load_art
@@ -16,6 +17,17 @@ def source_painter_order(names, sprites):
         return gx + gy, gx, gy, name
 
     return sorted(names, key=depth)
+
+
+def source_grid_variants(names, sprites):
+    slots = defaultdict(list)
+    for name in sorted(names, key=lambda name: int(name.rsplit("_", 1)[1])):
+        slots[sprites[name]["properties"].get("SpriteGridPos", "0,0")].append(name)
+    count = max((len(options) for options in slots.values()), default=0)
+    return [
+        [options[min(index, len(options) - 1)] for options in slots.values()]
+        for index in range(count)
+    ]
 
 
 def main(
@@ -49,7 +61,10 @@ def main(
     variants = {}
     for key, names in groups.items():
         if any("SpriteGridPos" in coverage["sprites"][n]["properties"] for n in names):
-            variants[key[:-1] + ("", key[-1])] = names
+            assemblies = source_grid_variants(names, coverage["sprites"])
+            for index, assembly in enumerate(assemblies, 1):
+                variant = f"variant {index}" if len(assemblies) > 1 else ""
+                variants[key[:-1] + (variant, key[-1])] = assembly
         else:
             for i, name in enumerate(
                 sorted(names, key=lambda n: int(n.rsplit("_", 1)[1]))
