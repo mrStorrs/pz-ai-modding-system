@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsMelosTilesForMiles3DModels` at reviewed asset commit `f130e604b7c411d48c3d4e1fa787a4e7906e210b`.
+**Current pack** `cjsMelosTilesForMiles3DModels` at reviewed asset commit `17478fd5810a116471ccdd71d5eaa8321b42ada9`.
 
-22/50 families reviewed and committed. Latest integration: climbing-ivy.
+50/50 families reviewed and committed. Latest integration: final-furniture.
 
-[Latest visual evidence](.runtime/model-quality/melos-reference/climbing_ivy-approved/comparisons) · [Native verification](.runtime/model-quality/melos-reference/climbing_ivy-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/melos-reference/final_furniture-approved/comparisons) · [Native verification](.runtime/model-quality/melos-reference/final_furniture-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

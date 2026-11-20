@@ -9564,7 +9564,7 @@
     },
     "cjsMelosTilesForMiles3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsMelosTilesForMiles3DModels",
-      "review_commit": "f130e604b7c411d48c3d4e1fa787a4e7906e210b",
+      "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9",
       "installed_commit": "502be9728cf74ea01e215eb9ab7ae3bd4bb283a0",
       "runtime": "pending",
       "families": {
@@ -9576,8 +9576,9 @@
             "melos_tiles_appliances_01_22",
             "melos_tiles_appliances_01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "2dbe06812f5f": {
           "label": "melos_tiles_castle_01 / Melos White Wood / Beam",
@@ -9587,8 +9588,9 @@
             "melos_tiles_castle_01_30",
             "melos_tiles_castle_01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "3199c1fe59d2": {
           "label": "melos_tiles_castle_01 / Melos White Wood Horizontal / Beam",
@@ -9598,8 +9600,9 @@
             "melos_tiles_castle_01_26",
             "melos_tiles_castle_01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "33e95fb59705": {
           "label": "melos_tiles_curtains_04 / Curtain",
@@ -9717,8 +9720,9 @@
             "melos_tiles_furniture_counters_01_117",
             "melos_tiles_furniture_counters_01_119"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "33f292642b0e": {
           "label": "melos_tiles_furniture_counters_01 / Olive Military Corner / Counter",
@@ -9728,8 +9732,9 @@
             "melos_tiles_furniture_counters_01_116",
             "melos_tiles_furniture_counters_01_118"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "c4c0843c084e": {
           "label": "melos_tiles_furniture_counters_01 / Olive Military Hanger / Cabinet",
@@ -9739,8 +9744,9 @@
             "melos_tiles_furniture_counters_01_125",
             "melos_tiles_furniture_counters_01_127"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "6ee618ff30af": {
           "label": "melos_tiles_furniture_seating_01 / Mahagoni Ornamental / Chair",
@@ -9750,8 +9756,9 @@
             "melos_tiles_furniture_seating_01_26",
             "melos_tiles_furniture_seating_01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "9f723a9e2498": {
           "label": "melos_tiles_furniture_seating_02 / Black Leather / Futon",
@@ -9759,8 +9766,9 @@
             "melos_tiles_furniture_seating_02_96",
             "melos_tiles_furniture_seating_02_97"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "b3906c26ad99": {
           "label": "melos_tiles_furniture_seating_02 / Bordeaux Red / Couch",
@@ -9774,8 +9782,9 @@
             "melos_tiles_furniture_seating_02_54",
             "melos_tiles_furniture_seating_02_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "653a40d4f943": {
           "label": "melos_tiles_furniture_storage_01 / Red / Dresser",
@@ -9785,8 +9794,9 @@
             "melos_tiles_furniture_storage_01_8",
             "melos_tiles_furniture_storage_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "2b398a5cfbc1": {
           "label": "melos_tiles_furniture_storage_02a / Curry / Shelve",
@@ -9798,16 +9808,18 @@
             "melos_tiles_furniture_storage_02a_125",
             "melos_tiles_furniture_storage_02a_126"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "062fdb1a4f59": {
           "label": "melos_tiles_furniture_tables_01 / Diner Grey / Round Table",
           "sprites": [
             "melos_tiles_furniture_tables_01_18"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "cd4cefe44deb": {
           "label": "melos_tiles_gardencenter_01 / Melos Broken Brown / Plant Pot",
@@ -9817,8 +9829,9 @@
             "melos_tiles_gardencenter_01_34",
             "melos_tiles_gardencenter_01_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "2c31bbe3ddc0": {
           "label": "melos_tiles_gardencenter_01 / Melos Brown / Plant Pot",
@@ -9827,8 +9840,9 @@
             "melos_tiles_gardencenter_01_41",
             "melos_tiles_gardencenter_01_42"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "85512ed66e48": {
           "label": "melos_tiles_gardencenter_02 / Overgrown Ladder",
@@ -9836,8 +9850,9 @@
             "melos_tiles_gardencenter_02_6",
             "melos_tiles_gardencenter_02_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "8e5cb7609b58": {
           "label": "melos_tiles_gardencenter_02 / Brown / Pile of Planters",
@@ -9847,8 +9862,9 @@
             "melos_tiles_gardencenter_02_26",
             "melos_tiles_gardencenter_02_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "a9257e950ec1": {
           "label": "melos_tiles_gardencenter_02 / Fork / Garden Tools",
@@ -9856,8 +9872,9 @@
             "melos_tiles_gardencenter_02_10",
             "melos_tiles_gardencenter_02_11"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "e3e278406515": {
           "label": "melos_tiles_gardencenter_02 / Red / Birdhouse",
@@ -9877,8 +9894,9 @@
             "melos_tiles_gardencenter_plants_01_2",
             "melos_tiles_gardencenter_plants_01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "5a6fa90211bb": {
           "label": "melos_tiles_gardencenter_plants_01 / Yellow Flowers / White Planter",
@@ -9888,8 +9906,9 @@
             "melos_tiles_gardencenter_plants_01_22",
             "melos_tiles_gardencenter_plants_01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "c5bf92e374d4": {
           "label": "melos_tiles_gardencenter_plants_02 / Melos Large Plant",
@@ -9922,8 +9941,9 @@
             "melos_tiles_gardencenter_plants_02_86",
             "melos_tiles_gardencenter_plants_02_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "6de04ffa1635": {
           "label": "melos_tiles_gardencenter_vines_01 / Melos Custom / Wall Vines",
@@ -10066,8 +10086,9 @@
           "sprites": [
             "melos_tiles_junk_01_32"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "f534ff410ae7": {
           "label": "melos_tiles_junk_01 / Damaged / Construction Fence",
@@ -10077,8 +10098,9 @@
             "melos_tiles_junk_01_30",
             "melos_tiles_junk_01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "2cd5f62ced85": {
           "label": "melos_tiles_junk_01 / Damaged Green / Trash Bin",
@@ -10086,8 +10108,9 @@
             "melos_tiles_junk_01_2",
             "melos_tiles_junk_01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "26a34adc468f": {
           "label": "melos_tiles_junk_01 / Damaged Metal / Trash Bin",
@@ -10095,16 +10118,18 @@
             "melos_tiles_junk_01_0",
             "melos_tiles_junk_01_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "2e9154787417": {
           "label": "melos_tiles_junk_01 / Lord / Bloody Painting",
           "sprites": [
             "melos_tiles_junk_01_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "fdd4fbe1a67d": {
           "label": "melos_tiles_random_props_01 / Colored Records / Crate",
@@ -10114,8 +10139,9 @@
             "melos_tiles_random_props_01_18",
             "melos_tiles_random_props_01_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "421f1bae51af": {
           "label": "melos_tiles_random_props_01 / Large Records / Shelve",
@@ -10125,8 +10151,9 @@
             "melos_tiles_random_props_01_62",
             "melos_tiles_random_props_01_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "060e6fd1c7a6": {
           "label": "melos_tiles_random_props_01 / Small Records / Shelve",
@@ -10136,8 +10163,9 @@
             "melos_tiles_random_props_01_70",
             "melos_tiles_random_props_01_71"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
+          "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9"
         },
         "db882b83e60a": {
           "label": "melos_tiles_random_props_02 / White / Wall Lamp",

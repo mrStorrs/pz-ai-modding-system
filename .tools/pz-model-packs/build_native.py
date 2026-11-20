@@ -438,6 +438,10 @@ from melos_printed_signs import make as melos_printed_signs_model
 from melos_hung_curtains import make as melos_hung_curtains_model
 from melos_wall_fixtures import make as melos_wall_fixtures_model
 from melos_climbing_ivy import make as melos_climbing_ivy_model
+from melos_potted_plants import make as melos_potted_plants_model
+from melos_garden_furnishings import make as melos_garden_furnishings_model
+from melos_interior_furnishings import make as melos_interior_furnishings_model
+from melos_records_debris import make as melos_records_debris_model
 from estate_garden_vessels import make as estate_garden_vessels_model
 from estate_service_cabinets import make as estate_service_cabinets_model
 from estate_surfaces import make as estate_surfaces_model
@@ -963,6 +967,10 @@ def build(owner, update=False, output=None):
             partial(melos_hung_curtains_model, source_art=art),
             partial(melos_wall_fixtures_model, source_art=art),
             partial(melos_climbing_ivy_model, source_art=art),
+            partial(melos_potted_plants_model, source_art=art),
+            partial(melos_garden_furnishings_model, source_art=art),
+            partial(melos_interior_furnishings_model, source_art=art),
+            partial(melos_records_debris_model, source_art=art),
             partial(estate_garden_vessels_model, source_art=art),
             partial(estate_service_cabinets_model, source_art=art),
             partial(estate_surfaces_model, source_art=art),

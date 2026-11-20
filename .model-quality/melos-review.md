@@ -1,11 +1,11 @@
 # cjsMelosTilesForMiles3DModels source quality review
 
-2026-11-20. **22/50 families and 358/479 variants reviewed.**
+2026-11-20. **50/50 families and 479/479 variants reviewed.**
 
-28 families and 121 variants remain. In-game checks remain pending.
+All source and native-loader checks passed. In-game checks remain pending.
 
-Current native budget: 166,020 triangles, maximum 1,308, 9 atlas pages, 89,128,960 RGBA
-bytes with four mip levels (85.00 MiB).
+Current native budget: 216,468 triangles, maximum 1,492, 9 atlas pages, 100,270,080 RGBA
+bytes with four mip levels (95.62 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -104,3 +104,35 @@ Rollback `.runtime/model-quality/melos-climbing-ivy-before-20261120-050447` hold
 and 7 verified configurations.
 
 Approved climbing-ivy integration: `f130e604b7c411d48c3d4e1fa787a4e7906e210b`.
+
+
+## Remaining furniture, plants and garden props
+
+Reviewed the final 28 families and 121 variants. The custom range has
+separate burners, controls and oven door. The red dresser, padded
+Bordeaux couch and both record cabinets join across their source
+cells. The cabinet shelves hold separate record sleeves and actual
+stereo components. The chairs, counters, shelf planks and timber
+beams follow their source forms and finishes.
+
+The garden set includes 27 potted plants with seated soil and supported
+leaves, flowers or fronds, plus wall planters, nursery trays, the
+overgrown ladder, both garden forks and tipped pottery. The fallen
+fence, chair, portrait and refuse bins have finite geometry and
+separate grounded parts or supports.
+
+All 121 variants passed the independent native comparison across
+108 scenes and 3,205 supported components. Source guards rejected
+726 mutations. The packed geometry matched 170,283 target samples
+and nine stable UV boundary samples. All 358 other bindings match
+the preceding package.
+
+The native pack passed all 479 bindings at 216,468
+triangles, with a 1,492 triangle maximum and 9
+shared atlas pages. The four-mip unpadded budget is 95.62 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `melos-final-furniture-geometry-delta.json`.
+Rollback `.runtime/model-quality/melos-final-furniture-before-20261120-051956` holds 510 verified mod files
+and 7 verified configurations.
+
+Approved final-furniture integration: `17478fd5810a116471ccdd71d5eaa8321b42ada9`.
