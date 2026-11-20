@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsGrapeseed3DModels` at reviewed asset commit `933e22d9cbcc5b2848d6f1b37c9ffd94667af673`.
+**Current pack** `cjsGrapeseed3DModels` at reviewed asset commit `301a6286807b1febe53407a502cc1ce97be3ba02`.
 
-67/82 families reviewed and committed. Flower benches, garden arrangements, stone beds and the tall plant are verified.
+82/82 families reviewed and committed. All original Grapeseed placeables have completed source review.
 
-[Latest visual evidence](.runtime/model-quality/grapeseed-reference-parent/garden-benches-approved/comparisons) · [Native verification](.runtime/model-quality/grapeseed-reference-parent/garden-benches-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons) · [Native verification](.runtime/model-quality/grapeseed-reference-parent/garden-shop-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

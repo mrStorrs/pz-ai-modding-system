@@ -4804,7 +4804,7 @@
     },
     "cjsGrapeseed3DModels": {
       "source": "cjsGrapeseed3DModels",
-      "review_commit": "933e22d9cbcc5b2848d6f1b37c9ffd94667af673",
+      "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02",
       "installed_commit": "c40ded383db7d2de9719eecaefb0d23e5d4c1e28",
       "runtime": "pending",
       "families": {
@@ -4959,8 +4959,9 @@
           "sprites": [
             "grapeseed_wall_art_01_38"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+          "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02"
         },
         "9bb7cf69823d": {
           "label": "grapeseed_wall_art_01 / Evidence / Sign",
@@ -5021,8 +5022,9 @@
           "sprites": [
             "location_garden_goods_01_30"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+          "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02"
         },
         "449d83f03a26": {
           "label": "location_garden_goods_01 / Color Dashed Rock",
@@ -5053,16 +5055,18 @@
             "location_garden_goods_01_28",
             "location_garden_goods_01_29"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+          "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02"
         },
         "cedb919405bc": {
           "label": "location_garden_goods_01 / Garden Store Desk Shelf",
           "sprites": [
             "location_garden_goods_01_32"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+          "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02"
         },
         "a9a0414dc5b1": {
           "label": "location_garden_goods_01 / Palette of Garden Goods",
@@ -5075,8 +5079,9 @@
             "location_garden_goods_01_38",
             "location_garden_goods_01_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+          "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02"
         },
         "d381c331ca9e": {
           "label": "location_garden_goods_01 / Palette of Top Soil",
@@ -5086,8 +5091,9 @@
             "location_garden_goods_01_44",
             "location_garden_goods_01_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+          "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02"
         },
         "b73be3fbbfb6": {
           "label": "location_garden_goods_01 / Pots of Flowers",
@@ -5101,8 +5107,9 @@
             "location_garden_goods_01_36",
             "location_garden_goods_01_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+          "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02"
         },
         "d2de18a4b021": {
           "label": "location_garden_goods_01 / Shelf of Garden Goods",
@@ -5110,16 +5117,18 @@
             "location_garden_goods_01_40",
             "location_garden_goods_01_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+          "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02"
         },
         "f421c8515993": {
           "label": "location_garden_goods_01 / Trimmed Hedge",
           "sprites": [
             "location_garden_goods_01_46"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+          "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02"
         },
         "beb5d9ce0290": {
           "label": "location_garden_goods_01 / Mounted / Gnome",
@@ -5127,8 +5136,9 @@
             "location_garden_goods_01_5",
             "location_garden_goods_01_6"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+          "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02"
         },
         "578f356b3b17": {
           "label": "location_garden_goods_01 / Mr Bert, / the Gnome",
@@ -5136,8 +5146,9 @@
             "location_garden_goods_01_8",
             "location_garden_goods_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+          "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02"
         },
         "80f373bf6315": {
           "label": "location_garden_goods_01 / Palette of / Bert Gnomes",
@@ -5145,8 +5156,9 @@
             "location_garden_goods_01_16",
             "location_garden_goods_01_17"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+          "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02"
         },
         "3e78b93d28ee": {
           "label": "location_garden_goods_01 / Palette of / Gnomes",
@@ -5154,8 +5166,9 @@
             "location_garden_goods_01_18",
             "location_garden_goods_01_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+          "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02"
         },
         "a76cf01c7626": {
           "label": "location_garden_goods_01 / Stack of beech / wooden panels",
@@ -5165,8 +5178,9 @@
             "location_garden_goods_01_54",
             "location_garden_goods_01_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+          "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02"
         },
         "cddc6f8011b0": {
           "label": "location_garden_goods_01 / Stack of light / wooden panels",
@@ -5176,8 +5190,9 @@
             "location_garden_goods_01_50",
             "location_garden_goods_01_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+          "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02"
         },
         "a2241eb8d13b": {
           "label": "location_garden_goods_02 / Basketball",

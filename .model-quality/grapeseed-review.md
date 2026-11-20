@@ -1,6 +1,6 @@
 # Grapeseed source quality review
 
-**67 of 82 families and 217 of 267 variants reviewed.**
+**82 of 82 families and 267 of 267 variants reviewed.**
 
 The first three working models remain byte-identical to `b318191`. The toolbox,
 cabinet and safe use ten original sprite bindings. The original OBJ, MTL and
@@ -156,8 +156,17 @@ Approved asset commit `c9d9cbcba69f54202adfe657860dfea1715a8510`.
 
 ## Flower benches and planted garden props
 
-The 36 variants use closed, raised wooden trays with four grounded feet and soil beds. Each planter has its own rim, recessed soil and finish. The source foliage is carried by finite curved facets, with stems and branches anchored in the soil. Three dense topiaries have solid planted crowns. Stone beds have individual supported masonry, and the cover has a collar, inset dome and side handles. Live review preserves the original placement metadata.
+The 36 variants use closed, raised wooden trays with four grounded feet and soil beds. Each planter has its own rim, recessed soil and finish. The source foliage is carried by finite curved facets, with stems and branches anchored in the soil. Three dense topiaries have solid planted crowns. Stone beds have individual supported masonry, and the cover has a collar, inset dome and side handles. The original placement metadata is preserved.
 
 All 36 scenes passed support and closure across 1,923 components. The bench silhouettes reach .870–.915, the individual potted plants .840–.968, and stone arrangements .830–.921. The fitted gnome and bench reaches .805 and the clustered gnome and pots .763–.871. The tall plant reaches .906. All 216 source drift cases rejected mutations and 141 material fields reproduced in reversed order. The 36 packed meshes match the approved exports. The full native pack passed at 86,878 triangles with an 87,000 triangle cap. All 316 offline regressions passed. Rollback `.runtime/model-quality/grapeseed-garden-benches-before-20261120-014609` contains 300 verified mod files and seven configurations.
 
 Approved asset commit `933e22d9cbcc5b2848d6f1b37c9ffd94667af673`.
+
+
+## Garden-store displays, timber stock and ornaments
+
+The final 50 variants include open metal flower racks, timber shelves, stacked clay pots, loose and grouped flowerpots, birdbaths, bagged soil, a recessed dirt barrel, planters, gnomes and the fitted bear statue. Each palette uses individually seated stock. The two timber palettes have continuous panels and raised end rails in both facings. The 46 scenes pass closure and support across 2,225 assembled components. The timber pot stacks reach .938–.939 fixed-camera overlap and attached panel stacks reach .826–.838. Fine flowers and open wire racks reach .641–.887 and the two mounted gnomes .646–.674. The separate front, rear and side views retain the frame openings, seated pots and original printed faces.
+
+The 50 packed meshes match their isolated approved exports and all 231 outside assets keep their bytes. The source guard rejected all 308 mutation cases and reproduced 110 material fields with reversed build order. The full source catalogue matches all 267 binary tile definitions. The native loader passed 260 models and 267 bindings at 109,018 triangles. The largest mesh has 1,468 triangles and the ten referenced texture pages account for 39,004,800 unpadded RGBA bytes across four mip levels. This is an asset budget. In-world alignment and frame-time checks are pending. All five original storage assets and the complete 267-binding legacy manifest remain byte-identical. All 316 offline regressions passed. Rollback `.runtime/model-quality/grapeseed-garden-shop-before-20261120-015054` contains 302 verified mod files and seven configurations.
+
+Approved asset commit `301a6286807b1febe53407a502cc1ce97be3ba02`.

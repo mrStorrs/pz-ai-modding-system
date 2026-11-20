@@ -25532,11 +25532,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "67/82 families reviewed and committed. Flower benches, garden arrangements, stone beds and the tall plant are verified.",
-    "asset_commit": "933e22d9cbcc5b2848d6f1b37c9ffd94667af673",
-    "last_approved_asset_commit": "933e22d9cbcc5b2848d6f1b37c9ffd94667af673",
-    "visual_evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-benches-approved/comparisons",
-    "native_log": ".runtime/model-quality/grapeseed-reference-parent/garden-benches-native.log",
+    "status": "82/82 families reviewed and committed. All original Grapeseed placeables have completed source review.",
+    "asset_commit": "301a6286807b1febe53407a502cc1ce97be3ba02",
+    "last_approved_asset_commit": "301a6286807b1febe53407a502cc1ce97be3ba02",
+    "visual_evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons",
+    "native_log": ".runtime/model-quality/grapeseed-reference-parent/garden-shop-native.log",
     "pack": "cjsGrapeseed3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",
