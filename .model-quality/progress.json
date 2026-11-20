@@ -2961,7 +2961,7 @@
     },
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
-      "review_commit": "e49c694037b2764b918b6726f658a52eaa901376",
+      "review_commit": "c563596544bc0866d2b7b023b725eee7aba297c4",
       "installed_commit": "bd3a15cb8568f10ecdf146ab2e10e59afb80c7eb",
       "runtime": "pending",
       "families": {
@@ -4385,8 +4385,9 @@
             "robin_garden01_60",
             "robin_garden01_61"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/potting_stations-approved/comparisons",
+          "review_commit": "c563596544bc0866d2b7b023b725eee7aba297c4"
         },
         "8d913e0203d6": {
           "label": "robin_garden01 / Ro-Pergola",
@@ -4563,8 +4564,9 @@
             "robin_garden02_39",
             "robin_garden02_40"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/potting_stations-approved/comparisons",
+          "review_commit": "c563596544bc0866d2b7b023b725eee7aba297c4"
         },
         "23cb91c38448": {
           "label": "robin_garden02 / Ro-JRG",

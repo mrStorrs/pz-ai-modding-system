@@ -1,0 +1,1256 @@
+"""Source-shaped Estate floriculture stock and potted displays."""
+
+import math
+import random
+
+from PIL import Image
+
+from model_geometry import Mesh
+
+
+OWNER = "Estate 39"
+PREFIX = "estate_floriculture_"
+NAMES = {f"robin_garden01_{n}" for n in (*range(24, 31), *range(56, 62))}
+K = 78.383666
+
+
+def _canvas(image, values):
+    canvas = Image.new("RGBA", (128, 256), (0, 0, 0, 0))
+    canvas.alpha_composite(image.convert("RGBA"), (values[4], values[5]))
+    return canvas
+
+
+def _median_color(image, category, region=None):
+    x0, y0, x1, y1 = region or (0, 0, *image.size)
+    pixels = []
+    for y in range(max(0, y0), min(image.height, y1)):
+        for x in range(max(0, x0), min(image.width, x1)):
+            r, g, b, a = image.getpixel((x, y))
+            if a < 180:
+                continue
+            if (
+                category == "white"
+                and min(r, g, b) > 125
+                and max(r, g, b) - min(r, g, b) < 60
+            ):
+                pixels.append((r, g, b))
+            elif (
+                category == "gray"
+                and 45 < min(r, g, b)
+                and max(r, g, b) - min(r, g, b) < 26
+            ):
+                pixels.append((r, g, b))
+            elif category == "wood" and r > g * 1.11 and g > b * 1.06 and 45 < r < 225:
+                pixels.append((r, g, b))
+            elif (
+                category == "terracotta"
+                and r > g * 1.13
+                and g > b * 1.07
+                and 55 < r < 220
+            ):
+                pixels.append((r, g, b))
+            elif category == "tan" and r > g * 1.03 and g > b * 1.08 and 85 < r < 235:
+                pixels.append((r, g, b))
+            elif category == "soil" and max(r, g, b) < 112 and r >= g * 0.90:
+                pixels.append((r, g, b))
+            elif category == "green" and g > r * 1.04 and g > b * 1.06 and 35 < g < 200:
+                pixels.append((r, g, b))
+            elif category == "pink" and r > g * 1.22 and b > g * 1.13 and r > 95:
+                pixels.append((r, g, b))
+            elif (
+                category == "yellow"
+                and r > 145
+                and g > 85
+                and r > g * 1.13
+                and g > b * 1.28
+            ):
+                pixels.append((r, g, b))
+            elif (
+                category == "orange"
+                and r > 145
+                and g > b * 1.12
+                and r > g * 1.18
+                and 60 < g < 160
+            ):
+                pixels.append((r, g, b))
+            elif category == "purple" and r > g * 1.17 and b > g * 1.23 and b > 65:
+                pixels.append((r, g, b))
+            elif category == "blue" and b > r * 1.08 and b > g * 1.04 and b > 75:
+                pixels.append((r, g, b))
+    fallback = {
+        "white": (210, 208, 198),
+        "gray": (88, 86, 82),
+        "wood": (137, 91, 53),
+        "terracotta": (142, 79, 52),
+        "orange": (196, 96, 40),
+        "tan": (177, 145, 102),
+        "soil": (58, 46, 32),
+        "green": (72, 107, 49),
+        "pink": (184, 99, 147),
+        "yellow": (216, 173, 48),
+        "purple": (120, 81, 136),
+        "blue": (77, 134, 164),
+    }[category]
+    if not pixels:
+        return fallback, fallback
+    pixels.sort(key=lambda p: sum(p))
+    return pixels[len(pixels) // 2], pixels[int(len(pixels) * 0.82)]
+
+
+def _materials(images, name, source):
+    regions = {
+        "wood": (0, 170, 128, 256),
+        "terracotta": (0, 90, 128, 235),
+        "orange": (0, 65, 128, 230),
+        "tan": (0, 160, 128, 256),
+        "soil": (0, 125, 128, 245),
+        "white": (0, 105, 128, 245),
+        "gray": (0, 130, 128, 250),
+        "green": (0, 70, 128, 245),
+        "pink": (0, 65, 128, 230),
+        "yellow": (0, 65, 128, 230),
+        "purple": (0, 65, 128, 230),
+        "blue": (0, 65, 128, 230),
+    }
+    mats = {}
+    for category, region in regions.items():
+        dark, light = _median_color(source, category, region)
+        key = PREFIX + name + "_" + category
+        image = Image.new(
+            "RGBA", (1, 1), tuple(min(255, round(c * 1.16)) for c in dark) + (255,)
+        )
+        images[key] = image
+        mats[category] = key
+    mats["darkgreen"] = _solid(
+        images,
+        name + "_darkgreen",
+        tuple(
+            max(0, c - 25) for c in _median_color(source, "green", regions["green"])[0]
+        ),
+    )
+    mats["lightgreen"] = _solid(
+        images,
+        name + "_lightgreen",
+        tuple(
+            min(255, c + 18)
+            for c in _median_color(source, "green", regions["green"])[1]
+        ),
+    )
+    mats["darkpink"] = _solid(
+        images,
+        name + "_darkpink",
+        tuple(
+            max(0, c - 22) for c in _median_color(source, "pink", regions["pink"])[0]
+        ),
+    )
+    mats["lightyellow"] = _solid(
+        images,
+        name + "_lightyellow",
+        tuple(
+            min(255, c + 18)
+            for c in _median_color(source, "yellow", regions["yellow"])[1]
+        ),
+    )
+    mats["metal"] = _solid(images, name + "_metal", (142, 138, 126))
+    mats["darkwood"] = _solid(
+        images,
+        name + "_darkwood",
+        tuple(
+            round(c * 0.55) for c in _median_color(source, "wood", regions["wood"])[0]
+        ),
+    )
+    mats["black"] = _solid(images, name + "_black", (35, 35, 31))
+    mats["water"] = _solid(images, name + "_water", (59, 142, 166))
+    return mats
+
+
+def _solid(images, label, rgb):
+    key = PREFIX + label
+    images[key] = Image.new("RGBA", (1, 1), tuple(rgb) + (255,))
+    return key
+
+
+def _screen_xy(px, py, z):
+    horizontal = (px - 64) / 64
+    vertical = (py - 224 + K * z) / 32
+    return ((horizontal + vertical) / 2, (vertical - horizontal) / 2, z)
+
+
+def _box(mesh, center, dims, mat):
+    x, y, z = center
+    dx, dy, dz = dims
+    mesh.box(x - dx / 2, x + dx / 2, y - dy / 2, y + dy / 2, z, z + dz, mat)
+
+
+def _rod(mesh, a, b, radius, mat, sides=7):
+    if math.dist(a, b) > 1e-6:
+        mesh.segment(a, b, radius, mat, sides)
+
+
+def _lathe_pot(mesh, center, z0, height, radius, mat, soil_mat, sides=12, shape="pot"):
+    x, y = center
+    sides = 10 if radius > 0.155 else 6 if radius < 0.118 else 8
+    if shape == "bowl":
+        profile = [(0.0, 0.78), (0.12, 0.91), (0.28, 1.0), (0.90, 1.0), (1.0, 0.98)]
+        thickness = 0.10
+    elif shape == "urn":
+        profile = [
+            (0.0, 0.67),
+            (0.08, 0.90),
+            (0.28, 1.05),
+            (0.62, 0.93),
+            (0.86, 0.74),
+            (1.0, 0.71),
+        ]
+        thickness = 0.075
+    else:
+        profile = [(0.0, 0.70), (0.08, 0.86), (0.48, 0.95), (0.90, 1.0), (1.0, 0.98)]
+        thickness = 0.085
+    outer = []
+    for t, scale in profile:
+        outer.append(
+            [
+                (
+                    x + radius * scale * math.cos(i * math.tau / sides),
+                    y + radius * scale * math.sin(i * math.tau / sides),
+                    z0 + height * t,
+                )
+                for i in range(sides)
+            ]
+        )
+    inner_top_radius = radius * (profile[-1][1] - thickness)
+    inner_bottom_radius = max(radius * 0.44, inner_top_radius * 0.70)
+    soil_z = z0 + height * 0.82
+    inner_bottom = [
+        (
+            x + inner_bottom_radius * math.cos(i * math.tau / sides),
+            y + inner_bottom_radius * math.sin(i * math.tau / sides),
+            soil_z,
+        )
+        for i in range(sides)
+    ]
+    inner_top = [
+        (
+            x + inner_top_radius * math.cos(i * math.tau / sides),
+            y + inner_top_radius * math.sin(i * math.tau / sides),
+            z0 + height * 0.985,
+        )
+        for i in range(sides)
+    ]
+    bottom = outer[0]
+    mesh.face(list(reversed(bottom)), mat)
+    for low, high in zip(outer, outer[1:]):
+        for i in range(sides):
+            j = (i + 1) % sides
+            mesh.face([low[i], low[j], high[j], high[i]], mat)
+    outer_rim = outer[-1]
+    for i in range(sides):
+        j = (i + 1) % sides
+        mesh.face([outer_rim[i], outer_rim[j], inner_top[j], inner_top[i]], mat)
+        mesh.face([inner_top[i], inner_top[j], inner_bottom[j], inner_bottom[i]], mat)
+    mesh.face(inner_bottom, soil_mat)
+    return (x, y, z0 + height), (x, y, soil_z)
+
+
+def _crate(mesh, center, width, depth, height, wood, dark, slats=4):
+    x, y = center
+    board = 0.045
+    _box(mesh, (x, y, 0), (width, depth, 0.065), dark)
+    post = 0.065
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            _box(
+                mesh,
+                (
+                    x + sx * (width / 2 - post / 2),
+                    y + sy * (depth / 2 - post / 2),
+                    0.035,
+                ),
+                (post, post, height),
+                wood,
+            )
+    wall_height = height - 0.077
+    for i in range(slats):
+        plank_w = (width - post * 1.4) / slats
+        px = x - width / 2 + post * 0.7 + (i + 0.5) * plank_w
+        py = y - depth / 2 + post * 0.7 + (i + 0.5) * plank_w
+        z = 0.057
+        _box(
+            mesh,
+            (px, y + depth / 2 - board / 2, z),
+            (plank_w - 0.008, board, wall_height),
+            wood,
+        )
+        _box(
+            mesh,
+            (px, y - depth / 2 + board / 2, z),
+            (plank_w - 0.008, board, wall_height),
+            wood,
+        )
+        _box(
+            mesh,
+            (x + width / 2 - board / 2, py, z),
+            (board, plank_w - 0.008, wall_height),
+            wood,
+        )
+        _box(
+            mesh,
+            (x - width / 2 + board / 2, py, z),
+            (board, plank_w - 0.008, wall_height),
+            wood,
+        )
+    for sy in (-1, 1):
+        _box(
+            mesh,
+            (x, y + sy * (depth / 2 - board / 2), height - 0.06),
+            (width, board * 1.4, 0.085),
+            wood,
+        )
+    for sx in (-1, 1):
+        _box(
+            mesh,
+            (x + sx * (width / 2 - board / 2), y, height - 0.06),
+            (board * 1.4, depth, 0.085),
+            wood,
+        )
+    # Small dark fasteners are source-visible at the timber joints.
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            for z in (0.12, height - 0.10):
+                _box(
+                    mesh,
+                    (x + sx * (width / 2 - 0.022), y + sy * (depth / 2 + 0.001), z),
+                    (0.018, 0.007, 0.018),
+                    dark,
+                )
+
+
+def _apply_finishes(mesh, source, mats, images, name):
+    used = set(m for _, m, _ in mesh.faces)
+    colors = {}
+    for category in (
+        "wood",
+        "darkwood",
+        "white",
+        "gray",
+        "tan",
+        "terracotta",
+        "green",
+        "pink",
+        "blue",
+        "purple",
+    ):
+        mat = mats[category]
+        if mat not in used:
+            continue
+        base = images[mat].getpixel((0, 0))[:3]
+        texture = Image.new("RGBA", source.size)
+        data = []
+        for i, (r, g, b, a) in enumerate(source.getdata()):
+            rgb = (r, g, b)
+            error = sum((c * 1.15 - p) ** 2 for c, p in zip(rgb, base))
+            cutoff = 105 if category in ("wood", "darkwood", "terracotta") else 87
+            sample = a > 164 and error < cutoff**2
+            if sample:
+                blend = 0.83 if category not in ("green", "pink", "purple") else 0.64
+                rgb = tuple(
+                    min(255, round(c * 1.21 * blend + p * (1 - blend)))
+                    for c, p in zip(rgb, base)
+                )
+            else:
+                level = 0.965 if i // 128 % 5 == 2 else 1
+                rgb = tuple(round(c * level) for c in base)
+            data.append((*rgb, 255))
+        texture.putdata(data)
+        key = f"{PREFIX}{name}_{category}_fitted"
+        images[key] = texture
+        colors[mat] = key
+    faces_by_finish = {key: [] for key in colors.values()}
+    for i, (points, material, uv) in enumerate(mesh.faces):
+        if material not in colors:
+            continue
+        a, b, c = points[:3]
+        nx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1])
+        ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])
+        nz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+        if nx + ny + 0.81 * nz > 0:
+            uv = [
+                (
+                    max(0, min(1, (63.5 + 64 * (x - y)) / 127)),
+                    max(0, min(1, (223.5 + 32 * (x + y) - K * z) / 255)),
+                )
+                for x, y, z in points
+            ]
+            finish = colors[material]
+            mesh.faces[i] = (points, finish, uv)
+            faces_by_finish[finish].append(i)
+    for finish, ids in faces_by_finish.items():
+        if not ids:
+            continue
+        uvs = [pair for i in ids for pair in mesh.faces[i][2]]
+        x0 = max(0, min(126, math.floor(min(u for u, _ in uvs) * 127)))
+        y0 = max(0, min(254, math.floor(min(v for _, v in uvs) * 255)))
+        x1 = max(x0 + 2, min(128, math.ceil(max(u for u, _ in uvs) * 127) + 1))
+        y1 = max(y0 + 2, min(256, math.ceil(max(v for _, v in uvs) * 255) + 1))
+        images[finish] = images[finish].crop((x0, y0, x1, y1))
+        for i in ids:
+            points, material, uv = mesh.faces[i]
+            mesh.faces[i] = (
+                points,
+                material,
+                [
+                    ((u * 127 - x0) / (x1 - x0 - 1), (v * 255 - y0) / (y1 - y0 - 1))
+                    for u, v in uv
+                ],
+            )
+
+
+def _carton(mesh, center, dims, tan, dark, opening=False, label=None):
+    x, y = center
+    dx, dy, h = dims
+    if not opening:
+        _box(mesh, (x, y, 0), (dx, dy, h), tan)
+        _box(mesh, (x, y - dy * 0.08, h - 0.002), (dx * 0.58, 0.014, 0.008), dark)
+        if label:
+            _box(
+                mesh,
+                (x, y + dy / 2 + 0.002, h * 0.56),
+                (dx * 0.30, 0.008, h * 0.20),
+                label,
+            )
+        return
+    outer_bottom = [
+        (x - dx / 2, y - dy / 2, 0),
+        (x + dx / 2, y - dy / 2, 0),
+        (x + dx / 2, y + dy / 2, 0),
+        (x - dx / 2, y + dy / 2, 0),
+    ]
+    outer_top = [(px, py, h) for px, py, _z in outer_bottom]
+    inset = 0.026
+    inner_top = [
+        (x - dx / 2 + inset, y - dy / 2 + inset, h),
+        (x + dx / 2 - inset, y - dy / 2 + inset, h),
+        (x + dx / 2 - inset, y + dy / 2 - inset, h),
+        (x - dx / 2 + inset, y + dy / 2 - inset, h),
+    ]
+    soil_z = h - 0.045
+    inner_bottom = [(px, py, soil_z) for px, py, _z in inner_top]
+    mesh.face(list(reversed(outer_bottom)), dark)
+    for i in range(4):
+        j = (i + 1) % 4
+        mesh.face([outer_bottom[i], outer_bottom[j], outer_top[j], outer_top[i]], tan)
+        mesh.face([outer_top[i], outer_top[j], inner_top[j], inner_top[i]], tan)
+        mesh.face([inner_top[i], inner_top[j], inner_bottom[j], inner_bottom[i]], dark)
+    mesh.face(inner_bottom, dark)
+    # Two open flaps are separate finite sheets along the rear and right rim.
+    _box(mesh, (x, y - dy * 0.34, h - 0.015), (dx * 0.92, dy * 0.32, 0.025), tan)
+    _box(mesh, (x + dx * 0.32, y, h - 0.015), (dx * 0.32, dy * 0.92, 0.025), tan)
+    if label:
+        _box(
+            mesh, (x, y + dy / 2 + 0.002, h * 0.56), (dx * 0.30, 0.008, h * 0.20), label
+        )
+
+
+def _shelf_table(mesh, center, width, depth, top_z, wood):
+    x, y = center
+    leg = 0.045
+    _box(mesh, (x, y, top_z - 0.035), (width, depth, 0.07), wood)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            _box(
+                mesh,
+                (x + sx * (width / 2 - leg / 2), y + sy * (depth / 2 - leg / 2), 0.03),
+                (leg, leg, top_z - 0.01),
+                wood,
+            )
+    _box(mesh, (x, y, 0.22), (width * 0.86, depth * 0.84, 0.05), wood)
+
+
+def _bottle(mesh, center, z, height, radius, glass, cap):
+    x, y = center
+    outline = ((-0.02, 0.85), (0.68, 1), (0.86, 0.45), (0.98, 0.43), (1, 0.43))
+    rings = [
+        [
+            (
+                x + radius * r * math.cos(i * math.tau / 6),
+                y + radius * r * math.sin(i * math.tau / 6),
+                z + height * t,
+            )
+            for i in range(6)
+        ]
+        for t, r in outline
+    ]
+    mesh.face(list(reversed(rings[0])), glass)
+    for row, (low, high) in enumerate(zip(rings, rings[1:])):
+        for i in range(6):
+            j = (i + 1) % 6
+            mesh.face([low[i], low[j], high[j], high[i]], cap if row == 3 else glass)
+    mesh.face(rings[-1], cap)
+
+
+def _shears(mesh, center, z, metal, handle):
+    x, y = center
+    z -= 0.003
+    hinge = (x + 0.018, y, z)
+    for direction in (-1, 1):
+        lx = x - 0.051
+        ly = y + direction * 0.031
+        level = z + direction * 0.002
+        mesh.torus(lx, ly, level, 0.025, 0.007, handle, sides=5, rings=3)
+        _rod(mesh, (lx + 0.023, ly, level), hinge, 0.008, handle, 4)
+        _rod(
+            mesh,
+            hinge,
+            (x + 0.121, y - direction * 0.027, z + direction * 0.006),
+            0.0065,
+            metal,
+            4,
+        )
+
+
+def _leaf(mesh, center, length, width, angle, mat, thickness=0.008):
+    x, y, z = center
+    ux, uy = math.cos(angle), math.sin(angle)
+    vx, vy = -uy, ux
+    rows = []
+    sides, rings = 4, 2
+    for j in range(1, rings):
+        phi = -math.pi / 2 + j * math.pi / rings
+        row = []
+        for i in range(sides):
+            theta = i * math.tau / sides
+            major = math.cos(phi) * math.cos(theta) * length * 0.5
+            across = math.cos(phi) * math.sin(theta) * width * 0.5
+            depth = math.sin(phi) * thickness * 0.5
+            row.append(
+                (x + ux * major + vx * across, y + uy * major + vy * across, z + depth)
+            )
+        rows.append(row)
+    for i in range(sides):
+        j = (i + 1) % sides
+        mesh.face([(x, y, z - thickness / 2), rows[0][j], rows[0][i]], mat)
+        mesh.face([rows[-1][i], rows[-1][j], (x, y, z + thickness / 2)], mat)
+    for low, high in zip(rows, rows[1:]):
+        for i in range(sides):
+            j = (i + 1) % sides
+            mesh.face([low[i], low[j], high[j], high[i]], mat)
+
+
+def _flower(mesh, center, radius, yellow, center_mat, petals=10, petal_scale=0.32):
+    x, y, z = center
+    blossom = Mesh()
+    petals = min(petals, 8)
+    for i in range(petals):
+        angle = math.tau * i / petals
+        dx, dy = math.cos(angle), math.sin(angle)
+        base = (x + dx * radius * 0.30, y + dy * radius * 0.30, z)
+        tip = (x + dx * radius * 1.12, y + dy * radius * 1.12, z - 0.012)
+        mid = (x + dx * radius * 0.76, y + dy * radius * 0.76, z)
+        width = radius * petal_scale * 0.73
+        side = (mid[0] + dy * width, mid[1] - dx * width, z)
+        far = (mid[0] - dy * width, mid[1] + dx * width, z)
+        ring = (base, side, tip, far)
+        top = (mid[0], mid[1], z + 0.012)
+        bottom = (mid[0], mid[1], z - 0.011)
+        for j in range(4):
+            k = (j + 1) % 4
+            blossom.face([ring[j], ring[k], top], yellow)
+            blossom.face([ring[k], ring[j], bottom], yellow)
+    blossom.ellipsoid(
+        x, y, z + 0.004, radius * 0.56, radius * 0.56, 0.025, center_mat, 8, 2
+    )
+    for points, material, uv in blossom.faces:
+        # Lean the disc toward the source view while the centre stays on its stem.
+        bent = [(px, py, pz - 0.40 * ((px - x) + (py - y))) for px, py, pz in points]
+        mesh.face(bent, material, uv)
+
+
+def _flower_target(
+    mesh, root, ground_sy, sx, sy, size, materials, color="yellow", petals=10
+):
+    height = max(0.08, (ground_sy - sy) / K)
+    p = _screen_xy(sx, sy, height)
+    _rod(mesh, root, (p[0], p[1], p[2] + 0.004), 0.006, materials["green"], 6)
+    _flower(
+        mesh,
+        p,
+        size,
+        materials[color],
+        materials["wood"] if color == "yellow" else materials["soil"],
+        petals,
+    )
+    return p
+
+
+def _small_bloom_cluster(mesh, root, ground_sy, centers, mat, seed):
+    rng = random.Random(seed)
+    for sx, sy in centers:
+        z = max(0.12, (ground_sy - sy) / K)
+        point = _screen_xy(sx, sy, z)
+        _rod(mesh, root, (point[0], point[1], point[2] + 0.003), 0.004, mat, 5)
+        r = rng.uniform(0.018, 0.026)
+        mesh.ellipsoid(
+            point[0], point[1], point[2], r, r * 0.78, r * 0.60, mat, sides=5, rings=2
+        )
+
+
+def _greenery(
+    mesh,
+    root,
+    ground_sy,
+    bounds,
+    materials,
+    count,
+    seed,
+    size_range=(0.09, 0.18),
+    flower_color=None,
+):
+    rng = random.Random(seed)
+    x0, y0, x1, y1 = bounds
+    tips = []
+    for i in range(min(count, 18)):
+        sx = rng.uniform(x0, x1)
+        sy = rng.uniform(y0, y1)
+        depth = rng.uniform(-0.056, 0.112)
+        height = max(root[2] + 0.035, (ground_sy - sy) / K + depth * 0.81)
+        leaf_center = _screen_xy(sx, sy, height)
+        length = rng.uniform(*size_range)
+        angle = rng.uniform(0, math.tau)
+        mat = materials["green"] if i % 4 else materials["lightgreen"]
+        _leaf(
+            mesh,
+            leaf_center,
+            length,
+            length * rng.uniform(0.50, 0.72),
+            angle,
+            mat,
+            0.012,
+        )
+        _rod(
+            mesh,
+            (root[0], root[1], root[2] - 0.014),
+            leaf_center,
+            0.0053,
+            materials["darkgreen"],
+            4,
+        )
+        tips.append(leaf_center)
+    if flower_color:
+        # Sparse blooms sit at actual canopy tips rather than forming a flat card.
+        for i, point in enumerate(tips[::4]):
+            mesh.ellipsoid(
+                point[0],
+                point[1],
+                point[2] + 0.006,
+                0.027,
+                0.026,
+                0.016,
+                materials[flower_color],
+                5,
+                2,
+            )
+
+
+def _bud_shrub(
+    mesh,
+    root,
+    ground_sy,
+    bounds,
+    materials,
+    seed,
+    pink=True,
+    count=32,
+    flower_color=None,
+):
+    rng = random.Random(seed)
+    x0, y0, x1, y1 = bounds
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    rx, ry = (x1 - x0) / 2, (y1 - y0) / 2
+
+    def sample_canopy():
+        for _ in range(32):
+            sx, sy = rng.uniform(x0, x1), rng.uniform(y0, y1)
+            if ((sx - cx) / rx) ** 2 + ((sy - cy) / ry) ** 2 <= 1:
+                return sx, sy
+        return cx, cy
+
+    # A woody open branch skeleton supports the small flower clusters.
+    branch_points = []
+    for i in range(7):
+        sx, sy = sample_canopy()
+        z = max(root[2] + 0.06, (ground_sy - sy) / K)
+        tip = _screen_xy(sx, sy, z)
+        branch_points.append(tip)
+        _rod(
+            mesh,
+            (root[0], root[1], root[2] - 0.018),
+            (tip[0], tip[1], tip[2] + 0.009),
+            0.006 if i % 3 else 0.009,
+            materials["wood"],
+            4,
+        )
+    flower_mat = materials[flower_color or ("pink" if pink else "yellow")]
+    if root[2] < 0.60:
+        for i, (sx, sy) in enumerate(
+            (
+                (cx - rx * 0.38, cy + ry * 0.12),
+                (cx + rx * 0.39, cy + ry * 0.10),
+                (cx, cy - ry * 0.33),
+            )
+        ):
+            h = max(root[2] + 0.18, (ground_sy - sy) / K + 0.04 * (i - 1))
+            point = _screen_xy(sx, sy, h)
+            _rod(
+                mesh,
+                (root[0], root[1], root[2] - 0.02),
+                point,
+                0.007,
+                materials["wood"],
+                4,
+            )
+            mesh.ellipsoid(*point, 0.124, 0.100, 0.156, flower_mat, 6, 2)
+    for i in range(min(count, 7 if root[2] > 0.9 else 18)):
+        sx, sy = sample_canopy()
+        z = max(root[2] + 0.04, (ground_sy - sy) / K + rng.uniform(-0.064, 0.095))
+        point = _screen_xy(sx, sy, z)
+        nearest = min(
+            branch_points,
+            key=lambda b: (
+                (b[0] - point[0]) ** 2 + (b[1] - point[1]) ** 2 + (b[2] - point[2]) ** 2
+            ),
+        )
+        if math.dist(nearest, point) > 0.01:
+            anchor = tuple(p * 0.975 + q * 0.025 for p, q in zip(nearest, root))
+            _rod(mesh, anchor, point, 0.0045, materials["darkgreen"], 4)
+        r = rng.uniform(0.072, 0.121)
+        mesh.ellipsoid(*point, r, r * 0.73, r * 0.67, flower_mat, sides=5, rings=2)
+        if i % 2 == 0:
+            _leaf(
+                mesh,
+                point,
+                0.14,
+                0.073,
+                rng.uniform(0, math.tau),
+                materials["green"],
+                0.014,
+            )
+
+
+def _sunflower_plant(
+    mesh, root, pot_top, ground_sy, centers, leaf_bounds, materials, seed, leaf_count=44
+):
+    rng = random.Random(seed)
+    for i, (sx, sy, size) in enumerate(centers):
+        h = max(0.12, (ground_sy - sy) / K)
+        flower = _screen_xy(sx, sy, h)
+        _rod(
+            mesh,
+            root,
+            (flower[0], flower[1], flower[2] + 0.004),
+            0.009,
+            materials["darkgreen"],
+            7,
+        )
+        _flower(
+            mesh,
+            flower,
+            size,
+            materials["yellow"],
+            materials["wood"],
+            petals=14,
+            petal_scale=0.43,
+        )
+        # Petal lights are separate source-sampled petals; the darker outer edge
+        # retains the painted ring seen on the three individual source heads.
+    x0, y0, x1, y1 = leaf_bounds
+    small = all(size < 0.05 for _, _, size in centers)
+    for i in range(min(leaf_count, 9 if small else 25)):
+        sx = rng.uniform(x0, x1)
+        sy = rng.uniform(y0, ground_sy - 22)
+        height = max(root[2] + 0.045, (ground_sy - sy) / K)
+        leaf_center = _screen_xy(sx, sy, height)
+        length = rng.uniform(0.084, 0.135) if small else rng.uniform(0.254, 0.400)
+        angle = rng.uniform(0, math.tau)
+        _leaf(
+            mesh,
+            leaf_center,
+            length,
+            length * 0.62,
+            angle,
+            materials["green"] if i % 3 else materials["lightgreen"],
+            0.026,
+        )
+        _rod(
+            mesh,
+            (root[0], root[1], root[2] - 0.015),
+            leaf_center,
+            0.006,
+            materials["darkgreen"],
+            4,
+        )
+
+
+def _add_crate_stock(mesh, name, mats):
+    root = _screen_xy(63, 224, 0)
+    width, depth, height = 0.88, 0.84, 0.68
+    _crate(mesh, root[:2], width, depth, height, mats["wood"], mats["darkwood"])
+    _box(
+        mesh,
+        (root[0], root[1], height - 0.041),
+        (width - 0.009, depth - 0.009, 0.046),
+        mats["darkwood"],
+    )
+    if name.endswith("24"):
+        data = [
+            (43, 170, 0.135, 0.31, "terracotta", "pot"),
+            (76, 169, 0.135, 0.31, "terracotta", "pot"),
+            (37, 193, 0.20, 0.24, "white", "bowl"),
+            (68, 196, 0.20, 0.23, "white", "bowl"),
+            (98, 188, 0.135, 0.26, "white", "pot"),
+        ]
+    else:
+        data = [
+            (37, 164, 0.18, 0.38, "white", "urn"),
+            (62, 169, 0.13, 0.30, "terracotta", "pot"),
+            (83, 166, 0.13, 0.30, "terracotta", "pot"),
+            (67, 194, 0.19, 0.22, "gray", "bowl"),
+            (99, 188, 0.135, 0.26, "white", "pot"),
+        ]
+    for sx, sy, radius, h, category, shape in data:
+        z0 = height - 0.012
+        x, y, _ = _screen_xy(sx, sy, z0)
+        _lathe_pot(
+            mesh,
+            (x, y),
+            z0,
+            h,
+            radius,
+            mats[category],
+            mats["soil"],
+            sides=12,
+            shape=shape,
+        )
+
+
+def _add_boxed_supplies(mesh, name, mats):
+    if name.endswith("27"):
+        root = _screen_xy(61, 225, 0)
+        _carton(
+            mesh,
+            (root[0] - 0.18, root[1] + 0.16),
+            (0.37, 0.36, 0.35),
+            mats["tan"],
+            mats["soil"],
+            opening=True,
+            label=mats["white"],
+        )
+        _carton(
+            mesh,
+            (root[0] + 0.09, root[1] - 0.10),
+            (0.43, 0.42, 0.45),
+            mats["tan"],
+            mats["wood"],
+            opening=False,
+            label=mats["white"],
+        )
+        _carton(
+            mesh,
+            (root[0] - 0.12, root[1] - 0.16),
+            (0.35, 0.34, 0.42),
+            mats["tan"],
+            mats["wood"],
+            opening=False,
+            label=mats["white"],
+        )
+        for sx, sy, r, h, c in (
+            (89, 194, 0.16, 0.39, "white"),
+            (76, 211, 0.125, 0.27, "terracotta"),
+        ):
+            x, y, _ = _screen_xy(sx, sy, 0)
+            _lathe_pot(mesh, (x, y), 0, h, r, mats[c], mats["soil"], sides=12)
+    elif name.endswith("28"):
+        root = _screen_xy(63, 232, 0)
+        _crate(
+            mesh,
+            (root[0] - 0.23, root[1] + 0.03),
+            0.32,
+            0.34,
+            0.31,
+            mats["tan"],
+            mats["wood"],
+            slats=2,
+        )
+        _carton(
+            mesh,
+            (root[0] - 0.09, root[1] - 0.20),
+            (0.33, 0.30, 0.35),
+            mats["tan"],
+            mats["wood"],
+            opening=False,
+            label=mats["white"],
+        )
+        # Two nested terracotta stock pots at the foreground.
+        for z, r in ((0.0, 0.15), (0.16, 0.14)):
+            cx, cy, _ = _screen_xy(56, 223 - z * K, z)
+            _lathe_pot(mesh, (cx, cy), z, 0.27, r, mats["wood"], mats["soil"], sides=12)
+        pedestal = _screen_xy(88, 234, 0)
+        _box(mesh, (pedestal[0], pedestal[1], 0), (0.45, 0.42, 0.62), mats["gray"])
+        px, py, _ = _screen_xy(91, 190, 0.62)
+        top, soil = _lathe_pot(
+            mesh, (px, py), 0.62, 0.38, 0.17, mats["white"], mats["soil"], sides=12
+        )
+        _flower_target(mesh, soil, 239, 90, 142, 0.045, mats, color="purple", petals=7)
+        _greenery(mesh, soil, 239, (80, 156, 99, 179), mats, 12, 2801, (0.15, 0.23))
+
+
+def _add_florist_bench(mesh, name, mats):
+    sx = 34 if name.endswith("29") else 35
+    root = _screen_xy(sx, 221, 0)
+    _box(mesh, (root[0], root[1], 0), (0.44, 0.40, 0.86), mats["gray"])
+    bowl_center = _screen_xy(sx + 4, 173 if name.endswith("29") else 171, 0.86)
+    top, soil = _lathe_pot(
+        mesh,
+        bowl_center[:2],
+        0.86,
+        0.18,
+        0.34,
+        mats["black"],
+        mats["water"],
+        sides=14,
+        shape="bowl",
+    )
+    # Water is visible as a separate inset disk at the bowl's bottom.
+    if name.endswith("29"):
+        _flower_target(mesh, soil, 240, 44, 148, 0.047, mats, color="yellow", petals=8)
+        _small_bloom_cluster(
+            mesh,
+            soil,
+            240,
+            ((31, 124), (28, 119), (34, 117), (38, 122)),
+            mats["white"],
+            2902,
+        )
+        _bud_shrub(mesh, soil, 240, (51, 64, 87, 153), mats, 2901, pink=True, count=30)
+    else:
+        _flower_target(mesh, soil, 240, 30, 135, 0.052, mats, color="orange", petals=8)
+        _small_bloom_cluster(
+            mesh, soil, 240, ((24, 122), (27, 119), (31, 124)), mats["white"], 3003
+        )
+        _bud_shrub(
+            mesh,
+            soil,
+            240,
+            (48, 86, 91, 151),
+            mats,
+            3001,
+            pink=False,
+            count=17,
+            flower_color="orange",
+        )
+        # Purple flowering arm with its own support stem and visible leaves.
+        _small_bloom_cluster(
+            mesh, soil, 240, ((81, 121), (84, 124)), mats["purple"], 3002
+        )
+
+    table_center = _screen_xy(87, 222, 0)
+    _shelf_table(mesh, table_center[:2], 0.70, 0.36, 0.58, mats["wood"])
+    _carton(
+        mesh,
+        (table_center[0] - 0.20, table_center[1] + 0.26),
+        (0.30, 0.30, 0.32),
+        mats["tan"],
+        mats["wood"],
+        opening=False,
+        label=mats["pink"] if name.endswith("29") else mats["yellow"],
+    )
+    _carton(
+        mesh,
+        (table_center[0] + 0.02, table_center[1] + 0.30),
+        (0.27, 0.26, 0.24),
+        mats["tan"],
+        mats["wood"],
+        opening=False,
+        label=mats["yellow"]
+        if name.endswith("29")
+        else mats["orange"]
+        if "orange" in mats
+        else mats["pink"],
+    )
+    # Jars, a source-visible tall blue bottle and shears occupy the top shelf.
+    for idx, (dx, color) in enumerate(
+        ((-0.20, "white"), (-0.06, "gray"), (0.11, "blue"))
+    ):
+        _bottle(
+            mesh,
+            (table_center[0] + dx, table_center[1] - 0.09),
+            0.58,
+            0.16 if idx != 2 else 0.24,
+            0.045 if idx != 2 else 0.05,
+            mats[color],
+            mats["soil"],
+        )
+    _shears(
+        mesh,
+        (table_center[0] + 0.22, table_center[1] - 0.12),
+        0.59,
+        mats["metal"],
+        mats["pink"],
+    )
+    # Lower shelf has two small planted pots; leaf count and color differ by source.
+    for i, (dx, flower) in enumerate(((-0.12, "yellow"), (0.12, "white"))):
+        pcenter = (table_center[0] + dx, table_center[1] - 0.03)
+        top2, soil2 = _lathe_pot(
+            mesh, pcenter, 0.22, 0.18, 0.11, mats["white"], mats["soil"], sides=10
+        )
+        _greenery(
+            mesh,
+            soil2,
+            221,
+            (77 + i * 10, 191, 97 + i * 10, 215),
+            mats,
+            3,
+            3300 + i + int(name[-2:]),
+            (0.07, 0.13),
+            flower_color=flower,
+        )
+    # Ground boxes retain their independent contact patches.
+    floor = _screen_xy(67, 232, 0)
+    _carton(
+        mesh,
+        (floor[0] - 0.08, floor[1] + 0.12),
+        (0.31, 0.30, 0.28),
+        mats["tan"],
+        mats["wood"],
+        opening=False,
+        label=mats["pink"] if name.endswith("29") else mats["yellow"],
+    )
+    extra_floor = _screen_xy(87, 236, 0)
+    _carton(
+        mesh,
+        (extra_floor[0] + 0.05, extra_floor[1] + 0.02),
+        (0.23, 0.24, 0.20),
+        mats["tan"],
+        mats["wood"],
+        opening=False,
+        label=mats["yellow"] if name.endswith("29") else mats["orange"],
+    )
+
+
+def _pot_plant_group(mesh, name, mats):
+    if name.endswith("56"):
+        main = _screen_xy(57, 227, 0)
+        top, soil = _lathe_pot(
+            mesh,
+            main[:2],
+            0,
+            0.55,
+            0.22,
+            mats["white"],
+            mats["soil"],
+            sides=14,
+            shape="pot",
+        )
+        _bud_shrub(
+            mesh, soil, 227, (23, 102, 105, 173), mats, 5601, pink=True, count=50
+        )
+        small = _screen_xy(79, 228, 0)
+        top2, soil2 = _lathe_pot(
+            mesh, small[:2], 0, 0.26, 0.12, mats["wood"], mats["soil"], sides=12
+        )
+        centers = [(77, 204, 0.033), (88, 209, 0.032), (82, 216, 0.030)]
+        _sunflower_plant(
+            mesh,
+            soil2,
+            top2,
+            228,
+            centers,
+            (72, 205, 92, 226),
+            mats,
+            5602,
+            leaf_count=16,
+        )
+    elif name.endswith("57"):
+        left = _screen_xy(37, 234, 0)
+        top1, soil1 = _lathe_pot(
+            mesh, left[:2], 0, 0.35, 0.105, mats["white"], mats["soil"], sides=11
+        )
+        _rod(mesh, soil1, (soil1[0], soil1[1], 0.77), 0.012, mats["green"], 7)
+        for z, side in ((0.48, -1), (0.61, 1), (0.70, -1)):
+            _rod(
+                mesh,
+                (soil1[0], soil1[1], z),
+                (soil1[0] + side * 0.055, soil1[1], z + 0.08),
+                0.009,
+                mats["green"],
+                7,
+            )
+        center = _screen_xy(64, 235, 0)
+        top2, soil2 = _lathe_pot(
+            mesh, center[:2], 0, 0.32, 0.17, mats["wood"], mats["soil"], sides=13
+        )
+        _greenery(mesh, soil2, 235, (39, 136, 82, 180), mats, 50, 5701, (0.16, 0.27))
+        for i, (u, v) in enumerate(((58, 163), (61, 151), (64, 145))):
+            point = _screen_xy(u, v, (235 - v) / K + 0.045 * (i - 1))
+            _rod(
+                mesh,
+                (soil2[0], soil2[1], soil2[2] - 0.018),
+                point,
+                0.007,
+                mats["darkgreen"],
+                4,
+            )
+            mesh.ellipsoid(*point, 0.145, 0.124, 0.144, mats["green"], 6, 3)
+        right = _screen_xy(88, 235, 0)
+        top3, soil3 = _lathe_pot(
+            mesh, right[:2], 0, 0.29, 0.17, mats["white"], mats["soil"], sides=13
+        )
+        _greenery(
+            mesh,
+            soil3,
+            235,
+            (73, 177, 108, 208),
+            mats,
+            22,
+            5702,
+            (0.09, 0.17),
+            flower_color="blue",
+        )
+    else:
+        main = _screen_xy(52, 234, 0)
+        top, soil = _lathe_pot(
+            mesh,
+            main[:2],
+            0,
+            0.59,
+            0.21,
+            mats["wood"],
+            mats["soil"],
+            sides=14,
+            shape="urn",
+        )
+        _bud_shrub(mesh, soil, 234, (15, 128, 91, 186), mats, 5801, pink=True, count=54)
+        small = _screen_xy(79, 231, 0)
+        top2, soil2 = _lathe_pot(
+            mesh, small[:2], 0, 0.33, 0.13, mats["white"], mats["soil"], sides=11
+        )
+        _greenery(
+            mesh,
+            soil2,
+            231,
+            (68, 190, 92, 220),
+            mats,
+            16,
+            5802,
+            (0.06, 0.13),
+            flower_color="orange" if "orange" in mats else "yellow",
+        )
+
+
+def _sunflower_movedisplay(mesh, name, mats):
+    params = {
+        "robin_garden01_59": (
+            (63, 229),
+            [(55, 97, 0.155), (79, 91, 0.155), (76, 126, 0.145)],
+            (35, 129, 93, 200),
+        ),
+        "robin_garden01_60": (
+            (80, 232),
+            [(75, 99, 0.155), (96, 95, 0.155), (68, 128, 0.145)],
+            (49, 133, 109, 202),
+        ),
+        "robin_garden01_61": (
+            (42, 232),
+            [(35, 100, 0.155), (61, 95, 0.155), (51, 129, 0.145)],
+            (13, 133, 72, 205),
+        ),
+    }
+    (px, py), heads, bounds = params[name]
+    base = _screen_xy(px, py, 0)
+    top, soil = _lathe_pot(
+        mesh,
+        base[:2],
+        0,
+        0.47,
+        0.21,
+        mats["white"],
+        mats["soil"],
+        sides=16,
+        shape="urn",
+    )
+    _sunflower_plant(mesh, soil, top, py, heads, bounds, mats, int(name[-2:]) + 5900)
+
+
+def make(owner, name, props, values, image, images, source_art=None):
+    if owner != OWNER or name not in NAMES:
+        return None
+    if source_art is None or set(source_art).intersection(NAMES) != NAMES:
+        raise ValueError("all 13 source variants are required")
+    expected = {
+        "CustomName": "Ro-Floriculture",
+        "IsMoveAble": "",
+        "BlocksPlacement": "",
+    }
+    if any(props.get(key) != value for key, value in expected.items()):
+        raise ValueError(f"{name} metadata differs from the reviewed inventory")
+    source = _canvas(image, values)
+    mats = _materials(images, name, source)
+    mesh = Mesh()
+    if name.endswith(("24", "25")):
+        _add_crate_stock(mesh, name, mats)
+    elif name.endswith(("26",)):
+        root = _screen_xy(37, 223, 0)
+        _box(mesh, (root[0], root[1], 0), (0.48, 0.48, 0.66), mats["gray"])
+        right = _screen_xy(93, 222, 0)
+        _box(mesh, (right[0], right[1], 0), (0.45, 0.44, 0.64), mats["gray"])
+        tray = _screen_xy(39, 181, 0.66)
+        _box(mesh, (tray[0], tray[1], 0.66), (0.31, 0.27, 0.045), mats["black"])
+        plant = _screen_xy(41, 173, 0.705)
+        top, soil = _lathe_pot(
+            mesh, plant[:2], 0.705, 0.16, 0.105, mats["wood"], mats["soil"], sides=10
+        )
+        _greenery(mesh, soil, 223, (31, 145, 54, 165), mats, 12, 2601, (0.05, 0.11))
+        # Two distinct blue liquid bottles and the lidded tool case are source-observed.
+        for dx, height in ((66, 0.38), (78, 0.34)):
+            bx, by, _ = _screen_xy(dx, 172, 0.66)
+            _bottle(mesh, (bx, by), 0.64, height, 0.042, mats["blue"], mats["white"])
+        case = _screen_xy(96, 187, 0.64)
+        _box(mesh, (case[0], case[1], 0.64), (0.43, 0.26, 0.22), mats["wood"])
+        _rod(
+            mesh,
+            (case[0] - 0.20, case[1] + 0.132, 0.80),
+            (case[0] + 0.20, case[1] + 0.132, 0.80),
+            0.003,
+            mats["darkgreen"],
+            5,
+        )
+        _box(
+            mesh, (case[0], case[1] - 0.015, 0.86), (0.12, 0.025, 0.025), mats["white"]
+        )
+        scissors = _screen_xy(47, 186, 0.66)
+        _shears(mesh, scissors[:2], 0.656, mats["metal"], mats["pink"])
+        planter = _screen_xy(65, 234, 0)
+        _box(mesh, (planter[0], planter[1], 0), (0.33, 0.31, 0.36), mats["tan"])
+        _greenery(
+            mesh,
+            (planter[0], planter[1], 0.34),
+            234,
+            (48, 201, 82, 228),
+            mats,
+            18,
+            2602,
+            (0.06, 0.13),
+            flower_color="yellow",
+        )
+    elif name.endswith(("27", "28")):
+        _add_boxed_supplies(mesh, name, mats)
+    elif name.endswith(("29", "30")):
+        _add_florist_bench(mesh, name, mats)
+    elif name.endswith(("56", "57", "58")):
+        _pot_plant_group(mesh, name, mats)
+    else:
+        _sunflower_movedisplay(mesh, name, mats)
+    _apply_finishes(mesh, source, mats, images, name)
+    return (
+        mesh,
+        "Estate floriculture display with independently modeled finite containers, source-visible contents, plant structures and supports",
+    )

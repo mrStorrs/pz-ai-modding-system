@@ -13510,10 +13510,10 @@
         "robin_garden01_61"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_floriculture",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "c563596544bc0866d2b7b023b725eee7aba297c4",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -13559,10 +13559,10 @@
         "robin_garden02_40"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_floriculture2",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "c563596544bc0866d2b7b023b725eee7aba297c4",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -23692,8 +23692,9 @@
     },
     {
       "family": "estate_garden_floriculture2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-garden-floriculture2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-garden-floriculture2-parent",
+      "approved_commit": "c563596544bc0866d2b7b023b725eee7aba297c4"
     },
     {
       "family": "estate_garden_pergola_fs01",
@@ -23703,8 +23704,9 @@
     },
     {
       "family": "estate_garden_floriculture",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-garden-floriculture-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-garden-floriculture-parent",
+      "approved_commit": "c563596544bc0866d2b7b023b725eee7aba297c4"
     },
     {
       "family": "estate_garden_pergola_fs02",
@@ -25750,11 +25752,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "127/188 families reviewed and committed. Latest integration: paired-floriculture.",
-    "asset_commit": "e49c694037b2764b918b6726f658a52eaa901376",
-    "last_approved_asset_commit": "e49c694037b2764b918b6726f658a52eaa901376",
-    "visual_evidence": ".runtime/model-quality/estate-reference/planted_pairs-approved/comparisons",
-    "native_log": ".runtime/model-quality/estate-reference/planted_pairs-native.log",
+    "status": "129/188 families reviewed and committed. Latest integration: plant-stock-displays.",
+    "asset_commit": "c563596544bc0866d2b7b023b725eee7aba297c4",
+    "last_approved_asset_commit": "c563596544bc0866d2b7b023b725eee7aba297c4",
+    "visual_evidence": ".runtime/model-quality/estate-reference/potting_stations-approved/comparisons",
+    "native_log": ".runtime/model-quality/estate-reference/potting_stations-native.log",
     "pack": "cjsEstate393DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",

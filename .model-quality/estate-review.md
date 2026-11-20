@@ -1,10 +1,10 @@
 # cjsEstate393DModels source quality review
 
-2026-11-20. **127/188 families and 442/610 variants reviewed.**
+2026-11-20. **129/188 families and 462/610 variants reviewed.**
 
-61 families and 168 variants remain. In-game checks remain pending.
+59 families and 148 variants remain. In-game checks remain pending.
 
-Current native budget: 232,146 triangles, maximum 1,490, 15 atlas pages, 144,834,560 RGBA
+Current native budget: 253,132 triangles, maximum 1,490, 15 atlas pages, 144,834,560 RGBA
 bytes with four mip levels (138.12 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -292,3 +292,28 @@ Rollback `.runtime/model-quality/estate-paired-floriculture-before-20261120-0342
 and 7 verified configurations.
 
 Approved paired-floriculture integration: `e49c694037b2764b918b6726f658a52eaa901376`.
+
+
+## Garden supply crates and potting displays
+
+Reviewed two families and 20 variants. Crates now have full-height wood
+slats, a supported floor beneath the pots and fitted grain from the
+original views. The trays, cartons, bottles and shears each rest on a
+physical surface. The three sunflowers have distinct tilted heads and
+broad leaves, and the other potted displays have their own stems and
+flower colors. Dense shrubs still read as fewer, larger clusters than
+the original art.
+
+The two native scopes passed 21,756 triangles and 1,402 closed, supported
+components. Exact source checks rejected 318 changes. Final packed
+geometry and stable texel samples matched the reviewed exports.
+
+The native pack passed all 610 bindings at 253,132
+triangles, with a 1,490 triangle maximum and 15
+shared atlas pages. The four-mip unpadded budget is 138.12 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `estate-plant-stock-displays-geometry-delta.json`.
+Rollback `.runtime/model-quality/estate-plant-stock-displays-before-20261120-035258` holds 653 verified mod files
+and 7 verified configurations.
+
+Approved plant-stock-displays integration: `c563596544bc0866d2b7b023b725eee7aba297c4`.
