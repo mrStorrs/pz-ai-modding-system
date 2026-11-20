@@ -4804,7 +4804,7 @@
     },
     "cjsGrapeseed3DModels": {
       "source": "cjsGrapeseed3DModels",
-      "review_commit": "84a35fc901b87021847ee35b4dab1916b8682ecb",
+      "review_commit": "47c8f66a26856bf7018bc1115e6818392db3a69f",
       "installed_commit": "c40ded383db7d2de9719eecaefb0d23e5d4c1e28",
       "runtime": "pending",
       "families": {
@@ -5033,8 +5033,9 @@
             "location_garden_goods_01_62",
             "location_garden_goods_01_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-floor-approved/comparisons",
+          "review_commit": "47c8f66a26856bf7018bc1115e6818392db3a69f"
         },
         "c26eecc17d3d": {
           "label": "location_garden_goods_01 / Decorative Plant",
@@ -5180,8 +5181,9 @@
           "sprites": [
             "location_garden_goods_02_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-floor-approved/comparisons",
+          "review_commit": "47c8f66a26856bf7018bc1115e6818392db3a69f"
         },
         "cae1a0badae2": {
           "label": "location_garden_goods_02 / Black Hose",
@@ -5189,8 +5191,9 @@
             "location_garden_goods_02_42",
             "location_garden_goods_02_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-floor-approved/comparisons",
+          "review_commit": "47c8f66a26856bf7018bc1115e6818392db3a69f"
         },
         "fc32e31e53cb": {
           "label": "location_garden_goods_02 / Green Hose",
@@ -5198,8 +5201,9 @@
             "location_garden_goods_02_40",
             "location_garden_goods_02_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-floor-approved/comparisons",
+          "review_commit": "47c8f66a26856bf7018bc1115e6818392db3a69f"
         },
         "f1a267f9ea33": {
           "label": "location_garden_goods_02 / Scrap",
@@ -5210,16 +5214,18 @@
             "location_garden_goods_02_51",
             "location_garden_goods_02_52"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-floor-approved/comparisons",
+          "review_commit": "47c8f66a26856bf7018bc1115e6818392db3a69f"
         },
         "ef59e7931a0a": {
           "label": "location_garden_goods_02 / Soccer Ball",
           "sprites": [
             "location_garden_goods_02_36"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-floor-approved/comparisons",
+          "review_commit": "47c8f66a26856bf7018bc1115e6818392db3a69f"
         },
         "d444e649e3b6": {
           "label": "location_garden_goods_02 / Beware of Dog / Sign",
@@ -5276,8 +5282,9 @@
             "location_garden_goods_02_44",
             "location_garden_goods_02_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-floor-approved/comparisons",
+          "review_commit": "47c8f66a26856bf7018bc1115e6818392db3a69f"
         },
         "41a05f13a673": {
           "label": "location_garden_goods_02 / Maroon / Scrap Metal",
@@ -5285,8 +5292,9 @@
             "location_garden_goods_02_46",
             "location_garden_goods_02_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-floor-approved/comparisons",
+          "review_commit": "47c8f66a26856bf7018bc1115e6818392db3a69f"
         },
         "6f851e5b58d0": {
           "label": "location_garden_goods_02 / Security Alert / Sign",

@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import grapeseed_floor_placeables
+import grapeseed_garden_floor_props
 import grapeseed_prints_and_fabric
 import grapeseed_road_signs
 import grapeseed_store_furniture
@@ -32,6 +33,7 @@ STAGES = (
     ("prints-and-fabric", grapeseed_prints_and_fabric),
     ("road-signs", grapeseed_road_signs),
     ("street-furniture", grapeseed_street_furniture),
+    ("garden-floor-props", grapeseed_garden_floor_props),
 )
 
 

@@ -1,6 +1,6 @@
 # Grapeseed source quality review
 
-**52 of 82 families and 149 of 267 variants reviewed.**
+**60 of 82 families and 172 of 267 variants reviewed.**
 
 The first three working models remain byte-identical to `b318191`. The toolbox,
 cabinet and safe use ten original sprite bindings. The original OBJ, MTL and
@@ -134,3 +134,12 @@ regressions passed. Rollback
 contains 294 verified mod files and seven verified configurations.
 
 Approved asset commit `84a35fc901b87021847ee35b4dab1916b8682ecb`.
+
+
+## Garden debris and loose props
+
+The 23 variants use fitted solid rocks and balls, hollow wound hoses, corrugated sheet metal, planks, and loose brick assemblies. All 23 scenes passed closure and support across 168 parts. Fixed-camera silhouette overlap is .807–.908 for rocks, .903–.910 for balls, .635–.691 for hoses, .689–.735 for corrugated pieces, and .644 and .808 for brick piles. The revised plank pair reaches .885.
+
+All 23 packed assets match their approved exports. The 252 outside assets retain their bytes. The source checks rejected all 138 drift cases and reproduced all 35 material fields in reverse order. The full native pack passed with 62,664 triangles and a 63,000 triangle cap. All 316 offline regressions passed. Rollback `.runtime/model-quality/grapeseed-garden-floor-props-before-20261120-012948` contains 296 verified mod files and seven configurations.
+
+Approved asset commit `47c8f66a26856bf7018bc1115e6818392db3a69f`.

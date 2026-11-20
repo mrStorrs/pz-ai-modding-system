@@ -25532,11 +25532,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "52/82 families reviewed and committed. All street furniture and trash variants verified.",
-    "asset_commit": "84a35fc901b87021847ee35b4dab1916b8682ecb",
-    "last_approved_asset_commit": "84a35fc901b87021847ee35b4dab1916b8682ecb",
-    "visual_evidence": ".runtime/model-quality/grapeseed-reference-parent/street-final/comparisons",
-    "native_log": ".runtime/model-quality/grapeseed-reference-parent/street-native.log",
+    "status": "60/82 families reviewed and committed. Garden rocks, balls, hoses and loose material are verified.",
+    "asset_commit": "47c8f66a26856bf7018bc1115e6818392db3a69f",
+    "last_approved_asset_commit": "47c8f66a26856bf7018bc1115e6818392db3a69f",
+    "visual_evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-floor-approved/comparisons",
+    "native_log": ".runtime/model-quality/grapeseed-reference-parent/garden-floor-native.log",
     "pack": "cjsGrapeseed3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",

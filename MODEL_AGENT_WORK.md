@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsGrapeseed3DModels` at reviewed asset commit `84a35fc901b87021847ee35b4dab1916b8682ecb`.
+**Current pack** `cjsGrapeseed3DModels` at reviewed asset commit `47c8f66a26856bf7018bc1115e6818392db3a69f`.
 
-52/82 families reviewed and committed. All street furniture and trash variants verified.
+60/82 families reviewed and committed. Garden rocks, balls, hoses and loose material are verified.
 
-[Latest visual evidence](.runtime/model-quality/grapeseed-reference-parent/street-final/comparisons) · [Native verification](.runtime/model-quality/grapeseed-reference-parent/street-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/grapeseed-reference-parent/garden-floor-approved/comparisons) · [Native verification](.runtime/model-quality/grapeseed-reference-parent/garden-floor-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
