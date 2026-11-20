@@ -2960,8 +2960,8 @@
       }
     },
     "cjsEstate393DModels": {
-      "source": "cjsEstate393DModels",
-      "review_commit": "bd3a15cb8568f10ecdf146ab2e10e59afb80c7eb",
+      "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
+      "review_commit": "d19b0dea7e76799af676568389d0b11f5dc78997",
       "installed_commit": "bd3a15cb8568f10ecdf146ab2e10e59afb80c7eb",
       "runtime": "pending",
       "families": {
@@ -3178,8 +3178,9 @@
             "robin_cooking01_4",
             "robin_cooking01_6"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/counters-approved/comparisons",
+          "review_commit": "d19b0dea7e76799af676568389d0b11f5dc78997"
         },
         "b7ff26d5fe57": {
           "label": "robin_cooking01 / Ro-Miku Lab-CM / Counter",
@@ -3189,8 +3190,9 @@
             "robin_cooking01_5",
             "robin_cooking01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/counters-approved/comparisons",
+          "review_commit": "d19b0dea7e76799af676568389d0b11f5dc78997"
         },
         "40e546e73cb6": {
           "label": "robin_cooking01 / Ro-Miku Lab-CS / Sink",
@@ -3198,8 +3200,9 @@
             "robin_cooking01_54",
             "robin_cooking01_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/counters-approved/comparisons",
+          "review_commit": "d19b0dea7e76799af676568389d0b11f5dc78997"
         },
         "3b40a006c580": {
           "label": "robin_cooking01 / Ro-Miku MK-BCC / Counter",
@@ -3209,8 +3212,9 @@
             "robin_cooking01_14",
             "robin_cooking01_8"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/counters-approved/comparisons",
+          "review_commit": "d19b0dea7e76799af676568389d0b11f5dc78997"
         },
         "f8b68654ad44": {
           "label": "robin_cooking01 / Ro-Miku MK-BCM / Counter",
@@ -3220,8 +3224,9 @@
             "robin_cooking01_15",
             "robin_cooking01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/counters-approved/comparisons",
+          "review_commit": "d19b0dea7e76799af676568389d0b11f5dc78997"
         },
         "67a3961cee65": {
           "label": "robin_cooking01 / Ro-Miku MK-WCC / Counter",
@@ -3231,8 +3236,9 @@
             "robin_cooking01_44",
             "robin_cooking01_46"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/counters-approved/comparisons",
+          "review_commit": "d19b0dea7e76799af676568389d0b11f5dc78997"
         },
         "bf91681f11a2": {
           "label": "robin_cooking01 / Ro-Miku MK-WCH / Counter",
@@ -3240,8 +3246,9 @@
             "robin_cooking01_52",
             "robin_cooking01_53"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/counters-approved/comparisons",
+          "review_commit": "d19b0dea7e76799af676568389d0b11f5dc78997"
         },
         "8870d633098e": {
           "label": "robin_cooking01 / Ro-Miku MK-WCM / Counter",
@@ -3251,8 +3258,9 @@
             "robin_cooking01_45",
             "robin_cooking01_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/counters-approved/comparisons",
+          "review_commit": "d19b0dea7e76799af676568389d0b11f5dc78997"
         },
         "8e3466d6f2a7": {
           "label": "robin_cooking01 / Ro-Miku MK-WCS / Sink",
@@ -3262,8 +3270,9 @@
             "robin_cooking01_50",
             "robin_cooking01_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/counters-approved/comparisons",
+          "review_commit": "d19b0dea7e76799af676568389d0b11f5dc78997"
         },
         "3d0415f4386a": {
           "label": "robin_cooking01 / Ro-Miku Pub-BC / Counter",
@@ -3273,8 +3282,9 @@
             "robin_cooking01_20",
             "robin_cooking01_22"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/counters-approved/comparisons",
+          "review_commit": "d19b0dea7e76799af676568389d0b11f5dc78997"
         },
         "dcb4a339c15b": {
           "label": "robin_cooking01 / Ro-Miku Pub-BM / Counter",
@@ -3284,8 +3294,9 @@
             "robin_cooking01_21",
             "robin_cooking01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/counters-approved/comparisons",
+          "review_commit": "d19b0dea7e76799af676568389d0b11f5dc78997"
         },
         "1fad698325d4": {
           "label": "robin_cooking01 / Ro-Miku Pub-HC / Chair",

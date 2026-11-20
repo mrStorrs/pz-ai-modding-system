@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsConstown3DModels` at reviewed asset commit `bb5ff2355303895bc843cba1be6b9229047bcdfc`.
+**Current pack** `cjsEstate393DModels` at reviewed asset commit `d19b0dea7e76799af676568389d0b11f5dc78997`.
 
-91/91 Constown families reviewed. Complete pack installed and verified. Estate 39 is next.
+11/188 families reviewed and committed. Latest integration: shop-and-lab-counters.
 
-[Latest visual evidence](.runtime/model-quality/constown-reference/wall_displays-approved/comparisons) · [Native verification](.runtime/model-quality/constown-reference/wall_displays-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/estate-reference/counters-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/counters-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
@@ -14,7 +14,7 @@ Read this checkpoint and query the current pack from the workspace root.
 Add `--family` with the ledger ID or exact sprite ID to show one family's evidence.
 
 ```sh
-python3 .tools/pz-model-packs/quality_tracker.py --pack cjsConstown3DModels --limit 12
+python3 .tools/pz-model-packs/quality_tracker.py --pack cjsEstate393DModels --limit 12
 ```
 
 - Compare every variant to its source and inspect the actual exported front, rear, side and assembled views. Run native loading and relevant geometry checks per family.
