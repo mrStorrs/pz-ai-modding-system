@@ -240,3 +240,7 @@ Rollback `/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/catha
 before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
 
 Approved final-furniture integration: `0fe1c7e58f453c95434100a1df6eebedb147cc79`.
+
+## Live installation
+
+Installed commit `0fe1c7e58f453c95434100a1df6eebedb147cc79` through the existing live symlink with the game closed. The live pack contains all 256 reviewed bindings. The rollback `/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/cathaya-live-before-20261120-005004` contains 274 verified mod files and 7 verified configurations. The configuration hashes matched after installation. In-game placement, camera appearance and measured frame times remain pending.
