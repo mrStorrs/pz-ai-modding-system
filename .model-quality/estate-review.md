@@ -1,11 +1,11 @@
 # cjsEstate393DModels source quality review
 
-2026-11-20. **42/188 families and 144/610 variants reviewed.**
+2026-11-20. **66/188 families and 234/610 variants reviewed.**
 
-146 families and 466 variants remain. In-game checks remain pending.
+122 families and 376 variants remain. In-game checks remain pending.
 
-Current native budget: 42,578 triangles, maximum 1,308, 9 atlas pages, 56,053,760 RGBA
-bytes with four mip levels (53.46 MiB).
+Current native budget: 83,174 triangles, maximum 1,308, 10 atlas pages, 83,558,400 RGBA
+bytes with four mip levels (79.69 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -67,3 +67,42 @@ Rollback `.runtime/model-quality/estate-prints-and-rugs-before-20261120-024605` 
 and 7 verified configurations.
 
 Approved prints-and-rugs integration: `eb2678c9c7e119de5914f7092aae94ed9b9b5698`.
+
+
+## Beds, tables, cabinets, and bath fixtures
+
+Reviewed 24 families and 90 variants from the original source. The joined
+double bed has pillows, a duvet, a separate wood frame, and its source
+checker comforter. Both pool tables have modeled rails and pockets or a
+separate ball tray. The long desk retains the joined top, speaker and
+woofer, controls, cable, and supports. I connected the chair back and
+lowered its footrest to match the original. The wall-mounted vanities now
+fit the original height with open wells, raised rims, and paired rear
+brackets. The floor shading underneath the original vanity is part of its
+sprite rather than a physical object. The bath shelf organizer rests at
+the native tabletop height. The recycling bins have open wells, source
+symbols on the observed sides, and consistent aqua paint on their reverse.
+
+The comparison sheets cover 62 source-facing assemblies and independent
+variants. Every scene passed physical support and outward closure checks.
+Glass retains the source transmission and is drawn with alpha dithering by
+Viewpoint. The opaque offline preview omits much of that low-alpha area.
+The audit found 397 potentially missing used furniture and decoration
+variants represented in the 610-sprite pack. The 16 other reported entries
+are solid terrain floors with the FloorTile placement type. The full
+source membership and exact source file digests are recorded in the
+source-scope receipt.
+
+The final build matched 131,016 texel samples on the new variants and
+39,497 on the other 520, including five boundary samples resolved by the
+same rounding normalization. Source tests rejected 898 drift cases.
+
+The native pack passed all 610 bindings at 83,174
+triangles, with a 1,308 triangle maximum and 10
+shared atlas pages. The four-mip unpadded budget is 79.69 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `estate-furnishings-and-bath-geometry-delta.json`.
+Rollback `.runtime/model-quality/estate-furnishings-and-bath-before-20261120-025018` holds 641 verified mod files
+and 7 verified configurations.
+
+Approved furnishings-and-bath integration: `5952500e2bd92221f47b95237df95839512b9461`.
