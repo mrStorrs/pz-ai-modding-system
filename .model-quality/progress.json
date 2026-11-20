@@ -22086,7 +22086,7 @@
     },
     "cjsWillowbrookBastion3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsWillowbrookBastion3DModels",
-      "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40",
+      "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735",
       "installed_commit": "298774408e840a36c2e2905650f5dfc04d8fcd90",
       "runtime": "pending",
       "families": {
@@ -23010,8 +23010,9 @@
             "zhb6_22",
             "zhb6_28"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "19a07a19deb2": {
           "label": "zhb6 / Flower / Drawers",
@@ -23021,8 +23022,9 @@
             "zhb6_46",
             "zhb6_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "62620d171ac9": {
           "label": "zhb6 / Heguangzhe / Bed",
@@ -23128,8 +23130,9 @@
             "zhb6_38",
             "zhb6_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "0b77726b8218": {
           "label": "zhb6 / Write / Bed",
@@ -23202,8 +23205,9 @@
             "zhb7_31",
             "zhb7_32"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "0fcf0e3bd6db": {
           "label": "zhb7 / Bl / Painting",
@@ -23313,8 +23317,9 @@
           "sprites": [
             "zhb7_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "84635b334346": {
           "label": "zhb7 / Zhena / Bed",
@@ -23340,8 +23345,9 @@
             "zhb7_12",
             "zhb7_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "bbfb8394fc8e": {
           "label": "zhb7 / wood2 / Wardrobe",
@@ -23352,8 +23358,9 @@
             "zhb7_28",
             "zhb7_34"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "f6008a0beba4": {
           "label": "zhb8 / Yamcha",
@@ -23402,8 +23409,9 @@
             "zhb8_17",
             "zhb8_18"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "37067129d48b": {
           "label": "zhb8 / Bar / Counter",
@@ -23417,8 +23425,9 @@
             "zhb8_8",
             "zhb8_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "19cdebaa8f08": {
           "label": "zhb8 / Crate / Mt",
@@ -23426,8 +23435,9 @@
             "zhb8_25",
             "zhb8_26"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "97789be7a03a": {
           "label": "zhb8 / Denggao / Painting",
@@ -23518,8 +23528,9 @@
             "zhb8_19",
             "zhb8_20"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "642ad58ba06a": {
           "label": "zhb8 / WoW / Painting",
@@ -23645,8 +23656,9 @@
             "zhb9_75",
             "zhb9_76"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "b223cd92fb35": {
           "label": "zhb9 / Manhua / Painting",
@@ -23761,8 +23773,9 @@
             "zhb9_53",
             "zhb9_54"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "ce486b362162": {
           "label": "zhb9 / Yellow / Table",
@@ -23787,8 +23800,9 @@
             "zhb9_71",
             "zhb9_72"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "2a6dad5ebb07": {
           "label": "zhbkda / 2B / Painting",
@@ -24045,8 +24059,9 @@
             "zmeiya_70",
             "zmeiya_71"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "4b3838dfcf23": {
           "label": "zmeiya / Fancy wood / Wardrobe",
@@ -24056,8 +24071,9 @@
             "zmeiya_50",
             "zmeiya_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "96f218bb2604": {
           "label": "zmeiya / Green wood / Wardrobe",
@@ -24067,8 +24083,9 @@
             "zmeiya_26",
             "zmeiya_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "e78d337447e1": {
           "label": "zmeiya / Large / Table",
@@ -24152,16 +24169,18 @@
             "zmeiya_79",
             "zmeiya_96"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         },
         "30cdafdb5ac6": {
           "label": "zmeiya / z1Fancy White / z1Wardrobe",
           "sprites": [
             "zmeiya_97"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
+          "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         }
       }
     }
