@@ -78,6 +78,26 @@ SOURCE_PROPS = {
     }.items()
 }
 
+BROWN_NAMES = tuple(f"trash_containers_tk_01_{index}" for index in range(56, 64))
+BROWN_PREFIX = "community_closed_brown_dumpsters_"
+BROWN_TO_GREEN = dict(zip(BROWN_NAMES, NAMES))
+BROWN_SOURCE_VALUES = {'trash_containers_tk_01_56': [220, 254, 101, 109, 27, 135, 128, 256],
+ 'trash_containers_tk_01_57': [111, 216, 107, 107, 2, 149, 128, 256],
+ 'trash_containers_tk_01_58': [228, 150, 105, 102, 19, 149, 128, 256],
+ 'trash_containers_tk_01_59': [115, 0, 113, 105, 0, 135, 128, 256],
+ 'trash_containers_tk_01_60': [0, 179, 109, 108, 19, 133, 128, 256],
+ 'trash_containers_tk_01_61': [335, 150, 101, 106, 0, 146, 128, 256],
+ 'trash_containers_tk_01_62': [323, 258, 100, 104, 28, 146, 128, 256],
+ 'trash_containers_tk_01_63': [115, 107, 111, 107, 0, 133, 128, 256]}
+BROWN_SOURCE_RGBA = {'trash_containers_tk_01_56': 'e852e7c8f61bf0357c94d777d779868a466d70482a6a0307a01c0bdce7c2b6d6',
+ 'trash_containers_tk_01_57': 'c97d32ec38c637c5f20fb408a347b89cc367e6eb566cfc667d70525a7e448696',
+ 'trash_containers_tk_01_58': 'fb82f0e0225eb12b4116abb761f962f93c7f88864de5f680a53936bc5aac0a5f',
+ 'trash_containers_tk_01_59': 'cb59876818b1e2406d5194f842a4fb5de2ff2fb659c1fcd6a791babafcbe062e',
+ 'trash_containers_tk_01_60': '08832bda0c6f068ac3efc45ce1aa6cc6171abe034706166d928fa0d323535a15',
+ 'trash_containers_tk_01_61': '0fd3044bdebe2433991581f3385a647736f88e6ec5c86e0e6d197e05b7fb74ba',
+ 'trash_containers_tk_01_62': 'c0b1f523f09b7272a2fdca9fed245d3261298003f33562679ec0fc44612a999f',
+ 'trash_containers_tk_01_63': '0666a02eb10f27ddcb6d21a5e2a659f39c32267427a7af609e9d886ad2eeb9aa'}
+
 # The source grids divide the body at its exact center without a visible front seam.
 SECTION_X = ((-0.125, 0.5), (0.5, 1.125))
 BODY_Y = (-0.49, 0.49)
@@ -98,6 +118,14 @@ SOURCE_VIEW_OFFSETS = {
 }
 
 
+BROWN_VIEW_OFFSETS = {
+    "E": (-0.046875, -0.03125),
+    "S": (-0.03515625, -0.04296875),
+    "W": (-0.046875, -0.046875),
+    "N": (-0.02734375, -0.05078125),
+}
+
+
 def _median_color(pixels, fallback):
     if not pixels:
         return tuple(fallback)
@@ -107,18 +135,21 @@ def _median_color(pixels, fallback):
     )
 
 
-def _palette(source_art):
+def _is_body_paint(pixel, brown):
+    r, g, b = pixel
+    if brown:
+        return g * 1.16 < r < g * 1.70 and b * 1.14 < g < b * 1.85 and r > 40
+    return g > r * 1.18 and g > b * 1.08
+
+
+def _palette(source_art, brown=False):
     samples = [
         pixel[:3]
         for name in NAMES
         for pixel in source_art[name][1].convert("RGBA").getdata()
         if pixel[3] >= 180
     ]
-    green = [
-        pixel
-        for pixel in samples
-        if pixel[1] > pixel[0] * 1.18 and pixel[1] > pixel[2] * 1.08
-    ]
+    paint = [pixel for pixel in samples if _is_body_paint(pixel, brown)]
     neutral = [pixel for pixel in samples if max(pixel) - min(pixel) < 30]
     steel = [pixel for pixel in neutral if 90 <= sum(pixel) / 3 <= 190]
     dark = [pixel for pixel in neutral if sum(pixel) / 3 < 85]
@@ -130,14 +161,16 @@ def _palette(source_art):
     lid_ridge = _median_color(
         [pixel for pixel in neutral if 80 <= sum(pixel) / 3 <= 120], (91, 93, 91)
     )
-    lid_ridge = tuple(round(channel * 0.82) for channel in lid_ridge)
+    lid_ridge = tuple(round(channel * (0.73 if brown else 0.82)) for channel in lid_ridge)
     return {
-        "green": _median_color(green, (72, 96, 55)),
+        "green": _median_color(paint, (104, 73, 56) if brown else (72, 96, 55)),
         "green_edge": _median_color(
-            [pixel for pixel in green if sum(pixel) > 285], (104, 132, 78)
+            [pixel for pixel in paint if sum(pixel) > (260 if brown else 285)],
+            (130, 91, 68) if brown else (104, 132, 78)
         ),
         "green_dark": _median_color(
-            [pixel for pixel in green if sum(pixel) < 210], (43, 65, 38)
+            [pixel for pixel in paint if sum(pixel) < 210],
+            (78, 54, 43) if brown else (43, 65, 38)
         ),
         "lid": _median_color([pixel for pixel in dark if pixel[0] < 75], (45, 47, 45)),
         "lid_ridge": lid_ridge,
@@ -159,18 +192,18 @@ def _palette(source_art):
     }
 
 
-def _project_surface(point, facing):
+def _project_surface(point, facing, brown):
     x, y, z = point
     if facing == "N":
         x, y = 1.0 - x, -y
-    dx, dy = SOURCE_VIEW_OFFSETS[facing]
+    dx, dy = (BROWN_VIEW_OFFSETS if brown else SOURCE_VIEW_OFFSETS)[facing]
     return (
         64 + 64 * (x + dx - y - dy) + SOURCE_TEX_OFFSET[facing],
         256 + 32 * (x + dx + y + dy) - 78.383666 * z,
     )
 
 
-def _source_surface_bounds(facing, end):
+def _source_surface_bounds(facing, end, brown):
     x0, x1 = SECTION_X[0][0], SECTION_X[1][1]
     y0, y1 = BODY_Y[0] + 0.018, BODY_Y[1] - 0.018
     if end:
@@ -178,20 +211,20 @@ def _source_surface_bounds(facing, end):
     else:
         y0 = y1 = y1 if facing == "S" else y0
     corners = [
-        _project_surface(_fit_point(x, y, z), facing)
+        _project_surface(_fit_point(x, y, z, brown), facing, brown)
         for x in (x0, x1)
         for y in (y0, y1)
-        for z in (BODY_BOTTOM, BODY_TOP)
+        for z in (0 if brown else BODY_BOTTOM, BODY_TOP)
     ]
     us, vs = zip(*corners)
     return floor(min(us)) - 2, floor(min(vs)) - 2, ceil(max(us)) + 3, ceil(max(vs)) + 3
 
 
-def _make_source_texture(images, source_art, facing, end, bounds):
-    key = PREFIX + "coating_" + facing + ("_end" if end else "_side")
+def _make_source_texture(images, source_art, facing, end, bounds, prefix, brown):
+    key = prefix + "coating_" + facing + ("_end" if end else "_side")
     if key in images:
         return key
-    base = images[PREFIX + "green"].getpixel((7, 7))
+    base = images[prefix + "green"].getpixel((7, 7))
     left, top, right, bottom = bounds
     image = Image.new("RGBA", (right - left, bottom - top), base)
     for name in FACING_NAMES[facing]:
@@ -203,7 +236,7 @@ def _make_source_texture(images, source_art, facing, end, bounds):
     if end:
         # The hood and latch already have depth. Their gray source pixels are not paint.
         end_x = SECTION_X[1][1] if facing == "S" else SECTION_X[0][0]
-        anchor_u, anchor_v = _project_surface(_fit_point(end_x, 0, 0), facing)
+        anchor_u, anchor_v = _project_surface(_fit_point(end_x, 0, 0, brown), facing, brown)
         pixels = list(image.getdata())
         coating = []
         hardware = []
@@ -213,19 +246,22 @@ def _make_source_texture(images, source_art, facing, end, bounds):
                 z = (anchor_v - top - row - 0.5 - offset_u * 0.5) / 78.383666
                 index = row * image.width + column
                 r, g, b, _ = pixels[index]
-                if (
-                    abs(offset_u) < 30
-                    and 0.29 < z < 0.67
-                    and g > r * 1.10
-                    and g > b * 1.10
-                ):
-                    coating.append((column, row))
-                if (
-                    abs(offset_u) < 30
-                    and 0.29 < z < 0.67
-                    and max(r, g, b) - min(r, g, b) < 30
-                ):
-                    hardware.append(index)
+                in_lock_zone = (
+                    abs(offset_u) < (42 if brown else 30)
+                    and (0.21 if brown else 0.29) < z < 0.67
+                )
+                if not in_lock_zone:
+                    continue
+                if brown:
+                    if _is_body_paint((r, g, b), True) and g >= 47:
+                        coating.append((column, row))
+                    elif max(r, g, b) - min(r, g, b) < 35 or g < 47:
+                        hardware.append(index)
+                else:
+                    if g > r * 1.10 and g > b * 1.10:
+                        coating.append((column, row))
+                    if max(r, g, b) - min(r, g, b) < 30:
+                        hardware.append(index)
         if coating and hardware:
             nearest = nearest_pixels(coating, image.width, image.height)
             for index in hardware:
@@ -239,8 +275,7 @@ def _make_source_texture(images, source_art, facing, end, bounds):
     return key
 
 
-def _flat(images, label, rgb):
-    key = PREFIX + label
+def _flat(images, key, rgb):
     if key not in images:
         image = Image.new("RGBA", (16, 16))
         for y in range(image.height):
@@ -322,31 +357,36 @@ def _add_wedge(mesh, x0, x1, y0, y1, zbase, zrear, zfront, material):
         _oriented_face(mesh, [lower[i], lower[j], upper[j], upper[i]], material, center)
 
 
-def _fit_point(x, y, z):
-    return 0.5 + (x - 0.5) * SOURCE_FIT_X, y * SOURCE_FIT_Y, z * SOURCE_FIT_Z_SCALE
+def _fit_point(x, y, z, brown):
+    x, y, z = (x - 0.5) * SOURCE_FIT_X, y * SOURCE_FIT_Y, z * SOURCE_FIT_Z_SCALE
+    if brown:
+        # Narrower shoulders and shorter lid match the brown assembly across all four views.
+        x, y, z = x * 0.9775, y * 0.91, z * 0.9775
+    return 0.5 + x, y, z
 
 
-def _module(cell):
+def _module(cell, prefix, brown):
     """Build one section of the canonical two-cell assembly."""
     x0, x1 = SECTION_X[cell]
     y0, y1 = BODY_Y
     mesh = Mesh()
-    green = PREFIX + "green"
-    edge = PREFIX + "green_edge"
-    dark = PREFIX + "green_dark"
-    steel = PREFIX + "steel"
-    lid = PREFIX + "lid"
-    lid_ridge = PREFIX + "lid_ridge"
-    rubber = PREFIX + "rubber"
+    green = prefix + "green"
+    edge = prefix + "green_edge"
+    dark = prefix + "green_dark"
+    steel = prefix + "steel"
+    lid = prefix + "lid"
+    lid_ridge = prefix + "lid_ridge"
+    rubber = prefix + "rubber"
 
-    # Closed body volume and its two floor-bearing skids.
-    _add_box(mesh, (x0, x1, y0 + 0.018, y1 - 0.018, BODY_BOTTOM, BODY_TOP), green)
-    skid_start = x0 + 0.012 if cell == 0 else x0
-    skid_end = x1 if cell == 0 else x1 - 0.012
-    for y in (-0.31, 0.23):
-        _add_box(
-            mesh, (skid_start, skid_end, y, y + 0.08, 0, BODY_BOTTOM + 0.004), rubber
-        )
+    body_bottom = 0 if brown else BODY_BOTTOM
+    _add_box(mesh, (x0, x1, y0 + 0.018, y1 - 0.018, body_bottom, BODY_TOP), green)
+    if not brown:
+        skid_start = x0 + 0.012 if cell == 0 else x0
+        skid_end = x1 if cell == 0 else x1 - 0.012
+        for y in (-0.31, 0.23):
+            _add_box(
+                mesh, (skid_start, skid_end, y, y + 0.08, 0, BODY_BOTTOM + 0.004), rubber
+            )
 
     # Top and base rails, plus pressed corner channels at both module ends.
     for side in (-1, 1):
@@ -356,7 +396,7 @@ def _module(cell):
         _add_box(
             mesh, (x0, x1, rim_lo, rim_hi, BODY_TOP - 0.018, BODY_TOP + 0.022), edge
         )
-        _add_box(mesh, (x0, x1, ylo, yhi, BODY_BOTTOM, BODY_BOTTOM + 0.027), dark)
+        _add_box(mesh, (x0, x1, ylo, yhi, body_bottom, body_bottom + 0.027), dark)
     outer_edges = (x0,) if cell == 0 else (x1,)
     for edge_x in outer_edges:
         channel_lo = max(x0, edge_x - 0.020)
@@ -374,18 +414,18 @@ def _module(cell):
                     channel_hi,
                     ylo,
                     yhi,
-                    BODY_BOTTOM + 0.014,
+                    body_bottom + 0.014,
                     BODY_TOP + 0.020,
                 ),
-                steel,
+                dark if brown else steel,
             )
 
     # A closed lid section meets the rim with a small buried overlap; raised pressed ribs
     # follow the source's longitudinal corrugations.
     _add_box(mesh, (x0, x1, y0 + 0.015, y1 - 0.015, LID_BOTTOM, LID_TOP), lid)
     rib_count = 7
-    rib_width = 0.032
-    rib_height = LID_RIB_TOP - LID_TOP
+    rib_width = 0.073 if brown else 0.032
+    rib_height = 0.015 if brown else LID_RIB_TOP - LID_TOP
     for index in range(rib_count):
         center_y = y0 + 0.09 + index * ((y1 - y0 - 0.18) / (rib_count - 1))
         _add_lid_rib(
@@ -432,10 +472,15 @@ def _module(cell):
 
     # Opposite source facings expose matching hardware on both short ends.
     lock = Mesh()
-    _add_box(lock, (1.095, 1.151, -0.155, 0.155, 0.326, 0.425), dark)
-    _add_wedge(lock, 1.13, 1.235, -0.16, 0.16, 0.408, 0.545, 0.498, steel)
-    _add_box(lock, (1.145, 1.218, -0.105, 0.105, 0.355, 0.383), edge)
-    _add_box(lock, (1.105, 1.175, -0.045, 0.045, 0.386, 0.417), steel)
+    if brown:
+        _add_box(lock, (1.096, 1.165, -0.142, 0.142, 0.340, 0.477), dark)
+        _add_wedge(lock, 1.105, 1.244, -0.175, 0.175, 0.395, 0.564, 0.478, steel)
+        _add_box(lock, (1.134, 1.207, -0.15, 0.15, 0.359, 0.401), steel)
+    else:
+        _add_box(lock, (1.095, 1.151, -0.155, 0.155, 0.326, 0.425), dark)
+        _add_wedge(lock, 1.13, 1.235, -0.16, 0.16, 0.408, 0.545, 0.498, steel)
+        _add_box(lock, (1.145, 1.218, -0.105, 0.105, 0.355, 0.383), edge)
+        _add_box(lock, (1.105, 1.175, -0.045, 0.045, 0.386, 0.417), steel)
     if cell == 0:
         for points, material, uv in lock.faces:
             mesh.face([(1 - x, y, z) for x, y, z in points[::-1]], material, uv[::-1])
@@ -443,7 +488,7 @@ def _module(cell):
         mesh.add(lock)
     for index, (points, material, uv) in enumerate(mesh.faces):
         mesh.faces[index] = (
-            [_fit_point(x, y, z) for x, y, z in points],
+            [_fit_point(x, y, z, brown) for x, y, z in points],
             material,
             uv,
         )
@@ -466,9 +511,9 @@ def _rotate_for_facing(mesh, facing):
     raise ValueError(f"Unknown source facing: {facing}")
 
 
-def _apply_source_finish(mesh, source_art, images):
+def _apply_source_finish(mesh, source_art, images, prefix, brown):
     for index, (points, material, uv) in enumerate(mesh.faces):
-        if material != PREFIX + "green":
+        if material != prefix + "green":
             continue
         normal = _cross(points[0], points[1], points[2])
         if abs(normal[2]) > 1e-8:
@@ -476,11 +521,11 @@ def _apply_source_finish(mesh, source_art, images):
         # Use the same physical panel artwork on all four rotations.
         facing = "S" if normal[0] + normal[1] > 0 else "N"
         end = abs(normal[0]) > abs(normal[1])
-        bounds = _source_surface_bounds(facing, end)
-        key = _make_source_texture(images, source_art, facing, end, bounds)
+        bounds = _source_surface_bounds(facing, end, brown)
+        key = _make_source_texture(images, source_art, facing, end, bounds, prefix, brown)
         image = images[key]
         left, top, _, _ = bounds
-        projected = [_project_surface(point, facing) for point in points]
+        projected = [_project_surface(point, facing, brown) for point in points]
         mesh.faces[index] = (
             points,
             key,
@@ -493,52 +538,60 @@ def _apply_source_finish(mesh, source_art, images):
 
 
 def make(owner, name, props, values, image, images, source_art=None):
-    if owner != OWNER or name not in NAMES:
+    if owner != OWNER:
         return None
+    brown = name in BROWN_TO_GREEN
+    if not brown and name not in GRID:
+        return None
+    source_names = BROWN_NAMES if brown else NAMES
+    expected_values = BROWN_SOURCE_VALUES if brown else SOURCE_VALUES
+    expected_rgba = BROWN_SOURCE_RGBA if brown else SOURCE_RGBA
+    canonical_name = BROWN_TO_GREEN[name] if brown else name
+    expected_props = SOURCE_PROPS[canonical_name]
+    if brown:
+        expected_props = dict(expected_props, CustomName="Brown Dumpster")
     original = {
         key: value
         for key, value in props.items()
         if key not in {"_GridCells", "_GridBounds", "_StandingPlaneFixed"}
     }
-    if original != SOURCE_PROPS[name] or list(values) != SOURCE_VALUES[name]:
-        raise ValueError(f"Unexpected audited dumpster source: {name}")
-    if not source_art or set(NAMES) - source_art.keys():
+    if original != expected_props:
+        raise ValueError(f"Unexpected audited dumpster properties: {name}")
+    if not source_art or set(source_names) - source_art.keys():
         raise ValueError("All eight exact source-facing canvases are required")
-    if (
-        image.mode != "RGBA"
-        or image.size != tuple(values[2:4])
-        or sha256(image.tobytes()).hexdigest() != SOURCE_RGBA[name]
-    ):
-        raise ValueError(f"Original dumpster input changed: {name}")
-    for sprite in NAMES:
-        source_values, source_image = source_art[sprite]
+    source_rows = [(sprite, source_art[sprite]) for sprite in source_names]
+    for sprite, (metadata, crop) in source_rows + [(name, (values, image))]:
         if (
-            list(source_values) != SOURCE_VALUES[sprite]
-            or source_image.mode != "RGBA"
-            or source_image.size != tuple(source_values[2:4])
-            or sha256(source_image.tobytes()).hexdigest() != SOURCE_RGBA[sprite]
+            list(metadata) != expected_values[sprite]
+            or crop.mode != "RGBA"
+            or crop.size != tuple(metadata[2:4])
+            or sha256(crop.tobytes()).hexdigest() != expected_rgba[sprite]
         ):
             raise ValueError(f"Original source hash drift: {sprite}")
+    canonical_art = dict(zip(NAMES, (row for _, row in source_rows)))
+    prefix = BROWN_PREFIX if brown else PREFIX
+    color = "brown" if brown else "green"
 
     facing = props["Facing"]
-    gx, gy = GRID[name]
+    gx, gy = GRID[canonical_name]
     if facing in ("S", "N"):
         canonical_cell = gx if facing == "S" else 1 - gx
     else:
         canonical_cell = gy if facing == "W" else 1 - gy
-    if PREFIX + "green" not in images:
-        palette = _palette(source_art)
-        for key, color in palette.items():
-            _flat(images, key, color)
-        _flat(images, "rubber", (35, 36, 34))
+    if prefix + "green" not in images:
+        palette = _palette(canonical_art, brown)
+        for key, color_rgb in palette.items():
+            _flat(images, prefix + key, color_rgb)
+        _flat(images, prefix + "rubber", (35, 36, 34))
 
-    mesh = _module(canonical_cell)
-    mesh = _apply_source_finish(mesh, source_art, images)
+    mesh = _module(canonical_cell, prefix, brown)
+    mesh = _apply_source_finish(mesh, canonical_art, images, prefix, brown)
     mesh = _rotate_for_facing(mesh, facing)
-    view_dx, view_dy = SOURCE_VIEW_OFFSETS[facing]
+    view_dx, view_dy = (BROWN_VIEW_OFFSETS if brown else SOURCE_VIEW_OFFSETS)[facing]
     mesh = mesh.transformed(dx=view_dx, dy=view_dy)
     mesh = mesh.transformed(dx=-gx, dy=-gy)
+    base = "a grounded steel shell" if brown else "two grounded skids"
     return mesh, (
-        f"Two-cell closed green steel dumpster, {facing} facing, section {canonical_cell}, "
-        "with a ribbed lid, two grounded skids, supported end lock, and source finish."
+        f"Two-cell closed {color} steel dumpster, {facing} facing, section {canonical_cell}, "
+        f"with a ribbed lid, {base}, supported end lock, and source finish."
     )

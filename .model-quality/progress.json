@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "165c4e7f2bfb946a3f02c626e1917340263d564a",
+      "review_commit": "06aea4bf2a2ce305d0122b640867994604ca0594",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1733,8 +1733,9 @@
             "trash_containers_tk_01_62",
             "trash_containers_tk_01_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-closed-brown-dumpsters-pack-review-v1",
+          "review_commit": "06aea4bf2a2ce305d0122b640867994604ca0594"
         },
         "3f07bd0807bd": {
           "label": "trash_containers_tk_01 / Closed / Green Dumpster",

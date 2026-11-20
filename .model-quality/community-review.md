@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **43/50 families and 195/468 variants reviewed.**
+2026-11-19. **44/50 families and 203/468 variants reviewed.**
 
-7 families and 273 variants are not yet completed. In-game checks remain pending.
+6 families and 265 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 440,538 triangles, maximum 4,962, 9 atlas pages, 54,312,960 RGBA
+Current native budget: 442,322 triangles, maximum 4,962, 9 atlas pages, 54,312,960 RGBA
 bytes with four mip levels (51.80 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -1147,3 +1147,23 @@ Rollback `.runtime/model-quality/community-open-green-dumpsters-before-20261119-
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved open-green-dumpsters integration: `165c4e7f2bfb946a3f02c626e1917340263d564a`.
+
+
+### Closed brown dumpsters
+
+The original green and brown source silhouettes overlap 0.990–1.000 for corresponding sprites. The brown variants use the reviewed closed two-cell architecture with their original rust paint, broader low lid ribs, enlarged sloped hoods and a full grounded steel bottom. A joint fit across all four facing sources refined footprint, height and anchoring. The shared generator reproduces all eight approved green variants and their 14 material images byte for byte in a mixed build.
+
+The 2,096-triangle brown family reassembles into 35 positive-volume supported solids in each facing. The 52 open edges on any individual section lie on its grid join, and the join has no duplicate internal faces. Opaque neutral and textured silhouettes match. All eight Viewpoint floor probes passed. The guard rejected 48 drift cases, verified the 14 opaque materials and reproduced the meshes and textures in reversed order.
+
+The actual packed silhouette overlaps are 0.934 E, 0.933 S, 0.944 W and 0.944 N. Mean matched-pixel RGB error improved from 13.75 to 12.36. The lowest individual section overlap is 0.673. The lock shadow and the real-world shape of the small lever remain approximate. Full packing retained the previous nine-page mip allocation, the exact selected triangle points and normals, all 6,288 family RGBA samples, and all 440,226 samples outside the family.
+
+Full native loading passes 468 bindings, zero unresolved, 442,322
+triangles, max 4,962, 9 pages and 51.80 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-closed-brown-dumpsters-geometry-delta.json` verifies all 460 outside-target
+vertex/normal streams and source metadata against 165c4e7f2bfb946a3f02c626e1917340263d564a. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-closed-brown-dumpsters-before-20261119-184735` contains 499 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved closed-brown-dumpsters integration: `06aea4bf2a2ce305d0122b640867994604ca0594`.
