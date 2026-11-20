@@ -59,6 +59,10 @@ in the separate tweaks mod. Require the target and Viewpoint, without requiring
 the tweaks mod, and load after both dependencies. Use the model mod's own ID
 for Viewpoint registration so it can be selected independently.
 
+For the active CJS model quality rollout, start with `MODEL_AGENT_WORK.md`.
+Query `quality_tracker.py` by pack or sprite and read only the evidence relevant
+to the current family.
+
 ## Easy Distributions
 
 Only when a task modifies an item's loot distribution, including adding or removing that item from loot tables or changing how often it appears there, read and apply:

@@ -29,8 +29,8 @@ Shared libraries are reviewed once for every map that uses them.
 
 **5/14 packs model-complete.**
 
-Current family, parent review queue and rolling builder assignments:
-[agent ledger](MODEL_AGENT_WORK.md). Keep the original three Grapeseed models unchanged.
+Resume from the [solo work checkpoint](MODEL_AGENT_WORK.md). Keep the
+original three Grapeseed models unchanged.
 
 The structured [family ledger](.model-quality/progress.json) records exact
 sprite membership, status and review evidence. A family remains unreviewed until

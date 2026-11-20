@@ -116,8 +116,8 @@ def render():
         "",
         f'**{complete}/{len(data["packs"])} packs model-complete.**',
         "",
-        "Current family, parent review queue and rolling builder assignments:",
-        "[agent ledger](MODEL_AGENT_WORK.md). Keep the original three Grapeseed models unchanged.",
+        "Resume from the [solo work checkpoint](MODEL_AGENT_WORK.md). Keep the",
+        "original three Grapeseed models unchanged.",
         "",
         "The structured [family ledger](.model-quality/progress.json) records exact",
         "sprite membership, status and review evidence. A family remains unreviewed until",
@@ -167,10 +167,42 @@ def render():
     REPORT.write_text("\n".join(text) + "\n")
 
 
+def query(pack_id, family_id, limit):
+    data = json.loads(DATA.read_text())["packs"]
+    if pack_id not in data:
+        raise ValueError(f"Unknown model pack: {pack_id}")
+    entries = data[pack_id]["families"]
+    if family_id:
+        for key, entry in entries.items():
+            if key == family_id or family_id in entry["sprites"]:
+                return {"id": key, **entry}
+        raise ValueError(f"Unknown family ID or sprite in {pack_id}: {family_id}")
+
+    pending = [
+        {"id": key, "label": entry["label"], "variants": len(entry["sprites"])}
+        for key, entry in entries.items()
+        if entry["status"] == "unreviewed"
+    ]
+    return {"pack": pack_id, "unreviewed": len(pending), "families": pending[:limit]}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--initialize", action="store_true")
+    parser.add_argument("--pack", help="List unreviewed families without rewriting the tracker")
+    parser.add_argument("--family", help="Show one family by ledger ID or exact sprite ID")
+    parser.add_argument("--limit", type=int, default=12, help="Number of families to list")
     args = parser.parse_args()
-    if args.initialize:
-        initialize()
-    render()
+    if args.pack:
+        if args.initialize or args.limit < 1:
+            parser.error("--pack requires an existing ledger and a positive --limit")
+        try:
+            print(json.dumps(query(args.pack, args.family, args.limit), indent=2))
+        except ValueError as error:
+            parser.error(str(error))
+    else:
+        if args.family:
+            parser.error("--family requires --pack")
+        if args.initialize:
+            initialize()
+        render()

@@ -25447,7 +25447,7 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Paused at 57/252 HavenFall families. Market props committed. Thirty-two Storage-01 cabinet, counter and carton variants pass the first solo finishing checks. The alternate paint trial exceeded the standalone atlas budget. Resume with source-fit and packed checks; drafts are preserved.",
+    "status": "Paused at 57/252 HavenFall families. The next group covers 32 Storage-01 cabinet, counter and carton variants. Start with [refined-v1 evidence](.runtime/model-quality/havenfall-storage01-furniture-parent/refined-v1/comparisons). It passes family native loading and support checks. The alternate paint trial exceeded the standalone atlas budget. Finish source-fit review and verify the group in the packed build.",
     "asset_commit": "e1c01cbab360f2a268fe1cdd0becf07020c9d244",
     "last_approved_asset_commit": "e1c01cbab360f2a268fe1cdd0becf07020c9d244",
     "visual_evidence": ".runtime/model-quality/havenfall-market-storage-props-pack-review-v1",
