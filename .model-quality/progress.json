@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "bf0bd998f2bad485927aeb0a51a1db0cd607ad73",
+      "review_commit": "a15b86d23491a168ba137f0620c89c816f23740b",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -5990,32 +5990,36 @@
           "sprites": [
             "HavenFall-Storage-02_96"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-floor-fractures-pack-review-v1",
+          "review_commit": "a15b86d23491a168ba137f0620c89c816f23740b"
         },
         "60b6b9a96aa1": {
           "label": "HavenFall-Storage-02 / ESHF_hole / monkey",
           "sprites": [
             "HavenFall-Storage-02_90"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-floor-fractures-pack-review-v1",
+          "review_commit": "a15b86d23491a168ba137f0620c89c816f23740b"
         },
         "c55a4e1404a7": {
           "label": "HavenFall-Storage-02 / ESHF_hole / rabbit",
           "sprites": [
             "HavenFall-Storage-02_100"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-floor-fractures-pack-review-v1",
+          "review_commit": "a15b86d23491a168ba137f0620c89c816f23740b"
         },
         "bad8840b3b2a": {
           "label": "HavenFall-Storage-02 / ESHF_hole / sheep",
           "sprites": [
             "HavenFall-Storage-02_88"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-floor-fractures-pack-review-v1",
+          "review_commit": "a15b86d23491a168ba137f0620c89c816f23740b"
         },
         "2ce632756312": {
           "label": "HavenFall-Storage-02 / ESHF_miltool01 / box",

@@ -1,10 +1,10 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **16/252 families and 39/836 variants reviewed.**
+2026-11-19. **20/252 families and 43/836 variants reviewed.**
 
-236 families and 797 variants are not yet completed. In-game checks remain pending.
+232 families and 793 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 82,594 triangles, maximum 3,308, 9 atlas pages, 66,846,720 RGBA
+Current native budget: 95,018 triangles, maximum 3,308, 9 atlas pages, 66,846,720 RGBA
 bytes with four mip levels (63.75 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -108,3 +108,23 @@ Rollback `.runtime/model-quality/havenfall-storage-containers-before-20261119-20
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved storage-containers integration: `bf0bd998f2bad485927aeb0a51a1db0cd607ad73`.
+
+
+### HavenFall four fractured floor openings
+
+I reviewed all four named source tiles. Their packed coordinates and metadata differ, while the visible crop and placement are byte-identical. They share a single source-shaped recessed floor model under their original IDs. The source depicts dark fractured ground without visible animals. The geometry has a 0.005-unit lip, 0.0015-unit basin floor and exact zero underside. Gaps through the radial cracks remain physically unfilled. I retriangulated the panels around their perimeter vertices, reducing each from the chosen candidate's 4,038 to 3,110 triangles. The six omitted diagonal-only low-alpha pixels are confined to antialias fragments. The original image bytes remain intact.
+
+Each of the four models has five outward closed grounded shells. The exact pack passed 33 dark-floor, 13 rim and 33 transparent-gap rays. Fixed-source textured overlap is 0.985 and overlapping RGB error is 4.44. Original partial alpha is retained on the fractured surface, so a fully opaque neutral render shows more of the thin underlying perimeter. The antialiased neutral footprint overlap under the same renderer is 0.724 with the any-alpha threshold. Twenty-four source drift cases were rejected, and reverse builds produce identical geometry and three material fields.
+
+The packed atlas matched 37,318 target and all 82,578 outside RGBA samples. Two target samples are within UV integer-texel boundary tolerance. All other 832 geometry and normal streams are unchanged.
+
+Full native loading passes 836 bindings, zero unresolved, 95,018
+triangles, max 3,308, 9 pages and 63.75 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-floor-fractures-geometry-delta.json` verifies all 832 outside-target
+vertex/normal streams and source metadata against bf0bd998f2bad485927aeb0a51a1db0cd607ad73. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-floor-fractures-before-20261119-202607` contains 867 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved floor-fractures integration: `a15b86d23491a168ba137f0620c89c816f23740b`.
