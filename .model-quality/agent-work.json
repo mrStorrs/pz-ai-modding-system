@@ -17190,10 +17190,10 @@
         "HavenFall-Storage-02_59"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage02_56",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "0588f44128dbb64655d699515bb218ae77044164",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -17208,10 +17208,10 @@
         "HavenFall-Storage-02_49"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage02_48",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "0588f44128dbb64655d699515bb218ae77044164",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -17228,10 +17228,10 @@
         "HavenFall-Storage-02_67"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage02_64",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "0588f44128dbb64655d699515bb218ae77044164",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -17248,10 +17248,10 @@
         "HavenFall-Storage-02_75"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage02_72",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "0588f44128dbb64655d699515bb218ae77044164",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -17266,10 +17266,10 @@
         "HavenFall-Storage-02_81"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage02_80",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "0588f44128dbb64655d699515bb218ae77044164",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -24062,13 +24062,15 @@
     },
     {
       "family": "havenfall_storage02_48",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-storage02-48-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-storage02-48-parent",
+      "approved_commit": "0588f44128dbb64655d699515bb218ae77044164"
     },
     {
       "family": "havenfall_storage02_80",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-storage02-80-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-storage02-80-parent",
+      "approved_commit": "0588f44128dbb64655d699515bb218ae77044164"
     },
     {
       "family": "havenfall_storage01_64",
@@ -24077,8 +24079,9 @@
     },
     {
       "family": "havenfall_storage02_64",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-storage02-64-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-storage02-64-parent",
+      "approved_commit": "0588f44128dbb64655d699515bb218ae77044164"
     },
     {
       "family": "havenfall_storage01_72",
@@ -24087,8 +24090,9 @@
     },
     {
       "family": "havenfall_storage02_72",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-storage02-72-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-storage02-72-parent",
+      "approved_commit": "0588f44128dbb64655d699515bb218ae77044164"
     },
     {
       "family": "havenfall_storage02_8",
@@ -24097,8 +24101,9 @@
     },
     {
       "family": "havenfall_storage02_56",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-storage02-56-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-storage02-56-parent",
+      "approved_commit": "0588f44128dbb64655d699515bb218ae77044164"
     },
     {
       "family": "havenfall_storage02_105",
@@ -24802,11 +24807,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine HavenFall fireplace hutch and open corner shelving committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "d059673dec9f8ae9ddf58e2222d4e40f04a51c1e",
-    "last_approved_asset_commit": "d059673dec9f8ae9ddf58e2222d4e40f04a51c1e",
-    "visual_evidence": ".runtime/model-quality/havenfall-fireplace-corner-shelves-pack-review-v1",
-    "native_log": ".runtime/model-quality/havenfall-storage02-120-parent/full-build-v3.log",
+    "status": "Refine five HavenFall steel rack families with supported decks and guards committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "0588f44128dbb64655d699515bb218ae77044164",
+    "last_approved_asset_commit": "0588f44128dbb64655d699515bb218ae77044164",
+    "visual_evidence": ".runtime/model-quality/havenfall-steel-rack-families-pack-review-v1",
+    "native_log": ".runtime/model-quality/havenfall-metal-racks-parent/full-build-v5.log",
     "pack": "cjsHavenFall3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

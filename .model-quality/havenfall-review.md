@@ -1,10 +1,10 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **4/252 families and 9/836 variants reviewed.**
+2026-11-19. **9/252 families and 25/836 variants reviewed.**
 
-248 families and 827 variants are not yet completed. In-game checks remain pending.
+243 families and 811 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 68,214 triangles, maximum 2,614, 9 atlas pages, 61,276,160 RGBA
+Current native budget: 69,670 triangles, maximum 2,614, 9 atlas pages, 61,276,160 RGBA
 bytes with four mip levels (58.44 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -68,3 +68,23 @@ Rollback `.runtime/model-quality/havenfall-fireplace-corner-shelves-before-20261
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved fireplace-corner-shelves integration: `d059673dec9f8ae9ddf58e2222d4e40f04a51c1e`.
+
+
+### HavenFall five steel shelving families
+
+I compared every original short and wide facing and all six two-cell assemblies. The short racks have four full-height uprights and both source-visible end guards. All racks have three actual pressed-metal decks with shallow folded lips. The wide decks meet at the exact source cell plane without overlapping top faces, and 198 vertical probes through and around the seams found the same three deck surfaces. Distinct source IDs and metadata are retained. Six exact visual aliases share geometry and material fields after checking both the original crop placement and the pixel digest.
+
+The palette uses the actual source metal. The deck projection rejects baked leg shadows, and separate rail and rim materials maintain those edges in rear and side views. This avoids stretched dark bars that were visible on the draft deck surfaces. Faint rust spots, rim labels and the unseen texture are simplified. Whole-assembly source silhouette overlap is 0.768–0.780, with identical textured and neutral masks. Individual sections average 0.734 and matched RGB error averages 20.16. The six family comparisons account for assembly-level placement as well as single-cell cutoffs.
+
+Sixteen native models contain 2,992 triangles and 52 closed supported parts. All 96 source drift cases were rejected and 82 opaque material fields rebuild identically in reverse order. Packed joins passed the same deck probes. All 8,976 family and 66,678 outside-family RGBA samples match. The other 820 geometry and normal streams are unchanged.
+
+Full native loading passes 836 bindings, zero unresolved, 69,670
+triangles, max 2,614, 9 pages and 58.44 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-steel-rack-families-geometry-delta.json` verifies all 820 outside-target
+vertex/normal streams and source metadata against d059673dec9f8ae9ddf58e2222d4e40f04a51c1e. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-steel-rack-families-before-20261119-201444` contains 867 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved steel-rack-families integration: `0588f44128dbb64655d699515bb218ae77044164`.

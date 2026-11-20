@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "d059673dec9f8ae9ddf58e2222d4e40f04a51c1e",
+      "review_commit": "0588f44128dbb64655d699515bb218ae77044164",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -5863,8 +5863,9 @@
             "HavenFall-Storage-02_58",
             "HavenFall-Storage-02_59"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-steel-rack-families-pack-review-v1",
+          "review_commit": "0588f44128dbb64655d699515bb218ae77044164"
         },
         "5dd87fd45b05": {
           "label": "HavenFall-Storage-02 / ESHF_Metal02 / Shelves",
@@ -5872,8 +5873,9 @@
             "HavenFall-Storage-02_48",
             "HavenFall-Storage-02_49"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-steel-rack-families-pack-review-v1",
+          "review_commit": "0588f44128dbb64655d699515bb218ae77044164"
         },
         "121e9e641aa8": {
           "label": "HavenFall-Storage-02 / ESHF_Metal03 / Shelves",
@@ -5883,8 +5885,9 @@
             "HavenFall-Storage-02_66",
             "HavenFall-Storage-02_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-steel-rack-families-pack-review-v1",
+          "review_commit": "0588f44128dbb64655d699515bb218ae77044164"
         },
         "c5370b8f1299": {
           "label": "HavenFall-Storage-02 / ESHF_Metal04 / Shelves",
@@ -5894,8 +5897,9 @@
             "HavenFall-Storage-02_74",
             "HavenFall-Storage-02_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-steel-rack-families-pack-review-v1",
+          "review_commit": "0588f44128dbb64655d699515bb218ae77044164"
         },
         "964961d29a06": {
           "label": "HavenFall-Storage-02 / ESHF_Metal05 / Shelves",
@@ -5903,8 +5907,9 @@
             "HavenFall-Storage-02_80",
             "HavenFall-Storage-02_81"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-steel-rack-families-pack-review-v1",
+          "review_commit": "0588f44128dbb64655d699515bb218ae77044164"
         },
         "417742872c11": {
           "label": "HavenFall-Storage-02 / ESHF_bike01 / Shelves",
