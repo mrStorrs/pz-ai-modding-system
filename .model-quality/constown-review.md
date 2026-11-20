@@ -1,11 +1,11 @@
 # cjsConstown3DModels source quality review
 
-2026-11-20. **57/91 families and 156/231 variants reviewed.**
+2026-11-20. **91/91 families and 231/231 variants reviewed.**
 
-34 families and 75 variants are not yet completed. In-game checks remain pending.
+All source and native-loader checks passed. In-game checks remain pending.
 
-Current native budget: 83,420 triangles, maximum 1,488, 5 atlas pages, 44,564,480 RGBA
-bytes with four mip levels (42.50 MiB).
+Current native budget: 99,250 triangles, maximum 1,488, 5 atlas pages, 55,705,600 RGBA
+bytes with four mip levels (53.12 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -197,3 +197,34 @@ Rollback `.runtime/model-quality/constown-storefront-signs-before-20261120-02293
 and 7 verified configurations.
 
 Approved storefront-signs integration: `4be8cd4fb0e264feb132b1ab995eef815ec0462a`.
+
+
+## Framed artwork, wall displays and multisection shop signs
+
+The final 75 variants retain the original prints, physical frame thickness,
+wall contacts and fitted ornaments. The long Hardware, Post Office and
+flaming storefront signs join across all their source cells. The Old Tire
+display uses a supported treaded ring, wheel hardware and raised source-mask
+lettering. It retains a 1,332-triangle maximum across its four panels.
+All 55 scenes passed closure and support across 196 components.
+
+Fixed-camera overlap for the joined shop signs ranges from .868 to .982.
+The framed paintings and other wall displays retain the depicted text, colors
+and silhouettes. The figures and narrow tabletop ornaments have source-fitted
+volumes with less precise silhouettes where the original view conceals depth.
+
+All 562 exact source mutation checks passed, with 256 material fields
+reproduced across build orders. The atlas verifier matched 50,030 target
+and 82,571 outside-target samples. Five additional samples matched after
+normalizing rounding at UV boundaries. All 231 original bindings and
+placement properties are preserved.
+
+The native pack passed all 231 bindings at 99,250
+triangles, with a 1,488 triangle maximum and 5
+shared atlas pages. The four-mip unpadded budget is 53.12 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `constown-wall-displays-geometry-delta.json`.
+Rollback `.runtime/model-quality/constown-wall-displays-before-20261120-023323` holds 254 verified mod files
+and 7 verified configurations.
+
+Approved wall-displays integration: `bb5ff2355303895bc843cba1be6b9229047bcdfc`.

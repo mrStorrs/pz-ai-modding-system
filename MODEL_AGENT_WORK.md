@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsConstown3DModels` at reviewed asset commit `4be8cd4fb0e264feb132b1ab995eef815ec0462a`.
+**Current pack** `cjsConstown3DModels` at reviewed asset commit `bb5ff2355303895bc843cba1be6b9229047bcdfc`.
 
-57/91 families reviewed and committed. Latest integration: storefront-signs.
+91/91 families reviewed and committed. Latest integration: wall-displays.
 
-[Latest visual evidence](.runtime/model-quality/constown-reference/store_signs-approved/comparisons) · [Native verification](.runtime/model-quality/constown-reference/store_signs-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/constown-reference/wall_displays-approved/comparisons) · [Native verification](.runtime/model-quality/constown-reference/wall_displays-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

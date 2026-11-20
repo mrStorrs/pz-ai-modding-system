@@ -1862,7 +1862,7 @@
     },
     "cjsConstown3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsConstown3DModels",
-      "review_commit": "4be8cd4fb0e264feb132b1ab995eef815ec0462a",
+      "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc",
       "installed_commit": "a05c303b81ff7c7b9f597d558273bab4ceb43476",
       "runtime": "pending",
       "families": {
@@ -1872,8 +1872,9 @@
             "pineville_artworks_8",
             "pineville_artworks_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "e049d6e07b9e": {
           "label": "pineville_artworks / Deer killed deer / Painting",
@@ -1881,8 +1882,9 @@
             "pineville_artworks_18",
             "pineville_artworks_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "ca493ac23d3c": {
           "label": "pineville_artworks / Gas mask 666 / Painting",
@@ -1890,8 +1892,9 @@
             "pineville_artworks_4",
             "pineville_artworks_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "052da794744c": {
           "label": "pineville_artworks / Gas mask 666 / small painting",
@@ -1899,8 +1902,9 @@
             "pineville_artworks_10",
             "pineville_artworks_11"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "cc5693ca4f5a": {
           "label": "pineville_artworks / Goat god / Painting",
@@ -1908,8 +1912,9 @@
             "pineville_artworks_16",
             "pineville_artworks_17"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "7d41fe37726f": {
           "label": "pineville_artworks / Hypocrite mask / Painting",
@@ -1917,8 +1922,9 @@
             "pineville_artworks_2",
             "pineville_artworks_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "5f3fe58a4412": {
           "label": "pineville_artworks / IWBS / Painting",
@@ -1926,8 +1932,9 @@
             "pineville_artworks_14",
             "pineville_artworks_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "c25763e5300f": {
           "label": "pineville_artworks / IWBS / shirt",
@@ -1935,8 +1942,9 @@
             "pineville_artworks_22",
             "pineville_artworks_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "667d8ae88c7d": {
           "label": "pineville_artworks / Ohne finger / Painting",
@@ -1944,8 +1952,9 @@
             "pineville_artworks_12",
             "pineville_artworks_13"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "ae1fd2dc537c": {
           "label": "pineville_artworks / One century and six years / Painting",
@@ -1953,8 +1962,9 @@
             "pineville_artworks_0",
             "pineville_artworks_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "aced87bcbd7e": {
           "label": "pineville_artworks / Rise and shine / Painting",
@@ -1962,8 +1972,9 @@
             "pineville_artworks_20",
             "pineville_artworks_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "0eeed9fa0ab7": {
           "label": "pineville_containers / Grey Wall / Locker",
@@ -2116,8 +2127,9 @@
             "pineville_signs_03_58",
             "pineville_signs_03_59"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "4f63e9ec9ff4": {
           "label": "pineville_signs_03 / E / Sign",
@@ -2136,8 +2148,9 @@
             "pineville_signs_03_54",
             "pineville_signs_03_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "3c848957f114": {
           "label": "pineville_signs_03 / Hardware / Sign",
@@ -2146,8 +2159,9 @@
             "pineville_signs_03_34",
             "pineville_signs_03_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "c40429fb2a8f": {
           "label": "pineville_signs_03 / Hardware store / Sign",
@@ -2173,8 +2187,9 @@
             "pineville_signs_03_56",
             "pineville_signs_03_57"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "342d4125ddbb": {
           "label": "pineville_signs_03 / M / Sign",
@@ -2193,8 +2208,9 @@
             "pineville_signs_03_62",
             "pineville_signs_03_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "deb6e7ba2e11": {
           "label": "pineville_signs_03 / O / Sign",
@@ -2213,8 +2229,9 @@
             "pineville_signs_03_18",
             "pineville_signs_03_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "45b298e38213": {
           "label": "pineville_signs_03 / Post office / Sign",
@@ -2224,8 +2241,9 @@
             "pineville_signs_03_50",
             "pineville_signs_03_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "1802adb86386": {
           "label": "pineville_signs_03 / Red thread / Sign",
@@ -2245,8 +2263,9 @@
             "pineville_signs_03_37",
             "pineville_signs_03_38"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "54237c32d6b3": {
           "label": "pineville_signs_03 / Starshine VHS store / Sign",
@@ -2287,8 +2306,9 @@
             "pineville_signs_03_14",
             "pineville_signs_03_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "267a977c608d": {
           "label": "pineville_signs_04 / Constown / roadsign",
@@ -2327,8 +2347,9 @@
             "pineville_tiles_01_24",
             "pineville_tiles_01_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "dde5ac7e66ef": {
           "label": "pineville_tiles_01 / Black / Canopy",
@@ -2346,8 +2367,9 @@
             "pineville_tiles_01_14",
             "pineville_tiles_01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "bebafff2ae27": {
           "label": "pineville_tiles_01 / Double barrel / moulage",
@@ -2355,8 +2377,9 @@
             "pineville_tiles_01_4",
             "pineville_tiles_01_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "dae9dc32ab9a": {
           "label": "pineville_tiles_01 / Grey / Canopy",
@@ -2385,8 +2408,9 @@
           "sprites": [
             "pineville_tiles_01_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "88c944015d8d": {
           "label": "pineville_tiles_01 / Orgy today! / poster",
@@ -2394,16 +2418,18 @@
             "pineville_tiles_01_68",
             "pineville_tiles_01_69"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "72e35bbbafab": {
           "label": "pineville_tiles_01 / Purple / snake",
           "sprites": [
             "pineville_tiles_01_49"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "ff6dbbb768d7": {
           "label": "pineville_tiles_01 / Stacked Hay / Chair",
@@ -2421,8 +2447,9 @@
             "pineville_tiles_01_12",
             "pineville_tiles_01_13"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "2f7cbe7fad4c": {
           "label": "pineville_tiles_01 / VHS / camera",
@@ -2488,8 +2515,9 @@
             "pineville_tiles_02_6",
             "pineville_tiles_02_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "e4ba3b9a9b33": {
           "label": "pineville_tiles_02 / Gray / coffee machine",
@@ -2509,8 +2537,9 @@
             "pineville_tiles_02_14",
             "pineville_tiles_02_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "56567b8c8b73": {
           "label": "pineville_tiles_02 / Keys and toy / Paintings",
@@ -2518,8 +2547,9 @@
             "pineville_tiles_02_20",
             "pineville_tiles_02_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "4c73fef9b332": {
           "label": "pineville_tiles_02 / Light gray / drawers 01",
@@ -2573,8 +2603,9 @@
             "pineville_tiles_02_22",
             "pineville_tiles_02_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "246840f56363": {
           "label": "pineville_tiles_02 / Old / Bed",
@@ -2623,8 +2654,9 @@
           "sprites": [
             "pineville_tiles_02_0"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "fb59bd575fd8": {
           "label": "pineville_tiles_02 / Two / skateboards",
@@ -2632,16 +2664,18 @@
             "pineville_tiles_02_1",
             "pineville_tiles_02_13"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "4473117718cf": {
           "label": "pineville_tiles_02 / Two / skateboards 02",
           "sprites": [
             "pineville_tiles_02_2"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/wall_displays-approved/comparisons",
+          "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc"
         },
         "0a1dba8d170a": {
           "label": "pineville_tiles_03 / Strip stand",

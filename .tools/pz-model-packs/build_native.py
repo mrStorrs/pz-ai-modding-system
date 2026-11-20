@@ -421,6 +421,7 @@ from constown_fixtures import make as constown_fixtures_model
 from constown_household import make as constown_household_model
 from constown_seating import make as constown_seating_model
 from constown_store_signs import make as constown_store_signs_model
+from constown_wall_displays import make as constown_wall_displays_model
 from community_wooden_containers import make as community_wooden_containers_model
 from community_green_shelves import make as community_green_shelves_model
 from community_garden_fencing import make as community_garden_fencing_model
@@ -932,6 +933,7 @@ def build(owner, update=False, output=None):
             partial(constown_household_model, source_art=art),
             partial(constown_seating_model, source_art=art),
             partial(constown_store_signs_model, source_art=art),
+            partial(constown_wall_displays_model, source_art=art),
             liuding_model,
             rocco_cabinet_model,
             rocco_crate_model,
