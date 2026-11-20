@@ -4805,7 +4805,7 @@
     "cjsGrapeseed3DModels": {
       "source": "cjsGrapeseed3DModels",
       "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02",
-      "installed_commit": "c40ded383db7d2de9719eecaefb0d23e5d4c1e28",
+      "installed_commit": "301a6286807b1febe53407a502cc1ce97be3ba02",
       "runtime": "pending",
       "families": {
         "87fefe3eb160": {

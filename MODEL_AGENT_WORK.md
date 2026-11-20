@@ -4,7 +4,7 @@ Codex handles the catalogue solo.
 
 **Current pack** `cjsGrapeseed3DModels` at reviewed asset commit `301a6286807b1febe53407a502cc1ce97be3ba02`.
 
-82/82 families reviewed and committed. All original Grapeseed placeables have completed source review.
+82/82 families reviewed. Complete Grapeseed pack installed and verified. Constown is next.
 
 [Latest visual evidence](.runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons) · [Native verification](.runtime/model-quality/grapeseed-reference-parent/garden-shop-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 

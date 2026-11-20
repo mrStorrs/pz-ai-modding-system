@@ -170,3 +170,10 @@ The final 50 variants include open metal flower racks, timber shelves, stacked c
 The 50 packed meshes match their isolated approved exports and all 231 outside assets keep their bytes. The source guard rejected all 308 mutation cases and reproduced 110 material fields with reversed build order. The full source catalogue matches all 267 binary tile definitions. The native loader passed 260 models and 267 bindings at 109,018 triangles. The largest mesh has 1,468 triangles and the ten referenced texture pages account for 39,004,800 unpadded RGBA bytes across four mip levels. This is an asset budget. In-world alignment and frame-time checks are pending. All five original storage assets and the complete 267-binding legacy manifest remain byte-identical. All 316 offline regressions passed. Rollback `.runtime/model-quality/grapeseed-garden-shop-before-20261120-015054` contains 302 verified mod files and seven configurations.
 
 Approved asset commit `301a6286807b1febe53407a502cc1ce97be3ba02`.
+
+## Live installation
+
+Installed checked commit `301a6286807b1febe53407a502cc1ce97be3ba02` with Project Zomboid closed.
+The live entry resolves to the separate model project and all 267 source bindings
+match the reviewed worktree. The rollback at `.runtime/model-quality/grapeseed-live-before-20261120-015305` contains
+285 verified mod files and seven verified configurations.
