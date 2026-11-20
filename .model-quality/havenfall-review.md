@@ -1,10 +1,10 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **201/252 families and 600/836 variants reviewed.**
+2026-11-19. **214/252 families and 636/836 variants reviewed.**
 
-51 families and 236 variants are not yet completed. In-game checks remain pending.
+38 families and 200 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 587,920 triangles, maximum 4,856, 14 atlas pages, 139,264,000 RGBA
+Current native budget: 608,250 triangles, maximum 4,856, 14 atlas pages, 139,264,000 RGBA
 bytes with four mip levels (132.81 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -426,3 +426,23 @@ Rollback `.runtime/model-quality/havenfall-awnings-and-bookcase-door-before-2026
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved awnings-and-bookcase-door integration: `b48dc103f3c699688d809eeafc4d7773185462e7`.
+
+
+### HavenFall display lighting, wire fences, and masonry well
+
+The two-cell illuminated display counter has open shelving, a continuous rack, and three supported hanging lights. Its assembled source overlap improved from .779 to .904 with mean RGB error 2.29. The tabletop lantern and studio softbox use their measured supports, separate glass or diffuser and grounded stands. The source-styled wall fixtures and brass dial segments retain original art and wall placement.
+
+The fence models have a grounded concrete base and real individual diamond wires. I measured the wire pitch and changed which side carries the frame post where the source calls for it. Probe samples distinguish occupied wire from open space in all seven exported wire panels, including the corner. The individual belt and overhang tiles are closed without added support posts. The traced ropes now achieve .825 and .868 source overlap. The complete fence group averages .719 including fine near-edge wire and belt differences.
+
+The well has a raised brick rim, open shaft and water surface, a suspended bucket, and a pitched roof with individual tiles. Its three meshes average .943 silhouette overlap. Native 36-model exports use 22,644 triangles. The source guard rejected 216 altered records and checked 71 material fields in reverse build order. The atlas matched 67,928 target samples and 585,603 outside samples directly, plus four and three at the corresponding texel boundaries. Atlas allocation stayed at 139,264,000 RGBA bytes with four mip levels.
+
+Full native loading passes 836 bindings, zero unresolved, 608,250
+triangles, max 4,856, 14 pages and 132.81 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-lighting-fences-well-geometry-delta.json` verifies all 800 outside-target
+vertex/normal streams and source metadata against b48dc103f3c699688d809eeafc4d7773185462e7. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-lighting-fences-well-before-20261119-231113` contains 877 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved lighting-fences-well integration: `88aef8f79c6477006f5ea450d963568718edc816`.

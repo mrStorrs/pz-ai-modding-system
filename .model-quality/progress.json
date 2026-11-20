@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "b48dc103f3c699688d809eeafc4d7773185462e7",
+      "review_commit": "88aef8f79c6477006f5ea450d963568718edc816",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -7757,8 +7757,9 @@
             "HavenFall-fences-01_27",
             "HavenFall-fences-01_8"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1",
+          "review_commit": "88aef8f79c6477006f5ea450d963568718edc816"
         },
         "d393c98341c7": {
           "label": "HavenFall-fences-01 / ESHF_escape well",
@@ -7767,8 +7768,9 @@
             "HavenFall-fences-01_17",
             "HavenFall-fences-01_18"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1",
+          "review_commit": "88aef8f79c6477006f5ea450d963568718edc816"
         },
         "4963ff8081dd": {
           "label": "HavenFall-fences-01 / ESHF_Metal / Wall01",
@@ -7778,8 +7780,9 @@
             "HavenFall-fences-01_37",
             "HavenFall-fences-01_38"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1",
+          "review_commit": "88aef8f79c6477006f5ea450d963568718edc816"
         },
         "02066ef958d0": {
           "label": "HavenFall-fences-01 / ESHF_Metal / Wall02",
@@ -7788,16 +7791,18 @@
             "HavenFall-fences-01_35",
             "HavenFall-fences-01_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1",
+          "review_commit": "88aef8f79c6477006f5ea450d963568718edc816"
         },
         "6132b6a5cfff": {
           "label": "HavenFall-fences-01 / ESHF_Metalpillar / Wall03",
           "sprites": [
             "HavenFall-fences-01_36"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1",
+          "review_commit": "88aef8f79c6477006f5ea450d963568718edc816"
         },
         "6db8fc20de3b": {
           "label": "HavenFall-fences-01 / ESHF_fence01 / line",
@@ -7807,8 +7812,9 @@
             "HavenFall-fences-01_3",
             "HavenFall-fences-01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1",
+          "review_commit": "88aef8f79c6477006f5ea450d963568718edc816"
         },
         "1e372ae0ff9d": {
           "label": "HavenFall-fences-01 / ESHF_fence02 / line",
@@ -7818,8 +7824,9 @@
             "HavenFall-fences-01_28",
             "HavenFall-fences-01_29"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1",
+          "review_commit": "88aef8f79c6477006f5ea450d963568718edc816"
         },
         "de2f805feba2": {
           "label": "HavenFall-fences-01 / ESHF_line / shape",
@@ -7827,16 +7834,18 @@
             "HavenFall-fences-01_30",
             "HavenFall-fences-01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1",
+          "review_commit": "88aef8f79c6477006f5ea450d963568718edc816"
         },
         "ad7a8c03d276": {
           "label": "HavenFall-lighting-01 / ESHF_lamp01",
           "sprites": [
             "HavenFall-lighting-01_16"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1",
+          "review_commit": "88aef8f79c6477006f5ea450d963568718edc816"
         },
         "d3ed2cb4ba75": {
           "label": "HavenFall-lighting-01 / ESHF_bookcase06 / Shelves",
@@ -7844,8 +7853,9 @@
             "HavenFall-lighting-01_8",
             "HavenFall-lighting-01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1",
+          "review_commit": "88aef8f79c6477006f5ea450d963568718edc816"
         },
         "e10e336c6b5f": {
           "label": "HavenFall-lighting-01 / ESHF_lamp02 / case",
@@ -7853,8 +7863,9 @@
             "HavenFall-lighting-01_17",
             "HavenFall-lighting-01_18"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1",
+          "review_commit": "88aef8f79c6477006f5ea450d963568718edc816"
         },
         "52e9dc709226": {
           "label": "HavenFall-lighting-01 / ESHF_lamp03 / case",
@@ -7864,8 +7875,9 @@
             "HavenFall-lighting-01_21",
             "HavenFall-lighting-01_22"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1",
+          "review_commit": "88aef8f79c6477006f5ea450d963568718edc816"
         },
         "17f8a9f833c2": {
           "label": "HavenFall-lighting-01 / ESHF_lamp04 / case",
@@ -7873,8 +7885,9 @@
             "HavenFall-lighting-01_24",
             "HavenFall-lighting-01_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1",
+          "review_commit": "88aef8f79c6477006f5ea450d963568718edc816"
         },
         "b4fd350ba96f": {
           "label": "HavenFall-overlay-01 / ESHF_messy seat01 / Chair",

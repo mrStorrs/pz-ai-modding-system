@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsHavenFall3DModels` at reviewed asset commit `b48dc103f3c699688d809eeafc4d7773185462e7`.
+**Current pack** `cjsHavenFall3DModels` at reviewed asset commit `88aef8f79c6477006f5ea450d963568718edc816`.
 
-201/252 families reviewed and committed. Latest integration: awnings-and-bookcase-door.
+214/252 families reviewed and committed. Latest integration: lighting-fences-well.
 
-[Latest visual evidence](.runtime/model-quality/havenfall-awnings-and-bookcase-door-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-canopies-parent/full-build-approved.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-shop-fixtures-parent/lfw-full-build.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

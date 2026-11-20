@@ -20560,10 +20560,10 @@
         "HavenFall-fences-01_36"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_fences01_36",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "88aef8f79c6477006f5ea450d963568718edc816",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -25495,16 +25495,17 @@
     },
     {
       "family": "havenfall_fences01_36",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-fences01-36-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-fences01-36-parent",
+      "approved_commit": "88aef8f79c6477006f5ea450d963568718edc816"
     }
   ],
   "finishing_checkpoint": {
-    "status": "201/252 families reviewed and committed. Latest integration: awnings-and-bookcase-door.",
-    "asset_commit": "b48dc103f3c699688d809eeafc4d7773185462e7",
-    "last_approved_asset_commit": "b48dc103f3c699688d809eeafc4d7773185462e7",
-    "visual_evidence": ".runtime/model-quality/havenfall-awnings-and-bookcase-door-pack-review-v1",
-    "native_log": ".runtime/model-quality/havenfall-canopies-parent/full-build-approved.log",
+    "status": "214/252 families reviewed and committed. Latest integration: lighting-fences-well.",
+    "asset_commit": "88aef8f79c6477006f5ea450d963568718edc816",
+    "last_approved_asset_commit": "88aef8f79c6477006f5ea450d963568718edc816",
+    "visual_evidence": ".runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1",
+    "native_log": ".runtime/model-quality/havenfall-shop-fixtures-parent/lfw-full-build.log",
     "pack": "cjsHavenFall3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",
