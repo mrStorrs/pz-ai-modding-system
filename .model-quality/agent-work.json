@@ -25532,11 +25532,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "12/82 families reviewed and committed. Store props, empty shelving and original storage verified.",
-    "asset_commit": "7134f41da15bcd7ac773b3ba194e13763e537175",
-    "last_approved_asset_commit": "7134f41da15bcd7ac773b3ba194e13763e537175",
-    "visual_evidence": ".runtime/model-quality/grapeseed-reference-parent/store-accepted/comparisons",
-    "native_log": ".runtime/model-quality/grapeseed-reference-parent/store-native.log",
+    "status": "32/82 families reviewed and committed. Framed art, flags, printed signs and flat textiles finished.",
+    "asset_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c",
+    "last_approved_asset_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c",
+    "visual_evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+    "native_log": ".runtime/model-quality/grapeseed-reference-parent/prints-native.log",
     "pack": "cjsGrapeseed3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",

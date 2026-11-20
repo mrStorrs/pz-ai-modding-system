@@ -4804,7 +4804,7 @@
     },
     "cjsGrapeseed3DModels": {
       "source": "cjsGrapeseed3DModels",
-      "review_commit": "7134f41da15bcd7ac773b3ba194e13763e537175",
+      "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c",
       "installed_commit": "c40ded383db7d2de9719eecaefb0d23e5d4c1e28",
       "runtime": "pending",
       "families": {
@@ -4860,24 +4860,27 @@
           "sprites": [
             "grapeseed_wall_art_01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "8248da8ddc48": {
           "label": "grapeseed_wall_art_01 / Planet Obsidian - T.P Lyons",
           "sprites": [
             "grapeseed_wall_art_01_14"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "06c9f497e46f": {
           "label": "grapeseed_wall_art_01 / Sheriff Eli's Name Plate",
           "sprites": [
             "grapeseed_wall_art_01_32"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "a8dbe75c60ec": {
           "label": "grapeseed_wall_art_01 / Strange Grow",
@@ -4895,8 +4898,9 @@
             "grapeseed_wall_art_01_12",
             "grapeseed_wall_art_01_13"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "e37b30f5d8ed": {
           "label": "grapeseed_wall_art_01 / 02 PlentyT / Collectible Flag",
@@ -4906,8 +4910,9 @@
             "grapeseed_wall_art_01_18",
             "grapeseed_wall_art_01_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "c73904922e13": {
           "label": "grapeseed_wall_art_01 / 03 PlentyT / Collectible Flag",
@@ -4917,8 +4922,9 @@
             "grapeseed_wall_art_01_22",
             "grapeseed_wall_art_01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "84f15181b94d": {
           "label": "grapeseed_wall_art_01 / 04 PlentyT / Collectible Flag",
@@ -4928,8 +4934,9 @@
             "grapeseed_wall_art_01_26",
             "grapeseed_wall_art_01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "b5f9acb65bbb": {
           "label": "grapeseed_wall_art_01 / Armory / Sign",
@@ -4937,8 +4944,9 @@
             "grapeseed_wall_art_01_35",
             "grapeseed_wall_art_01_36"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "9c1c0b20f6c3": {
           "label": "grapeseed_wall_art_01 / Bear Statue",
@@ -4954,8 +4962,9 @@
             "grapeseed_wall_art_01_33",
             "grapeseed_wall_art_01_34"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "be1502a02bc8": {
           "label": "grapeseed_wall_art_01 / Grapeseed Town / Flag",
@@ -4963,8 +4972,9 @@
             "grapeseed_wall_art_01_8",
             "grapeseed_wall_art_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "6202dbf158fd": {
           "label": "grapeseed_wall_art_01 / ParaNautic's Collectible / Art Piece",
@@ -4974,8 +4984,9 @@
             "grapeseed_wall_art_01_2",
             "grapeseed_wall_art_01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "bd4103fb81f7": {
           "label": "grapeseed_wall_art_01 / SheriffEli / Poster",
@@ -4983,8 +4994,9 @@
             "grapeseed_wall_art_01_30",
             "grapeseed_wall_art_01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "b867345d0052": {
           "label": "grapeseed_wall_art_01 / The Cabbage Patch / Art Piece",
@@ -4994,8 +5006,9 @@
             "grapeseed_wall_art_01_6",
             "grapeseed_wall_art_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "7d63a43cfbd3": {
           "label": "location_garden_goods_01 / Barrel of Dirt",
@@ -5211,8 +5224,9 @@
             "location_garden_goods_02_62",
             "location_garden_goods_02_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "19349fbd9c18": {
           "label": "location_garden_goods_02 / Garden Object",
@@ -5277,8 +5291,9 @@
             "location_garden_goods_02_60",
             "location_garden_goods_02_61"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "6a85e2da5fd3": {
           "label": "location_garden_goods_02 / Tray of blue / flowers",
@@ -5469,8 +5484,9 @@
             "location_restaurant_cheese_01_22",
             "location_restaurant_cheese_01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "ced0de58e39e": {
           "label": "location_restaurant_cheese_01 / Cheese Advert / - No Refunds!",
@@ -5478,8 +5494,9 @@
             "location_restaurant_cheese_01_26",
             "location_restaurant_cheese_01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "964daaacfa38": {
           "label": "location_restaurant_cheese_01 / Cheese Advert #2 / - Happy Meals!",
@@ -5487,8 +5504,9 @@
             "location_restaurant_cheese_01_24",
             "location_restaurant_cheese_01_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "7ec17d24fd1d": {
           "label": "location_restaurant_cheese_01 / Royale With Cheese / Menu",
@@ -5497,8 +5515,9 @@
             "location_restaurant_cheese_01_33",
             "location_restaurant_cheese_01_34"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "3135525a5cf2": {
           "label": "misc_street_details_01",
@@ -5594,8 +5613,9 @@
             "misc_street_details_01_14",
             "misc_street_details_01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
+          "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c"
         },
         "2bba5b5ebc4b": {
           "label": "misc_street_details_01 / Notice / Road Sign",

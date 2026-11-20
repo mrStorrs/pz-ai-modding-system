@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import grapeseed_floor_placeables
+import grapeseed_prints_and_fabric
 import grapeseed_store_furniture
 from match_semantics import load_art
 from model_geometry import Atlas
@@ -26,6 +27,7 @@ LIVE = (
 STAGES = (
     ("floor-placeables", grapeseed_floor_placeables),
     ("store-furniture", grapeseed_store_furniture),
+    ("prints-and-fabric", grapeseed_prints_and_fabric),
 )
 
 

@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsGrapeseed3DModels` at reviewed asset commit `7134f41da15bcd7ac773b3ba194e13763e537175`.
+**Current pack** `cjsGrapeseed3DModels` at reviewed asset commit `fca8886a88b23bed93a3b107ba32ecf05c34b50c`.
 
-12/82 families reviewed and committed. Store props, empty shelving and original storage verified.
+32/82 families reviewed and committed. Framed art, flags, printed signs and flat textiles finished.
 
-[Latest visual evidence](.runtime/model-quality/grapeseed-reference-parent/store-accepted/comparisons) · [Native verification](.runtime/model-quality/grapeseed-reference-parent/store-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons) · [Native verification](.runtime/model-quality/grapeseed-reference-parent/prints-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

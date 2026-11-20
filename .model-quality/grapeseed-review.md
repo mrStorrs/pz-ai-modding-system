@@ -1,6 +1,6 @@
 # Grapeseed source quality review
 
-**12 of 82 families and 36 of 267 variants reviewed.**
+**32 of 82 families and 92 of 267 variants reviewed.**
 
 The first three working models remain byte-identical to `b318191`. The toolbox,
 cabinet and safe use ten original sprite bindings. The original OBJ, MTL and
@@ -54,3 +54,30 @@ Rollback `.runtime/model-quality/grapeseed-store-furniture-before-20261120-01041
 contains 288 mod files and seven configuration files with verified hashes.
 
 Approved store furniture commit `7134f41da15bcd7ac773b3ba194e13763e537175`.
+
+
+## Framed art, flags, prints and floor textiles
+
+All 56 variants retain the original artwork. The framed art has a continuous
+timber surround and a recessed face through both two-tile orientations. The
+flags have actual folded depth and a flat upper mounting strip. The signs and
+menu have thin backing, and the tabletop books, desk plaque and carpet pieces
+use shallow solids at their original positions. The multi-cell assemblies
+include only one joined frame or cloth body, with each binding carrying its
+section of the geometry.
+
+All 42 scenes passed closure and support checks. The two paintings are
+.982–.992 fixed-camera overlap. The flags range from .899 to .980. The eight
+carpet pieces reach .956, and the smaller tabletop items range from .720 to
+.786. All 336 source perturbation checks failed closed. The 56 packed models
+and the 1024×1024 material page match the isolated previews byte for byte after
+normalizing the material filename. All 213 assets outside the batch match
+the rollback copy.
+
+The full native pack has 260 models, 267 bindings and 54,844 triangles. All 316
+offline regressions passed. Rollback
+`.runtime/model-quality/grapeseed-prints-and-fabric-before-20261120-011326`
+contains 290 mod files and seven checked configurations. In-game verification
+remains pending.
+
+Approved prints and fabric commit `fca8886a88b23bed93a3b107ba32ecf05c34b50c`.
