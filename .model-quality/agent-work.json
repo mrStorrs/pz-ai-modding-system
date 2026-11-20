@@ -25532,11 +25532,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "32/82 families reviewed and committed. Framed art, flags, printed signs and flat textiles finished.",
-    "asset_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c",
-    "last_approved_asset_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c",
-    "visual_evidence": ".runtime/model-quality/grapeseed-reference-parent/prints-approved/comparisons",
-    "native_log": ".runtime/model-quality/grapeseed-reference-parent/prints-native.log",
+    "status": "45/82 families reviewed and committed. Road lettering, split sign panels and their grounded posts verified.",
+    "asset_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31",
+    "last_approved_asset_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31",
+    "visual_evidence": ".runtime/model-quality/grapeseed-reference-parent/road-approved/comparisons",
+    "native_log": ".runtime/model-quality/grapeseed-reference-parent/road-native.log",
     "pack": "cjsGrapeseed3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",

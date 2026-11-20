@@ -1,6 +1,6 @@
 # Grapeseed source quality review
 
-**32 of 82 families and 92 of 267 variants reviewed.**
+**45 of 82 families and 117 of 267 variants reviewed.**
 
 The first three working models remain byte-identical to `b318191`. The toolbox,
 cabinet and safe use ten original sprite bindings. The original OBJ, MTL and
@@ -81,3 +81,28 @@ contains 290 mod files and seven checked configurations. In-game verification
 remains pending.
 
 Approved prints and fabric commit `fca8886a88b23bed93a3b107ba32ecf05c34b50c`.
+
+
+## Road and direction signs
+
+The 25 variants use separate standing supports and printed plates. Each
+two-cell sign has a continuous printable panel across the original seam.
+The tools sign and manufacturing sign have distinct lower placards. The
+manufacturing sign uses two round timber posts, and the bulletin board has
+two legs and a cross member. Metadata with absent or inconsistent facings
+retains its original values. The meshes follow the source artwork.
+
+All 20 composed or individual signs pass closure and support across 51
+components. The large assembled signs reach .936–.952 fixed-camera overlap.
+The thinner single-pole variants range from .742–.921, with the largest
+differences at pole and border edges. All 25 packed OBJ files and atlas
+content matched the isolated review, with all other assets byte-identical.
+All 150 source drift checks and 316 offline regressions passed.
+
+The native pack loads 260 models and 267 bindings at 55,824 triangles and
+keeps the original ten storage rotations. The pack audit cap is 56,000
+triangles for this checkpoint. Rollback
+`.runtime/model-quality/grapeseed-road-signs-before-20261120-011952` covers
+292 mod files and seven verified configurations. In-game checks remain pending.
+
+Approved asset commit `e858d4d9c4ae4640148a68a37bbe498912e03f31`.

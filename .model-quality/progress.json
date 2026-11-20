@@ -4804,7 +4804,7 @@
     },
     "cjsGrapeseed3DModels": {
       "source": "cjsGrapeseed3DModels",
-      "review_commit": "fca8886a88b23bed93a3b107ba32ecf05c34b50c",
+      "review_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31",
       "installed_commit": "c40ded383db7d2de9719eecaefb0d23e5d4c1e28",
       "runtime": "pending",
       "families": {
@@ -4814,8 +4814,9 @@
             "grapeseed_deco_01_18",
             "grapeseed_deco_01_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/road-approved/comparisons",
+          "review_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31"
         },
         "e71f2f4f9209": {
           "label": "grapeseed_deco_01 / Grapeseed / Road Sign",
@@ -4823,8 +4824,9 @@
             "grapeseed_deco_01_24",
             "grapeseed_deco_01_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/road-approved/comparisons",
+          "review_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31"
         },
         "9027512c5890": {
           "label": "grapeseed_deco_01 / Kellas / Cafe Sign",
@@ -4852,8 +4854,9 @@
             "grapeseed_deco_01_16",
             "grapeseed_deco_01_17"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/road-approved/comparisons",
+          "review_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31"
         },
         "f0c5c1e999b7": {
           "label": "grapeseed_wall_art_01 / History of Rome - T.P Lyons",
@@ -5402,8 +5405,9 @@
             "location_gas_paperco_01_61",
             "location_gas_paperco_01_62"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/road-approved/comparisons",
+          "review_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31"
         },
         "383c37215fb2": {
           "label": "location_gas_paperco_01 / Dodgey Custom / ATM",
@@ -5421,8 +5425,9 @@
             "location_gas_paperco_01_44",
             "location_gas_paperco_01_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/road-approved/comparisons",
+          "review_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31"
         },
         "c5ca8e64b605": {
           "label": "location_gas_paperco_01 / Tires",
@@ -5586,8 +5591,9 @@
             "misc_street_details_01_10",
             "misc_street_details_01_11"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/road-approved/comparisons",
+          "review_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31"
         },
         "f08bf7f29de2": {
           "label": "misc_street_details_01 / Green Trash / Container",
@@ -5604,8 +5610,9 @@
             "misc_street_details_01_32",
             "misc_street_details_01_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/road-approved/comparisons",
+          "review_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31"
         },
         "fd8581de2492": {
           "label": "misc_street_details_01 / No Trespassing / Yellow Sign",
@@ -5623,8 +5630,9 @@
             "misc_street_details_01_12",
             "misc_street_details_01_13"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/road-approved/comparisons",
+          "review_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31"
         },
         "5acb7605f625": {
           "label": "misc_street_details_01 / One Way / Road Sign",
@@ -5632,8 +5640,9 @@
             "misc_street_details_01_8",
             "misc_street_details_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/road-approved/comparisons",
+          "review_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31"
         },
         "f1b997d57e53": {
           "label": "misc_street_details_01 / One Way - Forward / Road Sign",
@@ -5641,16 +5650,18 @@
             "misc_street_details_01_0",
             "misc_street_details_01_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/road-approved/comparisons",
+          "review_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31"
         },
         "feb5410ced62": {
           "label": "misc_street_details_01 / Road Side / Advert Board",
           "sprites": [
             "misc_street_details_01_38"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/road-approved/comparisons",
+          "review_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31"
         },
         "bfeba7d46ab0": {
           "label": "misc_street_details_01 / School Ahead / Road Sign",
@@ -5658,8 +5669,9 @@
             "misc_street_details_01_34",
             "misc_street_details_01_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/road-approved/comparisons",
+          "review_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31"
         },
         "c46b71a4810e": {
           "label": "misc_street_details_01 / Staff Parking / Road Sign",
@@ -5667,8 +5679,9 @@
             "misc_street_details_01_36",
             "misc_street_details_01_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/road-approved/comparisons",
+          "review_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31"
         },
         "684ba9f4f36f": {
           "label": "misc_street_details_01 / Yellow Trash / Container",
