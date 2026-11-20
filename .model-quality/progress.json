@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "1298b69ba1ddc4c79ebab0801fad710278af02d8",
+      "review_commit": "48834d2598de32b3d7f696f4b3b8582819876f2b",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1323,8 +1323,9 @@
             "DylansJunkstacks02_8",
             "DylansJunkstacks02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-junkstacks2-pack-review-v1",
+          "review_commit": "48834d2598de32b3d7f696f4b3b8582819876f2b"
         },
         "80eb7c78933f": {
           "label": "DylansOvergrown01 / Overgrown Object",

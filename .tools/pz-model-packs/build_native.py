@@ -437,6 +437,7 @@ from community_plant_containers2 import make as community_plant_containers2_mode
 from community_closed_dumpsters import make as community_closed_dumpsters_model
 from community_open_dumpsters import make as community_open_dumpsters_model
 from community_junkstacks1 import make as community_junkstacks1_model
+from community_junkstacks2 import make as community_junkstacks2_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1277,6 +1278,7 @@ def build(owner, update=False, output=None):
             partial(community_closed_dumpsters_model, source_art=art),
             partial(community_open_dumpsters_model, source_art=art),
             partial(community_junkstacks1_model, source_art=art),
+            partial(community_junkstacks2_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1713,7 +1715,7 @@ def build(owner, update=False, output=None):
                 count = min(count, detail_end - start)
             if owner == "UnofficialMappersCommunityTilePack" and start < regular_end:
                 # Measured partitions limit atlas memory for source-painted furniture.
-                stops = (42, 81, 162, 255, 351, regular_end)
+                stops = (40, 74, 142, 218, 293, 388, regular_end)
                 count = min(count, next(stop - start for stop in stops if stop > start))
             while True:
                 group = items[start : start + count]

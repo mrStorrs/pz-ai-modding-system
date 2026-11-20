@@ -1,11 +1,11 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **47/50 families and 283/468 variants reviewed.**
+2026-11-19. **48/50 families and 347/468 variants reviewed.**
 
-3 families and 185 variants are not yet completed. In-game checks remain pending.
+2 families and 121 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 420,240 triangles, maximum 4,962, 8 atlas pages, 64,061,440 RGBA
-bytes with four mip levels (61.09 MiB).
+Current native budget: 405,114 triangles, maximum 4,962, 9 atlas pages, 69,632,000 RGBA
+bytes with four mip levels (66.41 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -1211,3 +1211,25 @@ Rollback `.runtime/model-quality/community-junkstacks1-before-20261119-185936` c
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved junkstacks1 integration: `1298b69ba1ddc4c79ebab0801fad710278af02d8`.
+
+
+### DylansJunkstacks02
+
+Independently reviewed all 64 source canvases and the full sized, opaque-neutral and front/rear/side exports. Recessed attachment points seat the cabinet faces, knobs, washer windows, trim, stack layers, planter braces and wheels. The original double faces on stacked lockers and intersecting cage rails were repaired with actual clearance or buried overlaps. The rebuilt round stools have rim footrests and floor pads. The kiosk has true foldout trays. Stacked microwaves, upholstered chair bodies and the metal chair on the carton have separate, grounded geometry. The visible surfaces use opaque original paint projection, and identical hidden finish swatches share one atlas field.
+
+The frozen export rejected 24 models for topology failures. In the models the check could evaluate, 277 parts lacked support. The final 38,244-triangle export has 2,022 outward closed positive-volume solids, with zero unsupported parts and 64 passing native floor probes. The source guard rejected 384 drift cases. All 139 material fields are opaque, and reverse cooking reproduces geometry, materials and descriptions exactly.
+
+Average fixed-source silhouette overlap improved from 0.788 to 0.857. Mean matched-pixel RGB error fell from 19.86 to 7.85. Opaque-neutral and textured silhouettes match for every sprite. The stacked stools still have the weakest overlap at approximately 0.614, primarily around the thin legs and partially occluded footrests. Several small clutter items and unseen back surfaces remain approximate.
+
+The full pack retains all 468 bindings with 15,126 fewer triangles. The nine-page allocation uses 69,632,000 bytes over four mip levels, up from 64,061,440. Packed positions and normals match the selected export. All 114,732 family RGBA samples and all 366,870 samples outside the family matched.
+
+Full native loading passes 468 bindings, zero unresolved, 405,114
+triangles, max 4,962, 9 pages and 66.41 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-junkstacks2-geometry-delta.json` verifies all 404 outside-target
+vertex/normal streams and source metadata against 1298b69ba1ddc4c79ebab0801fad710278af02d8. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-junkstacks2-before-20261119-192228` contains 497 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved junkstacks2 integration: `48834d2598de32b3d7f696f4b3b8582819876f2b`.
