@@ -177,3 +177,13 @@ Installed checked commit `301a6286807b1febe53407a502cc1ce97be3ba02` with Project
 The live entry resolves to the separate model project and all 267 source bindings
 match the reviewed worktree. The rollback at `.runtime/model-quality/grapeseed-live-before-20261120-015305` contains
 285 verified mod files and seven verified configurations.
+
+## Isolated game verification
+
+Project Zomboid 42.22.2 loaded the installed pack on a virtual display in a
+fresh Grapeseed world. Viewpoint registered all 260 models and 267 sprite
+bindings. Seven inventory probes passed, including the original toolbox,
+bear statue, flower rack, joined timber stock, flowerpot, gnome bench and
+garden cover. The run used its own save and mod selection. In-world appearance
+and representative frame-time measurements remain pending.
+The log is in `.runtime/model-quality/grapeseed-offscreen-test/installed-smoke.log`.

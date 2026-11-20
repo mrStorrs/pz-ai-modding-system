@@ -4806,7 +4806,7 @@
       "source": "cjsGrapeseed3DModels",
       "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02",
       "installed_commit": "301a6286807b1febe53407a502cc1ce97be3ba02",
-      "runtime": "pending",
+      "runtime": "267 bindings registered, 7 inventory probes passed",
       "families": {
         "87fefe3eb160": {
           "label": "grapeseed_deco_01 / Cabbage Patch / Road Sign",
