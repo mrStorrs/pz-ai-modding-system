@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsRaccoonCity3DModels` at reviewed asset commit `6872716863cb507fa62d0ede0ec5b46939209a8e`.
+**Current pack** `cjsWillowbrookBastion3DModels` at reviewed asset commit `143a71b43646cc6d271079e425f14f2cb2a1cf40`.
 
-Raccoon City installed with all 567 in-scope families reviewed. Willowbrook is next.
+58/147 families reviewed and committed. Latest integration: wall-prints.
 
-[Latest visual evidence](.runtime/model-quality/raccoon-reference/final_furnishings-approved/comparisons) · [Native verification](.runtime/model-quality/raccoon-reference/final_furnishings-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/willow-reference/wall_prints-approved/comparisons) · [Native verification](.runtime/model-quality/willow-reference/wall_prints-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
@@ -14,7 +14,7 @@ Read this checkpoint and query the current pack from the workspace root.
 Add `--family` with the ledger ID or exact sprite ID to show one family's evidence.
 
 ```sh
-python3 .tools/pz-model-packs/quality_tracker.py --pack cjsRaccoonCity3DModels --limit 12
+python3 .tools/pz-model-packs/quality_tracker.py --pack cjsWillowbrookBastion3DModels --limit 12
 ```
 
 - Compare every variant to its source and inspect the actual exported front, rear, side and assembled views. Run native loading and relevant geometry checks per family.

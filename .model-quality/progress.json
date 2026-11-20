@@ -22085,8 +22085,8 @@
       }
     },
     "cjsWillowbrookBastion3DModels": {
-      "source": "cjsWillowbrookBastion3DModels",
-      "review_commit": "298774408e840a36c2e2905650f5dfc04d8fcd90",
+      "source": ".runtime/begonia-model-quality/worktrees/cjsWillowbrookBastion3DModels",
+      "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40",
       "installed_commit": "298774408e840a36c2e2905650f5dfc04d8fcd90",
       "runtime": "pending",
       "families": {
@@ -22541,8 +22541,9 @@
             "ZDPieces01_8",
             "ZDPieces01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "f6a8b8e4f254": {
           "label": "ZDRandomFurniture01 / ST",
@@ -22745,8 +22746,9 @@
             "ZDWallDeco01_8",
             "ZDWallDeco01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "9d8a50884c6d": {
           "label": "zhb3 / Beckham / Painting",
@@ -22754,8 +22756,9 @@
             "zhb3_36",
             "zhb3_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "f79f7f4ce031": {
           "label": "zhb3 / Bona / Painting",
@@ -22773,8 +22776,9 @@
             "zhb3_60",
             "zhb3_61"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "cb11149a95c4": {
           "label": "zhb3 / Chouxiang / Painting",
@@ -22782,8 +22786,9 @@
             "zhb3_6",
             "zhb3_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "6c21ef1c9857": {
           "label": "zhb3 / Defu / Painting",
@@ -22791,8 +22796,9 @@
             "zhb3_11",
             "zhb3_12"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "3f599ef96f9e": {
           "label": "zhb3 / Guoqi / Painting",
@@ -22809,8 +22815,9 @@
             "zhb3_29",
             "zhb3_30"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "006073ce2bb0": {
           "label": "zhb3 / Houston / Painting",
@@ -22818,8 +22825,9 @@
             "zhb3_4",
             "zhb3_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "f9d8fa683688": {
           "label": "zhb3 / JR / Painting",
@@ -22828,8 +22836,9 @@
             "zhb3_34",
             "zhb3_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "115009215b42": {
           "label": "zhb3 / Liangyou / Painting",
@@ -22839,8 +22848,9 @@
             "zhb3_18",
             "zhb3_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "595778207e7c": {
           "label": "zhb3 / Lingshi / Painting",
@@ -22849,8 +22859,9 @@
             "zhb3_8",
             "zhb3_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "c7cbde15575b": {
           "label": "zhb3 / Macle / Painting",
@@ -22858,8 +22869,9 @@
             "zhb3_2",
             "zhb3_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "327f1d341983": {
           "label": "zhb3 / Mesi / Painting",
@@ -22867,8 +22879,9 @@
             "zhb3_31",
             "zhb3_32"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "f0b523d58a2c": {
           "label": "zhb3 / Shengxian / Painting",
@@ -22880,8 +22893,9 @@
             "zhb3_42",
             "zhb3_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "dcc282afc842": {
           "label": "zhb3 / Yu / Painting",
@@ -22890,8 +22904,9 @@
             "zhb3_14",
             "zhb3_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "af9cc41bdb6b": {
           "label": "zhb5 / Kekou / Wall Light",
@@ -22902,8 +22917,9 @@
             "zhb5_13",
             "zhb5_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "d086f76ca73c": {
           "label": "zhb5 / Zhoujielun / Wall Light",
@@ -22914,8 +22930,9 @@
             "zhb5_7",
             "zhb5_8"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "b1cb99d97fbd": {
           "label": "zhb5 / glyy / Wall Light",
@@ -22927,8 +22944,9 @@
             "zhb5_31",
             "zhb5_32"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "1b71425471bc": {
           "label": "zhb5 / zx / Wall Light",
@@ -22940,8 +22958,9 @@
             "zhb5_37",
             "zhb5_38"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "28b0e639656a": {
           "label": "zhb6 / Zhongliti",
@@ -22979,8 +22998,9 @@
             "zhb6_55",
             "zhb6_56"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "75222ed847e4": {
           "label": "zhb6 / Fancy / Drawers",
@@ -23020,8 +23040,9 @@
             "zhb6_12",
             "zhb6_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "68e78b6ed990": {
           "label": "zhb6 / Jianxing / Bed",
@@ -23038,8 +23059,9 @@
             "zhb6_14",
             "zhb6_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "c3236c4dee18": {
           "label": "zhb6 / Low / Table",
@@ -23058,8 +23080,9 @@
             "zhb6_57",
             "zhb6_58"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "1015c2b4bdc0": {
           "label": "zhb6 / Main 2 / Painting",
@@ -23068,8 +23091,9 @@
             "zhb6_60",
             "zhb6_61"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "35a43640d519": {
           "label": "zhb6 / No18 / Bed",
@@ -23186,8 +23210,9 @@
           "sprites": [
             "zhb7_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "f370dbc8db8f": {
           "label": "zhb7 / Chair / Couch",
@@ -23216,16 +23241,18 @@
           "sprites": [
             "zhb7_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "01cd7defdd3c": {
           "label": "zhb7 / Lm / Painting",
           "sprites": [
             "zhb7_36"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "f8e8ba7bd7c8": {
           "label": "zhb7 / Tailand / Bed",
@@ -23245,8 +23272,9 @@
             "zhb7_60",
             "zhb7_61"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "d83fad0a4d2d": {
           "label": "zhb7 / WriteB / Bed",
@@ -23341,8 +23369,9 @@
             "zhb8_38",
             "zhb8_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "eabf8910398b": {
           "label": "zhb8 / Aorun / Painting",
@@ -23350,8 +23379,9 @@
             "zhb8_40",
             "zhb8_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "eaddf0aa1f55": {
           "label": "zhb8 / BARChair / Couch",
@@ -23405,16 +23435,18 @@
             "zhb8_33",
             "zhb8_34"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "831b04dbcbb9": {
           "label": "zhb8 / Dufu / Painting",
           "sprites": [
             "zhb8_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "bb541bce528e": {
           "label": "zhb8 / Freeza / Toy",
@@ -23497,8 +23529,9 @@
             "zhb8_2",
             "zhb8_32"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "d6263c451d3b": {
           "label": "zhb8 / Zhu / Painting",
@@ -23507,8 +23540,9 @@
             "zhb8_36",
             "zhb8_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "bc74977ce7ac": {
           "label": "zhb9 / ST",
@@ -23548,8 +23582,9 @@
             "zhb9_35",
             "zhb9_36"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "b35422d25bdf": {
           "label": "zhb9 / Bem / Bed",
@@ -23598,8 +23633,9 @@
             "zhb9_25",
             "zhb9_26"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "d4249251845d": {
           "label": "zhb9 / GLass / Wardrobe",
@@ -23618,8 +23654,9 @@
             "zhb9_10",
             "zhb9_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "e116dcb17aaa": {
           "label": "zhb9 / Metal / Sl",
@@ -23686,8 +23723,9 @@
             "zhb9_23",
             "zhb9_24"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "2a98fcf25e21": {
           "label": "zhb9 / VaB2 / Painting",
@@ -23699,8 +23737,9 @@
             "zhb9_19",
             "zhb9_20"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "265e1bc7d177": {
           "label": "zhb9 / Vegeta / Painting",
@@ -23710,8 +23749,9 @@
             "zhb9_13",
             "zhb9_14"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "0759b67e6e45": {
           "label": "zhb9 / Wooden / Drawers",
@@ -23756,8 +23796,9 @@
             "zhbkda_18",
             "zhbkda_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "6d39ef138dec": {
           "label": "zhbkda / 40K / Painting",
@@ -23767,8 +23808,9 @@
             "zhbkda_8",
             "zhbkda_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "90e3f8e4712a": {
           "label": "zhbkda / Dianxin / Painting",
@@ -23776,8 +23818,9 @@
             "zhbkda_48",
             "zhbkda_49"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "fe872261dd17": {
           "label": "zhbkda / Dragon Balls / Painting",
@@ -23785,8 +23828,9 @@
             "zhbkda_24",
             "zhbkda_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "45725f261a19": {
           "label": "zhbkda / Guanxiaotong / Painting",
@@ -23795,8 +23839,9 @@
             "zhbkda_46",
             "zhbkda_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "e34544ad5400": {
           "label": "zhbkda / Halo / Painting",
@@ -23806,8 +23851,9 @@
             "zhbkda_22",
             "zhbkda_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "478c6482ff6a": {
           "label": "zhbkda / Hyva / Painting",
@@ -23819,8 +23865,9 @@
             "zhbkda_54",
             "zhbkda_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "6f413f5951ef": {
           "label": "zhbkda / KDA / Painting",
@@ -23828,24 +23875,27 @@
             "zhbkda_0",
             "zhbkda_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "e07c4a5592cb": {
           "label": "zhbkda / KDA2 / Painting",
           "sprites": [
             "zhbkda_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "6a34a35456e9": {
           "label": "zhbkda / KDA3 / Painting",
           "sprites": [
             "zhbkda_2"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "c538159da75c": {
           "label": "zhbkda / Maiduo / Painting",
@@ -23856,16 +23906,18 @@
             "zhbkda_15",
             "zhbkda_17"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "8fb14a3721a2": {
           "label": "zhbkda / Moden / Painting",
           "sprites": [
             "zhbkda_30"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "320986b37d49": {
           "label": "zhbkda / Space / Painting",
@@ -23873,8 +23925,9 @@
             "zhbkda_28",
             "zhbkda_29"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "663999a35bd4": {
           "label": "zhbkda / Starwar / Painting",
@@ -23882,8 +23935,9 @@
             "zhbkda_26",
             "zhbkda_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "484c92043cbd": {
           "label": "zhbkda / Stellar Blade / Painting",
@@ -23895,8 +23949,9 @@
             "zhbkda_36",
             "zhbkda_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "3c60dea4aecc": {
           "label": "zhbkda / WoW / Painting",
@@ -23906,8 +23961,9 @@
             "zhbkda_6",
             "zhbkda_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "492ce313298b": {
           "label": "zhbkda / Wujing / Painting",
@@ -23918,16 +23974,18 @@
             "zhbkda_43",
             "zhbkda_44"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "caded3ae001d": {
           "label": "zhbkda / Zhoulunfa / Painting",
           "sprites": [
             "zhbkda_16"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+          "review_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40"
         },
         "034418f6b71b": {
           "label": "zmeiya / MYtree",

@@ -25976,12 +25976,12 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Raccoon City installed with all 567 in-scope families reviewed. Willowbrook is next.",
-    "asset_commit": "6872716863cb507fa62d0ede0ec5b46939209a8e",
-    "last_approved_asset_commit": "6872716863cb507fa62d0ede0ec5b46939209a8e",
-    "visual_evidence": ".runtime/model-quality/raccoon-reference/final_furnishings-approved/comparisons",
-    "native_log": ".runtime/model-quality/raccoon-reference/final_furnishings-native.log",
-    "pack": "cjsRaccoonCity3DModels"
+    "status": "58/147 families reviewed and committed. Latest integration: wall-prints.",
+    "asset_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40",
+    "last_approved_asset_commit": "143a71b43646cc6d271079e425f14f2cb2a1cf40",
+    "visual_evidence": ".runtime/model-quality/willow-reference/wall_prints-approved/comparisons",
+    "native_log": ".runtime/model-quality/willow-reference/wall_prints-native.log",
+    "pack": "cjsWillowbrookBastion3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

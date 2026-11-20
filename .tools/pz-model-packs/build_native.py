@@ -473,6 +473,7 @@ from raccoon_outdoor_obstacles import make as raccoon_outdoor_obstacles_model
 from raccoon_floor_and_hanging_decor import make as raccoon_floor_and_hanging_decor_model
 from raccoon_steel_storage import make as raccoon_steel_storage_model
 from raccoon_last_resident_furnishings import make as raccoon_last_resident_furnishings_model
+from willow_wall_prints import make as willow_wall_prints_model
 from community_wooden_containers import make as community_wooden_containers_model
 from community_green_shelves import make as community_green_shelves_model
 from community_garden_fencing import make as community_garden_fencing_model
@@ -917,6 +918,7 @@ def build(owner, update=False, output=None):
         grid = grid_groups.get((*family(name, props), props.get("Facing")), [(0, 0)])
         result = dict(
             props,
+            _SourceProperties=report["custom_moveables"][name]["properties"],
             _GridCells=tuple(sorted(set(grid))),
             _GridBounds=(
                 min(x for x, y in grid),
@@ -1005,6 +1007,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_floor_and_hanging_decor_model, source_art=art),
             partial(raccoon_steel_storage_model, source_art=art),
             partial(raccoon_last_resident_furnishings_model, source_art=art),
+            partial(willow_wall_prints_model, source_art=art),
             partial(estate_counters_model, source_art=art),
             partial(estate_furnishings_model, source_art=art),
             partial(estate_crate_planters_model, source_art=art),

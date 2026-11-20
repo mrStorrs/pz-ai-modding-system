@@ -25,7 +25,7 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsRaccoonCity3DModels | 567/567 | 1617/1617 | Model-complete | Yes | pending |
 | cjsRavenCreek3DModels | 1/1 | 4/4 | Model-complete | Yes | pending |
 | cjsRoccosTiles3DModels | 269/269 | 1007/1007 | Model-complete | Yes | pending |
-| cjsWillowbrookBastion3DModels | 0/147 | 0/986 | Not reviewed | Baseline installed | pending |
+| cjsWillowbrookBastion3DModels | 58/147 | 289/986 | In progress | Pending update | pending |
 
 **13/14 packs model-complete.**
 
