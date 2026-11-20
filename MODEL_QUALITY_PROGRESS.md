@@ -14,7 +14,7 @@ Shared libraries are reviewed once for every map that uses them.
 |---|---:|---:|---|---|---|
 | cjsCathayaValley3DModels | 88/88 | 256/256 | Model-complete | Yes | pending |
 | cjsCommunityTilePack3DModels | 50/50 | 468/468 | Model-complete | Yes | pending |
-| cjsConstown3DModels | 91/91 | 231/231 | Model-complete | Pending update | pending |
+| cjsConstown3DModels | 91/91 | 231/231 | Model-complete | Yes | pending |
 | cjsErikasTiles3DModels | 6/6 | 76/76 | Model-complete | Yes | pending |
 | cjsEstate393DModels | 0/188 | 0/610 | Not reviewed | Baseline installed | pending |
 | cjsGrapeseed3DModels | 82/82 | 267/267 | Model-complete | Yes | 267 bindings registered, 7 inventory probes passed |
@@ -48,7 +48,8 @@ only task files locally, and do not push.
 - [Raccoon review](.model-quality/raccoon-review.md): approved checkpoints and remaining work.
 - [Community review](.model-quality/community-review.md): approved checkpoints and remaining work.
 - [Cathaya review](.model-quality/cathaya-review.md): approved checkpoints and remaining work.
-- [Grapeseed review](.model-quality/grapeseed-review.md): original storage verification and remaining work.
+- [Constown review](.model-quality/constown-review.md): all 231 variants reviewed and installed.
+- [Grapeseed review](.model-quality/grapeseed-review.md): all 267 variants reviewed and installed.
 - [Erika review](.model-quality/erikas-review.md): completed model review and installation evidence.
 - [Raven Creek review](.model-quality/raven-creek-review.md): completed model review and installation evidence.
 - [Begonia first pass](BEGONIA_MODEL_QUALITY.md): original 160-variant review and install history.

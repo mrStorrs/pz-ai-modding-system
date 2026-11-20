@@ -4,7 +4,7 @@ Codex handles the catalogue solo.
 
 **Current pack** `cjsConstown3DModels` at reviewed asset commit `bb5ff2355303895bc843cba1be6b9229047bcdfc`.
 
-91/91 families reviewed and committed. Latest integration: wall-displays.
+91/91 Constown families reviewed. Complete pack installed and verified. Estate 39 is next.
 
 [Latest visual evidence](.runtime/model-quality/constown-reference/wall_displays-approved/comparisons) · [Native verification](.runtime/model-quality/constown-reference/wall_displays-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 

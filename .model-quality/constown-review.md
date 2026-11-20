@@ -228,3 +228,13 @@ Rollback `.runtime/model-quality/constown-wall-displays-before-20261120-023323` 
 and 7 verified configurations.
 
 Approved wall-displays integration: `bb5ff2355303895bc843cba1be6b9229047bcdfc`.
+
+## Live installation
+
+Installed checked commit `bb5ff2355303895bc843cba1be6b9229047bcdfc` with Project Zomboid closed.
+The live symlink resolves to the separate model project and its 231 bindings
+match the reviewed worktree. Rollback `.runtime/model-quality/constown-live-before-20261120-023501` contains
+249 verified mod files and seven verified configurations.
+The native audit passed at 99,250 triangles, with a 1,488-triangle largest
+mesh, five shared pages and 53.12 MiB unpadded RGBA at four mip levels.
+In-game placement and representative frame-time checks remain pending.

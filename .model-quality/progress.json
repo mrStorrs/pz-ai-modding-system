@@ -1863,7 +1863,7 @@
     "cjsConstown3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsConstown3DModels",
       "review_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc",
-      "installed_commit": "a05c303b81ff7c7b9f597d558273bab4ceb43476",
+      "installed_commit": "bb5ff2355303895bc843cba1be6b9229047bcdfc",
       "runtime": "pending",
       "families": {
         "46d37e26f01e": {
