@@ -285,6 +285,8 @@ from raccoon_pinball_machine import make as raccoon_pinball_machine_model
 from raccoon_metal_kitchen_rack import make as raccoon_metal_kitchen_rack_model
 from raccoon_vending_machine4 import make as raccoon_vending_machine4_model
 from raccoon_industrial_searchlight import make as raccoon_industrial_searchlight_model
+from raccoon_security_gate import catalogue_entries as security_gate_entries
+from raccoon_security_gate import make as raccoon_security_gate_model
 from raccoon_wire_mesh_restricted2 import make as raccoon_wire_mesh_restricted2_model
 from raccoon_vending_machine2 import make as raccoon_vending_machine2_model
 from raccoon_plant7 import make as raccoon_plant7_model
@@ -762,6 +764,9 @@ def build(owner, update=False, output=None):
     needed = {name for name, value in census.items() if value["owner"] == owner}
     if update:
         needed.update(prior["requested_candidates"])
+    gates = security_gate_entries(report, owner)
+    report["custom_moveables"].update(gates)
+    needed.update(gates)
     wanted_families = {
         family(name, report["custom_moveables"][name]["properties"]) for name in needed
     }
@@ -1309,6 +1314,7 @@ def build(owner, update=False, output=None):
             partial(raccoon_metal_kitchen_rack_model, source_art=art),
             partial(raccoon_vending_machine4_model, source_art=art),
             partial(raccoon_industrial_searchlight_model, source_art=art),
+            raccoon_security_gate_model,
             partial(raccoon_wire_mesh_restricted2_model, source_art=art),
             partial(raccoon_vending_machine2_model, source_art=art),
             partial(raccoon_plant7_model, source_art=art),
@@ -1896,11 +1902,19 @@ def build(owner, update=False, output=None):
                     a, b = positions[left], positions[right]
                     items[a], items[b] = items[b], items[a]
                     positions[left], positions[right] = b, a
+        missing_gates = gates.keys() - meshes.keys()
+        if missing_gates:
+            raise ValueError(f"Missing security gate models: {sorted(missing_gates)}")
+        # Keep the existing furniture atlas allocations when adding gate tiles.
+        items.sort(key=lambda item: item[0] in gates)
+        gate_start = len(items) - len(gates)
         atlas_bytes = 0
         start = 0
         page = 0
         while start < len(items):
             count = min(96, len(items) - start)
+            if start < gate_start:
+                count = min(count, gate_start - start)
             # Small measured groups avoid doubling a full shared page's allocation.
             detail_end = len(items) - len(compact_details)
             regular_end = detail_end - len(separate_details)
@@ -2071,6 +2085,8 @@ sources. It refuses live-linked edits; use a separate Git worktree for updates.
         )
         families = collections.defaultdict(list)
         for name, entry in records.items():
+            if name in gates:
+                continue
             p = entry["properties"]
             label = (
                 entry.get("inspected_artwork_label")

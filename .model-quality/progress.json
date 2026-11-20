@@ -10545,8 +10545,8 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "6872716863cb507fa62d0ede0ec5b46939209a8e",
-      "installed_commit": "6872716863cb507fa62d0ede0ec5b46939209a8e",
+      "review_commit": "2c6a8a5539cf0f81f4d549a18de5dab8557d84e0",
+      "installed_commit": "2c6a8a5539cf0f81f4d549a18de5dab8557d84e0",
       "runtime": "pending",
       "families": {
         "61375c5f15f9": {
@@ -18559,6 +18559,36 @@
           "status": "reviewed",
           "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
           "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
+        },
+        "31ff81256e31": {
+          "label": "shisan_metalfence / Security double gate",
+          "sprites": [
+            "shisan_metalfence_10",
+            "shisan_metalfence_11",
+            "shisan_metalfence_12",
+            "shisan_metalfence_13",
+            "shisan_metalfence_14",
+            "shisan_metalfence_15",
+            "shisan_metalfence_16",
+            "shisan_metalfence_17",
+            "shisan_metalfence_18",
+            "shisan_metalfence_19",
+            "shisan_metalfence_20",
+            "shisan_metalfence_21",
+            "shisan_metalfence_22",
+            "shisan_metalfence_23",
+            "shisan_metalfence_8",
+            "shisan_metalfence_9"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/raccoon-gate-diagnosis/review/comparisons",
+            ".runtime/raccoon-gate-diagnosis/assembly.png",
+            ".runtime/raccoon-gate-diagnosis/final-placement.log",
+            ".runtime/raccoon-gate-diagnosis/live-install.json"
+          ],
+          "review_commit": "2c6a8a5539cf0f81f4d549a18de5dab8557d84e0"
         }
       }
     },

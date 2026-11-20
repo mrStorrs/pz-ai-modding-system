@@ -122,6 +122,12 @@ def main(
                 (3, after, 0, True),
                 (4, after, 90, False),
             ):
+                if col == 1 and not all(
+                    (before / "42.22/media/models" / (name + ".obj")).is_file()
+                    for name in names
+                ):
+                    draw.text((col * 220 + 56, y + 104), "No baseline model", fill="white")
+                    continue
                 mesh, atlas = assemble(root, names)
                 sheet.paste(render(mesh.transformed(deg), atlas, rear), (col * 220, y))
             for col, label in enumerate(

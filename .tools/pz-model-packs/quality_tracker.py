@@ -132,7 +132,7 @@ def render():
         "",
         "- [LiuDing review](.model-quality/liuding-review.md): all 232 variants model-complete.",
         "- [Rocco review](.model-quality/rocco-review.md): all 1,007 variants model-complete.",
-        "- [Raccoon review](.model-quality/raccoon-review.md): all 1,617 in-scope variants reviewed and installed.",
+        "- [Raccoon review](.model-quality/raccoon-review.md): furniture and security double gate reviewed and installed.",
         "- [Willowbrook review](.model-quality/willow-review.md): all 986 variants reviewed and installed.",
         "- [Community review](.model-quality/community-review.md): source comparisons and installation evidence.",
         "- [Cathaya review](.model-quality/cathaya-review.md): source comparisons and installation evidence.",

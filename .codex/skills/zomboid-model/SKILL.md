@@ -1,6 +1,6 @@
 ---
 name: zomboid-model
-description: Create and validate lightweight Project Viewpoint 3D model packs for Project Zomboid map/mod furniture and decorations, including missing custom-tile models and inventory spawn commands.
+description: Create and validate lightweight Project Viewpoint 3D model packs for Project Zomboid map/mod furniture and decorations, including missing custom-tile furniture, doors, gates, wall details, and inventory spawn commands.
 ---
 
 # Zomboid Models
@@ -24,10 +24,11 @@ terrain, loot, or collision rules.
   repairs in the separate tweaks mod.
 - Inspect the installed Viewpoint JAR and a working pack before choosing an API.
   Workshop-first checks apply to source art, tiledefs, and existing model packs.
-- Do not edit a live-linked project while the game runs. Build in a separate
-  Git worktree; install only after the game closes. Do not close the user's game.
-  Keep verified mod/config rollback copies. Follow the user's save-backup
-  preference; do not create unsolicited save backups.
+- Build updates in a separate Git worktree. CJ authorizes installing model-only
+  updates while the game runs. Verify rollback copies of the mod and relevant
+  configuration, replace each asset atomically, and publish the manifest after
+  its dependencies. Keep the user's game running. Verify disk installation
+  separately from Viewpoint reloading the pack. Follow CJ's save-backup preference.
 
 ## Catalogue before modeling
 
@@ -61,6 +62,14 @@ unresolved. Do not claim complete coverage from family counts alone. Separate
 wall signs/art, floor decals, freestanding objects, and multi-square pieces.
 For multi-square furniture, preserve each piece's origin and placement; binding
 the whole object to every piece duplicates geometry.
+
+For a missing door, gate, or wall, resolve the actual map square to its source
+sprite first. Structural tiles can lack `IsMoveAble` and will be absent from
+furniture catalogues. Check native wall rendering and existing Viewpoint binds.
+For double gates, verify the active game's `DoubleDoor` roles, sprite offsets,
+and square relocations. Bind each closed/open section on its actual edge and
+test the open assembly for clearance. Keep the engine's door and collision
+properties intact. List inventory commands only for placeable items.
 
 ## Model and binding contract
 

@@ -4334,3 +4334,23 @@ repository. All 1,617 bindings match the reviewed worktree. Rollback
 7 verified configurations. The package passed
 native loading at 2,265,578 triangles, with 4,992 in the largest mesh.
 In-game placement, pickup and representative frame-time checks remain pending.
+
+## Security double gate at (9939, 10430)
+
+Added 16 `shisan_metalfence_8..23` bindings covering both orientations and all
+open and closed sections. The original hazard bands and weathered center rail
+are mapped onto solid steel rails with open wire mesh above and below.
+
+The active engine supplied all sprite offsets and square relocations. The native
+headless Viewpoint mesher gathered all four sections in each pose. The assembled
+open leaves cleared the passage in both orientations. The complete pack passed
+the native loader at 1,633 bindings, 2,278,442 triangles and 35 atlas pages.
+All previously installed meshes, textures and bindings were verified unchanged.
+Evidence is under `.runtime/raccoon-gate-diagnosis/`.
+
+Installed `2c6a8a5539cf0f81f4d549a18de5dab8557d84e0` through the existing live mod symlink while
+the game was running. The rollback copy at
+`.runtime/model-quality/raccoon-gate-live-before-20261120-155622`
+contains 1,700 verified mod files and
+7 verified config files. In-game appearance
+after Viewpoint reloads the pack remains pending.

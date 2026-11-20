@@ -22,7 +22,7 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsLiuDingTiles3DModels | 50/50 | 232/232 | Model-complete | Yes | pending |
 | cjsMelosTilesForMiles3DModels | 50/50 | 479/479 | Model-complete | Yes | pending |
 | cjsPertsPartyTiles3DModels | 8/8 | 22/22 | Model-complete | Yes | pending |
-| cjsRaccoonCity3DModels | 567/567 | 1617/1617 | Model-complete | Yes | pending |
+| cjsRaccoonCity3DModels | 568/568 | 1633/1633 | Model-complete | Yes | pending |
 | cjsRavenCreek3DModels | 1/1 | 4/4 | Model-complete | Yes | pending |
 | cjsRoccosTiles3DModels | 269/269 | 1007/1007 | Model-complete | Yes | pending |
 | cjsWillowbrookBastion3DModels | 147/147 | 986/986 | Model-complete | Yes | pending |
@@ -45,7 +45,7 @@ only task files locally, and do not push.
 
 - [LiuDing review](.model-quality/liuding-review.md): all 232 variants model-complete.
 - [Rocco review](.model-quality/rocco-review.md): all 1,007 variants model-complete.
-- [Raccoon review](.model-quality/raccoon-review.md): all 1,617 in-scope variants reviewed and installed.
+- [Raccoon review](.model-quality/raccoon-review.md): furniture and security double gate reviewed and installed.
 - [Willowbrook review](.model-quality/willow-review.md): all 986 variants reviewed and installed.
 - [Community review](.model-quality/community-review.md): source comparisons and installation evidence.
 - [Cathaya review](.model-quality/cathaya-review.md): source comparisons and installation evidence.

@@ -13,6 +13,7 @@ from native_texture_policy import size_source_textures
 from match_semantics import load_art
 from compare_furniture import main as compare
 from inspected_labels import apply as inspected_properties
+from raccoon_security_gate import catalogue_entries as security_gate_entries
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -43,7 +44,8 @@ def review(module_path, names, output, approved, before):
                 raise ValueError("Source drift: " + entry["path"])
     report = json.loads((ROOT / ".runtime/model-map-audit/audit.json").read_text())
     owner = template["source_owner"]
-    artwork = load_art(report, owner, set(template["sprites"]))
+    report["custom_moveables"].update(security_gate_entries(report, owner))
+    artwork = load_art(report, owner, set(template["sprites"]) | set(names))
     source_bytes = module_path.read_bytes()
     spec = importlib.util.spec_from_file_location("parent_family_review", module_path)
     module = importlib.util.module_from_spec(spec)
