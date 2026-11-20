@@ -2961,7 +2961,7 @@
     },
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
-      "review_commit": "c563596544bc0866d2b7b023b725eee7aba297c4",
+      "review_commit": "9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25",
       "installed_commit": "bd3a15cb8568f10ecdf146ab2e10e59afb80c7eb",
       "runtime": "pending",
       "families": {
@@ -4688,8 +4688,9 @@
             "robin_light_42",
             "robin_light_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/signage-approved/comparisons",
+          "review_commit": "9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25"
         },
         "020559759628": {
           "label": "robin_light / Live Music / Sign",
@@ -4697,8 +4698,9 @@
             "robin_light_14",
             "robin_light_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/signage-approved/comparisons",
+          "review_commit": "9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25"
         },
         "74e6b4ae56da": {
           "label": "robin_light / Org-Dec Light01 / Wall Lamp",
@@ -4708,8 +4710,9 @@
             "robin_light_2",
             "robin_light_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/signage-approved/comparisons",
+          "review_commit": "9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25"
         },
         "432123e60307": {
           "label": "robin_light / Org-Dec Light02 / Wall Lamp",
@@ -4731,8 +4734,9 @@
             "robin_light_8",
             "robin_light_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/signage-approved/comparisons",
+          "review_commit": "9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25"
         },
         "a6a88913781d": {
           "label": "robin_light / Ro-Miku Arsenal-L / Wall Lamp",
@@ -4757,8 +4761,9 @@
           "sprites": [
             "robin_light_20"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/signage-approved/comparisons",
+          "review_commit": "9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25"
         },
         "a5a09e8a22d3": {
           "label": "robin_light / Ro-Miku LSGT / Sign",
@@ -4768,40 +4773,45 @@
             "robin_light_18",
             "robin_light_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/signage-approved/comparisons",
+          "review_commit": "9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25"
         },
         "22dfbc1da11e": {
           "label": "robin_light / Ro-Miku LSH / Shelves",
           "sprites": [
             "robin_light_22"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/signage-approved/comparisons",
+          "review_commit": "9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25"
         },
         "26f9da68b9ee": {
           "label": "robin_light / Ro-Miku Lab-L / Wall Lamp",
           "sprites": [
             "robin_light_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/signage-approved/comparisons",
+          "review_commit": "9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25"
         },
         "898cb0c6c3e3": {
           "label": "robin_light / Ro-Miku Main-L / Wall Lamp",
           "sprites": [
             "robin_light_44"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/signage-approved/comparisons",
+          "review_commit": "9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25"
         },
         "3b81343fef6a": {
           "label": "robin_light / Ro-Miku Pub-L / Wall Lamp",
           "sprites": [
             "robin_light_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/signage-approved/comparisons",
+          "review_commit": "9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25"
         },
         "a6c65111c60c": {
           "label": "robin_light / Ro-Miku RMSGT / Sign",
@@ -4833,8 +4843,9 @@
             "robin_light_12",
             "robin_light_13"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/signage-approved/comparisons",
+          "review_commit": "9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25"
         },
         "bbec366e8e78": {
           "label": "robin_light / Track Light Lab / Wall Lamp",

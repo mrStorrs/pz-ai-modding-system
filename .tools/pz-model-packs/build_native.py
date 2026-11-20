@@ -429,6 +429,7 @@ from estate_trellises import make as estate_trellises_model
 from estate_garden_shelves import make as estate_garden_shelves_model
 from estate_planted_pairs import make as estate_planted_pairs_model
 from estate_potting_stations import make as estate_potting_stations_model
+from estate_signage import make as estate_signage_model
 from estate_garden_vessels import make as estate_garden_vessels_model
 from estate_service_cabinets import make as estate_service_cabinets_model
 from estate_surfaces import make as estate_surfaces_model
@@ -945,6 +946,7 @@ def build(owner, update=False, output=None):
             partial(estate_garden_shelves_model, source_art=art),
             partial(estate_planted_pairs_model, source_art=art),
             partial(estate_potting_stations_model, source_art=art),
+            partial(estate_signage_model, source_art=art),
             partial(estate_garden_vessels_model, source_art=art),
             partial(estate_service_cabinets_model, source_art=art),
             partial(estate_surfaces_model, source_art=art),

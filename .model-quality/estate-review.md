@@ -1,11 +1,11 @@
 # cjsEstate393DModels source quality review
 
-2026-11-20. **129/188 families and 462/610 variants reviewed.**
+2026-11-20. **140/188 families and 487/610 variants reviewed.**
 
-59 families and 148 variants remain. In-game checks remain pending.
+48 families and 123 variants remain. In-game checks remain pending.
 
-Current native budget: 253,132 triangles, maximum 1,490, 15 atlas pages, 144,834,560 RGBA
-bytes with four mip levels (138.12 MiB).
+Current native budget: 275,916 triangles, maximum 1,500, 15 atlas pages, 153,190,400 RGBA
+bytes with four mip levels (146.09 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -317,3 +317,28 @@ Rollback `.runtime/model-quality/estate-plant-stock-displays-before-20261120-035
 and 7 verified configurations.
 
 Approved plant-stock-displays integration: `c563596544bc0866d2b7b023b725eee7aba297c4`.
+
+
+## Wall lamps, lettering and display shelves
+
+Reviewed 11 families and 25 variants. The two strings of lights use
+round bulbs, fitted wiring and wall clips. The timber lanterns have
+layered caps, backplates, and recessed panes. The Live Music and Rusty
+Rifle lettering has finite depth and the original open gaps. The
+lightbox preserves the four-cell image and edge bulbs. The two shelves
+and pub sign have supported rims, hardware, bottles, and pendants.
+
+The native exports passed with 23,188 triangles and 356 closed,
+supported components across 20 assembled scenes. The exact source
+checks rejected 202 changes. The full pack retained the reviewed
+geometry and the sampled texture colors.
+
+The native pack passed all 610 bindings at 275,916
+triangles, with a 1,500 triangle maximum and 15
+shared atlas pages. The four-mip unpadded budget is 146.09 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `estate-lamps-and-wall-signs-geometry-delta.json`.
+Rollback `.runtime/model-quality/estate-lamps-and-wall-signs-before-20261120-035916` holds 653 verified mod files
+and 7 verified configurations.
+
+Approved lamps-and-wall-signs integration: `9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25`.

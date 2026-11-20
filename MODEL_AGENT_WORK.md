@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsEstate393DModels` at reviewed asset commit `c563596544bc0866d2b7b023b725eee7aba297c4`.
+**Current pack** `cjsEstate393DModels` at reviewed asset commit `9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25`.
 
-129/188 families reviewed and committed. Latest integration: plant-stock-displays.
+140/188 families reviewed and committed. Latest integration: lamps-and-wall-signs.
 
-[Latest visual evidence](.runtime/model-quality/estate-reference/potting_stations-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/potting_stations-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/estate-reference/signage-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/signage-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
