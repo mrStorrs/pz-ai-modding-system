@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsEstate393DModels` at reviewed asset commit `c914f913875da14e6ef7881a298a9f870992dda4`.
+**Current pack** `cjsEstate393DModels` at reviewed asset commit `f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f`.
 
-95/188 families reviewed and committed. Latest integration: small-furnishings-and-rails.
+109/188 families reviewed and committed. Latest integration: service-cabinets.
 
-[Latest visual evidence](.runtime/model-quality/estate-reference/tabletop-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/tabletop-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/estate-reference/service_cabinets-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/service_cabinets-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

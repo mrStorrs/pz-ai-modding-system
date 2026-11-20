@@ -1,11 +1,11 @@
 # cjsEstate393DModels source quality review
 
-2026-11-20. **95/188 families and 357/610 variants reviewed.**
+2026-11-20. **109/188 families and 395/610 variants reviewed.**
 
-93 families and 253 variants remain. In-game checks remain pending.
+79 families and 215 variants remain. In-game checks remain pending.
 
-Current native budget: 150,428 triangles, maximum 1,490, 11 atlas pages, 103,055,360 RGBA
-bytes with four mip levels (98.28 MiB).
+Current native budget: 170,888 triangles, maximum 1,490, 12 atlas pages, 114,196,480 RGBA
+bytes with four mip levels (108.91 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -164,3 +164,31 @@ Rollback `.runtime/model-quality/estate-small-furnishings-and-rails-before-20261
 and 7 verified configurations.
 
 Approved small-furnishings-and-rails integration: `c914f913875da14e6ef7881a298a9f870992dda4`.
+
+
+## Service cabinets, lab tables, and shelving
+
+Reviewed 14 families and 38 variants. The wooden wall shelf and separate
+slatted wall bin have their original outlines and structural mounts. I
+added drawer slides and connected pulls, trim and shelf hardware so they
+stay attached in side and rear views. The lab bench has a continuous
+two-tile top, supported control panels and an open equipment bay. The
+glazed fridge keeps its stocked shelves and original number painted on
+the observed side. The appliance decor retains open slots, optical tubes,
+recesses, and the individual sample racks. The mailbox has an open slot,
+source-colored grid roof, supported siding and a grounded post.
+
+There were 1,065 outward closed, supported components across 32
+source scenes. Exact source tests rejected 314 drift cases. The full
+build confirmed 64,956 packed texel matches on the new variants and
+149,228 on the other 572, with eight further samples on exact boundaries.
+
+The native pack passed all 610 bindings at 170,888
+triangles, with a 1,490 triangle maximum and 12
+shared atlas pages. The four-mip unpadded budget is 108.91 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `estate-service-cabinets-geometry-delta.json`.
+Rollback `.runtime/model-quality/estate-service-cabinets-before-20261120-031134` holds 645 verified mod files
+and 7 verified configurations.
+
+Approved service-cabinets integration: `f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f`.

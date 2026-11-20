@@ -14000,10 +14000,10 @@
         "robin_furniture_light01_37"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_light_csl_cabinet",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -14162,10 +14162,10 @@
         "robin_furniture_light01_7"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_light_fridge_ddr2",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -14238,10 +14238,10 @@
         "robin_furniture_light01_51"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_light_table_madt",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -14256,10 +14256,10 @@
         "robin_furniture01_44"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_wardrobe_mec",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -14404,10 +14404,10 @@
         "robin_furniture02_36"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_shelves_cpw",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -14462,10 +14462,10 @@
         "robin_furniture01_10"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_drawers_mfd01",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -14480,10 +14480,10 @@
         "robin_furniture01_14"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_drawers_mfd02",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -14718,10 +14718,10 @@
         "robin_furniture02_39"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_pallet_glpg",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -14754,10 +14754,10 @@
         "robin_furniture03_47"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture03_46",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -14886,10 +14886,10 @@
         "robin_furniture03_6"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture03_00",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -14906,10 +14906,10 @@
         "robin_furniture03_7"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture03_01",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15241,10 +15241,10 @@
         "robin_furniture04_49"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_furniture04_48",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16071,10 +16071,10 @@
         "robin_furniture_light01_57"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_light01_56",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16107,10 +16107,10 @@
         "robin_furniture_light01_59"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_light01_58",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -23808,8 +23808,9 @@
     },
     {
       "family": "estate_light_csl_cabinet",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-light-csl-cabinet-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-light-csl-cabinet-parent",
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
     },
     {
       "family": "estate_bath_wall_shelves",
@@ -23845,8 +23846,9 @@
     },
     {
       "family": "estate_light_fridge_ddr2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-light-fridge-ddr2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-light-fridge-ddr2-parent",
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
     },
     {
       "family": "estate_light_msl_cabinet",
@@ -23882,13 +23884,15 @@
     },
     {
       "family": "estate_light_table_madt",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-light-table-madt-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-light-table-madt-parent",
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
     },
     {
       "family": "estate_wardrobe_mec",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-wardrobe-mec-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-wardrobe-mec-parent",
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
     },
     {
       "family": "estate_counter_lct",
@@ -23898,8 +23902,9 @@
     },
     {
       "family": "estate_drawers_mfd01",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-drawers-mfd01-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-drawers-mfd01-parent",
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
     },
     {
       "family": "estate_counter_mct",
@@ -23920,9 +23925,10 @@
     },
     {
       "family": "estate_shelves_cpw",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/estate-shelves-cpw-parent",
-      "handoff_drift": "Late CP-W report/QA after freeze; parent snapshot remains authoritative. Builder redirected to current curtain lane; see parent/HANDOFF_DRIFT.json."
+      "handoff_drift": "Late CP-W report/QA after freeze; parent snapshot remains authoritative. Builder redirected to current curtain lane; see parent/HANDOFF_DRIFT.json.",
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
     },
     {
       "family": "estate_light_arsenal_counter_h",
@@ -23949,8 +23955,9 @@
     },
     {
       "family": "estate_drawers_mfd02",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-drawers-mfd02-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-drawers-mfd02-parent",
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
     },
     {
       "family": "estate_bath_counter_mbcm",
@@ -24004,8 +24011,9 @@
     },
     {
       "family": "estate_furniture03_46",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-furniture03-46-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-furniture03-46-parent",
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
     },
     {
       "family": "estate_furniture03_56",
@@ -24031,8 +24039,9 @@
     },
     {
       "family": "estate_pallet_glpg",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-pallet-glpg-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-pallet-glpg-parent",
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
     },
     {
       "family": "estate_furniture03_60",
@@ -24052,8 +24061,9 @@
     },
     {
       "family": "estate_furniture03_00",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-furniture03-00-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-furniture03-00-parent",
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
     },
     {
       "family": "estate_furniture03_32",
@@ -24062,8 +24072,9 @@
     },
     {
       "family": "estate_furniture03_01",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-furniture03-01-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-furniture03-01-parent",
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
     },
     {
       "family": "estate_furniture01_48",
@@ -24144,8 +24155,9 @@
     },
     {
       "family": "estate_furniture04_48",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-furniture04-48-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-furniture04-48-parent",
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
     },
     {
       "family": "estate_robin_22",
@@ -24395,8 +24407,9 @@
     },
     {
       "family": "estate_light01_56",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-light01-56-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-light01-56-parent",
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
     },
     {
       "family": "estate_light01_12",
@@ -24421,8 +24434,9 @@
     },
     {
       "family": "estate_light01_58",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-light01-58-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-light01-58-parent",
+      "approved_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
     },
     {
       "family": "estate_robin_light_46",
@@ -25718,11 +25732,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "95/188 families reviewed and committed. Latest integration: small-furnishings-and-rails.",
-    "asset_commit": "c914f913875da14e6ef7881a298a9f870992dda4",
-    "last_approved_asset_commit": "c914f913875da14e6ef7881a298a9f870992dda4",
-    "visual_evidence": ".runtime/model-quality/estate-reference/tabletop-approved/comparisons",
-    "native_log": ".runtime/model-quality/estate-reference/tabletop-native.log",
+    "status": "109/188 families reviewed and committed. Latest integration: service-cabinets.",
+    "asset_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
+    "last_approved_asset_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
+    "visual_evidence": ".runtime/model-quality/estate-reference/service_cabinets-approved/comparisons",
+    "native_log": ".runtime/model-quality/estate-reference/service_cabinets-native.log",
     "pack": "cjsEstate393DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",
