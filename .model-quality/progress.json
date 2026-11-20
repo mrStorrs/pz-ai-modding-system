@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
+      "review_commit": "f1e9bd57ae1bf4d331a39ac563da7aee3f502639",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -6042,8 +6042,9 @@
             "HavenFall-Storage-02_52",
             "HavenFall-Storage-02_54"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-storage-crates-first-pack-review-v1",
+          "review_commit": "f1e9bd57ae1bf4d331a39ac563da7aee3f502639"
         },
         "2bde5ffc15b9": {
           "label": "HavenFall-Storage-02 / ESHF_rice01 / box",

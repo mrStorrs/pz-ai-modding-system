@@ -17540,10 +17540,10 @@
         "HavenFall-Storage-02_54"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage02_52",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "f1e9bd57ae1bf4d331a39ac563da7aee3f502639",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -19999,7 +19999,7 @@
         "HavenFall-f_wallvines-02_63"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines02_62",
       "parent_findings": [],
       "approved_commit": null,
@@ -20056,6 +20056,23 @@
       "agent": "/root/luna_resume_boiler_chair",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines03_40",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_f_wallvines03_41",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-2",
+      "sprites": [
+        "HavenFall-f_wallvines-03_41"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines03_41",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -24050,8 +24067,9 @@
     },
     {
       "family": "havenfall_storage02_52",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-storage02-52-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-storage02-52-parent",
+      "approved_commit": "f1e9bd57ae1bf4d331a39ac563da7aee3f502639"
     },
     {
       "family": "havenfall_storage02_32",
@@ -24663,15 +24681,20 @@
       "family": "havenfall_f_wallvines02_80",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/havenfall-f-wallvines02-80-parent"
+    },
+    {
+      "family": "havenfall_f_wallvines02_62",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-f-wallvines02-62-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Rebuild Community toppled furniture with supported source-matched poses committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "b749fed559fd7604520e3035ef12baeb295d01ff",
-    "last_approved_asset_commit": "b749fed559fd7604520e3035ef12baeb295d01ff",
-    "visual_evidence": ".runtime/model-quality/community-toppled-furniture-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-toppled-furniture-parent/build-v6.log",
-    "pack": "cjsCommunityTilePack3DModels"
+    "status": "Rebuild HavenFall stacked shipping crates with open slats and separated bands committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "f1e9bd57ae1bf4d331a39ac563da7aee3f502639",
+    "last_approved_asset_commit": "f1e9bd57ae1bf4d331a39ac563da7aee3f502639",
+    "visual_evidence": ".runtime/model-quality/havenfall-storage-crates-first-pack-review-v1",
+    "native_log": ".runtime/model-quality/havenfall-storage02-52-parent/full-build-v3.log",
+    "pack": "cjsHavenFall3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",
