@@ -3,7 +3,7 @@
   "packs": {
     "cjsCathayaValley3DModels": {
       "source": "cjsCathayaValley3DModels",
-      "review_commit": "e76720b0f84d067770bcaf3398d92dd6b45a9a4d",
+      "review_commit": "2d5375900b7300b64d41b8114a6b7ffaf7b22136",
       "installed_commit": "a14ce31ca3994b17038971f2feeb5814b180f683",
       "runtime": "pending",
       "families": {
@@ -45,8 +45,9 @@
             "cathaya_furniture_01_4",
             "cathaya_furniture_01_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-steel-shelves-pack-review-v1",
+          "review_commit": "2d5375900b7300b64d41b8114a6b7ffaf7b22136"
         },
         "9c36497df3c1": {
           "label": "cathaya_furniture_01 / Groceries / box1",
@@ -76,8 +77,9 @@
             "cathaya_furniture_01_82",
             "cathaya_furniture_01_83"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-steel-shelves-pack-review-v1",
+          "review_commit": "2d5375900b7300b64d41b8114a6b7ffaf7b22136"
         },
         "92987a4aa3ec": {
           "label": "cathaya_furniture_01 / Gun / Shelves2",
@@ -87,8 +89,9 @@
             "cathaya_furniture_01_86",
             "cathaya_furniture_01_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-steel-shelves-pack-review-v1",
+          "review_commit": "2d5375900b7300b64d41b8114a6b7ffaf7b22136"
         },
         "26968652d748": {
           "label": "cathaya_furniture_01 / Gun / Shelves3",
@@ -98,8 +101,9 @@
             "cathaya_furniture_01_98",
             "cathaya_furniture_01_99"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-steel-shelves-pack-review-v1",
+          "review_commit": "2d5375900b7300b64d41b8114a6b7ffaf7b22136"
         },
         "76ee1b230eed": {
           "label": "cathaya_furniture_01 / Gun / Shelves4",
@@ -109,8 +113,9 @@
             "cathaya_furniture_01_102",
             "cathaya_furniture_01_103"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-steel-shelves-pack-review-v1",
+          "review_commit": "2d5375900b7300b64d41b8114a6b7ffaf7b22136"
         },
         "fe6c3c5e59be": {
           "label": "cathaya_furniture_01 / Gunstore / locker",
@@ -871,8 +876,9 @@
             "cathaya_furniture_04_22",
             "cathaya_furniture_04_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-steel-shelves-pack-review-v1",
+          "review_commit": "2d5375900b7300b64d41b8114a6b7ffaf7b22136"
         },
         "32f92874c5b7": {
           "label": "cathaya_furniture_04 / Chemical / Shelves",
@@ -882,8 +888,9 @@
             "cathaya_furniture_04_6",
             "cathaya_furniture_04_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-steel-shelves-pack-review-v1",
+          "review_commit": "2d5375900b7300b64d41b8114a6b7ffaf7b22136"
         },
         "37c6129a131f": {
           "label": "cathaya_furniture_04 / Clothing / Shelves",
@@ -893,8 +900,9 @@
             "cathaya_furniture_04_34",
             "cathaya_furniture_04_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-steel-shelves-pack-review-v1",
+          "review_commit": "2d5375900b7300b64d41b8114a6b7ffaf7b22136"
         },
         "fd6e41fd2e6a": {
           "label": "cathaya_furniture_04 / Garden / Shelves",
@@ -904,8 +912,9 @@
             "cathaya_furniture_04_38",
             "cathaya_furniture_04_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-steel-shelves-pack-review-v1",
+          "review_commit": "2d5375900b7300b64d41b8114a6b7ffaf7b22136"
         },
         "67bda99b9755": {
           "label": "cathaya_furniture_04 / Kitchen / Shelves",
@@ -915,8 +924,9 @@
             "cathaya_furniture_04_2",
             "cathaya_furniture_04_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-steel-shelves-pack-review-v1",
+          "review_commit": "2d5375900b7300b64d41b8114a6b7ffaf7b22136"
         },
         "3d64a9c8ad56": {
           "label": "cathaya_furniture_04 / Office / Shelves",
@@ -926,8 +936,9 @@
             "cathaya_furniture_04_18",
             "cathaya_furniture_04_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/cathaya-steel-shelves-pack-review-v1",
+          "review_commit": "2d5375900b7300b64d41b8114a6b7ffaf7b22136"
         }
       }
     },

@@ -1,13 +1,13 @@
 # cjsCathayaValley3DModels source quality review
 
-2026-11-18. **50/88 families and 147/256 variants reviewed.**
+2026-11-20. **61/88 families and 193/256 variants reviewed.**
 
-38 families and 109 variants are not yet completed. In-game checks remain pending.
+27 families and 63 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 106,708 triangles, maximum 4,604, 6 atlas pages, 55,705,600 RGBA
-bytes with four mip levels (53.12 MiB).
+Current native budget: 143,492 triangles, maximum 4,604, 6 atlas pages, 66,846,720 RGBA
+bytes with four mip levels (63.75 MiB).
 These are static asset checks; in-game checks remain pending.
-All 310 offline regressions.
+All 316 offline regressions.
 
 
 ### Cathaya wall-print and calligraphy families: parent independent final review
@@ -192,3 +192,19 @@ Rollback `.runtime/model-quality/cathaya-source-wheelie-bins-before-20261118-154
 before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
 
 Approved source-wheelie-bins integration: `e76720b0f84d067770bcaf3398d92dd6b45a9a4d`.
+
+
+The 46 Cathaya shelves use four source-measured steel structures across 11 families. The matching artwork on the four open-frame stock shelves and on the artistic, chemical and garden shelves is shared. Every original sprite and its container properties remain independent. Each whole rack has continuous formed trays, full-height steel uprights and through-slots with interior walls. The two-level forms leave their middle open. The bare frame has perimeter rails and one bottom tray. Rear and side faces use sampled steel tones.
+
+All 22 assembled facings pass closure and support checks across 322 parts. The fixed source camera scores .836–.852 for the three-cell goods shelf, .659–.667 for the bare frame, .726–.780 for the two-tier shelves, and .814–.855 for the three-tier shelves. RGB error is below one channel value in all 22 source-overlap samples. All 276 tested property, trim and image changes were rejected and reverse-order output is identical. The largest remaining silhouette differences are the edges of thin braces, the post apertures and low-alpha printed shadows. All 225,268 atlas samples matched the independently reviewed targets and prior models, including nine samples aligned at the same pixel boundary after OBJ UV rounding.
+
+Full native loading passes 256 bindings, zero unresolved, 143,492
+triangles, max 4,604, 6 pages and 63.75 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`cathaya-steel-shelves-geometry-delta.json` verifies all 210 outside-target
+vertex/normal streams and source metadata against e76720b0f84d067770bcaf3398d92dd6b45a9a4d. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/cathaya-steel-shelves-before-20261120-002618` contains 281 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `a14ce31ca3994b17038971f2feeb5814b180f683` unchanged.
+
+Approved steel-shelves integration: `2d5375900b7300b64d41b8114a6b7ffaf7b22136`.
