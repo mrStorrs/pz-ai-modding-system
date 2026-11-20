@@ -1,10 +1,10 @@
 # cjsEstate393DModels source quality review
 
-2026-11-20. **115/188 families and 418/610 variants reviewed.**
+2026-11-20. **121/188 families and 430/610 variants reviewed.**
 
-73 families and 192 variants remain. In-game checks remain pending.
+67 families and 180 variants remain. In-game checks remain pending.
 
-Current native budget: 202,638 triangles, maximum 1,490, 13 atlas pages, 125,337,600 RGBA
+Current native budget: 216,878 triangles, maximum 1,490, 13 atlas pages, 125,337,600 RGBA
 bytes with four mip levels (119.53 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -241,3 +241,28 @@ Rollback `.runtime/model-quality/estate-garden-trellises-before-20261120-032829`
 and 7 verified configurations.
 
 Approved garden-trellises integration: `27bfb60b5443ab24884047e43f453b19815c66b5`.
+
+
+## Stocked garden shelving
+
+Reviewed six families and 12 variants. Each shelf supports its original
+arrangement of pots, jars, bottles, cartons or garden supplies. The watering
+rack has a shaped can with a separate handle and spout, plus blue handled
+jugs with their visible markings. The rose display has real gaps between
+its slats and separately supported flowers. The foliage is sparser than
+the painted reference, especially on the tall watering rack.
+
+All 12 native models passed with 14,360 triangles total and 1,034 closed,
+supported components. Fixed source-view silhouette overlap ranged from
+64.5% to 79.1%. The crop and metadata checks rejected 204 changes. The
+final pack retained the reviewed geometry and sampled textures.
+
+The native pack passed all 610 bindings at 216,878
+triangles, with a 1,490 triangle maximum and 13
+shared atlas pages. The four-mip unpadded budget is 119.53 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `estate-stocked-garden-shelves-geometry-delta.json`.
+Rollback `.runtime/model-quality/estate-stocked-garden-shelves-before-20261120-033747` holds 649 verified mod files
+and 7 verified configurations.
+
+Approved stocked-garden-shelves integration: `5d0db6abb27e674294c418f5185a45c4bf43b195`.

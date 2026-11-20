@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsEstate393DModels` at reviewed asset commit `27bfb60b5443ab24884047e43f453b19815c66b5`.
+**Current pack** `cjsEstate393DModels` at reviewed asset commit `5d0db6abb27e674294c418f5185a45c4bf43b195`.
 
-115/188 families reviewed and committed. Latest integration: garden-trellises.
+121/188 families reviewed and committed. Latest integration: stocked-garden-shelves.
 
-[Latest visual evidence](.runtime/model-quality/estate-reference/trellises-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/trellises-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/estate-reference/garden_shelves-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/garden_shelves-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
