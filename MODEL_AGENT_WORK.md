@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsRaccoonCity3DModels` at reviewed asset commit `ab8843ce61af092e16b805b93a1a79ec5713b19a`.
+**Current pack** `cjsRaccoonCity3DModels` at reviewed asset commit `7321ff2cbece1a69a8a5d6d0d19037afcade48f4`.
 
-482/567 families reviewed and committed. Latest integration: library-office-and-yard.
+505/567 families reviewed and committed. Latest integration: workshop-and-city-decor.
 
-[Latest visual evidence](.runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons) · [Native verification](.runtime/model-quality/raccoon-reference/library_office_and_yard-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons) · [Native verification](.runtime/model-quality/raccoon-reference/workshop_and_city_decor-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

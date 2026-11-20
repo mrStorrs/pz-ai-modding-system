@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-20. **482/567 families and 1,396/1,617 variants reviewed.**
+2026-11-20. **505/567 families and 1,451/1,617 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-85 families and 221 variants remain. In-game checks remain pending.
+62 families and 166 variants remain. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,990,236 triangles, maximum 4,992, 30 atlas pages, 314,736,640 RGBA
-bytes with four mip levels (300.16 MiB).
+budget: 2,049,322 triangles, maximum 4,992, 34 atlas pages, 342,589,440 RGBA
+bytes with four mip levels (326.72 MiB).
 These are static counts, not measured frame times. All 316 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -4210,3 +4210,36 @@ Rollback `.runtime/model-quality/raccoon-library-office-and-yard-before-20261120
 and 7 verified configurations.
 
 Approved library-office-and-yard integration: `ab8843ce61af092e16b805b93a1a79ec5713b19a`.
+
+
+## Workshop equipment, hall furniture and display props
+
+Compared 55 variants across 23 source families and 40 assembled scenes.
+The yard workshop has a fitted refueling machine and its roof and hose,
+a stocked workbench, layered lumber on crosswise runners, and a suit of
+armor on a wooden plinth. The hall tables keep their open steel legs and
+drawer pedestals. The medical screens use measured source points for the
+hinge, outer rails and feet. The dark sofa has a closed tufted back and
+padded arms, and the three oxygen cylinders have connected brass valves.
+
+The display props include two vending-machine styles, the open cage,
+mounted tiger and wolf, carved stone forms, open wooden shelves, and a
+potted plant. The shroud and rubbish bags are now closed volumes with
+folded surfaces on every side. A few texture transitions, hidden surfaces,
+and small silhouette details are inferred from the visible source.
+
+All reviewed models passed source identity, repeatability, winding and
+support checks. The source guards rejected 456 altered inputs. Packed
+verification matched 201,001 target samples and 1,980,344 samples across
+the remaining 1,562 bindings. It matched a further 1,981 samples after
+normalizing atlas texel boundaries.
+
+The native pack passed all 1,617 bindings at 2,049,322
+triangles, with a 4,992 triangle maximum and 34
+shared atlas pages. The four-mip unpadded budget is 326.72 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `raccoon-workshop-and-city-decor-geometry-delta.json`.
+Rollback `.runtime/model-quality/raccoon-workshop-and-city-decor-before-20261120-063446` holds 1,692 verified mod files
+and 7 verified configurations.
+
+Approved workshop-and-city-decor integration: `7321ff2cbece1a69a8a5d6d0d19037afcade48f4`.

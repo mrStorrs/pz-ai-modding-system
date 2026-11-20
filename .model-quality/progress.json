@@ -10545,7 +10545,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
+      "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -16209,8 +16209,9 @@
           "sprites": [
             "shisan_resident_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "666d9ab0e1b8": {
           "label": "shisan_resident / Skeleton1",
@@ -16271,8 +16272,9 @@
             "shisan_resident_42",
             "shisan_resident_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "3307c22f89f0": {
           "label": "shisan_resident / Resident Evil / Knife Shelf",
@@ -16418,8 +16420,9 @@
           "sprites": [
             "shisan_rpd2_103"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "de76151a69fc": {
           "label": "shisan_rpd2 / Medical screen",
@@ -16427,8 +16430,9 @@
             "shisan_rpd2_96",
             "shisan_rpd2_97"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "2248d01e5aa1": {
           "label": "shisan_rpd2 / RPD Flag3",
@@ -16456,8 +16460,9 @@
             "shisan_rpd2_118",
             "shisan_rpd2_119"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "2cd2f2bc0c9d": {
           "label": "shisan_rpd2 / Hall / Table1",
@@ -16465,8 +16470,9 @@
             "shisan_rpd2_83",
             "shisan_rpd2_84"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "ab22fafbd7a0": {
           "label": "shisan_rpd2 / Military / GunLocker3",
@@ -16645,8 +16651,9 @@
             "shisan_rpd4_60",
             "shisan_rpd4_61"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "58372d31118c": {
           "label": "shisan_rpd4 / Director's / Wolf",
@@ -16656,8 +16663,9 @@
             "shisan_rpd4_66",
             "shisan_rpd4_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "0b72ca57d983": {
           "label": "shisan_rpd4 / Director's / clothes rack",
@@ -17667,8 +17675,9 @@
             "shisan_rpd6_94",
             "shisan_rpd6_95"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "7e92e0924c9c": {
           "label": "shisan_rpd6 / Police station / vending machine1",
@@ -17678,8 +17687,9 @@
             "shisan_rpd6_58",
             "shisan_rpd6_59"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "c097e6a3dab3": {
           "label": "shisan_rpd6 / Police station / vending machine2",
@@ -17698,8 +17708,9 @@
             "shisan_rpd6_126",
             "shisan_rpd6_127"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "bf0b28350124": {
           "label": "shisan_rpd6 / Toilet / cleaning cabinet",
@@ -17798,24 +17809,27 @@
           "sprites": [
             "shisan_rpd7_109"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "c37ff6ca92b8": {
           "label": "shisan_rpd7 / Trash bag1",
           "sprites": [
             "shisan_rpd7_86"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "5a25652788eb": {
           "label": "shisan_rpd7 / Trash bag2",
           "sprites": [
             "shisan_rpd7_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "214ead68dc64": {
           "label": "shisan_rpd7 / Art Room / Cabinet",
@@ -17929,16 +17943,18 @@
             "shisan_rpd7_24",
             "shisan_rpd7_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "a90fca638791": {
           "label": "shisan_rpd7 / Art Room / sculpture3",
           "sprites": [
             "shisan_rpd7_26"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "787708be5ea3": {
           "label": "shisan_rpd7 / Art Room / sculpture4",
@@ -18088,8 +18104,9 @@
           "sprites": [
             "shisan_rpd7_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "1da7196e8565": {
           "label": "shisan_rpd7 / back room / Platform",
@@ -18122,8 +18139,9 @@
           "sprites": [
             "shisan_rpd7_71"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "d4de76e753c5": {
           "label": "shisan_rpd7 / back room / sculpture1",
@@ -18138,8 +18156,9 @@
           "sprites": [
             "shisan_rpd7_69"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "5d365222712f": {
           "label": "shisan_tv / Antique / Television1",
@@ -18261,8 +18280,9 @@
             "shisan_wasteland_120",
             "shisan_wasteland_121"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "447063ca3425": {
           "label": "shisan_wasteland / Discard / Bench",
@@ -18385,8 +18405,9 @@
             "shisan_wasteland_116",
             "shisan_wasteland_117"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "7880985ca6e1": {
           "label": "shisan_wasteland / Gravel / Basin",
@@ -18415,8 +18436,9 @@
             "shisan_wasteland_110",
             "shisan_wasteland_111"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "413334b730fb": {
           "label": "shisan_wasteland / Prison / Torch",
@@ -18437,8 +18459,9 @@
             "shisan_wasteland_106",
             "shisan_wasteland_107"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/workshop_and_city_decor-approved/comparisons",
+          "review_commit": "7321ff2cbece1a69a8a5d6d0d19037afcade48f4"
         },
         "4afaa01dd144": {
           "label": "shisan_wasteland / Wire Mesh / Barbed Corner",

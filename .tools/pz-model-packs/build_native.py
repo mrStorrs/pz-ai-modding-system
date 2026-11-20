@@ -460,6 +460,9 @@ from raccoon_library_casework import make as raccoon_library_casework_model
 from raccoon_office_casework import make as raccoon_office_casework_model
 from raccoon_backroom_and_garage import make as raccoon_backroom_and_garage_model
 from raccoon_wasteland_furnishings import make as raccoon_wasteland_furnishings_model
+from raccoon_wasteland_workshop import make as raccoon_wasteland_workshop_model
+from raccoon_displays_and_decor import make as raccoon_displays_and_decor_model
+from raccoon_hall_and_clinic import make as raccoon_hall_and_clinic_model
 from community_wooden_containers import make as community_wooden_containers_model
 from community_green_shelves import make as community_green_shelves_model
 from community_garden_fencing import make as community_garden_fencing_model
@@ -979,6 +982,9 @@ def build(owner, update=False, output=None):
             partial(raccoon_office_casework_model, source_art=art),
             partial(raccoon_backroom_and_garage_model, source_art=art),
             partial(raccoon_wasteland_furnishings_model, source_art=art),
+            partial(raccoon_wasteland_workshop_model, source_art=art),
+            partial(raccoon_displays_and_decor_model, source_art=art),
+            partial(raccoon_hall_and_clinic_model, source_art=art),
             partial(estate_counters_model, source_art=art),
             partial(estate_furnishings_model, source_art=art),
             partial(estate_crate_planters_model, source_art=art),
