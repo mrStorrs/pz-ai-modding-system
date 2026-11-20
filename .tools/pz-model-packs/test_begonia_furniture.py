@@ -1,7 +1,8 @@
 """Protect solid furniture and multi-square assembly from the bulk-export defects."""
 
+import math
 import unittest
-from PIL import Image
+
 from begonia_furniture import make
 
 
@@ -99,6 +100,14 @@ class BegoniaFurnitureTests(unittest.TestCase):
             self.assertLess(min(p[2] for p in vertices), 0.01)
             self.assertGreater(mesh.triangles(), 200)
             self.assertTrue(all(mat in images for ps, mat, uv in mesh.faces))
+            offset_mesh, _ = self.build(
+                "Roccos_Tiles",
+                "Roccos_Tiles_Television_01_" + str(index),
+                {"Facing": facing, "IsTableTop": "", "IsSurfaceOffset": "", "Surface": "31"},
+            )
+            offset_min = min(point[2] for points, _, _ in offset_mesh.faces for point in points)
+            original_min = min(point[2] for point in vertices)
+            self.assertAlmostEqual(offset_min - 31 * math.sqrt(6) / 96, original_min)
 
     def test_barrel_stencils_triangulate_with_consistent_winding(self):
         mesh, images = self.build(

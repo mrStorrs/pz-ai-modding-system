@@ -71,3 +71,16 @@ All 1,042 tracked files match the reviewed worktree, and all seven mod/Viewpoint
 loadout configuration files are byte-identical. Fresh verified install rollback:
 `.runtime/model-quality/rocco-preinstall-20261116-132122/`.
 Receipt: `.runtime/model-quality/rocco-reference-install.json`.
+
+## Begonia portable TV placement correction
+
+The installed authored variants lay entirely below the floor or table because
+the exporter did not compensate for the source's 31-pixel surface offset. The
+stock engine calculates the offset, and the Viewpoint world mesher uses it.
+The corrected isolated asset commit dc209a4d512187da79a09988e593d3126d5cb6dd passes 16 native placement checks
+across all eight variants on the floor and on the table from 11747, 7771, 0.
+Every other packaged asset retained its exact bytes. All 1,007 bindings and
+317 offline tests passed. See [placement audit](/home/cjstorrs/projects/game-mods/zomboid/.runtime/begonia-tv-diagnosis/placement-after.log).
+
+The live install is pending while the game runs. The verified rollback is
+[rocco-tv-placement-before-20261120-123620](/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/rocco-tv-placement-before-20261120-123620).

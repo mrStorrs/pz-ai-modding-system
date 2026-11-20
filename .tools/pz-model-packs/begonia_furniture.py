@@ -603,4 +603,7 @@ def make(owner, name, props, values, image, solid):
         for x in (-0.2, 0, 0.2):
             m.box(x - 0.035, x + 0.035, 0.99, 1.12, 0.42, 0.455, metal)
         m = m.transformed(-90)
+    if kind == "portable television" and {"IsTableTop", "IsSurfaceOffset"} <= props.keys():
+        # Zomboid subtracts the TV's own Surface from the floor or supporting table.
+        m = m.transformed(dz=int(props["Surface"]) * math.sqrt(6) / 96)
     return orient(m, props), "Begonia detailed " + kind

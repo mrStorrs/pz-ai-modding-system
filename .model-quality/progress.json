@@ -18585,7 +18585,7 @@
     },
     "cjsRoccosTiles3DModels": {
       "source": "cjsRoccosTiles3DModels",
-      "review_commit": "6c1386a2422d88f3705455e06ccd6f426c6e700b",
+      "review_commit": "dc209a4d512187da79a09988e593d3126d5cb6dd",
       "installed_commit": "6c1386a2422d88f3705455e06ccd6f426c6e700b",
       "runtime": "pending",
       "families": {
@@ -22065,9 +22065,8 @@
             "Roccos_Tiles_Television_01_7"
           ],
           "status": "reviewed",
-          "evidence": [
-            "BEGONIA_MODEL_QUALITY.md"
-          ]
+          "evidence": ".runtime/begonia-tv-diagnosis/placement-after.log",
+          "review_commit": "dc209a4d512187da79a09988e593d3126d5cb6dd"
         },
         "e976f6a6a559": {
           "label": "Roccos_Tiles_Television_01 / Portable White / Television",
@@ -22078,9 +22077,8 @@
             "Roccos_Tiles_Television_01_3"
           ],
           "status": "reviewed",
-          "evidence": [
-            "BEGONIA_MODEL_QUALITY.md"
-          ]
+          "evidence": ".runtime/begonia-tv-diagnosis/placement-after.log",
+          "review_commit": "dc209a4d512187da79a09988e593d3126d5cb6dd"
         }
       }
     },
