@@ -462,6 +462,8 @@ from havenfall_shop_fixtures import make as havenfall_shop_fixtures_model
 from havenfall_awnings_and_door import make as havenfall_awnings_and_door_model
 from havenfall_lighting_and_fences import make as havenfall_lighting_and_fences_model
 from havenfall_wall_foliage import make as havenfall_wall_foliage_model
+from havenfall_garden import make as havenfall_garden_model
+from havenfall_final_placeables import make as havenfall_final_placeables_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1327,6 +1329,8 @@ def build(owner, update=False, output=None):
             partial(havenfall_awnings_and_door_model, source_art=art),
             partial(havenfall_lighting_and_fences_model, source_art=art),
             partial(havenfall_wall_foliage_model, source_art=art),
+            partial(havenfall_garden_model, source_art=art),
+            partial(havenfall_final_placeables_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1766,8 +1770,8 @@ def build(owner, update=False, output=None):
                 stops = (12, 58, 111, 179, 263, 351, regular_end)
                 count = min(count, next(stop - start for stop in stops if stop > start))
             if owner == "HavenFall":
-                # Measured partitions avoid splitting large paint fields into extra pages.
-                stops = (51, 115, 206, 234, 329, 393, 478, 574, 659, 740, len(items))
+                # Measured partitions keep full-resolution finishes within thirteen pages.
+                stops = (49, 102, 146, 220, 247, 286, 378, 467, 543, 639, 707, 778, len(items))
                 count = min(count, next(stop - start for stop in stops if stop > start))
             while True:
                 group = items[start : start + count]

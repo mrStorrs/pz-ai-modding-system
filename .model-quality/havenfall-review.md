@@ -1,11 +1,11 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **216/252 families and 696/836 variants reviewed.**
+2026-11-20. **252/252 families and 836/836 variants reviewed.**
 
-36 families and 140 variants are not yet completed. In-game checks remain pending.
+0 families and 0 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 647,454 triangles, maximum 4,856, 14 atlas pages, 144,834,560 RGBA
-bytes with four mip levels (138.12 MiB).
+Current native budget: 896,042 triangles, maximum 4,964, 13 atlas pages, 128,122,880 RGBA
+bytes with four mip levels (122.19 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -464,3 +464,23 @@ Rollback `.runtime/model-quality/havenfall-wall-foliage-before-20261119-231900` 
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved wall-foliage integration: `65534392fc8c4776c049bfbd215a3a21c1559738`.
+
+
+### HavenFall garden furniture, floral displays, racks, sculpture and rubbish
+
+The 71 garden variants include table and bench surfaces, planted boxes, potted flowers, a hanging basket, a two-cell trellis and an oval floral display. All 59 assembled or single-tile cases passed geometry closure and support checks. The worktable retained its gameplay surface height and gained grounded feet. The hanging basket connects to a supported bracket, and the two-cell pieces use source finish from both tiles to avoid visible color seams. The models preserve fine petals and foliage. The floral display reaches .816–.817 assembled silhouette overlap, and the thin trellis has small cord and slat differences.
+
+The 26 hide-rack sections retain their distinct frame sizes, irregular hide shapes, and individual lacing cords. All 14 assembled and single-cell cases passed support. Thin cords and branch edges remain approximate. The 12 ornaments and statues have closed grounded geometry, including the porcelain vase mouth, carved angel wings, linked figure details and the clock dial. All 31 rubbish models pass support checks. Individual bottle, can and rock poses are taken from the source. The rubbish group averages .774 silhouette overlap and RGB error 2.00. The ash stands and floral bins are at .86–.90 source overlap.
+
+The 140 changed exports use 274,050 triangles. The garden source guard validates 426 altered-input cases and 490 material fields. The other source guard validates 414 altered-input cases and 121 material fields. The final atlas matches 780,420 target and 615,782 outside samples directly. Another 41,730 target and 6,210 outside samples match at the same texel boundary. The finished catalogue uses 13 pages and 128,122,880 RGBA bytes with four mip levels, down from the measured 16-page plan at 155,975,680 bytes for the same materials. The pre-final candidate also has a SHA-verified rollback snapshot at `.runtime/model-quality/havenfall-pre-final-candidate-before-20261119-234715`.
+
+Full native loading passes 836 bindings, zero unresolved, 896,042
+triangles, max 4,964, 13 pages and 122.19 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-finish-catalogue-geometry-delta.json` verifies all 696 outside-target
+vertex/normal streams and source metadata against 65534392fc8c4776c049bfbd215a3a21c1559738. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-garden-and-florals-before-20261119-232757` contains 877 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved finish-catalogue integration: `b7345a0748cdd156bb89c91bb8a2b531f4cf6537`.

@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "65534392fc8c4776c049bfbd215a3a21c1559738",
+      "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -7133,8 +7133,9 @@
             "HavenFall-decorate-03_51",
             "HavenFall-decorate-03_52"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "a263046c29fc": {
           "label": "HavenFall-decorate-03 / ESHF_furrack0 / case",
@@ -7144,8 +7145,9 @@
             "HavenFall-decorate-03_38",
             "HavenFall-decorate-03_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "8162b302b60e": {
           "label": "HavenFall-decorate-03 / ESHF_furrack01 / Crate",
@@ -7153,8 +7155,9 @@
             "HavenFall-decorate-03_20",
             "HavenFall-decorate-03_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "56f2e48c5c2a": {
           "label": "HavenFall-decorate-03 / ESHF_furrack02 / case",
@@ -7164,8 +7167,9 @@
             "HavenFall-decorate-03_8",
             "HavenFall-decorate-03_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "a8a8308ce970": {
           "label": "HavenFall-decorate-03 / ESHF_furrack03 / case",
@@ -7175,8 +7179,9 @@
             "HavenFall-decorate-03_14",
             "HavenFall-decorate-03_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "5c006767c79f": {
           "label": "HavenFall-decorate-03 / ESHF_furrack04 / case",
@@ -7186,8 +7191,9 @@
             "HavenFall-decorate-03_26",
             "HavenFall-decorate-03_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "747d83fa50ae": {
           "label": "HavenFall-decorate-03 / ESHF_furrack05 / case",
@@ -7197,8 +7203,9 @@
             "HavenFall-decorate-03_30",
             "HavenFall-decorate-03_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "88ae26ddea71": {
           "label": "HavenFall-decorate-03 / ESHF_furrack06 / case",
@@ -7208,8 +7215,9 @@
             "HavenFall-decorate-03_34",
             "HavenFall-decorate-03_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "9c8f55a47070": {
           "label": "HavenFall-decorate-03 / ESHF_sculpture01 / angle",
@@ -7217,8 +7225,9 @@
             "HavenFall-decorate-03_46",
             "HavenFall-decorate-03_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "bdc9e9cec6a7": {
           "label": "HavenFall-decorate-03 / ESHF_sculpture02 / case",
@@ -7226,8 +7235,9 @@
             "HavenFall-decorate-03_48",
             "HavenFall-decorate-03_49"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "a357547b89a2": {
           "label": "HavenFall-doors-01 / ESHF_Door",
@@ -7252,8 +7262,9 @@
             "HavenFall-f_wallvines-01_86",
             "HavenFall-f_wallvines-01_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "4f39c6320700": {
           "label": "HavenFall-f_wallvines-01 / ESHF_flower wall",
@@ -7287,8 +7298,9 @@
           "sprites": [
             "HavenFall-f_wallvines-02_32"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "9bfee6e1391d": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flower wall",
@@ -7351,8 +7363,9 @@
             "HavenFall-f_wallvines-02_96",
             "HavenFall-f_wallvines-02_97"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "069fc699de50": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flowershop",
@@ -7364,16 +7377,18 @@
             "HavenFall-f_wallvines-02_119",
             "HavenFall-f_wallvines-02_93"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "cf6706874d0e": {
           "label": "HavenFall-f_wallvines-02 / ESHF_nest",
           "sprites": [
             "HavenFall-f_wallvines-02_113"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "a71d84f2eb19": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flower bad01 / case",
@@ -7383,8 +7398,9 @@
             "HavenFall-f_wallvines-02_26",
             "HavenFall-f_wallvines-02_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "a13369db5ba5": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flower bad02 / case",
@@ -7394,8 +7410,9 @@
             "HavenFall-f_wallvines-02_30",
             "HavenFall-f_wallvines-02_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "959c2b5b13b5": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flower bad03 / case",
@@ -7405,8 +7422,9 @@
             "HavenFall-f_wallvines-02_66",
             "HavenFall-f_wallvines-02_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "305c8c33dfdc": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flower bad04 / case",
@@ -7416,8 +7434,9 @@
             "HavenFall-f_wallvines-02_106",
             "HavenFall-f_wallvines-02_107"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "2238c2a25993": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flower bad05 / case",
@@ -7425,8 +7444,9 @@
             "HavenFall-f_wallvines-02_72",
             "HavenFall-f_wallvines-02_73"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "886c0c514c7f": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flower bad06 / case",
@@ -7434,8 +7454,9 @@
             "HavenFall-f_wallvines-02_74",
             "HavenFall-f_wallvines-02_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "928bc1165c7c": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flower bad07 / case",
@@ -7443,8 +7464,9 @@
             "HavenFall-f_wallvines-02_94",
             "HavenFall-f_wallvines-02_95"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "5d7a9a4bcb47": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flower bad08 / case",
@@ -7452,8 +7474,9 @@
             "HavenFall-f_wallvines-02_108",
             "HavenFall-f_wallvines-02_109"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "fc89f0646629": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flowershop01 / flowers",
@@ -7461,8 +7484,9 @@
             "HavenFall-f_wallvines-02_86",
             "HavenFall-f_wallvines-02_87"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "e02edb1b7b62": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flowershop02 / flowers",
@@ -7472,8 +7496,9 @@
             "HavenFall-f_wallvines-02_98",
             "HavenFall-f_wallvines-02_99"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "bd85a7b88073": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flowershopwooden01 / table",
@@ -7481,8 +7506,9 @@
             "HavenFall-f_wallvines-02_80",
             "HavenFall-f_wallvines-02_81"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "46f9b5aef05d": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flowershopwooden02 / table",
@@ -7492,8 +7518,9 @@
             "HavenFall-f_wallvines-02_84",
             "HavenFall-f_wallvines-02_85"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "cea2f5fdb1b9": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flowershopwooden2 / seat",
@@ -7501,8 +7528,9 @@
             "HavenFall-f_wallvines-02_62",
             "HavenFall-f_wallvines-02_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "7a9b1dc4a533": {
           "label": "HavenFall-f_wallvines-02 / ESHF_gardentools01 / Shelves",
@@ -7512,8 +7540,9 @@
             "HavenFall-f_wallvines-02_70",
             "HavenFall-f_wallvines-02_71"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "28d97c268cd8": {
           "label": "HavenFall-f_wallvines-02 / ESHF_gardentools02 / Shelves",
@@ -7521,8 +7550,9 @@
             "HavenFall-f_wallvines-02_88",
             "HavenFall-f_wallvines-02_89"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "8310f18c0653": {
           "label": "HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-1",
@@ -7748,8 +7778,9 @@
             "HavenFall-f_wallvines-03_8",
             "HavenFall-f_wallvines-03_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "6b6b53efb4ec": {
           "label": "HavenFall-fences-01",
@@ -8229,8 +8260,9 @@
             "HavenFall-trash-01_32",
             "HavenFall-trash-01_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "00e41ec5f772": {
           "label": "HavenFall-trash-01 / ESHF_trash stones01",
@@ -8242,8 +8274,9 @@
             "HavenFall-trash-01_38",
             "HavenFall-trash-01_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "be54b0f98ae9": {
           "label": "HavenFall-trash-01 / ESHF_wine bottles",
@@ -8258,8 +8291,9 @@
             "HavenFall-trash-01_23",
             "HavenFall-trash-01_8"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "4fa32c7c6fae": {
           "label": "HavenFall-trash-01 / ESHF_cigarette / Bin",
@@ -8267,8 +8301,9 @@
             "HavenFall-trash-01_14",
             "HavenFall-trash-01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "109abeffae4f": {
           "label": "HavenFall-trash-01 / ESHF_flowershop02 / Bin",
@@ -8278,8 +8313,9 @@
             "HavenFall-trash-01_42",
             "HavenFall-trash-01_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
+          "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537"
         },
         "e513f1b57e0a": {
           "label": "HavenFall-windows-01 / Window",

@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsHavenFall3DModels` at reviewed asset commit `65534392fc8c4776c049bfbd215a3a21c1559738`.
+**Current pack** `cjsHavenFall3DModels` at reviewed asset commit `b7345a0748cdd156bb89c91bb8a2b531f4cf6537`.
 
-216/252 families reviewed and committed. Latest integration: wall-foliage.
+252/252 families reviewed and committed. Latest integration: finish-catalogue.
 
-[Latest visual evidence](.runtime/model-quality/havenfall-wall-foliage-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-vines-parent/wall-full-build.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/havenfall-finish-catalogue-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-trash-parent/complete-pack.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
