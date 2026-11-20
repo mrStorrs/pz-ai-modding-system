@@ -10003,7 +10003,7 @@
     "cjsPertsPartyTiles3DModels": {
       "source": "cjsPertsPartyTiles3DModels",
       "review_commit": "e7c243fd5028c3b1afd13010c265a60295f39b33",
-      "installed_commit": "e52fcc056accc84a67a0b86323a4bd4eec7f3282",
+      "installed_commit": "e7c243fd5028c3b1afd13010c265a60295f39b33",
       "runtime": "pending",
       "families": {
         "e00d088652e8": {

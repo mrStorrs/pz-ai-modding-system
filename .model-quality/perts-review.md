@@ -24,3 +24,7 @@ Rollback `/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/perts
 before integration. No live, source, map, load-list or save changes. Live commit `e52fcc056accc84a67a0b86323a4bd4eec7f3282` unchanged.
 
 Approved reference integration: `e7c243fd5028c3b1afd13010c265a60295f39b33`.
+
+## Live installation
+
+Installed commit `e7c243fd5028c3b1afd13010c265a60295f39b33` through the existing live symlink with the game closed. The live pack contains all 22 reviewed bindings. The rollback `/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/perts-live-before-20261120-001958` contains 36 verified mod files and 7 verified configurations. Configuration hashes were identical after installation. In-game placement and camera appearance remain pending.
