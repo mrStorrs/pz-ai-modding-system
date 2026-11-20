@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsHavenFall3DModels` at reviewed asset commit `e1c01cbab360f2a268fe1cdd0becf07020c9d244`.
+**Current pack** `cjsHavenFall3DModels` at reviewed asset commit `c94796ad2731ac8d35b8a413bf419a3fd9f6ba3e`.
 
-Paused at 57/252 HavenFall families. The next group covers 32 Storage-01 cabinet, counter and carton variants. Start with [refined-v1 evidence](.runtime/model-quality/havenfall-storage01-furniture-parent/refined-v1/comparisons). It passes family native loading and support checks. The alternate paint trial exceeded the standalone atlas budget. Finish source-fit review and verify the group in the packed build.
+69/252 families reviewed and committed. Latest integration: storage01-furniture.
 
-[Latest visual evidence](.runtime/model-quality/havenfall-market-storage-props-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-market-storage-props-parent/full-build-v4.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/havenfall-storage01-furniture-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-storage01-furniture-parent/full-build-final.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

@@ -1,11 +1,11 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **57/252 families and 97/836 variants reviewed.**
+2026-11-19. **69/252 families and 143/836 variants reviewed.**
 
-195 families and 739 variants are not yet completed. In-game checks remain pending.
+183 families and 693 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 133,844 triangles, maximum 3,980, 9 atlas pages, 66,846,720 RGBA
-bytes with four mip levels (63.75 MiB).
+Current native budget: 155,952 triangles, maximum 3,980, 10 atlas pages, 77,987,840 RGBA
+bytes with four mip levels (74.38 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -228,3 +228,23 @@ Rollback `.runtime/model-quality/havenfall-market-storage-props-before-20261119-
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved market-storage-props integration: `e1c01cbab360f2a268fe1cdd0becf07020c9d244`.
+
+
+### HavenFall Storage-01 shelving, cabinets, counters and displays
+
+I compared the 46 exact source images to the packed and standalone models, including both teapotcase assemblies and the four-cell clothesline. I added the missing third intermediate shelf to the medium bookcase, preserving its four open bays, and attached the cabinet doors to their side jambs. Captured wood paint on the visible surfaces in a single compact field per sprite while retaining separate rear and hidden wood finishes. Kept real empty cartons, fitted flaps, recessed greengrocer bins and two offset trays. The 32 cabinet, tray and carton variants average .905 fixed-source overlap, with matching textured and opaque silhouettes. Mean RGB error drops from 10.16 to 2.24 after finish and shelf corrections. Some dark baked shadows and painted rim edges on the tall bookcases and double counters still fall outside the reconstructed wood.
+
+The 8 teapotcase sections retain the source books, pottery, drawers and open compartments. I attached the door and drawer faces, knobs and trim to the frame through physical mounts. The two assembled facings match .956 and .955 silhouette overlap, respectively. Isolated sections match less closely because the source crops assign parts of adjacent cabinets differently. The clothesline assembles into 25 supported outward closed components and reaches the floor through two finite timber bases. I simplified the thin span from 9,156 to 1,764 triangles while retaining its source braid in the material, coiled rope and the fitted post geometry. The original braid and floor shadows limit whole silhouette overlap to .657. For the vending machines, I retained translucent glazing and real prize recesses, restored the red and cream source details on their opaque panels, and reduced small prize and hardware tessellation.
+
+All 42 independently supported variants contain 1,086 closed supported parts. The four clothesline sections pass assembled closure and support. The 46 native bindings use 25,908 triangles. The exact source guard rejects 276 perturbed inputs and the 144 material fields rebuild identically in reverse order. The packed atlas check matches 59,583 target and 129,973 outside RGBA samples directly. A further 18,141 target and 71 outside samples match once both atlases use the same side of a rounded texel boundary. The four twin-tray variants use the existing half-resolution sampling for hidden source-projected faces; the independent verification reproduces that filter. Atlas memory rises by 11,141,120 bytes across the pack, and neither static validation nor allocated bytes establishes in-game frame times.
+
+Full native loading passes 836 bindings, zero unresolved, 155,952
+triangles, max 3,980, 10 pages and 74.38 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-storage01-furniture-geometry-delta.json` verifies all 790 outside-target
+vertex/normal streams and source metadata against e1c01cbab360f2a268fe1cdd0becf07020c9d244. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-storage01-furniture-before-20261119-212853` contains 867 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved storage01-furniture integration: `c94796ad2731ac8d35b8a413bf419a3fd9f6ba3e`.
