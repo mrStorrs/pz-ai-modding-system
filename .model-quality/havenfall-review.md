@@ -1,11 +1,11 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **96/252 families and 226/836 variants reviewed.**
+2026-11-19. **98/252 families and 259/836 variants reviewed.**
 
-156 families and 610 variants are not yet completed. In-game checks remain pending.
+154 families and 577 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 195,524 triangles, maximum 3,980, 11 atlas pages, 77,987,840 RGBA
-bytes with four mip levels (74.38 MiB).
+Current native budget: 218,884 triangles, maximum 3,980, 11 atlas pages, 83,558,400 RGBA
+bytes with four mip levels (79.69 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -288,3 +288,23 @@ Rollback `.runtime/model-quality/havenfall-tables-and-chairs-before-20261119-215
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved tables-and-chairs integration: `79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8`.
+
+
+### HavenFall overturned furniture, slate boards, and buffet
+
+I compared every one of the 33 original sprites and the actual exported front, rear and side views. The overturned wooden and patio chairs, folded upholstered seats, round table wrecks and stacked tables retain distinct physical assemblies. I fitted each pose against the source projection and grounded every folded frame in the stacks. Fixed-source overlap averages .746 for seating and .803 for the five tipped and stacked tables. The four boards average .908, including the displaced slate board with a leaning finite frame and independent floor feet. The three raised frames seat against the wall. Invisible brackets and fine wood joinery are inferred.
+
+The two-by-four buffet preserves the marked cloth trim, a real gathered hem, separate plates and serving stands, flower stems, candles and a pair of strung fabric garlands. It uses 10,324 triangles. Source-camera overlap for the whole assembly is .829, with matched RGB error 17.19. The remaining differences are chiefly source-painted trim folds, white highlight clipping and small printed food details. All 304 closed parts physically reach one of eight grounded supports, with no duplicated grid surfaces.
+
+The independent furniture, wall frames and leaning board contain 618 closed supported parts, and the 33 native exports use 28,824 triangles. All 198 altered-source cases are rejected, and the 50 material fields rebuild identically in reverse order. The packed atlas matches all 86,472 target and 190,059 outside RGBA samples. One outside sample also matches after resolving its texel-boundary rounding.
+
+Full native loading passes 836 bindings, zero unresolved, 218,884
+triangles, max 3,980, 11 pages and 79.69 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-table-accessories-geometry-delta.json` verifies all 803 outside-target
+vertex/normal streams and source metadata against 79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-table-accessories-before-20261119-220430` contains 871 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved table-accessories integration: `a21d571b6adda8dc0560b519d89c45ee34589c5b`.

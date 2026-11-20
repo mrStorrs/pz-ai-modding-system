@@ -25475,11 +25475,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "96/252 families reviewed and committed. Latest integration: tables-and-chairs.",
-    "asset_commit": "79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8",
-    "last_approved_asset_commit": "79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8",
-    "visual_evidence": ".runtime/model-quality/havenfall-tables-and-chairs-pack-review-v1",
-    "native_log": ".runtime/model-quality/havenfall-tables-parent/full-build-approved.log",
+    "status": "98/252 families reviewed and committed. Latest integration: table-accessories.",
+    "asset_commit": "a21d571b6adda8dc0560b519d89c45ee34589c5b",
+    "last_approved_asset_commit": "a21d571b6adda8dc0560b519d89c45ee34589c5b",
+    "visual_evidence": ".runtime/model-quality/havenfall-table-accessories-pack-review-v1",
+    "native_log": ".runtime/model-quality/havenfall-tables-debris-parent/full-build-approved.log",
     "pack": "cjsHavenFall3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",

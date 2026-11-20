@@ -453,6 +453,7 @@ from havenfall_storage01_market_props import make as havenfall_storage01_market_
 from havenfall_storage01_furniture import make as havenfall_storage01_furniture_model
 from havenfall_counters import make as havenfall_counters_model
 from havenfall_tables import make as havenfall_tables_model
+from havenfall_tables_debris import make as havenfall_tables_debris_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1309,6 +1310,7 @@ def build(owner, update=False, output=None):
             partial(havenfall_storage01_furniture_model, source_art=art),
             partial(havenfall_counters_model, source_art=art),
             partial(havenfall_tables_model, source_art=art),
+            partial(havenfall_tables_debris_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),

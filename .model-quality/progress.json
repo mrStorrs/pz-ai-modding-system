@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "79b50cc189eb42e9e0a443e80cb4ab6e605ee2e8",
+      "review_commit": "a21d571b6adda8dc0560b519d89c45ee34589c5b",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -7978,8 +7978,9 @@
             "HavenFall-tables-01_59",
             "HavenFall-tables-01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-table-accessories-pack-review-v1",
+          "review_commit": "a21d571b6adda8dc0560b519d89c45ee34589c5b"
         },
         "6d0c26f6e04e": {
           "label": "HavenFall-tables-01 / ESHF_buffet / table",
@@ -7993,8 +7994,9 @@
             "HavenFall-tables-01_74",
             "HavenFall-tables-01_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-table-accessories-pack-review-v1",
+          "review_commit": "a21d571b6adda8dc0560b519d89c45ee34589c5b"
         },
         "89ec78c11e2c": {
           "label": "HavenFall-tables-01 / ESHF_e_green Plastic / Chair",
