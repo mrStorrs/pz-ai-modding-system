@@ -19614,10 +19614,10 @@
         "HavenFall-f_wallvines-01_99"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines01_72",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "65534392fc8c4776c049bfbd215a3a21c1559738",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -19688,12 +19688,12 @@
         "HavenFall-f_wallvines-02_9"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines02_0",
       "parent_findings": [
         "Textured alpha high but opaque neutral mean 0.598. Inspect leaf profiles and source gap ownership before accepting the wall mounting and texture mask."
       ],
-      "approved_commit": null,
+      "approved_commit": "65534392fc8c4776c049bfbd215a3a21c1559738",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -25251,8 +25251,9 @@
     },
     {
       "family": "havenfall_f_wallvines02_0",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-f-wallvines02-0-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-f-wallvines02-0-parent",
+      "approved_commit": "65534392fc8c4776c049bfbd215a3a21c1559738"
     },
     {
       "family": "havenfall_f_wallvines02_113",
@@ -25276,8 +25277,9 @@
     },
     {
       "family": "havenfall_f_wallvines01_72",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-f-wallvines01-72-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-f-wallvines01-72-parent",
+      "approved_commit": "65534392fc8c4776c049bfbd215a3a21c1559738"
     },
     {
       "family": "havenfall_f_wallvines02_93",
@@ -25501,11 +25503,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "214/252 families reviewed and committed. Latest integration: lighting-fences-well.",
-    "asset_commit": "88aef8f79c6477006f5ea450d963568718edc816",
-    "last_approved_asset_commit": "88aef8f79c6477006f5ea450d963568718edc816",
-    "visual_evidence": ".runtime/model-quality/havenfall-lighting-fences-well-pack-review-v1",
-    "native_log": ".runtime/model-quality/havenfall-shop-fixtures-parent/lfw-full-build.log",
+    "status": "216/252 families reviewed and committed. Latest integration: wall-foliage.",
+    "asset_commit": "65534392fc8c4776c049bfbd215a3a21c1559738",
+    "last_approved_asset_commit": "65534392fc8c4776c049bfbd215a3a21c1559738",
+    "visual_evidence": ".runtime/model-quality/havenfall-wall-foliage-pack-review-v1",
+    "native_log": ".runtime/model-quality/havenfall-vines-parent/wall-full-build.log",
     "pack": "cjsHavenFall3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",

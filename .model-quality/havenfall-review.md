@@ -1,11 +1,11 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **214/252 families and 636/836 variants reviewed.**
+2026-11-19. **216/252 families and 696/836 variants reviewed.**
 
-38 families and 200 variants are not yet completed. In-game checks remain pending.
+36 families and 140 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 608,250 triangles, maximum 4,856, 14 atlas pages, 139,264,000 RGBA
-bytes with four mip levels (132.81 MiB).
+Current native budget: 647,454 triangles, maximum 4,856, 14 atlas pages, 144,834,560 RGBA
+bytes with four mip levels (138.12 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -446,3 +446,21 @@ Rollback `.runtime/model-quality/havenfall-lighting-fences-well-before-20261119-
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved lighting-fences-well integration: `88aef8f79c6477006f5ea450d963568718edc816`.
+
+
+### HavenFall climbers and wall flowers
+
+All 60 variants retain their own source art, including blossoms, faint leaves, and bare stems. The new meshes use independently supported finite contour sections with a source-colored reverse. All 78 components are closed and wall-seated. Their actual textured silhouettes retain average overlap .987. The opaque geometry without its original alpha averages .838 overlap, and mean visible RGB error is 3.42.
+
+The native exports use 39,444 triangles, down from 181,524 for the earlier drafts. The source guard rejected 360 changed inputs and reproduced 120 identical material fields in reverse build order. The new atlas matched 104,287 target and 608,006 outside samples directly. An additional 14,045 target and four outside samples matched at the same texel boundary. Texture allocation increased by 5,570,560 RGBA bytes with four mip levels.
+
+Full native loading passes 836 bindings, zero unresolved, 647,454
+triangles, max 4,856, 14 pages and 138.12 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-wall-foliage-geometry-delta.json` verifies all 776 outside-target
+vertex/normal streams and source metadata against 88aef8f79c6477006f5ea450d963568718edc816. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-wall-foliage-before-20261119-231900` contains 877 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved wall-foliage integration: `65534392fc8c4776c049bfbd215a3a21c1559738`.

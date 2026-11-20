@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "88aef8f79c6477006f5ea450d963568718edc816",
+      "review_commit": "65534392fc8c4776c049bfbd215a3a21c1559738",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -7278,8 +7278,9 @@
             "HavenFall-f_wallvines-01_98",
             "HavenFall-f_wallvines-01_99"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-wall-foliage-pack-review-v1",
+          "review_commit": "65534392fc8c4776c049bfbd215a3a21c1559738"
         },
         "c75483794f87": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flower bad03",
@@ -7334,8 +7335,9 @@
             "HavenFall-f_wallvines-02_8",
             "HavenFall-f_wallvines-02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-wall-foliage-pack-review-v1",
+          "review_commit": "65534392fc8c4776c049bfbd215a3a21c1559738"
         },
         "0e06dc874bd9": {
           "label": "HavenFall-f_wallvines-02 / ESHF_flowers",
