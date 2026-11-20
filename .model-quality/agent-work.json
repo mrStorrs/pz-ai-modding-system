@@ -25811,12 +25811,12 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "188/188 families reviewed and committed. Latest integration: powered-furniture.",
-    "asset_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420",
-    "last_approved_asset_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420",
-    "visual_evidence": ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
-    "native_log": ".runtime/model-quality/estate-reference/powered_furniture-native.log",
-    "pack": "cjsEstate393DModels"
+    "status": "4/50 families reviewed and committed. Latest integration: printed-signs.",
+    "asset_commit": "126055b6e8d024e1dfd395dfffc718a4ac4f02dd",
+    "last_approved_asset_commit": "126055b6e8d024e1dfd395dfffc718a4ac4f02dd",
+    "visual_evidence": ".runtime/model-quality/melos-reference/printed_signs-approved/comparisons",
+    "native_log": ".runtime/model-quality/melos-reference/printed_signs-native.log",
+    "pack": "cjsMelosTilesForMiles3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

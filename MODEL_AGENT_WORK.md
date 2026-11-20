@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsEstate393DModels` at reviewed asset commit `34cb3c98a54727ab24615933db1bcc1cf1ec5420`.
+**Current pack** `cjsMelosTilesForMiles3DModels` at reviewed asset commit `126055b6e8d024e1dfd395dfffc718a4ac4f02dd`.
 
-188/188 families reviewed and committed. Latest integration: powered-furniture.
+4/50 families reviewed and committed. Latest integration: printed-signs.
 
-[Latest visual evidence](.runtime/model-quality/estate-reference/powered_furniture-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/powered_furniture-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/melos-reference/printed_signs-approved/comparisons) · [Native verification](.runtime/model-quality/melos-reference/printed_signs-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
@@ -14,7 +14,7 @@ Read this checkpoint and query the current pack from the workspace root.
 Add `--family` with the ledger ID or exact sprite ID to show one family's evidence.
 
 ```sh
-python3 .tools/pz-model-packs/quality_tracker.py --pack cjsEstate393DModels --limit 12
+python3 .tools/pz-model-packs/quality_tracker.py --pack cjsMelosTilesForMiles3DModels --limit 12
 ```
 
 - Compare every variant to its source and inspect the actual exported front, rear, side and assembled views. Run native loading and relevant geometry checks per family.

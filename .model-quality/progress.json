@@ -9563,8 +9563,8 @@
       }
     },
     "cjsMelosTilesForMiles3DModels": {
-      "source": "cjsMelosTilesForMiles3DModels",
-      "review_commit": "502be9728cf74ea01e215eb9ab7ae3bd4bb283a0",
+      "source": ".runtime/begonia-model-quality/worktrees/cjsMelosTilesForMiles3DModels",
+      "review_commit": "126055b6e8d024e1dfd395dfffc718a4ac4f02dd",
       "installed_commit": "502be9728cf74ea01e215eb9ab7ae3bd4bb283a0",
       "runtime": "pending",
       "families": {
@@ -10262,8 +10262,9 @@
             "melos_tiles_shop_signs_02_98",
             "melos_tiles_shop_signs_02_99"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/printed_signs-approved/comparisons",
+          "review_commit": "126055b6e8d024e1dfd395dfffc718a4ac4f02dd"
         },
         "35b4a43ecec7": {
           "label": "melos_tiles_wall_deco_01 / Green / Melos Mirrors",
@@ -10280,8 +10281,9 @@
             "melos_tiles_wall_deco_02_118",
             "melos_tiles_wall_deco_02_119"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/printed_signs-approved/comparisons",
+          "review_commit": "126055b6e8d024e1dfd395dfffc718a4ac4f02dd"
         },
         "c6ae63b9ae77": {
           "label": "melos_tiles_wall_deco_03 / Athletics / Soviet Poster",
@@ -10289,8 +10291,9 @@
             "melos_tiles_wall_deco_03_38",
             "melos_tiles_wall_deco_03_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/printed_signs-approved/comparisons",
+          "review_commit": "126055b6e8d024e1dfd395dfffc718a4ac4f02dd"
         },
         "0beba335f3f6": {
           "label": "melos_tiles_walls_detailing_04 / Sunny / Door Headlight",
@@ -10331,8 +10334,9 @@
             "melos_tiles_walls_special_03_30",
             "melos_tiles_walls_special_03_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/printed_signs-approved/comparisons",
+          "review_commit": "126055b6e8d024e1dfd395dfffc718a4ac4f02dd"
         },
         "c87204ad3484": {
           "label": "melos_tiles_walls_vanilla_add_05 / Fuse / Unit",
