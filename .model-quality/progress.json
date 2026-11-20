@@ -2961,7 +2961,7 @@
     },
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
-      "review_commit": "5d0db6abb27e674294c418f5185a45c4bf43b195",
+      "review_commit": "e49c694037b2764b918b6726f658a52eaa901376",
       "installed_commit": "bd3a15cb8568f10ecdf146ab2e10e59afb80c7eb",
       "runtime": "pending",
       "families": {
@@ -4504,8 +4504,9 @@
             "robin_garden01_48",
             "robin_garden01_49"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/planted_pairs-approved/comparisons",
+          "review_commit": "e49c694037b2764b918b6726f658a52eaa901376"
         },
         "41adf10d3340": {
           "label": "robin_garden01 / FV-02 / Ro-Floriculture",
@@ -4513,8 +4514,9 @@
             "robin_garden01_50",
             "robin_garden01_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/planted_pairs-approved/comparisons",
+          "review_commit": "e49c694037b2764b918b6726f658a52eaa901376"
         },
         "bc63dd099525": {
           "label": "robin_garden01 / FV-03 / Ro-Floriculture",
@@ -4522,8 +4524,9 @@
             "robin_garden01_52",
             "robin_garden01_53"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/planted_pairs-approved/comparisons",
+          "review_commit": "e49c694037b2764b918b6726f658a52eaa901376"
         },
         "b6a78f29487c": {
           "label": "robin_garden01 / P01 / Ro-Pottery",
@@ -4651,8 +4654,9 @@
             "robin_garden02_34",
             "robin_garden02_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/planted_pairs-approved/comparisons",
+          "review_commit": "e49c694037b2764b918b6726f658a52eaa901376"
         },
         "ce67bf28625a": {
           "label": "robin_garden02 / FV-06 / Ro-Floriculture",
@@ -4660,8 +4664,9 @@
             "robin_garden02_36",
             "robin_garden02_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/planted_pairs-approved/comparisons",
+          "review_commit": "e49c694037b2764b918b6726f658a52eaa901376"
         },
         "fcab0f78fc4d": {
           "label": "robin_garden02 / FV-07 / Ro-Floriculture",
@@ -4669,8 +4674,9 @@
             "robin_garden02_41",
             "robin_garden02_42"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/planted_pairs-approved/comparisons",
+          "review_commit": "e49c694037b2764b918b6726f658a52eaa901376"
         },
         "523d848008e9": {
           "label": "robin_light / Chinese Style / Wall Lamp",

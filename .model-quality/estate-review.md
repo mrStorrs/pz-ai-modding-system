@@ -1,11 +1,11 @@
 # cjsEstate393DModels source quality review
 
-2026-11-20. **121/188 families and 430/610 variants reviewed.**
+2026-11-20. **127/188 families and 442/610 variants reviewed.**
 
-67 families and 180 variants remain. In-game checks remain pending.
+61 families and 168 variants remain. In-game checks remain pending.
 
-Current native budget: 216,878 triangles, maximum 1,490, 13 atlas pages, 125,337,600 RGBA
-bytes with four mip levels (119.53 MiB).
+Current native budget: 232,146 triangles, maximum 1,490, 15 atlas pages, 144,834,560 RGBA
+bytes with four mip levels (138.12 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -266,3 +266,29 @@ Rollback `.runtime/model-quality/estate-stocked-garden-shelves-before-20261120-0
 and 7 verified configurations.
 
 Approved stocked-garden-shelves integration: `5d0db6abb27e674294c418f5185a45c4bf43b195`.
+
+
+## Paired ornamental pots
+
+Reviewed six families and 12 variants. The dracaena has curved leaves with
+separate supporting canes. The other plants have their own small flowers,
+color-specific leaves, stalks and branches. Each pair uses the reference
+pot positions and profiles, including tapered ceramic, bulbous white
+vases, and terracotta. The second vessel pass corrected soil visible
+through the narrower base and added a source-sampled ceramic finish.
+
+All 12 variants passed native validation with 16,180 triangles total and
+1,259 closed, supported parts. Fixed source-view silhouette overlap ranged
+from 53.3% to 66.3%, with the most visible remaining difference in the
+density of dracaena and berry foliage. Source guards rejected 204 changes
+and the full pack preserved the reviewed geometry and sampled texels.
+
+The native pack passed all 610 bindings at 232,146
+triangles, with a 1,490 triangle maximum and 15
+shared atlas pages. The four-mip unpadded budget is 138.12 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `estate-paired-floriculture-geometry-delta.json`.
+Rollback `.runtime/model-quality/estate-paired-floriculture-before-20261120-034250` holds 649 verified mod files
+and 7 verified configurations.
+
+Approved paired-floriculture integration: `e49c694037b2764b918b6726f658a52eaa901376`.
