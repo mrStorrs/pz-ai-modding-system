@@ -416,6 +416,7 @@ from community_used_cardboard_crates import (
     make as community_used_cardboard_crates_model,
 )
 from constown_containers import make as constown_containers_model
+from constown_fixtures import make as constown_fixtures_model
 from constown_household import make as constown_household_model
 from constown_seating import make as constown_seating_model
 from community_wooden_containers import make as community_wooden_containers_model
@@ -924,6 +925,7 @@ def build(owner, update=False, output=None):
         authored = None
         for reference_model in (
             partial(constown_containers_model, source_art=art),
+            partial(constown_fixtures_model, source_art=art),
             partial(constown_household_model, source_art=art),
             partial(constown_seating_model, source_art=art),
             liuding_model,

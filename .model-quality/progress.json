@@ -1862,7 +1862,7 @@
     },
     "cjsConstown3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsConstown3DModels",
-      "review_commit": "f9b7aa080ea4748cb4ac735c02b973825d7c6c2a",
+      "review_commit": "58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4",
       "installed_commit": "a05c303b81ff7c7b9f597d558273bab4ceb43476",
       "runtime": "pending",
       "families": {
@@ -2058,8 +2058,9 @@
           "sprites": [
             "pineville_industry_40"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/fixtures-approved/comparisons",
+          "review_commit": "58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4"
         },
         "7c9e512c4c3d": {
           "label": "pineville_roofs_02 / TV / antenna",
@@ -2630,16 +2631,18 @@
           "sprites": [
             "pineville_tiles_03_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/fixtures-approved/comparisons",
+          "review_commit": "58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4"
         },
         "1a535fb6363b": {
           "label": "pineville_tiles_03 / Strip stand with stairs",
           "sprites": [
             "pineville_tiles_03_8"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/fixtures-approved/comparisons",
+          "review_commit": "58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4"
         },
         "3d3d3d01a87f": {
           "label": "pineville_tiles_03 / Ananez / G130",
@@ -2647,8 +2650,9 @@
             "pineville_tiles_03_34",
             "pineville_tiles_03_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/fixtures-approved/comparisons",
+          "review_commit": "58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4"
         },
         "3494b1b688b2": {
           "label": "pineville_tiles_03 / Ananez / G131",
@@ -2656,8 +2660,9 @@
             "pineville_tiles_03_32",
             "pineville_tiles_03_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/fixtures-approved/comparisons",
+          "review_commit": "58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4"
         },
         "87b20462179e": {
           "label": "pineville_tiles_03 / Ananez / S666",
@@ -2665,8 +2670,9 @@
             "pineville_tiles_03_36",
             "pineville_tiles_03_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/fixtures-approved/comparisons",
+          "review_commit": "58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4"
         },
         "501fe9abdc01": {
           "label": "pineville_tiles_03 / Blue / Canopy with stripes",
@@ -2685,8 +2691,9 @@
             "pineville_tiles_03_29",
             "pineville_tiles_03_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/fixtures-approved/comparisons",
+          "review_commit": "58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4"
         },
         "112093f2a916": {
           "label": "pineville_tiles_03 / Ice / Fridge",
@@ -2706,8 +2713,9 @@
             "pineville_tiles_03_62",
             "pineville_tiles_03_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/fixtures-approved/comparisons",
+          "review_commit": "58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4"
         },
         "64f15f6aff55": {
           "label": "pineville_tiles_03 / Red / Canopy with stripes",
@@ -2726,8 +2734,9 @@
             "pineville_tiles_03_28",
             "pineville_tiles_03_30"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/fixtures-approved/comparisons",
+          "review_commit": "58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4"
         },
         "af342dfbd2aa": {
           "label": "pineville_tiles_03 / Shoping / cart",
@@ -2737,8 +2746,9 @@
             "pineville_tiles_03_50",
             "pineville_tiles_03_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/fixtures-approved/comparisons",
+          "review_commit": "58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4"
         },
         "b04e89a8905b": {
           "label": "pineville_tiles_03 / ValuTech / MDL-13H",
@@ -2748,8 +2758,9 @@
             "pineville_tiles_03_46",
             "pineville_tiles_03_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/fixtures-approved/comparisons",
+          "review_commit": "58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4"
         },
         "04d8dc8aadf0": {
           "label": "pineville_tiles_03 / Yellow / Canopy with stripes",

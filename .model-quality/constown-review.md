@@ -1,11 +1,11 @@
 # cjsConstown3DModels source quality review
 
-2026-11-20. **26/91 families and 91/231 variants reviewed.**
+2026-11-20. **37/91 families and 120/231 variants reviewed.**
 
-65 families and 140 variants are not yet completed. In-game checks remain pending.
+54 families and 111 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 60,340 triangles, maximum 1,488, 3 atlas pages, 27,852,800 RGBA
-bytes with four mip levels (26.56 MiB).
+Current native budget: 78,968 triangles, maximum 1,488, 4 atlas pages, 38,993,920 RGBA
+bytes with four mip levels (37.19 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -108,3 +108,34 @@ Rollback `.runtime/model-quality/constown-household-furniture-before-20261120-02
 and 7 verified configurations.
 
 Approved household-furniture integration: `f9b7aa080ea4748cb4ac735c02b973825d7c6c2a`.
+
+
+## Fixtures, shop carts and musical displays
+
+The 29 variants include open wire shopping baskets with fitted handles, grounded
+casters, two joined portable barriers, floor lamps with open fabric shades,
+mounted guitar profiles, a vented amplifier, and the strip stands and industry
+fixture. The amp grille now joins the supported bezel. The carts retain their
+tapered mesh and use the low push handles shown in the source art. The two
+barrier assemblies use fitted rail and picket spacing across their tile pairs.
+All 27 scenes passed closure and support across 743 components.
+
+The revised lamps and carts stay within the 1,500-triangle model budget. The
+fine outlines of the wire carts and barriers contribute to lower fixed-camera
+mask overlap. Their front, rear and side previews show the openings and
+supporting undercarriages.
+
+The exact source audit rejected 240 mutations and reproduced all 105 material
+fields in reverse build order. The atlas audit matched 79,451 target and
+52,478 outside-target samples directly, with 15 identical results after
+normalizing UV rounding boundaries.
+
+The native pack passed all 231 bindings at 78,968
+triangles, with a 1,488 triangle maximum and 4
+shared atlas pages. The four-mip unpadded budget is 37.19 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `constown-store-baskets-and-fixtures-geometry-delta.json`.
+Rollback `.runtime/model-quality/constown-store-baskets-and-fixtures-before-20261120-022144` holds 250 verified mod files
+and 7 verified configurations.
+
+Approved store-baskets-and-fixtures integration: `58853d6e9a14414ffff2f1a82d6d0d3ad5b925e4`.
