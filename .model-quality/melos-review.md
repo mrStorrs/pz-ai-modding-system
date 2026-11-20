@@ -136,3 +136,13 @@ Rollback `.runtime/model-quality/melos-final-furniture-before-20261120-051956` h
 and 7 verified configurations.
 
 Approved final-furniture integration: `17478fd5810a116471ccdd71d5eaa8321b42ada9`.
+
+## Live installation
+
+Installed checked commit `17478fd5810a116471ccdd71d5eaa8321b42ada9` with Project Zomboid closed.
+The existing live symlink resolves to the standalone Melos model mod.
+All 479 bindings match the reviewed worktree. Rollback
+`.runtime/model-quality/melos-live-before-20261120-052608` contains 503 verified mod files and
+7 verified configurations. The native
+load passed with 216,468 triangles and a 1,492-triangle largest mesh.
+In-game placement and representative frame-time checks remain pending.

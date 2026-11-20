@@ -9565,7 +9565,7 @@
     "cjsMelosTilesForMiles3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsMelosTilesForMiles3DModels",
       "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9",
-      "installed_commit": "502be9728cf74ea01e215eb9ab7ae3bd4bb283a0",
+      "installed_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9",
       "runtime": "pending",
       "families": {
         "921376c4ba68": {

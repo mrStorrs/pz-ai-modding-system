@@ -136,6 +136,7 @@ def render():
         "- [Community review](.model-quality/community-review.md): approved checkpoints and remaining work.",
         "- [Cathaya review](.model-quality/cathaya-review.md): approved checkpoints and remaining work.",
         "- [Constown review](.model-quality/constown-review.md): all 231 variants reviewed and installed.",
+        "- [Melos review](.model-quality/melos-review.md): all 479 variants reviewed and installed.",
         "- [Estate 39 review](.model-quality/estate-review.md): all 610 variants reviewed and installed.",
         "- [Grapeseed review](.model-quality/grapeseed-review.md): all 267 variants reviewed and installed.",
         "- [Erika review](.model-quality/erikas-review.md): completed model review and installation evidence.",
