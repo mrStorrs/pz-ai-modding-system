@@ -25,7 +25,7 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsRaccoonCity3DModels | 567/567 | 1617/1617 | Model-complete | Yes | pending |
 | cjsRavenCreek3DModels | 1/1 | 4/4 | Model-complete | Yes | pending |
 | cjsRoccosTiles3DModels | 269/269 | 1007/1007 | Model-complete | Yes | pending |
-| cjsWillowbrookBastion3DModels | 147/147 | 986/986 | Model-complete | Pending update | pending |
+| cjsWillowbrookBastion3DModels | 147/147 | 986/986 | Model-complete | Yes | pending |
 
 **14/14 packs model-complete.**
 
@@ -45,9 +45,10 @@ only task files locally, and do not push.
 
 - [LiuDing review](.model-quality/liuding-review.md): all 232 variants model-complete.
 - [Rocco review](.model-quality/rocco-review.md): all 1,007 variants model-complete.
-- [Raccoon review](.model-quality/raccoon-review.md): approved checkpoints and remaining work.
-- [Community review](.model-quality/community-review.md): approved checkpoints and remaining work.
-- [Cathaya review](.model-quality/cathaya-review.md): approved checkpoints and remaining work.
+- [Raccoon review](.model-quality/raccoon-review.md): all 1,617 in-scope variants reviewed and installed.
+- [Willowbrook review](.model-quality/willow-review.md): all 986 variants reviewed and installed.
+- [Community review](.model-quality/community-review.md): source comparisons and installation evidence.
+- [Cathaya review](.model-quality/cathaya-review.md): source comparisons and installation evidence.
 - [Constown review](.model-quality/constown-review.md): all 231 variants reviewed and installed.
 - [Melos review](.model-quality/melos-review.md): all 479 variants reviewed and installed.
 - [Estate 39 review](.model-quality/estate-review.md): all 610 variants reviewed and installed.

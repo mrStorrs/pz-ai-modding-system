@@ -25976,7 +25976,7 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "147/147 families reviewed and committed. Latest integration: final-assets.",
+    "status": "All 14 packs reviewed and installed. The ledger has 1,849 families and 7,091 variants.",
     "asset_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de",
     "last_approved_asset_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de",
     "visual_evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",

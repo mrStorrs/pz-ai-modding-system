@@ -4,7 +4,7 @@ Codex handles the catalogue solo.
 
 **Current pack** `cjsWillowbrookBastion3DModels` at reviewed asset commit `4611dfb4a62473e57315b5eeed90200b17abb1de`.
 
-147/147 families reviewed and committed. Latest integration: final-assets.
+All 14 packs reviewed and installed. The ledger has 1,849 families and 7,091 variants.
 
 [Latest visual evidence](.runtime/model-quality/willow-reference/final_assets-approved/comparisons) · [Native verification](.runtime/model-quality/willow-reference/final_assets-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 

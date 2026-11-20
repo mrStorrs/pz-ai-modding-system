@@ -22087,7 +22087,7 @@
     "cjsWillowbrookBastion3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsWillowbrookBastion3DModels",
       "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de",
-      "installed_commit": "298774408e840a36c2e2905650f5dfc04d8fcd90",
+      "installed_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de",
       "runtime": "pending",
       "families": {
         "8d4c70ac15bf": {
@@ -24252,7 +24252,8 @@
           "evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
           "review_commit": "23491a804516d5d6225097ef6e5fb4f85505a735"
         }
-      }
+      },
+      "live_link": "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods/cjsWillowbrookBastion3DModels"
     }
   }
 }

@@ -138,3 +138,16 @@ Rollback `.runtime/model-quality/willow-final-assets-before-20261120-075602` hol
 and 7 verified configurations.
 
 Approved final-assets integration: `4611dfb4a62473e57315b5eeed90200b17abb1de`.
+
+## Verified live installation
+
+Installed commit 4611dfb4a62473e57315b5eeed90200b17abb1de with Project Zomboid closed. The live Willowbrook
+symlink resolves to the reviewed project, and all 1,023 model,
+material, atlas, and manifest files match the reviewed worktree by SHA-256.
+Rollback [willow-live-before-20261120-080847](/home/cjstorrs/projects/game-mods/zomboid/.runtime/model-quality/willow-live-before-20261120-080847) contains 1,020
+verified files and 7 configuration snapshots.
+The persisted mod selections match their pre-install hashes. The fresh in-world
+placement and frame-time results are still pending.
+
+All 14 model packs are at their reviewed live commits. The ledger contains
+1,849 completed families and 7,091 in-scope variants.
