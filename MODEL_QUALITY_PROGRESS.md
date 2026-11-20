@@ -16,7 +16,7 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsCommunityTilePack3DModels | 50/50 | 468/468 | Model-complete | Yes | pending |
 | cjsConstown3DModels | 91/91 | 231/231 | Model-complete | Yes | pending |
 | cjsErikasTiles3DModels | 6/6 | 76/76 | Model-complete | Yes | pending |
-| cjsEstate393DModels | 188/188 | 610/610 | Model-complete | Pending update | pending |
+| cjsEstate393DModels | 188/188 | 610/610 | Model-complete | Yes | pending |
 | cjsGrapeseed3DModels | 82/82 | 267/267 | Model-complete | Yes | 267 bindings registered, 7 inventory probes passed |
 | cjsHavenFall3DModels | 252/252 | 836/836 | Model-complete | Yes | 836 bindings registered, 7 inventory probes passed |
 | cjsLiuDingTiles3DModels | 50/50 | 232/232 | Model-complete | Yes | pending |
@@ -49,7 +49,7 @@ only task files locally, and do not push.
 - [Community review](.model-quality/community-review.md): approved checkpoints and remaining work.
 - [Cathaya review](.model-quality/cathaya-review.md): approved checkpoints and remaining work.
 - [Constown review](.model-quality/constown-review.md): all 231 variants reviewed and installed.
-- [Estate 39 review](.model-quality/estate-review.md): approved checkpoints and remaining work.
+- [Estate 39 review](.model-quality/estate-review.md): all 610 variants reviewed and installed.
 - [Grapeseed review](.model-quality/grapeseed-review.md): all 267 variants reviewed and installed.
 - [Erika review](.model-quality/erikas-review.md): completed model review and installation evidence.
 - [Raven Creek review](.model-quality/raven-creek-review.md): completed model review and installation evidence.

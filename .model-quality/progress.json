@@ -2962,7 +2962,7 @@
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
       "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420",
-      "installed_commit": "bd3a15cb8568f10ecdf146ab2e10e59afb80c7eb",
+      "installed_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420",
       "runtime": "pending",
       "families": {
         "e221cdd33fe1": {

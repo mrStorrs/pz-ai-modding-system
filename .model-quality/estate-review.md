@@ -452,3 +452,13 @@ Rollback `.runtime/model-quality/estate-powered-furniture-before-20261120-044116
 and 7 verified configurations.
 
 Approved powered-furniture integration: `34cb3c98a54727ab24615933db1bcc1cf1ec5420`.
+
+## Live installation
+
+Installed checked commit `34cb3c98a54727ab24615933db1bcc1cf1ec5420` with Project Zomboid closed.
+The existing live symlink resolves to the standalone Estate 39 model mod.
+All 610 bindings match the reviewed worktree. Rollback
+`.runtime/model-quality/estate-live-before-20261120-044641` contains 636 verified mod files and
+7 verified configs. Native validation
+passed at 378,924 triangles and a 1,500-triangle maximum per mesh.
+In-game placement and representative frame-time checks remain pending.
