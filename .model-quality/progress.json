@@ -4804,7 +4804,7 @@
     },
     "cjsGrapeseed3DModels": {
       "source": "cjsGrapeseed3DModels",
-      "review_commit": "c9d9cbcba69f54202adfe657860dfea1715a8510",
+      "review_commit": "933e22d9cbcc5b2848d6f1b37c9ffd94667af673",
       "installed_commit": "c40ded383db7d2de9719eecaefb0d23e5d4c1e28",
       "runtime": "pending",
       "families": {
@@ -4892,8 +4892,9 @@
           "sprites": [
             "grapeseed_wall_art_01_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-benches-approved/comparisons",
+          "review_commit": "933e22d9cbcc5b2848d6f1b37c9ffd94667af673"
         },
         "e93f86a5795c": {
           "label": "grapeseed_wall_art_01 / 01 PlentyT / Collectible Flag",
@@ -5275,8 +5276,9 @@
             "location_garden_goods_02_8",
             "location_garden_goods_02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-benches-approved/comparisons",
+          "review_commit": "933e22d9cbcc5b2848d6f1b37c9ffd94667af673"
         },
         "1b5c798435af": {
           "label": "location_garden_goods_02 / Grey / Scrap Metal",
@@ -5313,8 +5315,9 @@
           "sprites": [
             "location_garden_goods_02_4"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-benches-approved/comparisons",
+          "review_commit": "933e22d9cbcc5b2848d6f1b37c9ffd94667af673"
         },
         "fc24d82bb1ff": {
           "label": "location_garden_goods_02 / Tray of pink / flowers",
@@ -5322,8 +5325,9 @@
             "location_garden_goods_02_6",
             "location_garden_goods_02_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-benches-approved/comparisons",
+          "review_commit": "933e22d9cbcc5b2848d6f1b37c9ffd94667af673"
         },
         "6a3f6ec22bda": {
           "label": "location_gas_paperco_01 / Clutter",

@@ -1,6 +1,6 @@
 # Grapeseed source quality review
 
-**63 of 82 families and 181 of 267 variants reviewed.**
+**67 of 82 families and 217 of 267 variants reviewed.**
 
 The first three working models remain byte-identical to `b318191`. The toolbox,
 cabinet and safe use ten original sprite bindings. The original OBJ, MTL and
@@ -152,3 +152,12 @@ The nine sections retain their source letter faces and have finite-depth rims an
 All nine packed models match the approved exports. The source check rejected 54 drift cases and reproduced all 27 material fields in reverse order. The native pack passed at 65,684 triangles with a 66,000 triangle cap. All 316 regressions passed. Rollback `.runtime/model-quality/grapeseed-letter-signs-before-20261120-013448` contains 298 verified mod files and seven configurations.
 
 Approved asset commit `c9d9cbcba69f54202adfe657860dfea1715a8510`.
+
+
+## Flower benches and planted garden props
+
+The 36 variants use closed, raised wooden trays with four grounded feet and soil beds. Each planter has its own rim, recessed soil and finish. The source foliage is carried by finite curved facets, with stems and branches anchored in the soil. Three dense topiaries have solid planted crowns. Stone beds have individual supported masonry, and the cover has a collar, inset dome and side handles. Live review preserves the original placement metadata.
+
+All 36 scenes passed support and closure across 1,923 components. The bench silhouettes reach .870–.915, the individual potted plants .840–.968, and stone arrangements .830–.921. The fitted gnome and bench reaches .805 and the clustered gnome and pots .763–.871. The tall plant reaches .906. All 216 source drift cases rejected mutations and 141 material fields reproduced in reversed order. The 36 packed meshes match the approved exports. The full native pack passed at 86,878 triangles with an 87,000 triangle cap. All 316 offline regressions passed. Rollback `.runtime/model-quality/grapeseed-garden-benches-before-20261120-014609` contains 300 verified mod files and seven configurations.
+
+Approved asset commit `933e22d9cbcc5b2848d6f1b37c9ffd94667af673`.

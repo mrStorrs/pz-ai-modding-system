@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsGrapeseed3DModels` at reviewed asset commit `c9d9cbcba69f54202adfe657860dfea1715a8510`.
+**Current pack** `cjsGrapeseed3DModels` at reviewed asset commit `933e22d9cbcc5b2848d6f1b37c9ffd94667af673`.
 
-63/82 families reviewed and committed. All nine raised letter-sign sections are verified.
+67/82 families reviewed and committed. Flower benches, garden arrangements, stone beds and the tall plant are verified.
 
-[Latest visual evidence](.runtime/model-quality/grapeseed-reference-parent/letters-approved/comparisons) · [Native verification](.runtime/model-quality/grapeseed-reference-parent/letters-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/grapeseed-reference-parent/garden-benches-approved/comparisons) · [Native verification](.runtime/model-quality/grapeseed-reference-parent/garden-benches-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
