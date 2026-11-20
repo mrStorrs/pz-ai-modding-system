@@ -1,6 +1,6 @@
 # Grapeseed source quality review
 
-**45 of 82 families and 117 of 267 variants reviewed.**
+**52 of 82 families and 149 of 267 variants reviewed.**
 
 The first three working models remain byte-identical to `b318191`. The toolbox,
 cabinet and safe use ten original sprite bindings. The original OBJ, MTL and
@@ -106,3 +106,31 @@ triangles for this checkpoint. Rollback
 292 mod files and seven verified configurations. In-game checks remain pending.
 
 Approved asset commit `e858d4d9c4ae4640148a68a37bbe498912e03f31`.
+
+
+## Mailboxes, refuse bins and street furnishings
+
+The 32 variants have fitted mailboxes with curved metal cases, distinct
+doors, and individually placed flags. Each mailbox keeps its own source
+colors. Street trash containers have supported lids and handles. Both
+yellow dumpsters join across their original two cells. The green bins
+have real pockets with separate wheels and bags. The four sidewalk boards
+have finite timber frames and printed faces. The masonry pillar has a
+supported round cap and the tire keeps its open bore.
+
+All 30 scenes pass support and closure across 286 components. The closed
+waste containers range from .913 to .933 fixed-camera overlap, with the
+paired dumpsters at .893–.896. The advert boards reach .860–.879. The
+smallest mailbox differs at its flag and post edges. Mailbox silhouettes
+range from .620 to .873. All 192 source drift checks reject mutations and
+the 65 material fields reproduce in reversed order. All 32 packed assets
+match the isolated approved exports. The 241 outside assets keep their bytes.
+
+The complete native pack parses 260 models and 267 bindings at 59,424
+triangles. The audit cap is 60,000 triangles for this checkpoint.
+The original three assets remain byte-identical. All 316 offline
+regressions passed. Rollback
+`.runtime/model-quality/grapeseed-street-furniture-before-20261120-012407`
+contains 294 verified mod files and seven verified configurations.
+
+Approved asset commit `84a35fc901b87021847ee35b4dab1916b8682ecb`.

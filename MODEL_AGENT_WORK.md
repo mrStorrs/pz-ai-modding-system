@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsGrapeseed3DModels` at reviewed asset commit `e858d4d9c4ae4640148a68a37bbe498912e03f31`.
+**Current pack** `cjsGrapeseed3DModels` at reviewed asset commit `84a35fc901b87021847ee35b4dab1916b8682ecb`.
 
-45/82 families reviewed and committed. Road lettering, split sign panels and their grounded posts verified.
+52/82 families reviewed and committed. All street furniture and trash variants verified.
 
-[Latest visual evidence](.runtime/model-quality/grapeseed-reference-parent/road-approved/comparisons) · [Native verification](.runtime/model-quality/grapeseed-reference-parent/road-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/grapeseed-reference-parent/street-final/comparisons) · [Native verification](.runtime/model-quality/grapeseed-reference-parent/street-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

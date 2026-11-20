@@ -4804,7 +4804,7 @@
     },
     "cjsGrapeseed3DModels": {
       "source": "cjsGrapeseed3DModels",
-      "review_commit": "e858d4d9c4ae4640148a68a37bbe498912e03f31",
+      "review_commit": "84a35fc901b87021847ee35b4dab1916b8682ecb",
       "installed_commit": "c40ded383db7d2de9719eecaefb0d23e5d4c1e28",
       "runtime": "pending",
       "families": {
@@ -5546,8 +5546,9 @@
             "misc_street_details_01_40",
             "misc_street_details_01_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/street-final/comparisons",
+          "review_commit": "84a35fc901b87021847ee35b4dab1916b8682ecb"
         },
         "cbce072e5e23": {
           "label": "misc_street_details_01 / Full Trash Container",
@@ -5555,16 +5556,18 @@
             "misc_street_details_01_52",
             "misc_street_details_01_53"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/street-final/comparisons",
+          "review_commit": "84a35fc901b87021847ee35b4dab1916b8682ecb"
         },
         "ad464366d7ac": {
           "label": "misc_street_details_01 / Stone Pillar",
           "sprites": [
             "misc_street_details_01_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/street-final/comparisons",
+          "review_commit": "84a35fc901b87021847ee35b4dab1916b8682ecb"
         },
         "c477f8473c19": {
           "label": "misc_street_details_01 / Street Advert",
@@ -5574,16 +5577,18 @@
             "misc_street_details_01_50",
             "misc_street_details_01_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/street-final/comparisons",
+          "review_commit": "84a35fc901b87021847ee35b4dab1916b8682ecb"
         },
         "53c4e28fcbc7": {
           "label": "misc_street_details_01 / Used Tire",
           "sprites": [
             "misc_street_details_01_56"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/street-final/comparisons",
+          "review_commit": "84a35fc901b87021847ee35b4dab1916b8682ecb"
         },
         "891890ba77b7": {
           "label": "misc_street_details_01 / Deliveries / Road Sign",
@@ -5601,8 +5606,9 @@
             "misc_street_details_01_42",
             "misc_street_details_01_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/street-final/comparisons",
+          "review_commit": "84a35fc901b87021847ee35b4dab1916b8682ecb"
         },
         "78215fa10fb8": {
           "label": "misc_street_details_01 / No Outlet / Road Sign",
@@ -5691,8 +5697,9 @@
             "misc_street_details_01_46",
             "misc_street_details_01_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/street-final/comparisons",
+          "review_commit": "84a35fc901b87021847ee35b4dab1916b8682ecb"
         }
       }
     },

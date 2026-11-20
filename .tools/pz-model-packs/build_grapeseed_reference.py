@@ -11,6 +11,7 @@ import grapeseed_floor_placeables
 import grapeseed_prints_and_fabric
 import grapeseed_road_signs
 import grapeseed_store_furniture
+import grapeseed_street_furniture
 from match_semantics import load_art
 from model_geometry import Atlas
 from review_family import validate_local_uv
@@ -30,6 +31,7 @@ STAGES = (
     ("store-furniture", grapeseed_store_furniture),
     ("prints-and-fabric", grapeseed_prints_and_fabric),
     ("road-signs", grapeseed_road_signs),
+    ("street-furniture", grapeseed_street_furniture),
 )
 
 
