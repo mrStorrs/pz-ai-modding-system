@@ -10545,7 +10545,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "1b36301a4f1e4f689ad3a473c13745eb3b1a0b66",
+      "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -17256,8 +17256,9 @@
             "shisan_rpd5_62",
             "shisan_rpd5_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "f2f225541cc2": {
           "label": "shisan_rpd5 / Stars office / Chair1",
@@ -17326,8 +17327,9 @@
             "shisan_rpd5_78",
             "shisan_rpd5_79"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "99f808cd5ab4": {
           "label": "shisan_rpd5 / Stars office / Lockers1",
@@ -17335,8 +17337,9 @@
             "shisan_rpd5_90",
             "shisan_rpd5_91"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "70aebcc617ec": {
           "label": "shisan_rpd5 / Stars office / RPD photo",
@@ -17377,8 +17380,9 @@
             "shisan_rpd5_70",
             "shisan_rpd5_71"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "d3ffded87a1a": {
           "label": "shisan_rpd5 / Stars office / cart",
@@ -17521,8 +17525,9 @@
             "shisan_rpd6_20",
             "shisan_rpd6_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "5b970308399a": {
           "label": "shisan_rpd6 / Library / Short bookshelf",
@@ -17534,8 +17539,9 @@
             "shisan_rpd6_26",
             "shisan_rpd6_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "0ac6a1fe8193": {
           "label": "shisan_rpd6 / Library / Slide bookshelf",
@@ -17545,8 +17551,9 @@
             "shisan_rpd6_14",
             "shisan_rpd6_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "de546fd7db53": {
           "label": "shisan_rpd6 / Library / Small bookshelf",
@@ -18013,8 +18020,9 @@
             "shisan_rpd7_114",
             "shisan_rpd7_115"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "b10d6e095097": {
           "label": "shisan_rpd7 / Garage / oil tank",
@@ -18061,8 +18069,9 @@
           "sprites": [
             "shisan_rpd7_76"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "1210e521f176": {
           "label": "shisan_rpd7 / back room / Cabinet2",
@@ -18070,8 +18079,9 @@
             "shisan_rpd7_77",
             "shisan_rpd7_78"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "a1b37940dda4": {
           "label": "shisan_rpd7 / back room / Display cabinet",
@@ -18095,8 +18105,9 @@
           "sprites": [
             "shisan_rpd7_73"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "6e54f82ed7c6": {
           "label": "shisan_rpd7 / back room / flowerpot1",
@@ -18175,32 +18186,36 @@
           "sprites": [
             "shisan_wasteland_64"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "66ca39403d69": {
           "label": "shisan_wasteland / Rock2",
           "sprites": [
             "shisan_wasteland_65"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "e7345e1d9478": {
           "label": "shisan_wasteland / Rock3",
           "sprites": [
             "shisan_wasteland_66"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "b275b5c81635": {
           "label": "shisan_wasteland / Rock4",
           "sprites": [
             "shisan_wasteland_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "8d33779ef370": {
           "label": "shisan_wasteland / Rock5",
@@ -18288,8 +18303,9 @@
             "shisan_wasteland_38",
             "shisan_wasteland_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "e632028ec232": {
           "label": "shisan_wasteland / Discard / Obstacle3",
@@ -18359,8 +18375,9 @@
             "shisan_wasteland_22",
             "shisan_wasteland_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         },
         "902202f8d8f6": {
           "label": "shisan_wasteland / Display / Armor",
@@ -18454,8 +18471,9 @@
             "shisan_wasteland_57",
             "shisan_wasteland_58"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+          "review_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
         }
       }
     },

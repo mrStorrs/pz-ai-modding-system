@@ -5401,10 +5401,10 @@
         "shisan_rpd5_63"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/stars_office_cabinet1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -5418,10 +5418,10 @@
         "shisan_rpd5_79"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/stars_office_lockers",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -5500,10 +5500,10 @@
         "shisan_rpd5_91"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/stars_office_lockers1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -5551,10 +5551,10 @@
         "shisan_rpd5_71"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/stars_office_table1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -5808,10 +5808,10 @@
         "shisan_rpd6_15"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/library_slide_bookshelf",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -5846,10 +5846,10 @@
         "shisan_rpd6_21"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/library_high_bookshelf",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -5866,10 +5866,10 @@
         "shisan_rpd6_27"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/library_short_bookshelf",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -6552,12 +6552,12 @@
         "shisan_rpd7_115"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/garage_voltage_converter",
       "parent_findings": [
         "Frozen initial candidate v20 still has N/E shell silhouette overrun and aggregate closure/contact unproved. Parent must personally resolve before approval; plane-only source overlays/native loads are insufficient."
       ],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -6697,10 +6697,10 @@
         "shisan_rpd7_73"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_small_bookshelf",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -6742,10 +6742,10 @@
         "shisan_rpd7_76"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_cabinet1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -6758,12 +6758,12 @@
         "shisan_rpd7_78"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/back_room_cabinet2",
       "parent_findings": [
         "Frozen v18 sprite77 has22px upper horn/case overrun and source-camera IoU.625; parent must personally reconstruct/finish those measured source shapes before approval. Sprite78.881 and total2672tri native pass do not waive this."
       ],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -7245,10 +7245,10 @@
         "shisan_wasteland_64"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_rock1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -7312,10 +7312,10 @@
         "shisan_wasteland_65"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_rock2",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -7342,10 +7342,10 @@
         "shisan_wasteland_66"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_rock3",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -7357,10 +7357,10 @@
         "shisan_wasteland_67"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_rock4",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -7560,10 +7560,10 @@
         "shisan_wasteland_58"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_wire_mesh_barbed2",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -7597,10 +7597,10 @@
         "shisan_wasteland_39"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_obstacle2",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -7644,10 +7644,10 @@
         "shisan_wasteland_23"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/wasteland_discard_tire1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -21332,13 +21332,15 @@
     },
     {
       "family": "stars_office_cabinet1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/stars-office-cabinet1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/stars-office-cabinet1-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "stars_office_lockers",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/stars-office-lockers-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/stars-office-lockers-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "stars_office_chair2",
@@ -21366,8 +21368,9 @@
     },
     {
       "family": "stars_office_table1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/stars-office-table1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/stars-office-table1-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "stars_office_sundries",
@@ -21395,8 +21398,9 @@
     },
     {
       "family": "stars_office_lockers1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/stars-office-lockers1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/stars-office-lockers1-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "stars_office_blackboard",
@@ -21469,8 +21473,9 @@
     },
     {
       "family": "library_short_bookshelf",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/library-short-bookshelf-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/library-short-bookshelf-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "library_wall_lamp1",
@@ -21480,8 +21485,9 @@
     },
     {
       "family": "library_slide_bookshelf",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/library-slide-bookshelf-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/library-slide-bookshelf-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "library_table1",
@@ -21503,8 +21509,9 @@
     },
     {
       "family": "library_high_bookshelf",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/library-high-bookshelf-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/library-high-bookshelf-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "police_station_coat_hanger",
@@ -21739,8 +21746,9 @@
     },
     {
       "family": "garage_voltage_converter",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/garage-voltage-converter-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/garage-voltage-converter-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "police_roadblocks",
@@ -21765,8 +21773,9 @@
     },
     {
       "family": "back_room_small_bookshelf",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/back-room-small-bookshelf-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/back-room-small-bookshelf-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "back_room_flowerpot1",
@@ -21807,8 +21816,9 @@
     },
     {
       "family": "back_room_cabinet1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/back-room-cabinet1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/back-room-cabinet1-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "resident_gatehouse_sign",
@@ -21828,8 +21838,9 @@
     },
     {
       "family": "back_room_cabinet2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/back-room-cabinet2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/back-room-cabinet2-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "back_room_sculpture2",
@@ -21911,8 +21922,9 @@
     },
     {
       "family": "wasteland_rock1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/wasteland-rock1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/wasteland-rock1-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "wasteland_metal_tool_table2",
@@ -21921,13 +21933,15 @@
     },
     {
       "family": "wasteland_rock2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/wasteland-rock2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/wasteland-rock2-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "wasteland_rock3",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/wasteland-rock3-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/wasteland-rock3-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "wasteland_stone_column",
@@ -21949,8 +21963,9 @@
     },
     {
       "family": "wasteland_rock4",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/wasteland-rock4-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/wasteland-rock4-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "rpd_flag2",
@@ -22032,13 +22047,15 @@
     },
     {
       "family": "wasteland_discard_tire1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/wasteland-discard-tire1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/wasteland-discard-tire1-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "wasteland_wire_mesh_barbed2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/wasteland-wire-mesh-barbed2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/wasteland-wire-mesh-barbed2-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "wasteland_interrogation_chair1",
@@ -22047,8 +22064,9 @@
     },
     {
       "family": "wasteland_discard_obstacle2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/wasteland-discard-obstacle2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/wasteland-discard-obstacle2-parent",
+      "approved_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a"
     },
     {
       "family": "wasteland_discard_obstacle1",
@@ -25881,11 +25899,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "464/567 families reviewed and committed. Latest integration: offices-and-site-props.",
-    "asset_commit": "1b36301a4f1e4f689ad3a473c13745eb3b1a0b66",
-    "last_approved_asset_commit": "1b36301a4f1e4f689ad3a473c13745eb3b1a0b66",
-    "visual_evidence": ".runtime/model-quality/raccoon-reference/offices_and_site_props-approved/comparisons",
-    "native_log": ".runtime/model-quality/raccoon-reference/offices_and_site_props-native.log",
+    "status": "482/567 families reviewed and committed. Latest integration: library-office-and-yard.",
+    "asset_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
+    "last_approved_asset_commit": "ab8843ce61af092e16b805b93a1a79ec5713b19a",
+    "visual_evidence": ".runtime/model-quality/raccoon-reference/library_office_and_yard-approved/comparisons",
+    "native_log": ".runtime/model-quality/raccoon-reference/library_office_and_yard-native.log",
     "pack": "cjsRaccoonCity3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",

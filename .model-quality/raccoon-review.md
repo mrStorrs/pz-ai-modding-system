@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-20. **464/567 families and 1,341/1,617 variants reviewed.**
+2026-11-20. **482/567 families and 1,396/1,617 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-103 families and 276 variants remain. In-game checks remain pending.
+85 families and 221 variants remain. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,944,262 triangles, maximum 4,992, 30 atlas pages, 309,166,080 RGBA
-bytes with four mip levels (294.84 MiB).
+budget: 1,990,236 triangles, maximum 4,992, 30 atlas pages, 314,736,640 RGBA
+bytes with four mip levels (300.16 MiB).
 These are static counts, not measured frame times. All 316 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -4146,7 +4146,7 @@ Approved seating-storage-and-fixtures integration: `ac382eabd1e6af69c61fadda2c71
 
 ## Conference worktops, office fixtures and site props
 
-Reviewed 14 families and 55 source variants. The five conference assemblies
+Reviewed 15 families and 55 source variants. The five conference assemblies
 now carry the original papers, cabinet hardware and notices across continuous
 table frames. The scenes include a lined open case, pinned display board,
 archival binders, a floor fan, beverage cups, files and a desk phone. Thin
@@ -4164,7 +4164,7 @@ All 32 exported scenes passed outward-winding and physical-support checks.
 Verified 534 source mutation cases and identical output in reverse source order.
 Exact package checks matched 200,954 target samples and 1,874,388 samples across
 the other 1,562 bindings. A further 8,560 samples at atlas rounding boundaries
-matched after normalization. Installed model bindings and source properties
+matched after normalization. Staged model bindings and source properties
 were verified against the isolated export before commit. In-game placement,
 pickup and measured frame times remain pending.
 
@@ -4177,3 +4177,36 @@ Rollback `.runtime/model-quality/raccoon-offices-and-site-props-before-20261120-
 and 7 verified configurations.
 
 Approved offices-and-site-props integration: `1b36301a4f1e4f689ad3a473c13745eb3b1a0b66`.
+
+
+## Library and office casework, garage equipment and yard props
+
+Compared 55 source variants across 18 families and 30 assembled scenes.
+The library cases have separate shelves, books, bulkheads and sliding doors.
+The Stars office desks retain the computer, keyboard, cables and drawer
+hardware. The office cabinet has a continuous base and attached display
+objects, and the steel lockers have a supported open door and carton.
+
+The voltage converter has visible inspection windows, hardware, louvers,
+display, switches and warning labels on its raised front. The record cabinet
+has a turntable and a hollow horn seated at its throat. The potted stand
+and wheeled book cart retain their visible proportions and open structure.
+Outside fixtures include four rock groups, a worn concrete barrier, a pile
+of discarded tires and an open-wire fence. Rear finishes and some narrow
+supports are inferred where the original sprite leaves them hidden.
+
+The isolated exports passed winding and physical support checks. The source
+checks passed 526 drift cases and reproduced the same meshes and materials
+in reverse order. Packed sampling matched 162,498 points across the 55
+target bindings and 1,932,964 points across the other 1,562. An additional
+3,658 points matched after texture-atlas boundary normalization.
+
+The native pack passed all 1,617 bindings at 1,990,236
+triangles, with a 4,992 triangle maximum and 30
+shared atlas pages. The four-mip unpadded budget is 300.16 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `raccoon-library-office-and-yard-geometry-delta.json`.
+Rollback `.runtime/model-quality/raccoon-library-office-and-yard-before-20261120-062450` holds 1,692 verified mod files
+and 7 verified configurations.
+
+Approved library-office-and-yard integration: `ab8843ce61af092e16b805b93a1a79ec5713b19a`.
