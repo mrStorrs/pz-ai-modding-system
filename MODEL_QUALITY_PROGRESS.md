@@ -25,9 +25,9 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsRaccoonCity3DModels | 567/567 | 1617/1617 | Model-complete | Yes | pending |
 | cjsRavenCreek3DModels | 1/1 | 4/4 | Model-complete | Yes | pending |
 | cjsRoccosTiles3DModels | 269/269 | 1007/1007 | Model-complete | Yes | pending |
-| cjsWillowbrookBastion3DModels | 118/147 | 516/986 | In progress | Pending update | pending |
+| cjsWillowbrookBastion3DModels | 147/147 | 986/986 | Model-complete | Pending update | pending |
 
-**13/14 packs model-complete.**
+**14/14 packs model-complete.**
 
 Resume from the [solo work checkpoint](MODEL_AGENT_WORK.md). Keep the
 original three Grapeseed models unchanged.

@@ -476,6 +476,12 @@ from raccoon_last_resident_furnishings import make as raccoon_last_resident_furn
 from willow_wall_prints import make as willow_wall_prints_model
 from willow_cabinet import make as willow_cabinet_model
 from willow_interiors import make as willow_interiors_model
+from willow_remaining import make as willow_remaining_model
+from willow_shared_models import (
+    OWNER as WILLOW_OWNER,
+    load_provider as load_willow_shared_source,
+    make as willow_shared_model,
+)
 from community_wooden_containers import make as community_wooden_containers_model
 from community_green_shelves import make as community_green_shelves_model
 from community_garden_fencing import make as community_garden_fencing_model
@@ -928,7 +934,7 @@ def build(owner, update=False, output=None):
                 max(y for x, y in grid),
             ),
         )
-        if owner == "Willowbrook Bastion!":
+        if owner == WILLOW_OWNER:
             result["_SourceProperties"] = report["custom_moveables"][name]["properties"]
         fixed = standing_planes.get((*family(name, props), props.get("Facing")))
         if fixed is not None:
@@ -945,6 +951,9 @@ def build(owner, update=False, output=None):
     supported = {}
     out_of_scope = {}
     shared_geometry = collections.defaultdict(list)
+    willow_shared_source = (
+        load_willow_shared_source(report) if owner == WILLOW_OWNER else None
+    )
     for name, source in resolved.items():
         p = visual_properties[name]
         if source and "SpriteGridPos" in p:
@@ -1013,6 +1022,8 @@ def build(owner, update=False, output=None):
             partial(willow_wall_prints_model, source_art=art),
             partial(willow_cabinet_model, source_art=art),
             partial(willow_interiors_model, source_art=art),
+            partial(willow_shared_model, provider_art=willow_shared_source),
+            partial(willow_remaining_model, source_art=art),
             partial(estate_counters_model, source_art=art),
             partial(estate_furnishings_model, source_art=art),
             partial(estate_crate_planters_model, source_art=art),

@@ -22086,7 +22086,7 @@
     },
     "cjsWillowbrookBastion3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsWillowbrookBastion3DModels",
-      "review_commit": "ccdf4c1c70a2e6465cb13ae3efca5bcda71fdc38",
+      "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de",
       "installed_commit": "298774408e840a36c2e2905650f5dfc04d8fcd90",
       "runtime": "pending",
       "families": {
@@ -22099,8 +22099,9 @@
             "ZDBar01_5",
             "ZDBar01_6"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "5d8ebc45ffac": {
           "label": "ZDBigItems01 / car",
@@ -22118,8 +22119,9 @@
             "ZDBigItems01_8",
             "ZDBigItems01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "e1af11bee5f1": {
           "label": "ZDClutter01 / Mis",
@@ -22129,8 +22131,9 @@
             "ZDClutter01_6",
             "ZDClutter01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "55d42db66bd9": {
           "label": "ZDClutter01 / Gt / Painting",
@@ -22142,8 +22145,9 @@
             "ZDClutter01_52",
             "ZDClutter01_53"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "3dc1a9ade108": {
           "label": "ZDElectronics01 / ST",
@@ -22207,8 +22211,9 @@
             "ZDElectronics01_8",
             "ZDElectronics01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "b4268327860b": {
           "label": "ZDElectronics01 / BDesktop / Computer",
@@ -22216,8 +22221,9 @@
             "ZDElectronics01_14",
             "ZDElectronics01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "07ea0b0191c1": {
           "label": "ZDElectronics01 / WDesktop / Computer",
@@ -22225,8 +22231,9 @@
             "ZDElectronics01_0",
             "ZDElectronics01_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "f0997407fecd": {
           "label": "ZDGardenStuff01 / ST",
@@ -22258,8 +22265,9 @@
             "ZDGardenStuff01_62",
             "ZDGardenStuff01_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "1e6e296c1db3": {
           "label": "ZDGardenStuff01 / TOOL",
@@ -22269,8 +22277,9 @@
             "ZDGardenStuff01_36",
             "ZDGardenStuff01_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "1695b9095544": {
           "label": "ZDGardenStuff01 / box",
@@ -22283,8 +22292,9 @@
             "ZDGardenStuff01_8",
             "ZDGardenStuff01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "05f67912de9a": {
           "label": "ZDGardenStuff01 / tc",
@@ -22294,8 +22304,9 @@
             "ZDGardenStuff01_6",
             "ZDGardenStuff01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "f7e5962df075": {
           "label": "ZDGardenStuff01 / vege",
@@ -22321,8 +22332,9 @@
             "ZDGardenStuff01_42",
             "ZDGardenStuff01_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "6517a15e487a": {
           "label": "ZDGardenStuff02 / ST",
@@ -22346,8 +22358,9 @@
             "ZDGardenStuff02_8",
             "ZDGardenStuff02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "c16ce24ceaa6": {
           "label": "ZDGardenStuff02 / VEGE",
@@ -22399,8 +22412,9 @@
             "ZDGardenStuff02_60",
             "ZDGardenStuff02_61"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "02f56c7a1f49": {
           "label": "ZDJunkstacks01 / junk",
@@ -22470,8 +22484,9 @@
             "ZDJunkstacks01_8",
             "ZDJunkstacks01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "132d8b68bd6b": {
           "label": "ZDPieces01 / ST",
@@ -22597,8 +22612,9 @@
             "ZDRandomFurniture01_8",
             "ZDRandomFurniture01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "db1fcd5f72cc": {
           "label": "ZDRandomFurniture01 / tank",
@@ -22608,8 +22624,9 @@
             "ZDRandomFurniture01_50",
             "ZDRandomFurniture01_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "2ee5e3c0fe92": {
           "label": "ZDRandomFurniture02 / ST",
@@ -22665,8 +22682,9 @@
             "ZDRandomFurniture02_8",
             "ZDRandomFurniture02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "5aa6bc3094d0": {
           "label": "ZDRandomFurniture02 / Sports",
@@ -22674,8 +22692,9 @@
             "ZDRandomFurniture02_12",
             "ZDRandomFurniture02_13"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "c2e375ef4a1d": {
           "label": "ZDWallDeco01 / ST",
@@ -22705,8 +22724,9 @@
             "ZDWallDeco01_62",
             "ZDWallDeco01_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "7dd836b20e88": {
           "label": "ZDWallDeco01 / painting / Painting",
@@ -23127,8 +23147,9 @@
             "zhb6_29",
             "zhb6_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "fcae50aba90c": {
           "label": "zhb6 / Wooden / Counter",
@@ -23355,8 +23376,9 @@
           "sprites": [
             "zhb7_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "e5a4ccef1789": {
           "label": "zhb7 / wood / Wardrobe",
@@ -23611,8 +23633,9 @@
             "zhb9_98",
             "zhb9_99"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "481022ee39ad": {
           "label": "zhb9 / 18aK / Painting",
@@ -23658,8 +23681,9 @@
             "zhb9_79",
             "zhb9_80"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "448a89845b3b": {
           "label": "zhb9 / Buerma / Bed",
@@ -23708,8 +23732,9 @@
             "zhb9_59",
             "zhb9_60"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "826d2dcc990b": {
           "label": "zhb9 / Sofa / BW",
@@ -24053,8 +24078,9 @@
             "zmeiya_65",
             "zmeiya_66"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "39693fe96e1a": {
           "label": "zmeiya / ST",
@@ -24073,16 +24099,18 @@
             "zmeiya_126",
             "zmeiya_127"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "b2d7affe7735": {
           "label": "zmeiya / pingfeng",
           "sprites": [
             "zmeiya_4"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "b65e5b424fe7": {
           "label": "zmeiya / Fancy Wood / Wardrobe",
@@ -24144,8 +24172,9 @@
             "zmeiya_121",
             "zmeiya_122"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
+          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
         },
         "7131b786558f": {
           "label": "zmeiya / Old Comfy / Couch",

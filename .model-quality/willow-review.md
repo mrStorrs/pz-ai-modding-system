@@ -1,11 +1,11 @@
 # cjsWillowbrookBastion3DModels source quality review
 
-2026-11-20. **118/147 families and 516/986 variants reviewed.**
+2026-11-20. **147/147 families and 986/986 variants reviewed.**
 
-29 families and 470 variants remain. In-game checks remain pending.
+All source and native-loader checks passed. In-game checks remain pending.
 
-Current native budget: 383,749 triangles, maximum 2,808, 14 atlas pages, 114,196,480 RGBA
-bytes with four mip levels (108.91 MiB).
+Current native budget: 683,585 triangles, maximum 4,962, 18 atlas pages, 178,257,920 RGBA
+bytes with four mip levels (170.00 MiB).
 These are static asset checks; in-game checks remain pending.
 All 317 offline regressions.
 
@@ -70,7 +70,7 @@ Approved cabinet integration: `23491a804516d5d6225097ef6e5fb4f85505a735`.
 
 ## Willowbrook seating, tables, beds, and display pieces
 
-Reviewed 42 families and all 139 variants. The domestic furniture uses rounded
+Reviewed 41 families and all 139 variants. The domestic furniture uses rounded
 or spindle-backed seating as appropriate, upholstered cushions, physical bed
 frames and headboards, rail-supported tabletop surfaces, real cabinet openings,
 books and fittings where the sprite shows them. Visible surfaces retain the
@@ -97,3 +97,44 @@ Rollback `.runtime/model-quality/willow-interiors-before-20261120-074313` holds 
 and 7 verified configurations.
 
 Approved interiors integration: `ccdf4c1c70a2e6465cb13ae3efca5bcda71fdc38`.
+
+
+## Willowbrook electronics, garden, and utility objects
+
+Reviewed the last 29 families and all 470 placements. Rebuilt 321 meshes
+for the electronics, work fixtures, shelving, planters, garden equipment,
+plants, canopies and other props. Both sides of the portable CRT use a
+physical housing, carry handle, bezel, screen, speaker slots and knobs.
+Their native preview reached 83.9% opaque silhouette overlap in each
+source facing, with about 1.2 average RGB error per shared channel.
+Open wire shelving, exposed soil, tray cavities, slots and physical wall
+mounts remain visible in side and rear previews. The thin plants, bicycles
+and tiny fittings retain approximations of depth, attachment and silhouette.
+
+130 additional placements use independently authored Community Tile Pack
+geometry verified against their pixel-identical Willowbrook source art,
+including the 64 junk stacks. That reuse occurs when building assets. The
+installed pack uses Willowbrook's own bindings and includes those meshes and
+materials. Nineteen existing bar stools, forklift sections and beehives passed
+a reference comparison and retained their independently validated source geometry.
+
+All 321 locally rebuilt parts passed closed-face and local UV checks.
+The six pairs of bicycle model sections join into supported whole assemblies.
+The guards rejected 1,414 deliberately changed crop or property inputs.
+All 986 original binding entries and audited sprite properties were retained.
+
+All 451 rebuilt or reused meshes matched the isolated OBJ positions and normals.
+They matched 1,217,319 texture samples, with 6,633 atlas texel-boundary samples
+verified after stable rounding. The 535 untouched meshes also matched, including
+the 19 retained placements, with 275,573 matching texture samples and 28 verified
+at shared texel boundaries.
+
+The native pack passed all 986 bindings at 683,585
+triangles, with a 4,962 triangle maximum and 18
+shared atlas pages. The four-mip unpadded budget is 170.00 MiB.
+All 317 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `willow-final-assets-geometry-delta.json`.
+Rollback `.runtime/model-quality/willow-final-assets-before-20261120-075602` holds 1,027 verified mod files
+and 7 verified configurations.
+
+Approved final-assets integration: `4611dfb4a62473e57315b5eeed90200b17abb1de`.
