@@ -20,7 +20,7 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsGrapeseed3DModels | 82/82 | 267/267 | Model-complete | Yes | 267 bindings registered, 7 inventory probes passed |
 | cjsHavenFall3DModels | 252/252 | 836/836 | Model-complete | Yes | 836 bindings registered, 7 inventory probes passed |
 | cjsLiuDingTiles3DModels | 50/50 | 232/232 | Model-complete | Yes | pending |
-| cjsMelosTilesForMiles3DModels | 21/50 | 230/479 | In progress | Pending update | pending |
+| cjsMelosTilesForMiles3DModels | 22/50 | 358/479 | In progress | Pending update | pending |
 | cjsPertsPartyTiles3DModels | 8/8 | 22/22 | Model-complete | Yes | pending |
 | cjsRaccoonCity3DModels | 389/568 | 1144/1621 | In progress | Pending update | pending |
 | cjsRavenCreek3DModels | 1/1 | 4/4 | Model-complete | Yes | pending |

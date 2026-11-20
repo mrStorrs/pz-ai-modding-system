@@ -1,11 +1,11 @@
 # cjsMelosTilesForMiles3DModels source quality review
 
-2026-11-20. **21/50 families and 230/479 variants reviewed.**
+2026-11-20. **22/50 families and 358/479 variants reviewed.**
 
-29 families and 249 variants remain. In-game checks remain pending.
+28 families and 121 variants remain. In-game checks remain pending.
 
-Current native budget: 78,404 triangles, maximum 1,284, 6 atlas pages, 55,705,600 RGBA
-bytes with four mip levels (53.12 MiB).
+Current native budget: 166,020 triangles, maximum 1,308, 9 atlas pages, 89,128,960 RGBA
+bytes with four mip levels (85.00 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -81,3 +81,26 @@ Rollback `.runtime/model-quality/melos-wall-fixtures-before-20261120-050307` hol
 and 7 verified configurations.
 
 Approved wall-fixtures integration: `4880e8796bdbc95876c01ae4827fd42e7fc2cc32`.
+
+
+## Climbing and fallen ivy
+
+Reviewed all 128 ivy variants. The climbing models have finite
+wall-seated relief, with the original leaf and branch colors. Window
+and doorway openings stay clear. The sixteen fallen variants use a
+finite ground-seated underside and raised leaf relief.
+
+All 128 native scenes passed. The source guard rejected 768 mutations
+and reproduced all 256 material fields in reverse order. Packing
+matched 223,140 target texel samples and 41,244 stable UV-boundary
+samples. All 351 other bindings match the preceding package.
+
+The native pack passed all 479 bindings at 166,020
+triangles, with a 1,308 triangle maximum and 9
+shared atlas pages. The four-mip unpadded budget is 85.00 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `melos-climbing-ivy-geometry-delta.json`.
+Rollback `.runtime/model-quality/melos-climbing-ivy-before-20261120-050447` holds 504 verified mod files
+and 7 verified configurations.
+
+Approved climbing-ivy integration: `f130e604b7c411d48c3d4e1fa787a4e7906e210b`.

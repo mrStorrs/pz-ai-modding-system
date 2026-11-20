@@ -25811,11 +25811,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "21/50 families reviewed and committed. Latest integration: wall-fixtures.",
-    "asset_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32",
-    "last_approved_asset_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32",
-    "visual_evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
-    "native_log": ".runtime/model-quality/melos-reference/wall_fixtures-native.log",
+    "status": "22/50 families reviewed and committed. Latest integration: climbing-ivy.",
+    "asset_commit": "f130e604b7c411d48c3d4e1fa787a4e7906e210b",
+    "last_approved_asset_commit": "f130e604b7c411d48c3d4e1fa787a4e7906e210b",
+    "visual_evidence": ".runtime/model-quality/melos-reference/climbing_ivy-approved/comparisons",
+    "native_log": ".runtime/model-quality/melos-reference/climbing_ivy-native.log",
     "pack": "cjsMelosTilesForMiles3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",

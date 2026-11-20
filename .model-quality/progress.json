@@ -9564,7 +9564,7 @@
     },
     "cjsMelosTilesForMiles3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsMelosTilesForMiles3DModels",
-      "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32",
+      "review_commit": "f130e604b7c411d48c3d4e1fa787a4e7906e210b",
       "installed_commit": "502be9728cf74ea01e215eb9ab7ae3bd4bb283a0",
       "runtime": "pending",
       "families": {
@@ -10057,8 +10057,9 @@
             "melos_tiles_gardencenter_vines_01_98",
             "melos_tiles_gardencenter_vines_01_99"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/climbing_ivy-approved/comparisons",
+          "review_commit": "f130e604b7c411d48c3d4e1fa787a4e7906e210b"
         },
         "5ecadfff9903": {
           "label": "melos_tiles_junk_01 / Broken Plastic / Chair",
