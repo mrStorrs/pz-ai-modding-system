@@ -13,7 +13,7 @@ Shared libraries are reviewed once for every map that uses them.
 | Pack | Families reviewed | Sprite variants reviewed | Model status | Installed reviewed commit | In-game |
 |---|---:|---:|---|---|---|
 | cjsCathayaValley3DModels | 50/88 | 147/256 | In progress | Pending update | pending |
-| cjsCommunityTilePack3DModels | 49/50 | 411/468 | In progress | Pending update | pending |
+| cjsCommunityTilePack3DModels | 50/50 | 468/468 | Model-complete | Pending update | pending |
 | cjsConstown3DModels | 0/91 | 0/231 | Not reviewed | Baseline installed | pending |
 | cjsErikasTiles3DModels | 6/6 | 76/76 | Model-complete | Yes | pending |
 | cjsEstate393DModels | 0/188 | 0/610 | Not reviewed | Baseline installed | pending |
@@ -27,7 +27,7 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsRoccosTiles3DModels | 269/269 | 1007/1007 | Model-complete | Yes | pending |
 | cjsWillowbrookBastion3DModels | 0/147 | 0/986 | Not reviewed | Baseline installed | pending |
 
-**4/14 packs model-complete.**
+**5/14 packs model-complete.**
 
 Current family, parent review queue and rolling builder assignments:
 [agent ledger](MODEL_AGENT_WORK.md). Keep the original three Grapeseed models unchanged.

@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **49/50 families and 411/468 variants reviewed.**
+2026-11-19. **50/50 families and 468/468 variants reviewed.**
 
-1 families and 57 variants are not yet completed. In-game checks remain pending.
+0 families and 0 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 492,322 triangles, maximum 4,962, 9 atlas pages, 75,202,560 RGBA
+Current native budget: 476,246 triangles, maximum 4,962, 9 atlas pages, 75,202,560 RGBA
 bytes with four mip levels (71.72 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -1255,3 +1255,25 @@ Rollback `.runtime/model-quality/community-overgrown-objects-before-20261119-193
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved overgrown-objects integration: `0072c1b93637ea6d07971c58de1f6d35a17e7405`.
+
+
+### DylansToppledFurniture01
+
+I reviewed the 57 original canvases and the corresponding front, rear, side and fixed-camera opaque-neutral renders. Appliances and glass-trim sections use their own measured poses with grounded carcasses. Shelving and crate sections have real recesses, floors and dividers. The washer has a physical ring and inset face. Chair frames, seat rims, folded table supports and recessed hardware have closed, connected geometry. The laid-side silver, wood and white chair frames now have continuous rails and individual floor-contact patches. Original opaque paint follows each fitted front surface, with sampled finishes on inferred backs.
+
+The frozen draft had 88 unsupported parts and 17 failed closure or floor checks. The final 12,748-triangle family has 548 closed supported components and passes all 57 native floor probes. The exact source guard rejected 342 drift cases. All 285 material fields are opaque and rebuild identically under reverse order.
+
+Mean fixed-source silhouette overlap improved from 0.659 to 0.805. Matched RGB error fell from 15.23 to 8.75. The thin white chair frame has the weakest fit at about 0.594. The panel shapes of several narrow appliance sections, thin legs, small chair brackets and unseen backs remain approximations. Neutral and textured masks match for every variant.
+
+Packing retained all 468 bindings and the nine-page texture footprint. Pack triangles fell from 492,322 to 476,246. All 38,244 family samples and all 463,498 outside-family RGBA samples matched the reviewed surfaces. All 411 outside-family vertex and normal streams are exact.
+
+Full native loading passes 468 bindings, zero unresolved, 476,246
+triangles, max 4,962, 9 pages and 71.72 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-toppled-furniture-geometry-delta.json` verifies all 411 outside-target
+vertex/normal streams and source metadata against 0072c1b93637ea6d07971c58de1f6d35a17e7405. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-toppled-furniture-before-20261119-195554` contains 499 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved toppled-furniture integration: `b749fed559fd7604520e3035ef12baeb295d01ff`.

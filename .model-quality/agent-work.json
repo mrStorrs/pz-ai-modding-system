@@ -11156,10 +11156,10 @@
         "DylansToppledFurniture01_9"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_toppled_furniture",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "b749fed559fd7604520e3035ef12baeb295d01ff",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -19851,7 +19851,7 @@
         "HavenFall-f_wallvines-02_73"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines02_72",
       "parent_findings": [],
       "approved_commit": null,
@@ -19961,7 +19961,7 @@
         "HavenFall-f_wallvines-02_81"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines02_80",
       "parent_findings": [],
       "approved_commit": null,
@@ -19981,7 +19981,7 @@
         "HavenFall-f_wallvines-02_85"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines02_82",
       "parent_findings": [],
       "approved_commit": null,
@@ -20001,6 +20001,61 @@
       "agent": "/root/luna_resume_office_desk",
       "status": "Refining / reference matching",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines02_62",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_f_wallvines02_68",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-f_wallvines-02 / ESHF_gardentools01 / Shelves",
+      "sprites": [
+        "HavenFall-f_wallvines-02_68",
+        "HavenFall-f_wallvines-02_69",
+        "HavenFall-f_wallvines-02_70",
+        "HavenFall-f_wallvines-02_71"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines02_68",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_f_wallvines02_88",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-f_wallvines-02 / ESHF_gardentools02 / Shelves",
+      "sprites": [
+        "HavenFall-f_wallvines-02_88",
+        "HavenFall-f_wallvines-02_89"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines02_88",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_f_wallvines03_40",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-1",
+      "sprites": [
+        "HavenFall-f_wallvines-03_40"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines03_40",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -22442,8 +22497,9 @@
     },
     {
       "family": "community_toppled_furniture",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-toppled-furniture-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-toppled-furniture-parent",
+      "approved_commit": "b749fed559fd7604520e3035ef12baeb295d01ff"
     },
     {
       "family": "constown_grey_coffee_machine",
@@ -24592,14 +24648,29 @@
       "family": "havenfall_f_wallvines02_28",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/havenfall-f-wallvines02-28-parent"
+    },
+    {
+      "family": "havenfall_f_wallvines02_72",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-f-wallvines02-72-parent"
+    },
+    {
+      "family": "havenfall_f_wallvines02_82",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-f-wallvines02-82-parent"
+    },
+    {
+      "family": "havenfall_f_wallvines02_80",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-f-wallvines02-80-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Rebuild Community overgrown objects with grounded foliage and fitted source finishes committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "0072c1b93637ea6d07971c58de1f6d35a17e7405",
-    "last_approved_asset_commit": "0072c1b93637ea6d07971c58de1f6d35a17e7405",
-    "visual_evidence": ".runtime/model-quality/community-overgrown-objects-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-overgrown-objects-parent/build-v8.log",
+    "status": "Rebuild Community toppled furniture with supported source-matched poses committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "b749fed559fd7604520e3035ef12baeb295d01ff",
+    "last_approved_asset_commit": "b749fed559fd7604520e3035ef12baeb295d01ff",
+    "visual_evidence": ".runtime/model-quality/community-toppled-furniture-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-toppled-furniture-parent/build-v6.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

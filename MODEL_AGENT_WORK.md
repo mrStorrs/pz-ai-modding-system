@@ -644,7 +644,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansJunkstacks02 / Junkpile | 64 | Approved / committed | [community_junkstacks2](.runtime/model-quality/agent-rolling/community_junkstacks2/REPORT.md) | 48834d2598de32b3d7f696f4b3b8582819876f2b |
 | /root/luna_resume_ladder | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Large Plastic Bin | 2 | Approved / committed | [community_large_plastic_bins](.runtime/model-quality/agent-rolling/community_large_plastic_bins/REPORT.md) | 71d80596300ec1cf2bce0c3cbf449445e8e80231 |
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansOvergrown01 / Overgrown Object | 64 | Approved / committed | [community_overgrown_objects](.runtime/model-quality/agent-rolling/community_overgrown_objects/REPORT.md) | 0072c1b93637ea6d07971c58de1f6d35a17e7405 |
-| /root/luna_resume_unicorn | cjsCommunityTilePack3DModels | DylansToppledFurniture01 / Toppled Furniture | 57 | Parent finishing / independent review | [community_toppled_furniture](.runtime/model-quality/agent-rolling/community_toppled_furniture/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsCommunityTilePack3DModels | DylansToppledFurniture01 / Toppled Furniture | 57 | Approved / committed | [community_toppled_furniture](.runtime/model-quality/agent-rolling/community_toppled_furniture/REPORT.md) | b749fed559fd7604520e3035ef12baeb295d01ff |
 | /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Short Plastic Bin | 4 | Approved / committed | [community_short_plastic_bins](.runtime/model-quality/agent-rolling/community_short_plastic_bins/REPORT.md) | cd3ad79edc52aaa4d4562461e08086db448f0ac5 |
 | /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Open / Green Dumpster | 8 | Approved / committed | [community_open_green_dumpsters](.runtime/model-quality/agent-rolling/community_open_green_dumpsters/REPORT.md) | 165c4e7f2bfb946a3f02c626e1917340263d564a |
 | /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Closed / Green Dumpster | 8 | Approved / committed | [community_closed_green_dumpsters](.runtime/model-quality/agent-rolling/community_closed_green_dumpsters/REPORT.md) | 6e16f569e320a75ea2ba3dd830380dec15f8c1d1 |
@@ -1096,15 +1096,18 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flower bad02 / case | 4 | Parent finishing / independent review | [havenfall_f_wallvines02_28](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_28/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flower bad03 / case | 4 | Parent finishing / independent review | [havenfall_f_wallvines02_64](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_64/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flower bad04 / case | 4 | Parent finishing / independent review | [havenfall_f_wallvines02_104](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_104/REPORT.md) | Pending |
-| /root/luna_resume_boiler_table | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flower bad05 / case | 2 | Refining / reference matching | [havenfall_f_wallvines02_72](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_72/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flower bad05 / case | 2 | Parent finishing / independent review | [havenfall_f_wallvines02_72](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_72/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flower bad06 / case | 2 | Parent finishing / independent review | [havenfall_f_wallvines02_74](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_74/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flower bad07 / case | 2 | Refining / reference matching | [havenfall_f_wallvines02_94](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_94/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flower bad08 / case | 2 | Refining / reference matching | [havenfall_f_wallvines02_108](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_108/REPORT.md) | Pending |
 | /root/luna_resume_sundries1 | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flowershop01 / flowers | 2 | Refining / reference matching | [havenfall_f_wallvines02_86](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_86/REPORT.md) | Pending |
 | /root/luna_resume_friend_table1 | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flowershop02 / flowers | 4 | Refining / reference matching | [havenfall_f_wallvines02_98](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_98/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flowershopwooden01 / table | 2 | Refining / reference matching | [havenfall_f_wallvines02_80](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_80/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flowershopwooden02 / table | 4 | Refining / reference matching | [havenfall_f_wallvines02_82](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_82/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flowershopwooden01 / table | 2 | Parent finishing / independent review | [havenfall_f_wallvines02_80](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_80/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flowershopwooden02 / table | 4 | Parent finishing / independent review | [havenfall_f_wallvines02_82](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_82/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flowershopwooden2 / seat | 2 | Refining / reference matching | [havenfall_f_wallvines02_62](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_62/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_gardentools01 / Shelves | 4 | Refining / reference matching | [havenfall_f_wallvines02_68](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_68/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_gardentools02 / Shelves | 2 | Refining / reference matching | [havenfall_f_wallvines02_88](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_88/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-1 | 1 | Refining / reference matching | [havenfall_f_wallvines03_40](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_40/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -1591,7 +1594,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **constown_small_military_chest** — Parent finishing / independent review; `.runtime/model-quality/constown-small-military-chest-parent`.
 - **constown_red_open_wall_locker** — Parent finishing / independent review; `.runtime/model-quality/constown-red-open-wall-locker-parent`.
 - **constown_ice_fridge** — Parent finishing / independent review; `.runtime/model-quality/constown-ice-fridge-parent`.
-- **community_toppled_furniture** — Parent finishing / independent review; `.runtime/model-quality/community-toppled-furniture-parent`.
+- **community_toppled_furniture** — Approved / committed; `.runtime/model-quality/community-toppled-furniture-parent`.
 - **constown_grey_coffee_machine** — Parent finishing / independent review; `.runtime/model-quality/constown-grey-coffee-machine-parent`.
 - **constown_old_grey_shelves** — Parent finishing / independent review; `.runtime/model-quality/constown-old-grey-shelves-parent`.
 - **constown_light_grey_drawers1** — Parent finishing / independent review; `.runtime/model-quality/constown-light-grey-drawers1-parent`.
@@ -2021,6 +2024,9 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **havenfall_f_wallvines02_104** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines02-104-parent`.
 - **havenfall_f_wallvines02_74** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines02-74-parent`.
 - **havenfall_f_wallvines02_28** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines02-28-parent`.
+- **havenfall_f_wallvines02_72** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines02-72-parent`.
+- **havenfall_f_wallvines02_82** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines02-82-parent`.
+- **havenfall_f_wallvines02_80** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines02-80-parent`.
 
 ## Gate before immediate reassignment
 

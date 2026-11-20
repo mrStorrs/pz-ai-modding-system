@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "0072c1b93637ea6d07971c58de1f6d35a17e7405",
+      "review_commit": "b749fed559fd7604520e3035ef12baeb295d01ff",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1567,8 +1567,9 @@
             "DylansToppledFurniture01_8",
             "DylansToppledFurniture01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-toppled-furniture-pack-review-v1",
+          "review_commit": "b749fed559fd7604520e3035ef12baeb295d01ff"
         },
         "da3172e4ec2e": {
           "label": "DylansWallDeco01 / Waterbeach Hills / Painting",
