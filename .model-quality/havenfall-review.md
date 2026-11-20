@@ -1,10 +1,10 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **134/252 families and 415/836 variants reviewed.**
+2026-11-19. **181/252 families and 505/836 variants reviewed.**
 
-118 families and 421 variants are not yet completed. In-game checks remain pending.
+71 families and 331 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 483,332 triangles, maximum 4,856, 14 atlas pages, 119,767,040 RGBA
+Current native budget: 532,508 triangles, maximum 4,856, 14 atlas pages, 119,767,040 RGBA
 bytes with four mip levels (114.22 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -366,3 +366,21 @@ Rollback `.runtime/model-quality/havenfall-window-states-before-20261119-222656`
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved window-states integration: `2bc0d75b8b06a601f653c43931ed8c8206216cd0`.
+
+
+### HavenFall wall prints and recessed frames
+
+The 90 source prints now have finite wall-seated backing, independently mapped original artwork, and preserved placement and facing. The four carved gold frames have a raised front and a recessed print, verified by rays at depth −.439 and −.470. Two source silhouettes with paper sections touching at one pixel now bridge that point in the backing so the mesh stays closed. The original visible artwork is preserved. The reference camera comparison averages .9987 opaque silhouette overlap and 6.47 RGB mean absolute error. Unseen back surfaces use a source-colored backing.
+
+The three standalone native batches use 49,536 triangles and contain 107 supported closed pieces. The source guard rejected 540 altered cases and verified the same 155 material fields in reverse generation order. The repacked atlas matched 148,476 target samples directly and another 132 at texel boundaries, and matched all 482,972 outside samples directly. Atlas allocation changed by +0 four-mip RGBA bytes.
+
+Full native loading passes 836 bindings, zero unresolved, 532,508
+triangles, max 4,856, 14 pages and 114.22 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-wall-prints-geometry-delta.json` verifies all 746 outside-target
+vertex/normal streams and source metadata against 2bc0d75b8b06a601f653c43931ed8c8206216cd0. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-wall-prints-before-20261119-223359` contains 877 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved wall-prints integration: `21ee0771442a0a50164092cce2fc78ac91d0baa9`.

@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsHavenFall3DModels` at reviewed asset commit `2bc0d75b8b06a601f653c43931ed8c8206216cd0`.
+**Current pack** `cjsHavenFall3DModels` at reviewed asset commit `21ee0771442a0a50164092cce2fc78ac91d0baa9`.
 
-134/252 families reviewed and committed. Latest integration: window-states.
+181/252 families reviewed and committed. Latest integration: wall-prints.
 
-[Latest visual evidence](.runtime/model-quality/havenfall-window-states-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-windows-parent/full-build-approved.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/havenfall-wall-prints-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-paintings-parent/full-build-approved.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
