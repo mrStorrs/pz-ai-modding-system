@@ -25532,11 +25532,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "60/82 families reviewed and committed. Garden rocks, balls, hoses and loose material are verified.",
-    "asset_commit": "47c8f66a26856bf7018bc1115e6818392db3a69f",
-    "last_approved_asset_commit": "47c8f66a26856bf7018bc1115e6818392db3a69f",
-    "visual_evidence": ".runtime/model-quality/grapeseed-reference-parent/garden-floor-approved/comparisons",
-    "native_log": ".runtime/model-quality/grapeseed-reference-parent/garden-floor-native.log",
+    "status": "63/82 families reviewed and committed. All nine raised letter-sign sections are verified.",
+    "asset_commit": "c9d9cbcba69f54202adfe657860dfea1715a8510",
+    "last_approved_asset_commit": "c9d9cbcba69f54202adfe657860dfea1715a8510",
+    "visual_evidence": ".runtime/model-quality/grapeseed-reference-parent/letters-approved/comparisons",
+    "native_log": ".runtime/model-quality/grapeseed-reference-parent/letters-native.log",
     "pack": "cjsGrapeseed3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",

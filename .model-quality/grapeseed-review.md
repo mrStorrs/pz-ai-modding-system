@@ -1,6 +1,6 @@
 # Grapeseed source quality review
 
-**60 of 82 families and 172 of 267 variants reviewed.**
+**63 of 82 families and 181 of 267 variants reviewed.**
 
 The first three working models remain byte-identical to `b318191`. The toolbox,
 cabinet and safe use ten original sprite bindings. The original OBJ, MTL and
@@ -143,3 +143,12 @@ The 23 variants use fitted solid rocks and balls, hollow wound hoses, corrugated
 All 23 packed assets match their approved exports. The 252 outside assets retain their bytes. The source checks rejected all 138 drift cases and reproduced all 35 material fields in reverse order. The full native pack passed with 62,664 triangles and a 63,000 triangle cap. All 316 offline regressions passed. Rollback `.runtime/model-quality/grapeseed-garden-floor-props-before-20261120-012948` contains 296 verified mod files and seven configurations.
 
 Approved asset commit `47c8f66a26856bf7018bc1115e6818392db3a69f`.
+
+
+## Raised lettering and arcade sign
+
+The nine sections retain their source letter faces and have finite-depth rims and physically open counters. The three joined signs use the source cell positions and preserve the exact orientation metadata. Five assembled scenes passed support and closure across ten components, with .973–.998 fixed-camera silhouette overlap.
+
+All nine packed models match the approved exports. The source check rejected 54 drift cases and reproduced all 27 material fields in reverse order. The native pack passed at 65,684 triangles with a 66,000 triangle cap. All 316 regressions passed. Rollback `.runtime/model-quality/grapeseed-letter-signs-before-20261120-013448` contains 298 verified mod files and seven configurations.
+
+Approved asset commit `c9d9cbcba69f54202adfe657860dfea1715a8510`.

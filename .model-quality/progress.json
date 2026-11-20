@@ -4804,7 +4804,7 @@
     },
     "cjsGrapeseed3DModels": {
       "source": "cjsGrapeseed3DModels",
-      "review_commit": "47c8f66a26856bf7018bc1115e6818392db3a69f",
+      "review_commit": "c9d9cbcba69f54202adfe657860dfea1715a8510",
       "installed_commit": "c40ded383db7d2de9719eecaefb0d23e5d4c1e28",
       "runtime": "pending",
       "families": {
@@ -4834,8 +4834,9 @@
             "grapeseed_deco_01_14",
             "grapeseed_deco_01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/letters-approved/comparisons",
+          "review_commit": "c9d9cbcba69f54202adfe657860dfea1715a8510"
         },
         "49e5220d8bf8": {
           "label": "grapeseed_deco_01 / Plamf / Potatoes Sign",
@@ -4845,8 +4846,9 @@
             "grapeseed_deco_01_22",
             "grapeseed_deco_01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/letters-approved/comparisons",
+          "review_commit": "c9d9cbcba69f54202adfe657860dfea1715a8510"
         },
         "ab81ba2b3f31": {
           "label": "grapeseed_deco_01 / Tristan's Tools / Road Sign",
@@ -5370,8 +5372,9 @@
             "location_gas_paperco_01_49",
             "location_gas_paperco_01_50"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/letters-approved/comparisons",
+          "review_commit": "c9d9cbcba69f54202adfe657860dfea1715a8510"
         },
         "128565eb2b31": {
           "label": "location_gas_paperco_01 / Stack of palettes",

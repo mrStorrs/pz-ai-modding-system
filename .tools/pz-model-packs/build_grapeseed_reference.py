@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 import grapeseed_floor_placeables
 import grapeseed_garden_floor_props
+import grapeseed_letter_signs
 import grapeseed_prints_and_fabric
 import grapeseed_road_signs
 import grapeseed_store_furniture
@@ -34,6 +35,7 @@ STAGES = (
     ("road-signs", grapeseed_road_signs),
     ("street-furniture", grapeseed_street_furniture),
     ("garden-floor-props", grapeseed_garden_floor_props),
+    ("letter-signs", grapeseed_letter_signs),
 )
 
 

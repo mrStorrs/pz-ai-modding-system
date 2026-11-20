@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsGrapeseed3DModels` at reviewed asset commit `47c8f66a26856bf7018bc1115e6818392db3a69f`.
+**Current pack** `cjsGrapeseed3DModels` at reviewed asset commit `c9d9cbcba69f54202adfe657860dfea1715a8510`.
 
-60/82 families reviewed and committed. Garden rocks, balls, hoses and loose material are verified.
+63/82 families reviewed and committed. All nine raised letter-sign sections are verified.
 
-[Latest visual evidence](.runtime/model-quality/grapeseed-reference-parent/garden-floor-approved/comparisons) · [Native verification](.runtime/model-quality/grapeseed-reference-parent/garden-floor-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/grapeseed-reference-parent/letters-approved/comparisons) · [Native verification](.runtime/model-quality/grapeseed-reference-parent/letters-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
