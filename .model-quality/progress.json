@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "a15b86d23491a168ba137f0620c89c816f23740b",
+      "review_commit": "502c0ce33adcf88d8c85383c42e836ebe15d8fa0",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -5923,8 +5923,9 @@
             "HavenFall-Storage-02_8",
             "HavenFall-Storage-02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-bicycle-rack-pack-review-v1",
+          "review_commit": "502c0ce33adcf88d8c85383c42e836ebe15d8fa0"
         },
         "a5d220231d87": {
           "label": "HavenFall-Storage-02 / ESHF_bookcase05 / Shelves",

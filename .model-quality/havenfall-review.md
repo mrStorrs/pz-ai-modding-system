@@ -1,10 +1,10 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **20/252 families and 43/836 variants reviewed.**
+2026-11-19. **21/252 families and 51/836 variants reviewed.**
 
-232 families and 793 variants are not yet completed. In-game checks remain pending.
+231 families and 785 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 95,018 triangles, maximum 3,308, 9 atlas pages, 66,846,720 RGBA
+Current native budget: 97,082 triangles, maximum 3,308, 9 atlas pages, 66,846,720 RGBA
 bytes with four mip levels (63.75 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -128,3 +128,23 @@ Rollback `.runtime/model-quality/havenfall-floor-fractures-before-20261119-20260
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved floor-fractures integration: `a15b86d23491a168ba137f0620c89c816f23740b`.
+
+
+### HavenFall bicycle parking rack
+
+I compared all eight source sections and both world-grid assemblies. The original images show two narrow bent bars per tire slot. The rebuilt profiles follow that pair, use a continuous curved bend with the correct slope and locate both feet in real runner mounts. The gold rails retain their original owning cells and ground contact. I kept the isolated red two-pixel atlas mark outside the modeled geometry. Its source bytes remain unchanged.
+
+The final 3,904 triangles are 23.3% fewer than the frozen draft despite representing both bars per slot. All closed parts are outward and supported. Whole S/E fixed-source overlap improved from approximately 0.492/0.454 to 0.687/0.694. Roughly 91% of the source silhouette and 98.5–98.7% of the model silhouette are within one source pixel in both facings. Thin painted edge transitions, individual weld details and undersides remain approximate. All 48 exact source drift cases were rejected. Three opaque materials rebuild deterministically.
+
+Packing preserved all 828 outside geometry and normal streams. All 11,712 target and 93,140 outside RGBA samples match, with another 38 outside samples at the packed UV integer-texel boundary. The targeted packed support checks passed. This completes the model review for HavenFall Storage-02.
+
+Full native loading passes 836 bindings, zero unresolved, 97,082
+triangles, max 3,308, 9 pages and 63.75 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-bicycle-rack-geometry-delta.json` verifies all 828 outside-target
+vertex/normal streams and source metadata against a15b86d23491a168ba137f0620c89c816f23740b. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-bicycle-rack-before-20261119-203025` contains 867 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved bicycle-rack integration: `502c0ce33adcf88d8c85383c42e836ebe15d8fa0`.
