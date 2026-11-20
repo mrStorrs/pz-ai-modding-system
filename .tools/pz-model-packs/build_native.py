@@ -464,6 +464,7 @@ from havenfall_lighting_and_fences import make as havenfall_lighting_and_fences_
 from havenfall_wall_foliage import make as havenfall_wall_foliage_model
 from havenfall_garden import make as havenfall_garden_model
 from havenfall_final_placeables import make as havenfall_final_placeables_model
+from perts_party_models import make as perts_party_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1331,6 +1332,7 @@ def build(owner, update=False, output=None):
             partial(havenfall_wall_foliage_model, source_art=art),
             partial(havenfall_garden_model, source_art=art),
             partial(havenfall_final_placeables_model, source_art=art),
+            partial(perts_party_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),

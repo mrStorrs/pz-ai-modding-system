@@ -21,13 +21,13 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsHavenFall3DModels | 252/252 | 836/836 | Model-complete | Yes | 836 bindings registered, 7 inventory probes passed |
 | cjsLiuDingTiles3DModels | 50/50 | 232/232 | Model-complete | Yes | pending |
 | cjsMelosTilesForMiles3DModels | 0/50 | 0/479 | Not reviewed | Baseline installed | pending |
-| cjsPertsPartyTiles3DModels | 0/8 | 0/22 | Not reviewed | Baseline installed | pending |
+| cjsPertsPartyTiles3DModels | 8/8 | 22/22 | Model-complete | Pending update | pending |
 | cjsRaccoonCity3DModels | 389/568 | 1144/1621 | In progress | Pending update | pending |
 | cjsRavenCreek3DModels | 1/1 | 4/4 | Model-complete | Yes | pending |
 | cjsRoccosTiles3DModels | 269/269 | 1007/1007 | Model-complete | Yes | pending |
 | cjsWillowbrookBastion3DModels | 0/147 | 0/986 | Not reviewed | Baseline installed | pending |
 
-**6/14 packs model-complete.**
+**7/14 packs model-complete.**
 
 Resume from the [solo work checkpoint](MODEL_AGENT_WORK.md). Keep the
 original three Grapeseed models unchanged.

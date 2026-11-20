@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsHavenFall3DModels` at reviewed asset commit `b7345a0748cdd156bb89c91bb8a2b531f4cf6537`.
+**Current pack** `cjsPertsPartyTiles3DModels` at reviewed asset commit `e7c243fd5028c3b1afd13010c265a60295f39b33`.
 
-HavenFall installed. All 252 families and 836 variants reviewed. In-game registration and seven inventory probes passed.
+8/8 families reviewed and committed. Latest integration: reference.
 
-[Latest visual evidence](.runtime/model-quality/havenfall-finish-catalogue-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-trash-parent/complete-pack.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/perts-reference-pack-review-v1) · [Native verification](.runtime/model-quality/perts-reference-parent/integration-build.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
@@ -14,7 +14,7 @@ Read this checkpoint and query the current pack from the workspace root.
 Add `--family` with the ledger ID or exact sprite ID to show one family's evidence.
 
 ```sh
-python3 .tools/pz-model-packs/quality_tracker.py --pack cjsHavenFall3DModels --limit 12
+python3 .tools/pz-model-packs/quality_tracker.py --pack cjsPertsPartyTiles3DModels --limit 12
 ```
 
 - Compare every variant to its source and inspect the actual exported front, rear, side and assembled views. Run native loading and relevant geometry checks per family.

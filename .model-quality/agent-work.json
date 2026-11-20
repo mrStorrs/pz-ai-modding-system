@@ -25532,12 +25532,12 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "HavenFall installed. All 252 families and 836 variants reviewed. In-game registration and seven inventory probes passed.",
-    "asset_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537",
-    "last_approved_asset_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537",
-    "visual_evidence": ".runtime/model-quality/havenfall-finish-catalogue-pack-review-v1",
-    "native_log": ".runtime/model-quality/havenfall-trash-parent/complete-pack.log",
-    "pack": "cjsHavenFall3DModels"
+    "status": "8/8 families reviewed and committed. Latest integration: reference.",
+    "asset_commit": "e7c243fd5028c3b1afd13010c265a60295f39b33",
+    "last_approved_asset_commit": "e7c243fd5028c3b1afd13010c265a60295f39b33",
+    "visual_evidence": ".runtime/model-quality/perts-reference-pack-review-v1",
+    "native_log": ".runtime/model-quality/perts-reference-parent/integration-build.log",
+    "pack": "cjsPertsPartyTiles3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

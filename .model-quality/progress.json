@@ -10002,7 +10002,7 @@
     },
     "cjsPertsPartyTiles3DModels": {
       "source": "cjsPertsPartyTiles3DModels",
-      "review_commit": "e52fcc056accc84a67a0b86323a4bd4eec7f3282",
+      "review_commit": "e7c243fd5028c3b1afd13010c265a60295f39b33",
       "installed_commit": "e52fcc056accc84a67a0b86323a4bd4eec7f3282",
       "runtime": "pending",
       "families": {
@@ -10014,8 +10014,9 @@
             "pert_cyberdrive_systems_1_29",
             "pert_cyberdrive_systems_1_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/perts-reference-pack-review-v1",
+          "review_commit": "e7c243fd5028c3b1afd13010c265a60295f39b33"
         },
         "b6ca2f8c7c46": {
           "label": "pert_gross_stuff_01 / Body Bag / Garbage",
@@ -10025,8 +10026,9 @@
             "pert_gross_stuff_01_2",
             "pert_gross_stuff_01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/perts-reference-pack-review-v1",
+          "review_commit": "e7c243fd5028c3b1afd13010c265a60295f39b33"
         },
         "615484c44942": {
           "label": "pert_gross_stuff_01 / Containment Bag / Biohazard",
@@ -10036,8 +10038,9 @@
             "pert_gross_stuff_01_6",
             "pert_gross_stuff_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/perts-reference-pack-review-v1",
+          "review_commit": "e7c243fd5028c3b1afd13010c265a60295f39b33"
         },
         "73d37ec901cf": {
           "label": "pert_gross_stuff_01 / Wrapped Corpse / Sheet",
@@ -10047,24 +10050,27 @@
             "pert_gross_stuff_01_8",
             "pert_gross_stuff_01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/perts-reference-pack-review-v1",
+          "review_commit": "e7c243fd5028c3b1afd13010c265a60295f39b33"
         },
         "2eb4e3534c4b": {
           "label": "pert_halloween_02 / Meat-man",
           "sprites": [
             "pert_halloween_02_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/perts-reference-pack-review-v1",
+          "review_commit": "e7c243fd5028c3b1afd13010c265a60295f39b33"
         },
         "42a5a8cb11d7": {
           "label": "pert_halloween_02 / Ghost / Lloyd",
           "sprites": [
             "pert_halloween_02_20"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/perts-reference-pack-review-v1",
+          "review_commit": "e7c243fd5028c3b1afd13010c265a60295f39b33"
         },
         "46a01b37ae3e": {
           "label": "pert_halloween_02 / Skeleton / Abe",
@@ -10072,8 +10078,9 @@
             "pert_halloween_02_1",
             "pert_halloween_02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/perts-reference-pack-review-v1",
+          "review_commit": "e7c243fd5028c3b1afd13010c265a60295f39b33"
         },
         "aa9d43bc21fc": {
           "label": "pert_re-phoenix_5 / Barricade / Stacked Desk",
@@ -10081,8 +10088,9 @@
             "pert_re-phoenix_5_30",
             "pert_re-phoenix_5_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/perts-reference-pack-review-v1",
+          "review_commit": "e7c243fd5028c3b1afd13010c265a60295f39b33"
         }
       }
     },
