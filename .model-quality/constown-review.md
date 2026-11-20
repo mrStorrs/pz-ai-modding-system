@@ -1,11 +1,11 @@
 # cjsConstown3DModels source quality review
 
-2026-11-20. **15/91 families and 56/231 variants reviewed.**
+2026-11-20. **26/91 families and 91/231 variants reviewed.**
 
-76 families and 175 variants are not yet completed. In-game checks remain pending.
+65 families and 140 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 37,448 triangles, maximum 1,488, 3 atlas pages, 23,674,880 RGBA
-bytes with four mip levels (22.58 MiB).
+Current native budget: 60,340 triangles, maximum 1,488, 3 atlas pages, 27,852,800 RGBA
+bytes with four mip levels (26.56 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -54,7 +54,7 @@ components. The selective wheel and upholstery changes keep the wheelchairs at
 Fixed-camera overlap is .758–.865 for the couch, .907–.911 for the bed,
 .945–.952 for hay seating, .809 and .838 for the pedestal tables, and
 .675–.721 for the bin racks. The wheelchairs retain the open spokes and
-moveable footrests. Fine gaps and sprite shadows contribute to their .519–.573
+separate footrests. Fine gaps and sprite shadows contribute to their .519–.573
 mask overlap and the clothing rails' .343–.353 overlap. The rails assemble
 across their source cell boundaries with aligned seams and grounded feet.
 
@@ -71,3 +71,40 @@ Rollback `.runtime/model-quality/constown-seating-and-racks-before-20261120-0212
 and 7 verified configurations.
 
 Approved seating-and-racks integration: `01b52512792c3433f28ea7c121ea0f878ee5de10`.
+
+
+## Household furniture and tabletop equipment
+
+The 35 variants include open shelf bays and drawer cubbies, chest lids and
+latches, a recessed ice cabinet, a toilet with a hollow bowl and wall feed,
+and the source-specific profiles of the microscope, camcorder, record player
+and espresso machine. The tabletop variants use their measured height and
+offset. The espresso machine has two anchored grates and open dispensing
+space. The curved microscope arm surrounds the annular stage. The record
+player has separate controls, a tonearm and a finite tinted dust cover.
+All 35 scenes passed closure and support across 966 components.
+
+The fixed-camera fit retains the source furniture's open and closed areas.
+Small details, transparency, and cast shadows remain visible differences in
+the camcorder, record player and microscope previews. The espresso housings
+retain the direction of the original controls and attached parts.
+
+The atlas audit matched 76,787 revised and 34,744 outside-target samples.
+One target sample matched after normalizing a UV rounding boundary. The exact
+source check rejected all 300 mutations and reproduced 92 material fields
+across build orders. The final native check ran using the unmodified source
+properties after filtering builder-only metadata from the geometry callbacks.
+
+Replacing the eight drawer models retired their old vanilla geometry provider.
+The original Constown texture and tile-definition fingerprints, placement
+properties and every model binding still match the baseline.
+
+The native pack passed all 231 bindings at 60,340
+triangles, with a 1,488 triangle maximum and 3
+shared atlas pages. The four-mip unpadded budget is 26.56 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `constown-household-furniture-geometry-delta.json`.
+Rollback `.runtime/model-quality/constown-household-furniture-before-20261120-021625` holds 250 verified mod files
+and 7 verified configurations.
+
+Approved household-furniture integration: `f9b7aa080ea4748cb4ac735c02b973825d7c6c2a`.

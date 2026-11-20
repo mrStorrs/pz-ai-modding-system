@@ -1862,7 +1862,7 @@
     },
     "cjsConstown3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsConstown3DModels",
-      "review_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10",
+      "review_commit": "f9b7aa080ea4748cb4ac735c02b973825d7c6c2a",
       "installed_commit": "a05c303b81ff7c7b9f597d558273bab4ceb43476",
       "runtime": "pending",
       "families": {
@@ -2289,8 +2289,9 @@
           "sprites": [
             "pineville_table_tiles_01_0"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/household-approved/comparisons",
+          "review_commit": "f9b7aa080ea4748cb4ac735c02b973825d7c6c2a"
         },
         "1720921a680f": {
           "label": "pineville_table_tiles_01 / ValuTech / vinyl player",
@@ -2300,8 +2301,9 @@
             "pineville_table_tiles_01_3",
             "pineville_table_tiles_01_4"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/household-approved/comparisons",
+          "review_commit": "f9b7aa080ea4748cb4ac735c02b973825d7c6c2a"
         },
         "3e267658c85e": {
           "label": "pineville_tiles_01 / AK / moulage",
@@ -2356,8 +2358,9 @@
             "pineville_tiles_01_53",
             "pineville_tiles_01_54"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/household-approved/comparisons",
+          "review_commit": "f9b7aa080ea4748cb4ac735c02b973825d7c6c2a"
         },
         "7218d290c1a7": {
           "label": "pineville_tiles_01 / Metal / handcuffs",
@@ -2411,8 +2414,9 @@
             "pineville_tiles_01_66",
             "pineville_tiles_01_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/household-approved/comparisons",
+          "review_commit": "f9b7aa080ea4748cb4ac735c02b973825d7c6c2a"
         },
         "06eb2ea1d3c2": {
           "label": "pineville_tiles_02 / Black Table",
@@ -2477,8 +2481,9 @@
             "pineville_tiles_02_70",
             "pineville_tiles_02_71"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/household-approved/comparisons",
+          "review_commit": "f9b7aa080ea4748cb4ac735c02b973825d7c6c2a"
         },
         "85a6cb1af28e": {
           "label": "pineville_tiles_02 / Hound pig / Painting",
@@ -2506,8 +2511,9 @@
             "pineville_tiles_02_54",
             "pineville_tiles_02_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/household-approved/comparisons",
+          "review_commit": "f9b7aa080ea4748cb4ac735c02b973825d7c6c2a"
         },
         "c43c5144d43e": {
           "label": "pineville_tiles_02 / Light gray / drawers 02",
@@ -2517,8 +2523,9 @@
             "pineville_tiles_02_46",
             "pineville_tiles_02_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/household-approved/comparisons",
+          "review_commit": "f9b7aa080ea4748cb4ac735c02b973825d7c6c2a"
         },
         "db2ad899aa56": {
           "label": "pineville_tiles_02 / Light gray / old shelves",
@@ -2528,8 +2535,9 @@
             "pineville_tiles_02_38",
             "pineville_tiles_02_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/household-approved/comparisons",
+          "review_commit": "f9b7aa080ea4748cb4ac735c02b973825d7c6c2a"
         },
         "25f06c57c45e": {
           "label": "pineville_tiles_02 / Metal clothes / rack with containers",
@@ -2578,8 +2586,9 @@
             "pineville_tiles_02_42",
             "pineville_tiles_02_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/household-approved/comparisons",
+          "review_commit": "f9b7aa080ea4748cb4ac735c02b973825d7c6c2a"
         },
         "7ce205770ba6": {
           "label": "pineville_tiles_02 / Small wooden / military chest x2",
@@ -2587,8 +2596,9 @@
             "pineville_tiles_02_50",
             "pineville_tiles_02_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/household-approved/comparisons",
+          "review_commit": "f9b7aa080ea4748cb4ac735c02b973825d7c6c2a"
         },
         "79e279b9c89e": {
           "label": "pineville_tiles_02 / Target / artwork",
@@ -2684,8 +2694,9 @@
             "pineville_tiles_03_40",
             "pineville_tiles_03_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/household-approved/comparisons",
+          "review_commit": "f9b7aa080ea4748cb4ac735c02b973825d7c6c2a"
         },
         "2fb103c22608": {
           "label": "pineville_tiles_03 / Portable / barrier",
