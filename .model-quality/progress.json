@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "0588f44128dbb64655d699515bb218ae77044164",
+      "review_commit": "bf0bd998f2bad485927aeb0a51a1db0cd607ad73",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -5962,16 +5962,18 @@
           "sprites": [
             "HavenFall-Storage-02_24"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-storage-containers-pack-review-v1",
+          "review_commit": "bf0bd998f2bad485927aeb0a51a1db0cd607ad73"
         },
         "a8cc59ac86b2": {
           "label": "HavenFall-Storage-02 / ESHF_fruit01 / box",
           "sprites": [
             "HavenFall-Storage-02_26"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-storage-containers-pack-review-v1",
+          "review_commit": "bf0bd998f2bad485927aeb0a51a1db0cd607ad73"
         },
         "b3438ce7b741": {
           "label": "HavenFall-Storage-02 / ESHF_gunny01 / bag",
@@ -5979,8 +5981,9 @@
             "HavenFall-Storage-02_37",
             "HavenFall-Storage-02_38"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-storage-containers-pack-review-v1",
+          "review_commit": "bf0bd998f2bad485927aeb0a51a1db0cd607ad73"
         },
         "df4d6519594d": {
           "label": "HavenFall-Storage-02 / ESHF_hole / blackcat",
@@ -6022,8 +6025,9 @@
             "HavenFall-Storage-02_42",
             "HavenFall-Storage-02_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-storage-containers-pack-review-v1",
+          "review_commit": "bf0bd998f2bad485927aeb0a51a1db0cd607ad73"
         },
         "d7fafc44db60": {
           "label": "HavenFall-Storage-02 / ESHF_milwooden01 / box",
@@ -6033,16 +6037,18 @@
             "HavenFall-Storage-02_35",
             "HavenFall-Storage-02_36"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-storage-containers-pack-review-v1",
+          "review_commit": "bf0bd998f2bad485927aeb0a51a1db0cd607ad73"
         },
         "072b58b2e2a3": {
           "label": "HavenFall-Storage-02 / ESHF_milwooden02 / box",
           "sprites": [
             "HavenFall-Storage-02_32"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-storage-containers-pack-review-v1",
+          "review_commit": "bf0bd998f2bad485927aeb0a51a1db0cd607ad73"
         },
         "c4f957153847": {
           "label": "HavenFall-Storage-02 / ESHF_milwooden03 / box",
@@ -6059,8 +6065,9 @@
           "sprites": [
             "HavenFall-Storage-02_30"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-storage-containers-pack-review-v1",
+          "review_commit": "bf0bd998f2bad485927aeb0a51a1db0cd607ad73"
         },
         "92f7c324844c": {
           "label": "HavenFall-bathroom-01 / ESHF_Medicine / Cabinet",

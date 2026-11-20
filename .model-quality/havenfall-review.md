@@ -1,11 +1,11 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **9/252 families and 25/836 variants reviewed.**
+2026-11-19. **16/252 families and 39/836 variants reviewed.**
 
-243 families and 811 variants are not yet completed. In-game checks remain pending.
+236 families and 797 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 69,670 triangles, maximum 2,614, 9 atlas pages, 61,276,160 RGBA
-bytes with four mip levels (58.44 MiB).
+Current native budget: 82,594 triangles, maximum 3,308, 9 atlas pages, 66,846,720 RGBA
+bytes with four mip levels (63.75 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -88,3 +88,23 @@ Rollback `.runtime/model-quality/havenfall-steel-rack-families-before-20261119-2
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved steel-rack-families integration: `0588f44128dbb64655d699515bb218ae77044164`.
+
+
+### HavenFall baskets, pails, urns, cases and sacks
+
+I independently compared all 14 original artwork variants and the front, rear and side exports. The woven basket uses an economical weave and a textured inner lining. The pail has a rolled lip, real basin and continuous weathered finish. The porcelain urn retains the original visible flower pattern with a continuous inferred rear band, while using half the draft's radial tessellation. The braced crate and tool cases have grain on hidden faces. The military case's raised cleats are lower and closer to the original section. Burlap sacks now have fuller square corners, a more aligned stack, and textured rear cloth.
+
+The 14 models use 13,252 triangles and contain 243 closed, positive, supported parts. Direct center rays reach the basket, pail and urn interior floors at 0.035, 0.05786 and 0.70 respectively before meeting their actual undersides. The same probe passes in the full package. All 84 source drift cases were rejected, with deterministic geometry and all 47 materials opaque. Mean fixed-source overlap is 0.922, with 13.15 average RGB error across overlap. The sack stacks have the weakest fit at 0.778–0.804. Their rear stitching, cloth transitions and the hidden reverse paint on the urn are inferred.
+
+The packed atlas matched 39,552 target sample points and all 69,342 outside sample points. A further 204 target sample points are within integer-texel boundary tolerance after UV serialization. All 822 outside vertex and normal streams are unchanged.
+
+Full native loading passes 836 bindings, zero unresolved, 82,594
+triangles, max 3,308, 9 pages and 63.75 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-storage-containers-geometry-delta.json` verifies all 822 outside-target
+vertex/normal streams and source metadata against 0588f44128dbb64655d699515bb218ae77044164. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-storage-containers-before-20261119-202001` contains 867 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved storage-containers integration: `bf0bd998f2bad485927aeb0a51a1db0cd607ad73`.
