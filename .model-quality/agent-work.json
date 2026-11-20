@@ -17308,10 +17308,10 @@
         "HavenFall-Storage-02_112"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage02_104",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "d337661f0d1d38863ffabff4ec588c23872aec3a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -17326,10 +17326,10 @@
         "HavenFall-Storage-02_113"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_storage02_105",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "d337661f0d1d38863ffabff4ec588c23872aec3a",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -24017,13 +24017,15 @@
     },
     {
       "family": "havenfall_storage02_105",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-storage02-105-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-storage02-105-parent",
+      "approved_commit": "d337661f0d1d38863ffabff4ec588c23872aec3a"
     },
     {
       "family": "havenfall_storage02_104",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-storage02-104-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-storage02-104-parent",
+      "approved_commit": "d337661f0d1d38863ffabff4ec588c23872aec3a"
     },
     {
       "family": "havenfall_storage02_24",
@@ -24689,11 +24691,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Rebuild HavenFall stacked shipping crates with open slats and separated bands committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "f1e9bd57ae1bf4d331a39ac563da7aee3f502639",
-    "last_approved_asset_commit": "f1e9bd57ae1bf4d331a39ac563da7aee3f502639",
-    "visual_evidence": ".runtime/model-quality/havenfall-storage-crates-first-pack-review-v1",
-    "native_log": ".runtime/model-quality/havenfall-storage02-52-parent/full-build-v3.log",
+    "status": "Build HavenFall recessed bookcases as joined timber carcasses committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "d337661f0d1d38863ffabff4ec588c23872aec3a",
+    "last_approved_asset_commit": "d337661f0d1d38863ffabff4ec588c23872aec3a",
+    "visual_evidence": ".runtime/model-quality/havenfall-recessed-bookcase-pair-pack-review-v1",
+    "native_log": ".runtime/model-quality/havenfall-storage-shelves-parent/full-build-v1.log",
     "pack": "cjsHavenFall3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

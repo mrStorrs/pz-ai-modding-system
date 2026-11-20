@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "f1e9bd57ae1bf4d331a39ac563da7aee3f502639",
+      "review_commit": "d337661f0d1d38863ffabff4ec588c23872aec3a",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -5927,8 +5927,9 @@
             "HavenFall-Storage-02_104",
             "HavenFall-Storage-02_112"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-recessed-bookcase-pair-pack-review-v1",
+          "review_commit": "d337661f0d1d38863ffabff4ec588c23872aec3a"
         },
         "cbe484391b57": {
           "label": "HavenFall-Storage-02 / ESHF_bookcase06 / Shelves",
@@ -5936,8 +5937,9 @@
             "HavenFall-Storage-02_105",
             "HavenFall-Storage-02_113"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-recessed-bookcase-pair-pack-review-v1",
+          "review_commit": "d337661f0d1d38863ffabff4ec588c23872aec3a"
         },
         "c97907c48f84": {
           "label": "HavenFall-Storage-02 / ESHF_bookcase07 / Fireplace",

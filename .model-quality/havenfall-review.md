@@ -1,10 +1,10 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **1/252 families and 2/836 variants reviewed.**
+2026-11-19. **3/252 families and 6/836 variants reviewed.**
 
-251 families and 834 variants are not yet completed. In-game checks remain pending.
+249 families and 830 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 61,276 triangles, maximum 748, 9 atlas pages, 61,276,160 RGBA
+Current native budget: 63,668 triangles, maximum 748, 9 atlas pages, 61,276,160 RGBA
 bytes with four mip levels (58.44 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -28,3 +28,23 @@ Rollback `.runtime/model-quality/havenfall-storage-crates-first-before-20261119-
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved storage-crates-first integration: `f1e9bd57ae1bf4d331a39ac563da7aee3f502639`.
+
+
+### HavenFall two-column bookcases 05 and 06
+
+I compared both source facings for the 16-cubby and 14-cubby designs. The production models join the dividers, shelves, backboard and side frame in one closed timber shell per facing with a finite floor. The source paint projects on the visible wood, and sampled grain continues around the sides and rear. The oak board spacing and tint are inferred on surfaces hidden by the original camera.
+
+The four original properties and source canvases pass 24 drift tests, with byte-identical reverse cooking and 12 opaque local material fields. Fixed-camera overlap runs from 0.937 to 0.970. Mean overlapping RGB error is 0.87. The neutral and textured silhouettes agree. All 60 rays through the cubby centers enter the recesses before meeting actual backboards, with at least 0.028 model units of clear depth. The same checks pass after package export.
+
+The integrated bake retains the other 832 geometry and normal streams. All 7,296 target and 61,236 outside-family RGBA sample points match. The nine-page texture memory remains unchanged.
+
+Full native loading passes 836 bindings, zero unresolved, 63,668
+triangles, max 748, 9 pages and 58.44 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-recessed-bookcase-pair-geometry-delta.json` verifies all 832 outside-target
+vertex/normal streams and source metadata against f1e9bd57ae1bf4d331a39ac563da7aee3f502639. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-recessed-bookcase-pair-before-20261119-200746` contains 867 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved recessed-bookcase-pair integration: `d337661f0d1d38863ffabff4ec588c23872aec3a`.
