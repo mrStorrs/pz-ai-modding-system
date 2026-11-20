@@ -1,11 +1,11 @@
 # cjsEstate393DModels source quality review
 
-2026-11-20. **80/188 families and 295/610 variants reviewed.**
+2026-11-20. **95/188 families and 357/610 variants reviewed.**
 
-108 families and 315 variants remain. In-game checks remain pending.
+93 families and 253 variants remain. In-game checks remain pending.
 
-Current native budget: 114,348 triangles, maximum 1,420, 10 atlas pages, 91,914,240 RGBA
-bytes with four mip levels (87.66 MiB).
+Current native budget: 150,428 triangles, maximum 1,490, 11 atlas pages, 103,055,360 RGBA
+bytes with four mip levels (98.28 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -135,3 +135,32 @@ Rollback `.runtime/model-quality/estate-gardens-and-lighting-before-20261120-025
 and 7 verified configurations.
 
 Approved gardens-and-lighting integration: `9474b34239ba34e14a1384c3f372423bdc9d56a6`.
+
+
+## Tabletop decorations, cabinets, curtains, and stair rails
+
+Reviewed 15 families and 62 variants. The lavender tray has hollow blue
+ceramics, individually supported leaves and blooms, and a grounded
+serving board. The fruit service uses separate molded fruit, open cups
+and bowls, and source colors. I attached the rolling cabinet's casters,
+handles, and lattice to the frame. The curved jukebox retains its glass,
+record carousel, and original control accents. The wall hardware now
+supports all stair and curtain variants at the intended mounting planes.
+The stair glazing retains the original low-alpha treatment for Viewpoint.
+
+All 1,161 components in the 62 scenes passed support and closure checks.
+The assembled tabletop positions retain their original native Surface
+values. The headset's accent palette is sampled only from its two source
+facings, so the full native build matches the standalone exports. The
+final comparison confirmed 110,457 matching texels on the new variants
+and 113,601 on the other 548, with another 10 on exact texel boundaries.
+
+The native pack passed all 610 bindings at 150,428
+triangles, with a 1,490 triangle maximum and 11
+shared atlas pages. The four-mip unpadded budget is 98.28 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `estate-small-furnishings-and-rails-geometry-delta.json`.
+Rollback `.runtime/model-quality/estate-small-furnishings-and-rails-before-20261120-030345` holds 643 verified mod files
+and 7 verified configurations.
+
+Approved small-furnishings-and-rails integration: `c914f913875da14e6ef7881a298a9f870992dda4`.

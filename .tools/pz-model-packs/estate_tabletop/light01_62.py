@@ -1,0 +1,350 @@
+"""Finite countertop DEC VAX-G terminal and source-owned control surfaces."""
+
+from __future__ import annotations
+
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT / ".tools/pz-model-packs"))
+
+from model_geometry import Mesh
+
+NAMES = {"robin_furniture_light01_62", "robin_furniture_light01_63"}
+PREFIX = "estate_light01_62_"
+CAMERA_K = 78.383666
+FACING = {"robin_furniture_light01_62": "E", "robin_furniture_light01_63": "S"}
+
+
+def projected_uv(point):
+    x, y, z = point
+    u = 64 + 64 * (x - y)
+    v = 224 + 32 * (x + y) - CAMERA_K * z
+    return max(0.0, min(1.0, (u - 0.5) / 127)), max(0.0, min(1.0, (v - 0.5) / 255))
+
+
+def source_material(images, name, source, label, predicate, fallback):
+    key = PREFIX + name + "_" + label
+    if key not in images:
+        pixels = [
+            pixel[:3]
+            for pixel in source.convert("RGBA").getdata()
+            if pixel[3] >= 128 and predicate(pixel[:3])
+        ]
+        if pixels:
+            rgb = tuple(
+                sorted(pixel[channel] for pixel in pixels)[len(pixels) // 2]
+                for channel in range(3)
+            )
+        else:
+            rgb = fallback
+        images[key] = Image.new("RGBA", (8, 8), rgb + (255,))
+    return key
+
+
+def source_projection(images, name, source, fallback):
+    key = PREFIX + name + "_source_surface"
+    if key not in images:
+        texture = Image.new("RGBA", source.size, fallback + (255,))
+        texture.alpha_composite(source.convert("RGBA"))
+        texture.putalpha(255)
+        images[key] = texture
+    return key
+
+
+def prism_yz(mesh, x0, x1, profile, edge_materials, end_material):
+    """Extrude a convex Y/Z casing profile across X with outward winding."""
+    signed_area = (
+        sum(
+            profile[index][0] * profile[(index + 1) % len(profile)][1]
+            - profile[(index + 1) % len(profile)][0] * profile[index][1]
+            for index in range(len(profile))
+        )
+        / 2
+    )
+    if signed_area < 0:
+        profile = list(reversed(profile))
+        edge_materials = list(reversed(edge_materials))
+    mesh.face([(x0, y, z) for y, z in profile][::-1], end_material)
+    mesh.face([(x1, y, z) for y, z in profile], end_material)
+    for index, (y, z) in enumerate(profile):
+        next_y, next_z = profile[(index + 1) % len(profile)]
+        material = edge_materials[index]
+        mesh.face(
+            [
+                (x0, y, z),
+                (x0, next_y, next_z),
+                (x1, next_y, next_z),
+                (x1, y, z),
+            ],
+            material,
+        )
+
+
+def surface_height(y, front_y, front_z, back_y, back_z):
+    return front_z + (y - front_y) * (back_z - front_z) / (back_y - front_y)
+
+
+def planar_prism(
+    mesh,
+    center,
+    width_axis,
+    tangent_axis,
+    normal,
+    half_width,
+    half_height,
+    thickness,
+    side_material,
+    top_material,
+    bottom_material,
+):
+    """Add a finite rectangular raised panel on an arbitrary plane."""
+    cx, cy, cz = center
+    ux, uy, uz = width_axis
+    vx, vy, vz = tangent_axis
+    nx, ny, nz = normal
+    coordinates = [
+        (-half_width, -half_height),
+        (-half_width, half_height),
+        (half_width, half_height),
+        (half_width, -half_height),
+    ]
+    top, bottom = [], []
+    for a, b in coordinates:
+        point = (cx + ux * a + vx * b, cy + uy * a + vy * b, cz + uz * a + vz * b)
+        top.append(tuple(point[j] + normal[j] * thickness / 2 for j in range(3)))
+        bottom.append(tuple(point[j] - normal[j] * thickness / 2 for j in range(3)))
+    mesh.face(top, top_material, [projected_uv(point) for point in top])
+    mesh.face(bottom[::-1], bottom_material)
+    for index in range(4):
+        nxt = (index + 1) % 4
+        mesh.face([bottom[index], bottom[nxt], top[nxt], top[index]], side_material)
+
+
+def add_front_box(mesh, bounds, material):
+    x0, x1, z0, z1, y = bounds
+    mesh.box(x0, x1, y, y + 0.006, z0, z1, material)
+
+
+def source_mesh(images, name, source, surface):
+    shell_material = source_material(
+        images,
+        name,
+        source,
+        "gray_case",
+        lambda c: min(c) > 120 and max(c) - min(c) < 28,
+        (184, 185, 183),
+    )
+    edge = source_material(
+        images,
+        name,
+        source,
+        "gray_edges",
+        lambda c: min(c) > 95 and max(c) - min(c) < 40,
+        (150, 153, 151),
+    )
+    dark = source_material(
+        images, name, source, "dark_bezel", lambda c: max(c) < 90, (40, 46, 44)
+    )
+    grille = source_material(
+        images,
+        name,
+        source,
+        "vent_gray",
+        lambda c: max(c) < 150 and min(c) > 70,
+        (108, 113, 112),
+    )
+    projection = source_projection(images, name, source, (184, 185, 183))
+    shell = Mesh()
+
+    xhalf, front_y, back_y = 0.29, 0.21, -0.21
+    base_top = surface + 0.28
+    front_z, back_z = surface + 0.33, surface + 0.49
+    profile = [
+        (back_y, surface),
+        (front_y, surface),
+        (front_y, base_top),
+        (front_y, front_z),
+        (-0.025, back_z),
+        (back_y, back_z),
+    ]
+    shell_start = len(shell.faces)
+    prism_yz(
+        shell,
+        -xhalf,
+        xhalf,
+        profile,
+        [shell_material, projection, projection, shell_material, projection, edge],
+        shell_material,
+    )
+
+    # A recessed sloped CRT/control area and its small monochrome status display.
+    tangent = (0.0, -0.812, 0.584)
+    normal = (0.0, 0.584, 0.812)
+    panel_y = 0.095
+    panel_z = surface_height(panel_y, front_y, front_z, -0.025, back_z)
+    bezel = source_material(
+        images, name, source, "screen_bezel", lambda c: max(c) < 115, (60, 70, 68)
+    )
+    main_x = -0.075 if name.endswith("_62") else 0.015
+    small_x = 0.215 if name.endswith("_62") else -0.222
+    planar_prism(
+        shell,
+        (main_x, panel_y, panel_z),
+        (1.0, 0.0, 0.0),
+        tangent,
+        normal,
+        0.151,
+        0.112,
+        0.012,
+        edge,
+        bezel,
+        bezel,
+    )
+    planar_prism(
+        shell,
+        (main_x, panel_y, panel_z + 0.008),
+        (1.0, 0.0, 0.0),
+        tangent,
+        normal,
+        0.118,
+        0.079,
+        0.002,
+        bezel,
+        projection,
+        bezel,
+    )
+
+    status_y = 0.115
+    status_z = surface_height(status_y, front_y, front_z, -0.025, back_z)
+    planar_prism(
+        shell,
+        (small_x, status_y, status_z),
+        (1.0, 0.0, 0.0),
+        tangent,
+        normal,
+        0.054,
+        0.064,
+        0.012,
+        edge,
+        bezel,
+        bezel,
+    )
+    planar_prism(
+        shell,
+        (small_x, status_y, status_z + 0.008),
+        (1.0, 0.0, 0.0),
+        tangent,
+        normal,
+        0.041,
+        0.048,
+        0.002,
+        bezel,
+        projection,
+        bezel,
+    )
+
+    # Lower front controls: a narrow status window and restrained molded seams.
+    add_front_box(shell, (0.11, 0.19, surface + 0.105, surface + 0.14, front_y), edge)
+    add_front_box(
+        shell,
+        (0.122, 0.176, surface + 0.11, surface + 0.135, front_y + 0.006),
+        projection,
+    )
+    for x in (-0.17, -0.12, 0.01, 0.055):
+        add_front_box(
+            shell, (x, x + 0.012, surface + 0.17, surface + 0.178, front_y), grille
+        )
+
+    # Side ventilation field and visible grille cuts are physically attached to the casing.
+    side_x = xhalf
+    shell.box(
+        side_x, side_x + 0.004, -0.155, -0.035, surface + 0.085, surface + 0.185, dark
+    )
+    for row in range(5):
+        y = -0.146 + row * 0.022
+        for col in range(5):
+            z = surface + 0.095 + col * 0.017
+            shell.box(
+                side_x + 0.004, side_x + 0.006, y, y + 0.010, z, z + 0.007, grille
+            )
+
+    # Broad top cover seam and a short hinge-like service line are shallow molded details.
+    shell.box(-0.205, 0.205, -0.13, -0.124, back_z - 0.002, back_z + 0.001, edge)
+
+    # Project the sampled source face only onto outward, camera-visible case facets.
+    view = np.array((0.6123724357, 0.6123724357, 0.5))
+    for index in range(shell_start, len(shell.faces)):
+        points, material, uv = shell.faces[index]
+        if material != projection:
+            continue
+        normal_vec = np.cross(
+            np.subtract(points[1], points[0]), np.subtract(points[2], points[0])
+        )
+        length = float(np.linalg.norm(normal_vec))
+        if length > 1e-12 and float(normal_vec @ view) > length * 0.05:
+            shell.faces[index] = (
+                points,
+                material,
+                [projected_uv(point) for point in points],
+            )
+    return shell
+
+
+def align_bbox(mesh, source, projected_materials):
+    # The source contour is about 4% tighter than the first physical fit in
+    # each projected axis; preserve the Surface contact while reducing it.
+    floor = 34 / 96 * math.sqrt(6)
+    mesh = mesh.transformed(scale=0.96)
+    mesh = mesh.transformed(dz=floor * (1 - 0.96))
+    points = [point for face, _, _ in mesh.faces for point in face]
+    projected = [
+        (64 + 64 * (x - y), 224 + 32 * (x + y) - CAMERA_K * z) for x, y, z in points
+    ]
+    current = (
+        (min(p[0] for p in projected) + max(p[0] for p in projected)) / 2,
+        (min(p[1] for p in projected) + max(p[1] for p in projected)) / 2,
+    )
+    target_box = source.getbbox()
+    target = ((target_box[0] + target_box[2]) / 2, (target_box[1] + target_box[3]) / 2)
+    du, dv = target[0] - current[0], target[1] - current[1]
+    dx, dy = (du / 64 + dv / 32) / 2, (dv / 32 - du / 64) / 2
+    mesh = mesh.transformed(dx=dx, dy=dy)
+    view = np.array((0.6123724357, 0.6123724357, 0.5))
+    for index, (points, material, uv) in enumerate(mesh.faces):
+        if material not in projected_materials:
+            continue
+        normal = np.cross(
+            np.subtract(points[1], points[0]), np.subtract(points[2], points[0])
+        )
+        length = float(np.linalg.norm(normal))
+        if length > 1e-12 and float(normal @ view) > length * 0.05:
+            mesh.faces[index] = (
+                points,
+                material,
+                [projected_uv(point) for point in points],
+            )
+    return mesh
+
+
+def make(owner, name, props, values, image, images, source_art=None):
+    if owner != "Estate 39" or name not in NAMES:
+        return None
+    if props.get("Facing") != FACING[name]:
+        raise ValueError(f"Unexpected facing for {name}: {props.get('Facing')}")
+    source = Image.new("RGBA", (values[6], values[7]), (0, 0, 0, 0))
+    source.alpha_composite(image.convert("RGBA"), (values[4], values[5]))
+    surface = float(props.get("Surface", 34)) / 96 * math.sqrt(6)
+    mesh = source_mesh(images, name, source, surface)
+    projection = PREFIX + name + "_source_surface"
+    if props["Facing"] == "E":
+        mesh = mesh.transformed(degrees=270)
+    mesh = align_bbox(mesh, source, {projection})
+    return mesh, (
+        "Finite light-gray VAX-G countertop terminal with an angled source-textured display/control plane, "
+        "separate dark status window, lower front controls, side ventilation and a grounded closed housing."
+    )

@@ -426,6 +426,7 @@ from estate_counters import make as estate_counters_model
 from estate_furnishings import make as estate_furnishings_model
 from estate_garden_vessels import make as estate_garden_vessels_model
 from estate_surfaces import make as estate_surfaces_model
+from estate_tabletop import make as estate_tabletop_model
 from community_wooden_containers import make as community_wooden_containers_model
 from community_green_shelves import make as community_green_shelves_model
 from community_garden_fencing import make as community_garden_fencing_model
@@ -935,6 +936,7 @@ def build(owner, update=False, output=None):
             partial(estate_furnishings_model, source_art=art),
             partial(estate_garden_vessels_model, source_art=art),
             partial(estate_surfaces_model, source_art=art),
+            partial(estate_tabletop_model, source_art=art),
             partial(constown_containers_model, source_art=art),
             partial(constown_fixtures_model, source_art=art),
             partial(constown_exterior_model, source_art=art),
