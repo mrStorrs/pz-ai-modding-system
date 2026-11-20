@@ -1,11 +1,11 @@
 # cjsConstown3DModels source quality review
 
-2026-11-20. **45/91 families and 137/231 variants reviewed.**
+2026-11-20. **57/91 families and 156/231 variants reviewed.**
 
-46 families and 94 variants are not yet completed. In-game checks remain pending.
+34 families and 75 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 81,928 triangles, maximum 1,488, 4 atlas pages, 38,993,920 RGBA
-bytes with four mip levels (37.19 MiB).
+Current native budget: 83,420 triangles, maximum 1,488, 5 atlas pages, 44,564,480 RGBA
+bytes with four mip levels (42.50 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -168,3 +168,32 @@ Rollback `.runtime/model-quality/constown-exterior-and-canopies-before-20261120-
 and 7 verified configurations.
 
 Approved exterior-and-canopies integration: `4aa164cfc9210b05c1d628a82e22338e94c42e23`.
+
+
+## Storefront signs and motel lightboxes
+
+The 19 variants retain exact source prints and fitted mounts, poles or
+lightbox feet. The joined Starshine VHS and Red Thread signs follow their
+source grid positions. The L lightbox now rests on two connected standoffs.
+The M and T boxes have finite contact with their source wall plane. The Open
+sign preserves the original attachment metadata and uses the wall orientation
+shown in the art.
+
+The 14 scenes pass closure and support across 28 components. Fixed-camera
+overlap ranges from .858 to .991. The source guard rejected 132 mutations, and
+63 material fields reproduced in reverse order. The packed atlas samples
+match across 4,703 target and 81,852 outside-target checks. One additional
+sample matches after normalizing UV rounding boundaries.
+
+The two Carhartt sections retain their letter cutouts at 172 and 224 triangles,
+with .935 source-mask overlap for the joined sign.
+
+The native pack passed all 231 bindings at 83,420
+triangles, with a 1,488 triangle maximum and 5
+shared atlas pages. The four-mip unpadded budget is 42.50 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `constown-storefront-signs-geometry-delta.json`.
+Rollback `.runtime/model-quality/constown-storefront-signs-before-20261120-022930` holds 252 verified mod files
+and 7 verified configurations.
+
+Approved storefront-signs integration: `4be8cd4fb0e264feb132b1ab995eef815ec0462a`.

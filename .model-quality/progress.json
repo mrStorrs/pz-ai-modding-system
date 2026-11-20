@@ -1862,7 +1862,7 @@
     },
     "cjsConstown3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsConstown3DModels",
-      "review_commit": "4aa164cfc9210b05c1d628a82e22338e94c42e23",
+      "review_commit": "4be8cd4fb0e264feb132b1ab995eef815ec0462a",
       "installed_commit": "a05c303b81ff7c7b9f597d558273bab4ceb43476",
       "runtime": "pending",
       "families": {
@@ -2077,8 +2077,9 @@
             "pineville_signs_01_17",
             "pineville_signs_01_18"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/store_signs-approved/comparisons",
+          "review_commit": "4be8cd4fb0e264feb132b1ab995eef815ec0462a"
         },
         "470d9465074c": {
           "label": "pineville_signs_01 / Open / Sign",
@@ -2086,16 +2087,18 @@
             "pineville_signs_01_22",
             "pineville_signs_01_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/store_signs-approved/comparisons",
+          "review_commit": "4be8cd4fb0e264feb132b1ab995eef815ec0462a"
         },
         "7530e1b7eeb4": {
           "label": "pineville_signs_01 / Support Your Local Monkey Business / Sign",
           "sprites": [
             "pineville_signs_01_16"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/store_signs-approved/comparisons",
+          "review_commit": "4be8cd4fb0e264feb132b1ab995eef815ec0462a"
         },
         "e7a47bddaa65": {
           "label": "pineville_signs_02 / KEEP OUT / Sign",
@@ -2103,8 +2106,9 @@
             "pineville_signs_02_14",
             "pineville_signs_02_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/store_signs-approved/comparisons",
+          "review_commit": "4be8cd4fb0e264feb132b1ab995eef815ec0462a"
         },
         "5b82634dc87d": {
           "label": "pineville_signs_03 / Constown medical / Sign",
@@ -2120,8 +2124,9 @@
           "sprites": [
             "pineville_signs_03_11"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/store_signs-approved/comparisons",
+          "review_commit": "4be8cd4fb0e264feb132b1ab995eef815ec0462a"
         },
         "3573599d4513": {
           "label": "pineville_signs_03 / Flaming fingers / Sign",
@@ -2149,16 +2154,18 @@
           "sprites": [
             "pineville_signs_03_32"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/store_signs-approved/comparisons",
+          "review_commit": "4be8cd4fb0e264feb132b1ab995eef815ec0462a"
         },
         "977120d4bdcc": {
           "label": "pineville_signs_03 / L / Sign",
           "sprites": [
             "pineville_signs_03_12"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/store_signs-approved/comparisons",
+          "review_commit": "4be8cd4fb0e264feb132b1ab995eef815ec0462a"
         },
         "17cd3d596613": {
           "label": "pineville_signs_03 / Liquor market / Sign",
@@ -2174,8 +2181,9 @@
           "sprites": [
             "pineville_signs_03_8"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/store_signs-approved/comparisons",
+          "review_commit": "4be8cd4fb0e264feb132b1ab995eef815ec0462a"
         },
         "7341bbce90f1": {
           "label": "pineville_signs_03 / Minimarket / Sign",
@@ -2193,8 +2201,9 @@
           "sprites": [
             "pineville_signs_03_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/store_signs-approved/comparisons",
+          "review_commit": "4be8cd4fb0e264feb132b1ab995eef815ec0462a"
         },
         "d9294cea89a7": {
           "label": "pineville_signs_03 / Old Tire / Sign",
@@ -2225,8 +2234,9 @@
             "pineville_signs_03_30",
             "pineville_signs_03_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/store_signs-approved/comparisons",
+          "review_commit": "4be8cd4fb0e264feb132b1ab995eef815ec0462a"
         },
         "a14bcddd5040": {
           "label": "pineville_signs_03 / Rogers / Sign",
@@ -2245,8 +2255,9 @@
             "pineville_signs_03_6",
             "pineville_signs_03_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/store_signs-approved/comparisons",
+          "review_commit": "4be8cd4fb0e264feb132b1ab995eef815ec0462a"
         },
         "9d846703fc02": {
           "label": "pineville_signs_03 / Summer tree / Sign",
@@ -2265,8 +2276,9 @@
           "sprites": [
             "pineville_signs_03_10"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/store_signs-approved/comparisons",
+          "review_commit": "4be8cd4fb0e264feb132b1ab995eef815ec0462a"
         },
         "0852334d26dd": {
           "label": "pineville_signs_03 / The basement bar / Sign",
