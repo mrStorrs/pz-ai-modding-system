@@ -17577,10 +17577,10 @@
         "HavenFall-bathroom-01_23"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_bathroom01_20",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -17597,10 +17597,10 @@
         "HavenFall-bathroom-01_45"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_bathroom01_40",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -17617,10 +17617,10 @@
         "HavenFall-bathroom-01_9"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_bathroom01_8",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -17637,10 +17637,10 @@
         "HavenFall-bathroom-01_19"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_bathroom01_16",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -17657,10 +17657,10 @@
         "HavenFall-bathroom-01_47"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_bathroom01_42",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -17677,10 +17677,10 @@
         "HavenFall-bathroom-01_15"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_bathroom01_12",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -17695,10 +17695,10 @@
         "HavenFall-bathroom-01_31"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_bathroom01_30",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -17719,10 +17719,10 @@
         "HavenFall-bathroom-01_35"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_bathroom01_24",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -24684,23 +24684,27 @@
     },
     {
       "family": "havenfall_bathroom01_8",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-bathroom01-8-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-bathroom01-8-parent",
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
     },
     {
       "family": "havenfall_bathroom01_40",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-bathroom01-40-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-bathroom01-40-parent",
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
     },
     {
       "family": "havenfall_bathroom01_12",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-bathroom01-12-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-bathroom01-12-parent",
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
     },
     {
       "family": "havenfall_bathroom01_20",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-bathroom01-20-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-bathroom01-20-parent",
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
     },
     {
       "family": "havenfall_canopy01_8",
@@ -24714,8 +24718,9 @@
     },
     {
       "family": "havenfall_bathroom01_30",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-bathroom01-30-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-bathroom01-30-parent",
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
     },
     {
       "family": "havenfall_canopy01_10",
@@ -24724,8 +24729,9 @@
     },
     {
       "family": "havenfall_bathroom01_16",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-bathroom01-16-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-bathroom01-16-parent",
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
     },
     {
       "family": "havenfall_canopy01_12",
@@ -24746,8 +24752,9 @@
     },
     {
       "family": "havenfall_bathroom01_42",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-bathroom01-42-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-bathroom01-42-parent",
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
     },
     {
       "family": "havenfall_conuters01_17",
@@ -24780,8 +24787,9 @@
     },
     {
       "family": "havenfall_bathroom01_24",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/havenfall-bathroom01-24-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/havenfall-bathroom01-24-parent",
+      "approved_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
     },
     {
       "family": "havenfall_conuters01_52",
@@ -25475,11 +25483,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "98/252 families reviewed and committed. Latest integration: table-accessories.",
-    "asset_commit": "a21d571b6adda8dc0560b519d89c45ee34589c5b",
-    "last_approved_asset_commit": "a21d571b6adda8dc0560b519d89c45ee34589c5b",
-    "visual_evidence": ".runtime/model-quality/havenfall-table-accessories-pack-review-v1",
-    "native_log": ".runtime/model-quality/havenfall-tables-debris-parent/full-build-approved.log",
+    "status": "106/252 families reviewed and committed. Latest integration: bathroom-fixtures.",
+    "asset_commit": "603fff45bf21d108bbbce299af980c423a43b3ee",
+    "last_approved_asset_commit": "603fff45bf21d108bbbce299af980c423a43b3ee",
+    "visual_evidence": ".runtime/model-quality/havenfall-bathroom-fixtures-pack-review-v1",
+    "native_log": ".runtime/model-quality/havenfall-bathroom-parent/full-build-approved.log",
     "pack": "cjsHavenFall3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",

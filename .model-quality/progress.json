@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "a21d571b6adda8dc0560b519d89c45ee34589c5b",
+      "review_commit": "603fff45bf21d108bbbce299af980c423a43b3ee",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -6106,8 +6106,9 @@
             "HavenFall-bathroom-01_22",
             "HavenFall-bathroom-01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-bathroom-fixtures-pack-review-v1",
+          "review_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
         },
         "501a71159d80": {
           "label": "HavenFall-bathroom-01 / ESHF_flower_Standing / Sink",
@@ -6117,8 +6118,9 @@
             "HavenFall-bathroom-01_44",
             "HavenFall-bathroom-01_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-bathroom-fixtures-pack-review-v1",
+          "review_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
         },
         "6b1959fdf416": {
           "label": "HavenFall-bathroom-01 / ESHF_flower_ad / Toilet",
@@ -6128,8 +6130,9 @@
             "HavenFall-bathroom-01_8",
             "HavenFall-bathroom-01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-bathroom-fixtures-pack-review-v1",
+          "review_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
         },
         "f3e04b078ea5": {
           "label": "HavenFall-bathroom-01 / ESHF_flower_hanging / Toilet",
@@ -6139,8 +6142,9 @@
             "HavenFall-bathroom-01_18",
             "HavenFall-bathroom-01_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-bathroom-fixtures-pack-review-v1",
+          "review_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
         },
         "09159812b7e0": {
           "label": "HavenFall-bathroom-01 / ESHF_flower_hanging2 / Sink",
@@ -6150,8 +6154,9 @@
             "HavenFall-bathroom-01_46",
             "HavenFall-bathroom-01_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-bathroom-fixtures-pack-review-v1",
+          "review_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
         },
         "8c6be6aae858": {
           "label": "HavenFall-bathroom-01 / ESHF_flower_lo / Toilet",
@@ -6161,8 +6166,9 @@
             "HavenFall-bathroom-01_14",
             "HavenFall-bathroom-01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-bathroom-fixtures-pack-review-v1",
+          "review_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
         },
         "654173170f22": {
           "label": "HavenFall-bathroom-01 / ESHF_trash_Deluxe / Shower",
@@ -6170,8 +6176,9 @@
             "HavenFall-bathroom-01_30",
             "HavenFall-bathroom-01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-bathroom-fixtures-pack-review-v1",
+          "review_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
         },
         "59535d7bd2bb": {
           "label": "HavenFall-bathroom-01 / ESHF_trash_Large Deluxe / Bath",
@@ -6185,8 +6192,9 @@
             "HavenFall-bathroom-01_34",
             "HavenFall-bathroom-01_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-bathroom-fixtures-pack-review-v1",
+          "review_commit": "603fff45bf21d108bbbce299af980c423a43b3ee"
         },
         "6bd3fea64b53": {
           "label": "HavenFall-canopy-01 / ESHF_dark blue01 / Canopy",

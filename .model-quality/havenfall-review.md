@@ -1,11 +1,11 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **98/252 families and 259/836 variants reviewed.**
+2026-11-19. **106/252 families and 293/836 variants reviewed.**
 
-154 families and 577 variants are not yet completed. In-game checks remain pending.
+146 families and 543 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 218,884 triangles, maximum 3,980, 11 atlas pages, 83,558,400 RGBA
-bytes with four mip levels (79.69 MiB).
+Current native budget: 264,920 triangles, maximum 3,980, 12 atlas pages, 94,699,520 RGBA
+bytes with four mip levels (90.31 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -308,3 +308,23 @@ Rollback `.runtime/model-quality/havenfall-table-accessories-before-20261119-220
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved table-accessories integration: `a21d571b6adda8dc0560b519d89c45ee34589c5b`.
+
+
+### HavenFall planted porcelain, cabinets, tubs, and shower tray
+
+I compared all 34 source sprites and the actual front, rear and side exports. The planter toilets and sinks have real porcelain bowls, finite foliage and supported stems. The mirrors retain the individual open or closed leaves, wall-seated carcasses and source cracks. The trays have real recessed basins. I seated the shower head and each control on its actual placement wall with a finite flange and joined the remaining head casing with a short connected fitting. The upper fixtures in the two-cell tubs attach to the adjacent wall at the measured placement plane. The tubs retain their original individual clutter and open interior. Source metadata, including tabletop and wall behavior, is preserved.
+
+I applied an observed source finish to the physical opaque surfaces, keeping inferred rear finishes. Mean fixed-source RGB error is 3.99 and overlap averages .783. The four full tubs have source overlap .895–.926. Fine foliage edges and clipped porcelain highlights remain approximate. The 26 independent fixtures have 1,197 closed and supported parts. Across all four assembled tubs, 76 closed parts reach the wall or grounded tub with no duplicate grid surfaces. The packed shower and tub checks repeat those contacts.
+
+The full group uses 49,772 triangles, rejects 204 source disturbances, and reproduces 212 local material fields in reverse order. The packed atlas matches 148,388 target and 215,142 outside samples directly. An additional 928 target and six outside samples match on the same side of the rounded texel boundaries. The whole pack uses 12 atlas pages and 94,699,520 RGBA bytes with four mip levels.
+
+Full native loading passes 836 bindings, zero unresolved, 264,920
+triangles, max 3,980, 12 pages and 90.31 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-bathroom-fixtures-geometry-delta.json` verifies all 802 outside-target
+vertex/normal streams and source metadata against a21d571b6adda8dc0560b519d89c45ee34589c5b. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-bathroom-fixtures-before-20261119-221057` contains 871 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved bathroom-fixtures integration: `603fff45bf21d108bbbce299af980c423a43b3ee`.
