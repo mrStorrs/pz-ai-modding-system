@@ -451,6 +451,7 @@ from havenfall_fanzong_wall_art import make as havenfall_fanzong_wall_art_model
 from havenfall_green_produce_baskets import make as havenfall_green_produce_baskets_model
 from havenfall_storage01_market_props import make as havenfall_storage01_market_props_model
 from havenfall_storage01_furniture import make as havenfall_storage01_furniture_model
+from havenfall_counters import make as havenfall_counters_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1305,6 +1306,7 @@ def build(owner, update=False, output=None):
             partial(havenfall_green_produce_baskets_model, source_art=art),
             partial(havenfall_storage01_market_props_model, source_art=art),
             partial(havenfall_storage01_furniture_model, source_art=art),
+            partial(havenfall_counters_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1742,6 +1744,10 @@ def build(owner, update=False, output=None):
             if owner == "UnofficialMappersCommunityTilePack" and start < regular_end:
                 # Measured partitions limit atlas memory for source-painted furniture.
                 stops = (12, 58, 111, 179, 263, 351, regular_end)
+                count = min(count, next(stop - start for stop in stops if stop > start))
+            if owner == "HavenFall":
+                # Measured partitions avoid splitting large paint fields into extra pages.
+                stops = (51, 115, 206, 234, 329, 393, 478, 574, 659, 740, len(items))
                 count = min(count, next(stop - start for stop in stops if stop > start))
             while True:
                 group = items[start : start + count]

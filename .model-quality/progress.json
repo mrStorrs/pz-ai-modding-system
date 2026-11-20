@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "c94796ad2731ac8d35b8a413bf419a3fd9f6ba3e",
+      "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -6281,8 +6281,9 @@
             "HavenFall-conuters-01_15",
             "HavenFall-conuters-01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "8b8bcad7dd75": {
           "label": "HavenFall-conuters-01 / ESHF_messy 02 / Counter",
@@ -6292,8 +6293,9 @@
             "HavenFall-conuters-01_21",
             "HavenFall-conuters-01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "cfe81423460b": {
           "label": "HavenFall-conuters-01 / ESHF_messy 03 / Counter",
@@ -6303,8 +6305,9 @@
             "HavenFall-conuters-01_29",
             "HavenFall-conuters-01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "a3e57e3b7da8": {
           "label": "HavenFall-conuters-01 / ESHF_messy 04 / Counter",
@@ -6312,8 +6315,9 @@
             "HavenFall-conuters-01_48",
             "HavenFall-conuters-01_50"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "c639367a9445": {
           "label": "HavenFall-conuters-01 / ESHF_messy 05 / Counter",
@@ -6321,8 +6325,9 @@
             "HavenFall-conuters-01_52",
             "HavenFall-conuters-01_54"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "05ec595c374f": {
           "label": "HavenFall-conuters-01 / ESHF_messy 06 / Counter",
@@ -6330,8 +6335,9 @@
             "HavenFall-conuters-01_56",
             "HavenFall-conuters-01_58"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "0456077038f8": {
           "label": "HavenFall-conuters-01 / ESHF_messy 07 / Counter",
@@ -6341,8 +6347,9 @@
             "HavenFall-conuters-01_74",
             "HavenFall-conuters-01_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "a6ee44d241db": {
           "label": "HavenFall-conuters-01 / ESHF_messy corner01 / Counter",
@@ -6352,8 +6359,9 @@
             "HavenFall-conuters-01_14",
             "HavenFall-conuters-01_8"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "0df750253a30": {
           "label": "HavenFall-conuters-01 / ESHF_messy corner02 / Counter",
@@ -6363,8 +6371,9 @@
             "HavenFall-conuters-01_20",
             "HavenFall-conuters-01_22"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "63235f318a3b": {
           "label": "HavenFall-conuters-01 / ESHF_messy corner03 / Counter",
@@ -6374,8 +6383,9 @@
             "HavenFall-conuters-01_28",
             "HavenFall-conuters-01_30"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "f02d37587d49": {
           "label": "HavenFall-conuters-01 / ESHF_messy hanging 01 / Counter",
@@ -6384,8 +6394,9 @@
             "HavenFall-conuters-01_33",
             "HavenFall-conuters-01_34"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "9ec5d578ce75": {
           "label": "HavenFall-conuters-01 / ESHF_messy hanging 02 / Counter",
@@ -6394,8 +6405,9 @@
             "HavenFall-conuters-01_36",
             "HavenFall-conuters-01_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "aecb6c4c34b0": {
           "label": "HavenFall-conuters-01 / ESHF_messy hanging 03 / Counter",
@@ -6404,8 +6416,9 @@
             "HavenFall-conuters-01_41",
             "HavenFall-conuters-01_42"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "2286e8f43505": {
           "label": "HavenFall-conuters-01 / ESHF_messy hanging 05 / Counter",
@@ -6413,8 +6426,9 @@
             "HavenFall-conuters-01_60",
             "HavenFall-conuters-01_62"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "9daf4a1072d8": {
           "label": "HavenFall-conuters-01 / ESHF_messy hanging 06 / Counter",
@@ -6422,8 +6436,9 @@
             "HavenFall-conuters-01_64",
             "HavenFall-conuters-01_66"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "48cab773dc12": {
           "label": "HavenFall-conuters-01 / ESHF_messy hanging 07 / Counter",
@@ -6431,8 +6446,9 @@
             "HavenFall-conuters-01_68",
             "HavenFall-conuters-01_70"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-counters-pack-review-v1",
+          "review_commit": "a53a36e2216122da335d9aa1dfe64b5897ee9989"
         },
         "9198c3966323": {
           "label": "HavenFall-decorate-01 / ESHF_books sculpture",

@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsHavenFall3DModels` at reviewed asset commit `c94796ad2731ac8d35b8a413bf419a3fd9f6ba3e`.
+**Current pack** `cjsHavenFall3DModels` at reviewed asset commit `a53a36e2216122da335d9aa1dfe64b5897ee9989`.
 
-69/252 families reviewed and committed. Latest integration: storage01-furniture.
+85/252 families reviewed and committed. Latest integration: counters.
 
-[Latest visual evidence](.runtime/model-quality/havenfall-storage01-furniture-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-storage01-furniture-parent/full-build-final.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/havenfall-counters-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-counters-parent/full-build-compact.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

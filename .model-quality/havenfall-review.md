@@ -1,11 +1,11 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **69/252 families and 143/836 variants reviewed.**
+2026-11-19. **85/252 families and 192/836 variants reviewed.**
 
-183 families and 693 variants are not yet completed. In-game checks remain pending.
+167 families and 644 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 155,952 triangles, maximum 3,980, 10 atlas pages, 77,987,840 RGBA
-bytes with four mip levels (74.38 MiB).
+Current native budget: 168,904 triangles, maximum 3,980, 11 atlas pages, 75,202,560 RGBA
+bytes with four mip levels (71.72 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -248,3 +248,23 @@ Rollback `.runtime/model-quality/havenfall-storage01-furniture-before-20261119-2
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved storage01-furniture integration: `c94796ad2731ac8d35b8a413bf419a3fd9f6ba3e`.
+
+
+### HavenFall freestanding counters and hanging cabinets
+
+I compared all 49 exact source sprites and their exported front, rear and side views. The three original finish sets include straight and L-shaped cabinets, recessed open cubbies, worn wood and stone-topped counters, and the hanging sets. Original colors, door styles and observed contents remain distinct. The dark straight counter now has a shared rectangular carcass instead of a square cabinet. Source-camera silhouette overlap for its four facings improved from .828–.835 to .934–.949. Mean overlap is .949 across the six straight and corner groups, .904 for the end units and worn worktops, and .965 for the hanging cabinets. Shadow fringes and tiny wood grain are still approximate. Unobserved rear construction is inferred.
+
+The 34 floor variants contain 237 outward closed supported parts. The 15 raised variants contain 131 closed supported parts on finite wall-contact surfaces at or within .0002 of the observed local wall plane. All 49 exact models use 13,628 triangles. The source guard rejects 294 drift cases and all 191 local material fields reproduce in reverse order. Packed checks match 40,592 target and 149,072 outside RGBA samples directly. Another 292 target and 6,204 outside samples match after resolving both atlases to the same side of a texel boundary.
+
+The first atlas build allocated 93,306,880 RGBA bytes. A measured packing change uses 11 pages and 75,202,560 bytes with four mip levels. It preserves full texture sampling and brings total allocation below the preceding pack checkpoint. This verifies atlas allocation, with in-game frame times still pending.
+
+Full native loading passes 836 bindings, zero unresolved, 168,904
+triangles, max 3,980, 11 pages and 71.72 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-counters-geometry-delta.json` verifies all 787 outside-target
+vertex/normal streams and source metadata against c94796ad2731ac8d35b8a413bf419a3fd9f6ba3e. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-counters-before-20261119-213636` contains 869 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved counters integration: `a53a36e2216122da335d9aa1dfe64b5897ee9989`.
