@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-20. **437/567 families and 1,262/1,617 variants reviewed.**
+2026-11-20. **449/567 families and 1,286/1,617 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-130 families and 355 variants remain. In-game checks remain pending.
+118 families and 331 variants remain. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,7 +34,7 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,865,864 triangles, maximum 4,992, 30 atlas pages, 300,810,240 RGBA
+budget: 1,882,664 triangles, maximum 4,992, 30 atlas pages, 300,810,240 RGBA
 bytes with four mip levels (286.88 MiB).
 These are static counts, not measured frame times. All 316 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
@@ -4106,3 +4106,39 @@ Rollback `.runtime/model-quality/raccoon-displays-and-furnishings-before-2026112
 and 7 verified configurations.
 
 Approved displays-and-furnishings integration: `993d40b43669e966629fd551fee230e11c916913`.
+
+
+## Office seating, library furniture and workroom storage
+
+Reviewed 12 families and all 24 variants against their source sprites. Three
+office swivel chair styles now have fitted upholstery, armrests and grounded
+caster wheels. Four library chair facings use the original solid and open
+backs. The sloped library writing desk has joined trestles, individual pages
+and a rounded green shade on the banker lamp. The low drawing-room platform,
+rolling tool cabinet and wheeled bookshelf have modeled supports.
+
+Reviewed the two utility carts, cleaning tools, open cartons, and both cells
+of the wood wardrobe. The four safe facings use bolted hinges and raised brass
+lock and dial hardware. The shelves, cabinet sides, drawer backs and fabric
+undersides use finishes sampled from the same source family or subdued
+inferred colors. The original reference silhouettes and artistic details
+match most closely from the source-facing camera.
+
+All 21 assembled OBJ scenes have closed outward geometry and physical
+support. Guard tests rejected 186 changed crop, property and source-set
+inputs and reproduced the same geometry and materials in reverse order.
+Exact packed verification matched 54,780 target samples and 1,864,324
+samples from the other 1,593 bindings. A further 80 neighboring samples
+matched after normalizing atlas rounding boundaries. Native checks covered
+the full pack. In-game placement, pickup and measured frame times remain
+pending.
+
+The native pack passed all 1,617 bindings at 1,882,664
+triangles, with a 4,992 triangle maximum and 30
+shared atlas pages. The four-mip unpadded budget is 286.88 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `raccoon-seating-storage-and-fixtures-geometry-delta.json`.
+Rollback `.runtime/model-quality/raccoon-seating-storage-and-fixtures-before-20261120-055850` holds 1,692 verified mod files
+and 7 verified configurations.
+
+Approved seating-storage-and-fixtures integration: `ac382eabd1e6af69c61fadda2c715d948773ee58`.

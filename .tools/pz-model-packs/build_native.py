@@ -451,6 +451,8 @@ from raccoon_marked_surfaces import make as raccoon_marked_surfaces_model
 from raccoon_standing_displays import make as raccoon_standing_displays_model
 from raccoon_flags import make as raccoon_flags_model
 from raccoon_placeable_furnishings import make as raccoon_placeable_furnishings_model
+from raccoon_seating_and_storage import make as raccoon_seating_and_storage_model
+from raccoon_fixtures_and_casework import make as raccoon_fixtures_and_casework_model
 from community_wooden_containers import make as community_wooden_containers_model
 from community_green_shelves import make as community_green_shelves_model
 from community_garden_fencing import make as community_garden_fencing_model
@@ -961,6 +963,8 @@ def build(owner, update=False, output=None):
             partial(raccoon_standing_displays_model, source_art=art),
             partial(raccoon_flags_model, source_art=art),
             partial(raccoon_placeable_furnishings_model, source_art=art),
+            partial(raccoon_seating_and_storage_model, source_art=art),
+            partial(raccoon_fixtures_and_casework_model, source_art=art),
             partial(estate_counters_model, source_art=art),
             partial(estate_furnishings_model, source_art=art),
             partial(estate_crate_planters_model, source_art=art),

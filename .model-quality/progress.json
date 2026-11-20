@@ -10545,7 +10545,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "993d40b43669e966629fd551fee230e11c916913",
+      "review_commit": "ac382eabd1e6af69c61fadda2c715d948773ee58",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -17264,24 +17264,27 @@
           "sprites": [
             "shisan_rpd5_76"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/seating_storage_and_fixtures-approved/comparisons",
+          "review_commit": "ac382eabd1e6af69c61fadda2c715d948773ee58"
         },
         "f0024df3ab4f": {
           "label": "shisan_rpd5 / Stars office / Chair2",
           "sprites": [
             "shisan_rpd5_126"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/seating_storage_and_fixtures-approved/comparisons",
+          "review_commit": "ac382eabd1e6af69c61fadda2c715d948773ee58"
         },
         "129bde56e49d": {
           "label": "shisan_rpd5 / Stars office / Chair3",
           "sprites": [
             "shisan_rpd5_127"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/seating_storage_and_fixtures-approved/comparisons",
+          "review_commit": "ac382eabd1e6af69c61fadda2c715d948773ee58"
         },
         "ffb084fa1511": {
           "label": "shisan_rpd5 / Stars office / Decoration1",
@@ -17380,8 +17383,9 @@
           "sprites": [
             "shisan_rpd5_80"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/seating_storage_and_fixtures-approved/comparisons",
+          "review_commit": "ac382eabd1e6af69c61fadda2c715d948773ee58"
         },
         "b01616e55bdc": {
           "label": "shisan_rpd5 / Stars office / musical instrument1",
@@ -17495,8 +17499,9 @@
             "shisan_rpd6_42",
             "shisan_rpd6_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/seating_storage_and_fixtures-approved/comparisons",
+          "review_commit": "ac382eabd1e6af69c61fadda2c715d948773ee58"
         },
         "9a68392dada0": {
           "label": "shisan_rpd6 / Library / High bookshelf",
@@ -17541,8 +17546,9 @@
             "shisan_rpd6_44",
             "shisan_rpd6_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/seating_storage_and_fixtures-approved/comparisons",
+          "review_commit": "ac382eabd1e6af69c61fadda2c715d948773ee58"
         },
         "34f65044c1d2": {
           "label": "shisan_rpd6 / Library / Table1",
@@ -17552,8 +17558,9 @@
             "shisan_rpd6_30",
             "shisan_rpd6_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/seating_storage_and_fixtures-approved/comparisons",
+          "review_commit": "ac382eabd1e6af69c61fadda2c715d948773ee58"
         },
         "e6ec53505de7": {
           "label": "shisan_rpd6 / Library / Table2",
@@ -17603,8 +17610,9 @@
             "shisan_rpd6_108",
             "shisan_rpd6_109"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/seating_storage_and_fixtures-approved/comparisons",
+          "review_commit": "ac382eabd1e6af69c61fadda2c715d948773ee58"
         },
         "23d7ae24645e": {
           "label": "shisan_rpd6 / Police station / Water dispenser",
@@ -17681,8 +17689,9 @@
           "sprites": [
             "shisan_rpd6_123"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/seating_storage_and_fixtures-approved/comparisons",
+          "review_commit": "ac382eabd1e6af69c61fadda2c715d948773ee58"
         },
         "552c92329c13": {
           "label": "shisan_rpd6 / West District Office / Boss desk2",
@@ -17753,8 +17762,9 @@
             "shisan_rpd6_106",
             "shisan_rpd6_107"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/seating_storage_and_fixtures-approved/comparisons",
+          "review_commit": "ac382eabd1e6af69c61fadda2c715d948773ee58"
         },
         "9d3912e735e7": {
           "label": "shisan_rpd7 / Oxygen cylinder1",
@@ -17795,8 +17805,9 @@
             "shisan_rpd7_42",
             "shisan_rpd7_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/seating_storage_and_fixtures-approved/comparisons",
+          "review_commit": "ac382eabd1e6af69c61fadda2c715d948773ee58"
         },
         "f4e6af70fa4b": {
           "label": "shisan_rpd7 / Art Room / Crate1",
@@ -17852,8 +17863,9 @@
           "sprites": [
             "shisan_rpd7_40"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/seating_storage_and_fixtures-approved/comparisons",
+          "review_commit": "ac382eabd1e6af69c61fadda2c715d948773ee58"
         },
         "bd649ed5b7b9": {
           "label": "shisan_rpd7 / Art Room / photo1",
