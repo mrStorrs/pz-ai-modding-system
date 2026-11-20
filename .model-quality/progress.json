@@ -1861,8 +1861,8 @@
       ]
     },
     "cjsConstown3DModels": {
-      "source": "cjsConstown3DModels",
-      "review_commit": "a05c303b81ff7c7b9f597d558273bab4ceb43476",
+      "source": ".runtime/begonia-model-quality/worktrees/cjsConstown3DModels",
+      "review_commit": "e306ceffe6f9f024eb974533e26251ecee6e955d",
       "installed_commit": "a05c303b81ff7c7b9f597d558273bab4ceb43476",
       "runtime": "pending",
       "families": {
@@ -1973,8 +1973,9 @@
             "pineville_containers_6",
             "pineville_containers_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/containers-v3/comparisons",
+          "review_commit": "e306ceffe6f9f024eb974533e26251ecee6e955d"
         },
         "c61fd898afaa": {
           "label": "pineville_containers / Grey Wall / Locker Without door",
@@ -1984,8 +1985,9 @@
             "pineville_containers_22",
             "pineville_containers_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/containers-v3/comparisons",
+          "review_commit": "e306ceffe6f9f024eb974533e26251ecee6e955d"
         },
         "94d44302b72c": {
           "label": "pineville_containers / Grey big / Safe",
@@ -1995,8 +1997,9 @@
             "pineville_containers_38",
             "pineville_containers_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/containers-v3/comparisons",
+          "review_commit": "e306ceffe6f9f024eb974533e26251ecee6e955d"
         },
         "99d08279dfda": {
           "label": "pineville_containers / Large VHS / Shelves",
@@ -2010,8 +2013,9 @@
             "pineville_containers_46",
             "pineville_containers_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/containers-v3/comparisons",
+          "review_commit": "e306ceffe6f9f024eb974533e26251ecee6e955d"
         },
         "6a13f4da87c7": {
           "label": "pineville_containers / Red Wall / Locker Without door",
@@ -2021,8 +2025,9 @@
             "pineville_containers_14",
             "pineville_containers_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/containers-v3/comparisons",
+          "review_commit": "e306ceffe6f9f024eb974533e26251ecee6e955d"
         },
         "ede9fbaab286": {
           "label": "pineville_containers / Steel Red / Tool Box",
@@ -2032,8 +2037,9 @@
             "pineville_containers_34",
             "pineville_containers_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/containers-v3/comparisons",
+          "review_commit": "e306ceffe6f9f024eb974533e26251ecee6e955d"
         },
         "2cc3bd43aa8c": {
           "label": "pineville_containers / White metal / Locker",
@@ -2043,8 +2049,9 @@
             "pineville_containers_18",
             "pineville_containers_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/containers-v3/comparisons",
+          "review_commit": "e306ceffe6f9f024eb974533e26251ecee6e955d"
         },
         "019b2c7fe2f0": {
           "label": "pineville_industry",

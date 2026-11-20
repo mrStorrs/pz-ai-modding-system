@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsGrapeseed3DModels` at reviewed asset commit `301a6286807b1febe53407a502cc1ce97be3ba02`.
+**Current pack** `cjsConstown3DModels` at reviewed asset commit `e306ceffe6f9f024eb974533e26251ecee6e955d`.
 
-82/82 families reviewed. Complete Grapeseed pack installed and verified. Constown is next.
+7/91 families reviewed and committed. Latest integration: container-furniture.
 
-[Latest visual evidence](.runtime/model-quality/grapeseed-reference-parent/garden-shop-approved/comparisons) · [Native verification](.runtime/model-quality/grapeseed-reference-parent/garden-shop-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/constown-reference/containers-v3/comparisons) · [Native verification](.runtime/model-quality/constown-reference/containers-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
@@ -14,7 +14,7 @@ Read this checkpoint and query the current pack from the workspace root.
 Add `--family` with the ledger ID or exact sprite ID to show one family's evidence.
 
 ```sh
-python3 .tools/pz-model-packs/quality_tracker.py --pack cjsGrapeseed3DModels --limit 12
+python3 .tools/pz-model-packs/quality_tracker.py --pack cjsConstown3DModels --limit 12
 ```
 
 - Compare every variant to its source and inspect the actual exported front, rear, side and assembled views. Run native loading and relevant geometry checks per family.

@@ -415,6 +415,7 @@ from community_red_lawnmower import make as community_red_lawnmower_model
 from community_used_cardboard_crates import (
     make as community_used_cardboard_crates_model,
 )
+from constown_containers import make as constown_containers_model
 from community_wooden_containers import make as community_wooden_containers_model
 from community_green_shelves import make as community_green_shelves_model
 from community_garden_fencing import make as community_garden_fencing_model
@@ -920,6 +921,7 @@ def build(owner, update=False, output=None):
             continue
         authored = None
         for reference_model in (
+            partial(constown_containers_model, source_art=art),
             liuding_model,
             rocco_cabinet_model,
             rocco_crate_model,
