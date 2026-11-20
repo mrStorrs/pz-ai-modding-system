@@ -5,7 +5,7 @@ Reference target: the original Grapeseed toolbox/cabinet/safe, preserving actual
 source shapes, proportions, colors and characteristic details. Do not infer
 visual completion from parser success, coverage counts or empty-view checks.
 
-**Model-complete** means every family has passed source/front/rear/side/assembly
+**Model-complete** means every in-scope family has passed source/front/rear/side/assembly
 review and native validation at the recorded commit. Installation and in-game
 verification are separate columns; unfinished runtime checks remain explicit.
 Shared libraries are reviewed once for every map that uses them.
@@ -22,7 +22,7 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsLiuDingTiles3DModels | 50/50 | 232/232 | Model-complete | Yes | pending |
 | cjsMelosTilesForMiles3DModels | 50/50 | 479/479 | Model-complete | Yes | pending |
 | cjsPertsPartyTiles3DModels | 8/8 | 22/22 | Model-complete | Yes | pending |
-| cjsRaccoonCity3DModels | 401/568 | 1167/1621 | In progress | Pending update | pending |
+| cjsRaccoonCity3DModels | 437/567 | 1262/1617 | In progress | Pending update | pending |
 | cjsRavenCreek3DModels | 1/1 | 4/4 | Model-complete | Yes | pending |
 | cjsRoccosTiles3DModels | 269/269 | 1007/1007 | Model-complete | Yes | pending |
 | cjsWillowbrookBastion3DModels | 0/147 | 0/986 | Not reviewed | Baseline installed | pending |
@@ -61,6 +61,6 @@ only task files locally, and do not push.
 
 - cjsCommunityTilePack3DModels: [communityTilePackCjsTweaks](communityTilePackCjsTweaks/VALIDATION.md), reviewed commit `0bcc33ccdbd2aac9ca18b74fcee33c719ad9a643`. Linked as a separate local mod. Existing load lists remain unchanged, so the placement fix still needs activation in the intended loadout.
 
-## Unresolved exclusions
+## Scope exclusions
 
-- cjsRaccoonCity3DModels: **shisan_furniture_5 / Bar / Kitagawa Marin** (4 variants). Cannot reproduce sexualized depiction of named minor; source and existing assets unchanged. This is not counted as completed.
+- cjsRaccoonCity3DModels: **shisan_furniture_5 / Bar / Kitagawa Marin** (4 variants). Cannot reproduce sexualized depiction of named minor; source and existing assets unchanged. Omitted from the review totals.

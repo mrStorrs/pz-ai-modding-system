@@ -447,6 +447,10 @@ from estate_service_cabinets import make as estate_service_cabinets_model
 from estate_surfaces import make as estate_surfaces_model
 from estate_tabletop import make as estate_tabletop_model
 from raccoon_boiler_and_hall import make as raccoon_boiler_and_hall_model
+from raccoon_marked_surfaces import make as raccoon_marked_surfaces_model
+from raccoon_standing_displays import make as raccoon_standing_displays_model
+from raccoon_flags import make as raccoon_flags_model
+from raccoon_placeable_furnishings import make as raccoon_placeable_furnishings_model
 from community_wooden_containers import make as community_wooden_containers_model
 from community_green_shelves import make as community_green_shelves_model
 from community_garden_fencing import make as community_garden_fencing_model
@@ -953,6 +957,10 @@ def build(owner, update=False, output=None):
         authored = None
         for reference_model in (
             partial(raccoon_boiler_and_hall_model, source_art=art),
+            partial(raccoon_marked_surfaces_model, source_art=art),
+            partial(raccoon_standing_displays_model, source_art=art),
+            partial(raccoon_flags_model, source_art=art),
+            partial(raccoon_placeable_furnishings_model, source_art=art),
             partial(estate_counters_model, source_art=art),
             partial(estate_furnishings_model, source_art=art),
             partial(estate_crate_planters_model, source_art=art),

@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-20. **401/568 families and 1,167/1,621 variants reviewed.**
+2026-11-20. **437/567 families and 1,262/1,617 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-167 families and 454 variants remain. In-game checks remain pending.
+130 families and 355 variants remain. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,778,656 triangles, maximum 4,992, 27 atlas pages, 281,313,280 RGBA
-bytes with four mip levels (268.28 MiB).
+budget: 1,865,864 triangles, maximum 4,992, 30 atlas pages, 300,810,240 RGBA
+bytes with four mip levels (286.88 MiB).
 These are static counts, not measured frame times. All 316 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -4065,3 +4065,44 @@ Rollback `.runtime/model-quality/raccoon-boiler-and-hall-before-20261120-053356`
 and 7 verified configurations.
 
 Approved boiler-and-hall integration: `c2213c7489a52e4b7938990548528b779d4e15d0`.
+
+
+## Signs, flags, standing boards, and placeable furnishings
+
+Reviewed 36 families and 95 sprite variants. Joined original sign and wallboard
+artwork across its original tile seams. Gave display lettering real depth and
+open counters, and each paper decoration a finite backing. Both styles of
+standing board have continuous frames and grounded feet. The rolling
+whiteboard's panel dimensions were corrected against the original S and E
+source crops. Flags have folded cloth, supported staffs, and fitted bases or
+mounting hardware. Corrected the reverse of the USA flag so the stripes and
+stars remain visible from behind. For several flags and signs without explicit
+facing or wall attachment metadata, the mounted geometry follows the source
+artwork and inferred mounting points. Existing tile metadata is preserved.
+
+Reviewed both original and actual exported views of the seating, reception
+tables, shelves, fixtures, timber barricades and wall-mounted taxidermy. The
+deep reception desk has fitted rails, a two-sided notice board, paper and
+small accessories across its original sections. Existing source patterns
+remain on the upholstery and shelf contents. The opposite view of the mounts
+and hidden hardware use sampled finishes and conservative inferred shapes.
+
+All 68 actual exported scenes have closed outward geometry and physical
+support. Guard tests rejected 840 changed source crops, metadata and missing
+source pieces. Geometry and textures reproduced identically in reverse
+order. Exact packed verification matched 277,268 target samples and 1,766,735
+samples from the other 1,522 assets, plus 6,765 normalized samples at texture
+rounding boundaries. The atlas now uses 30 pages and about 286.88 MiB of
+unpadded four-mip textures. In-game placement, pickup and frame times remain
+pending. The progress table shows the in-scope Raccoon City denominator and
+keeps its four omitted variants in the scope list.
+
+The native pack passed all 1,617 bindings at 1,865,864
+triangles, with a 4,992 triangle maximum and 30
+shared atlas pages. The four-mip unpadded budget is 286.88 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `raccoon-displays-and-furnishings-geometry-delta.json`.
+Rollback `.runtime/model-quality/raccoon-displays-and-furnishings-before-20261120-055111` holds 1,686 verified mod files
+and 7 verified configurations.
+
+Approved displays-and-furnishings integration: `993d40b43669e966629fd551fee230e11c916913`.

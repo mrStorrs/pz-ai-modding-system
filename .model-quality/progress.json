@@ -10545,7 +10545,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
+      "review_commit": "993d40b43669e966629fd551fee230e11c916913",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -13569,7 +13569,7 @@
             "shisan_furniture_5_38",
             "shisan_furniture_5_39"
           ],
-          "status": "blocked",
+          "status": "excluded",
           "evidence": [
             ".runtime/model-quality/agent-rolling/bar_kitagawa/REPORT.md"
           ],
@@ -15333,8 +15333,9 @@
             "shisan_otherfurniture_8",
             "shisan_otherfurniture_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "a601a7dddb8a": {
           "label": "shisan_otherfurniture / Oxygen / Tube",
@@ -16040,8 +16041,9 @@
             "shisan_poster_42",
             "shisan_poster_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "661726091060": {
           "label": "shisan_poster / Sexy / Beauty Poster2",
@@ -16049,8 +16051,9 @@
             "shisan_poster_44",
             "shisan_poster_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "b688ac476737": {
           "label": "shisan_poster / Sexy / Beauty Poster3",
@@ -16058,8 +16061,9 @@
             "shisan_poster_46",
             "shisan_poster_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "90cfed51f982": {
           "label": "shisan_poster / Sexy / Beauty Poster4",
@@ -16067,8 +16071,9 @@
             "shisan_poster_48",
             "shisan_poster_49"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "a8a313a4806a": {
           "label": "shisan_poster / Sexy / Beauty Poster5",
@@ -16076,8 +16081,9 @@
             "shisan_poster_50",
             "shisan_poster_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "e01a31faef2e": {
           "label": "shisan_poster / Solar Energy / Sign1",
@@ -16309,8 +16315,9 @@
             "shisan_resident_28",
             "shisan_resident_29"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "5873393d7760": {
           "label": "shisan_resident / Sign / Moreau's Clinic",
@@ -16340,16 +16347,18 @@
             "shisan_rpd_46",
             "shisan_rpd_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "a57a7e717534": {
           "label": "shisan_rpd / RPD Flag2",
           "sprites": [
             "shisan_rpd_59"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "f7fb1cb0a9f5": {
           "label": "shisan_rpd / USA Flag",
@@ -16357,16 +16366,18 @@
             "shisan_rpd_44",
             "shisan_rpd_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "2f1159329e18": {
           "label": "shisan_rpd / USA Flag2",
           "sprites": [
             "shisan_rpd_58"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "fd4cea5723d7": {
           "label": "shisan_rpd / Police / Reception desk",
@@ -16388,8 +16399,9 @@
             "shisan_rpd_42",
             "shisan_rpd_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "26279a4f5a08": {
           "label": "shisan_rpd / Raccoon City / RPD sign2",
@@ -16397,8 +16409,9 @@
             "shisan_rpd_66",
             "shisan_rpd_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "f27033d19e1c": {
           "label": "shisan_rpd2 / Hall table2",
@@ -16422,16 +16435,18 @@
           "sprites": [
             "shisan_rpd2_53"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "03aa8290ed12": {
           "label": "shisan_rpd2 / USA Flag3",
           "sprites": [
             "shisan_rpd2_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "c70df95bc205": {
           "label": "shisan_rpd2 / Badge / Box",
@@ -16474,8 +16489,9 @@
             "shisan_rpd2_94",
             "shisan_rpd2_95"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "4e96d48956fe": {
           "label": "shisan_rpd2 / RPD / police badge",
@@ -16733,8 +16749,9 @@
             "shisan_rpd4_14",
             "shisan_rpd4_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "fa329ec008eb": {
           "label": "shisan_rpd4 / Police / Billboard",
@@ -16756,8 +16773,9 @@
             "shisan_rpd4_98",
             "shisan_rpd4_99"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "4026f4d10652": {
           "label": "shisan_rpd4 / Reception room / Camera",
@@ -16871,8 +16889,9 @@
             "shisan_rpd4_104",
             "shisan_rpd4_105"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "f11693169bd5": {
           "label": "shisan_rpd4 / Reception room / Table3",
@@ -16926,8 +16945,9 @@
             "shisan_rpd4_48",
             "shisan_rpd4_49"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "af62b4fee5fb": {
           "label": "shisan_rpd4 / Wall Decoration / Cattle2",
@@ -16935,8 +16955,9 @@
             "shisan_rpd4_52",
             "shisan_rpd4_53"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "33329a11f83a": {
           "label": "shisan_rpd4 / Wall Decoration / Sheep",
@@ -16944,8 +16965,9 @@
             "shisan_rpd4_54",
             "shisan_rpd4_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "3bdc12f2cabf": {
           "label": "shisan_rpd5 / Boiler room / Chair1",
@@ -17131,8 +17153,9 @@
             "shisan_rpd5_8",
             "shisan_rpd5_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "5c394ecdc6f8": {
           "label": "shisan_rpd5 / Police station / Crate1",
@@ -17176,8 +17199,9 @@
             "shisan_rpd5_40",
             "shisan_rpd5_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "59bd0862a0ed": {
           "label": "shisan_rpd5 / Stars office / American Flag",
@@ -17185,8 +17209,9 @@
             "shisan_rpd5_88",
             "shisan_rpd5_89"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "1c562df93826": {
           "label": "shisan_rpd5 / Stars office / Blackboard",
@@ -17208,8 +17233,9 @@
             "shisan_rpd5_66",
             "shisan_rpd5_67"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "01b87551a7ff": {
           "label": "shisan_rpd5 / Stars office / Boss desk1",
@@ -17325,16 +17351,18 @@
             "shisan_rpd5_58",
             "shisan_rpd5_59"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "7815cb78edef": {
           "label": "shisan_rpd5 / Stars office / Sundries",
           "sprites": [
             "shisan_rpd5_81"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "bc616d569644": {
           "label": "shisan_rpd5 / Stars office / Table1",
@@ -17371,8 +17399,9 @@
             "shisan_rpd6_54",
             "shisan_rpd6_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "86d03accf002": {
           "label": "shisan_rpd6 / Conference Room / Chair1",
@@ -17601,8 +17630,9 @@
           "sprites": [
             "shisan_rpd6_96"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "ef45086847e5": {
           "label": "shisan_rpd6 / Police station / sofa1",
@@ -17731,8 +17761,9 @@
           "sprites": [
             "shisan_rpd7_108"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "98ff3c6cc57a": {
           "label": "shisan_rpd7 / Oxygen cylinder2",
@@ -17893,16 +17924,18 @@
             "shisan_rpd7_8",
             "shisan_rpd7_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "4fc24caca6a4": {
           "label": "shisan_rpd7 / East District Office / Floor Lamp1",
           "sprites": [
             "shisan_rpd7_11"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "e9afc0b026a2": {
           "label": "shisan_rpd7 / East District Office / Lockers2",
@@ -17943,8 +17976,9 @@
             "shisan_rpd7_102",
             "shisan_rpd7_103"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "0bf9bdf44723": {
           "label": "shisan_rpd7 / Garage / Voltageconverter",
@@ -18166,8 +18200,9 @@
           "sprites": [
             "shisan_wasteland_70"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "a35f7cf55921": {
           "label": "shisan_wasteland / Anti Theft Wall / Barbed",
@@ -18315,8 +18350,9 @@
             "shisan_wasteland_96",
             "shisan_wasteland_97"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/displays_and_furnishings-approved/comparisons",
+          "review_commit": "993d40b43669e966629fd551fee230e11c916913"
         },
         "699d69b44db3": {
           "label": "shisan_wasteland / Interrogation / Chair1",

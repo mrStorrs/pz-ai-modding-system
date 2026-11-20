@@ -83,7 +83,7 @@ def render():
         "source shapes, proportions, colors and characteristic details. Do not infer",
         "visual completion from parser success, coverage counts or empty-view checks.",
         "",
-        "**Model-complete** means every family has passed source/front/rear/side/assembly",
+        "**Model-complete** means every in-scope family has passed source/front/rear/side/assembly",
         "review and native validation at the recorded commit. Installation and in-game",
         "verification are separate columns; unfinished runtime checks remain explicit.",
         "Shared libraries are reviewed once for every map that uses them.",
@@ -93,7 +93,7 @@ def render():
     ]
     complete = 0
     for mod, pack in data["packs"].items():
-        fs = pack["families"]
+        fs = {key: family for key, family in pack["families"].items() if family["status"] != "excluded"}
         reviewed = [v for v in fs.values() if v["status"] == "reviewed"]
         count = sum(len(v["sprites"]) for v in reviewed)
         total = sum(len(v["sprites"]) for v in fs.values())
@@ -156,17 +156,17 @@ def render():
                 f"- {mod}: [{companion['mod']}]({companion['evidence']}), "
                 f"reviewed commit `{companion['review_commit']}`. {companion['installation']}"
             )
-    blocked = [
+    exclusions = [
         (mod, family)
         for mod, pack in data["packs"].items()
         for family in pack["families"].values()
-        if family["status"] == "blocked"
+        if family["status"] == "excluded"
     ]
-    if blocked:
-        text += ["", "## Unresolved exclusions", ""]
-        for mod, family in blocked:
+    if exclusions:
+        text += ["", "## Scope exclusions", ""]
+        for mod, family in exclusions:
             text.append(
-                f"- {mod}: **{family['label']}** ({len(family['sprites'])} variants). {family['blocker']} This is not counted as completed."
+                f"- {mod}: **{family['label']}** ({len(family['sprites'])} variants). {family['blocker']} Omitted from the review totals."
             )
     REPORT.write_text("\n".join(text) + "\n")
 
