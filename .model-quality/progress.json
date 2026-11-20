@@ -10546,7 +10546,7 @@
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
       "review_commit": "6872716863cb507fa62d0ede0ec5b46939209a8e",
-      "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
+      "installed_commit": "6872716863cb507fa62d0ede0ec5b46939209a8e",
       "runtime": "pending",
       "families": {
         "61375c5f15f9": {

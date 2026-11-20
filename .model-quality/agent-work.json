@@ -25976,7 +25976,7 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "567/567 families reviewed and committed. Latest integration: final-furnishings.",
+    "status": "Raccoon City installed with all 567 in-scope families reviewed. Willowbrook is next.",
     "asset_commit": "6872716863cb507fa62d0ede0ec5b46939209a8e",
     "last_approved_asset_commit": "6872716863cb507fa62d0ede0ec5b46939209a8e",
     "visual_evidence": ".runtime/model-quality/raccoon-reference/final_furnishings-approved/comparisons",

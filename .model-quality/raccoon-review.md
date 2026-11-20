@@ -4324,3 +4324,13 @@ Rollback `.runtime/model-quality/raccoon-final-furnishings-before-20261120-07122
 and 7 verified configurations.
 
 Approved final-furnishings integration: `6872716863cb507fa62d0ede0ec5b46939209a8e`.
+
+## Live installation
+
+Installed checked commit `6872716863cb507fa62d0ede0ec5b46939209a8e` with Project Zomboid closed.
+The standalone model mod's existing live symlink resolves to the reviewed
+repository. All 1,617 bindings match the reviewed worktree. Rollback
+`.runtime/model-quality/raccoon-live-before-20261120-072151` contains 1,667 verified mod files and
+7 verified configurations. The package passed
+native loading at 2,265,578 triangles, with 4,992 in the largest mesh.
+In-game placement, pickup and representative frame-time checks remain pending.

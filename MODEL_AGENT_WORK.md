@@ -4,7 +4,7 @@ Codex handles the catalogue solo.
 
 **Current pack** `cjsRaccoonCity3DModels` at reviewed asset commit `6872716863cb507fa62d0ede0ec5b46939209a8e`.
 
-567/567 families reviewed and committed. Latest integration: final-furnishings.
+Raccoon City installed with all 567 in-scope families reviewed. Willowbrook is next.
 
 [Latest visual evidence](.runtime/model-quality/raccoon-reference/final_furnishings-approved/comparisons) · [Native verification](.runtime/model-quality/raccoon-reference/final_furnishings-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
