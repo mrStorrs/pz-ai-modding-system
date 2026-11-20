@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsHavenFall3DModels` at reviewed asset commit `21ee0771442a0a50164092cce2fc78ac91d0baa9`.
+**Current pack** `cjsHavenFall3DModels` at reviewed asset commit `52f3f7be9c025da369a65489231c85abcb18fcd1`.
 
-181/252 families reviewed and committed. Latest integration: wall-prints.
+195/252 families reviewed and committed. Latest integration: seating-signs-and-freezer.
 
-[Latest visual evidence](.runtime/model-quality/havenfall-wall-prints-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-paintings-parent/full-build-approved.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-shop-fixtures-parent/full-build-approved.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

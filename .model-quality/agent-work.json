@@ -25500,11 +25500,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "181/252 families reviewed and committed. Latest integration: wall-prints.",
-    "asset_commit": "21ee0771442a0a50164092cce2fc78ac91d0baa9",
-    "last_approved_asset_commit": "21ee0771442a0a50164092cce2fc78ac91d0baa9",
-    "visual_evidence": ".runtime/model-quality/havenfall-wall-prints-pack-review-v1",
-    "native_log": ".runtime/model-quality/havenfall-paintings-parent/full-build-approved.log",
+    "status": "195/252 families reviewed and committed. Latest integration: seating-signs-and-freezer.",
+    "asset_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1",
+    "last_approved_asset_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1",
+    "visual_evidence": ".runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1",
+    "native_log": ".runtime/model-quality/havenfall-shop-fixtures-parent/full-build-approved.log",
     "pack": "cjsHavenFall3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",

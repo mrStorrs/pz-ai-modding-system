@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "21ee0771442a0a50164092cce2fc78ac91d0baa9",
+      "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -7878,8 +7878,9 @@
             "HavenFall-overlay-01_42",
             "HavenFall-overlay-01_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1",
+          "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1"
         },
         "7b94afe40cb4": {
           "label": "HavenFall-overlay-01 / ESHF_messy seat02 / Couch",
@@ -7893,8 +7894,9 @@
             "HavenFall-overlay-01_54",
             "HavenFall-overlay-01_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1",
+          "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1"
         },
         "3e72f9809a93": {
           "label": "HavenFall-refrigeration-01 / ESHF_icecream / Freezer",
@@ -7904,8 +7906,9 @@
             "HavenFall-refrigeration-01_8",
             "HavenFall-refrigeration-01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1",
+          "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1"
         },
         "400620d5c016": {
           "label": "HavenFall-signs-01 / ESHF_restaurant sign floor01 / cafe",
@@ -7913,8 +7916,9 @@
             "HavenFall-signs-01_8",
             "HavenFall-signs-01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1",
+          "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1"
         },
         "b47a967d50b9": {
           "label": "HavenFall-signs-01 / ESHF_restaurant sign floor02 / icecream",
@@ -7922,8 +7926,9 @@
             "HavenFall-signs-01_10",
             "HavenFall-signs-01_11"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1",
+          "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1"
         },
         "fc4fa15453fe": {
           "label": "HavenFall-signs-01 / ESHF_restaurant sign floor03 / flowershop",
@@ -7931,24 +7936,27 @@
             "HavenFall-signs-01_12",
             "HavenFall-signs-01_13"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1",
+          "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1"
         },
         "e6702b44d16f": {
           "label": "HavenFall-signs-01 / ESHF_restaurant sign floor03 / icecream",
           "sprites": [
             "HavenFall-signs-01_16"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1",
+          "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1"
         },
         "92611682e4d8": {
           "label": "HavenFall-signs-01 / ESHF_restaurant sign wall01 / cafe",
           "sprites": [
             "HavenFall-signs-01_0"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1",
+          "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1"
         },
         "b37e6a89e526": {
           "label": "HavenFall-signs-01 / ESHF_restaurant sign wall02 / cafe",
@@ -7956,8 +7964,9 @@
             "HavenFall-signs-01_1",
             "HavenFall-signs-01_2"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1",
+          "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1"
         },
         "939cbcb1b7e1": {
           "label": "HavenFall-signs-01 / ESHF_restaurant sign wall03 / cafe",
@@ -7965,8 +7974,9 @@
             "HavenFall-signs-01_3",
             "HavenFall-signs-01_4"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1",
+          "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1"
         },
         "0da74037063e": {
           "label": "HavenFall-signs-01 / ESHF_restaurant sign wall04 / cafe",
@@ -7976,8 +7986,9 @@
             "HavenFall-signs-01_19",
             "HavenFall-signs-01_20"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1",
+          "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1"
         },
         "74f7bac79fb7": {
           "label": "HavenFall-signs-01 / ESHF_restaurant sign wall05 / cafe",
@@ -7985,8 +7996,9 @@
             "HavenFall-signs-01_21",
             "HavenFall-signs-01_22"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1",
+          "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1"
         },
         "9d385cec1f38": {
           "label": "HavenFall-signs-01 / ESHF_restaurant sign wall06 / cafe",
@@ -7997,8 +8009,9 @@
             "HavenFall-signs-01_27",
             "HavenFall-signs-01_28"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1",
+          "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1"
         },
         "94e16bf6b833": {
           "label": "HavenFall-signs-01 / ESHF_wll bell01 / case",
@@ -8006,8 +8019,9 @@
             "HavenFall-signs-01_32",
             "HavenFall-signs-01_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-seating-signs-and-freezer-pack-review-v1",
+          "review_commit": "52f3f7be9c025da369a65489231c85abcb18fcd1"
         },
         "6b3df6367fe8": {
           "label": "HavenFall-tables-01 / ESHF_furniture table01",

@@ -1,11 +1,11 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **181/252 families and 505/836 variants reviewed.**
+2026-11-19. **195/252 families and 546/836 variants reviewed.**
 
-71 families and 331 variants are not yet completed. In-game checks remain pending.
+57 families and 290 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 532,508 triangles, maximum 4,856, 14 atlas pages, 119,767,040 RGBA
-bytes with four mip levels (114.22 MiB).
+Current native budget: 563,152 triangles, maximum 4,856, 14 atlas pages, 125,337,600 RGBA
+bytes with four mip levels (119.53 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -384,3 +384,25 @@ Rollback `.runtime/model-quality/havenfall-wall-prints-before-20261119-223359` c
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved wall-prints integration: `21ee0771442a0a50164092cce2fc78ac91d0baa9`.
+
+
+### HavenFall worn seating, display freezer and storefront signs
+
+The four upholstered chairs have separate rounded cushions, arms and stable low bases. The two-cell sofa joins across all four source facings and retains different worn fabric and tears on each piece. The assembled chairs and sofas achieve .931–.966 source silhouette overlap and mean RGB error under 1.4. All their pieces are closed and grounded through the base.
+
+Both assembled freezer facings have closed and supported geometry, including four feet, individual recessed trays, their shelf rails, and physical sloped glazing with source-derived translucent materials. The two assemblies achieve .888 opaque overlap in the static preview. Glazing color in that renderer remains approximate.
+
+All 25 shop-sign variants retain their lettering and graphics. The wall signs seat against their source plane. The sidewalk signs have two hinged faces and feet. The cone display has molded tiers and a closed waffle cone. The bell now has a source-traced scroll bracket, four suspended bells, clappers, and petals. Its tightly overlapping ornamentation remains approximate at .57 opaque overlap. The sign group averages .925 silhouette overlap, and all 367 pieces pass closure and support.
+
+All 41 native exports use 32,302 triangles, with 246 altered source cases rejected. The atlas matches 96,883 target pixels and 530,848 outside pixels directly, plus 23 and two at rounding boundaries. Texture allocation grew by 5,570,560 four-mip RGBA bytes.
+
+Full native loading passes 836 bindings, zero unresolved, 563,152
+triangles, max 4,856, 14 pages and 119.53 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-seating-signs-and-freezer-geometry-delta.json` verifies all 795 outside-target
+vertex/normal streams and source metadata against 21ee0771442a0a50164092cce2fc78ac91d0baa9. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-seating-signs-and-freezer-before-20261119-224515` contains 877 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved seating-signs-and-freezer integration: `52f3f7be9c025da369a65489231c85abcb18fcd1`.
