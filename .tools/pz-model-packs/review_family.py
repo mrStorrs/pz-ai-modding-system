@@ -43,9 +43,10 @@ def review(module_path, names, output, approved, before):
     report = json.loads((ROOT / ".runtime/model-map-audit/audit.json").read_text())
     owner = template["source_owner"]
     artwork = load_art(report, owner, set(template["sprites"]))
+    source_bytes = module_path.read_bytes()
     spec = importlib.util.spec_from_file_location("parent_family_review", module_path)
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    exec(compile(source_bytes, str(module_path), "exec"), module.__dict__)
     images, meshes, coverage = {}, {}, {"source_owner": owner, "sprites": {}}
     for name in names:
         if report["custom_moveables"][name]["owner"] != owner:
@@ -129,6 +130,9 @@ def review(module_path, names, output, approved, before):
         every_facing=True,
         sprites=names,
     )
+    if module_path.read_bytes() != source_bytes:
+        raise ValueError("Generator changed during its review export")
+    (output / "generator.py").write_bytes(source_bytes)
 
 
 if __name__ == "__main__":

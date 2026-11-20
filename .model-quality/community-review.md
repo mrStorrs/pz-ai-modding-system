@@ -1,11 +1,11 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **40/50 families and 151/468 variants reviewed.**
+2026-11-19. **41/50 families and 179/468 variants reviewed.**
 
-10 families and 317 variants are not yet completed. In-game checks remain pending.
+9 families and 289 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 375,362 triangles, maximum 4,962, 8 atlas pages, 47,349,760 RGBA
-bytes with four mip levels (45.16 MiB).
+Current native budget: 438,202 triangles, maximum 4,962, 9 atlas pages, 54,312,960 RGBA
+bytes with four mip levels (51.80 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -1083,3 +1083,25 @@ Rollback `.runtime/model-quality/community-plant-containers1-before-20261119-143
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved plant-containers1 integration: `380ade3c7f3399233c846f990d19bedc661fe3d2`.
+
+
+### Community garden containers, growing racks, and flowers
+
+Reviewed the 28 selected `DylansGardenStuff02` variants from the exact v27 generator. Early independent inspection found open internal soil planes and disconnected growth. The final troughs have actual feet, recessed soil volumes, and distinct facing geometry. The stepped racks use the original long-axis alignment and separate olive liners, cyan crops, and raised seedlings. The four clipped evergreen crowns use source-specific color tiers and a corrected taper, with actual clearance behind their print panels. Lavender has branched sprays. The pink troughs use forty supported, differently angled blooms. The stone urns keep an open rim, with distributed pink and blue blossoms or layered rose heads.
+
+All 5,282 components in the selected serialized export close with positive volume and trace to real support. The floor and wall clearance audit measured no crossings between the 4,120 checked foliage or flower components and the container or sign parts. The Viewpoint native floor probe passes all 28 models. First-hit rays reached 52 actual recessed soil surfaces. Textured and opaque-neutral renders use identical fixed-source alpha masks and were inspected from opposite directions. The family has 70,584 triangles, with a maximum of 4,936 per sprite. The matched source comparisons average 0.784 silhouette overlap and 9.86 RGB error, versus 0.726 and 25.52 in the frozen candidate. Individual branch placement, volume of the petals, and back-side finishes remain approximations. Lavender has the weakest fixed-camera silhouette overlap at 0.583.
+
+The source guard rejected 168 cases covering changed properties, metadata, texture mode, bytes, missing artwork, and dimensions. Reverse-order builds produced identical materials, meshes, and descriptions. All local material fields are opaque. During refinement a scripted edit removed several helper functions. The restored implementation reproduced every point, UV, material pixel and description on the 24 unaffected variants. The review exporter now compiles captured bytes, rejects generator changes during a run, and preserves the exact source beside its tested export. A native regression fixture verifies same-size and same-time stale Python bytecode is bypassed and mutations are rejected.
+
+The measured atlas split reduced the same final model set from ten pages and 56,401,920 bytes to nine pages and 54,312,960 bytes for all four mip levels. The previously approved allocation was eight pages and 47,349,760 bytes. Final packed geometry and normals match the selected family export exactly. The samples matched for 211,736 target RGBA values and all 367,618 outside-family RGBA values. Sixteen target comparisons were excluded at an integer texel boundary due to serialized UV rounding. The actual packed footprint remains opaque, and packed native floor and cavity checks pass.
+
+Full native loading passes 468 bindings, zero unresolved, 438,202
+triangles, max 4,962, 9 pages and 51.80 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-plant-containers2-geometry-delta.json` verifies all 440 outside-target
+vertex/normal streams and source metadata against 380ade3c7f3399233c846f990d19bedc661fe3d2. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-plant-containers2-before-20261119-162331` contains 497 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved plant-containers2 integration: `bb1aa0de0b590ce87a21d7d79d76f8f81af18609`.

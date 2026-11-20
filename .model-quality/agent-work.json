@@ -10481,10 +10481,12 @@
         "DylansGardenStuff02_7"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/community_plant_containers2",
-      "parent_findings": [],
-      "approved_commit": null,
+      "parent_findings": [
+        "Root independent closure rejects horizontal soil planes with valence3; frozen serialized_qa.py excluded those planes/edges and falsely reported complete closure. Root replaces with finite soil volumes and applies uniform all-triangle closure. Original remains frozen; no builder fix return."
+      ],
+      "approved_commit": "bb1aa0de0b590ce87a21d7d79d76f8f81af18609",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -11224,7 +11226,9 @@
       "agent": "/root/luna_resume_friend_table2",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/community_closed_green_dumpsters",
-      "parent_findings": [],
+      "parent_findings": [
+        "Independent freeze audit confirmed dictionary description, mutable source-art verification/palette and seven missing materials on warm-art/fresh-atlas reuse. Each assembled facing has 13 coincident faces and 52 over-valent edges. Parent owns the API, cache and seam fixes."
+      ],
       "approved_commit": null,
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -18253,7 +18257,7 @@
         "HavenFall-decorate-01_110"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate01_104",
       "parent_findings": [
         "Mixed-family assembly: Game01-labelled decorate01_110 is the mirrored display matching Game02 _109 and combines with Game02 _111 control/seat. Preserve per-lane sprite ownership; parent must independently review110+111 geometry/contacts together before approving either family."
@@ -18315,7 +18319,7 @@
         "HavenFall-decorate-01_50"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate01_48",
       "parent_findings": [],
       "approved_commit": null,
@@ -18372,7 +18376,7 @@
         "HavenFall-decorate-01_58"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate01_56",
       "parent_findings": [],
       "approved_commit": null,
@@ -18391,7 +18395,7 @@
         "HavenFall-decorate-01_61"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate01_59",
       "parent_findings": [],
       "approved_commit": null,
@@ -18428,7 +18432,7 @@
         "HavenFall-decorate-01_84"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate01_83",
       "parent_findings": [],
       "approved_commit": null,
@@ -18446,7 +18450,7 @@
         "HavenFall-decorate-01_86"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate01_85",
       "parent_findings": [],
       "approved_commit": null,
@@ -18464,7 +18468,7 @@
         "HavenFall-decorate-01_95"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate01_87",
       "parent_findings": [],
       "approved_commit": null,
@@ -18482,7 +18486,7 @@
         "HavenFall-decorate-01_103"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate01_102",
       "parent_findings": [],
       "approved_commit": null,
@@ -18500,8 +18504,1014 @@
         "HavenFall-decorate-02_81"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_80",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_82",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_cardeve02 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_82",
+        "HavenFall-decorate-02_83"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_82",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_84",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_cardeve03 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_84",
+        "HavenFall-decorate-02_85"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_84",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_86",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_cardeve04 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_86",
+        "HavenFall-decorate-02_87"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_86",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_72",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_flower01 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_72",
+        "HavenFall-decorate-02_73"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_72",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_76",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_lady01 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_76",
+        "HavenFall-decorate-02_77"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_76",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_78",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_lady02 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_78",
+        "HavenFall-decorate-02_79"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_78",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_74",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_mona01 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_74",
+        "HavenFall-decorate-02_75"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_74",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_8",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie01 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_8",
+        "HavenFall-decorate-02_9"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_8",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_10",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie02 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_10",
+        "HavenFall-decorate-02_11"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_10",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_12",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie03 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_12",
+        "HavenFall-decorate-02_13"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_12",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_14",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie04 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_14",
+        "HavenFall-decorate-02_15"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_14",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_16",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie05 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_16",
+        "HavenFall-decorate-02_17"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_16",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_18",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie06 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_18",
+        "HavenFall-decorate-02_19"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_18",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_20",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie07 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_20",
+        "HavenFall-decorate-02_21"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_20",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_22",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie08 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_22",
+        "HavenFall-decorate-02_23"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_22",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_24",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie09 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_24",
+        "HavenFall-decorate-02_25"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_24",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_26",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie10 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_26",
+        "HavenFall-decorate-02_27"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_26",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_28",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie11 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_28",
+        "HavenFall-decorate-02_29"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_28",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_30",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie12 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_30",
+        "HavenFall-decorate-02_31"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_30",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_32",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie13 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_32",
+        "HavenFall-decorate-02_33"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_32",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_34",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie14 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_34",
+        "HavenFall-decorate-02_35"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_34",
+      "parent_findings": [
+        "Frozen builder tilted front normals toward the preview light. Parent will restore geometric normals and quantify exposure clipping."
+      ],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_36",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie15 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_36",
+        "HavenFall-decorate-02_37"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_36",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_38",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie16 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_38",
+        "HavenFall-decorate-02_39"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_38",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_40",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_movie17 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_40",
+        "HavenFall-decorate-02_41"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_40",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_42",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_oldmap01 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_42",
+        "HavenFall-decorate-02_43",
+        "HavenFall-decorate-02_44",
+        "HavenFall-decorate-02_45"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_42",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_56",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_oldmap02 / Painting",
+      "sprites": [
+        "HavenFall-decorate-02_56",
+        "HavenFall-decorate-02_57",
+        "HavenFall-decorate-02_58",
+        "HavenFall-decorate-02_59",
+        "HavenFall-decorate-02_60",
+        "HavenFall-decorate-02_61"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_56",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_48",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver01 / Painting01",
+      "sprites": [
+        "HavenFall-decorate-02_48",
+        "HavenFall-decorate-02_53"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_48",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_49",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver01 / Painting02",
+      "sprites": [
+        "HavenFall-decorate-02_49",
+        "HavenFall-decorate-02_54"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_49",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_50",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver01 / Painting03",
+      "sprites": [
+        "HavenFall-decorate-02_50",
+        "HavenFall-decorate-02_55"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_50",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_46",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver01 / Painting04",
+      "sprites": [
+        "HavenFall-decorate-02_46",
+        "HavenFall-decorate-02_51"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_46",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_47",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver01 / Painting05",
+      "sprites": [
+        "HavenFall-decorate-02_47",
+        "HavenFall-decorate-02_52"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_47",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_64",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver02 / Painting01",
+      "sprites": [
+        "HavenFall-decorate-02_64",
+        "HavenFall-decorate-02_69"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_64",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_65",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver02 / Painting02",
+      "sprites": [
+        "HavenFall-decorate-02_65",
+        "HavenFall-decorate-02_70"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_65",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_66",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver02 / Painting03",
+      "sprites": [
+        "HavenFall-decorate-02_66",
+        "HavenFall-decorate-02_71"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_66",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_62",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver02 / Painting04",
+      "sprites": [
+        "HavenFall-decorate-02_62",
+        "HavenFall-decorate-02_67"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_62",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_63",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver02 / Painting05",
+      "sprites": [
+        "HavenFall-decorate-02_63",
+        "HavenFall-decorate-02_68"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_63",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_88",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver03 / Painting01",
+      "sprites": [
+        "HavenFall-decorate-02_88"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_88",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_89",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver03 / Painting02",
+      "sprites": [
+        "HavenFall-decorate-02_89"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_89",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_90",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver03 / Painting03",
+      "sprites": [
+        "HavenFall-decorate-02_90"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_90",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_91",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver03 / Painting04",
+      "sprites": [
+        "HavenFall-decorate-02_91"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_91",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_92",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver03 / Painting05",
+      "sprites": [
+        "HavenFall-decorate-02_92"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_92",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_93",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver03 / Painting06",
+      "sprites": [
+        "HavenFall-decorate-02_93"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_93",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_96",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver04 / Painting01",
+      "sprites": [
+        "HavenFall-decorate-02_96"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_96",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_97",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver04 / Painting02",
+      "sprites": [
+        "HavenFall-decorate-02_97"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_97",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_98",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver04 / Painting03",
+      "sprites": [
+        "HavenFall-decorate-02_98"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_98",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate02_99",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-02 / ESHF_walladver04 / Painting04",
+      "sprites": [
+        "HavenFall-decorate-02_99"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate02_99",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate03_41",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-03 / ESHF_decoration",
+      "sprites": [
+        "HavenFall-decorate-03_41",
+        "HavenFall-decorate-03_42",
+        "HavenFall-decorate-03_43",
+        "HavenFall-decorate-03_44",
+        "HavenFall-decorate-03_45",
+        "HavenFall-decorate-03_50",
+        "HavenFall-decorate-03_51",
+        "HavenFall-decorate-03_52"
+      ],
+      "agent": "/root/luna_resume_friend_table2",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_41",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate03_36",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-03 / ESHF_furrack0 / case",
+      "sprites": [
+        "HavenFall-decorate-03_36",
+        "HavenFall-decorate-03_37",
+        "HavenFall-decorate-03_38",
+        "HavenFall-decorate-03_39"
+      ],
+      "agent": "/root/luna_resume_friend_table1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_36",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate03_20",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-03 / ESHF_furrack01 / Crate",
+      "sprites": [
+        "HavenFall-decorate-03_20",
+        "HavenFall-decorate-03_21"
+      ],
+      "agent": "/root/luna_resume_oil_tank",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_20",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate03_8",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-03 / ESHF_furrack02 / case",
+      "sprites": [
+        "HavenFall-decorate-03_10",
+        "HavenFall-decorate-03_11",
+        "HavenFall-decorate-03_8",
+        "HavenFall-decorate-03_9"
+      ],
+      "agent": "/root/luna_resume_office_desk",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_8",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate03_12",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-03 / ESHF_furrack03 / case",
+      "sprites": [
+        "HavenFall-decorate-03_12",
+        "HavenFall-decorate-03_13",
+        "HavenFall-decorate-03_14",
+        "HavenFall-decorate-03_15"
+      ],
+      "agent": "/root/luna_resume_unicorn",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_12",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate03_24",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-03 / ESHF_furrack04 / case",
+      "sprites": [
+        "HavenFall-decorate-03_24",
+        "HavenFall-decorate-03_25",
+        "HavenFall-decorate-03_26",
+        "HavenFall-decorate-03_27"
+      ],
+      "agent": "/root/luna_resume_boiler_table",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_24",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate03_28",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-03 / ESHF_furrack05 / case",
+      "sprites": [
+        "HavenFall-decorate-03_28",
+        "HavenFall-decorate-03_29",
+        "HavenFall-decorate-03_30",
+        "HavenFall-decorate-03_31"
+      ],
+      "agent": "/root/luna_resume_ladder",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_28",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate03_32",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-03 / ESHF_furrack06 / case",
+      "sprites": [
+        "HavenFall-decorate-03_32",
+        "HavenFall-decorate-03_33",
+        "HavenFall-decorate-03_34",
+        "HavenFall-decorate-03_35"
+      ],
+      "agent": "/root/luna_resume_boiler_chair",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_32",
+      "parent_findings": [],
+      "approved_commit": null,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "model_configuration": "Existing explicit model session retained across family handoff"
+    },
+    {
+      "slug": "havenfall_decorate03_46",
+      "pack": "cjsHavenFall3DModels",
+      "owner": "HavenFall",
+      "family": "HavenFall-decorate-03 / ESHF_sculpture01 / angle",
+      "sprites": [
+        "HavenFall-decorate-03_46",
+        "HavenFall-decorate-03_47"
+      ],
+      "agent": "/root/luna_resume_sundries1",
+      "status": "Refining / reference matching",
+      "artifacts": ".runtime/model-quality/agent-rolling/havenfall_decorate03_46",
       "parent_findings": [],
       "approved_commit": null,
       "model": "gpt-6-luna",
@@ -20766,8 +21776,10 @@
     },
     {
       "family": "community_plant_containers2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/community-plant-containers2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/community-plant-containers2-parent",
+      "parent_findings": "Root independent closure rejects horizontal soil planes with valence3; frozen serialized_qa.py excluded those planes/edges and falsely reported complete closure. Root replaces with finite soil volumes and applies uniform all-triangle closure. Original remains frozen; no builder fix return.",
+      "approved_commit": "bb1aa0de0b590ce87a21d7d79d76f8f81af18609"
     },
     {
       "family": "community_industrial_cartboxes",
@@ -22697,14 +23709,290 @@
       "family": "havenfall_decorate01_47",
       "status": "Parent finishing / independent review",
       "artifacts": ".runtime/model-quality/havenfall-decorate01-47-parent"
+    },
+    {
+      "family": "havenfall_decorate01_104",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate01-104-parent"
+    },
+    {
+      "family": "havenfall_decorate01_48",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate01-48-parent"
+    },
+    {
+      "family": "havenfall_decorate01_56",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate01-56-parent"
+    },
+    {
+      "family": "havenfall_decorate01_83",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate01-83-parent"
+    },
+    {
+      "family": "havenfall_decorate01_59",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate01-59-parent"
+    },
+    {
+      "family": "havenfall_decorate01_87",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate01-87-parent"
+    },
+    {
+      "family": "havenfall_decorate01_85",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate01-85-parent"
+    },
+    {
+      "family": "havenfall_decorate02_80",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-80-parent"
+    },
+    {
+      "family": "havenfall_decorate02_82",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-82-parent"
+    },
+    {
+      "family": "havenfall_decorate01_102",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate01-102-parent"
+    },
+    {
+      "family": "havenfall_decorate02_10",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-10-parent"
+    },
+    {
+      "family": "havenfall_decorate02_72",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-72-parent"
+    },
+    {
+      "family": "havenfall_decorate02_84",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-84-parent"
+    },
+    {
+      "family": "havenfall_decorate02_14",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-14-parent"
+    },
+    {
+      "family": "havenfall_decorate02_74",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-74-parent"
+    },
+    {
+      "family": "havenfall_decorate02_86",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-86-parent"
+    },
+    {
+      "family": "havenfall_decorate02_8",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-8-parent"
+    },
+    {
+      "family": "havenfall_decorate02_16",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-16-parent"
+    },
+    {
+      "family": "havenfall_decorate02_12",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-12-parent"
+    },
+    {
+      "family": "havenfall_decorate02_18",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-18-parent"
+    },
+    {
+      "family": "havenfall_decorate02_24",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-24-parent"
+    },
+    {
+      "family": "havenfall_decorate02_28",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-28-parent"
+    },
+    {
+      "family": "havenfall_decorate02_76",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-76-parent"
+    },
+    {
+      "family": "havenfall_decorate02_26",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-26-parent"
+    },
+    {
+      "family": "havenfall_decorate02_22",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-22-parent"
+    },
+    {
+      "family": "havenfall_decorate02_20",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-20-parent"
+    },
+    {
+      "family": "havenfall_decorate02_32",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-32-parent"
+    },
+    {
+      "family": "havenfall_decorate02_78",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-78-parent"
+    },
+    {
+      "family": "havenfall_decorate02_34",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-34-parent",
+      "parent_findings": "Frozen report discloses source-light-oriented front normals rather than real geometric normals (outward dots .3/.4). Root must personally restore actual geometric normals and remeasure material exposure/clipping before approval. No fixes returned."
+    },
+    {
+      "family": "havenfall_decorate02_40",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-40-parent"
+    },
+    {
+      "family": "havenfall_decorate02_36",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-36-parent"
+    },
+    {
+      "family": "havenfall_decorate02_30",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-30-parent"
+    },
+    {
+      "family": "havenfall_decorate02_38",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-38-parent"
+    },
+    {
+      "family": "havenfall_decorate02_56",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-56-parent"
+    },
+    {
+      "family": "havenfall_decorate02_42",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-42-parent"
+    },
+    {
+      "family": "havenfall_decorate02_64",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-64-parent"
+    },
+    {
+      "family": "havenfall_decorate02_50",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-50-parent"
+    },
+    {
+      "family": "havenfall_decorate02_48",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-48-parent"
+    },
+    {
+      "family": "havenfall_decorate02_88",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-88-parent"
+    },
+    {
+      "family": "havenfall_decorate02_46",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-46-parent"
+    },
+    {
+      "family": "havenfall_decorate02_62",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-62-parent"
+    },
+    {
+      "family": "havenfall_decorate02_49",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-49-parent"
+    },
+    {
+      "family": "havenfall_decorate02_63",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-63-parent"
+    },
+    {
+      "family": "havenfall_decorate02_65",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-65-parent"
+    },
+    {
+      "family": "havenfall_decorate02_47",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-47-parent"
+    },
+    {
+      "family": "havenfall_decorate02_66",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-66-parent"
+    },
+    {
+      "family": "havenfall_decorate02_89",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-89-parent"
+    },
+    {
+      "family": "havenfall_decorate02_90",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-90-parent"
+    },
+    {
+      "family": "havenfall_decorate02_92",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-92-parent"
+    },
+    {
+      "family": "havenfall_decorate02_91",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-91-parent"
+    },
+    {
+      "family": "havenfall_decorate02_93",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-93-parent"
+    },
+    {
+      "family": "havenfall_decorate02_99",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-99-parent"
+    },
+    {
+      "family": "havenfall_decorate02_97",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-97-parent"
+    },
+    {
+      "family": "havenfall_decorate02_96",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-96-parent"
+    },
+    {
+      "family": "havenfall_decorate02_98",
+      "status": "Parent finishing / independent review",
+      "artifacts": ".runtime/model-quality/havenfall-decorate02-98-parent"
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine nine Community planted containers with rooted foliage and owned finishes committed; continuous parent reviews and immediate individual handoffs continue.",
-    "asset_commit": "380ade3c7f3399233c846f990d19bedc661fe3d2",
-    "last_approved_asset_commit": "380ade3c7f3399233c846f990d19bedc661fe3d2",
-    "visual_evidence": ".runtime/model-quality/community-plant-containers1-pack-review-v1",
-    "native_log": ".runtime/model-quality/community-plant-containers1-build.log",
+    "status": "Refine Community garden containers, flowers and growing racks committed; continuous parent reviews and immediate individual handoffs continue.",
+    "asset_commit": "bb1aa0de0b590ce87a21d7d79d76f8f81af18609",
+    "last_approved_asset_commit": "bb1aa0de0b590ce87a21d7d79d76f8f81af18609",
+    "visual_evidence": ".runtime/model-quality/community-plant-containers2-pack-review-v1",
+    "native_log": ".runtime/model-quality/community-plant-containers2-parent/build-v27-final.log",
     "pack": "cjsCommunityTilePack3DModels"
   },
   "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",

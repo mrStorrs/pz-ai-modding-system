@@ -433,6 +433,7 @@ from community_wheelbarrows import make as community_wheelbarrows_model
 from community_garden_objects2 import make as community_garden_objects2_model
 from community_orange_bicycle import make as community_orange_bicycle_model
 from community_plant_containers1 import make as community_plant_containers1_model
+from community_plant_containers2 import make as community_plant_containers2_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1269,6 +1270,7 @@ def build(owner, update=False, output=None):
             partial(community_garden_objects2_model, source_art=art),
             partial(community_orange_bicycle_model, source_art=art),
             partial(community_plant_containers1_model, source_art=art),
+            partial(community_plant_containers2_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
@@ -1703,9 +1705,10 @@ def build(owner, update=False, output=None):
                 count = min(count, regular_end - start)
             elif start < detail_end:
                 count = min(count, detail_end - start)
-            if owner == "UnofficialMappersCommunityTilePack" and start < 96:
-                # Measured prefix split reduces allocation without shrinking textures.
-                count = min(count, 8 if start == 0 else 96 - start)
+            if owner == "UnofficialMappersCommunityTilePack" and start < regular_end:
+                # Measured partitions keep the planted containers within nine atlas pages.
+                stops = (4, 44, 101, 197, 290, 384, regular_end)
+                count = min(count, next(stop - start for stop in stops if stop > start))
             while True:
                 group = items[start : start + count]
                 materials = {key for n, m in group for ps, key, uv in m.faces}

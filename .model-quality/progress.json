@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "380ade3c7f3399233c846f990d19bedc661fe3d2",
+      "review_commit": "bb1aa0de0b590ce87a21d7d79d76f8f81af18609",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1179,8 +1179,9 @@
             "DylansGardenStuff02_6",
             "DylansGardenStuff02_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-plant-containers2-pack-review-v1",
+          "review_commit": "bb1aa0de0b590ce87a21d7d79d76f8f81af18609"
         },
         "f8ff2e1ec0e8": {
           "label": "DylansJunkstacks01 / Junkpile",
