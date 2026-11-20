@@ -424,6 +424,7 @@ from constown_store_signs import make as constown_store_signs_model
 from constown_wall_displays import make as constown_wall_displays_model
 from estate_counters import make as estate_counters_model
 from estate_furnishings import make as estate_furnishings_model
+from estate_crate_planters import make as estate_crate_planters_model
 from estate_garden_vessels import make as estate_garden_vessels_model
 from estate_service_cabinets import make as estate_service_cabinets_model
 from estate_surfaces import make as estate_surfaces_model
@@ -935,6 +936,7 @@ def build(owner, update=False, output=None):
         for reference_model in (
             partial(estate_counters_model, source_art=art),
             partial(estate_furnishings_model, source_art=art),
+            partial(estate_crate_planters_model, source_art=art),
             partial(estate_garden_vessels_model, source_art=art),
             partial(estate_service_cabinets_model, source_art=art),
             partial(estate_surfaces_model, source_art=art),

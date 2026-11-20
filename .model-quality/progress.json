@@ -2961,7 +2961,7 @@
     },
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
-      "review_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f",
+      "review_commit": "13ffc69c4d077f2ddae99373a54544161dea81ca",
       "installed_commit": "bd3a15cb8568f10ecdf146ab2e10e59afb80c7eb",
       "runtime": "pending",
       "families": {
@@ -4402,8 +4402,9 @@
             "robin_garden01_62",
             "robin_garden01_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/crate_planters-approved/comparisons",
+          "review_commit": "13ffc69c4d077f2ddae99373a54544161dea81ca"
         },
         "4fb1ce40161a": {
           "label": "robin_garden01 / Ro-Pottery",
@@ -4593,8 +4594,9 @@
             "robin_garden02_27",
             "robin_garden02_28"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/crate_planters-approved/comparisons",
+          "review_commit": "13ffc69c4d077f2ddae99373a54544161dea81ca"
         },
         "e702a1ad62d8": {
           "label": "robin_garden02 / Ro-Pottery",

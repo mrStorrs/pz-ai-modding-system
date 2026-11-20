@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsEstate393DModels` at reviewed asset commit `f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f`.
+**Current pack** `cjsEstate393DModels` at reviewed asset commit `13ffc69c4d077f2ddae99373a54544161dea81ca`.
 
-109/188 families reviewed and committed. Latest integration: service-cabinets.
+111/188 families reviewed and committed. Latest integration: wooden-planters.
 
-[Latest visual evidence](.runtime/model-quality/estate-reference/service_cabinets-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/service_cabinets-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/estate-reference/crate_planters-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/crate_planters-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

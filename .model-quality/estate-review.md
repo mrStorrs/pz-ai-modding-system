@@ -1,11 +1,11 @@
 # cjsEstate393DModels source quality review
 
-2026-11-20. **109/188 families and 395/610 variants reviewed.**
+2026-11-20. **111/188 families and 410/610 variants reviewed.**
 
-79 families and 215 variants remain. In-game checks remain pending.
+77 families and 200 variants remain. In-game checks remain pending.
 
-Current native budget: 170,888 triangles, maximum 1,490, 12 atlas pages, 114,196,480 RGBA
-bytes with four mip levels (108.91 MiB).
+Current native budget: 191,262 triangles, maximum 1,490, 13 atlas pages, 125,337,600 RGBA
+bytes with four mip levels (119.53 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -192,3 +192,27 @@ Rollback `.runtime/model-quality/estate-service-cabinets-before-20261120-031134`
 and 7 verified configurations.
 
 Approved service-cabinets integration: `f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f`.
+
+
+## Raised wooden planters
+
+Reviewed two families and 15 variants. Each raised wood crate has individual
+slats, continuous rails, and recessed soil. The foliage has separated leaves
+and flower heads in the original colors. The 3D leaves and visible stems keep
+the planting readable from the side and rear. The densest sprite clusters use
+simpler geometry than the source art.
+
+The native exports passed with 20,524 triangles total and 1,663 closed,
+supported components. All 300 drift cases were rejected. The packed textures
+matched 61,565 sampled texels on the 15 reviewed variants and 170,733 on the
+other 595, plus 12 samples resolved at exact texel boundaries.
+
+The native pack passed all 610 bindings at 191,262
+triangles, with a 1,490 triangle maximum and 13
+shared atlas pages. The four-mip unpadded budget is 119.53 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `estate-wooden-planters-geometry-delta.json`.
+Rollback `.runtime/model-quality/estate-wooden-planters-before-20261120-032133` holds 647 verified mod files
+and 7 verified configurations.
+
+Approved wooden-planters integration: `13ffc69c4d077f2ddae99373a54544161dea81ca`.

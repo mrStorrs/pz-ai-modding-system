@@ -1,0 +1,308 @@
+"""Source-fitted raised Estate 39 planters with compact supported foliage."""
+
+from collections import defaultdict
+from math import atan2, cos, pi, sin, sqrt
+from statistics import median
+
+from PIL import Image
+
+from model_geometry import Mesh
+
+K = 78.383666
+HEIGHTS = {
+    "robin_garden01_32": 1.30,
+    "robin_garden01_33": 1.07,
+    "robin_garden01_34": 0.96,
+    "robin_garden01_35": 0.91,
+    "robin_garden01_36": 0.91,
+    "robin_garden01_37": 0.91,
+    "robin_garden01_38": 1.00,
+    "robin_garden01_39": 0.94,
+    "robin_garden01_62": 1.00,
+    "robin_garden01_63": 1.30,
+    "robin_garden02_24": 1.46,
+    "robin_garden02_25": 1.49,
+    "robin_garden02_26": 1.10,
+    "robin_garden02_27": 1.08,
+    "robin_garden02_28": 1.10,
+}
+TIGHT = {"robin_garden01_62", "robin_garden01_63"}
+SHRUBS = {
+    "robin_garden01_32",
+    "robin_garden01_63",
+    "robin_garden02_24",
+    "robin_garden02_25",
+}
+SOIL_Z = 0.338
+
+
+def swatch(images, name, label, rgb):
+    key = f"estate_planters_{name}_{label}"
+    images[key] = Image.new("RGBA", (1, 1), (*rgb, 255))
+    return key
+
+
+def shade(rgb, gain):
+    return tuple(min(255, round(c * gain)) for c in rgb)
+
+
+def source_wood(name, image, values, images):
+    candidates = [
+        p[:3]
+        for y in range(int(image.height * 0.70), image.height)
+        for x in range(image.width)
+        if (p := image.getpixel((x, y)))[3] >= 160
+    ]
+    wood = tuple(round(median(p[c] for p in candidates)) for c in range(3))
+    color = swatch(images, name, "wood", shade(wood, 1.18))
+    field = Image.new("RGBA", (128, 256), (*wood, 255))
+    field.alpha_composite(image, tuple(values[4:6]))
+    field.putdata([(*shade(p[:3], 1.21), 255) for p in field.getdata()])
+    key = f"estate_planters_{name}_wood_print"
+    images[key] = field
+    return color, key
+
+
+def project(point):
+    x, y, z = point
+    return (
+        max(0, min(1, (63.5 + 64 * (x - y)) / 127)),
+        max(0, min(1, (223.5 + 32 * (x + y) - K * z) / 255)),
+    )
+
+
+def crate(mesh, extent, wood, picture, soil):
+    a, b = extent, extent - 0.027
+    mesh.box(-a, a, -a, a, 0, 0.061, wood)
+    mesh.box(-b, b, -b, b, 0.056, 0.088, wood)
+    inside = b - 0.040
+    # The slats are finite and keep the outside lip above the recessed planting surface.
+    for side in (-1, 1):
+        for i in range(5):
+            width = 2 * b / 5
+            low = -b + i * width + 0.006
+            high = low + width - 0.012
+            lo, hi = sorted((side * inside, side * b))
+            mesh.box(low, high, lo, hi, 0.083, 0.356, wood)
+            mesh.box(lo, hi, low, high, 0.081, 0.352, wood)
+    for low, high in ((0.115, 0.163), (0.305, 0.350)):
+        mesh.box(-b, b, -b - 0.007, -inside + 0.018, low, high, wood)
+        mesh.box(-b, b, inside - 0.018, b + 0.007, low, high, wood)
+        mesh.box(
+            -b - 0.006,
+            -inside + 0.016,
+            -b + 0.002,
+            b - 0.002,
+            low + 0.002,
+            high - 0.002,
+            wood,
+        )
+        mesh.box(
+            inside - 0.016,
+            b + 0.006,
+            -b + 0.002,
+            b - 0.002,
+            low + 0.002,
+            high - 0.002,
+            wood,
+        )
+    for i, (points, material, uv) in enumerate(mesh.faces):
+        a, b, c = points[:3]
+        nx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1])
+        ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])
+        if nx + ny > 1e-7:
+            mesh.faces[i] = (points, picture, [project(p) for p in points])
+    mesh.box(
+        -inside - 0.007,
+        inside + 0.007,
+        -inside - 0.007,
+        inside + 0.007,
+        0.076,
+        SOIL_Z,
+        soil,
+    )
+
+
+def foliage_sites(image, values, extent, top):
+    bins = defaultdict(list)
+    xoff, yoff = values[4:6]
+    for y in range(round(image.height * 0.72)):
+        for x in range(image.width):
+            r, g, b, alpha = image.getpixel((x, y))
+            if alpha < 128 or max(r, g, b) < 37:
+                continue
+            green = g > r * 1.02 and g > b * 1.10
+            bright = min(r, g, b) > 139
+            colored = (r > g * 1.18 and g < 126 and r > 105) or b > g * 1.10
+            if green or bright or colored:
+                bins[(x // 13, y // 13, not green)].append(
+                    (x + xoff, y + yoff, r, g, b)
+                )
+    sites = []
+    for (_, _, bloom), pixels in sorted(bins.items()):
+        if len(pixels) < (5 if bloom else 8):
+            continue
+        u, v = [median(p[c] for p in pixels) + 0.5 for c in range(2)]
+        d = (u - 64) / 64
+        reach = 2 * extent - abs(d)
+        if reach < 0:
+            continue
+        low = max(-reach, (v - 224 + K * (SOIL_Z + 0.030)) / 32)
+        high = min(reach, (v - 224 + K * top) / 32)
+        if high <= low:
+            continue
+        offset = ((round(u) * 33 + round(v) * 71) % 97) / 97
+        diagonal = low + (high - low) * (0.2 + 0.68 * offset)
+        z = (224 + 32 * diagonal - v) / K
+        if z <= SOIL_Z + 0.006:
+            continue
+        color = tuple(round(median(p[c] for p in pixels)) for c in range(2, 5))
+        sites.append(
+            ((diagonal + d) / 2, (diagonal - d) / 2, z, color, bloom, len(pixels))
+        )
+    leaves = sorted((s for s in sites if not s[4]), key=lambda s: -s[-1])[:17]
+    flowers = sorted((s for s in sites if s[4]), key=lambda s: -s[-1])[:17]
+    return leaves, flowers
+
+
+def leaf_finish(images, name, image, values, position, tint, label):
+    u, v = project(position)
+    x, y = round(u * 127 + 0.5) - values[4], round(v * 255 + 0.5) - values[5]
+    patch = Image.new("RGBA", (14, 14), (*tint, 255))
+    for py in range(14):
+        for px in range(14):
+            sx, sy = x + px - 7, y + py - 7
+            if not (0 <= sx < image.width and 0 <= sy < image.height):
+                continue
+            color = image.getpixel((sx, sy))
+            if color[3] >= 128:
+                sample = shade(color[:3], 1.16)
+                soft = tuple(round(t * 0.72 + a * 0.28) for t, a in zip(tint, sample))
+                patch.putpixel((px, py), (*soft, 255))
+    key = f"estate_planters_{name}_leaf_{label}"
+    images[key] = patch
+    return key
+
+
+def lobe(mesh, position, extent, material):
+    x, y, z = position
+    rx, ry, rz = extent
+    cluster = Mesh()
+    cluster.ellipsoid(x, y, z, rx, ry, rz, material, 6, 3)
+    cluster.smooth({material})
+    for i, (points, _, _) in enumerate(cluster.faces):
+        uv = [
+            (
+                (atan2((b - y) / ry, (a - x) / rx) / (2 * pi) + 0.5) % 1,
+                max(0, min(1, 0.5 + 0.5 * (c - z) / rz)),
+            )
+            for a, b, c in points
+        ]
+        cluster.faces[i] = (points, material, uv)
+    mesh.add(cluster)
+
+
+def blade(mesh, position, angle, length, width, order, material):
+    x, y, z = position
+    dx, dy = cos(angle), sin(angle)
+    edge = [
+        (x - dx * length * 0.18, y - dy * length * 0.18, z),
+        (
+            x + dx * length * 0.30 + dy * width,
+            y + dy * length * 0.30 - dx * width,
+            z + order * 0.008,
+        ),
+        (x + dx * length, y + dy * length, z + order * 0.024),
+        (
+            x + dx * length * 0.43 - dy * width,
+            y + dy * length * 0.43 + dx * width,
+            z + order * 0.010,
+        ),
+    ]
+    a = (x + dx * 0.045, y + dy * 0.045, z + order * 0.012 + 0.007)
+    b = (a[0], a[1], a[2] - 0.013)
+    for i in range(4):
+        j = (i + 1) % 4
+        mesh.face([edge[i], edge[j], a], material)
+        mesh.face([edge[j], edge[i], b], material)
+
+
+def foliage(mesh, name, image, values, extent, images):
+    shrub = name in SHRUBS
+    leaves, flowers = foliage_sites(image, values, extent, HEIGHTS[name])
+    if not leaves and not flowers:
+        raise ValueError(f"Original planter has no visible foliage: {name}")
+    foliage_rgb = [
+        p[:3]
+        for p in image.getdata()
+        if p[3] >= 128 and p[1] > p[2] * 1.15 and p[1] > p[0] * 0.95 and 35 < p[1] < 115
+    ]
+    greens = (
+        tuple(round(median(p[c] for p in foliage_rgb)) for c in range(3))
+        if foliage_rgb
+        else (42, 59, 39)
+    )
+    stem = swatch(images, name, "stem", shade(greens, 0.64))
+    # Low lobes fill the plant's base behind the separately placed shoots.
+    for i in range(4):
+        th = i * (2 * pi / 4)
+        position = (extent * 0.53 * cos(th), extent * 0.53 * sin(th), SOIL_Z + 0.10)
+        art = leaf_finish(images, name, image, values, position, greens, f"base_{i}")
+        lobe(mesh, position, (extent * 0.43, extent * 0.43, 0.12), art)
+    if shrub:
+        flowers = flowers[:3]
+        leaves = leaves[:15]
+    else:
+        leaves = leaves[:5]
+        flowers = flowers[:12]
+    for i, (x, y, z, color, bloom, area) in enumerate(leaves + flowers):
+        root = (x * 0.63, y * 0.63, SOIL_Z - 0.028)
+        point = (x, y, z)
+        mesh.segment(root, point, 0.008 if not bloom else 0.005, stem, 4)
+        paint = leaf_finish(images, name, image, values, point, shade(color, 1.10), i)
+        size = min(0.107, 0.064 + sqrt(area) * 0.004)
+        if bloom:
+            mesh.ellipsoid(x, y, z, size * 0.63, size * 0.63, size * 0.48, paint, 6, 2)
+            if i % 2 == 0:
+                for petal in range(3):
+                    blade(
+                        mesh,
+                        point,
+                        i * 2.4 + petal * 2 * pi / 3,
+                        size * 0.84,
+                        size * 0.26,
+                        1,
+                        paint,
+                    )
+            core = swatch(images, name, f"center_{i}", shade(color, 0.79))
+            mesh.ellipsoid(
+                x, y, z + size * 0.35, size * 0.25, size * 0.25, size * 0.24, core, 5, 2
+            )
+        else:
+            lobe(mesh, point, (size * 0.83, size * 0.69, size * 0.62), paint)
+            phi = i * 2.399963
+            blade(mesh, point, phi, size * 1.31, size * 0.32, 1, paint)
+            blade(mesh, point, phi + 2.43, size * 1.18, size * 0.27, -1, paint)
+
+    for i, (x, y, z, color, _, area) in enumerate(flowers[::3]):
+        stem_position = (x * 0.8, y * 0.8, SOIL_Z + (z - SOIL_Z) * 0.58)
+        art = leaf_finish(
+            images, name, image, values, stem_position, greens, f"under_{i}"
+        )
+        mesh.segment((x * 0.6, y * 0.6, SOIL_Z - 0.023), stem_position, 0.006, stem, 4)
+        lobe(mesh, stem_position, (extent * 0.28, extent * 0.27, 0.082), art)
+
+
+def make(owner, name, props, values, image, images, source_art=None):
+    if owner != "Estate 39" or name not in HEIGHTS:
+        return None
+    extent = 0.318 if name in TIGHT else 0.46
+    wood, picture = source_wood(name, image, values, images)
+    soil = swatch(images, name, "soil", (47, 43, 31))
+    mesh = Mesh()
+    crate(mesh, extent, wood, picture, soil)
+    foliage(mesh, name, image, values, extent - 0.012, images)
+    return (
+        mesh,
+        "Raised plank planter with solid rails, recessed soil, and individually supported source-colored leaves and flowers",
+    )
