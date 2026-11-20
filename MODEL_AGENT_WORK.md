@@ -1,14 +1,12 @@
 # Model agent work tracker
 
-User-authorized workflow: at most nine builders/refiners plus the parent (ten active threads total).
-Builders iteratively refine to the reference before handoff. The parent owns final independent review, final fixes, integration and commit.
-Current builder model: `gpt-6-luna`; reasoning: `high`. Configure explicitly rather than relying on defaults.
-Builder refinement follows [the current contract](.model-quality/BUILDER_CONTRACT.md). Final-review fixes stay with the parent.
+Current workflow is solo. Codex handles each model from construction through review and integration.
+Paused at 57/252 HavenFall families. Market props committed. Thirty-two Storage-01 cabinet, counter and carton variants pass the first solo finishing checks. The alternate paint trial exceeded the standalone atlas budget. Resume with source-fit and packed checks; drafts are preserved.
+The assignments below preserve prior builder evidence for direct review.
 
-A draft is not a completed model. Only parent-approved commits enter [the completion ledger](MODEL_QUALITY_PROGRESS.md).
-Continuous workflow: after reviewing and finishing a handoff, immediately assign a different family to that released builder. Checkpoints do not stop the work.
+Only approved commits count toward [model completion](MODEL_QUALITY_PROGRESS.md).
 
-## Rolling family assignments
+## Recorded family assignments
 
 | Builder / refiner | Pack | Family | Variants | Status | Artifacts | Parent approval |
 |---|---|---|---:|---|---|---|
@@ -1105,7 +1103,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flowershopwooden01 / table | 2 | Parent finishing / independent review | [havenfall_f_wallvines02_80](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_80/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flowershopwooden02 / table | 4 | Parent finishing / independent review | [havenfall_f_wallvines02_82](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_82/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flowershopwooden2 / seat | 2 | Parent finishing / independent review | [havenfall_f_wallvines02_62](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_62/REPORT.md) | Pending |
-| /root/luna_resume_boiler_table | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_gardentools01 / Shelves | 4 | Refining / reference matching | [havenfall_f_wallvines02_68](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_68/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_gardentools01 / Shelves | 4 | Parent finishing / frozen handoff | [havenfall_f_wallvines02_68](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_68/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_gardentools02 / Shelves | 2 | Parent finishing / independent review | [havenfall_f_wallvines02_88](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_88/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-1 | 1 | Approved / committed | [havenfall_f_wallvines03_40](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_40/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
 | /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-2 | 1 | Approved / committed | [havenfall_f_wallvines03_41](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_41/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
@@ -1131,15 +1129,15 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_ladder | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-4 | 1 | Approved / committed | [havenfall_f_wallvines03_19](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_19/REPORT.md) | f30b1477b54a07e4b92a8b647a9be8bcf8346c43 |
 | /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-5 | 1 | Approved / committed | [havenfall_f_wallvines03_20](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_20/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
 | /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-6 | 1 | Approved / committed | [havenfall_f_wallvines03_21](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_21/REPORT.md) | f30b1477b54a07e4b92a8b647a9be8bcf8346c43 |
-| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_flowerwall / case | 4 | Refining / reference matching | [havenfall_f_wallvines03_8](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_8/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsHavenFall3DModels | HavenFall-fences-01 | 4 | Refining / reference matching | [havenfall_fences01_8](.runtime/model-quality/agent-rolling/havenfall_fences01_8/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_escape well | 3 | Refining / reference matching | [havenfall_fences01_16](.runtime/model-quality/agent-rolling/havenfall_fences01_16/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_Metal / Wall01 | 4 | Refining / reference matching | [havenfall_fences01_32](.runtime/model-quality/agent-rolling/havenfall_fences01_32/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_Metal / Wall02 | 3 | Refining / reference matching | [havenfall_fences01_33](.runtime/model-quality/agent-rolling/havenfall_fences01_33/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_flowerwall / case | 4 | Parent finishing / interrupted builder draft | [havenfall_f_wallvines03_8](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_8/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsHavenFall3DModels | HavenFall-fences-01 | 4 | Parent finishing / interrupted builder draft | [havenfall_fences01_8](.runtime/model-quality/agent-rolling/havenfall_fences01_8/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_escape well | 3 | Parent finishing / frozen handoff | [havenfall_fences01_16](.runtime/model-quality/agent-rolling/havenfall_fences01_16/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_Metal / Wall01 | 4 | Parent finishing / interrupted builder draft | [havenfall_fences01_32](.runtime/model-quality/agent-rolling/havenfall_fences01_32/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_Metal / Wall02 | 3 | Parent finishing / interrupted builder draft | [havenfall_fences01_33](.runtime/model-quality/agent-rolling/havenfall_fences01_33/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_Metalpillar / Wall03 | 1 | Parent finishing / independent review | [havenfall_fences01_36](.runtime/model-quality/agent-rolling/havenfall_fences01_36/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_fence01 / line | 4 | Refining / reference matching | [havenfall_fences01_2](.runtime/model-quality/agent-rolling/havenfall_fences01_2/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_fence02 / line | 4 | Refining / reference matching | [havenfall_fences01_25](.runtime/model-quality/agent-rolling/havenfall_fences01_25/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_line / shape | 2 | Refining / reference matching | [havenfall_fences01_30](.runtime/model-quality/agent-rolling/havenfall_fences01_30/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_fence01 / line | 4 | Parent finishing / interrupted builder draft | [havenfall_fences01_2](.runtime/model-quality/agent-rolling/havenfall_fences01_2/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_fence02 / line | 4 | Parent finishing / interrupted builder draft | [havenfall_fences01_25](.runtime/model-quality/agent-rolling/havenfall_fences01_25/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_line / shape | 2 | Parent finishing / interrupted builder draft | [havenfall_fences01_30](.runtime/model-quality/agent-rolling/havenfall_fences01_30/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -2092,14 +2090,12 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **havenfall_f_wallvines02_86** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines02-86-parent`.
 - **havenfall_fences01_36** — Parent finishing / independent review; `.runtime/model-quality/havenfall-fences01-36-parent`.
 
-## Gate before immediate reassignment
+## Model review and integration
 
-- Builders must iterate actual-export/source comparisons and resolve visible mismatches before handoff.
-- Compare all supplied art variants and assembled source/before/exported front, rear and side views.
-- Fix source fidelity, geometry, UVs, winding, floor/grid alignment, overlapping faces and budgets inline.
-- Run family-only native loading and relevant offline probes; record remaining in-game checks separately.
-- Immediately give that builder a DIFFERENT family after parent approval; do not wait for other handoffs or a shared pack rebuild.
-- Integration is separate: validate the full shared pack and exported atlas views, commit approved assets/generators, then credit exact sprite coverage. Install only a complete reviewed pack with the game closed and fresh verified rollback.
+- Compare all supplied art variants and inspect exported front, rear and side views, including assemblies.
+- Check source fidelity, geometry, UVs, winding, floor/grid alignment, overlapping faces and budgets.
+- Run family-only native loading and relevant offline probes. Record remaining in-game checks separately.
+- Validate the full pack and exported atlas before committing. Install a fully reviewed pack with the game closed and fresh verified mod/config rollback.
 
 Starting checkpoint: Raccoon City 58/568 families, 198/1,621 variants; 3/14 packs complete.
 The approved Raccoon asset worktree begins at `10cd8f5`; live remains at `23726e0`.

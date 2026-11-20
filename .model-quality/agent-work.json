@@ -1,10 +1,10 @@
 {
-  "thread_limit": 10,
-  "build_slots": 9,
+  "thread_limit": 1,
+  "build_slots": 0,
   "finishing_owner": "parent",
   "fixes_returned_to_agents": false,
-  "batch": "Rolling",
-  "pack": "cjsRaccoonCity3DModels",
+  "batch": "Solo",
+  "pack": "cjsHavenFall3DModels",
   "assignments": [
     {
       "slug": "frozen_display",
@@ -20019,7 +20019,7 @@
         "HavenFall-f_wallvines-02_71"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / frozen handoff",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines02_68",
       "parent_findings": [],
       "approved_commit": null,
@@ -20465,7 +20465,7 @@
         "HavenFall-f_wallvines-03_9"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / interrupted builder draft",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_f_wallvines03_8",
       "parent_findings": [],
       "approved_commit": null,
@@ -20485,7 +20485,7 @@
         "HavenFall-fences-01_8"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / interrupted builder draft",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_fences01_8",
       "parent_findings": [],
       "approved_commit": null,
@@ -20504,7 +20504,7 @@
         "HavenFall-fences-01_18"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / frozen handoff",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_fences01_16",
       "parent_findings": [],
       "approved_commit": null,
@@ -20524,7 +20524,7 @@
         "HavenFall-fences-01_38"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / interrupted builder draft",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_fences01_32",
       "parent_findings": [],
       "approved_commit": null,
@@ -20543,7 +20543,7 @@
         "HavenFall-fences-01_39"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / interrupted builder draft",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_fences01_33",
       "parent_findings": [],
       "approved_commit": null,
@@ -20580,7 +20580,7 @@
         "HavenFall-fences-01_9"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / interrupted builder draft",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_fences01_2",
       "parent_findings": [],
       "approved_commit": null,
@@ -20600,7 +20600,7 @@
         "HavenFall-fences-01_29"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / interrupted builder draft",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_fences01_25",
       "parent_findings": [],
       "approved_commit": null,
@@ -20618,7 +20618,7 @@
         "HavenFall-fences-01_31"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Refining / reference matching",
+      "status": "Parent finishing / interrupted builder draft",
       "artifacts": ".runtime/model-quality/agent-rolling/havenfall_fences01_30",
       "parent_findings": [],
       "approved_commit": null,
@@ -25447,18 +25447,18 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "Refine six HavenFall market and storage prop families committed; continuous parent reviews and immediate individual handoffs continue.",
+    "status": "Paused at 57/252 HavenFall families. Market props committed. Thirty-two Storage-01 cabinet, counter and carton variants pass the first solo finishing checks. The alternate paint trial exceeded the standalone atlas budget. Resume with source-fit and packed checks; drafts are preserved.",
     "asset_commit": "e1c01cbab360f2a268fe1cdd0becf07020c9d244",
     "last_approved_asset_commit": "e1c01cbab360f2a268fe1cdd0becf07020c9d244",
     "visual_evidence": ".runtime/model-quality/havenfall-market-storage-props-pack-review-v1",
     "native_log": ".runtime/model-quality/havenfall-market-storage-props-parent/full-build-v4.log",
     "pack": "cjsHavenFall3DModels"
   },
-  "workflow": "Nine builders independently build/refine/validate; parent final review and final fixes; immediate individual reassignment after parent approval; integration separate",
+  "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",
   "builder_responsibility": "Build and iteratively refine against original references before final handoff",
   "handoff_contract": ".model-quality/BUILDER_CONTRACT.md",
-  "workflow_updated_by": "CJ: agents refine until matched; retain threads, 2026-11-17",
+  "workflow_updated_by": "CJ requested solo model work and paused the goal on 2026-11-19.",
   "builder_model": "gpt-6-luna",
   "builder_reasoning_effort": "high",
   "model_switch": {

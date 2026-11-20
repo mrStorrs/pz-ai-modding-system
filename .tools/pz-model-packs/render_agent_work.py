@@ -17,18 +17,24 @@ if data.get("builder_model"):
         for a in pending
     )
 assert data["finishing_owner"] == "parent" and data["fixes_returned_to_agents"] is False
-lines = [
-    "# Model agent work tracker",
+lines = ["# Model agent work tracker", ""]
+if data["build_slots"]:
+    lines += [
+        "Builders refine each family before handoff. The parent reviews, fixes, validates and integrates each candidate.",
+        f"Builder limit {data['build_slots']}. Model `{data.get('builder_model', 'inherited')}`, reasoning `{data.get('builder_reasoning_effort', 'inherited')}`.",
+        "Builder refinement follows [the handoff contract](.model-quality/BUILDER_CONTRACT.md).",
+    ]
+else:
+    lines += [
+        "Current workflow is solo. Codex handles each model from construction through review and integration.",
+        data["finishing_checkpoint"]["status"],
+        "The assignments below preserve prior builder evidence for direct review.",
+    ]
+lines += [
     "",
-    "User-authorized workflow: at most nine builders/refiners plus the parent (ten active threads total).",
-    "Builders iteratively refine to the reference before handoff. The parent owns final independent review, final fixes, integration and commit.",
-    f"Current builder model: `{data.get('builder_model', 'inherited')}`; reasoning: `{data.get('builder_reasoning_effort', 'inherited')}`. Configure explicitly rather than relying on defaults.",
-    "Builder refinement follows [the current contract](.model-quality/BUILDER_CONTRACT.md). Final-review fixes stay with the parent.",
+    "Only approved commits count toward [model completion](MODEL_QUALITY_PROGRESS.md).",
     "",
-    "A draft is not a completed model. Only parent-approved commits enter [the completion ledger](MODEL_QUALITY_PROGRESS.md).",
-    "Continuous workflow: after reviewing and finishing a handoff, immediately assign a different family to that released builder. Checkpoints do not stop the work.",
-    "",
-    "## Rolling family assignments",
+    "## Recorded family assignments",
     "",
     "| Builder / refiner | Pack | Family | Variants | Status | Artifacts | Parent approval |",
     "|---|---|---|---:|---|---|---|",
@@ -50,14 +56,12 @@ for a in data["parent_queue"]:
     lines.append(f"- **{a['family']}** — {a['status']}; `{a['artifacts']}`.")
 lines += [
     "",
-    "## Gate before immediate reassignment",
+    "## Model review and integration",
     "",
-    "- Builders must iterate actual-export/source comparisons and resolve visible mismatches before handoff.",
-    "- Compare all supplied art variants and assembled source/before/exported front, rear and side views.",
-    "- Fix source fidelity, geometry, UVs, winding, floor/grid alignment, overlapping faces and budgets inline.",
-    "- Run family-only native loading and relevant offline probes; record remaining in-game checks separately.",
-    "- Immediately give that builder a DIFFERENT family after parent approval; do not wait for other handoffs or a shared pack rebuild.",
-    "- Integration is separate: validate the full shared pack and exported atlas views, commit approved assets/generators, then credit exact sprite coverage. Install only a complete reviewed pack with the game closed and fresh verified rollback.",
+    "- Compare all supplied art variants and inspect exported front, rear and side views, including assemblies.",
+    "- Check source fidelity, geometry, UVs, winding, floor/grid alignment, overlapping faces and budgets.",
+    "- Run family-only native loading and relevant offline probes. Record remaining in-game checks separately.",
+    "- Validate the full pack and exported atlas before committing. Install a fully reviewed pack with the game closed and fresh verified mod/config rollback.",
     "",
     "Starting checkpoint: Raccoon City 58/568 families, 198/1,621 variants; 3/14 packs complete.",
     "The approved Raccoon asset worktree begins at `10cd8f5`; live remains at `23726e0`.",
