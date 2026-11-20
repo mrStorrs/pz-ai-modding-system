@@ -151,3 +151,13 @@ placement and frame-time results are still pending.
 
 All 14 model packs are at their reviewed live commits. The ledger contains
 1,849 completed families and 7,091 in-scope variants.
+
+## Tabletop placement correction
+
+The catalogue-wide surface-offset audit found four desktop computer placements
+and one striped table lamp entirely below their supports. The export now
+compensates for the offsets recorded by the native tile loader. All ten
+floor and tabletop cases passed through stock Zomboid stacking and Viewpoint
+mesh placement. All 986 bindings and 317 offline tests passed. Asset commit
+21e4eda28f6dff43a17b59cf2cf8d825d809e9f7 is staged for installation after the game closes. See the
+[native placement audit](/home/cjstorrs/projects/game-mods/zomboid/.runtime/begonia-tv-diagnosis/willow-placement-after.log).

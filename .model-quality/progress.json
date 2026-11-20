@@ -22084,7 +22084,7 @@
     },
     "cjsWillowbrookBastion3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsWillowbrookBastion3DModels",
-      "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de",
+      "review_commit": "21e4eda28f6dff43a17b59cf2cf8d825d809e9f7",
       "installed_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de",
       "runtime": "pending",
       "families": {
@@ -22220,8 +22220,8 @@
             "ZDElectronics01_15"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
-          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
+          "evidence": ".runtime/begonia-tv-diagnosis/willow-placement-after.log",
+          "review_commit": "21e4eda28f6dff43a17b59cf2cf8d825d809e9f7"
         },
         "07ea0b0191c1": {
           "label": "ZDElectronics01 / WDesktop / Computer",
@@ -22230,8 +22230,8 @@
             "ZDElectronics01_1"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
-          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
+          "evidence": ".runtime/begonia-tv-diagnosis/willow-placement-after.log",
+          "review_commit": "21e4eda28f6dff43a17b59cf2cf8d825d809e9f7"
         },
         "f0997407fecd": {
           "label": "ZDGardenStuff01 / ST",
@@ -23146,8 +23146,8 @@
             "zhb6_43"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/willow-reference/final_assets-approved/comparisons",
-          "review_commit": "4611dfb4a62473e57315b5eeed90200b17abb1de"
+          "evidence": ".runtime/begonia-tv-diagnosis/willow-placement-after.log",
+          "review_commit": "21e4eda28f6dff43a17b59cf2cf8d825d809e9f7"
         },
         "fcae50aba90c": {
           "label": "zhb6 / Wooden / Counter",
