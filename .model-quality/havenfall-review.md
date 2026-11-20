@@ -1,10 +1,10 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **51/252 families and 81/836 variants reviewed.**
+2026-11-19. **57/252 families and 97/836 variants reviewed.**
 
-201 families and 755 variants are not yet completed. In-game checks remain pending.
+195 families and 739 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 124,034 triangles, maximum 3,824, 9 atlas pages, 66,846,720 RGBA
+Current native budget: 133,844 triangles, maximum 3,980, 9 atlas pages, 66,846,720 RGBA
 bytes with four mip levels (63.75 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -208,3 +208,23 @@ Rollback `.runtime/model-quality/havenfall-green-produce-baskets-before-20261119
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved green-produce-baskets integration: `acd0557e4f6553f0d7a26cabe2346523e33e8cd2`.
+
+
+### HavenFall market and storage props
+
+I compared all sixteen sprites with their individual source art and neutral, front, rear and side renders. The fallen crates have shaped frames, real slats and an attached back wall. The collapsed display has two broad fitted panels, lower bracing and short feet. The carton has an actual recessed handle and a tape strip on its lid seam. The loose produce has small solid contact patches with the original leaf-edge transparency. I joined the turntable controls and kettle handle and lid details to their housings. The toy car has supported wheel hubs, axles, bumpers, seat, steering wheel, headlights and fenders.
+
+The packed builds use 10,704 triangles. All 476 outward closed parts pass the ground and physical support checks. The fixed-camera source overlap averages 0.845, with matched RGB error 6.60. Thin source-painted fruit leaves and the two partly collapsed boxes account for the largest silhouette differences. The four opposite view tests use individually sampled colors; the smallest hardware and the unseen surfaces are inferred. All 96 mutated source inputs were rejected and the 108 local material fields were identical in reversed generation order.
+
+The packed atlas matched 32,108 target and 123,137 outside-family RGBA samples. Seven further samples are within rounding tolerance at texel boundaries.
+
+Full native loading passes 836 bindings, zero unresolved, 133,844
+triangles, max 3,980, 9 pages and 63.75 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-market-storage-props-geometry-delta.json` verifies all 820 outside-target
+vertex/normal streams and source metadata against acd0557e4f6553f0d7a26cabe2346523e33e8cd2. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-market-storage-props-before-20261119-205547` contains 867 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved market-storage-props integration: `e1c01cbab360f2a268fe1cdd0becf07020c9d244`.

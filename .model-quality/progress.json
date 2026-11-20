@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "acd0557e4f6553f0d7a26cabe2346523e33e8cd2",
+      "review_commit": "e1c01cbab360f2a268fe1cdd0becf07020c9d244",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -5631,8 +5631,9 @@
             "HavenFall-Storage-01_54",
             "HavenFall-Storage-01_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-market-storage-props-pack-review-v1",
+          "review_commit": "e1c01cbab360f2a268fe1cdd0becf07020c9d244"
         },
         "5ced4a967aba": {
           "label": "HavenFall-Storage-01 / ESHF_Vegetable fall 02",
@@ -5640,24 +5641,27 @@
             "HavenFall-Storage-01_56",
             "HavenFall-Storage-01_57"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-market-storage-props-pack-review-v1",
+          "review_commit": "e1c01cbab360f2a268fe1cdd0becf07020c9d244"
         },
         "0dec00ebfdf0": {
           "label": "HavenFall-Storage-01 / ESHF_Vegetable_Crate01",
           "sprites": [
             "HavenFall-Storage-01_32"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-market-storage-props-pack-review-v1",
+          "review_commit": "e1c01cbab360f2a268fe1cdd0becf07020c9d244"
         },
         "c0574772bc7c": {
           "label": "HavenFall-Storage-01 / ESHF_recordCrate01",
           "sprites": [
             "HavenFall-Storage-01_80"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-market-storage-props-pack-review-v1",
+          "review_commit": "e1c01cbab360f2a268fe1cdd0becf07020c9d244"
         },
         "4dc02764a2bd": {
           "label": "HavenFall-Storage-01 / ESHF_recordDEC01",
@@ -5666,16 +5670,18 @@
             "HavenFall-Storage-01_83",
             "HavenFall-Storage-01_84"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-market-storage-props-pack-review-v1",
+          "review_commit": "e1c01cbab360f2a268fe1cdd0becf07020c9d244"
         },
         "f81a14ec6884": {
           "label": "HavenFall-Storage-01 / ESHF_toycar01",
           "sprites": [
             "HavenFall-Storage-01_85"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-market-storage-props-pack-review-v1",
+          "review_commit": "e1c01cbab360f2a268fe1cdd0becf07020c9d244"
         },
         "4c1f2efcc0c3": {
           "label": "HavenFall-Storage-01 / ESHF_Vegetable basket / GB01",
