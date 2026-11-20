@@ -1,10 +1,10 @@
 # cjsEstate393DModels source quality review
 
-2026-11-20. **111/188 families and 410/610 variants reviewed.**
+2026-11-20. **115/188 families and 418/610 variants reviewed.**
 
-77 families and 200 variants remain. In-game checks remain pending.
+73 families and 192 variants remain. In-game checks remain pending.
 
-Current native budget: 191,262 triangles, maximum 1,490, 13 atlas pages, 125,337,600 RGBA
+Current native budget: 202,638 triangles, maximum 1,490, 13 atlas pages, 125,337,600 RGBA
 bytes with four mip levels (119.53 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -216,3 +216,28 @@ Rollback `.runtime/model-quality/estate-wooden-planters-before-20261120-032133` 
 and 7 verified configurations.
 
 Approved wooden-planters integration: `13ffc69c4d077f2ddae99373a54544161dea81ca`.
+
+
+## Two-pot trellis benches
+
+Reviewed four families and eight variants. They share the source bench
+proportions, four grounded legs, two open planter boxes, and a separate
+wooden lattice. The pink, yellow, green, and bronze shrubs use different
+source-derived leaf finishes, and climbing foliage attaches to the
+lattice. The lightweight foliage still leaves more of the rails visible
+than the original dense sprite clusters.
+
+The native build validated all eight scenes, with 11,456 triangles and
+1,144 closed, supported components. Source guards rejected 104 changes.
+Fixed source-view silhouette overlap ranged from 65.8% to 68.7%.
+Packed geometry and sampled texture colors matched the reviewed export.
+
+The native pack passed all 610 bindings at 202,638
+triangles, with a 1,490 triangle maximum and 13
+shared atlas pages. The four-mip unpadded budget is 119.53 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `estate-garden-trellises-geometry-delta.json`.
+Rollback `.runtime/model-quality/estate-garden-trellises-before-20261120-032829` holds 649 verified mod files
+and 7 verified configurations.
+
+Approved garden-trellises integration: `27bfb60b5443ab24884047e43f453b19815c66b5`.

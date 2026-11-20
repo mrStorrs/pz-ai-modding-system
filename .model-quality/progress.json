@@ -2961,7 +2961,7 @@
     },
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
-      "review_commit": "13ffc69c4d077f2ddae99373a54544161dea81ca",
+      "review_commit": "27bfb60b5443ab24884047e43f453b19815c66b5",
       "installed_commit": "bd3a15cb8568f10ecdf146ab2e10e59afb80c7eb",
       "runtime": "pending",
       "families": {
@@ -4424,8 +4424,9 @@
             "robin_garden01_8",
             "robin_garden01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/trellises-approved/comparisons",
+          "review_commit": "27bfb60b5443ab24884047e43f453b19815c66b5"
         },
         "c2755dddcc1c": {
           "label": "robin_garden01 / FS-02 / Ro-Pergola",
@@ -4433,8 +4434,9 @@
             "robin_garden01_10",
             "robin_garden01_11"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/trellises-approved/comparisons",
+          "review_commit": "27bfb60b5443ab24884047e43f453b19815c66b5"
         },
         "249d0c2b048f": {
           "label": "robin_garden01 / FS-03 / Ro-Pergola",
@@ -4487,8 +4489,9 @@
             "robin_garden01_22",
             "robin_garden01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/trellises-approved/comparisons",
+          "review_commit": "27bfb60b5443ab24884047e43f453b19815c66b5"
         },
         "22ae2de8223c": {
           "label": "robin_garden01 / FV-01 / Ro-Floriculture",
@@ -4623,8 +4626,9 @@
             "robin_garden02_48",
             "robin_garden02_49"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/trellises-approved/comparisons",
+          "review_commit": "27bfb60b5443ab24884047e43f453b19815c66b5"
         },
         "3b371581ae1f": {
           "label": "robin_garden02 / FS-10 / Ro-Pergola",

@@ -13655,10 +13655,10 @@
         "robin_garden01_9"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs01",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "27bfb60b5443ab24884047e43f453b19815c66b5",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -13709,10 +13709,10 @@
         "robin_garden01_11"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs02",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "27bfb60b5443ab24884047e43f453b19815c66b5",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -13817,10 +13817,10 @@
         "robin_garden01_23"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs08",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "27bfb60b5443ab24884047e43f453b19815c66b5",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -13835,10 +13835,10 @@
         "robin_garden02_49"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_garden_pergola_fs09",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "27bfb60b5443ab24884047e43f453b19815c66b5",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -23697,8 +23697,9 @@
     },
     {
       "family": "estate_garden_pergola_fs01",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs01-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs01-parent",
+      "approved_commit": "27bfb60b5443ab24884047e43f453b19815c66b5"
     },
     {
       "family": "estate_garden_floriculture",
@@ -23707,8 +23708,9 @@
     },
     {
       "family": "estate_garden_pergola_fs02",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs02-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs02-parent",
+      "approved_commit": "27bfb60b5443ab24884047e43f453b19815c66b5"
     },
     {
       "family": "estate_garden_floriculture_fv02",
@@ -23748,8 +23750,9 @@
     },
     {
       "family": "estate_garden_pergola_fs08",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs08-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs08-parent",
+      "approved_commit": "27bfb60b5443ab24884047e43f453b19815c66b5"
     },
     {
       "family": "estate_garden_pergola_fs06",
@@ -23764,8 +23767,9 @@
     },
     {
       "family": "estate_garden_pergola_fs09",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs09-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-garden-pergola-fs09-parent",
+      "approved_commit": "27bfb60b5443ab24884047e43f453b19815c66b5"
     },
     {
       "family": "estate_garden_floriculture_fv03",
@@ -25734,11 +25738,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "111/188 families reviewed and committed. Latest integration: wooden-planters.",
-    "asset_commit": "13ffc69c4d077f2ddae99373a54544161dea81ca",
-    "last_approved_asset_commit": "13ffc69c4d077f2ddae99373a54544161dea81ca",
-    "visual_evidence": ".runtime/model-quality/estate-reference/crate_planters-approved/comparisons",
-    "native_log": ".runtime/model-quality/estate-reference/crate_planters-native.log",
+    "status": "115/188 families reviewed and committed. Latest integration: garden-trellises.",
+    "asset_commit": "27bfb60b5443ab24884047e43f453b19815c66b5",
+    "last_approved_asset_commit": "27bfb60b5443ab24884047e43f453b19815c66b5",
+    "visual_evidence": ".runtime/model-quality/estate-reference/trellises-approved/comparisons",
+    "native_log": ".runtime/model-quality/estate-reference/trellises-native.log",
     "pack": "cjsEstate393DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",
