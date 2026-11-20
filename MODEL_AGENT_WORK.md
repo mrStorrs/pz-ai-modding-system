@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsEstate393DModels` at reviewed asset commit `5952500e2bd92221f47b95237df95839512b9461`.
+**Current pack** `cjsEstate393DModels` at reviewed asset commit `9474b34239ba34e14a1384c3f372423bdc9d56a6`.
 
-66/188 families reviewed and committed. Latest integration: furnishings-and-bath.
+80/188 families reviewed and committed. Latest integration: gardens-and-lighting.
 
-[Latest visual evidence](.runtime/model-quality/estate-reference/furnishings-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/furnishings-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/estate-reference/garden_vessels-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/garden_vessels-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

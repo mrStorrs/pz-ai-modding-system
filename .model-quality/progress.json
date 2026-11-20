@@ -2961,7 +2961,7 @@
     },
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
-      "review_commit": "5952500e2bd92221f47b95237df95839512b9461",
+      "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6",
       "installed_commit": "bd3a15cb8568f10ecdf146ab2e10e59afb80c7eb",
       "runtime": "pending",
       "families": {
@@ -3511,8 +3511,9 @@
             "robin_decoration01_38",
             "robin_decoration01_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/garden_vessels-approved/comparisons",
+          "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6"
         },
         "a9349b3850fa": {
           "label": "robin_furniture01 / Ro-MG GL-DD / Locker",
@@ -4278,8 +4279,9 @@
             "robin_furniture_light01_12",
             "robin_furniture_light01_14"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/garden_vessels-approved/comparisons",
+          "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6"
         },
         "f4925e30da3f": {
           "label": "robin_furniture_light01 / Ro-Miku MA-VT / Wardrobe",
@@ -4384,8 +4386,9 @@
             "robin_garden01_46",
             "robin_garden01_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/garden_vessels-approved/comparisons",
+          "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6"
         },
         "5ac7e920a837": {
           "label": "robin_garden01 / FS-01 / Ro-Pergola",
@@ -4494,8 +4497,9 @@
             "robin_garden01_44",
             "robin_garden01_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/garden_vessels-approved/comparisons",
+          "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6"
         },
         "75100de22a51": {
           "label": "robin_garden01 / Ro-Garden TT-BW / Table",
@@ -4505,8 +4509,9 @@
             "robin_garden01_4",
             "robin_garden01_6"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/garden_vessels-approved/comparisons",
+          "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6"
         },
         "cd605fcac3fe": {
           "label": "robin_garden02 / Ro-Floriculture",
@@ -4548,8 +4553,9 @@
             "robin_garden02_8",
             "robin_garden02_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/garden_vessels-approved/comparisons",
+          "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6"
         },
         "1c3bce0ac9eb": {
           "label": "robin_garden02 / Ro-Pergola",
@@ -4570,8 +4576,9 @@
             "robin_garden02_32",
             "robin_garden02_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/garden_vessels-approved/comparisons",
+          "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6"
         },
         "0ecfa36f604a": {
           "label": "robin_garden02 / Ro-TableFlower",
@@ -4665,8 +4672,9 @@
             "robin_light_6",
             "robin_light_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/garden_vessels-approved/comparisons",
+          "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6"
         },
         "8f841b038022": {
           "label": "robin_light / Org-Dec Light03 / Wall Lamp",
@@ -4684,16 +4692,18 @@
           "sprites": [
             "robin_light_46"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/garden_vessels-approved/comparisons",
+          "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6"
         },
         "7dd479b13ea4": {
           "label": "robin_light / Ro-Miku LKM / Shelves",
           "sprites": [
             "robin_light_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/garden_vessels-approved/comparisons",
+          "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6"
         },
         "aca4f29415db": {
           "label": "robin_light / Ro-Miku LKP / Shelves",
@@ -4754,8 +4764,9 @@
             "robin_light_34",
             "robin_light_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/garden_vessels-approved/comparisons",
+          "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6"
         },
         "6c9ece22fe58": {
           "label": "robin_light / Ro-Miku SPA-LG01 / Lights",
@@ -4765,8 +4776,9 @@
             "robin_light_26",
             "robin_light_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/garden_vessels-approved/comparisons",
+          "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6"
         },
         "aea16ff14ade": {
           "label": "robin_light / Rusty Rifle / Sign",
@@ -4792,8 +4804,9 @@
             "robin_light_36",
             "robin_light_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/garden_vessels-approved/comparisons",
+          "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6"
         },
         "f01f36362c81": {
           "label": "robin_light / Track Light W / Wall Lamp",
@@ -4801,8 +4814,9 @@
             "robin_light_38",
             "robin_light_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/garden_vessels-approved/comparisons",
+          "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6"
         },
         "ba0575365456": {
           "label": "robin_rugs01 / Ro-Miku 6B-Rug",

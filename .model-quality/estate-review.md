@@ -1,11 +1,11 @@
 # cjsEstate393DModels source quality review
 
-2026-11-20. **66/188 families and 234/610 variants reviewed.**
+2026-11-20. **80/188 families and 295/610 variants reviewed.**
 
-122 families and 376 variants remain. In-game checks remain pending.
+108 families and 315 variants remain. In-game checks remain pending.
 
-Current native budget: 83,174 triangles, maximum 1,308, 10 atlas pages, 83,558,400 RGBA
-bytes with four mip levels (79.69 MiB).
+Current native budget: 114,348 triangles, maximum 1,420, 10 atlas pages, 91,914,240 RGBA
+bytes with four mip levels (87.66 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -106,3 +106,32 @@ Rollback `.runtime/model-quality/estate-furnishings-and-bath-before-20261120-025
 and 7 verified configurations.
 
 Approved furnishings-and-bath integration: `5952500e2bd92221f47b95237df95839512b9461`.
+
+
+## Garden tables, pottery, stone arrangements, and lighting
+
+Reviewed 14 families and 61 variants. The garden workbench has a continuous
+slatted top, correct shorter bottom shelf, supported end posts, and the
+original two-cell seam. The pottery uses hollow lathed shells, source
+colors and continuous ceramic finishes around each body. The flower
+heads and leaves retain their observed silhouettes and have individual
+stems distributed in depth. All 22 Japanese rock garden variants retain
+their own stones, earth pattern, and original floor anchors. Installed
+source variants of the black cherry blossom curtain, wall track lights,
+floor lanterns, and light signs were compared at their original positions.
+
+All 896 closed components in 54 scenes passed physical support and
+outward closure checks. The paired pottery families use 1,420 triangles or
+fewer per variant. The source checks rejected 924 mutations. Native
+validation and independent packed comparisons passed, including 96,472
+texel matches on the reviewed variants and 82,186 on the other 549.
+
+The native pack passed all 610 bindings at 114,348
+triangles, with a 1,420 triangle maximum and 10
+shared atlas pages. The four-mip unpadded budget is 87.66 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `estate-gardens-and-lighting-geometry-delta.json`.
+Rollback `.runtime/model-quality/estate-gardens-and-lighting-before-20261120-025935` holds 643 verified mod files
+and 7 verified configurations.
+
+Approved gardens-and-lighting integration: `9474b34239ba34e14a1384c3f372423bdc9d56a6`.
