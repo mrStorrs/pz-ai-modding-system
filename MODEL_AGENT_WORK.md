@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsHavenFall3DModels` at reviewed asset commit `603fff45bf21d108bbbce299af980c423a43b3ee`.
+**Current pack** `cjsHavenFall3DModels` at reviewed asset commit `0a5235f34a55625fb668935107201e773fb835e4`.
 
-106/252 families reviewed and committed. Latest integration: bathroom-fixtures.
+123/252 families reviewed and committed. Latest integration: decoration-sheet-one.
 
-[Latest visual evidence](.runtime/model-quality/havenfall-bathroom-fixtures-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-bathroom-parent/full-build-approved.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/havenfall-decoration-sheet-one-pack-review-v1) · [Native verification](.runtime/model-quality/havenfall-decorate01-parent/full-build-approved.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

@@ -1,11 +1,11 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **106/252 families and 293/836 variants reviewed.**
+2026-11-19. **123/252 families and 349/836 variants reviewed.**
 
-146 families and 543 variants are not yet completed. In-game checks remain pending.
+129 families and 487 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 264,920 triangles, maximum 3,980, 12 atlas pages, 94,699,520 RGBA
-bytes with four mip levels (90.31 MiB).
+Current native budget: 390,392 triangles, maximum 4,856, 14 atlas pages, 111,411,200 RGBA
+bytes with four mip levels (106.25 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -328,3 +328,23 @@ Rollback `.runtime/model-quality/havenfall-bathroom-fixtures-before-20261119-221
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved bathroom-fixtures integration: `603fff45bf21d108bbbce299af980c423a43b3ee`.
+
+
+### HavenFall arcade machines, planted beds, dress forms, and studio props
+
+I compared the 56 exact source variants and actual front, rear and side renders. All six planted beds have finite soil, wooden retaining panels and supported growth. Individual source sections have different border ownership from the physical grid cuts. The assembled layouts have source overlap .764–.908 and all their parts are supported. The arcade models retain their specific marquees, cabinets, controls and raised cabinet pieces. The exact source geometry pairs, including the alternate arcade half, assemble without duplicates or unsupported parts. The visible source finish improves the three arcade groups from mean RGB error 22.80 to 2.43.
+
+The dress forms and two dolls keep their different original garments and lace, with finite support stands and skirt volumes. Their source overlap averages .915. Unseen cloth surfaces and some fine transparent lace remain approximate. The remaining props retain the exact books, gilt figures, flowers and studio instruments. I rebuilt the two studio strobes from the source's three measured feet, mast and inclined head. Their overlap improves from .436 to .537 with fine dark rods in the silhouette, and the full props group averages RGB error 4.45. It has 667 supported closed parts. The display group has 85 supported closed parts.
+
+All 56 native exports use 129,080 triangles, reject 336 altered source cases and reproduce all 344 local material fields in reverse order. The full atlas check matches 387,190 target and 261,290 outside samples directly. Another 50 target and 22 outside samples match on the same side of the texel boundary. The new maximum is 4,856 triangles per variant, and total texture allocation grows by 16,711,680 RGBA bytes.
+
+Full native loading passes 836 bindings, zero unresolved, 390,392
+triangles, max 4,856, 14 pages and 106.25 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-decoration-sheet-one-geometry-delta.json` verifies all 780 outside-target
+vertex/normal streams and source metadata against 603fff45bf21d108bbbce299af980c423a43b3ee. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-decoration-sheet-one-before-20261119-221739` contains 873 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved decoration-sheet-one integration: `0a5235f34a55625fb668935107201e773fb835e4`.
