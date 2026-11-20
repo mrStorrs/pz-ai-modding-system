@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsWillowbrookBastion3DModels` at reviewed asset commit `23491a804516d5d6225097ef6e5fb4f85505a735`.
+**Current pack** `cjsWillowbrookBastion3DModels` at reviewed asset commit `ccdf4c1c70a2e6465cb13ae3efca5bcda71fdc38`.
 
-77/147 families reviewed and committed. Latest integration: cabinet.
+118/147 families reviewed and committed. Latest integration: interiors.
 
-[Latest visual evidence](.runtime/model-quality/willow-reference/cabinet-approved/comparisons) · [Native verification](.runtime/model-quality/willow-reference/cabinet-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/willow-reference/interiors-approved/comparisons) · [Native verification](.runtime/model-quality/willow-reference/interiors-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

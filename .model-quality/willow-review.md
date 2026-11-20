@@ -1,11 +1,11 @@
 # cjsWillowbrookBastion3DModels source quality review
 
-2026-11-20. **77/147 families and 377/986 variants reviewed.**
+2026-11-20. **118/147 families and 516/986 variants reviewed.**
 
-70 families and 609 variants remain. In-game checks remain pending.
+29 families and 470 variants remain. In-game checks remain pending.
 
-Current native budget: 267,453 triangles, maximum 2,808, 13 atlas pages, 103,055,360 RGBA
-bytes with four mip levels (98.28 MiB).
+Current native budget: 383,749 triangles, maximum 2,808, 14 atlas pages, 114,196,480 RGBA
+bytes with four mip levels (108.91 MiB).
 These are static asset checks; in-game checks remain pending.
 All 317 offline regressions.
 
@@ -66,3 +66,34 @@ Rollback `.runtime/model-quality/willow-cabinet-before-20261120-073043` holds 1,
 and 7 verified configurations.
 
 Approved cabinet integration: `23491a804516d5d6225097ef6e5fb4f85505a735`.
+
+
+## Willowbrook seating, tables, beds, and display pieces
+
+Reviewed 42 families and all 139 variants. The domestic furniture uses rounded
+or spindle-backed seating as appropriate, upholstered cushions, physical bed
+frames and headboards, rail-supported tabletop surfaces, real cabinet openings,
+books and fittings where the sprite shows them. Visible surfaces retain the
+source colors and patterns. The source supplied two duplicate facing fields
+on the parquet table. Both model cells use the observed east-facing artwork
+and retain the original binding and tile properties.
+
+The 21 families of display figures and fragments use original painted figures
+and original sculptural inserts with compatible dimensions and poses. Their
+clothing, accessories, and sculptural details are distinct.
+
+All 106 single-tile and assembled geometry checks passed for closed faces,
+support, and local UV coordinates. The rebuilt 139 meshes matched packed
+positions and normals and all 394,116 sampled texture points. Geometry and
+texture comparisons matched for the other 847 variants, including 23 shared
+atlas texel-boundary values verified after stable rounding.
+
+The native pack passed all 986 bindings at 383,749
+triangles, with a 2,808 triangle maximum and 14
+shared atlas pages. The four-mip unpadded budget is 108.91 MiB.
+All 317 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `willow-interiors-geometry-delta.json`.
+Rollback `.runtime/model-quality/willow-interiors-before-20261120-074313` holds 1,025 verified mod files
+and 7 verified configurations.
+
+Approved interiors integration: `ccdf4c1c70a2e6465cb13ae3efca5bcda71fdc38`.

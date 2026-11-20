@@ -25976,11 +25976,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "77/147 families reviewed and committed. Latest integration: cabinet.",
-    "asset_commit": "23491a804516d5d6225097ef6e5fb4f85505a735",
-    "last_approved_asset_commit": "23491a804516d5d6225097ef6e5fb4f85505a735",
-    "visual_evidence": ".runtime/model-quality/willow-reference/cabinet-approved/comparisons",
-    "native_log": ".runtime/model-quality/willow-reference/cabinet-native.log",
+    "status": "118/147 families reviewed and committed. Latest integration: interiors.",
+    "asset_commit": "ccdf4c1c70a2e6465cb13ae3efca5bcda71fdc38",
+    "last_approved_asset_commit": "ccdf4c1c70a2e6465cb13ae3efca5bcda71fdc38",
+    "visual_evidence": ".runtime/model-quality/willow-reference/interiors-approved/comparisons",
+    "native_log": ".runtime/model-quality/willow-reference/interiors-native.log",
     "pack": "cjsWillowbrookBastion3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",
