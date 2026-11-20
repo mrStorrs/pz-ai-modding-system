@@ -15296,10 +15296,10 @@
         "robin_3"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_0",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15314,10 +15314,10 @@
         "robin_23"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_22",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15332,10 +15332,10 @@
         "robin_15"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_14",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15350,10 +15350,10 @@
         "robin_21"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_20",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15368,10 +15368,10 @@
         "robin_53"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_52",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15386,10 +15386,10 @@
         "robin_55"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_54",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15404,10 +15404,10 @@
         "robin_39"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_38",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15422,10 +15422,10 @@
         "robin_35"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_34",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15442,10 +15442,10 @@
         "robin_59"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_56",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15460,10 +15460,10 @@
         "robin_37"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_36",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15478,10 +15478,10 @@
         "robin_41"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_40",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15498,10 +15498,10 @@
         "robin_47"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_44",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15520,10 +15520,10 @@
         "robin_13"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_8",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15540,10 +15540,10 @@
         "robin_51"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_48",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15560,10 +15560,10 @@
         "robin_19"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_16",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15578,10 +15578,10 @@
         "robin_33"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_32",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15598,10 +15598,10 @@
         "robin_7"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_4",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15616,10 +15616,10 @@
         "robin_25"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_24",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15634,10 +15634,10 @@
         "robin_27"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_26",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15652,10 +15652,10 @@
         "robin_29"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_28",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -15670,10 +15670,10 @@
         "robin_31"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_30",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16496,10 +16496,10 @@
         "robin_rugs01_5"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_rugs01_0",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16518,10 +16518,10 @@
         "robin_rugs01_37"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_rugs01_32",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16540,10 +16540,10 @@
         "robin_rugs01_45"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_rugs01_40",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16560,10 +16560,10 @@
         "robin_rugs01_9"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_rugs01_8",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16580,10 +16580,10 @@
         "robin_rugs01_15"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_rugs01_12",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16600,10 +16600,10 @@
         "robin_rugs01_27"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_rugs01_24",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16620,10 +16620,10 @@
         "robin_rugs01_31"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_rugs01_28",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16640,10 +16640,10 @@
         "robin_rugs01_19"
       ],
       "agent": "/root/luna_resume_oil_tank",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_rugs01_16",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16660,10 +16660,10 @@
         "robin_rugs01_23"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_rugs01_20",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -16680,10 +16680,10 @@
         "robin_rugs01_51"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/estate_robin_rugs01_48",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -24115,8 +24115,9 @@
     },
     {
       "family": "estate_robin_22",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-22-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-22-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_furniture04_47",
@@ -24125,23 +24126,27 @@
     },
     {
       "family": "estate_robin_14",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-14-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-14-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_52",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-52-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-52-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_38",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-38-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-38-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_20",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-20-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-20-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_furniture04_32",
@@ -24150,8 +24155,9 @@
     },
     {
       "family": "estate_robin_0",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-0-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-0-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_furniture04_46",
@@ -24165,8 +24171,9 @@
     },
     {
       "family": "estate_robin_34",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-34-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-34-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_furniture04_28",
@@ -24175,74 +24182,88 @@
     },
     {
       "family": "estate_robin_44",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-44-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-44-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_16",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-16-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-16-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_36",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-36-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-36-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_40",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-40-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-40-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_48",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-48-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-48-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_54",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-54-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-54-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_24",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-24-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-24-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_4",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-4-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-4-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_30",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-30-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-30-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_26",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-26-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-26-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_8",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-8-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-8-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_56",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/estate-robin-56-parent",
-      "ownership_note": "Late old-family seam work reported after freeze; parent frozen hashes verified, late scratch not adopted. HANDOFF_DRIFT.json records redirect to current estate_decoration01_40."
+      "ownership_note": "Late old-family seam work reported after freeze; parent frozen hashes verified, late scratch not adopted. HANDOFF_DRIFT.json records redirect to current estate_decoration01_40.",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_28",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-28-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-28-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_32",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-32-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-32-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_decoration01_24",
@@ -24431,8 +24452,9 @@
     },
     {
       "family": "estate_robin_rugs01_0",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-rugs01-0-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-rugs01-0-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_light_28",
@@ -24446,8 +24468,9 @@
     },
     {
       "family": "estate_robin_rugs01_8",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-rugs01-8-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-rugs01-8-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_light_38",
@@ -24456,43 +24479,51 @@
     },
     {
       "family": "estate_robin_rugs01_12",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-rugs01-12-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-rugs01-12-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_rugs01_40",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-rugs01-40-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-rugs01-40-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_rugs01_32",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-rugs01-32-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-rugs01-32-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_rugs01_20",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-rugs01-20-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-rugs01-20-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_rugs01_28",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-rugs01-28-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-rugs01-28-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_rugs01_24",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-rugs01-24-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-rugs01-24-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_rugs01_16",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-rugs01-16-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-rugs01-16-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_rugs01_48",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/estate-robin-rugs01-48-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/estate-robin-rugs01-48-parent",
+      "approved_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
     },
     {
       "family": "estate_robin_light_0",
@@ -25634,11 +25665,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "11/188 families reviewed and committed. Latest integration: shop-and-lab-counters.",
-    "asset_commit": "d19b0dea7e76799af676568389d0b11f5dc78997",
-    "last_approved_asset_commit": "d19b0dea7e76799af676568389d0b11f5dc78997",
-    "visual_evidence": ".runtime/model-quality/estate-reference/counters-approved/comparisons",
-    "native_log": ".runtime/model-quality/estate-reference/counters-native.log",
+    "status": "42/188 families reviewed and committed. Latest integration: prints-and-rugs.",
+    "asset_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
+    "last_approved_asset_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
+    "visual_evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+    "native_log": ".runtime/model-quality/estate-reference/surfaces-native.log",
     "pack": "cjsEstate393DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",

@@ -2961,7 +2961,7 @@
     },
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
-      "review_commit": "d19b0dea7e76799af676568389d0b11f5dc78997",
+      "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698",
       "installed_commit": "bd3a15cb8568f10ecdf146ab2e10e59afb80c7eb",
       "runtime": "pending",
       "families": {
@@ -2973,8 +2973,9 @@
             "robin_2",
             "robin_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "5724b2862888": {
           "label": "robin / Ro-2B / Painting",
@@ -2982,8 +2983,9 @@
             "robin_22",
             "robin_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "6657ef1ea20b": {
           "label": "robin / Ro-Aladin / Painting",
@@ -2991,8 +2993,9 @@
             "robin_14",
             "robin_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "133cca10c280": {
           "label": "robin / Ro-Bath AP01 / Painting",
@@ -3000,8 +3003,9 @@
             "robin_20",
             "robin_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "79219cbfcf72": {
           "label": "robin / Ro-Bath AP02 / Painting",
@@ -3009,8 +3013,9 @@
             "robin_52",
             "robin_53"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "577e3429a1b9": {
           "label": "robin / Ro-Bath AP03 / Painting",
@@ -3018,8 +3023,9 @@
             "robin_54",
             "robin_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "95219e7d5817": {
           "label": "robin / Ro-Bunny Girl / Painting",
@@ -3027,8 +3033,9 @@
             "robin_38",
             "robin_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "ba55f84a9d58": {
           "label": "robin / Ro-Madame Curie / Painting",
@@ -3036,8 +3043,9 @@
             "robin_34",
             "robin_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "a936d82baf79": {
           "label": "robin / Ro-Miku AP / Painting",
@@ -3047,8 +3055,9 @@
             "robin_58",
             "robin_59"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "c9f9475453bd": {
           "label": "robin / Ro-Miku Cheongsam / Painting",
@@ -3056,8 +3065,9 @@
             "robin_36",
             "robin_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "6064f1e370cb": {
           "label": "robin / Ro-Miku Dancer / Painting",
@@ -3065,8 +3075,9 @@
             "robin_40",
             "robin_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "9616de29016a": {
           "label": "robin / Ro-Miku PorscheCGT / Painting",
@@ -3076,8 +3087,9 @@
             "robin_46",
             "robin_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "d5ac3bde14c8": {
           "label": "robin / Ro-Miku Singer / Painting",
@@ -3089,8 +3101,9 @@
             "robin_8",
             "robin_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "f45d416b4b38": {
           "label": "robin / Ro-Miku TAB / Painting",
@@ -3100,8 +3113,9 @@
             "robin_50",
             "robin_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "e7481fa1513e": {
           "label": "robin / Ro-Periodic Table / Painting",
@@ -3111,8 +3125,9 @@
             "robin_18",
             "robin_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "c3c486565a0d": {
           "label": "robin / Ro-Quiet / Painting",
@@ -3120,8 +3135,9 @@
             "robin_32",
             "robin_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "a996158e7a86": {
           "label": "robin / Ro-Zhenyue / Painting",
@@ -3131,8 +3147,9 @@
             "robin_6",
             "robin_7"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "34f04a1b0628": {
           "label": "robin / Ro01 / Painting",
@@ -3140,8 +3157,9 @@
             "robin_24",
             "robin_25"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "dc6ed2e7108b": {
           "label": "robin / Ro02 / Painting",
@@ -3149,8 +3167,9 @@
             "robin_26",
             "robin_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "beab1f492df7": {
           "label": "robin / Ro03 / Painting",
@@ -3158,8 +3177,9 @@
             "robin_28",
             "robin_29"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "da4f795451d5": {
           "label": "robin / Ro04 / Painting",
@@ -3167,8 +3187,9 @@
             "robin_30",
             "robin_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "d784e52325f1": {
           "label": "robin_cooking01 / Ro-Miku Lab-CC / Counter",
@@ -4769,8 +4790,9 @@
             "robin_rugs01_4",
             "robin_rugs01_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "275ac4b6bd7d": {
           "label": "robin_rugs01 / Ro-Miku 6GL-Rug",
@@ -4782,8 +4804,9 @@
             "robin_rugs01_36",
             "robin_rugs01_37"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "fd7e8d4d02cc": {
           "label": "robin_rugs01 / Ro-Miku 6GR-Rug",
@@ -4795,8 +4818,9 @@
             "robin_rugs01_44",
             "robin_rugs01_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "7bcb497b3eb2": {
           "label": "robin_rugs01 / Ro-Miku BR-Rug01",
@@ -4806,8 +4830,9 @@
             "robin_rugs01_8",
             "robin_rugs01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "3878b3c7af28": {
           "label": "robin_rugs01 / Ro-Miku BR-Rug02",
@@ -4817,8 +4842,9 @@
             "robin_rugs01_14",
             "robin_rugs01_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "d2ab8e4ac144": {
           "label": "robin_rugs01 / Ro-Miku SP-Rug01",
@@ -4828,8 +4854,9 @@
             "robin_rugs01_26",
             "robin_rugs01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "4b9b6632761d": {
           "label": "robin_rugs01 / Ro-Miku SP-Rug02",
@@ -4839,8 +4866,9 @@
             "robin_rugs01_30",
             "robin_rugs01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "abe567c79ed0": {
           "label": "robin_rugs01 / Ro-Miku SPA-Rug01",
@@ -4850,8 +4878,9 @@
             "robin_rugs01_18",
             "robin_rugs01_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "f97ecbb201b8": {
           "label": "robin_rugs01 / Ro-Miku SPA-Rug02",
@@ -4861,8 +4890,9 @@
             "robin_rugs01_22",
             "robin_rugs01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "8a2d15ca4be0": {
           "label": "robin_rugs01 / Ro-Miku SPA-Rug03",
@@ -4872,8 +4902,9 @@
             "robin_rugs01_50",
             "robin_rugs01_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/surfaces-approved/comparisons",
+          "review_commit": "eb2678c9c7e119de5914f7092aae94ed9b9b5698"
         },
         "41294141deea": {
           "label": "robin_stair01 / Railing",

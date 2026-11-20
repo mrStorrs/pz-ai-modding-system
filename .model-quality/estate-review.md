@@ -1,11 +1,11 @@
 # cjsEstate393DModels source quality review
 
-2026-11-20. **11/188 families and 40/610 variants reviewed.**
+2026-11-20. **42/188 families and 144/610 variants reviewed.**
 
-177 families and 570 variants remain. In-game checks remain pending.
+146 families and 466 variants remain. In-game checks remain pending.
 
-Current native budget: 31,622 triangles, maximum 1,308, 9 atlas pages, 50,483,200 RGBA
-bytes with four mip levels (48.14 MiB).
+Current native budget: 42,578 triangles, maximum 1,308, 9 atlas pages, 56,053,760 RGBA
+bytes with four mip levels (53.46 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -39,3 +39,31 @@ Rollback `.runtime/model-quality/estate-shop-and-lab-counters-before-20261120-02
 and 7 verified configurations.
 
 Approved shop-and-lab-counters integration: `d19b0dea7e76799af676568389d0b11f5dc78997`.
+
+
+## Wall paintings and rugs
+
+Reviewed all 58 painting sections and 46 rugs, grouped into 31 original
+families. Framed portraits have solid wall-contact backs and the measured
+raised edges. The wide Singer print, Dancer diptych and Ro-Miku AP artwork
+retain their joined grids and original print seams. Each rug has a closed
+thin floor-contact shell and its own source pattern. A shared geometry
+routine handles the simple prints and rugs, and their exact source crops
+remain individually guarded. The 46 rugs use 1,480 triangles total. The
+comparison passes found projected silhouette overlap of at least 93.5%
+across the 87 source scenes, with 99 supported closed components.
+
+All 104 revised variants and the other 506 matched their independent
+ground-truth mesh and packed texel checks. Both the source code and the new
+pack also reproduce the previously reviewed white counter toe rail after
+correcting an omitted material argument in the prior builder commit.
+
+The native pack passed all 610 bindings at 42,578
+triangles, with a 1,308 triangle maximum and 9
+shared atlas pages. The four-mip unpadded budget is 53.46 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `estate-prints-and-rugs-geometry-delta.json`.
+Rollback `.runtime/model-quality/estate-prints-and-rugs-before-20261120-024605` holds 641 verified mod files
+and 7 verified configurations.
+
+Approved prints-and-rugs integration: `eb2678c9c7e119de5914f7092aae94ed9b9b5698`.

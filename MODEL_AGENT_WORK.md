@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsEstate393DModels` at reviewed asset commit `d19b0dea7e76799af676568389d0b11f5dc78997`.
+**Current pack** `cjsEstate393DModels` at reviewed asset commit `eb2678c9c7e119de5914f7092aae94ed9b9b5698`.
 
-11/188 families reviewed and committed. Latest integration: shop-and-lab-counters.
+42/188 families reviewed and committed. Latest integration: prints-and-rugs.
 
-[Latest visual evidence](.runtime/model-quality/estate-reference/counters-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/counters-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/estate-reference/surfaces-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/surfaces-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
