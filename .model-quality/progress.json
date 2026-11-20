@@ -2961,7 +2961,7 @@
     },
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
-      "review_commit": "9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25",
+      "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a",
       "installed_commit": "bd3a15cb8568f10ecdf146ab2e10e59afb80c7eb",
       "runtime": "pending",
       "families": {
@@ -3336,8 +3336,9 @@
           "sprites": [
             "robin_decoration01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "54d0727f15b9": {
           "label": "robin_decoration01 / Miku Billiards",
@@ -3386,8 +3387,9 @@
             "robin_decoration01_8",
             "robin_decoration01_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "820fac31b405": {
           "label": "robin_decoration01 / Ro-Miku MBB / Deluxe",
@@ -3405,8 +3407,9 @@
             "robin_decoration01_16",
             "robin_decoration01_17"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "841deaca7788": {
           "label": "robin_decoration01 / Ro-Miku MD-FP / Dec",
@@ -3426,8 +3429,9 @@
             "robin_decoration01_46",
             "robin_decoration01_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "5e61845a216e": {
           "label": "robin_decoration01 / Ro-Miku MD-SKS / Dec",
@@ -3437,8 +3441,9 @@
             "robin_decoration01_2",
             "robin_decoration01_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "f5a4e5898172": {
           "label": "robin_decoration01 / Ro-Miku MD-WSP / Dec",
@@ -3460,8 +3465,9 @@
             "robin_decoration01_50",
             "robin_decoration01_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "d46cbb47d64b": {
           "label": "robin_decoration01 / Ro-Miku POW / Dec",
@@ -3469,8 +3475,9 @@
             "robin_decoration01_10",
             "robin_decoration01_11"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "e5b534ed6704": {
           "label": "robin_decoration01 / Ro-Miku RM-T2 / Dec",
@@ -3478,8 +3485,9 @@
             "robin_decoration01_26",
             "robin_decoration01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "215238933c55": {
           "label": "robin_decoration01 / Ro-Miku Sakura / Record Box",
@@ -3487,8 +3495,9 @@
             "robin_decoration01_44",
             "robin_decoration01_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "a5b253c58595": {
           "label": "robin_decoration01 / Ro-Miku WFM / Locker",
@@ -3626,8 +3635,9 @@
             "robin_furniture01_46",
             "robin_furniture01_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "634a06044c0c": {
           "label": "robin_furniture01 / Ro-Miku Pub-BT / Table",
@@ -3744,8 +3754,9 @@
             "robin_furniture02_48",
             "robin_furniture02_49"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "639c6f196dda": {
           "label": "robin_furniture02 / Ro-Miku GLC-02 / Box",
@@ -3753,8 +3764,9 @@
             "robin_furniture02_50",
             "robin_furniture02_51"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "75aae5e7acd2": {
           "label": "robin_furniture02 / Ro-Miku M3-T2 / Desk",
@@ -4043,8 +4055,9 @@
           "sprites": [
             "robin_furniture04_46"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "b4eff5602a4d": {
           "label": "robin_furniture04 / Ro-Miku MD-LD / Record Box",
@@ -4052,8 +4065,9 @@
             "robin_furniture04_22",
             "robin_furniture04_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "712a58893e20": {
           "label": "robin_furniture04 / Ro-Miku MD-PHP / Dec",
@@ -4137,8 +4151,9 @@
           "sprites": [
             "robin_furniture04_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "b81c1fb27557": {
           "label": "robin_furniture_light01 / Miku CSL / Cabinet",
@@ -4627,8 +4642,9 @@
           "sprites": [
             "robin_garden02_52"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
         },
         "a907a702193f": {
           "label": "robin_garden02 / FS-09 / Ro-Pergola",

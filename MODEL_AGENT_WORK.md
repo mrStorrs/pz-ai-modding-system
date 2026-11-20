@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsEstate393DModels` at reviewed asset commit `9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25`.
+**Current pack** `cjsEstate393DModels` at reviewed asset commit `9e0efe5c4c17a22c71de29400c41dddf608ddb2a`.
 
-140/188 families reviewed and committed. Latest integration: lamps-and-wall-signs.
+156/188 families reviewed and committed. Latest integration: tabletop-ornaments.
 
-[Latest visual evidence](.runtime/model-quality/estate-reference/signage-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/signage-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/estate-reference/small_displays-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/small_displays-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

@@ -1,11 +1,11 @@
 # cjsEstate393DModels source quality review
 
-2026-11-20. **140/188 families and 487/610 variants reviewed.**
+2026-11-20. **156/188 families and 519/610 variants reviewed.**
 
-48 families and 123 variants remain. In-game checks remain pending.
+32 families and 91 variants remain. In-game checks remain pending.
 
-Current native budget: 275,916 triangles, maximum 1,500, 15 atlas pages, 153,190,400 RGBA
-bytes with four mip levels (146.09 MiB).
+Current native budget: 310,402 triangles, maximum 1,500, 16 atlas pages, 172,687,360 RGBA
+bytes with four mip levels (164.69 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -342,3 +342,29 @@ Rollback `.runtime/model-quality/estate-lamps-and-wall-signs-before-20261120-035
 and 7 verified configurations.
 
 Approved lamps-and-wall-signs integration: `9fb9b99f1a6f3bcf5c9205d7825a9f83a7adfd25`.
+
+
+## Tabletop ornaments and gift displays
+
+Reviewed 16 families and 32 variants. The tea service has hollow cups,
+a continuous handle loop, and an open teapot spout. The record players
+have fitted casework, actual discs and controls, with a translucent
+cover on the POW deck. Both record crates hold separate jackets on
+their floors. The espresso machine has an open brew bay, a supported
+grate and projecting controls. The gifts, handled bottles, porcelain
+vases, record displays, bust and rover use separate supported forms.
+
+All three native scopes passed 34,974 triangles and 1,459 supported
+components across 32 scenes. Source guards rejected 236 changes. The
+full packed exports matched 104,919 sampled texels for the changed
+variants, plus three exact-boundary cases.
+
+The native pack passed all 610 bindings at 310,402
+triangles, with a 1,500 triangle maximum and 16
+shared atlas pages. The four-mip unpadded budget is 164.69 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `estate-tabletop-ornaments-geometry-delta.json`.
+Rollback `.runtime/model-quality/estate-tabletop-ornaments-before-20261120-041145` holds 653 verified mod files
+and 7 verified configurations.
+
+Approved tabletop-ornaments integration: `9e0efe5c4c17a22c71de29400c41dddf608ddb2a`.
