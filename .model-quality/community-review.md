@@ -1,11 +1,11 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **39/50 families and 142/468 variants reviewed.**
+2026-11-19. **40/50 families and 151/468 variants reviewed.**
 
-11 families and 326 variants are not yet completed. In-game checks remain pending.
+10 families and 317 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 347,990 triangles, maximum 4,962, 8 atlas pages, 38,993,920 RGBA
-bytes with four mip levels (37.19 MiB).
+Current native budget: 375,362 triangles, maximum 4,962, 8 atlas pages, 47,349,760 RGBA
+bytes with four mip levels (45.16 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -1055,3 +1055,31 @@ Rollback `.runtime/model-quality/community-orange-bicycle-before-20261119-140446
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved orange-bicycle integration: `bedb927eed8f6b943599e61860a4594dd3ca9f50`.
+
+
+### Nine source-owned planted timber containers — root final review
+
+Approved GardenStuff01_20 and22..29 from selected `community-plant-containers1-parent/refined-v24` and the exact matching production generator. Original19 is read-only timber reference, not reused tall-pot geometry: these nine retain a single-course0.86-square/0.58-high body, open mouth, raised rim and soil at0.525 filled down to the supporting floor. Root independently replaced disconnected ellipsoid leaves with finite closed6-point or12-point lobed blades whose bases join real stems; removed foliage core balls and unsupported blossoms; corrected root/branch coordinates and interpenetrations.
+
+Final enlarged source-pair review rejected earlier technically passing versions. Root redistributed28 foliage from an empty ring into a filled broad lobed mound with higher inner branches; reduced23 upper blade sizes and distributed crown radii; changed25 from64 broad leaves/four tiers to112 narrow leaves/seven tiers; rebuilt27 from a basal rosette into56 leaves supported along the flowering stalks, matched flower spread/height against the actual original pink-pixel bounds, and extended supporting stems through every flowerhead. The low ends of two upright portions initially entered the original inner timber wall; root fixed their starts at the soil surface and reran complete clearance/support proofs. Actual original pixel detail now modulates leaf coatings through wholly green/opaque owned patches, bounded relative luminance30%, with a bounded12-entry immutable-RGBA cache. Source22/23/24/26/28 forms, low dry20 and drooping yellow29 remain distinct. No camera-facing leaf normals, alpha-made solids or source padding forced opaque.
+
+Explicit source-color ownership covers timber, soil, stems, leaves, flowers and hardware. Root caught and fixed green nails caused by a generic foliage fallback; unknown material roles now fail preflight. Each variant keeps its own source coating, including real differing timber crops. Hidden timber grain comes from verified original19. Original properties/packing/RGBA and reference19 are pinned;27 changed-source negatives plus24 additional mode/reference/material-role and hardware-ownership checks pass, as do original source immutability, cold/warm/reverse deterministic geometry/descriptions/material bytes, computed-property handling, all local UVs and all-opaque fields.
+
+Final family29,492 triangles (max4,936) and82/484/414/280/278/242/290/326/86 positive closed supported components respectively. Serialized checks prove no open/duplicate/overvalent edges, outward finite normals, and actual triangle-contact/containment/coplanar rooted support paths through stems/soil/container to one floor root each. Semantic-range tests include every blade, branch and petiole: no unintended timber contacts in any variant. Actual Viewpoint native Cook/Recipe paths give floorZ0 with two finite contact triangles and0.67239998827 area each. Soil/rim first-hit probes pass for every actual packed model; opposite textured/neutral views and expanded fixed-camera alpha equality pass.
+
+Final source-size comparisons are padded and wholly unclipped. Per-variant IoU20/22/23/24/25/26/27/28/29 is0.89993/0.91494/0.82587/0.90564/0.82744/0.90222/0.85707/0.87168/0.93633; matched RGB error2.018/14.068/12.390/9.266/7.948/12.527/12.955/14.543/3.071. Individual leaf arrangements, natural crown overlap and painted shading remain approximations; several overlaps are lower than the frozen builder despite corrected physical forms. Approval is based on direct source and opposite-view review plus physical checks, not a claim of universally improved silhouette scores. Green-only coverage/bounds were separately checked during refinement so the shared planter box could not hide wrong growth.
+
+Lossless material compaction proves every nonuniform local field pixel/mode/dimension/UV unchanged and every truly uniform field collapsed to its exact RGBA value.300 material fields become152;803,438 texels become634,865 (gutter allocation input1,202,206→901,217). No texture downsampling or cross-variant replacement. Measured bounded atlas partition trials select prefix8/88 with the existing seven swaps; further bounded rebalancing found no non-growing swap. Actual full-pack allocation remains8 pages but rises38,993,920→47,349,760 four-mip RGBA bytes (+8,355,840bytes/7.96875MiB), explicitly accepted to preserve owned source detail. This is an allocation measurement, not a measured frame-time result.
+
+Final actual packed points/normals match selected v24 exactly. All88,476 target RGBA samples are exact with zero boundary exclusions; all459 outside models retain geometry/normals/properties/source metadata and345,870 actual packed RGBA samples with zero exclusions. Full build468bindings,zero unresolved,375,362 triangles,max4,962,8pages passes source/catalogue/Lua checks. All316 regressions and Ruff F821/F823 pass. The family-preview gate now immediately rejects non-string generator descriptions; root caught the earlier metadata-dictionary API mismatch before approval and documented `(Mesh, description_string)` in the skill and builder contract. No live installation or gameplay changes; whole Community pack and in-game placement/pickup/camera/frame-time validation remain pending.
+
+Full native loading passes 468 bindings, zero unresolved, 375,362
+triangles, max 4,962, 8 pages and 45.16 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-plant-containers1-geometry-delta.json` verifies all 459 outside-target
+vertex/normal streams and source metadata against bedb927eed8f6b943599e61860a4594dd3ca9f50. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-plant-containers1-before-20261119-143110` contains 497 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved plant-containers1 integration: `380ade3c7f3399233c846f990d19bedc661fe3d2`.

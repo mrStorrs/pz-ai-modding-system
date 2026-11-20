@@ -56,6 +56,8 @@ def review(module_path, names, output, approved, before):
         if result is None:
             raise ValueError("Generator rejected assigned sprite: " + name)
         mesh, description = result
+        if not isinstance(description, str):
+            raise ValueError("Generator description must be a string: " + name)
         validate_local_uv(mesh, name)
         render_props = inspected_properties(owner, name, props)
         meshes[name] = mesh

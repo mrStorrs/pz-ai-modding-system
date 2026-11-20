@@ -622,7 +622,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Green shelves | 2 | Approved / committed | [community_green_shelves](.runtime/model-quality/agent-rolling/community_green_shelves/REPORT.md) | 9860606782e2ae4aca3cfefaf4ac710b7f5dc70e |
 | /root/luna_resume_sundries1 | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Garden Fencing | 6 | Approved / committed | [community_garden_fencing](.runtime/model-quality/agent-rolling/community_garden_fencing/REPORT.md) | 063c2e8414255bb22b2c29ff084da035e5dca3de |
 | /root/luna_resume_friend_table1 | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Garden Art | 2 | Approved / committed | [community_garden_art](.runtime/model-quality/agent-rolling/community_garden_art/REPORT.md) | 95a145bb310c51ee2468f87c047ede65cea5c46c |
-| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Plant Container | 9 | Parent finishing / independent review | [community_plant_containers1](.runtime/model-quality/agent-rolling/community_plant_containers1/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Plant Container | 9 | Approved / committed | [community_plant_containers1](.runtime/model-quality/agent-rolling/community_plant_containers1/REPORT.md) | 380ade3c7f3399233c846f990d19bedc661fe3d2 |
 | /root/luna_resume_unicorn | cjsCommunityTilePack3DModels | DylansGardenStuff02 / Plant Container | 28 | Parent finishing / independent review | [community_plant_containers2](.runtime/model-quality/agent-rolling/community_plant_containers2/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsCommunityTilePack3DModels | DylansGardenStuff01 / Orange / Bicycle | 4 | Approved / committed | [community_orange_bicycle](.runtime/model-quality/agent-rolling/community_orange_bicycle/REPORT.md) | bedb927eed8f6b943599e61860a4594dd3ca9f50 |
 | /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | DylansRandomFurniture02 / Computer | 12 | Approved / committed | [community_computers](.runtime/model-quality/agent-rolling/community_computers/REPORT.md) | 1881e6e1e32e9cc876acc044786e0d047942eda5 |
@@ -988,7 +988,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-bathroom-01 / ESHF_flower_hanging2 / Sink | 4 | Parent finishing / independent review | [havenfall_bathroom01_42](.runtime/model-quality/agent-rolling/havenfall_bathroom01_42/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsHavenFall3DModels | HavenFall-bathroom-01 / ESHF_flower_lo / Toilet | 4 | Parent finishing / independent review | [havenfall_bathroom01_12](.runtime/model-quality/agent-rolling/havenfall_bathroom01_12/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-bathroom-01 / ESHF_trash_Deluxe / Shower | 2 | Parent finishing / independent review | [havenfall_bathroom01_30](.runtime/model-quality/agent-rolling/havenfall_bathroom01_30/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | cjsHavenFall3DModels | HavenFall-bathroom-01 / ESHF_trash_Large Deluxe / Bath | 8 | Refining / reference matching | [havenfall_bathroom01_24](.runtime/model-quality/agent-rolling/havenfall_bathroom01_24/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsHavenFall3DModels | HavenFall-bathroom-01 / ESHF_trash_Large Deluxe / Bath | 8 | Parent finishing / independent review | [havenfall_bathroom01_24](.runtime/model-quality/agent-rolling/havenfall_bathroom01_24/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-canopy-01 / ESHF_dark blue01 / Canopy | 10 | Parent finishing / independent review | [havenfall_canopy01_8](.runtime/model-quality/agent-rolling/havenfall_canopy01_8/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-canopy-01 / ESHF_dark blue02 / Canopy | 10 | Parent finishing / independent review | [havenfall_canopy01_9](.runtime/model-quality/agent-rolling/havenfall_canopy01_9/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsHavenFall3DModels | HavenFall-canopy-01 / ESHF_dark blue03 / Canopy | 10 | Parent finishing / independent review | [havenfall_canopy01_10](.runtime/model-quality/agent-rolling/havenfall_canopy01_10/REPORT.md) | Pending |
@@ -998,16 +998,36 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy 02 / Counter | 4 | Parent finishing / independent review | [havenfall_conuters01_17](.runtime/model-quality/agent-rolling/havenfall_conuters01_17/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy 03 / Counter | 4 | Parent finishing / independent review | [havenfall_conuters01_25](.runtime/model-quality/agent-rolling/havenfall_conuters01_25/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy 04 / Counter | 2 | Parent finishing / independent review | [havenfall_conuters01_48](.runtime/model-quality/agent-rolling/havenfall_conuters01_48/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy 05 / Counter | 2 | Refining / reference matching | [havenfall_conuters01_52](.runtime/model-quality/agent-rolling/havenfall_conuters01_52/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy 06 / Counter | 2 | Refining / reference matching | [havenfall_conuters01_56](.runtime/model-quality/agent-rolling/havenfall_conuters01_56/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy 07 / Counter | 4 | Refining / reference matching | [havenfall_conuters01_72](.runtime/model-quality/agent-rolling/havenfall_conuters01_72/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy 05 / Counter | 2 | Parent finishing / independent review | [havenfall_conuters01_52](.runtime/model-quality/agent-rolling/havenfall_conuters01_52/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy 06 / Counter | 2 | Parent finishing / independent review | [havenfall_conuters01_56](.runtime/model-quality/agent-rolling/havenfall_conuters01_56/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy 07 / Counter | 4 | Parent finishing / independent review | [havenfall_conuters01_72](.runtime/model-quality/agent-rolling/havenfall_conuters01_72/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy corner01 / Counter | 4 | Parent finishing / independent review | [havenfall_conuters01_8](.runtime/model-quality/agent-rolling/havenfall_conuters01_8/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy corner02 / Counter | 4 | Parent finishing / independent review | [havenfall_conuters01_16](.runtime/model-quality/agent-rolling/havenfall_conuters01_16/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy corner03 / Counter | 4 | Refining / reference matching | [havenfall_conuters01_24](.runtime/model-quality/agent-rolling/havenfall_conuters01_24/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy hanging 01 / Counter | 3 | Refining / reference matching | [havenfall_conuters01_32](.runtime/model-quality/agent-rolling/havenfall_conuters01_32/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy hanging 02 / Counter | 3 | Refining / reference matching | [havenfall_conuters01_35](.runtime/model-quality/agent-rolling/havenfall_conuters01_35/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy hanging 03 / Counter | 3 | Refining / reference matching | [havenfall_conuters01_40](.runtime/model-quality/agent-rolling/havenfall_conuters01_40/REPORT.md) | Pending |
-| /root/luna_resume_boiler_table | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy hanging 05 / Counter | 2 | Refining / reference matching | [havenfall_conuters01_60](.runtime/model-quality/agent-rolling/havenfall_conuters01_60/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy corner03 / Counter | 4 | Parent finishing / independent review | [havenfall_conuters01_24](.runtime/model-quality/agent-rolling/havenfall_conuters01_24/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy hanging 01 / Counter | 3 | Parent finishing / independent review | [havenfall_conuters01_32](.runtime/model-quality/agent-rolling/havenfall_conuters01_32/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy hanging 02 / Counter | 3 | Parent finishing / independent review | [havenfall_conuters01_35](.runtime/model-quality/agent-rolling/havenfall_conuters01_35/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy hanging 03 / Counter | 3 | Parent finishing / independent review | [havenfall_conuters01_40](.runtime/model-quality/agent-rolling/havenfall_conuters01_40/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy hanging 05 / Counter | 2 | Parent finishing / independent review | [havenfall_conuters01_60](.runtime/model-quality/agent-rolling/havenfall_conuters01_60/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy hanging 06 / Counter | 2 | Parent finishing / independent review | [havenfall_conuters01_64](.runtime/model-quality/agent-rolling/havenfall_conuters01_64/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-conuters-01 / ESHF_messy hanging 07 / Counter | 2 | Parent finishing / independent review | [havenfall_conuters01_68](.runtime/model-quality/agent-rolling/havenfall_conuters01_68/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_books sculpture | 1 | Parent finishing / independent review | [havenfall_decorate01_80](.runtime/model-quality/agent-rolling/havenfall_decorate01_80/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_dressing model01 | 13 | Parent finishing / independent review | [havenfall_decorate01_88](.runtime/model-quality/agent-rolling/havenfall_decorate01_88/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_flower vase | 2 | Parent finishing / independent review | [havenfall_decorate01_117](.runtime/model-quality/agent-rolling/havenfall_decorate01_117/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_golden sculpture | 2 | Parent finishing / independent review | [havenfall_decorate01_69](.runtime/model-quality/agent-rolling/havenfall_decorate01_69/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_electronic game01 / Machine | 5 | Refining / reference matching | [havenfall_decorate01_104](.runtime/model-quality/agent-rolling/havenfall_decorate01_104/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_electronic game02 / Machine | 3 | Parent finishing / independent review | [havenfall_decorate01_108](.runtime/model-quality/agent-rolling/havenfall_decorate01_108/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_electronic game03 / Machine | 4 | Parent finishing / independent review | [havenfall_decorate01_112](.runtime/model-quality/agent-rolling/havenfall_decorate01_112/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_farming box01 / case | 3 | Refining / reference matching | [havenfall_decorate01_48](.runtime/model-quality/agent-rolling/havenfall_decorate01_48/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_farming box02 / case | 3 | Parent finishing / independent review | [havenfall_decorate01_51](.runtime/model-quality/agent-rolling/havenfall_decorate01_51/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_farming box03 / case | 3 | Parent finishing / independent review | [havenfall_decorate01_46](.runtime/model-quality/agent-rolling/havenfall_decorate01_46/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_farming box04 / case | 3 | Refining / reference matching | [havenfall_decorate01_56](.runtime/model-quality/agent-rolling/havenfall_decorate01_56/REPORT.md) | Pending |
+| /root/luna_resume_ladder | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_farming box05 / case | 3 | Refining / reference matching | [havenfall_decorate01_59](.runtime/model-quality/agent-rolling/havenfall_decorate01_59/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_farming box06 / case | 3 | Parent finishing / independent review | [havenfall_decorate01_47](.runtime/model-quality/agent-rolling/havenfall_decorate01_47/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_photography 02 / equipment | 2 | Refining / reference matching | [havenfall_decorate01_83](.runtime/model-quality/agent-rolling/havenfall_decorate01_83/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_photography 03 / equipment | 2 | Refining / reference matching | [havenfall_decorate01_85](.runtime/model-quality/agent-rolling/havenfall_decorate01_85/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_photography 04 / equipment | 2 | Refining / reference matching | [havenfall_decorate01_87](.runtime/model-quality/agent-rolling/havenfall_decorate01_87/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-decorate-01 / ESHF_toy doll / Lolita | 2 | Refining / reference matching | [havenfall_decorate01_102](.runtime/model-quality/agent-rolling/havenfall_decorate01_102/REPORT.md) | Pending |
+| /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-decorate-02 / ESHF_cardeve01 / Painting | 2 | Refining / reference matching | [havenfall_decorate02_80](.runtime/model-quality/agent-rolling/havenfall_decorate02_80/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -1041,6 +1061,8 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **cathaya_car_obstruction**: Frozen draft aggregate shared-seam directed-edge audit still reports52 cases; parent must rebuild actual seam topology and inspect physical six-hoop/base ownership.
 - **estate_wardrobe_vsw**: Old scratch generator/report changed after freeze; immutable parent snapshots remain authoritative. HANDOFF_DRIFT.json records both hash sets. Later old-lane work not adopted; builder redirected to current Desk M3T2 task.
 - **havenfall_storage01_12**: Frozen generator includes a pre-freeze W gain1.40 trial; reported review-final-v4 used1.34 and has lower RGB error18.43 vs20.57. Parent must restore/review v4 exposure and revalidate; do not ask builder to fix frozen work.
+- **havenfall_decorate01_104**: Mixed-family assembly: Game01-labelled decorate01_110 is the mirrored display matching Game02 _109 and combines with Game02 _111 control/seat. Preserve per-lane sprite ownership; parent must independently review110+111 geometry/contacts together before approving either family.
+- **havenfall_decorate01_108**: Mixed-family assembly: Game01-labelled decorate01_110 is the mirrored display matching Game02 _109 and combines with Game02 _111 control/seat. Preserve per-lane sprite ownership; parent must independently review110+111 geometry/contacts together before approving either family.
 
 ## Parent finishing queue
 
@@ -1441,7 +1463,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_garden_fencing** — Approved / committed; `.runtime/model-quality/community-garden-fencing-parent`.
 - **community_garden_art** — Approved / committed; `.runtime/model-quality/community-garden-art-parent`.
 - **community_green_shelves** — Approved / committed; `.runtime/model-quality/community-green-shelves-parent`.
-- **community_plant_containers1** — Parent finishing / independent review; `.runtime/model-quality/community-plant-containers1-parent`.
+- **community_plant_containers1** — Approved / committed; `.runtime/model-quality/community-plant-containers1-parent`.
 - **community_orange_bicycle** — Approved / committed; `.runtime/model-quality/community-orange-bicycle-parent`.
 - **community_computers** — Approved / committed; `.runtime/model-quality/community-computers-parent`.
 - **community_electronic_screens** — Approved / committed; `.runtime/model-quality/community-electronic-screens-parent`.
@@ -1819,6 +1841,26 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **havenfall_conuters01_8** — Parent finishing / independent review; `.runtime/model-quality/havenfall-conuters01-8-parent`.
 - **havenfall_conuters01_16** — Parent finishing / independent review; `.runtime/model-quality/havenfall-conuters01-16-parent`.
 - **havenfall_conuters01_48** — Parent finishing / independent review; `.runtime/model-quality/havenfall-conuters01-48-parent`.
+- **havenfall_bathroom01_24** — Parent finishing / independent review; `.runtime/model-quality/havenfall-bathroom01-24-parent`.
+- **havenfall_conuters01_52** — Parent finishing / independent review; `.runtime/model-quality/havenfall-conuters01-52-parent`.
+- **havenfall_conuters01_24** — Parent finishing / independent review; `.runtime/model-quality/havenfall-conuters01-24-parent`.
+- **havenfall_conuters01_35** — Parent finishing / independent review; `.runtime/model-quality/havenfall-conuters01-35-parent`.
+- **havenfall_conuters01_56** — Parent finishing / independent review; `.runtime/model-quality/havenfall-conuters01-56-parent`.
+- **havenfall_conuters01_32** — Parent finishing / independent review; `.runtime/model-quality/havenfall-conuters01-32-parent`.
+- **havenfall_conuters01_60** — Parent finishing / independent review; `.runtime/model-quality/havenfall-conuters01-60-parent`.
+- **havenfall_conuters01_40** — Parent finishing / independent review; `.runtime/model-quality/havenfall-conuters01-40-parent`.
+- **havenfall_conuters01_72** — Parent finishing / independent review; `.runtime/model-quality/havenfall-conuters01-72-parent`.
+- **havenfall_conuters01_68** — Parent finishing / independent review; `.runtime/model-quality/havenfall-conuters01-68-parent`.
+- **havenfall_conuters01_64** — Parent finishing / independent review; `.runtime/model-quality/havenfall-conuters01-64-parent`.
+- **havenfall_decorate01_80** — Parent finishing / independent review; `.runtime/model-quality/havenfall-decorate01-80-parent`.
+- **havenfall_decorate01_117** — Parent finishing / independent review; `.runtime/model-quality/havenfall-decorate01-117-parent`.
+- **havenfall_decorate01_69** — Parent finishing / independent review; `.runtime/model-quality/havenfall-decorate01-69-parent`.
+- **havenfall_decorate01_108** — Parent finishing / independent review; `.runtime/model-quality/havenfall-decorate01-108-parent`.
+- **havenfall_decorate01_51** — Parent finishing / independent review; `.runtime/model-quality/havenfall-decorate01-51-parent`.
+- **havenfall_decorate01_88** — Parent finishing / independent review; `.runtime/model-quality/havenfall-decorate01-88-parent`.
+- **havenfall_decorate01_112** — Parent finishing / independent review; `.runtime/model-quality/havenfall-decorate01-112-parent`.
+- **havenfall_decorate01_46** — Parent finishing / independent review; `.runtime/model-quality/havenfall-decorate01-46-parent`.
+- **havenfall_decorate01_47** — Parent finishing / independent review; `.runtime/model-quality/havenfall-decorate01-47-parent`.
 
 ## Gate before immediate reassignment
 

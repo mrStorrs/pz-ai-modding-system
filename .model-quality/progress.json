@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "bedb927eed8f6b943599e61860a4594dd3ca9f50",
+      "review_commit": "380ade3c7f3399233c846f990d19bedc661fe3d2",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1002,8 +1002,9 @@
             "DylansGardenStuff01_28",
             "DylansGardenStuff01_29"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-plant-containers1-pack-review-v1",
+          "review_commit": "380ade3c7f3399233c846f990d19bedc661fe3d2"
         },
         "3b381830f9b0": {
           "label": "DylansGardenStuff01 / Spade",

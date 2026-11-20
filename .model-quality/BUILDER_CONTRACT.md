@@ -17,6 +17,8 @@ Use `gpt-6-luna` with reasoning effort `high`, explicitly configured when starti
 
 ## Refinement loop
 
+The generator `make()` API must return `(Mesh, description_string)`. Keep diagnostics in the report or a separate artifact; a dictionary description fails full-pack integration.
+
 A source-visible thin structure can have no pixels above alpha128 because of subpixel coverage. Do not dismiss visible strands, pale details or hardware using an alpha cutoff alone. Inspect the alpha-composited original, spatial continuity and physical context; distinguish genuine structure from a cast shadow or fully transparent leftover RGB. Preserve supported thin structures with bounded real geometry and compare their actual alpha-aware exported appearance. Record genuinely unresolved source ambiguity.
 
 1. Inspect every original source facing/content variant and complete metadata. Make a checklist of visible silhouette, dimensions, pose, supports/openings, contents, colors and defining details. Names can be misleading.
