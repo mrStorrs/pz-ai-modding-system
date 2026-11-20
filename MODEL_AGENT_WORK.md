@@ -1107,30 +1107,35 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_flowershopwooden2 / seat | 2 | Parent finishing / independent review | [havenfall_f_wallvines02_62](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_62/REPORT.md) | Pending |
 | /root/luna_resume_boiler_table | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_gardentools01 / Shelves | 4 | Refining / reference matching | [havenfall_f_wallvines02_68](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_68/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-f_wallvines-02 / ESHF_gardentools02 / Shelves | 2 | Parent finishing / independent review | [havenfall_f_wallvines02_88](.runtime/model-quality/agent-rolling/havenfall_f_wallvines02_88/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-1 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_40](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_40/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-2 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_41](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_41/REPORT.md) | Pending |
-| /root/luna_resume_friend_table1 | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-3 | 1 | Refining / reference matching | [havenfall_f_wallvines03_42](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_42/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-4 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_43](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_43/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-5 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_44](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_44/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-6 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_45](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_45/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting02-1 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_32](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_32/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting02-2 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_33](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_33/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting02-3 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_34](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_34/REPORT.md) | Pending |
-| /root/luna_resume_ladder | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting02-4 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_35](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_35/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting02-5 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_36](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_36/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting02-6 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_37](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_37/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting03-1 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_24](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_24/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting03-2 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_25](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_25/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting03-3 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_26](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_26/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting03-4 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_27](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_27/REPORT.md) | Pending |
-| /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting03-5 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_28](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_28/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting03-6 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_29](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_29/REPORT.md) | Pending |
-| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-1 | 1 | Refining / reference matching | [havenfall_f_wallvines03_16](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_16/REPORT.md) | Pending |
-| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-2 | 1 | Refining / reference matching | [havenfall_f_wallvines03_17](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_17/REPORT.md) | Pending |
-| /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-3 | 1 | Refining / reference matching | [havenfall_f_wallvines03_18](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_18/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-1 | 1 | Approved / committed | [havenfall_f_wallvines03_40](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_40/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-2 | 1 | Approved / committed | [havenfall_f_wallvines03_41](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_41/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_friend_table1 | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-3 | 1 | Approved / committed | [havenfall_f_wallvines03_42](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_42/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-4 | 1 | Approved / committed | [havenfall_f_wallvines03_43](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_43/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-5 | 1 | Approved / committed | [havenfall_f_wallvines03_44](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_44/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting01-6 | 1 | Approved / committed | [havenfall_f_wallvines03_45](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_45/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting02-1 | 1 | Approved / committed | [havenfall_f_wallvines03_32](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_32/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting02-2 | 1 | Approved / committed | [havenfall_f_wallvines03_33](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_33/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting02-3 | 1 | Approved / committed | [havenfall_f_wallvines03_34](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_34/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_ladder | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting02-4 | 1 | Approved / committed | [havenfall_f_wallvines03_35](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_35/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting02-5 | 1 | Approved / committed | [havenfall_f_wallvines03_36](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_36/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting02-6 | 1 | Approved / committed | [havenfall_f_wallvines03_37](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_37/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting03-1 | 1 | Approved / committed | [havenfall_f_wallvines03_24](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_24/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting03-2 | 1 | Approved / committed | [havenfall_f_wallvines03_25](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_25/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting03-3 | 1 | Approved / committed | [havenfall_f_wallvines03_26](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_26/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting03-4 | 1 | Approved / committed | [havenfall_f_wallvines03_27](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_27/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting03-5 | 1 | Approved / committed | [havenfall_f_wallvines03_28](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_28/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting03-6 | 1 | Approved / committed | [havenfall_f_wallvines03_29](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_29/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
+| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-1 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_16](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_16/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-2 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_17](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_17/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-3 | 1 | Parent finishing / independent review | [havenfall_f_wallvines03_18](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_18/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-4 | 1 | Refining / reference matching | [havenfall_f_wallvines03_19](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_19/REPORT.md) | Pending |
-| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-5 | 1 | Refining / reference matching | [havenfall_f_wallvines03_20](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_20/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-5 | 1 | Approved / committed | [havenfall_f_wallvines03_20](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_20/REPORT.md) | e9db6169c72c64fa08589c82bfbd7d28ecba4147 |
 | /root/luna_resume_office_desk | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-6 | 1 | Refining / reference matching | [havenfall_f_wallvines03_21](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_21/REPORT.md) | Pending |
+| /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-f_wallvines-03 / ESHF_flowerwall / case | 4 | Refining / reference matching | [havenfall_f_wallvines03_8](.runtime/model-quality/agent-rolling/havenfall_f_wallvines03_8/REPORT.md) | Pending |
+| /root/luna_resume_friend_table1 | cjsHavenFall3DModels | HavenFall-fences-01 | 4 | Refining / reference matching | [havenfall_fences01_8](.runtime/model-quality/agent-rolling/havenfall_fences01_8/REPORT.md) | Pending |
+| /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_escape well | 3 | Refining / reference matching | [havenfall_fences01_16](.runtime/model-quality/agent-rolling/havenfall_fences01_16/REPORT.md) | Pending |
+| /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_Metal / Wall01 | 4 | Refining / reference matching | [havenfall_fences01_32](.runtime/model-quality/agent-rolling/havenfall_fences01_32/REPORT.md) | Pending |
+| /root/luna_resume_unicorn | cjsHavenFall3DModels | HavenFall-fences-01 / ESHF_Metal / Wall02 | 3 | Refining / reference matching | [havenfall_fences01_33](.runtime/model-quality/agent-rolling/havenfall_fences01_33/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -2053,26 +2058,31 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **havenfall_f_wallvines02_62** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines02-62-parent`.
 - **havenfall_f_wallvines02_98** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines02-98-parent`.
 - **havenfall_f_wallvines02_92** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines02-92-parent`.
-- **havenfall_f_wallvines03_40** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-40-parent`.
+- **havenfall_f_wallvines03_40** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-40-parent`.
 - **havenfall_f_wallvines02_88** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines02-88-parent`.
 - **havenfall_f_wallvines02_108** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines02-108-parent`.
-- **havenfall_f_wallvines03_41** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-41-parent`.
-- **havenfall_f_wallvines03_44** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-44-parent`.
+- **havenfall_f_wallvines03_41** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-41-parent`.
+- **havenfall_f_wallvines03_44** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-44-parent`.
 - **havenfall_f_wallvines02_94** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines02-94-parent`.
-- **havenfall_f_wallvines03_43** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-43-parent`.
-- **havenfall_f_wallvines03_34** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-34-parent`.
-- **havenfall_f_wallvines03_33** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-33-parent`.
-- **havenfall_f_wallvines03_36** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-36-parent`.
-- **havenfall_f_wallvines03_37** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-37-parent`.
-- **havenfall_f_wallvines03_25** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-25-parent`.
-- **havenfall_f_wallvines03_24** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-24-parent`.
-- **havenfall_f_wallvines03_26** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-26-parent`.
-- **havenfall_f_wallvines03_27** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-27-parent`.
-- **havenfall_f_wallvines03_45** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-45-parent`.
-- **havenfall_f_wallvines03_32** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-32-parent`.
-- **havenfall_f_wallvines03_35** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-35-parent`.
-- **havenfall_f_wallvines03_29** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-29-parent`.
-- **havenfall_f_wallvines03_28** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-28-parent`.
+- **havenfall_f_wallvines03_43** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-43-parent`.
+- **havenfall_f_wallvines03_34** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-34-parent`.
+- **havenfall_f_wallvines03_33** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-33-parent`.
+- **havenfall_f_wallvines03_36** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-36-parent`.
+- **havenfall_f_wallvines03_37** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-37-parent`.
+- **havenfall_f_wallvines03_25** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-25-parent`.
+- **havenfall_f_wallvines03_24** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-24-parent`.
+- **havenfall_f_wallvines03_26** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-26-parent`.
+- **havenfall_f_wallvines03_27** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-27-parent`.
+- **havenfall_f_wallvines03_45** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-45-parent`.
+- **havenfall_f_wallvines03_32** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-32-parent`.
+- **havenfall_f_wallvines03_35** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-35-parent`.
+- **havenfall_f_wallvines03_29** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-29-parent`.
+- **havenfall_f_wallvines03_28** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-28-parent`.
+- **havenfall_f_wallvines03_20** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-20-parent`.
+- **havenfall_f_wallvines03_42** — Approved / committed; `.runtime/model-quality/havenfall-f-wallvines03-42-parent`.
+- **havenfall_f_wallvines03_17** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-17-parent`.
+- **havenfall_f_wallvines03_18** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-18-parent`.
+- **havenfall_f_wallvines03_16** — Parent finishing / independent review; `.runtime/model-quality/havenfall-f-wallvines03-16-parent`.
 
 ## Gate before immediate reassignment
 

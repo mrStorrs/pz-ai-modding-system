@@ -1,10 +1,10 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **21/252 families and 51/836 variants reviewed.**
+2026-11-19. **40/252 families and 70/836 variants reviewed.**
 
-231 families and 785 variants are not yet completed. In-game checks remain pending.
+212 families and 766 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 97,082 triangles, maximum 3,308, 9 atlas pages, 66,846,720 RGBA
+Current native budget: 106,318 triangles, maximum 3,308, 9 atlas pages, 66,846,720 RGBA
 bytes with four mip levels (63.75 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -148,3 +148,23 @@ Rollback `.runtime/model-quality/havenfall-bicycle-rack-before-20261119-203025` 
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved bicycle-rack integration: `502c0ce33adcf88d8c85383c42e836ebe15d8fa0`.
+
+
+### HavenFall Fanzong wall art, first nineteen panels
+
+I compared each source crop, direct textured and neutral render, and front, rear and side output. The finite mounts hold the source artwork at X=-0.47, the same position as the existing unit-scale zero-offset native bindings, and seat at the actual X=-0.50 wall plane. The same source trims align all three six-panel murals when placed adjacent. Wood-grain backs are inferred. The art's transparent edges and holes remain visible, and disconnected handfuls of atlas specks were excluded from the physical backing. Some original low fringe extends by up to 0.051 below the nominal tile-floor plane. The source mount height was retained.
+
+Nineteen bindings use 9,312 triangles and 21 outward closed shells, with finite wall-contact areas. One hundred fourteen source drift cases were rejected. The artwork alpha bytes remain exact, and 38 material fields rebuild identically in reverse order. Average fixed-source textured overlap is 0.993. Average opaque-neutral overlap is 0.929 at the same alpha threshold, with the largest difference on the wispy outer sections. The three assembled mural silhouettes overlap 0.993–0.997. Mean overlapping RGB error is 14.22. The brightest pigments remain slightly muted by the measured diffuse lighting ceiling, with hue retained.
+
+Packed wall contact and adjacent mural comparisons pass. The packed atlas matches 27,924 selected RGBA samples, with twelve at integer-texel boundaries, and all 97,006 outside samples. All 817 outside vertex and normal streams remain unchanged.
+
+Full native loading passes 836 bindings, zero unresolved, 106,318
+triangles, max 3,308, 9 pages and 63.75 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-fanzong-wall-art-first-geometry-delta.json` verifies all 817 outside-target
+vertex/normal streams and source metadata against 502c0ce33adcf88d8c85383c42e836ebe15d8fa0. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-fanzong-wall-art-first-before-20261119-203830` contains 867 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved fanzong-wall-art-first integration: `e9db6169c72c64fa08589c82bfbd7d28ecba4147`.

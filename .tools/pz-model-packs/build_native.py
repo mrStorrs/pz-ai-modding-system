@@ -447,6 +447,7 @@ from havenfall_storage02_steel_racks import make as havenfall_storage02_steel_ra
 from havenfall_storage02_containers import make as havenfall_storage02_containers_model
 from havenfall_floor_fractures import make as havenfall_floor_fractures_model
 from havenfall_bicycle_rack import make as havenfall_bicycle_rack_model
+from havenfall_fanzong_wall_art import make as havenfall_fanzong_wall_art_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
 from community_industrial_crate import make as community_industrial_crate_model
@@ -1297,6 +1298,7 @@ def build(owner, update=False, output=None):
             partial(havenfall_storage02_containers_model, source_art=art),
             partial(havenfall_floor_fractures_model, source_art=art),
             partial(havenfall_bicycle_rack_model, source_art=art),
+            partial(havenfall_fanzong_wall_art_model, source_art=art),
             partial(cathaya_poster17_model, source_art=art),
             partial(raccoon_east_office_lockers2_model, source_art=art),
             partial(raccoon_east_office_printer_model, source_art=art),
