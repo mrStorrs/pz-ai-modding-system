@@ -9564,7 +9564,7 @@
     },
     "cjsMelosTilesForMiles3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsMelosTilesForMiles3DModels",
-      "review_commit": "b05cad753117e84104880982766df7b676d389a6",
+      "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32",
       "installed_commit": "502be9728cf74ea01e215eb9ab7ae3bd4bb283a0",
       "runtime": "pending",
       "families": {
@@ -9865,8 +9865,9 @@
             "melos_tiles_gardencenter_02_59",
             "melos_tiles_gardencenter_02_62"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
+          "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32"
         },
         "8673cac6f9ba": {
           "label": "melos_tiles_gardencenter_plants_01 / White Full / Planter",
@@ -10145,8 +10146,9 @@
             "melos_tiles_random_props_02_74",
             "melos_tiles_random_props_02_75"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
+          "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32"
         },
         "7213de0b9bdf": {
           "label": "melos_tiles_shop_signs_02 / Sign",
@@ -10276,8 +10278,9 @@
             "melos_tiles_wall_deco_01_58",
             "melos_tiles_wall_deco_01_59"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
+          "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32"
         },
         "24bca31c6e68": {
           "label": "melos_tiles_wall_deco_02 / Eighty Four / Melos Poster",
@@ -10305,8 +10308,9 @@
             "melos_tiles_walls_detailing_04_0",
             "melos_tiles_walls_detailing_04_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
+          "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32"
         },
         "925cdde6d206": {
           "label": "melos_tiles_walls_en_newburbs_add_03 / Fuse / Unit",
@@ -10314,8 +10318,9 @@
             "melos_tiles_walls_en_newburbs_add_03_118",
             "melos_tiles_walls_en_newburbs_add_03_119"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
+          "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32"
         },
         "17868af2e550": {
           "label": "melos_tiles_walls_en_newburbs_add_03 / Small Air / Vent",
@@ -10323,8 +10328,9 @@
             "melos_tiles_walls_en_newburbs_add_03_92",
             "melos_tiles_walls_en_newburbs_add_03_93"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
+          "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32"
         },
         "4aa9c0bbdd9c": {
           "label": "melos_tiles_walls_special_03 / Kate Bush / Melos Wallpapers",
@@ -10348,8 +10354,9 @@
             "melos_tiles_walls_vanilla_add_05_118",
             "melos_tiles_walls_vanilla_add_05_119"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
+          "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32"
         },
         "aaad0ae0b4fd": {
           "label": "melos_tiles_walls_vanilla_add_05 / Small Air / Vent",
@@ -10357,8 +10364,9 @@
             "melos_tiles_walls_vanilla_add_05_92",
             "melos_tiles_walls_vanilla_add_05_93"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
+          "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32"
         },
         "b8189f8e7426": {
           "label": "melos_tiles_walls_vanilla_add_09 / Electric / Unit",
@@ -10366,8 +10374,9 @@
             "melos_tiles_walls_vanilla_add_09_102",
             "melos_tiles_walls_vanilla_add_09_103"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
+          "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32"
         },
         "7b50f0092a07": {
           "label": "melos_tiles_walls_vanilla_add_09 / Gas Counter / Unit",
@@ -10375,8 +10384,9 @@
             "melos_tiles_walls_vanilla_add_09_110",
             "melos_tiles_walls_vanilla_add_09_111"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
+          "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32"
         },
         "a0e47e35e636": {
           "label": "melos_tiles_walls_vanilla_add_09 / Small Air / Vent",
@@ -10384,8 +10394,9 @@
             "melos_tiles_walls_vanilla_add_09_92",
             "melos_tiles_walls_vanilla_add_09_93"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
+          "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32"
         },
         "eb8afd34f419": {
           "label": "melos_tiles_windows_03 / Melos Rustic White / Window",
@@ -10393,8 +10404,9 @@
             "melos_tiles_windows_03_0",
             "melos_tiles_windows_03_1"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
+          "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32"
         },
         "c21203e88e51": {
           "label": "melos_tiles_windows_03 / Melos Rustic White Large / Window",
@@ -10402,8 +10414,9 @@
             "melos_tiles_windows_03_8",
             "melos_tiles_windows_03_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
+          "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32"
         }
       }
     },

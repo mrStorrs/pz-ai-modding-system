@@ -25811,11 +25811,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "8/50 families reviewed and committed. Latest integration: hung-curtains.",
-    "asset_commit": "b05cad753117e84104880982766df7b676d389a6",
-    "last_approved_asset_commit": "b05cad753117e84104880982766df7b676d389a6",
-    "visual_evidence": ".runtime/model-quality/melos-reference/hung_curtains-approved/comparisons",
-    "native_log": ".runtime/model-quality/melos-reference/hung_curtains-native.log",
+    "status": "21/50 families reviewed and committed. Latest integration: wall-fixtures.",
+    "asset_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32",
+    "last_approved_asset_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32",
+    "visual_evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
+    "native_log": ".runtime/model-quality/melos-reference/wall_fixtures-native.log",
     "pack": "cjsMelosTilesForMiles3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",

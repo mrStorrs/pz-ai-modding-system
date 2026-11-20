@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsMelosTilesForMiles3DModels` at reviewed asset commit `b05cad753117e84104880982766df7b676d389a6`.
+**Current pack** `cjsMelosTilesForMiles3DModels` at reviewed asset commit `4880e8796bdbc95876c01ae4827fd42e7fc2cc32`.
 
-8/50 families reviewed and committed. Latest integration: hung-curtains.
+21/50 families reviewed and committed. Latest integration: wall-fixtures.
 
-[Latest visual evidence](.runtime/model-quality/melos-reference/hung_curtains-approved/comparisons) · [Native verification](.runtime/model-quality/melos-reference/hung_curtains-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons) · [Native verification](.runtime/model-quality/melos-reference/wall_fixtures-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 

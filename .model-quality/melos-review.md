@@ -1,11 +1,11 @@
 # cjsMelosTilesForMiles3DModels source quality review
 
-2026-11-20. **8/50 families and 202/479 variants reviewed.**
+2026-11-20. **21/50 families and 230/479 variants reviewed.**
 
-42 families and 277 variants remain. In-game checks remain pending.
+29 families and 249 variants remain. In-game checks remain pending.
 
-Current native budget: 68,476 triangles, maximum 508, 6 atlas pages, 52,920,320 RGBA
-bytes with four mip levels (50.47 MiB).
+Current native budget: 78,404 triangles, maximum 1,284, 6 atlas pages, 55,705,600 RGBA
+bytes with four mip levels (53.12 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -56,3 +56,28 @@ Rollback `.runtime/model-quality/melos-hung-curtains-before-20261120-045106` hol
 and 7 verified configurations.
 
 Approved hung-curtains integration: `b05cad753117e84104880982766df7b676d389a6`.
+
+
+## Windows and wall fixtures
+
+Reviewed 13 families and 28 variants. The rustic windows have separate
+recessed panes and a finite weathered sash. Wall lamps have open shades,
+supported bulbs and fitted mounting plates. The vent models preserve
+their recessed intake and raised louvers. The two birdhouses have
+round recessed entrances, gabled roofs and perches. The utility cases,
+mirrors and sunburst fixtures retain their fitted fronts and backings.
+
+All 28 native scenes passed support and closure across 214 components.
+Source guards rejected 168 mutations. Packed geometry and 31,335
+target texel samples match the reviewed exports, with nine exact
+boundary cases. All 451 other bindings match their preceding package.
+
+The native pack passed all 479 bindings at 78,404
+triangles, with a 1,284 triangle maximum and 6
+shared atlas pages. The four-mip unpadded budget is 53.12 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `melos-wall-fixtures-geometry-delta.json`.
+Rollback `.runtime/model-quality/melos-wall-fixtures-before-20261120-050307` holds 504 verified mod files
+and 7 verified configurations.
+
+Approved wall-fixtures integration: `4880e8796bdbc95876c01ae4827fd42e7fc2cc32`.

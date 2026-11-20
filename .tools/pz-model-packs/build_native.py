@@ -436,6 +436,7 @@ from estate_utility_casework import make as estate_utility_casework_model
 from estate_powered_furniture import make as estate_powered_furniture_model
 from melos_printed_signs import make as melos_printed_signs_model
 from melos_hung_curtains import make as melos_hung_curtains_model
+from melos_wall_fixtures import make as melos_wall_fixtures_model
 from estate_garden_vessels import make as estate_garden_vessels_model
 from estate_service_cabinets import make as estate_service_cabinets_model
 from estate_surfaces import make as estate_surfaces_model
@@ -959,6 +960,7 @@ def build(owner, update=False, output=None):
             partial(estate_powered_furniture_model, source_art=art),
             partial(melos_printed_signs_model, source_art=art),
             partial(melos_hung_curtains_model, source_art=art),
+            partial(melos_wall_fixtures_model, source_art=art),
             partial(estate_garden_vessels_model, source_art=art),
             partial(estate_service_cabinets_model, source_art=art),
             partial(estate_surfaces_model, source_art=art),
