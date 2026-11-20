@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 from model_geometry import Atlas
+from native_texture_policy import size_source_textures
 from match_semantics import load_art
 from compare_furniture import main as compare
 from inspected_labels import apply as inspected_properties
@@ -72,6 +73,16 @@ def review(module_path, names, output, approved, before):
     models.mkdir(parents=True, exist_ok=True)
     for source in getattr(module, "ATTRIBUTION_FILES", ()):
         (models / source.name).write_bytes(source.read_bytes())
+    for name, mesh in meshes.items():
+        record = coverage["sprites"][name]
+        size_source_textures(
+            images,
+            name,
+            artwork[name][0],
+            record["render_properties"],
+            record["authored_shape"],
+            mesh.triangles(),
+        )
     atlas = Atlas(images)
     atlas.image.save(models / "placeables.png")
     (models / "placeables.mtl").write_text(

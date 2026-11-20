@@ -6,7 +6,7 @@ import argparse, collections, hashlib, json, math, re, shutil, subprocess, tempf
 from validate_pack import validate
 from model_geometry import Atlas, Mesh
 from source_assets import texturepack
-from PIL import Image
+from native_texture_policy import size_source_textures
 from furniture_templates import make as furniture_template
 from furniture_templates import sampled_material
 from authored_models import make as authored_model
@@ -446,6 +446,7 @@ from estate_garden_vessels import make as estate_garden_vessels_model
 from estate_service_cabinets import make as estate_service_cabinets_model
 from estate_surfaces import make as estate_surfaces_model
 from estate_tabletop import make as estate_tabletop_model
+from raccoon_boiler_and_hall import make as raccoon_boiler_and_hall_model
 from community_wooden_containers import make as community_wooden_containers_model
 from community_green_shelves import make as community_green_shelves_model
 from community_garden_fencing import make as community_garden_fencing_model
@@ -951,6 +952,7 @@ def build(owner, update=False, output=None):
             continue
         authored = None
         for reference_model in (
+            partial(raccoon_boiler_and_hall_model, source_art=art),
             partial(estate_counters_model, source_art=art),
             partial(estate_furnishings_model, source_art=art),
             partial(estate_crate_planters_model, source_art=art),
@@ -1851,50 +1853,14 @@ def build(owner, update=False, output=None):
                     {key: solid_images[key] for key in materials if key in solid_images}
                 )
                 for name, mesh in group:
-                    values = art[name][0]
-                    p = visual_properties[name]
-                    label = (
-                        p.get("GroupName", "") + " " + p.get("CustomName", "")
-                    ).lower()
-                    detailed_panel = (
-                        records[name]
-                        .get("authored_shape", "")
-                        .startswith(
-                            (
-                                "LiuDing reference carved wood",
-                                "LiuDing reference mortuary hatch",
-                            )
-                        )
+                    size_source_textures(
+                        textures,
+                        name,
+                        art[name][0],
+                        visual_properties[name],
+                        records[name].get("authored_shape", ""),
+                        mesh.triangles(),
                     )
-                    preserve = (
-                        detailed_panel
-                        or mesh.triangles() <= 8
-                        or any(
-                            word in label
-                            for word in (
-                                "sign",
-                                "poster",
-                                "painting",
-                                "plaque",
-                                "billboard",
-                                "blackboard",
-                                "wallboard",
-                                "menu board",
-                                "wall light",
-                                "neon",
-                                "casino slots",
-                                "photo",
-                            )
-                        )
-                    )
-                    if tuple(values[6:]) == (128, 256) and not preserve:
-                        for key in (name, name + "_opaque"):
-                            if key in textures:
-                                im = textures[key]
-                                textures[key] = im.resize(
-                                    (max(1, im.width // 2), max(1, im.height // 2)),
-                                    Image.Resampling.BOX,
-                                )
                 options = []
                 for width in (256, 512, 1024):
                     try:

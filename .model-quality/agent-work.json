@@ -4971,10 +4971,10 @@
         "shisan_rpd5_2"
       ],
       "agent": "/root/luna_device1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_device1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
       "previous_builder": "/root/frozen_display",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -4991,10 +4991,10 @@
         "shisan_rpd5_6"
       ],
       "agent": "/root/luna_device2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_device2",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
       "previous_builder": "/root/wardrobe1",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
@@ -5026,10 +5026,10 @@
         "shisan_rpd5_21"
       ],
       "agent": "/root/luna_american_flag",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_device4",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit Luna/high session retained across family handoff"
@@ -5074,10 +5074,10 @@
         "shisan_rpd5_27"
       ],
       "agent": "/root/luna_grocery_rack2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_device7",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -5124,10 +5124,10 @@
         "shisan_rpd5_15"
       ],
       "agent": "/root/luna_resume_sundries1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_sundries1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
@@ -5140,10 +5140,10 @@
         "shisan_rpd5_17"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_office_desk",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
@@ -5156,10 +5156,10 @@
         "shisan_rpd5_29"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_table1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
@@ -5171,10 +5171,10 @@
         "shisan_rpd5_18"
       ],
       "agent": "/root/luna_resume_boiler_chair",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/boiler_room_chair1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
@@ -5217,12 +5217,12 @@
         "shisan_rpd5_43"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/friendship_hall_unicorn",
       "parent_findings": [
         "Builder handed off unfinished fixable source/geometry ghost mismatch; parent owns refinement and must not approve current candidate."
       ],
-      "approved_commit": null,
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
@@ -5234,12 +5234,12 @@
         "shisan_rpd5_44"
       ],
       "agent": "/root/luna_resume_friend_table1",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/friendship_hall_table1",
       "parent_findings": [
         "UNAPPROVED: independent fixed-source review finds final XY*0.5/Z*0.63 scaling and (-0.20,+0.20) translation do not preserve the original source footprint; source board/feet require physical recalibration, the pedestal has an observed open carved core absent from the solid taper, and the pale backing was replaced by oversized dark panel rails. Parent owns all fixes."
       ],
-      "approved_commit": null,
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
@@ -5251,10 +5251,10 @@
         "shisan_rpd5_45"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/friendship_hall_table2",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Replacement after daemon restart: spawn_agent model=gpt-6-luna, reasoning_effort=high, fork_turns=none; preserved existing scratch work"
@@ -5266,10 +5266,10 @@
         "shisan_rpd5_46"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/friendship_hall_chair1",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -21163,8 +21163,9 @@
     },
     {
       "family": "boiler_room_device1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/boiler-room-device1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/boiler-room-device1-parent",
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
     },
     {
       "family": "reception_grocery_rack1",
@@ -21192,8 +21193,9 @@
     },
     {
       "family": "boiler_room_device4",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/boiler-room-device4-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/boiler-room-device4-parent",
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
     },
     {
       "family": "boiler_room_device6",
@@ -21208,18 +21210,21 @@
     },
     {
       "family": "boiler_room_device7",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/boiler-room-device7-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/boiler-room-device7-parent",
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
     },
     {
       "family": "boiler_room_device2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/boiler-room-device2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/boiler-room-device2-parent",
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
     },
     {
       "family": "boiler_room_table1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/boiler-room-table1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/boiler-room-table1-parent",
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
     },
     {
       "family": "boiler_room_oil_tank",
@@ -21229,28 +21234,33 @@
     },
     {
       "family": "friendship_hall_unicorn",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/friendship-hall-unicorn-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/friendship-hall-unicorn-parent",
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
     },
     {
       "family": "friendship_hall_chair1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/friendship-hall-chair1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/friendship-hall-chair1-parent",
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
     },
     {
       "family": "boiler_room_sundries1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/boiler-room-sundries1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/boiler-room-sundries1-parent",
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
     },
     {
       "family": "boiler_room_office_desk",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/boiler-room-office-desk-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/boiler-room-office-desk-parent",
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
     },
     {
       "family": "boiler_room_chair1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/boiler-room-chair1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/boiler-room-chair1-parent",
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
     },
     {
       "family": "stars_office_decoration1",
@@ -21259,8 +21269,9 @@
     },
     {
       "family": "friendship_hall_table1",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/friendship-hall-table1-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/friendship-hall-table1-parent",
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
     },
     {
       "family": "stars_office_rpd_photo",
@@ -21281,8 +21292,9 @@
     },
     {
       "family": "friendship_hall_table2",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/friendship-hall-table2-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/friendship-hall-table2-parent",
+      "approved_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
     },
     {
       "family": "stars_office_desk1",
@@ -25811,12 +25823,12 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "50/50 families reviewed and committed. Latest integration: final-furniture.",
-    "asset_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9",
-    "last_approved_asset_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9",
-    "visual_evidence": ".runtime/model-quality/melos-reference/final_furniture-approved/comparisons",
-    "native_log": ".runtime/model-quality/melos-reference/final_furniture-native.log",
-    "pack": "cjsMelosTilesForMiles3DModels"
+    "status": "401/568 families reviewed and committed. Latest integration: boiler-and-hall.",
+    "asset_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
+    "last_approved_asset_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
+    "visual_evidence": ".runtime/model-quality/raccoon-reference/boiler_and_hall-approved/comparisons",
+    "native_log": ".runtime/model-quality/raccoon-reference/boiler_and_hall-native.log",
+    "pack": "cjsRaccoonCity3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",
   "stop_rule": "Continue across checkpoints and batches until the requested model catalogue is complete or the user pauses.",

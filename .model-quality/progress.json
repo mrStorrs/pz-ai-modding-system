@@ -10545,7 +10545,7 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "a78e2c46fa5feb3049329096019ba89586d61848",
+      "review_commit": "c2213c7489a52e4b7938990548528b779d4e15d0",
       "installed_commit": "23726e06bacf0c773764fc506a784925538de032",
       "runtime": "pending",
       "families": {
@@ -16952,8 +16952,9 @@
           "sprites": [
             "shisan_rpd5_18"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/boiler_and_hall-approved/comparisons",
+          "review_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
         },
         "7d7753ab7382": {
           "label": "shisan_rpd5 / Boiler room / Chair2",
@@ -16972,8 +16973,9 @@
             "shisan_rpd5_1",
             "shisan_rpd5_2"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/boiler_and_hall-approved/comparisons",
+          "review_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
         },
         "aa6c673479d9": {
           "label": "shisan_rpd5 / Boiler room / Device2",
@@ -16983,8 +16985,9 @@
             "shisan_rpd5_5",
             "shisan_rpd5_6"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/boiler_and_hall-approved/comparisons",
+          "review_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
         },
         "4b0ade59d63c": {
           "label": "shisan_rpd5 / Boiler room / Device3",
@@ -17001,8 +17004,9 @@
             "shisan_rpd5_20",
             "shisan_rpd5_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/boiler_and_hall-approved/comparisons",
+          "review_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
         },
         "57975ed1da34": {
           "label": "shisan_rpd5 / Boiler room / Device5",
@@ -17030,8 +17034,9 @@
             "shisan_rpd5_26",
             "shisan_rpd5_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/boiler_and_hall-approved/comparisons",
+          "review_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
         },
         "3c3077e2146c": {
           "label": "shisan_rpd5 / Boiler room / Ladder",
@@ -17048,8 +17053,9 @@
             "shisan_rpd5_14",
             "shisan_rpd5_15"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/boiler_and_hall-approved/comparisons",
+          "review_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
         },
         "6c1bcaefd190": {
           "label": "shisan_rpd5 / Boiler room / Table1",
@@ -17057,8 +17063,9 @@
             "shisan_rpd5_28",
             "shisan_rpd5_29"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/boiler_and_hall-approved/comparisons",
+          "review_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
         },
         "aba11e580443": {
           "label": "shisan_rpd5 / Boiler room / office desk",
@@ -17066,8 +17073,9 @@
             "shisan_rpd5_16",
             "shisan_rpd5_17"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/boiler_and_hall-approved/comparisons",
+          "review_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
         },
         "0ad042e719ef": {
           "label": "shisan_rpd5 / Boiler room / oil tank",
@@ -17083,24 +17091,27 @@
           "sprites": [
             "shisan_rpd5_46"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/boiler_and_hall-approved/comparisons",
+          "review_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
         },
         "db976c3f0156": {
           "label": "shisan_rpd5 / Friendship hall / Table1",
           "sprites": [
             "shisan_rpd5_44"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/boiler_and_hall-approved/comparisons",
+          "review_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
         },
         "0775a3faa5b8": {
           "label": "shisan_rpd5 / Friendship hall / Table2",
           "sprites": [
             "shisan_rpd5_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/boiler_and_hall-approved/comparisons",
+          "review_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
         },
         "91d678911963": {
           "label": "shisan_rpd5 / Friendship hall / Unicorn",
@@ -17108,8 +17119,9 @@
             "shisan_rpd5_42",
             "shisan_rpd5_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/raccoon-reference/boiler_and_hall-approved/comparisons",
+          "review_commit": "c2213c7489a52e4b7938990548528b779d4e15d0"
         },
         "f759e18ca53e": {
           "label": "shisan_rpd5 / Police / Blackboard",

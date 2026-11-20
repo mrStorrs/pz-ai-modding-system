@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsMelosTilesForMiles3DModels` at reviewed asset commit `17478fd5810a116471ccdd71d5eaa8321b42ada9`.
+**Current pack** `cjsRaccoonCity3DModels` at reviewed asset commit `c2213c7489a52e4b7938990548528b779d4e15d0`.
 
-50/50 families reviewed and committed. Latest integration: final-furniture.
+401/568 families reviewed and committed. Latest integration: boiler-and-hall.
 
-[Latest visual evidence](.runtime/model-quality/melos-reference/final_furniture-approved/comparisons) · [Native verification](.runtime/model-quality/melos-reference/final_furniture-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/raccoon-reference/boiler_and_hall-approved/comparisons) · [Native verification](.runtime/model-quality/raccoon-reference/boiler_and_hall-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
@@ -14,7 +14,7 @@ Read this checkpoint and query the current pack from the workspace root.
 Add `--family` with the ledger ID or exact sprite ID to show one family's evidence.
 
 ```sh
-python3 .tools/pz-model-packs/quality_tracker.py --pack cjsMelosTilesForMiles3DModels --limit 12
+python3 .tools/pz-model-packs/quality_tracker.py --pack cjsRaccoonCity3DModels --limit 12
 ```
 
 - Compare every variant to its source and inspect the actual exported front, rear, side and assembled views. Run native loading and relevant geometry checks per family.

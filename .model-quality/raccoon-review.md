@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-18. **389/568 families and 1,144/1,621 variants reviewed.**
+2026-11-20. **401/568 families and 1,167/1,621 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-179 families and 477 variants are not yet completed. In-game checks remain pending.
+167 families and 454 variants remain. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,9 +34,9 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 1,753,028 triangles, maximum 4,992, 27 atlas pages, 281,313,280 RGBA
+budget: 1,778,656 triangles, maximum 4,992, 27 atlas pages, 281,313,280 RGBA
 bytes with four mip levels (268.28 MiB).
-These are static counts, not measured frame times. All 310 offline regressions and
+These are static counts, not measured frame times. All 316 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
 back and open lids clear their tanks. Area checks verify that bath sections
@@ -4027,3 +4027,41 @@ Rollback `.runtime/model-quality/raccoon-refined-continuous-solar-logo-before-20
 before integration. No live, source, map, load-list or save changes. Live23726e0.
 
 Approved refined-continuous-solar-logo integration: `a78e2c46fa5feb3049329096019ba89586d61848`.
+
+
+## Boiler-room machinery and Friendship Hall
+
+Reviewed 12 families and all 23 original sprite bindings. The boiler group now
+has a rolling chair, framed yellow drums, a four-cell pipe manifold with
+green control banks, wall controls and vents, two barrels with scrap, and
+the wood worktable and office desk. The Hall group has a wooden armchair,
+a framed tabletop easel, a brass vase with modeled stems and petals, and a
+bronze unicorn with a stepped pedestal. Paper, books, switches, pipe bores,
+caster housings, and supporting feet use finite geometry.
+
+Reviewed the original artwork, exported front, side and rear views, and fixed
+placement views for each variant. Adjusted the easel's location and scale,
+matched steel and bronze finishes more closely, and removed extra uprights in
+the pipe manifold. The fixed-camera overlap across 17 scenes ranges from
+0.40 to 0.75. The compact wire runs, statue musculature and hidden faces are
+approximations. Cast shadows in the source sprites remain lighting details.
+
+Both isolated exports passed the actual native loader. All 17 assembled scenes
+have closed outward geometry and physical support. The source test rejected
+168 altered crop, metadata, or source-set inputs and reproduced the same
+geometry and paint in reverse order. Family preview and pack export now call
+one source-texture sizing function, which preserves the established pack
+budget. Exact packed verification matched 86,144 target samples and
+1,749,848 samples from the other 1,594 assets, plus 112 samples at rounding
+boundaries after normalization. The atlas uses 27 pages, the same as the
+previous pack. In-game placement, pickup and measured frame times are pending.
+
+The native pack passed all 1,617 bindings at 1,778,656
+triangles, with a 4,992 triangle maximum and 27
+shared atlas pages. The four-mip unpadded budget is 268.28 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `raccoon-boiler-and-hall-geometry-delta.json`.
+Rollback `.runtime/model-quality/raccoon-boiler-and-hall-before-20261120-053356` holds 1,686 verified mod files
+and 7 verified configurations.
+
+Approved boiler-and-hall integration: `c2213c7489a52e4b7938990548528b779d4e15d0`.
