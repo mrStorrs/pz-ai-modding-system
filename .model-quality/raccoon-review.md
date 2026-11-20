@@ -1,8 +1,8 @@
 # Raccoon City reference review — in progress
 
-2026-11-20. **536/567 families and 1,512/1,617 variants reviewed.**
+2026-11-20. **567/567 families and 1,617/1,617 variants reviewed.**
 This is an isolated checkpoint, not a completed pack or live install. Remaining
-31 families and 105 variants remain. In-game checks remain pending.
+All source and native-loader checks passed. In-game checks remain pending.
 
 All shisan_bathroom variants are approved: the two distinct vanities, complete
 black/gold bathtub, rain shower, urinal, standing privacy dividers, closed/open-lid
@@ -34,8 +34,8 @@ Evidence relative to the workspace:
 
 Native installed-Viewpoint loading, source hashes, Lua syntax and registration
 checks pass for all 1,621 model/binding pairs, zero unresolved. Current pack
-budget: 2,159,168 triangles, maximum 4,992, 34 atlas pages, 342,589,440 RGBA
-bytes with four mip levels (326.72 MiB).
+budget: 2,265,578 triangles, maximum 4,992, 34 atlas pages, 345,374,720 RGBA
+bytes with four mip levels (329.38 MiB).
 These are static counts, not measured frame times. All 317 offline regressions and
 undefined-name checks pass. Ray probes verify that cabinet tops cannot cover
 basin cavities, open bowls expose their floors, urinal openings reach the inner
@@ -4286,3 +4286,41 @@ Rollback `.runtime/model-quality/raccoon-desks-seating-and-utilities-before-2026
 and 7 verified configurations.
 
 Approved desks-seating-and-utilities integration: `649f4e179635561ce51e40be24eb59b52d46b0ed`.
+
+
+## Remaining indoor, outdoor and display furnishings
+
+Completed the final 31 in-scope families and 105 source variants across
+62 isolated scenes. The two executive desks retain their cabinet sides,
+hardware, drawers and desktop accessories. The back-room bookcases
+have separate books, shelf rails and cabinet feet. The storage fixtures
+include framed metal cases, open cabinets and an amber bench base.
+The stone displays, mounted stag, carved owl and planter have supported
+geometry and original source-referenced colors.
+
+The outdoor assemblies include one continuous masonry wall with raised
+courses and open wire, concrete and corrugated barricades, layered
+sandbags, worn pallet boards, steeled roadblocks and open torch baskets.
+The rowboat has supported seats and stern fittings within its open
+wooden hull. The theatrical displays are original geometry with bounded
+forms and independent finishes. Some hidden surfaces, support hardware
+and small decorative details are inferred.
+
+Checked 1,002 source mutations and verified deterministic materials.
+All 62 assembled scenes and individual exports passed the physical
+support and outward-winding checks. The native packed comparison
+matched 427,306 target samples and 2,119,282 samples from the other
+1,512 bindings, with a further 5,186 matches after texture-atlas boundary
+normalization. The complete in-scope coverage is 567 families and
+1,617 bindings. The separately documented scope exclusion remains in
+the progress ledger.
+
+The native pack passed all 1,617 bindings at 2,265,578
+triangles, with a 4,992 triangle maximum and 34
+shared atlas pages. The four-mip unpadded budget is 329.38 MiB.
+All 317 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `raccoon-final-furnishings-geometry-delta.json`.
+Rollback `.runtime/model-quality/raccoon-final-furnishings-before-20261120-071225` holds 1,700 verified mod files
+and 7 verified configurations.
+
+Approved final-furnishings integration: `6872716863cb507fa62d0ede0ec5b46939209a8e`.

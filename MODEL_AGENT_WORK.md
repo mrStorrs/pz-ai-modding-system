@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsRaccoonCity3DModels` at reviewed asset commit `649f4e179635561ce51e40be24eb59b52d46b0ed`.
+**Current pack** `cjsRaccoonCity3DModels` at reviewed asset commit `6872716863cb507fa62d0ede0ec5b46939209a8e`.
 
-536/567 families reviewed and committed. Latest integration: desks-seating-and-utilities.
+567/567 families reviewed and committed. Latest integration: final-furnishings.
 
-[Latest visual evidence](.runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons) · [Native verification](.runtime/model-quality/raccoon-reference/desks_seating_and_utilities-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/raccoon-reference/final_furnishings-approved/comparisons) · [Native verification](.runtime/model-quality/raccoon-reference/final_furnishings-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
