@@ -1,10 +1,10 @@
 # cjsHavenFall3DModels source quality review
 
-2026-11-19. **40/252 families and 70/836 variants reviewed.**
+2026-11-19. **45/252 families and 75/836 variants reviewed.**
 
-212 families and 766 variants are not yet completed. In-game checks remain pending.
+207 families and 761 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 106,318 triangles, maximum 3,308, 9 atlas pages, 66,846,720 RGBA
+Current native budget: 108,086 triangles, maximum 3,308, 9 atlas pages, 66,846,720 RGBA
 bytes with four mip levels (63.75 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -168,3 +168,23 @@ Rollback `.runtime/model-quality/havenfall-fanzong-wall-art-first-before-2026111
 before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
 
 Approved fanzong-wall-art-first integration: `e9db6169c72c64fa08589c82bfbd7d28ecba4147`.
+
+
+### HavenFall Fanzong wall art, remaining five panels
+
+I compared all five exact source trims and front, rear and side renders. Narrow artwork receives duplicated edge texels so the five-pixel-wide strip retains its shape without stretching either edge. The same contour pipeline keeps substantial islands separate and seats each finite backing against X=-0.50 with the art still at the installed X=-0.47 plane. Detached low-opacity specks are absent from the modeled backing, while their original source data is unchanged. Thin partly transparent brushes and high diffuse highlights remain the main residual. Some extracted source fringe remains just below the nominal tile-floor plane.
+
+The five new panels average 0.974 textured silhouette overlap, 0.910 opaque-neutral overlap and 17.74 matched RGB error. All 24 Fanzong panels contain 11,100 triangles across 30 outward closed wall-backed shells. All 144 audited drift tests pass, with byte-exact artwork alpha and 48 deterministic material fields. The four complete six-panel packed murals placed side by side match their original source silhouettes above 0.992 in the textured fixed camera. The opaque bodies remain finite around the authentic irregular contours.
+
+Packed connectivity, wall contact and mural comparisons pass. The atlas matched 5,362 new-family and 106,296 outside sample points. Two points in each group fall at the integer-texel boundary after serialization. The remaining 831 vertex and normal streams are exactly unchanged.
+
+Full native loading passes 836 bindings, zero unresolved, 108,086
+triangles, max 3,308, 9 pages and 63.75 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`havenfall-fanzong-wall-art-final-geometry-delta.json` verifies all 831 outside-target
+vertex/normal streams and source metadata against e9db6169c72c64fa08589c82bfbd7d28ecba4147. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/havenfall-fanzong-wall-art-final-before-20261119-204528` contains 867 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `099833d6b7ef70094593b8bf52dc9f39effc2ef1` unchanged.
+
+Approved fanzong-wall-art-final integration: `f30b1477b54a07e4b92a8b647a9be8bcf8346c43`.

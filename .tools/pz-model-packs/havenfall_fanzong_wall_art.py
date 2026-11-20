@@ -6,6 +6,8 @@ from statistics import median
 
 from PIL import Image
 
+from cathaya_radioactive_barrel import padded
+
 from cathaya_emoji_restricted import (
     _area,
     _loops,
@@ -18,11 +20,81 @@ from raccoon_juke_box import inside, simplify, triangulate
 OWNER = "HavenFall"
 PREFIX = "havenfall_fanzong_"
 SOURCE = {
+    "HavenFall-f_wallvines-03_16": (
+        (67, 789, 5, 95, 61, 161, 128, 256),
+        "6a01b31249a80394fdb2ac66bc246ac0ff555fcad27d8e284fd176155c488e15",
+        {
+            "CustomName": "Painting04-1",
+            "Facing": "E",
+            "GroupName": "ESHF_fanzong",
+            "IsMoveAble": "",
+            "MoveType": "WallObject",
+            "PickUpWeight": "10",
+            "WallOverlay": "",
+            "alwaysDraw": "",
+        },
+    ),
+    "HavenFall-f_wallvines-03_17": (
+        (499, 770, 64, 198, 2, 58, 128, 256),
+        "f070c03d8eafce5848621a38579666398d6d280273c359acbfc28ab819458626",
+        {
+            "CustomName": "Painting04-2",
+            "Facing": "E",
+            "GroupName": "ESHF_fanzong",
+            "IsMoveAble": "",
+            "MoveType": "WallObject",
+            "PickUpWeight": "10",
+            "WallOverlay": "",
+            "alwaysDraw": "",
+        },
+    ),
+    "HavenFall-f_wallvines-03_18": (
+        (287, 767, 64, 213, 2, 43, 128, 256),
+        "565dc75ac4703ad4bf6ddef2f995d61d23ce78e2d17202c343c05d91f62f1bb1",
+        {
+            "CustomName": "Painting04-3",
+            "Facing": "E",
+            "GroupName": "ESHF_fanzong",
+            "IsMoveAble": "",
+            "MoveType": "WallObject",
+            "PickUpWeight": "10",
+            "WallOverlay": "",
+            "alwaysDraw": "",
+        },
+    ),
+    "HavenFall-f_wallvines-03_19": (
+        (565, 770, 64, 187, 2, 69, 128, 256),
+        "50c1ff1d7d2d656b8bfba3bd8178a97dac4907c2373bc586b5792612c3697fd2",
+        {
+            "CustomName": "Painting04-4",
+            "Facing": "E",
+            "GroupName": "ESHF_fanzong",
+            "IsMoveAble": "",
+            "MoveType": "WallObject",
+            "PickUpWeight": "10",
+            "WallOverlay": "",
+            "alwaysDraw": "",
+        },
+    ),
     "HavenFall-f_wallvines-03_20": (
         (221, 767, 64, 217, 2, 39, 128, 256),
         "d10f6c6e47ce852574b79d4a3eb32efaa337b95a588b710caa7142bbea6b43a0",
         {
             "CustomName": "Painting04-5",
+            "Facing": "E",
+            "GroupName": "ESHF_fanzong",
+            "IsMoveAble": "",
+            "MoveType": "WallObject",
+            "PickUpWeight": "10",
+            "WallOverlay": "",
+            "alwaysDraw": "",
+        },
+    ),
+    "HavenFall-f_wallvines-03_21": (
+        (762, 743, 63, 194, 2, 62, 128, 256),
+        "482c087d95322982fdca79984a5349d6ec0e02c2138e0ca2face832eeec6c9e4",
+        {
+            "CustomName": "Painting04-6",
             "Facing": "E",
             "GroupName": "ESHF_fanzong",
             "IsMoveAble": "",
@@ -329,7 +401,7 @@ def _simplified(loop, epsilon):
     return simplify(path[: j + 1], epsilon)[:-1] + simplify(path[j:], epsilon)[:-1]
 
 
-def _profile(group, name):
+def _profile(group, name, narrow):
     original = _separate_touching_holes(
         [loop for traced in _loops(group) for loop in _split_repeated_vertices(traced)]
     )
@@ -337,7 +409,7 @@ def _profile(group, name):
     negative = [loop for loop in original if _area(loop) < -2.6]
     for outer in positive:
         holes = [loop for loop in negative if inside(loop[0], outer)]
-        for tolerance in (0.74, 0.46, 0.24, 0):
+        for tolerance in (0.29, 0.12, 0) if narrow else (0.74, 0.46, 0.24, 0):
             surround = _simplified(outer, tolerance)
             if len(surround) < 3:
                 continue
@@ -381,6 +453,8 @@ def _finish(image):
         exposure = max(0.755, max(r, g, b) / 255)
         pixels.append(tuple(min(255, round(c / exposure)) for c in (r, g, b)) + (a,))
     albedo.putdata(pixels)
+    if image.width <= 8:
+        albedo = padded(albedo)
     threshold = max(30, round(max(p[3] for p in colors) * 0.79))
     wood = tuple(median(p[c] for p in colors if p[3] >= threshold) for c in range(3))
     tone = tuple(max(15, min(128, round(c * 0.45))) for c in wood)
@@ -427,16 +501,19 @@ def make(owner, name, props, values, image, images, source_art=None):
     mesh = Mesh()
     w, h = image.size
     for group in _components(image):
-        for rings, points, triangles in _profile(group, name):
+        for rings, points, triangles in _profile(group, name, w <= 8):
             front = [_world(p, FRONT, values) for p in points]
             rear = [_world(p, WALL, values) for p in points]
-            uv = [
-                (
-                    max(0, min(1, (x - 0.5) / max(1, w - 1))),
-                    max(0, min(1, (y - 0.5) / max(1, h - 1))),
-                )
-                for x, y in points
-            ]
+            if w <= 8:
+                uv = [((x + 0.5) / (w + 1), (y + 0.5) / (h + 1)) for x, y in points]
+            else:
+                uv = [
+                    (
+                        max(0, min(1, (x - 0.5) / max(1, w - 1))),
+                        max(0, min(1, (y - 0.5) / max(1, h - 1))),
+                    )
+                    for x, y in points
+                ]
             rear_uv = [(x / w, y / h) for x, y in points]
             for tri in triangles:
                 mesh.face([front[i] for i in tri], art, [uv[i] for i in tri])

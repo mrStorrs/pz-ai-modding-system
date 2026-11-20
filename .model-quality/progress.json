@@ -5615,7 +5615,7 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "e9db6169c72c64fa08589c82bfbd7d28ecba4147",
+      "review_commit": "f30b1477b54a07e4b92a8b647a9be8bcf8346c43",
       "installed_commit": "099833d6b7ef70094593b8bf52dc9f39effc2ef1",
       "runtime": "pending",
       "families": {
@@ -7571,32 +7571,36 @@
           "sprites": [
             "HavenFall-f_wallvines-03_16"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-fanzong-wall-art-final-pack-review-v1",
+          "review_commit": "f30b1477b54a07e4b92a8b647a9be8bcf8346c43"
         },
         "f4a996003d5a": {
           "label": "HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-2",
           "sprites": [
             "HavenFall-f_wallvines-03_17"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-fanzong-wall-art-final-pack-review-v1",
+          "review_commit": "f30b1477b54a07e4b92a8b647a9be8bcf8346c43"
         },
         "233bd66122ef": {
           "label": "HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-3",
           "sprites": [
             "HavenFall-f_wallvines-03_18"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-fanzong-wall-art-final-pack-review-v1",
+          "review_commit": "f30b1477b54a07e4b92a8b647a9be8bcf8346c43"
         },
         "36da6fe902b3": {
           "label": "HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-4",
           "sprites": [
             "HavenFall-f_wallvines-03_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-fanzong-wall-art-final-pack-review-v1",
+          "review_commit": "f30b1477b54a07e4b92a8b647a9be8bcf8346c43"
         },
         "9ea7bafa1545": {
           "label": "HavenFall-f_wallvines-03 / ESHF_fanzong / Painting04-5",
@@ -7612,8 +7616,9 @@
           "sprites": [
             "HavenFall-f_wallvines-03_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/havenfall-fanzong-wall-art-final-pack-review-v1",
+          "review_commit": "f30b1477b54a07e4b92a8b647a9be8bcf8346c43"
         },
         "b4cbc979d962": {
           "label": "HavenFall-f_wallvines-03 / ESHF_flowerwall / case",
