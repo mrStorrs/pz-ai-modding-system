@@ -1,11 +1,11 @@
 # cjsEstate393DModels source quality review
 
-2026-11-20. **168/188 families and 550/610 variants reviewed.**
+2026-11-20. **176/188 families and 578/610 variants reviewed.**
 
-20 families and 60 variants remain. In-game checks remain pending.
+12 families and 32 variants remain. In-game checks remain pending.
 
-Current native budget: 331,254 triangles, maximum 1,500, 16 atlas pages, 178,257,920 RGBA
-bytes with four mip levels (170.00 MiB).
+Current native budget: 354,566 triangles, maximum 1,500, 17 atlas pages, 189,399,040 RGBA
+bytes with four mip levels (180.62 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -394,3 +394,28 @@ Rollback `.runtime/model-quality/estate-showcase-casework-before-20261120-042340
 and 7 verified configurations.
 
 Approved showcase-casework integration: `f1fea1d53fa7746438002acfb84da126b92f90e7`.
+
+
+## Utility, laboratory and spa furnishings
+
+Reviewed 8 families and 28 variants. The paired showers have chrome
+riser pipes, valves, mounted heads and floor drains. The steel crate
+graphics follow the original sprites, and the AC-02 lids have actual
+recessed grilles. The lab bench has a molded tray, connected bracing
+and grounded casters. The spa models include the assembled bath, open
+trolleys with reeds and cosmetics, and a separate vase and rolled towel.
+
+All three native scopes passed, with 24,140 triangles and 986 supported
+components across 23 scenes. Source guards rejected 250 changes.
+The packed geometry and 72,420 sampled texels match the reviewed
+variants. All 582 other variants match the preceding package.
+
+The native pack passed all 610 bindings at 354,566
+triangles, with a 1,500 triangle maximum and 17
+shared atlas pages. The four-mip unpadded budget is 180.62 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `estate-utility-casework-geometry-delta.json`.
+Rollback `.runtime/model-quality/estate-utility-casework-before-20261120-042849` holds 655 verified mod files
+and 7 verified configurations.
+
+Approved utility-casework integration: `d9fc0be026f4ecf5b790f09f86ba9bf29e0b074d`.

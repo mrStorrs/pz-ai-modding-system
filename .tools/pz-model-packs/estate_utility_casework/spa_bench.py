@@ -1,0 +1,385 @@
+"""Source-shaped Estate 39 spa trolley with finite tabletop cosmetics."""
+
+import math
+from PIL import Image
+
+from model_geometry import Mesh
+
+
+OWNER = "Estate 39"
+NAMES = {f"robin_furniture04_{i}" for i in range(36, 40)}
+K = 78.383666
+
+
+def sample_patch(source_art, sprite, box, key, images, brightness=1.0):
+    if key in images:
+        return key
+    im = source_art[sprite][1].crop(box).convert("RGBA")
+    opaque = [p[:3] for p in im.getdata() if p[3] >= 128]
+    if not opaque:
+        opaque = [
+            tuple(
+                (p[i] * p[3] + (36, 42, 49)[i] * (255 - p[3])) // 255 for i in range(3)
+            )
+            for p in im.getdata()
+            if p[3] > 0
+        ]
+    if not opaque:
+        opaque = [(180, 155, 112)]
+    rgb = tuple(sorted(p[i] for p in opaque)[len(opaque) // 2] for i in range(3))
+    rgb = tuple(max(0, min(255, round(c * brightness))) for c in rgb)
+    tile = Image.new("RGBA", (16, 16))
+    px = tile.load()
+    for y in range(16):
+        for x in range(16):
+            d = ((x * 7 + y * 11) % 5) - 2
+            px[x, y] = tuple(max(0, min(255, c + d)) for c in rgb) + (255,)
+    images[key] = tile
+    return key
+
+
+def closed_box(mesh, x0, x1, y0, y1, z0, z1, material):
+    mesh.box(x0, x1, y0, y1, z0, z1, material)
+
+
+def round_solid(mesh, x, y, z, profile, material, sides=12, cap_top=True):
+    rings = [
+        [
+            (
+                x + r * math.cos(i * math.tau / sides),
+                y + r * math.sin(i * math.tau / sides),
+                z + h,
+            )
+            for i in range(sides)
+        ]
+        for r, h in profile
+    ]
+    mesh.face(rings[0][::-1], material)
+    for lower, upper in zip(rings, rings[1:]):
+        for i in range(sides):
+            j = (i + 1) % sides
+            mesh.face([lower[i], lower[j], upper[j], upper[i]], material)
+    if cap_top:
+        mesh.face(rings[-1], material)
+
+
+def cylinder(mesh, a, b, radius, material, sides=8):
+    mesh.segment(a, b, radius, material, sides)
+
+
+def pixel_xy(u, v, z):
+    total = (v - 224 + K * z) / 32
+    diff = (u - 64) / 64
+    return (total + diff) / 2, (total - diff) / 2
+
+
+def table(mesh, name, source_art, images):
+    # The source floor diamond is measured from the four contact corners.
+    centers = {
+        36: (54, 220),
+        37: (72, 220),
+        38: (72, 229),
+        39: (54, 229),
+    }
+    idx = int(name.rsplit("_", 1)[1])
+    cu, cv = centers[idx]
+    x0, y0 = pixel_xy(cu - 48, cv, 0)
+    x1, y1 = pixel_xy(cu + 48, cv, 0)
+    xmin, xmax = sorted((x0, x1))
+    ymin, ymax = sorted((y0, y1))
+    palette = "robin_furniture04_36"
+    wood = sample_patch(
+        source_art, palette, (0, 80, 8, 100), "spa_trolley_wood", images, 1.15
+    )
+    cream = sample_patch(
+        source_art, palette, (20, 48, 31, 56), "spa_trolley_apron", images, 0.96
+    )
+    stone = sample_patch(
+        source_art, palette, (34, 18, 43, 27), "spa_trolley_stone", images, 1.15
+    )
+    # Four independently closed legs leave the lower storage bay open.
+    inset = 0.018
+    leg = 0.032
+    for x in (xmin + inset, xmax - inset - leg):
+        for y in (ymin + inset, ymax - inset - leg):
+            closed_box(mesh, x, x + leg, y, y + leg, 0, 0.825, wood)
+    # A single continuous square stretcher frame supports the feet and legs.
+    rail = 0.028
+    z0, z1 = 0.075, 0.108
+    for y in (ymin + inset + (leg - rail) / 2, ymax - inset - leg + (leg - rail) / 2):
+        closed_box(
+            mesh,
+            xmin + inset + leg / 2,
+            xmax - inset - leg / 2,
+            y,
+            y + rail,
+            z0,
+            z1,
+            wood,
+        )
+    for x in (xmin + inset + (leg - rail) / 2, xmax - inset - leg + (leg - rail) / 2):
+        closed_box(
+            mesh,
+            x,
+            x + rail,
+            ymin + inset + leg / 2,
+            ymax - inset - leg / 2,
+            z0,
+            z1,
+            wood,
+        )
+    # Solid apron band and its pale inset are visible on all four sides.
+    apron_bottom, apron_top = 0.605, 0.795
+    for y in (ymin + 0.012, ymax - 0.032):
+        closed_box(
+            mesh,
+            xmin + 0.012,
+            xmax - 0.012,
+            y,
+            y + 0.020,
+            apron_bottom,
+            apron_top,
+            wood,
+        )
+        panel_y = (y - 0.009, y + 0.003) if y < ymin + 0.1 else (y + 0.017, y + 0.029)
+        closed_box(
+            mesh,
+            xmin + 0.045,
+            xmax - 0.045,
+            *panel_y,
+            apron_bottom + 0.035,
+            apron_top - 0.035,
+            cream,
+        )
+    for x in (xmin + 0.012, xmax - 0.032):
+        closed_box(
+            mesh,
+            x,
+            x + 0.020,
+            ymin + 0.025,
+            ymax - 0.025,
+            apron_bottom,
+            apron_top,
+            wood,
+        )
+        panel_x = (x - 0.009, x + 0.003) if x < xmin + 0.1 else (x + 0.017, x + 0.029)
+        closed_box(
+            mesh,
+            *panel_x,
+            ymin + 0.060,
+            ymax - 0.060,
+            apron_bottom + 0.035,
+            apron_top - 0.035,
+            cream,
+        )
+    # Inset pale slab and narrow raised timber perimeter; no lower shelf board.
+    closed_box(
+        mesh, xmin - 0.004, xmax + 0.004, ymin - 0.004, ymax + 0.004, 0.795, 0.825, wood
+    )
+    edge = 0.026
+    closed_box(
+        mesh, xmin + edge, xmax - edge, ymin + edge, ymax - edge, 0.824, 0.855, stone
+    )
+    return xmin, xmax, ymin, ymax, (cu, cv)
+
+
+def bottle(mesh, center, base_z, material, cap, scale=1.0):
+    x, y = center
+    p = [
+        (0.040, 0),
+        (0.050, 0.018),
+        (0.050, 0.145),
+        (0.040, 0.185),
+        (0.022, 0.198),
+        (0.020, 0.235),
+        (0.018, 0.245),
+    ]
+    round_solid(mesh, x, y, base_z, [(r * scale, h * scale) for r, h in p], material)
+    round_solid(
+        mesh,
+        x,
+        y,
+        base_z + 0.238 * scale,
+        [(0.017 * scale, 0), (0.018 * scale, 0.032 * scale)],
+        cap,
+        8,
+    )
+
+
+def bowl(mesh, center, z, porcelain, pink):
+    x, y = center
+    sides = 16
+    # Continuous shell turns over the lip, descends to a real cavity floor, and
+    # closes underneath; the pink disk is inside the rim rather than a decal.
+    ringspec = [
+        (0.012, 0),
+        (0.080, 0.008),
+        (0.103, 0.042),
+        (0.108, 0.072),
+        (0.096, 0.070),
+        (0.081, 0.040),
+        (0.075, 0.017),
+        (0.075, 0.012),
+    ]
+    rings = [
+        [
+            (
+                x + r * math.cos(i * math.tau / sides),
+                y + r * math.sin(i * math.tau / sides),
+                z + h,
+            )
+            for i in range(sides)
+        ]
+        for r, h in ringspec
+    ]
+    mesh.face(rings[0][::-1], porcelain)
+    for k, (a, b) in enumerate(zip(rings, rings[1:])):
+        material = porcelain if k < 4 else pink
+        for i in range(sides):
+            j = (i + 1) % sides
+            mesh.face([a[i], a[j], b[j], b[i]], material)
+    mesh.face(rings[-1], pink)
+
+
+def accessories(mesh, name, source_art, images, bounds):
+    idx = int(name.rsplit("_", 1)[1])
+    # The mirrored sprites swap the two ends of the spa set. These center
+    # coordinates are measured from each complete 128x256 source canvas.
+    placements = {
+        36: {
+            "diffuser": (26, 164),
+            "bowl": (59, 153),
+            "brush": (48, 169),
+            "bottles": ((76, 159), (87, 161)),
+            "tools": ((53, 178), (62, 178)),
+        },
+        37: {
+            "diffuser": (99, 164),
+            "bowl": (66, 153),
+            "brush": (77, 169),
+            "bottles": ((49, 159), (38, 161)),
+            "tools": ((72, 178), (63, 178)),
+        },
+        38: {
+            "diffuser": (44, 173),
+            "bowl": (77, 162),
+            "brush": (66, 178),
+            "bottles": ((94, 168), (105, 170)),
+            "tools": ((71, 187), (80, 187)),
+        },
+        39: {
+            "diffuser": (81, 173),
+            "bowl": (48, 162),
+            "brush": (59, 178),
+            "bottles": ((31, 168), (20, 170)),
+            "tools": ((54, 187), (45, 187)),
+        },
+    }[idx]
+    palette = "robin_furniture04_36"
+    gold = sample_patch(
+        source_art, palette, (16, 35, 26, 44), "spa_cosmetic_gold", images, 1.08
+    )
+    glass = sample_patch(
+        source_art, palette, (44, 28, 52, 36), "spa_cosmetic_cream", images, 1.08
+    )
+    cap = sample_patch(
+        source_art, palette, (54, 7, 59, 18), "spa_cosmetic_cap", images, 1.08
+    )
+    pink = sample_patch(
+        source_art, palette, (50, 15, 59, 24), "spa_bowl_pink", images, 1.0
+    )
+    tan = sample_patch(
+        source_art, palette, (29, 29, 38, 36), "spa_brush_tan", images, 1.12
+    )
+    dark = sample_patch(
+        source_art, palette, (38, 38, 45, 44), "spa_tool_dark", images, 0.30
+    )
+    cream = sample_patch(
+        source_art, palette, (17, 48, 23, 56), "spa_tool_handle", images, 1.05
+    )
+    top_z = 0.849
+    x0, x1, y0, y1, _ = bounds
+
+    def tabletop(u, v):
+        x, y = pixel_xy(u, v, top_z)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        return cx + (x - cx) * 0.56, cy + (y - cy) * 0.56
+
+    bx, by = tabletop(*placements["diffuser"])
+    round_solid(
+        mesh,
+        bx,
+        by,
+        top_z,
+        [
+            (0.030, 0),
+            (0.061, 0.025),
+            (0.064, 0.095),
+            (0.048, 0.155),
+            (0.024, 0.178),
+            (0.020, 0.215),
+        ],
+        gold,
+    )
+    round_solid(mesh, bx, by, top_z + 0.203, [(0.018, 0), (0.020, 0.035)], cap, 8)
+    # Five real reed stems meet the diffuser neck and vary in height as observed.
+    for j, (dx, dy, h) in enumerate(
+        (
+            (-0.180, -0.055, 0.31),
+            (-0.090, 0.045, 0.35),
+            (0, -0.010, 0.38),
+            (0.090, 0.060, 0.34),
+            (0.180, -0.055, 0.30),
+        )
+    ):
+        cylinder(
+            mesh,
+            (bx, by, top_z + 0.228),
+            (bx + dx, by + dy, top_z + h),
+            0.0045,
+            gold,
+            6,
+        )
+    u, v = placements["bowl"]
+    bowl(mesh, tabletop(u, v), top_z, glass, pink)
+    for j, (u, v) in enumerate(placements["bottles"]):
+        bottle(mesh, tabletop(u, v), top_z, glass, cap, 1.0 if j == 0 else 0.89)
+    # Round brush head and its short pale handle are separate, contacting parts.
+    u, v = placements["brush"]
+    x, y = tabletop(u, v)
+    mesh.ellipsoid(x, y, top_z + 0.041, 0.112, 0.090, 0.043, tan, 12, 4)
+    mesh.ellipsoid(x, y, top_z + 0.012, 0.062, 0.048, 0.012, cream, 10, 3)
+    cylinder(
+        mesh,
+        (x + 0.025, y - 0.015, top_z + 0.020),
+        (x + 0.115, y - 0.038, top_z + 0.005),
+        0.014,
+        cream,
+        8,
+    )
+    for u, v in placements["tools"]:
+        x, y = tabletop(u, v)
+        round_solid(
+            mesh, x, y, top_z, [(0.010, 0), (0.013, 0.018), (0.010, 0.048)], cream, 8
+        )
+        round_solid(mesh, x, y, top_z + 0.043, [(0.014, 0), (0.014, 0.105)], dark, 8)
+        mesh.ellipsoid(x, y, top_z + 0.148, 0.014, 0.014, 0.018, dark, 8, 3)
+
+
+def make(owner, name, props, values, image, images, source_art=None):
+    if owner != OWNER or name not in NAMES:
+        return None
+    if props.get("Facing") not in {"E", "S", "W", "N"}:
+        raise ValueError("Unexpected spa trolley facing")
+    if tuple(values[-2:]) != (128, 256) or image.size != tuple(values[2:4]):
+        raise ValueError("Unexpected spa trolley source canvas or trim")
+    if source_art is None or name not in source_art:
+        raise ValueError("Original source art is required for measured finishes")
+    mesh = Mesh()
+    bounds = table(mesh, name, source_art, images)
+    accessories(mesh, name, source_art, images, bounds)
+    return mesh, (
+        "Open square bronze-frame spa service trolley with four grounded legs, "
+        "lower perimeter stretchers, pale inset top and apron, five-reed diffuser, "
+        "two capped cosmetic bottles, open pink bowl, round body brush and two tools"
+    )

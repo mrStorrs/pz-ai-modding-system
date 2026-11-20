@@ -2961,7 +2961,7 @@
     },
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
-      "review_commit": "f1fea1d53fa7746438002acfb84da126b92f90e7",
+      "review_commit": "d9fc0be026f4ecf5b790f09f86ba9bf29e0b074d",
       "installed_commit": "bd3a15cb8568f10ecdf146ab2e10e59afb80c7eb",
       "runtime": "pending",
       "families": {
@@ -3817,8 +3817,9 @@
             "robin_furniture02_12",
             "robin_furniture02_13"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/utility_casework-approved/comparisons",
+          "review_commit": "d9fc0be026f4ecf5b790f09f86ba9bf29e0b074d"
         },
         "d3b1ffc9ab9d": {
           "label": "robin_furniture02 / Ro-Miku MB-WS / Shelves",
@@ -4015,8 +4016,9 @@
             "robin_furniture04_1",
             "robin_furniture04_2"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/utility_casework-approved/comparisons",
+          "review_commit": "d9fc0be026f4ecf5b790f09f86ba9bf29e0b074d"
         },
         "882d8d586512": {
           "label": "robin_furniture04 / Ro-MG AC-02 / Crate",
@@ -4025,8 +4027,9 @@
             "robin_furniture04_8",
             "robin_furniture04_9"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/utility_casework-approved/comparisons",
+          "review_commit": "d9fc0be026f4ecf5b790f09f86ba9bf29e0b074d"
         },
         "39ce991bea60": {
           "label": "robin_furniture04 / Ro-MG AC-03 / Chest",
@@ -4036,8 +4039,9 @@
             "robin_furniture04_18",
             "robin_furniture04_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/utility_casework-approved/comparisons",
+          "review_commit": "d9fc0be026f4ecf5b790f09f86ba9bf29e0b074d"
         },
         "1b598836f355": {
           "label": "robin_furniture04 / Ro-MG AC-04 / Chest",
@@ -4059,8 +4063,9 @@
             "robin_furniture04_34",
             "robin_furniture04_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/utility_casework-approved/comparisons",
+          "review_commit": "d9fc0be026f4ecf5b790f09f86ba9bf29e0b074d"
         },
         "b4297f671b18": {
           "label": "robin_furniture04 / Ro-Miku MD-BR / Record Box",
@@ -4113,8 +4118,9 @@
             "robin_furniture04_62",
             "robin_furniture04_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/utility_casework-approved/comparisons",
+          "review_commit": "d9fc0be026f4ecf5b790f09f86ba9bf29e0b074d"
         },
         "323d420d2a61": {
           "label": "robin_furniture04 / Ro-Miku SPA-LT / Bench",
@@ -4124,8 +4130,9 @@
             "robin_furniture04_38",
             "robin_furniture04_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/utility_casework-approved/comparisons",
+          "review_commit": "d9fc0be026f4ecf5b790f09f86ba9bf29e0b074d"
         },
         "9fd40f9dde17": {
           "label": "robin_furniture04 / Ro-Miku SPA-MB / Bed",
@@ -4145,8 +4152,9 @@
             "robin_furniture04_40",
             "robin_furniture04_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/utility_casework-approved/comparisons",
+          "review_commit": "d9fc0be026f4ecf5b790f09f86ba9bf29e0b074d"
         },
         "b6599126d7f0": {
           "label": "robin_furniture04 / Ro-Miku VAX-M / Dec",
