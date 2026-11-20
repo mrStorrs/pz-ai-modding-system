@@ -1,10 +1,10 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **42/50 families and 187/468 variants reviewed.**
+2026-11-19. **43/50 families and 195/468 variants reviewed.**
 
-8 families and 281 variants are not yet completed. In-game checks remain pending.
+7 families and 273 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 440,242 triangles, maximum 4,962, 9 atlas pages, 54,312,960 RGBA
+Current native budget: 440,538 triangles, maximum 4,962, 9 atlas pages, 54,312,960 RGBA
 bytes with four mip levels (51.80 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
@@ -1125,3 +1125,25 @@ Rollback `.runtime/model-quality/community-closed-green-dumpsters-before-2026111
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved closed-green-dumpsters integration: `6e16f569e320a75ea2ba3dd830380dec15f8c1d1`.
+
+
+### Open green dumpsters
+
+Refined the eight open-green variants from the frozen 560-triangle tapered shell. The final 608-triangle family has a rolled lip, a recessed floor, and supported galvanized housings at both ends. Whole-panel graphics are mapped in physical coordinates and stay on their original sides through rotations. The wall finishes use small samples from the visible interior faces so painted rim and hardware silhouettes do not repeat inside the vessel.
+
+All four assemblies have seven positive-volume solids, continuous seams, a finite ground contact and no unsupported components. Sixteen downward rays through the opening reached the recessed floor first at z=0.14. All eight sections pass native Viewpoint floor checks and local UV checks. The source guard rejected 48 drift cases and verified reverse build identity for all 17 opaque materials, the meshes and their descriptions.
+
+The actual packed whole-facing silhouette overlaps are 0.907 E, 0.903 S, 0.919 W and 0.922 N. Mean matched-pixel RGB error improved from 16.01 to 12.05. The lowest individual section overlap is 0.711. The source's cast shadow, the edge of the housing, and some wear inside the bin remain approximate.
+
+Repartitioning reduced the nine-page atlas from 59,883,520 bytes to 54,312,960 bytes, matching the previous allocation at all four mip levels with the same artwork. All 1,824 family RGBA samples and 439,928 samples outside the family matched. Two outside-family comparisons crossed an integer texel boundary at OBJ serialization precision. The selected packed mesh and normals match the tested family export.
+
+Full native loading passes 468 bindings, zero unresolved, 440,538
+triangles, max 4,962, 9 pages and 51.80 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-open-green-dumpsters-geometry-delta.json` verifies all 460 outside-target
+vertex/normal streams and source metadata against 6e16f569e320a75ea2ba3dd830380dec15f8c1d1. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-open-green-dumpsters-before-20261119-183538` contains 499 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved open-green-dumpsters integration: `165c4e7f2bfb946a3f02c626e1917340263d564a`.

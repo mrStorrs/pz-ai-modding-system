@@ -646,7 +646,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_boiler_chair | cjsCommunityTilePack3DModels | DylansOvergrown01 / Overgrown Object | 64 | Parent finishing / independent review | [community_overgrown_objects](.runtime/model-quality/agent-rolling/community_overgrown_objects/REPORT.md) | Pending |
 | /root/luna_resume_unicorn | cjsCommunityTilePack3DModels | DylansToppledFurniture01 / Toppled Furniture | 57 | Parent finishing / independent review | [community_toppled_furniture](.runtime/model-quality/agent-rolling/community_toppled_furniture/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Short Plastic Bin | 4 | Approved / committed | [community_short_plastic_bins](.runtime/model-quality/agent-rolling/community_short_plastic_bins/REPORT.md) | cd3ad79edc52aaa4d4562461e08086db448f0ac5 |
-| /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Open / Green Dumpster | 8 | Parent finishing / independent review | [community_open_green_dumpsters](.runtime/model-quality/agent-rolling/community_open_green_dumpsters/REPORT.md) | Pending |
+| /root/luna_resume_boiler_table | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Open / Green Dumpster | 8 | Approved / committed | [community_open_green_dumpsters](.runtime/model-quality/agent-rolling/community_open_green_dumpsters/REPORT.md) | 165c4e7f2bfb946a3f02c626e1917340263d564a |
 | /root/luna_resume_friend_table2 | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Closed / Green Dumpster | 8 | Approved / committed | [community_closed_green_dumpsters](.runtime/model-quality/agent-rolling/community_closed_green_dumpsters/REPORT.md) | 6e16f569e320a75ea2ba3dd830380dec15f8c1d1 |
 | /root/luna_resume_oil_tank | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Closed / Brown Dumpster | 8 | Parent finishing / independent review | [community_closed_brown_dumpsters](.runtime/model-quality/agent-rolling/community_closed_brown_dumpsters/REPORT.md) | Pending |
 | /root/luna_resume_office_desk | cjsCommunityTilePack3DModels | trash_containers_tk_01 / Tipped Open / Brown Dumpster | 8 | Parent finishing / independent review | [community_tipped_brown_dumpsters](.runtime/model-quality/agent-rolling/community_tipped_brown_dumpsters/REPORT.md) | Pending |
@@ -1082,10 +1082,11 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 | /root/luna_resume_boiler_table | cjsHavenFall3DModels | HavenFall-decorate-03 / ESHF_furrack04 / case | 4 | Refining / reference matching | [havenfall_decorate03_24](.runtime/model-quality/agent-rolling/havenfall_decorate03_24/REPORT.md) | Pending |
 | /root/luna_resume_ladder | cjsHavenFall3DModels | HavenFall-decorate-03 / ESHF_furrack05 / case | 4 | Refining / reference matching | [havenfall_decorate03_28](.runtime/model-quality/agent-rolling/havenfall_decorate03_28/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-decorate-03 / ESHF_furrack06 / case | 4 | Parent finishing / independent review | [havenfall_decorate03_32](.runtime/model-quality/agent-rolling/havenfall_decorate03_32/REPORT.md) | Pending |
-| /root/luna_resume_sundries1 | cjsHavenFall3DModels | HavenFall-decorate-03 / ESHF_sculpture01 / angle | 2 | Refining / reference matching | [havenfall_decorate03_46](.runtime/model-quality/agent-rolling/havenfall_decorate03_46/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsHavenFall3DModels | HavenFall-decorate-03 / ESHF_sculpture01 / angle | 2 | Parent finishing / independent review | [havenfall_decorate03_46](.runtime/model-quality/agent-rolling/havenfall_decorate03_46/REPORT.md) | Pending |
 | /root/luna_resume_friend_table2 | cjsHavenFall3DModels | HavenFall-decorate-03 / ESHF_sculpture02 / case | 2 | Refining / reference matching | [havenfall_decorate03_48](.runtime/model-quality/agent-rolling/havenfall_decorate03_48/REPORT.md) | Pending |
 | /root/luna_resume_boiler_chair | cjsHavenFall3DModels | HavenFall-doors-01 / ESHF_Door | 4 | Refining / reference matching | [havenfall_doors01_116](.runtime/model-quality/agent-rolling/havenfall_doors01_116/REPORT.md) | Pending |
 | /root/luna_resume_oil_tank | cjsHavenFall3DModels | HavenFall-f_wallvines-01 / ESHF_flower floor | 7 | Refining / reference matching | [havenfall_f_wallvines01_75](.runtime/model-quality/agent-rolling/havenfall_f_wallvines01_75/REPORT.md) | Pending |
+| /root/luna_resume_sundries1 | cjsHavenFall3DModels | HavenFall-f_wallvines-01 / ESHF_flower wall | 19 | Refining / reference matching | [havenfall_f_wallvines01_72](.runtime/model-quality/agent-rolling/havenfall_f_wallvines01_72/REPORT.md) | Pending |
 
 ## Pending parent findings
 
@@ -1544,7 +1545,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **community_short_plastic_bins** — Approved / committed; `.runtime/model-quality/community-short-plastic-bins-parent`.
 - **community_large_plastic_bins** — Approved / committed; `.runtime/model-quality/community-large-plastic-bins-parent`.
 - **community_closed_green_dumpsters** — Approved / committed; `.runtime/model-quality/community-closed-green-dumpsters-parent`.
-- **community_open_green_dumpsters** — Parent finishing / independent review; `.runtime/model-quality/community-open-green-dumpsters-parent`.
+- **community_open_green_dumpsters** — Approved / committed; `.runtime/model-quality/community-open-green-dumpsters-parent`.
 - **community_closed_brown_dumpsters** — Parent finishing / independent review; `.runtime/model-quality/community-closed-brown-dumpsters-parent`.
 - **community_tipped_brown_dumpsters** — Parent finishing / independent review; `.runtime/model-quality/community-tipped-brown-dumpsters-parent`.
 - **community_tipped_green_dumpsters** — Parent finishing / independent review; `.runtime/model-quality/community-tipped-green-dumpsters-parent`.
@@ -1978,6 +1979,7 @@ Continuous workflow: after reviewing and finishing a handoff, immediately assign
 - **havenfall_decorate03_41** — Parent finishing / independent review; `.runtime/model-quality/havenfall-decorate03-41-parent`.
 - **havenfall_decorate03_32** — Parent finishing / independent review; `.runtime/model-quality/havenfall-decorate03-32-parent`.
 - **havenfall_decorate03_20** — Parent finishing / independent review; `.runtime/model-quality/havenfall-decorate03-20-parent`.
+- **havenfall_decorate03_46** — Parent finishing / independent review; `.runtime/model-quality/havenfall-decorate03-46-parent`.
 
 ## Gate before immediate reassignment
 
