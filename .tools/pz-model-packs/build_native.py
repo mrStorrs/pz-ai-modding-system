@@ -433,6 +433,7 @@ from estate_signage import make as estate_signage_model
 from estate_small_displays import make as estate_small_displays_model
 from estate_showcase_casework import make as estate_showcase_casework_model
 from estate_utility_casework import make as estate_utility_casework_model
+from estate_powered_furniture import make as estate_powered_furniture_model
 from estate_garden_vessels import make as estate_garden_vessels_model
 from estate_service_cabinets import make as estate_service_cabinets_model
 from estate_surfaces import make as estate_surfaces_model
@@ -953,6 +954,7 @@ def build(owner, update=False, output=None):
             partial(estate_small_displays_model, source_art=art),
             partial(estate_showcase_casework_model, source_art=art),
             partial(estate_utility_casework_model, source_art=art),
+            partial(estate_powered_furniture_model, source_art=art),
             partial(estate_garden_vessels_model, source_art=art),
             partial(estate_service_cabinets_model, source_art=art),
             partial(estate_surfaces_model, source_art=art),

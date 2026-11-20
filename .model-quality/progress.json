@@ -2961,7 +2961,7 @@
     },
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
-      "review_commit": "d9fc0be026f4ecf5b790f09f86ba9bf29e0b074d",
+      "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420",
       "installed_commit": "bd3a15cb8568f10ecdf146ab2e10e59afb80c7eb",
       "runtime": "pending",
       "families": {
@@ -4201,8 +4201,9 @@
             "robin_furniture_light01_10",
             "robin_furniture_light01_11"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
+          "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420"
         },
         "d0a7df75f64b": {
           "label": "robin_furniture_light01 / Miku MSL / Cabinet",
@@ -4210,8 +4211,9 @@
             "robin_furniture_light01_34",
             "robin_furniture_light01_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
+          "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420"
         },
         "6bcdc36016d0": {
           "label": "robin_furniture_light01 / Miku VAX-1 / Cabinet",
@@ -4219,8 +4221,9 @@
             "robin_furniture_light01_32",
             "robin_furniture_light01_33"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
+          "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420"
         },
         "f9067f37354c": {
           "label": "robin_furniture_light01 / Ro-MG ASD / Desk",
@@ -4232,8 +4235,9 @@
             "robin_furniture_light01_20",
             "robin_furniture_light01_21"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
+          "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420"
         },
         "2fc1a20d5c29": {
           "label": "robin_furniture_light01 / Ro-MG ASR-H / Counter",
@@ -4241,8 +4245,9 @@
             "robin_furniture_light01_44",
             "robin_furniture_light01_45"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
+          "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420"
         },
         "8bc7252a29f0": {
           "label": "robin_furniture_light01 / Ro-MG ASR-R / Counter",
@@ -4250,8 +4255,9 @@
             "robin_furniture_light01_42",
             "robin_furniture_light01_43"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
+          "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420"
         },
         "1794890f4758": {
           "label": "robin_furniture_light01 / Ro-MG ASR-S / Counter",
@@ -4269,8 +4275,9 @@
             "robin_furniture_light01_22",
             "robin_furniture_light01_23"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
+          "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420"
         },
         "619d15e2cbb5": {
           "label": "robin_furniture_light01 / Ro-Miku AMX / Speaker Cabinet",
@@ -4288,8 +4295,9 @@
             "robin_furniture_light01_46",
             "robin_furniture_light01_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
+          "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420"
         },
         "db362a7a9a89": {
           "label": "robin_furniture_light01 / Ro-Miku MA-DDR1 / Fridge",
@@ -4297,8 +4305,9 @@
             "robin_furniture_light01_4",
             "robin_furniture_light01_5"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
+          "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420"
         },
         "7b4284d31342": {
           "label": "robin_furniture_light01 / Ro-Miku MA-DDR2 / Fridge",
@@ -4350,8 +4359,9 @@
             "robin_furniture_light01_26",
             "robin_furniture_light01_27"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
+          "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420"
         },
         "58ea84a8aa57": {
           "label": "robin_furniture_light01 / Ro-Miku SLT / table",
@@ -4361,8 +4371,9 @@
             "robin_furniture_light01_30",
             "robin_furniture_light01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
+          "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420"
         },
         "a30b19b0651d": {
           "label": "robin_furniture_light01 / Ro-Miku VAX-A / Dec",
@@ -4400,8 +4411,9 @@
             "robin_furniture_light01_60",
             "robin_furniture_light01_61"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
+          "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420"
         },
         "bba71ec8849f": {
           "label": "robin_garden01 / Ro-Floriculture",

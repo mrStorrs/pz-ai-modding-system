@@ -1,11 +1,11 @@
 # cjsEstate393DModels source quality review
 
-2026-11-20. **176/188 families and 578/610 variants reviewed.**
+2026-11-20. **188/188 families and 610/610 variants reviewed.**
 
-12 families and 32 variants remain. In-game checks remain pending.
+All source and native-loader checks passed. In-game checks remain pending.
 
-Current native budget: 354,566 triangles, maximum 1,500, 17 atlas pages, 189,399,040 RGBA
-bytes with four mip levels (180.62 MiB).
+Current native budget: 378,924 triangles, maximum 1,500, 18 atlas pages, 194,969,600 RGBA
+bytes with four mip levels (185.94 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -419,3 +419,36 @@ Rollback `.runtime/model-quality/estate-utility-casework-before-20261120-042849`
 and 7 verified configurations.
 
 Approved utility-casework integration: `d9fc0be026f4ecf5b790f09f86ba9bf29e0b074d`.
+
+
+## Powered furniture and consoles
+
+Reviewed the final 12 families and 32 variants. The joined command desk
+has physical drawer stacks, a source-painted control bank, separate
+screens, a mounted dish and strapped field cases. The terminal monitor
+prints retain the R and H graphics independently. The medical towers
+have fitted stock, tinted panes and warning plaques. The wardrobe,
+jukebox, refrigerator, optical display, flowering sand garden and
+vial console preserve the main source forms and markings.
+
+The three native scopes passed 25,336 triangles and 1,584 supported
+components across 24 scenes. The source guard rejected 280 mutations
+and rebuilt 161 material fields identically in reverse order. The
+packed meshes matched 76,006 sampled texels and two boundary cases
+for this batch. All 578 other bindings passed the geometry and
+texture-equivalence check.
+
+The completed 610-variant scope covers the placeable furniture and
+decorations in the audited source inventory. Sixteen owner-tagged
+`robin_floor01_*` definitions are terrain floor tiles outside the
+furniture scope.
+
+The native pack passed all 610 bindings at 378,924
+triangles, with a 1,500 triangle maximum and 18
+shared atlas pages. The four-mip unpadded budget is 185.94 MiB.
+All 316 offline regressions and the Ruff undefined-name checks passed.
+The delta receipt is `estate-powered-furniture-geometry-delta.json`.
+Rollback `.runtime/model-quality/estate-powered-furniture-before-20261120-044116` holds 657 verified mod files
+and 7 verified configurations.
+
+Approved powered-furniture integration: `34cb3c98a54727ab24615933db1bcc1cf1ec5420`.

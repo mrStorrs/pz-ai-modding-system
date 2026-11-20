@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsEstate393DModels` at reviewed asset commit `d9fc0be026f4ecf5b790f09f86ba9bf29e0b074d`.
+**Current pack** `cjsEstate393DModels` at reviewed asset commit `34cb3c98a54727ab24615933db1bcc1cf1ec5420`.
 
-176/188 families reviewed and committed. Latest integration: utility-casework.
+188/188 families reviewed and committed. Latest integration: powered-furniture.
 
-[Latest visual evidence](.runtime/model-quality/estate-reference/utility_casework-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/utility_casework-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/estate-reference/powered_furniture-approved/comparisons) · [Native verification](.runtime/model-quality/estate-reference/powered_furniture-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
