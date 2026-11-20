@@ -1862,7 +1862,7 @@
     },
     "cjsConstown3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsConstown3DModels",
-      "review_commit": "e306ceffe6f9f024eb974533e26251ecee6e955d",
+      "review_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10",
       "installed_commit": "a05c303b81ff7c7b9f597d558273bab4ceb43476",
       "runtime": "pending",
       "families": {
@@ -2390,8 +2390,9 @@
             "pineville_tiles_01_78",
             "pineville_tiles_01_79"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/seating-approved/comparisons",
+          "review_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
         },
         "9ea100f2515e": {
           "label": "pineville_tiles_01 / UZI / moulage",
@@ -2418,16 +2419,18 @@
           "sprites": [
             "pineville_tiles_02_3"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/seating-approved/comparisons",
+          "review_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
         },
         "83abfef22923": {
           "label": "pineville_tiles_02 / Round Table",
           "sprites": [
             "pineville_tiles_02_4"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/seating-approved/comparisons",
+          "review_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
         },
         "dec19c9e6be8": {
           "label": "pineville_tiles_02 / Black Clothes / Rack",
@@ -2437,8 +2440,9 @@
             "pineville_tiles_02_34",
             "pineville_tiles_02_35"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/seating-approved/comparisons",
+          "review_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
         },
         "04eabcebd828": {
           "label": "pineville_tiles_02 / Black old / Couch",
@@ -2452,8 +2456,9 @@
             "pineville_tiles_02_30",
             "pineville_tiles_02_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/seating-approved/comparisons",
+          "review_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
         },
         "44334d784e8c": {
           "label": "pineville_tiles_02 / Crow and skull / Painting",
@@ -2532,8 +2537,9 @@
             "pineville_tiles_02_48",
             "pineville_tiles_02_49"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/seating-approved/comparisons",
+          "review_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
         },
         "45c91b89d294": {
           "label": "pineville_tiles_02 / No Second Chance / Painting",
@@ -2552,8 +2558,9 @@
             "pineville_tiles_02_62",
             "pineville_tiles_02_63"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/seating-approved/comparisons",
+          "review_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
         },
         "9c8bf94104b6": {
           "label": "pineville_tiles_02 / Old / wheelchair",
@@ -2561,8 +2568,9 @@
             "pineville_tiles_02_18",
             "pineville_tiles_02_19"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/constown-reference/seating-approved/comparisons",
+          "review_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
         },
         "0da7c0ddfade": {
           "label": "pineville_tiles_02 / Small wooden / military chest",

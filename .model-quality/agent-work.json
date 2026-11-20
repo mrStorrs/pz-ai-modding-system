@@ -11747,10 +11747,10 @@
         "pineville_tiles_02_63"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_old_bed",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -11791,10 +11791,10 @@
         "pineville_tiles_02_31"
       ],
       "agent": "/root/luna_resume_unicorn",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_old_black_couch",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -11831,10 +11831,10 @@
         "pineville_tiles_02_35"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_black_clothes_rack",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -11848,10 +11848,10 @@
         "pineville_tiles_02_4"
       ],
       "agent": "/root/luna_resume_ladder",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_round_table",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -11882,10 +11882,10 @@
         "pineville_tiles_02_3"
       ],
       "agent": "/root/luna_resume_boiler_table",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_black_table",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -11900,10 +11900,10 @@
         "pineville_tiles_02_49"
       ],
       "agent": "/root/luna_resume_friend_table2",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_metal_rack_containers",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -11918,10 +11918,10 @@
         "pineville_tiles_02_19"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_old_wheelchair",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -12560,10 +12560,10 @@
         "pineville_tiles_01_79"
       ],
       "agent": "/root/luna_resume_office_desk",
-      "status": "Parent finishing / independent review",
+      "status": "Approved / committed",
       "artifacts": ".runtime/model-quality/agent-rolling/constown_stacked_hay_chair",
       "parent_findings": [],
-      "approved_commit": null,
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10",
       "model": "gpt-6-luna",
       "reasoning_effort": "high",
       "model_configuration": "Existing explicit model session retained across family handoff"
@@ -23099,13 +23099,15 @@
     },
     {
       "family": "constown_black_clothes_rack",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/constown-black-clothes-rack-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/constown-black-clothes-rack-parent",
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
     },
     {
       "family": "constown_old_bed",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/constown-old-bed-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/constown-old-bed-parent",
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
     },
     {
       "family": "constown_valutech_vinyl_player",
@@ -23114,8 +23116,9 @@
     },
     {
       "family": "constown_black_table",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/constown-black-table-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/constown-black-table-parent",
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
     },
     {
       "family": "constown_valutech_mdl13h",
@@ -23124,8 +23127,9 @@
     },
     {
       "family": "constown_round_table",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/constown-round-table-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/constown-round-table-parent",
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
     },
     {
       "family": "constown_grey_floor_lamp",
@@ -23134,8 +23138,9 @@
     },
     {
       "family": "constown_old_wheelchair",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/constown-old-wheelchair-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/constown-old-wheelchair-parent",
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
     },
     {
       "family": "constown_crow_skull_painting",
@@ -23144,13 +23149,15 @@
     },
     {
       "family": "constown_old_black_couch",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/constown-old-black-couch-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/constown-old-black-couch-parent",
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
     },
     {
       "family": "constown_metal_rack_containers",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/constown-metal-rack-containers-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/constown-metal-rack-containers-parent",
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
     },
     {
       "family": "constown_ananez_g131",
@@ -23309,8 +23316,9 @@
     },
     {
       "family": "constown_stacked_hay_chair",
-      "status": "Parent finishing / independent review",
-      "artifacts": ".runtime/model-quality/constown-stacked-hay-chair-parent"
+      "status": "Approved / committed",
+      "artifacts": ".runtime/model-quality/constown-stacked-hay-chair-parent",
+      "approved_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10"
     },
     {
       "family": "constown_low_toilet",
@@ -25539,11 +25547,11 @@
     }
   ],
   "finishing_checkpoint": {
-    "status": "7/91 families reviewed and committed. Latest integration: container-furniture.",
-    "asset_commit": "e306ceffe6f9f024eb974533e26251ecee6e955d",
-    "last_approved_asset_commit": "e306ceffe6f9f024eb974533e26251ecee6e955d",
-    "visual_evidence": ".runtime/model-quality/constown-reference/containers-v3/comparisons",
-    "native_log": ".runtime/model-quality/constown-reference/containers-native.log",
+    "status": "15/91 families reviewed and committed. Latest integration: seating-and-racks.",
+    "asset_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10",
+    "last_approved_asset_commit": "01b52512792c3433f28ea7c121ea0f878ee5de10",
+    "visual_evidence": ".runtime/model-quality/constown-reference/seating-approved/comparisons",
+    "native_log": ".runtime/model-quality/constown-reference/seating-native.log",
     "pack": "cjsConstown3DModels"
   },
   "workflow": "Codex builds, compares to source, reviews, fixes, validates, commits, and installs each completed pack directly.",

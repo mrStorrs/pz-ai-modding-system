@@ -2,11 +2,11 @@
 
 Codex handles the catalogue solo.
 
-**Current pack** `cjsConstown3DModels` at reviewed asset commit `e306ceffe6f9f024eb974533e26251ecee6e955d`.
+**Current pack** `cjsConstown3DModels` at reviewed asset commit `01b52512792c3433f28ea7c121ea0f878ee5de10`.
 
-7/91 families reviewed and committed. Latest integration: container-furniture.
+15/91 families reviewed and committed. Latest integration: seating-and-racks.
 
-[Latest visual evidence](.runtime/model-quality/constown-reference/containers-v3/comparisons) · [Native verification](.runtime/model-quality/constown-reference/containers-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
+[Latest visual evidence](.runtime/model-quality/constown-reference/seating-approved/comparisons) · [Native verification](.runtime/model-quality/constown-reference/seating-native.log) · [Pack progress](MODEL_QUALITY_PROGRESS.md)
 
 ## Resume work
 
