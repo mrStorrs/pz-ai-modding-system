@@ -933,7 +933,7 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "06aea4bf2a2ce305d0122b640867994604ca0594",
+      "review_commit": "ce9ad99fc4e0d8d494d2b01fe64d460266bdf6b2",
       "installed_commit": "de4dffdd0b3116add33460e0f9fd4b85d19a9c7f",
       "runtime": "pending",
       "families": {
@@ -1781,8 +1781,9 @@
             "trash_containers_tk_01_54",
             "trash_containers_tk_01_55"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-tipped-dumpsters-pack-review-v1",
+          "review_commit": "ce9ad99fc4e0d8d494d2b01fe64d460266bdf6b2"
         },
         "d00db906566f": {
           "label": "trash_containers_tk_01 / Tipped Open / Green Dumpster",
@@ -1796,8 +1797,9 @@
             "trash_containers_tk_01_30",
             "trash_containers_tk_01_31"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/community-tipped-dumpsters-pack-review-v1",
+          "review_commit": "ce9ad99fc4e0d8d494d2b01fe64d460266bdf6b2"
         }
       },
       "companion_mods": [

@@ -1,11 +1,11 @@
 # cjsCommunityTilePack3DModels source quality review
 
-2026-11-19. **44/50 families and 203/468 variants reviewed.**
+2026-11-19. **46/50 families and 219/468 variants reviewed.**
 
-6 families and 265 variants are not yet completed. In-game checks remain pending.
+4 families and 249 variants are not yet completed. In-game checks remain pending.
 
-Current native budget: 442,322 triangles, maximum 4,962, 9 atlas pages, 54,312,960 RGBA
-bytes with four mip levels (51.80 MiB).
+Current native budget: 445,302 triangles, maximum 4,962, 9 atlas pages, 55,705,600 RGBA
+bytes with four mip levels (53.12 MiB).
 These are static asset checks; in-game checks remain pending.
 All 316 offline regressions.
 
@@ -1167,3 +1167,25 @@ Rollback `.runtime/model-quality/community-closed-brown-dumpsters-before-2026111
 before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
 
 Approved closed-brown-dumpsters integration: `06aea4bf2a2ce305d0122b640867994604ca0594`.
+
+
+### Tipped brown and green dumpsters
+
+The reference sets share nearly identical geometry. The frozen brown candidate had transparent body panels, and its squared shell was both tall and narrow. The selected build uses a supported tapered steel vessel, a rolled lip, two physical locking hoods, opaque source paint, and each facing's observed label placement on the corresponding physical side. Three hinge barrels join the finite raised lid to the rear rim. The lid has beveled ribs with dark creases on both sides. The approved lidless green family and its 17 material images reproduce byte for byte in mixed generation.
+
+Each of the eight assembled facings has 28 closed positive-volume parts, continuous tile joins, finite ground contact, and no unsupported components. Thirty-two downward cavity rays reach the recessed floor at z=0.14. All 16 Viewpoint floor probes pass. Opaque-neutral and textured silhouettes match, and the only open edges on isolated sections are on the internal grid plane. The source guard rejected 96 drift cases. Reverse generation reproduces the meshes and all 48 opaque texture fields.
+
+Brown whole-facing overlaps are 0.920, 0.918, 0.912, 0.914 (E/S/W/N). Mean matched-pixel RGB error improved from 13.79 to 8.22. The weakest individual section is 0.741. Green whole-facing overlaps are 0.920, 0.918, 0.914, 0.912 (E/S/W/N). Mean matched-pixel RGB error improved from 8.94 to 8.11. The weakest individual section is 0.737.
+
+The reference has a painted ground shadow and smaller side-lever detail that remain approximate. The nine-page atlas uses 55,705,600 bytes over four mip levels, an increase of 1,392,640 bytes from the previous allocation. Packed geometry and normals match the 3,872-triangle selected export. All 11,616 family RGBA samples and 441,427 outside-family samples matched. Three other samples fell on integer texel boundaries at OBJ serialization precision.
+
+Full native loading passes 468 bindings, zero unresolved, 445,302
+triangles, max 4,962, 9 pages and 53.12 MiB four-mip RGBA.
+All 316 offline regressions and Ruff F821/F823 pass. Delta receipt
+`community-tipped-dumpsters-geometry-delta.json` verifies all 452 outside-target
+vertex/normal streams and source metadata against 06aea4bf2a2ce305d0122b640867994604ca0594. 0 separately audited duplicate shared cap removals retain identical neighboring world surfaces. No remaining static findings. In-game placement,
+pickup, camera appearance and measured frame times remain pending.
+Rollback `.runtime/model-quality/community-tipped-dumpsters-before-20261119-185313` contains 499 mod files and 7 configs SHA-verified
+before integration. No live, source, map, load-list or save changes. Live commit `de4dffdd0b3116add33460e0f9fd4b85d19a9c7f` unchanged.
+
+Approved tipped-dumpsters integration: `ce9ad99fc4e0d8d494d2b01fe64d460266bdf6b2`.
