@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import grapeseed_floor_placeables
+import grapeseed_store_furniture
 from match_semantics import load_art
 from model_geometry import Atlas
 from review_family import validate_local_uv
@@ -22,7 +23,10 @@ LIVE = (
     / "user-data/Zomboid/mods"
     / PACK_ID
 )
-STAGES = (("floor-placeables", grapeseed_floor_placeables),)
+STAGES = (
+    ("floor-placeables", grapeseed_floor_placeables),
+    ("store-furniture", grapeseed_store_furniture),
+)
 
 
 def legacy_catalog(report, output):

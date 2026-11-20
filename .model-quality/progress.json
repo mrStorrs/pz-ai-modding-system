@@ -4804,7 +4804,7 @@
     },
     "cjsGrapeseed3DModels": {
       "source": "cjsGrapeseed3DModels",
-      "review_commit": "7ec7eff529f2b33c25c6f580aa83e339b4b21948",
+      "review_commit": "7134f41da15bcd7ac773b3ba194e13763e537175",
       "installed_commit": "c40ded383db7d2de9719eecaefb0d23e5d4c1e28",
       "runtime": "pending",
       "families": {
@@ -5306,32 +5306,36 @@
             "location_gas_paperco_01_59",
             "location_gas_paperco_01_60"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/store-accepted/comparisons",
+          "review_commit": "7134f41da15bcd7ac773b3ba194e13763e537175"
         },
         "839814ef4aa2": {
           "label": "location_gas_paperco_01 / Covered Table",
           "sprites": [
             "location_gas_paperco_01_10"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/store-accepted/comparisons",
+          "review_commit": "7134f41da15bcd7ac773b3ba194e13763e537175"
         },
         "80cc0027655e": {
           "label": "location_gas_paperco_01 / Destroyed Furniture",
           "sprites": [
             "location_gas_paperco_01_39"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/store-accepted/comparisons",
+          "review_commit": "7134f41da15bcd7ac773b3ba194e13763e537175"
         },
         "d45fab920e2b": {
           "label": "location_gas_paperco_01 / Games Console",
           "sprites": [
             "location_gas_paperco_01_46"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/store-accepted/comparisons",
+          "review_commit": "7134f41da15bcd7ac773b3ba194e13763e537175"
         },
         "c16a00b937ef": {
           "label": "location_gas_paperco_01 / Nasko Arcade Sign",
@@ -5363,8 +5367,9 @@
             "location_gas_paperco_01_38",
             "location_gas_paperco_01_47"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/store-accepted/comparisons",
+          "review_commit": "7134f41da15bcd7ac773b3ba194e13763e537175"
         },
         "31887329ff01": {
           "label": "location_gas_paperco_01 / Tristan's Tools Blue Barrel",
@@ -5391,8 +5396,9 @@
             "location_gas_paperco_01_40",
             "location_gas_paperco_01_41"
           ],
-          "status": "unreviewed",
-          "evidence": []
+          "status": "reviewed",
+          "evidence": ".runtime/model-quality/grapeseed-reference-parent/store-accepted/comparisons",
+          "review_commit": "7134f41da15bcd7ac773b3ba194e13763e537175"
         },
         "faae365e1dcd": {
           "label": "location_gas_paperco_01 / Grapeseed Elementary / Road Sign",
