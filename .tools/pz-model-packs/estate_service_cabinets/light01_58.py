@@ -195,6 +195,10 @@ def _canonical(image, source, name, images):
     black = _material(
         images, image, "panel_underside", (68, 132, 88, 150), lambda c: max(c) < 25
     )
+    graphite = _material(
+        images, image, "graphite_screen", (43, 108, 64, 126),
+        lambda c: 35 < min(c) and max(c) < 115 and max(c) - min(c) < 16,
+    )
     teal = _material(
         images,
         image,
@@ -247,13 +251,25 @@ def _canonical(image, source, name, images):
         (x0 + 0.10, x1 - 0.02, y0 + 0.115, 0.205, 1.195, 1.220),
         {
             "bottom": black,
-            "top": projected_top,
+            "top": graphite,
             "south": black,
-            "north": projected_side,
+            "north": graphite,
             "west": black,
-            "east": projected_side,
+            "east": graphite,
         },
     )
+    outer = ((x0 + 0.119, y0 + 0.13), (x1 - 0.054, y0 + 0.13),
+             (x1 - 0.054, 0.186), (x0 + 0.119, 0.186))
+    inner = ((x0 + 0.132, y0 + 0.143), (x1 - 0.067, y0 + 0.143),
+             (x1 - 0.067, 0.173), (x0 + 0.132, 0.173))
+    low, high = 1.219, 1.226
+    for i in range(4):
+        j = (i + 1) % 4
+        a, b, c, d = outer[i], outer[j], inner[j], inner[i]
+        mesh.face([(*a, high), (*b, high), (*c, high), (*d, high)], black)
+        mesh.face([(*d, low), (*c, low), (*b, low), (*a, low)], black)
+        mesh.face([(*a, low), (*b, low), (*b, high), (*a, high)], black)
+        mesh.face([(*c, low), (*d, low), (*d, high), (*c, high)], black)
     # The near control brow has three cyan switches; the central slot below stays open.
     for y in (0.25, 0.28, 0.31):
         _box(mesh, (x1 - 0.001, x1 + 0.002, y, y + 0.014, 1.16, 1.18), teal)

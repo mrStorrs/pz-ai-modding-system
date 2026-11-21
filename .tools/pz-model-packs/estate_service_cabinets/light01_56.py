@@ -391,7 +391,7 @@ def _canonical(images, name, values, image, palette):
             dark,
         )
 
-    # Brown accessory tray and four separate narrow blue vessels with gold closures.
+    # The source rack has two staggered rows of three blue sample vessels.
     tray_top = SUPPORT_Z + 0.038
     _prism(
         mesh,
@@ -403,8 +403,11 @@ def _canonical(images, name, values, image, palette):
         top_source=True,
         side_source=True,
     )
-    for x, y in ((-0.309, 0.284), (-0.224, 0.367), (-0.132, 0.283), (-0.041, 0.367)):
-        _bottle(mesh, (x, y), tray_top - 0.001, materials)
+    for row in range(2):
+        for column in range(3):
+            x = -0.306 + column * 0.116 + row * 0.028
+            y = 0.281 + row * 0.095
+            _bottle(mesh, (x, y), tray_top - 0.001, materials)
 
     return mesh
 
@@ -493,7 +496,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError(f"Triangle budget exceeded: {name} {mesh.triangles()}")
     description = (
         f"{facing}-facing supported VAX-A workstation: closed white tower and keyboard/control deck, "
-        f"recessed dark screen, four capped aqua vessels on a finite tray; Surface34 base "
+        f"recessed dark screen, six capped aqua vessels on a finite tray; Surface34 base "
         f"Z={SUPPORT_Z:.9f}; {mesh.triangles()} triangles"
     )
     return mesh, description

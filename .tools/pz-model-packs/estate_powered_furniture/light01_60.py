@@ -158,9 +158,9 @@ def _build_e(images, palette, sprite):
     )
 
     # CRT housing, short upright support, dark glass, and inset bezel.
-    sx0, sx1 = ROOT_E[0] - 0.07, ROOT_E[0] + 0.045
+    sx0, sx1 = ROOT_E[0] - 0.044, ROOT_E[0] + 0.045
     sy0, sy1 = ROOT_E[1] - 0.352, ROOT_E[1] - 0.072
-    monitor_bottom, monitor_top = deck - 0.03, LIFT + 0.365
+    monitor_bottom, monitor_top = deck - 0.014, LIFT + 0.390
     _box(
         m,
         sx0 + 0.025,
@@ -210,29 +210,28 @@ def _build_e(images, palette, sprite):
         _box(m, sx0 - 0.008, sx0 + 0.002, sy0 + 0.062, sy1 - 0.062,
              z, z + 0.007, k["edge"])
 
-    # Angled-looking operator display is a small raised housing with a real face.
+    # The operator display uses a sloped face, with the status cell inset into its bezel.
     cx, cy = ROOT_E[0] - 0.144, ROOT_E[1] - 0.024
-    _box(m, cx - 0.07, cx + 0.07, cy - 0.10, cy + 0.10, deck, deck + 0.16, k["edge"])
-    _box(
-        m,
-        cx + 0.069,
-        cx + 0.072,
-        cy - 0.095,
-        cy + 0.095,
-        deck + 0.085,
-        deck + 0.16,
-        k["shadow"],
-    )
-    _box(
-        m,
-        cx + 0.071,
-        cx + 0.074,
-        cy - 0.083,
-        cy + 0.083,
-        deck + 0.105,
-        deck + 0.16,
-        k["cyan"],
-    )
+    display_bottom = [
+        (cx + x, cy + y, deck - 0.002)
+        for x, y in ((-0.07, -0.10), (0.07, -0.10), (0.07, 0.10), (-0.07, 0.10))
+    ]
+
+    def screen_plane(x, y, lift=0):
+        return cx + x, cy + y, deck + 0.146 - (x + 0.07) * 0.52 + lift
+
+    display_top = [screen_plane(x - cx, y - cy) for x, y, _ in display_bottom]
+    m.face(display_bottom[::-1], k["edge"])
+    m.face(display_top, k["case"])
+    for i in range(4):
+        j = (i + 1) % 4
+        m.face([display_bottom[i], display_bottom[j], display_top[j], display_top[i]], k["edge"])
+    for left, right, back, front, lift, color in (
+        (-0.048, 0.051, -0.080, 0.081, 0.002, "shadow"),
+        (-0.032, 0.033, -0.059, 0.060, 0.004, "cyan"),
+    ):
+        m.face([screen_plane(x, y, lift) for x, y in
+                ((left, back), (right, back), (right, front), (left, front))], k[color])
 
     # Six telemetry marks follow the diagonal source row below the display.
     for index in range(6):
@@ -280,7 +279,7 @@ def _build_e(images, palette, sprite):
     _box(
         m,
         ROOT_E[0] + 0.188,
-        ROOT_E[0] + 0.287,
+        ROOT_E[0] + 0.229,
         ROOT_E[1] + 0.042,
         ROOT_E[1] + 0.132,
         deck + 0.013,
@@ -289,8 +288,8 @@ def _build_e(images, palette, sprite):
     )
     _box(
         m,
-        ROOT_E[0] + 0.227,
-        ROOT_E[0] + 0.307,
+        ROOT_E[0] + 0.194,
+        ROOT_E[0] + 0.223,
         ROOT_E[1] + 0.051,
         ROOT_E[1] + 0.123,
         deck + 0.026,
