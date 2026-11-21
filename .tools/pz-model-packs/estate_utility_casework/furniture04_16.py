@@ -209,9 +209,13 @@ def add_rect_border(
 
 def build_chest(mesh, source_key, values, facing):
     x0, x1, y0, y1, _, top = BOX
-    panel_bottom, panel_top = 0.085, 0.405
+    panel_bottom, panel_top = 0.058, 0.427
     inset = 0.040
     post = 0.034
+    add_box(
+        mesh, (x0, x1, y0, y1, 0, 0.045), f"{PREFIX}_metal",
+        source_key, values, facing, source_surface=True,
+    )
 
     # The dark inner case closes the chest; all exterior rails and face panels are separate solids.
     add_box(
@@ -234,7 +238,7 @@ def build_chest(mesh, source_key, values, facing):
         for y in (y0, y1 - post):
             add_box(
                 mesh,
-                (x, x + post, y, y + post, 0.0, top),
+                (x, x + post, y, y + post, 0.035, top - 0.045),
                 f"{PREFIX}_metal",
                 source_key,
                 values,
@@ -383,7 +387,7 @@ def build_chest(mesh, source_key, values, facing):
     # The lid is a closed raised assembly with a dark inset panel, teal edging and transverse ribs.
     add_box(
         mesh,
-        (x0 + 0.018, x1 - 0.018, y0 + 0.018, y1 - 0.018, 0.455, 0.493),
+        (x0, x1, y0, y1, 0.455, 0.493),
         f"{PREFIX}_metal",
         source_key,
         values,

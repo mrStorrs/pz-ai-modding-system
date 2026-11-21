@@ -15,48 +15,10 @@ NAMES = {
 }
 GROUP = "Ro-Miku HP-V3"
 PREFIX = "estate_ro_miku_hp_v3_"
-K = 78.383666
 SURFACE = 34
 SURFACE_LIFT = SURFACE / 96 * 2.4494896
-RING_SEGMENTS = 24
+RING_SEGMENTS = 16
 TUBE_SEGMENTS = 10
-
-
-def _canvas(values, image):
-    if tuple(values[6:8]) != (128, 256) or image.size != tuple(values[2:4]):
-        raise ValueError(f"Unexpected source packing/canvas: {values}")
-    result = Image.new("RGBA", (128, 256))
-    result.alpha_composite(image.convert("RGBA"), (int(values[4]), int(values[5])))
-    return result
-
-
-def _opaque(image):
-    pixels = np.asarray(image.convert("RGBA")).copy()
-    alpha = pixels[:, :, 3]
-    known = alpha > 0
-    height, width = known.shape
-    owners = np.full((height, width), -1, dtype=np.int32)
-    flat = owners.ravel()
-    queue = []
-    for index in np.flatnonzero(known):
-        flat[index] = index
-        queue.append(index)
-    head = 0
-    while head < len(queue):
-        index = queue[head]
-        head += 1
-        y, x = divmod(index, width)
-        source = flat[index]
-        for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
-            if 0 <= ny < height and 0 <= nx < width:
-                other = ny * width + nx
-                if flat[other] < 0:
-                    flat[other] = source
-                    queue.append(other)
-    empty = ~known
-    pixels[empty, :3] = pixels.reshape((-1, 4))[owners[empty], :3]
-    pixels[:, :, 3] = 255
-    return Image.fromarray(pixels, "RGBA")
 
 
 def _material(images, key, color):
@@ -88,28 +50,11 @@ def _palette(source_art):
     )
 
 
-def _project(point):
-    x, y, z = point
-    return 64 + 64 * (x - y), 224 + 32 * (x + y) - K * z
-
-
-def _source_uv(point):
-    u, v = _project(point)
-    if not (-0.5 <= u <= 128.5 and -0.5 <= v <= 256.5):
-        raise ValueError(f"Source projection outside atlas: {(u, v)}")
-    return (u / 128, v / 256)
-
-
 def _facing_point(point, facing):
     x, y, z = point
     if facing == "E":
         return x, y, z
     return y - 0.024, x + 0.024, z
-
-
-def _face(mesh, points, material, source=False):
-    uv = [_source_uv(point) for point in points] if source else None
-    mesh.face(points, material, uv)
 
 
 def _circle(cx, cy, radius, z, count=RING_SEGMENTS):
@@ -123,14 +68,12 @@ def _circle(cx, cy, radius, z, count=RING_SEGMENTS):
     ]
 
 
-def _ring_surface(mesh, outer, inner, material, source=False, reverse=False):
+def _ring_surface(mesh, outer, inner, material):
     count = len(outer)
     for i in range(count):
         j = (i + 1) % count
         points = [outer[i], outer[j], inner[j], inner[i]]
-        if reverse:
-            points.reverse()
-        _face(mesh, points, material, source)
+        mesh.face(points, material)
 
 
 def _ring_wall(mesh, lower, upper, material, inner=False):
@@ -140,7 +83,7 @@ def _ring_wall(mesh, lower, upper, material, inner=False):
         points = [lower[i], lower[j], upper[j], upper[i]]
         if inner:
             points.reverse()
-        _face(mesh, points, material)
+        mesh.face(points, material)
 
 
 def _pad_ring(
@@ -154,6 +97,7 @@ def _pad_ring(
     crown_z,
     source_key,
     shell_key,
+    pad_key,
 ):
     outer_bottom = _circle(cx, cy, outer_radius * 0.88, bottom_z)
     outer_shoulder = _circle(cx, cy, outer_radius * 0.92, body_z)
@@ -161,13 +105,13 @@ def _pad_ring(
     crown_outer = _circle(cx, cy, outer_radius * 0.76, crown_z)
     inner_top = _circle(cx, cy, inner_radius, body_z + 0.014)
     inner_floor = _circle(cx, cy, inner_radius * 0.92, bottom_z + 0.026)
-    _face(mesh, list(reversed(outer_bottom)), shell_key)
+    mesh.face(list(reversed(outer_bottom)), shell_key)
     _ring_wall(mesh, outer_bottom, outer_shoulder, shell_key)
     _ring_wall(mesh, outer_shoulder, outer_top, shell_key)
     _ring_surface(mesh, outer_top, crown_outer, source_key)
-    _ring_surface(mesh, crown_outer, inner_top, source_key)
-    _ring_wall(mesh, inner_floor, inner_top, shell_key, inner=True)
-    _face(mesh, inner_floor, source_key)
+    _ring_surface(mesh, crown_outer, inner_top, pad_key)
+    _ring_wall(mesh, inner_floor, inner_top, pad_key, inner=True)
+    mesh.face(inner_floor, pad_key)
 
 
 def _tube_path(mesh, path, half_width, half_height, source_key, shell_key):
@@ -226,8 +170,8 @@ def _tube_path(mesh, path, half_width, half_height, source_key, shell_key):
                 )
             )
         rings.append(ring)
-    _face(mesh, list(reversed(rings[0])), shell_key)
-    _face(mesh, rings[-1], shell_key)
+    mesh.face(list(reversed(rings[0])), shell_key)
+    mesh.face(rings[-1], shell_key)
     for i in range(len(rings) - 1):
         for j in range(count):
             k = (j + 1) % count
@@ -235,102 +179,42 @@ def _tube_path(mesh, path, half_width, half_height, source_key, shell_key):
             normal_z = np.cross(
                 np.asarray(quad[1]) - quad[0], np.asarray(quad[3]) - quad[0]
             )[2]
-            _face(
-                mesh,
-                quad,
-                source_key if normal_z > 0.00001 else shell_key,
-                source=normal_z > 0.00001,
-            )
+            mesh.face(quad, source_key if normal_z > 0.00001 else shell_key)
 
 
-def _segment(mesh, a, b, radius, material, source_key):
-    axis = np.asarray(b, dtype=float) - np.asarray(a, dtype=float)
-    length = float(np.linalg.norm(axis))
-    if length < 1e-8:
-        raise ValueError("Zero-length hinge")
-    axis /= length
-    ref = np.array((0.0, 0.0, 1.0)) if abs(axis[2]) < 0.8 else np.array((1.0, 0.0, 0.0))
-    u = np.cross(axis, ref)
-    u /= np.linalg.norm(u)
-    v = np.cross(axis, u)
-    rows = []
-    for center in (a, b):
-        c = np.asarray(center, dtype=float)
-        rows.append(
-            [
-                tuple(
-                    c
-                    + radius
-                    * (
-                        u * math.cos(i * math.tau / 10)
-                        + v * math.sin(i * math.tau / 10)
-                    )
-                )
-                for i in range(10)
-            ]
-        )
-    _face(mesh, list(reversed(rows[0])), material)
-    _face(mesh, rows[1], material)
-    for i in range(10):
-        j = (i + 1) % 10
-        _face(mesh, [rows[0][i], rows[0][j], rows[1][j], rows[1][i]], material)
-
-
-def _canonical_mesh(source_key, shell_key, dark_key):
+def _canonical_mesh(highlight, shell, pads):
     mesh = Mesh()
-    lift = SURFACE_LIFT
-    left_cup = (-0.03, 0.20)
-    right_cup = (0.08, 0.18)
-    _pad_ring(
-        mesh,
-        *left_cup,
-        0.094,
-        0.050,
-        lift,
-        lift + 0.044,
-        lift + 0.074,
-        source_key,
-        shell_key,
-    )
-    _pad_ring(
-        mesh,
-        *right_cup,
-        0.084,
-        0.046,
-        lift,
-        lift + 0.040,
-        lift + 0.068,
-        source_key,
-        shell_key,
-    )
+    # Ear cups rest on the table and carry the raised headband.
+    for x, y, radius in ((-0.036, 0.110, 0.105), (0.117, -0.052, 0.092)):
+        cup = Mesh()
+        _pad_ring(cup, 0, 0, radius, radius * 0.53, 0, 0.039, 0.057, highlight, shell, pads)
+        for points, material, uv in cup.faces:
+            mesh.face([(x + u, y + w, radius - v) for u, v, w in points], material, uv)
+        mesh.ellipsoid(x, y + 0.052, radius + 0.005,
+                       radius * 0.30, 0.009, radius * 0.32, pads, sides=8, rings=3)
 
-    headband = [
-        (-0.09, 0.20, lift + 0.017),
-        (-0.30, 0.26, lift + 0.017),
-        (-0.29, -0.02, lift + 0.017),
-        (-0.12, -0.08, lift + 0.017),
-        (-0.02, -0.04, lift + 0.017),
-        (0.14, 0.18, lift + 0.017),
+    band = [
+        (-0.118, 0.109, 0.094), (-0.174, 0.067, 0.174),
+        (-0.105, 0.016, 0.249), (-0.010, -0.019, 0.266),
+        (0.105, -0.063, 0.230), (0.165, -0.058, 0.154),
+        (0.144, -0.037, 0.086),
     ]
-    _tube_path(mesh, headband, 0.022, 0.017, source_key, shell_key)
-
-    left_hinge_a = (-0.10, 0.20, lift + 0.075)
-    left_hinge_b = (-0.10, 0.20, lift + 0.025)
-    right_hinge_a = (0.14, 0.18, lift + 0.068)
-    right_hinge_b = (0.14, 0.18, lift + 0.023)
-    _segment(mesh, left_hinge_a, left_hinge_b, 0.012, dark_key, source_key)
-    _segment(mesh, right_hinge_a, right_hinge_b, 0.011, dark_key, source_key)
-
-    microphone = [
-        (0.12, 0.18, lift + 0.036),
-        (0.18, 0.08, lift + 0.100),
-        (0.22, -0.02, lift + 0.100),
+    _tube_path(mesh, band, 0.022, 0.014, highlight, shell)
+    cable = [
+        (-0.051, 0.100, 0.059), (0.066, 0.103, 0.009),
+        (0.207, 0.064, 0.009), (0.305, -0.064, 0.010),
+        (0.356, -0.133, 0.010), (0.438, -0.171, 0.011),
+        (0.473, -0.115, 0.015), (0.402, -0.072, 0.012),
+        (0.355, -0.093, 0.010), (0.305, -0.052, 0.022),
     ]
-    _tube_path(mesh, microphone, 0.009, 0.009, dark_key, dark_key)
-    mesh.ellipsoid(
-        0.22, -0.02, lift + 0.120, 0.031, 0.025, 0.028, shell_key, sides=12, rings=6
-    )
-    return mesh
+    _tube_path(mesh, cable, 0.009, 0.008, highlight, pads)
+    mesh.segment(cable[-2], cable[-1], 0.013, highlight, 8)
+    axis = 2 ** -0.5
+    result = Mesh()
+    for points, material, uv in mesh.faces:
+        result.face([(0.0235 + axis * (x + y), 0.3515 + axis * (y - x), SURFACE_LIFT + z)
+                     for x, y, z in points], material, uv)
+    return result
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -351,11 +235,10 @@ def make(owner, name, props, values, image, images, source_art=None):
     if tuple(values[6:8]) != (128, 256):
         raise ValueError(f"Unexpected original canvas dimensions for {name}: {values}")
 
-    source_key = PREFIX + name + "_source"
     side_key = name + "_side"
     dark_rgb, teal_rgb = _palette(source_art)
-    if source_key not in images:
-        images[source_key] = _opaque(_canvas(values, image))
+    inset_rgb = tuple(min(255, round(c * 1.67 + 12)) for c in teal_rgb)
+    source_key = _material(images, "highlight", inset_rgb)
     shell_key = _material(images, side_key, teal_rgb)
     dark_key = _material(images, PREFIX + name + "_dark", dark_rgb)
     mesh = _canonical_mesh(source_key, shell_key, dark_key).transformed(
@@ -363,16 +246,14 @@ def make(owner, name, props, values, image, images, source_art=None):
     )
     if facing == "S":
         transformed = Mesh()
-        for index, (points, material, uv) in enumerate(mesh.faces):
+        for points, material, uv in mesh.faces:
             mapped = [_facing_point(point, facing) for point in points]
-            if material == source_key:
-                uv = [_source_uv(point) for point in mapped]
             transformed.face(list(reversed(mapped)), material, list(reversed(uv)))
         mesh = transformed
     if mesh.triangles() > 5000:
         raise ValueError(f"Triangle budget exceeded for {name}: {mesh.triangles()}")
     return mesh, (
-        f"{facing}-facing folded teal over-ear headset: two open padded earpad rings, "
-        f"curved cushioned headband, and two joined hinge links; authored support at "
+        f"{facing}-facing folded teal over-ear headset: two grounded ear cups, "
+        f"raised cushioned headband and looped cable; authored support at "
         f"Surface34 height {SURFACE_LIFT:.9f}; {mesh.triangles()} triangles"
     )
