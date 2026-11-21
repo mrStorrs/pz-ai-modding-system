@@ -381,7 +381,7 @@ def _build(name, values, image, images):
         mesh.add(pad)
         parts.append((f"wall-contact socket {index + 1}", pad))
 
-    bulb_front = -0.44
+    bulb_front = -0.435
     for index, bulb_pixel in enumerate(bulbs):
         cluster = min(
             gray_clusters, key=lambda item: math.dist(item["center"], bulb_pixel)
@@ -394,15 +394,15 @@ def _build(name, values, image, images):
             sockets[socket_index], cluster["outline"], cluster["center"], 0.15
         )
         front_contact = _point(name, values, attachment_pixel, bulb_front)
-        bulb_contact = tuple(front_contact[i] - normal[i] * 0.006 for i in range(3))
+        bulb_contact = tuple(front_contact[i] - normal[i] * 0.018 for i in range(3))
         stem_start = socket_xyz[socket_index]
         stem = Mesh()
-        stem.segment(stem_start, bulb_contact, 0.004, wire, 6)
+        stem.segment(stem_start, bulb_contact, 0.007, socket_mat, 6)
         mesh.add(stem)
         parts.append((f"lamp lead {index + 1}", stem))
 
         bulb = _wall_prism(
-            name, values, cluster["outline"], bulb_front, 0.008, normal, bulb_mat
+            name, values, cluster["outline"], bulb_front, 0.024, normal, bulb_mat
         )
         mesh.add(bulb)
         parts.append((f"finite lamp head {index + 1}", bulb))

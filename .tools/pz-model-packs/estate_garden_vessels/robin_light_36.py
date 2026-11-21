@@ -123,16 +123,16 @@ def add_track(mesh, facing, material, highlight, dark):
         # Narrow exposed upper lip and dark lower seam are sampled rail edges.
         mesh.box(
             x0 + 0.006,
-            x1 - 0.003,
+            x1 + 0.004,
             min(y0, y1),
             max(y0, y1),
-            2.278 + zoff,
-            2.284 + zoff,
+            2.281 + zoff,
+            2.292 + zoff,
             highlight,
         )
         mesh.box(
             x0 + 0.008,
-            x1 - 0.004,
+            x1 + 0.003,
             min(y0, y1),
             max(y0, y1),
             2.246 + zoff,
@@ -160,16 +160,16 @@ def add_track(mesh, facing, material, highlight, dark):
             min(x0, x1),
             max(x0, x1),
             y0 + 0.006,
-            y1 - 0.003,
-            2.278 + zoff,
-            2.284 + zoff,
+            y1 + 0.004,
+            2.281 + zoff,
+            2.292 + zoff,
             highlight,
         )
         mesh.box(
             min(x0, x1),
             max(x0, x1),
             y0 + 0.008,
-            y1 - 0.004,
+            y1 + 0.003,
             2.246 + zoff,
             2.251 + zoff,
             dark,
@@ -205,9 +205,13 @@ def lens_patch(images, image, name, index, pixel_center):
     px, py = pixel_center
     left, top = int(round(px - 2)), int(round(py - 4))
     patch = image.convert("RGBA").crop((left, top, left + 4, top + 8))
-    base = (103, 103, 103, 255)
+    base = (190, 190, 184, 255)
     opaque = Image.new("RGBA", patch.size, base)
-    opaque.alpha_composite(patch)
+    opaque.putdata([
+        (min(255, round(r * 1.17)), min(255, round(g * 1.17)), min(255, round(b * 1.17)), 255)
+        if a >= 128 and min(r, g, b) >= 128 else base
+        for r, g, b, a in patch.getdata()
+    ])
     images[key] = opaque
     return key, opaque
 
@@ -255,8 +259,8 @@ def add_lamps(mesh, name, facing, image, images, metal, edge, dark, lens, lens_g
                 -0.418,
                 y,
                 zcenter,
-                0.022,
-                0.046,
+                0.025,
+                0.052,
                 0.006,
                 lens,
                 patch_key,
@@ -315,8 +319,8 @@ def add_lamps(mesh, name, facing, image, images, metal, edge, dark, lens, lens_g
                 -0.418,
                 x,
                 zcenter,
-                0.022,
-                0.046,
+                0.025,
+                0.052,
                 0.006,
                 lens,
                 patch_key,
@@ -366,7 +370,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError(f"Facing/source disagreement for {name}")
 
     rail = sampled_material(images, image, "rail", (103, 103, 103))
-    edge = sampled_material(images, image, "silver_edge", (142, 142, 142))
+    edge = sampled_material(images, image, "silver_edge", (202, 202, 202))
     dark = sampled_material(images, image, "recess", (86, 86, 86))
     lens = sampled_material(images, image, "diffuser", (236, 236, 236))
     lens_glint = sampled_material(images, image, "lens_highlight", (248, 248, 248))

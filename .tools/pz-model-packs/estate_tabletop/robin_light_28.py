@@ -138,7 +138,7 @@ def _spot_head(mesh, root, axes, base, material, lens):
     length = math.sqrt(direction[1] ** 2 + direction[2] ** 2)
     direction = (0.0, direction[1] / length, direction[2] / length)
     wide = (1.0, 0.0, 0.0)
-    radial = (0.0, -direction[2], direction[1])
+    radial = (0.0, direction[2], -direction[1])
 
     def ring(center, width, depth):
         return [
@@ -146,21 +146,22 @@ def _spot_head(mesh, root, axes, base, material, lens):
                 root,
                 axes,
                 tuple(
-                    center[i] + wide[i] * x * width / 2 + radial[i] * y * depth / 2
+                    center[i] + wide[i] * math.cos(angle) * width / 2
+                    + radial[i] * math.sin(angle) * depth / 2
                     for i in range(3)
                 ),
             )
-            for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))
+            for angle in (i * math.tau / 8 for i in range(8))
         ]
 
     start = base
     end = tuple(base[i] + direction[i] * 0.125 for i in range(3))
-    rear = ring(start, 0.050, 0.046)
-    front = ring(end, 0.078, 0.060)
+    rear = ring(start, 0.058, 0.054)
+    front = ring(end, 0.089, 0.077)
     mesh.face(list(reversed(rear)), material)
     mesh.face(front, lens)
-    for i in range(4):
-        j = (i + 1) % 4
+    for i in range(8):
+        j = (i + 1) % 8
         mesh.face([rear[i], rear[j], front[j], front[i]], material)
 
 
