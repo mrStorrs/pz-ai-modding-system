@@ -157,39 +157,6 @@ def side_art(source, values, name, x0=-0.40, x1=0.40, y=0.415, z0=0.12, z1=1.84)
     return image
 
 
-def pane_art(source, values, name, y0, y1, x=0.441, z0=0.2425, z1=1.7975):
-    image = Image.new("RGBA", (64, 160), (67, 88, 86, 255))
-    for py in range(image.height):
-        for px in range(image.width):
-            y = (y0 + (px + 0.5) / image.width * (y1 - y0)) * WIDTH_SCALE
-            z = z1 - (py + 0.5) / image.height * (z1 - z0)
-            if name.endswith("_18"):
-                world_x, world_y = y, x * DEPTH_SCALE
-            else:
-                world_x, world_y = x * DEPTH_SCALE, y
-            screen_x = 64 + 64 * (world_x - world_y)
-            screen_y = 224 + 32 * (world_x + world_y) - CAMERA_SLOPE * z
-            ix = round(screen_x - values[4] - 0.5)
-            iy = round(screen_y - values[5] - 0.5)
-            if 0 <= ix < source.width and 0 <= iy < source.height:
-                pixel = source.getpixel((ix, iy))
-                handle_x = (
-                    (28 <= ix <= 43) if name.endswith("_18") else (64 <= ix <= 79)
-                )
-                handle_color = (
-                    pixel[1] - pixel[0] >= 30 and pixel[2] - pixel[0] >= 25
-                ) or max(pixel[:3]) < 55
-                if pixel[3] >= 128 and not (
-                    handle_x and 124 <= iy <= 149 and handle_color
-                ):
-                    image.putpixel(
-                        (px, py),
-                        tuple(min(255, round(channel * 1.25)) for channel in pixel[:3])
-                        + (255,),
-                    )
-    return image
-
-
 class Builder:
     def __init__(self, name, source, values, images):
         self.name = name
@@ -198,23 +165,10 @@ class Builder:
         for label, color in palette(source).items():
             key = PREFIX + name + "_" + label
             self.materials[label] = key
-            alpha = 112 if label == "glass" else 255
+            alpha = 68 if label == "glass" else 255
             images.setdefault(key, field(color, alpha))
         self.materials["sideart"] = PREFIX + name + "_sideart"
         images.setdefault(self.materials["sideart"], side_art(source, values, name))
-        self.pane_images = images
-        self.source = source
-        self.values = values
-
-    def pane_material(self, y0, y1, z0, z1):
-        label = "glass_left" if y1 < 0 else "glass_right"
-        key = PREFIX + self.name + "_" + label
-        self.materials[label] = key
-        self.materials[key] = key
-        self.pane_images.setdefault(
-            key, pane_art(self.source, self.values, self.name, y0, y1, z0=z0, z1=z1)
-        )
-        return key
 
     def face(self, mesh, points, material, uv=None):
         points = [(x * DEPTH_SCALE, y * WIDTH_SCALE, z) for x, y, z in points]
@@ -233,7 +187,7 @@ class Builder:
             ]
         self.mesh.add(part)
 
-    def box(self, center, size, material, side_art=False, front_art=None):
+    def box(self, center, size, material, side_art=False):
         x, y, z = center
         dx, dy, dz = size
         x0, x1 = x - dx / 2, x + dx / 2
@@ -253,8 +207,6 @@ class Builder:
         for index, points in enumerate(faces):
             if side_art and index == 3:
                 self.face(part, points, "sideart", ((0, 1), (0, 0), (1, 0), (1, 1)))
-            elif front_art is not None and index == 5:
-                self.face(part, points, front_art, ((0, 1), (1, 1), (1, 0), (0, 0)))
             else:
                 self.face(part, points, material)
         self.add(part)
@@ -332,26 +284,20 @@ def build(b):
     for lo, hi in ((-0.355, -0.008), (0.008, 0.355)):
         center = (lo + hi) / 2
         width = hi - lo
-        for y in (lo + 0.016, hi - 0.016):
-            b.box((0.415, y, door_z), (0.050, 0.041, 1.762), "shadow")
+        outer = lo + 0.012 if lo < 0 else hi - 0.012
+        b.box((0.415, outer, door_z), (0.050, 0.032, 1.762), "shadow")
         for z in (door_z - 0.789, door_z + 0.787):
             b.box((0.421, center, z), (0.047, width + 0.002, 0.054), "shadow")
-        pane_y0, pane_y1 = lo + 0.0275, hi - 0.0275
-        pane_z0, pane_z1 = door_z - (door_h - 0.055) / 2, door_z + (door_h - 0.055) / 2
         b.box(
-            (0.436, center, door_z),
-            (0.023, width - 0.050, door_h - 0.055),
+            (0.433, center, door_z),
+            (0.009, width - 0.016, door_h - 0.016),
             "glass",
-            front_art=b.pane_material(pane_y0, pane_y1, pane_z0, pane_z1),
         )
-        for y in (lo + 0.012, hi - 0.012):
-            if abs(y) < 0.03:
-                continue
-            b.box((0.444, y, door_z), (0.022, 0.023, door_h + 0.006), "teal")
+        b.box((0.444, outer, door_z), (0.015, 0.012, door_h + 0.006), "teal")
         for z in (door_z - door_h / 2, door_z + door_h / 2):
             b.box((0.444, center, z), (0.024, width - 0.016, 0.037), "teal")
 
-    b.box((0.433, 0, door_z), (0.041, 0.031, 1.760), "teal")
+    b.box((0.440, 0, door_z), (0.026, 0.026, 1.622), "shadow")
 
     # Paired center pulls and mounting plates join the sliding leaves at the meeting stile.
     for y in (-0.021, 0.021):

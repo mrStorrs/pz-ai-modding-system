@@ -394,9 +394,12 @@ def make(owner, name, props, values, image, images, source_art=None):
         piece(d0 + 0.003, d0 + 0.052, q0 + 0.003, q1 - 0.003, 0.080, 0.844, teal, side)
         for lo in (q0 + 0.003, q1 - 0.050):
             piece(d0 + 0.026, d1 - 0.003, lo, lo + 0.048, 0.079, 0.842, teal, side)
-        piece(d0 + 0.039, d1 + 0.002, q0 + 0.041, q1 - 0.040, 0.274, 0.313, ivory, 1)
-        piece(d1 - 0.037, d1 + 0.009, q0 + 0.032, q1 - 0.033, 0.415, 0.763, dark, front)
-        piece(d0 + 0.035, d1 - 0.019, q0 + 0.034, q1 - 0.035, 0.755, 0.798, dark, 1)
+        piece(d0 + 0.039, d1 - 0.033, q0 + 0.041, q1 - 0.040, 0.274, 0.313, ivory)
+        piece(d1 - 0.031, d1 - 0.006, q0 + 0.042, q1 - 0.041, 0.407, 0.763, dark)
+        piece(d0 + 0.035, d1 - 0.019, q0 + 0.034, q1 - 0.035, 0.755, 0.798, dark)
+        for index in range(13):
+            q = q0 + 0.061 + index * (q1 - q0 - 0.141) / 12
+            piece(d1 - 0.006, d1 + 0.001, q, q + 0.009, 0.425, 0.745, brace)
     piece(d0 - 0.003, d1 + 0.006, q0, q1, 0.833, 0.892, ivory, 1)
     for point in source_handle_pixels(source_art, name):
         q, z, half, radius = handle_world(point, values, is_east, d1 + 0.004)

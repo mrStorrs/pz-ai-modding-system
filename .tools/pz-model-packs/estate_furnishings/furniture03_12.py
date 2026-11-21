@@ -287,13 +287,13 @@ class Builder:
     def build(self):
         self.shell()
         self.ring(0.25, 0.20, 0.17, 0.21, "metal")
+        self.ring(0.247, 0.222, 0.081, 0.112, "metal")
         self.ring(0.25, 0.19, 0.74, 0.82, "metal")
         self.ring(0.205, 0.168, 0.775, 0.80, "lip")
         post = 0.012
         for x in (-0.235, 0.235):
             for y in (-0.235, 0.235):
                 self.box((x - post, x + post, y - post, y + post, 0, 0.84), "metal")
-        self.mesh = self.mesh.transformed(dx=0, dy=0)
         if self.mesh.triangles() > 5000:
             raise ValueError("triangle budget exceeded")
         return self.mesh
