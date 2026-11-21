@@ -2,10 +2,9 @@
 
 from PIL import Image
 
-from model_geometry import Mesh
-
 from estate_tabletop.light_jukebox_m1t1 import (
     build_e,
+    mechanism_finishes,
     project_front,
     scale_height,
 )
@@ -22,27 +21,12 @@ def make(owner, name, props, values, image, images, source_art=None):
     field = Image.new("RGBA", (128, 256), (47, 43, 38, 255))
     field.alpha_composite(image, (values[4], values[5]))
     images[print_key] = field
-    images[glass_key] = Image.new("RGBA", (4, 4), (39, 108, 105, 112))
-    mesh = build_e(images, print_key, glass_key)
-    wood = next(key for key in images if key.endswith("_wood"))
-    rear = Mesh()
-    for points, material, uv in mesh.faces:
-        if (
-            material.endswith("_dark")
-            and min(x for x, _, _ in points) < -0.346
-            and min(z for _, _, z in points) > 0.832
-        ):
-            rear.face(points, wood, uv)
-        else:
-            rear.face(points, material, uv)
-    mesh = rear
-    for point_index, (points, material, uv) in enumerate(mesh.faces):
-        if material.endswith("_plastic") and any(z > 0.83 for _, _, z in points):
-            mesh.faces[point_index] = (points, wood, uv)
+    images[glass_key] = Image.new("RGBA", (4, 4), (46, 133, 127, 48))
+    mesh = build_e(images, glass_key, solid_sides=True)
     if props["Facing"] == "S":
         mesh = mesh.transformed(90)
     mesh = scale_height(mesh, 1.100)
-    mesh = project_front(mesh, print_key, {glass_key})
+    mesh = project_front(mesh, print_key, {glass_key} | mechanism_finishes())
     return (
         mesh,
         "Curved M1-T2 wooden jukebox with separate teal window, supported records, selector and colored equalizer.",

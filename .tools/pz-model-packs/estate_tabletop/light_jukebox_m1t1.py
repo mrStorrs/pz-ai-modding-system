@@ -118,7 +118,7 @@ def arch_profile(width, base, center_z, rise, steps=10):
     return points
 
 
-def arch_frame(mesh, x0, x1, outer, inner, key):
+def arch_frame(mesh, x0, x1, outer, inner, key, timber, side_glass=None):
     of = [(x1, y, z) for y, z in outer]
     ob = [(x0, y, z) for y, z in outer]
     inf = [(x1, y, z) for y, z in inner]
@@ -128,10 +128,11 @@ def arch_frame(mesh, x0, x1, outer, inner, key):
         j = (i + 1) % count
         radial = (0, outer[i][0], outer[i][1] - 0.82)
         inner_radial = (0, -inner[i][0], 1.165 - inner[i][1])
+        side = side_glass if side_glass and i in (0, count - 2) else timber
         face_oriented(mesh, [of[i], of[j], inf[j], inf[i]], key, (1, 0, 0))
-        face_oriented(mesh, [ob[i], inb[i], inb[j], ob[j]], key, (-1, 0, 0))
-        face_oriented(mesh, [of[i], ob[i], ob[j], of[j]], key, radial)
-        face_oriented(mesh, [inf[i], inf[j], inb[j], inb[i]], key, inner_radial)
+        face_oriented(mesh, [ob[i], inb[i], inb[j], ob[j]], timber, (-1, 0, 0))
+        face_oriented(mesh, [of[i], ob[i], ob[j], of[j]], side, radial)
+        face_oriented(mesh, [inf[i], inf[j], inb[j], inb[i]], side, inner_radial)
 
 
 def arch_pane(mesh, x0, x1, profile, key):
@@ -260,7 +261,7 @@ def scale_height(mesh, factor):
     return out
 
 
-def build_e(images, source_key, glass_key):
+def build_e(images, glass_key, solid_sides=False):
     case = material(images, "plastic", (40, 37, 35))
     wood = material(images, "wood", (54, 40, 30))
     black = material(images, "dark", (19, 20, 21))
@@ -269,6 +270,21 @@ def build_e(images, source_key, glass_key):
     pink = material(images, "magenta", (194, 39, 120))
     vinyl = material(images, "vinyl", (18, 41, 46))
     record_rim = material(images, "record_rim", (74, 126, 128))
+    purple = material(images, "record_purple", (119, 91, 141))
+    sage = material(images, "record_sage", (117, 144, 99))
+    rear = material(images, "rear", (53, 48, 42))
+    cabinet = material(images, "curved_wood", (76, 60, 48))
+    if images[cabinet].size == (8, 8):
+        pixels = Image.new("RGBA", (32, 32))
+        for v in range(32):
+            for u in range(32):
+                variation = round(
+                    4 * math.sin(v * 1.19) + 3 * math.sin(v * 0.45 + u * 0.1)
+                )
+                pixels.putpixel(
+                    (u, v), (76 + variation, 60 + variation, 48 + variation, 255)
+                )
+        images[cabinet] = pixels
     m = Mesh()
     x0, x1, y0, y1, z0, zmax = BOUNDS
     rounded_prism(m, x0, x1, y0, y1, 0.07, 0.825, 0.025, case)
@@ -276,17 +292,36 @@ def build_e(images, source_key, glass_key):
     # Real arched casing leaves a separate window aperture for the selector mechanism.
     outer = arch_profile(0.40, 0.79, 1.165, 0.352, 10)
     inner = arch_profile(0.345, 0.835, 1.165, 0.295, 10)
-    arch_frame(m, -0.405, 0.125, outer, inner, case)
+    arch_frame(
+        m,
+        -0.405,
+        0.125,
+        outer,
+        inner,
+        cyan if solid_sides else trim,
+        cabinet,
+        None if solid_sides else glass_key,
+    )
     pane = arch_profile(0.349, 0.832, 1.165, 0.298, 10)
-    arch_pane(m, -0.17, 0.115, pane, glass_key)
-    # Opaque interior back makes the selector and its record openings legible through the tinted pane.
-    arch_pane(m, -0.365, -0.345, arch_profile(0.329, 0.85, 1.165, 0.275, 10), black)
-    # Curved selector: five closed vinyl records with real center holes and supported spindles.
-    for index, y in enumerate((-0.22, -0.11, 0, 0.11, 0.22)):
-        z = 1.165 + (0.012 if index % 2 else 0)
-        x = 0.025 - abs(index - 2) * 0.008
-        spindle(m, -0.346, x - 0.004, y, z, 0.023, trim, 8)
-        record(m, x, y, z, 0.128, 0.018, vinyl, record_rim, 8)
+    arch_pane(m, 0.109, 0.115, pane, glass_key)
+    arch_pane(m, -0.408, -0.398, inner, rear)
+
+    # Record edges face the window while the common spindle runs across the cabinet.
+    rack = Mesh()
+    spindle(rack, -0.31, 0.31, 0.118, 1.155, 0.026, record_rim, 8)
+    for position, color in zip(
+        (-0.245, -0.165, -0.082, 0, 0.082, 0.165, 0.245),
+        (purple, record_rim, sage, record_rim, purple, record_rim, sage),
+    ):
+        record(rack, position, 0.118, 1.155, 0.171, 0.015, vinyl, color, 12)
+    m.add(rack.transformed(90))
+    box(m, (-0.32, 0.067, -0.315, 0.315, 0.859, 0.927), cyan)
+    for y in (-0.31, 0.29):
+        box(m, (-0.163, -0.069, y, y + 0.028, 0.925, 1.171), record_rim)
+    box(m, (-0.415, -0.403, -0.281, 0.281, 0.27, 0.67), rear)
+    for index in range(6):
+        z = 0.39 + index * 0.032
+        box(m, (-0.418, -0.414, -0.21, 0.21, z, z + 0.009), black)
 
     # Front selector display, hardware strip, title plaque and lower wood grille.
     box(m, (0.135, 0.153, -0.09, 0.13, 0.735, 0.80), black)
@@ -330,6 +365,20 @@ def build_e(images, source_key, glass_key):
     return m
 
 
+def mechanism_finishes():
+    return {
+        PREFIX + suffix
+        for suffix in (
+            "curved_wood",
+            "rear",
+            "vinyl",
+            "record_rim",
+            "record_purple",
+            "record_sage",
+        )
+    }
+
+
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != OWNER or name not in NAMES:
         return None
@@ -341,12 +390,12 @@ def make(owner, name, props, values, image, images, source_art=None):
     if tuple(values) != expected_values or art_hash(values, image) != digest:
         raise ValueError("Approved jukebox source changed: " + name)
     source_key = source_texture(name, values, image, images)
-    glass_key = material(images, "glass", (30, 101, 99), 100, (16, 16))
-    mesh = build_e(images, source_key, glass_key)
+    glass_key = material(images, "glass", (42, 126, 124), 51, (4, 4))
+    mesh = build_e(images, glass_key)
     if props["Facing"] == "S":
         mesh = mesh.transformed(90)
     mesh = scale_height(mesh, 1.076)
-    mesh = project_front(mesh, source_key, {glass_key})
+    mesh = project_front(mesh, source_key, {glass_key} | mechanism_finishes())
     if mesh.triangles() > 5000:
         raise ValueError("Triangle budget exceeded: " + name)
     return (
