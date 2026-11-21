@@ -32,7 +32,7 @@ BOARDS = {
 }
 RGB = {
     "wood": (166, 130, 79),
-    "frame": (91, 84, 76),
+    "frame": (122, 115, 108),
     "soil": (56, 43, 32),
     "white": (203, 203, 188),
     "cream": (219, 196, 158),
@@ -176,28 +176,29 @@ def box(mesh, x, y, z, width, depth, height, mat):
 
 
 def open_pot(mesh, x, y, z, radius, height, mat, soil):
-    sides = 8
+    sides = 10 if radius > 0.080 else 8
     profiles = (
-        (radius * 0.78, z - 0.003),
-        (radius, z + height),
-        (radius * 0.80, z + height),
-        (radius * 0.68, z + 0.017),
+        (radius * 0.78, z - 0.003, mat),
+        (radius * 0.98, z + height * 0.81, mat),
+        (radius * 1.03, z + height * 0.90, mat),
+        (radius * 1.03, z + height, mat),
+        (radius * 0.80, z + height, mat),
+        (radius * 0.72, z + height - 0.032, soil),
     )
     rows = [
         [
             (x + r * cos(i * 2 * pi / sides), y + r * sin(i * 2 * pi / sides), h)
             for i in range(sides)
         ]
-        for r, h in profiles
+        for r, h, _ in profiles
     ]
     mesh.face(list(reversed(rows[0])), mat)
-    for low, high in zip(rows, rows[1:]):
+    for low, high, (_, _, face_material) in zip(rows, rows[1:], profiles[1:]):
         for i in range(sides):
             j = (i + 1) % sides
-            mesh.face([low[i], low[j], high[j], high[i]], mat)
-    mesh.face(rows[-1], mat)
-    mesh.frustum(x, y, z + 0.012, radius * 0.68, radius * 0.80, height - 0.041, soil, 8)
-    return z + height - 0.030
+            mesh.face([low[i], low[j], high[j], high[i]], face_material)
+    mesh.face(rows[-1], soil)
+    return z + height - 0.032
 
 
 def open_box(mesh, x, y, z, width, depth, height, mat, soil):
@@ -236,14 +237,14 @@ def shoots(mesh, x, y, z, width, height, count, leaves, bloom, mats, stem="stem"
     for i in range(count):
         t = i * 2.399963
         a = (x + width * 0.20 * cos(t), y + width * 0.20 * sin(t), z - 0.022)
-        w = width * (0.28 + 0.55 * ((i * 3) % 7) / 6)
+        w = width * (0.36 + 0.61 * ((i * 3) % 7) / 6)
         b = (
             x + w * cos(t),
             y + w * sin(t),
             z + height * (0.51 + 0.48 * ((i * 5) % 7) / 6),
         )
         segment_to(mesh, a, b, 0.12, 0.006, mats[stem])
-        size = width * (0.42 if bloom else 0.49)
+        size = width * (0.39 if bloom else 0.47)
         mesh.ellipsoid(*b, size, size * 0.87, size * 0.76, mats[bloom or leaves], 5, 2)
         if i % 2 == 0:
             middle = tuple(0.58 * v + 0.42 * u for u, v in zip(a, b))
@@ -285,6 +286,19 @@ def plant(
             6,
             3,
         )
+        for index in range(3):
+            angle = index * 2 * pi / 3
+            mesh.ellipsoid(
+                x + width * 0.46 * cos(angle),
+                y + width * 0.52 * sin(angle),
+                base + crown * (0.28 + index * 0.10),
+                width * 0.60,
+                width * 0.58,
+                min(width * 0.44, crown * 0.30),
+                mats[leaves],
+                5,
+                2,
+            )
     shoots(
         mesh,
         x,
@@ -292,7 +306,7 @@ def plant(
         base,
         (box_width * 0.54 if box_width else width),
         crown,
-        count,
+        count + (2 if bloom else 1),
         leaves,
         bloom,
         mats,
@@ -300,12 +314,12 @@ def plant(
 
 
 def spray(mesh, x, y, z, color, trigger, mats):
-    mesh.frustum(x, y, z - 0.003, 0.036, 0.047, 0.108, mats[color], 7)
-    mesh.frustum(x, y, z + 0.103, 0.047, 0.018, 0.126, mats[color], 7)
+    mesh.frustum(x, y, z - 0.003, 0.045, 0.054, 0.092, mats[color], 8)
+    mesh.frustum(x, y, z + 0.086, 0.054, 0.021, 0.142, mats[color], 8)
     mesh.frustum(x, y, z + 0.225, 0.019, 0.023, 0.046, mats["white"], 6)
-    box(mesh, x + 0.017, y, z + 0.257, 0.082, 0.036, 0.033, mats["white"])
+    box(mesh, x + 0.025, y, z + 0.256, 0.099, 0.038, 0.039, mats["white"])
     mesh.segment(
-        (x + 0.039, y, z + 0.270), (x + 0.054, y, z + 0.233), 0.008, mats[trigger], 4
+        (x + 0.059, y, z + 0.271), (x + 0.075, y, z + 0.219), 0.010, mats[trigger], 5
     )
 
 
@@ -350,8 +364,9 @@ def carton(mesh, x, y, z, width, depth, height, mats):
 
 def water_can(mesh, x, y, z, mats):
     color = mats["blue_dark"]
-    mesh.frustum(x, y, z - 0.003, 0.072, 0.092, 0.223, color, 8)
-    mesh.frustum(x, y, z + 0.215, 0.090, 0.079, 0.018, color, 8)
+    mesh.frustum(x, y, z - 0.003, 0.093, 0.110, 0.209, color, 12)
+    mesh.frustum(x, y, z + 0.202, 0.108, 0.085, 0.032, mats["blue"], 12)
+    mesh.frustum(x, y + 0.02, z + 0.226, 0.043, 0.047, 0.017, mats["dark"], 10)
     for a, b in zip(
         ((0, 0.061, 0.071), (0, 0.137, 0.103), (0, 0.151, 0.231), (0, 0.066, 0.234)),
         ((0, 0.142, 0.105), (0, 0.152, 0.235), (0, 0.064, 0.235)),
@@ -363,16 +378,27 @@ def water_can(mesh, x, y, z, mats):
             color,
             5,
         )
-    start = (x, y - 0.060, z + 0.060)
-    tip = (x + 0.025, y - 0.188, z + 0.181)
-    mesh.segment(start, tip, 0.023, color, 6)
+    start = (x + 0.024, y - 0.086, z + 0.070)
+    tip = (x + 0.045, y - 0.218, z + 0.239)
+    mesh.segment(start, tip, 0.027, color, 8)
     mesh.segment(
         (tip[0] - 0.008, tip[1] + 0.012, tip[2] - 0.014),
         (tip[0] + 0.016, tip[1] - 0.014, tip[2] + 0.019),
-        0.031,
-        color,
-        6,
+        0.040,
+        mats["blue"],
+        8,
     )
+    for a, b in zip(
+        ((0, -0.068, 0.215), (0, -0.038, 0.309), (0, 0.029, 0.327)),
+        ((0, -0.038, 0.309), (0, 0.029, 0.327), (0, 0.078, 0.218)),
+    ):
+        mesh.segment(
+            (x + a[0], y + a[1], z + a[2]),
+            (x + b[0], y + b[1], z + b[2]),
+            0.013,
+            mats["blue"],
+            6,
+        )
 
 
 def shelves(mesh, family, mats):
@@ -578,7 +604,8 @@ def stock(mesh, family, mats):
             cx - 0.027, 0.013, top + 0.194, 0.020, 0.019, 0.049, mats["dark"], 6
         )
         box(mesh, cx + 0.025, 0.012, top + 0.062, 0.008, 0.057, 0.078, mats["label"])
-        spray(mesh, cx, -0.165, top, "blue", "yellow", mats)
+        spray(mesh, cx + 0.051, -0.125, top, "blue", "yellow", mats)
+        spray(mesh, cx - 0.087, -0.192, top, "blue", "yellow", mats)
     elif family == "canisters":
         plant(
             mesh,
@@ -637,9 +664,9 @@ def stock(mesh, family, mats):
             "white",
             "leaf",
             mats,
-            "ivory",
+            None,
             crown=0.358,
-            count=5,
+            count=9,
         )
         plant(
             mesh,
@@ -718,9 +745,9 @@ def stock(mesh, family, mats):
             "white",
             "leaf",
             mats,
-            "ivory",
+            None,
             crown=0.363,
-            count=6,
+            count=9,
         )
         jug(mesh, cx, 0.009, top, "white", mats)
         spray(mesh, cx, -0.103, top, "green", "rose", mats)
