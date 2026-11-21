@@ -376,7 +376,7 @@ def _build(name, values, image, images):
     pane_z0 = max(base_top + 0.035, pane_z0)
     pane_z1 = min(z1 - 0.12, pane_z1)
     glass = _source_glass(
-        image, (46, 70, 73, 90), PREFIX + name + "_tinted_glass", images, alpha=100
+        image, (46, 70, 73, 90), PREFIX + name + "_tinted_glass", images, alpha=54
     )
     if facing == "E":
         pane_bounds = (front - 0.025, front - 0.014, pane_lo, pane_hi, pane_z0, pane_z1)
@@ -389,8 +389,8 @@ def _build(name, values, image, images):
     mesh.add(pane)
     parts.append(("tinted display glazing", pane))
 
-    # The three visible shelf tiers have real depth, closed boards and supported front lips.
-    shelf_levels = (1.16, 0.89, 0.63)
+    # Keep the four shelf lips visible through the tinted front.
+    shelf_levels = (1.38, 1.12, 0.88, 0.63)
     inner_width = (pane_lo + 0.01, pane_hi - 0.01)
     for index, level in enumerate(shelf_levels):
         shelf = Mesh()
