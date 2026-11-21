@@ -525,9 +525,15 @@ preview rather than missing their contents.
 | `e1c1860` | 6 | Two Dancer painting halves retain the orange palette. All four pub service counter orientations share the revised shelf layout. | `.runtime/estate-revisions/before-20261121-134627` |
 | `9717414` | 8 | Four kitchen and four bath sink variants use a raised rectangular basin with a visible well and drain. | `.runtime/estate-revisions/before-20261121-134724` |
 
-Of the 361 variants originally marked for revision, 52 have received
+| `a4bd2c0` | 8 | String-light heads and track lamps have thicker supports, exposed trim and outward-facing lenses. | `.runtime/estate-revisions/before-20261121-135035` |
+| `3c5d3bb` | 14 | The smaller rock garden pieces use rounded, grounded pebble geometry. Large boulder revisions remain open. | `.runtime/estate-revisions/before-20261121-135350` |
+| `03dcf56` | 16 | Shared bed finishes align across tiles, pool table legs retain their material and pub chair cushions are squarer. | `.runtime/estate-revisions/before-20261121-145409` |
+| `d93c443` | 6 | The east-facing steel rack faces the reference direction. Wardrobes have taller cubbies and larger umbrella fittings. | `.runtime/estate-revisions/before-20261121-145611` |
+| `19be39a` | 4 | The DDR1 fridge has a clean ribbed top and rear vent. The VM02 vending machine has four shelf tiers and lighter glazing. | `.runtime/estate-revisions/before-20261121-145718` |
+
+Of the 361 variants originally marked for revision, 100 have received
 changes in this pass. Four additional sibling variants were updated to keep
-families consistent. There are 309 original revision rows outside those
+families consistent. There are 261 original revision rows outside those
 installs. In-game placement, lighting and state checks remain open, including
 the installed stair flights whose native rise was preserved when the visible
 treads were widened. First-person appearance was assessed with offline renders.
