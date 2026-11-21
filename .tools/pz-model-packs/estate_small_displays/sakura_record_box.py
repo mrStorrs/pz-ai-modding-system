@@ -6,6 +6,7 @@ import math
 from PIL import Image
 
 from model_geometry import Mesh
+from .longyue_record_box import crop_projected_art, record_cover_art
 
 
 OWNER = "Estate 39"
@@ -84,18 +85,6 @@ def _sample(pixels, predicate, fallback):
     return tuple(sorted(channel)[len(channel) // 2] for channel in zip(*chosen))
 
 
-def _masked_texture(source, name, predicate, fallback):
-    base = Image.new("RGBA", source.size, tuple(fallback) + (255,))
-    src = source.load()
-    dst = base.load()
-    for y in range(source.height):
-        for x in range(source.width):
-            p = src[x, y]
-            if p[3] >= 200 and predicate(x, y, *p[:3]):
-                dst[x, y] = p[:3] + (255,)
-    return base
-
-
 def _circle(center, radius, sides, z):
     x, y = center
     return [
@@ -108,7 +97,7 @@ def _circle(center, radius, sides, z):
     ]
 
 
-def _box_shell(mesh, bounds, z0, z1, wall, outside, inside, floor_material):
+def _box_shell(mesh, bounds, z0, z1, wall, outside, rim, inside, floor_material):
     x0, x1, y0, y1 = bounds
     ix0, ix1, iy0, iy1 = x0 + wall, x1 - wall, y0 + wall, y1 - wall
     iz = z0 + wall
@@ -121,9 +110,9 @@ def _box_shell(mesh, bounds, z0, z1, wall, outside, inside, floor_material):
     for i in range(4):
         j = (i + 1) % 4
         normal = ((0, -1, 0), (1, 0, 0), (0, 1, 0), (-1, 0, 0))[i]
-        _source_face(mesh, [ob[i], ob[j], ot[j], ot[i]], outside, normal)
+        _face(mesh, [ob[i], ob[j], ot[j], ot[i]], outside, normal)
         _face(mesh, [ib[i], it[i], it[j], ib[j]], inside, tuple(-q for q in normal))
-        _face(mesh, [ot[i], ot[j], it[j], it[i]], outside, (0, 0, 1))
+        _face(mesh, [ot[i], ot[j], it[j], it[i]], rim, (0, 0, 1))
 
 
 def _prism_quad(
@@ -146,14 +135,14 @@ def _prism_quad(
         _face(mesh, side, side_material, expected)
 
 
-def _record_card(mesh, q, material, back_material, thickness=0.025, offset=0):
+def _record_card(mesh, q, material, back_material, thickness=0.025, offset=0, cover=False):
     normal = _normal(q)
     if sum(a * b for a, b in zip(normal, CAMERA)) < 0:
         q = list(reversed(q))
         normal = tuple(-x for x in normal)
     if offset:
         q = [tuple(p[i] + normal[i] * offset for i in range(3)) for p in q]
-    uv = [_uv(_project(point)) for point in q]
+    uv = [(1, 1), (0, 1), (0, 0), (1, 0)] if cover else None
     _prism_quad(mesh, q, normal, thickness, material, back_material, uv)
 
 
@@ -292,16 +281,6 @@ def _leaf(mesh, center, axis, length, width, color, sides=5, rings=2):
 
 def _materials(source, name):
     values = list(source.getdata())
-    if FACING[name] == "E":
-        crate_box = (48, 124, 98, 162)
-        pot_box = (14, 136, 49, 167)
-    else:
-        crate_box = (29, 124, 80, 162)
-        pot_box = (78, 136, 113, 167)
-
-    def in_box(box):
-        x0, y0, x1, y1 = box
-        return lambda x, y, r, g, b: x0 <= x < x1 and y0 <= y < y1
 
     magenta = _sample(
         values, lambda r, g, b: r > g * 1.4 and b > g * 1.3 and r < 150, (87, 38, 61)
@@ -319,8 +298,10 @@ def _materials(source, name):
     )
     colors = {
         "crate": magenta,
+        "crate_rim": tuple(min(255, c + 10) for c in magenta),
         "crate_inside": tuple(max(0, c - 24) for c in magenta),
         "pot": tan,
+        "pot_rim": tan,
         "soil": (46, 40, 31),
         "leaf": green,
         "leaf_light": tuple(min(255, c + 20) for c in green),
@@ -340,25 +321,7 @@ def _materials(source, name):
     }
     keys = {}
     images = {}
-    crate_key = P + name + "_crate_src"
-    pot_key = P + name + "_pot_src"
-    album_key = P + name + "_album_src"
-    images[crate_key] = _masked_texture(
-        source,
-        name,
-        lambda x, y, r, g, b: (
-            in_box(crate_box)(x, y, r, g, b) and r > g * 1.4 and b > g * 1.25
-        ),
-        colors["crate"],
-    )
-    images[pot_key] = _masked_texture(
-        source,
-        name,
-        lambda x, y, r, g, b: (
-            in_box(pot_box)(x, y, r, g, b) and r > g * 1.08 and g > b * 1.08
-        ),
-        colors["pot"],
-    )
+    album_key = P + name + "_album_cover"
     cup_centers = (
         ((43, 163), (51, 155)) if FACING[name] == "E" else ((85, 163), (77, 155))
     )
@@ -384,14 +347,12 @@ def _materials(source, name):
         keys[f"cup{index}_src"] = key
     album = Image.new("RGBA", source.size, colors["album_back"] + (255,))
     album.alpha_composite(source)
-    images[album_key] = album
+    images[album_key] = record_cover_art(album, FACING[name])
     for key, color in colors.items():
-        if key in ("crate", "pot"):
-            continue
         material = P + name + "_" + key
         images[material] = Image.new("RGBA", (8, 8), color + (255,))
         keys[key] = material
-    keys.update(crate=crate_key, pot=pot_key, album=album_key)
+    keys["album"] = album_key
     return images, keys
 
 
@@ -407,6 +368,7 @@ def _build_e(mesh, material):
         surface + 0.29,
         0.025,
         material["crate"],
+        material["crate_rim"],
         material["crate_inside"],
         material["crate_inside"],
     )
@@ -421,6 +383,7 @@ def _build_e(mesh, material):
         surface + 0.18,
         0.022,
         material["pot"],
+        material["pot_rim"],
         material["soil"],
         material["soil"],
     )
@@ -444,7 +407,8 @@ def _build_e(mesh, material):
             (x - 0.016, by - width / 2, top),
         ]
         paper = material["album_back"] if i % 3 == 0 else material[f"spine{i % 3 + 1}"]
-        _record_card(mesh, face, material["album"], paper, thickness=0.021)
+        _record_card(mesh, face, material["album"] if i == 5 else paper, paper,
+                     thickness=0.021, cover=i == 5)
 
     cup_a = _source_world((43, 168), surface)
     cup_b = _source_world((51, 160), surface)
@@ -567,9 +531,6 @@ def _build_e(mesh, material):
 def _transform_s(mesh):
     transformed = Mesh()
     projected_materials = (
-        "_crate_src",
-        "_pot_src",
-        "_album_src",
         "_cup1_src",
         "_cup2_src",
     )
@@ -578,6 +539,8 @@ def _transform_s(mesh):
         q.reverse()
         if any(material.endswith(suffix) for suffix in projected_materials):
             uv = [_uv(_project(p)) for p in q]
+        elif material.endswith("_album_cover"):
+            uv = [(1 - u, v) for u, v in reversed(uv)]
         else:
             uv = list(reversed(uv))
         transformed.face(q, material, uv)
@@ -595,12 +558,13 @@ def make(owner, name, props, values, image, images, source_art=None):
     if hashlib.sha256(source.tobytes()).hexdigest() != SOURCE_HASHES[name]:
         raise ValueError(f"Source art changed: {name}")
     generated, material = _materials(source, name)
-    for key, texture in generated.items():
-        images.setdefault(key, texture)
+    images.update(generated)
     mesh = Mesh()
     _build_e(mesh, material)
     if name == "robin_decoration01_45":
         mesh = _transform_s(mesh)
+    for key in ("cup1_src", "cup2_src"):
+        crop_projected_art(mesh, images, material[key])
     return (
         mesh,
         f"{FACING[name]}-facing tabletop still life with open record bin, upright printed sleeves, two banded cups and planted square pot",

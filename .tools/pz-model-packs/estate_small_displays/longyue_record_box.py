@@ -12,10 +12,38 @@ TABLETOP_Z = 34 / 96 * 2.4494896
 FACING_TURNS = {"S": 0, "E": 270, "N": 180, "W": 90}
 
 
+def record_cover_art(canvas, facing):
+    quad = (
+        (40, 110, 40, 129, 64, 140, 64, 121)
+        if facing == "E"
+        else (61, 121, 61, 140, 85, 128, 85, 109)
+    )
+    return canvas.transform((25, 22), Image.Transform.QUAD, quad, Image.Resampling.BILINEAR)
+
+
+def crop_projected_art(mesh, images, material):
+    faces = [i for i, (_, key, _) in enumerate(mesh.faces) if key == material]
+    if not faces:
+        images.pop(material)
+        return
+    image = images[material]
+    width, height = image.width - 1, image.height - 1
+    u, v = zip(*(uv for i in faces for uv in mesh.faces[i][2]))
+    left = max(0, math.floor(min(u) * width) - 1)
+    top = max(0, math.floor(min(v) * height) - 1)
+    right = min(image.width, math.ceil(max(u) * width) + 2)
+    bottom = min(image.height, math.ceil(max(v) * height) + 2)
+    images[material] = image.crop((left, top, right, bottom))
+    for i in faces:
+        points, key, uv = mesh.faces[i]
+        mesh.faces[i] = (points, key, [
+            ((s * width - left) / (right - left - 1), (t * height - top) / (bottom - top - 1))
+            for s, t in uv
+        ])
+
+
 def _solid(images, image, values, name, role, color):
     key = PREFIX + name + "_" + role
-    if key in images:
-        return key
     canvas = Image.new("RGBA", PAGE, tuple(color) + (255,))
     source = Image.new("RGBA", PAGE, (0, 0, 0, 0))
     source.alpha_composite(image.convert("RGBA"), (values[4], values[5]))
@@ -161,8 +189,10 @@ def _fit_source_proportions(mesh):
         )
 
 
-def _projected_finish(mesh, role_keys):
+def _projected_finish(mesh, role_keys, album, album_art, facing):
     for index, (points, material, _uv) in enumerate(mesh.faces):
+        if material not in role_keys:
+            continue
         a, b, c = points[:3]
         ab = tuple(b[i] - a[i] for i in range(3))
         ac = tuple(c[i] - a[i] for i in range(3))
@@ -173,6 +203,10 @@ def _projected_finish(mesh, role_keys):
         )
         if sum(normal[i] * SCREEN_CAMERA[i] for i in range(3)) <= 1e-9:
             continue
+        if material == album:
+            if normal[0 if facing == "E" else 1] > 1e-9:
+                mesh.faces[index] = (points, album_art, ((0, 1), (0, 0), (1, 0), (1, 1)))
+            continue
         page_uv = []
         for x, y, z in points:
             u = 64 + 64 * (x - y)
@@ -182,7 +216,7 @@ def _projected_finish(mesh, role_keys):
                 break
             page_uv.append(((u - 0.5) / 127, (v - 0.5) / 255))
         if page_uv:
-            mesh.faces[index] = (points, role_keys.get(material, material), page_uv)
+            mesh.faces[index] = (points, role_keys[material], page_uv)
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -196,6 +230,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     body = _flat(images, name, "body", (37, 86, 79))
     record = _flat(images, name, "record", (156, 128, 143))
     paper = _flat(images, name, "paper", (194, 188, 176))
+    cover = _flat(images, name, "cover", (88, 116, 106))
     planter = _flat(images, name, "planter", (213, 179, 126))
     soil = _flat(images, name, "soil", (60, 48, 36))
     leaf = _flat(images, name, "leaf", (66, 87, 44))
@@ -224,7 +259,7 @@ def make(owner, name, props, values, image, images, source_art=None):
             cy + 0.014,
             floor_z,
             z1,
-            record if i % 2 else paper,
+            cover if i == len(row_y) - 1 else (record if i % 2 else paper),
         )
 
     # Open timber planter and real soil sit on the front-left top edge.
@@ -275,22 +310,10 @@ def make(owner, name, props, values, image, images, source_art=None):
     _fit_source_proportions(mesh)
     dx, dy = _center_on_source(mesh, image, values)
     source_finish = _solid(images, image, values, name, "source_finish", (37, 86, 79))
-    role_keys = {
-        material: source_finish
-        for material in (
-            body,
-            record,
-            paper,
-            planter,
-            soil,
-            leaf,
-            flower,
-            flower_center,
-            can,
-            can_top,
-        )
-    }
-    _projected_finish(mesh, role_keys)
+    album_art = PREFIX + name + "_album"
+    images[album_art] = record_cover_art(images[source_finish], facing)
+    _projected_finish(mesh, {cover: album_art, can: source_finish}, cover, album_art, facing)
+    crop_projected_art(mesh, images, source_finish)
     return mesh, (
         "Estate 39 open-top teal record crate with five supported jackets, open planter and flowers, two closed labeled tins; "
         f"tabletop base z={base_z:.6f}, source-anchor translation=({dx:.5f},{dy:.5f})"
