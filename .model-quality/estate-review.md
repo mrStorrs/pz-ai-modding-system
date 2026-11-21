@@ -507,3 +507,32 @@ native loader. The final comparison is `.runtime/estate-cupboards-computers/comp
 
 Installed `90975b03595c1dfd8d56d2d35087eb612cc33674`. Verified rollback
 `.runtime/custom-door-audit/estate-cupboards-install-before-20261121-132015`.
+
+## Follow-up on the 703-model audit
+
+The audit of `90975b0` recorded 218 preview matches, 361 visible revision
+findings and 124 placement or lighting checks. Its original per-sprite
+verdicts and source comparisons are in `.runtime/estate-individual-review`.
+The follow-up renderer composites glazing over the opaque mesh behind it.
+This showed that some stocked displays had been obscured by the earlier
+preview rather than missing their contents.
+
+| Installed pack commit | Variants | Revision | Verified rollback |
+| --- | ---: | --- | --- |
+| `ef932cc` | 22 | Four sliding doors and two open lattice variants retain the original glazing. Four skylight rims and 12 stair treads were revised. | `.runtime/estate-revisions/before-20261121-133639` |
+| `2cae6ae` | 10 | Four medical display cabinets have visible stocked shelves. Six command desk pieces have vented monitor backs and supported rear details. | `.runtime/estate-revisions/before-20261121-133938` |
+| `f80ed42` | 10 | Two drawer, two tall locker and six glazed locker variants have corrected pulls, shelves, tint or orientation. | `.runtime/estate-revisions/before-20261121-134125` |
+| `e1c1860` | 6 | Two Dancer painting halves retain the orange palette. All four pub service counter orientations share the revised shelf layout. | `.runtime/estate-revisions/before-20261121-134627` |
+| `9717414` | 8 | Four kitchen and four bath sink variants use a raised rectangular basin with a visible well and drain. | `.runtime/estate-revisions/before-20261121-134724` |
+
+Of the 361 variants originally marked for revision, 52 have received
+changes in this pass. Four additional sibling variants were updated to keep
+families consistent. There are 309 original revision rows outside those
+installs. In-game placement, lighting and state checks remain open, including
+the installed stair flights whose native rise was preserved when the visible
+treads were widened. First-person appearance was assessed with offline renders.
+
+The 15 raised planters have a reviewed draft in
+`.runtime/estate-revisions/planters-after`. The draft still falls short of
+the reference canopy density and adds too many triangles for the result.
+Their live meshes are still the baseline versions.
