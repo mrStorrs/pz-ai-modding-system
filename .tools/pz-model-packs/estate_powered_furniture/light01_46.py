@@ -106,7 +106,7 @@ def bar(mesh, a, b, width, depth, color):
 def display_frame(mesh, dark, warm, suffix):
     if suffix == "47":
         left_b = (-0.164, 0.008, SURFACE_Z + 0.013)
-        right_b = (0.429, -0.055, SURFACE_Z + 0.013)
+        right_b = (0.352, -0.055, SURFACE_Z + 0.013)
         left_t = (-0.334, -0.193, 1.112)
         right_t = (0.205, -0.232, 1.112)
     else:
@@ -208,22 +208,63 @@ def orb(mesh, center, radius, color):
 
 
 def book_box(mesh, x, y, z, width, depth, height, cover, pages, spine=None):
+    inset = min(0.008, depth / 5)
     mesh.box(
-        x - width / 2, x + width / 2, y - depth / 2, y + depth / 2, z, z + height, cover
-    )
-    mesh.box(
-        x - width / 2 + 0.007,
-        x + width / 2 - 0.007,
-        y - depth / 2 - 0.003,
-        y - depth / 2 + 0.004,
-        z + 0.008,
-        z + height - 0.008,
+        x - width / 2 + inset,
+        x + width / 2 - inset,
+        y - depth / 2 + inset,
+        y + depth / 2 - inset,
+        z + inset,
+        z + height - inset,
         pages,
+    )
+    for low, high in (
+        (y - depth / 2, y - depth / 2 + inset),
+        (y + depth / 2 - inset, y + depth / 2),
+    ):
+        mesh.box(x - width / 2, x + width / 2, low, high, z, z + height, cover)
+    mesh.box(
+        x - width / 2,
+        x - width / 2 + inset,
+        y - depth / 2,
+        y + depth / 2,
+        z,
+        z + height,
+        spine or cover,
     )
 
 
 def flat_book(mesh, x, y, z, width, depth, thickness, cover, pages, spine):
-    book_box(mesh, x, y, z, width, depth, thickness, cover, pages, spine)
+    mesh.box(
+        x - width / 2, x + width / 2, y - depth / 2, y + depth / 2, z, z + 0.006, cover
+    )
+    mesh.box(
+        x - width / 2,
+        x + width / 2,
+        y - depth / 2,
+        y + depth / 2,
+        z + thickness - 0.006,
+        z + thickness,
+        cover,
+    )
+    mesh.box(
+        x - width / 2 + 0.005,
+        x + width / 2 - 0.005,
+        y - depth / 2 + 0.005,
+        y + depth / 2 - 0.005,
+        z + 0.005,
+        z + thickness - 0.005,
+        pages,
+    )
+    mesh.box(
+        x - width / 2,
+        x - width / 2 + 0.006,
+        y - depth / 2,
+        y + depth / 2,
+        z,
+        z + thickness,
+        spine,
+    )
 
 
 def placed_book(mesh, x, y, z, facing, builder, *args):
@@ -316,6 +357,28 @@ def restore_canvas(values, image):
     return full
 
 
+def stone_faces(mesh, bounds, source, material, images):
+    mesh.box(*bounds, material)
+    for index, origin, axis, texture_uv in (
+        (-3, (44, 97), (-39, -20), [(0, 1), (0, 0), (1, 0), (1, 1)]),
+        (-1, (86, 77), (-39, 20), [(0, 1), (1, 1), (1, 0), (0, 0)]),
+    ):
+        key = f"{material}_{index}"
+        texture = Image.new("RGBA", (48, 24))
+        for y in range(texture.height):
+            for x in range(texture.width):
+                u = (x + 0.5) / texture.width
+                sx = round(origin[0] + axis[0] * u)
+                sy = round(origin[1] + axis[1] * u + y * 0.91)
+                r, g, b, alpha = source.getpixel((sx, sy))
+                texture.putpixel(
+                    (x, y), (r, g, b, 255) if alpha >= 200 else (91, 83, 75, 255)
+                )
+        images[key] = texture
+        points, _, _ = mesh.faces[index]
+        mesh.faces[index] = (points, key, texture_uv)
+
+
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != "Estate 39" or name not in {
         "robin_furniture_light01_46",
@@ -368,7 +431,14 @@ def make(owner, name, props, values, image, images, source_art=None):
 
     m = Mesh()
     m.box(-0.35, 0.35, -0.35, 0.35, 0.0, 0.052, stone_dark)
-    m.box(-0.39, 0.393, -0.393, 0.397, 0.045, SURFACE_Z - 0.032, stone)
+    m.box(-0.392, 0.395, -0.396, 0.399, 0.031, 0.049, walnut)
+    stone_faces(
+        m,
+        (-0.39, 0.393, -0.393, 0.397, 0.045, SURFACE_Z - 0.032),
+        image.convert("RGBA"),
+        stone,
+        images,
+    )
     m.box(-0.411, 0.417, -0.414, 0.416, SURFACE_Z - 0.040, SURFACE_Z - 0.004, walnut)
     m.box(-0.381, 0.388, -0.382, 0.386, SURFACE_Z - 0.007, SURFACE_Z + 0.002, topdark)
     for x0, x1 in ((-0.408, -0.378), (0.383, 0.414)):
@@ -380,16 +450,16 @@ def make(owner, name, props, values, image, images, source_art=None):
 
     if suffix == "47":
         large, small, ring_plane = (-0.014, -0.045, 0.78), (-0.050, 0.091, 0.96), "xz"
-        stack = (-0.012, 0.36)
-        red_books = (0.34, 0.24)
-        navy_book = (0.30, 0.20)
-        brown_book = (0.40, 0.28)
+        stack = (-0.012, 0.285)
+        red_books = (0.124, 0.214)
+        navy_book = (0.126, 0.141)
+        brown_book = (0.147, 0.307)
     else:
         large, small, ring_plane = (-0.208, 0.088, 0.78), (-0.058, -0.026, 0.96), "yz"
-        stack = (0.377, -0.014)
-        red_books = (0.28, 0.35)
-        navy_book = (0.25, 0.31)
-        brown_book = (0.26, 0.47)
+        stack = (0.285, -0.014)
+        red_books = (0.217, 0.216)
+        navy_book = (0.143, 0.211)
+        brown_book = (0.311, 0.213)
     side = 1 if suffix == "47" else 0
     sphere_front = (0.0, 0.018, 0.0) if side else (0.018, 0.0, 0.0)
     hoop(m, add3(large, sphere_front), 0.157, 0.012, red, plane=ring_plane)
