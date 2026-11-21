@@ -53,6 +53,7 @@ RGB = {
     "teal": (35, 153, 143),
     "brass": (156, 129, 96),
     "black": (60, 60, 62),
+    "fascia": (94, 93, 92),
 }
 
 
@@ -168,7 +169,7 @@ def add_rack(mesh):
             mesh,
             (x0 - 0.002, x1 + 0.002, y0 - 0.002, y1 + 0.002, bottom, top),
             "frame",
-            top="brass",
+            top="shadow",
             front="dark",
             side="mid",
         )
@@ -181,7 +182,13 @@ def add_rack(mesh):
             front="brass",
             side="dark",
         )
-        # Rear upright crossbars give each shelf bay a physical back and structure.
+        for xa, xb in ((x0 - 0.005, x0 + 0.012), (x1 - 0.013, x1 + 0.004)):
+            add_box(
+                mesh,
+                (xa, xb, y0 + 0.016, y1 - 0.016, bottom - 0.072, top + 0.046),
+                "fascia",
+                top="steel",
+            )
         # Three observed repeated gear forms occupy each shelf level.
         for y in (-0.505, -0.245, 0.015):
             rifle(mesh, y, top + 0.002, 0.060)
@@ -336,15 +343,6 @@ def add_cabinet(mesh):
         )
 
 
-def build_south(cabinet_offset=(0.0, 0.0)):
-    mesh = Mesh()
-    add_rack(mesh)
-    cabinet = Mesh()
-    add_cabinet(cabinet)
-    mesh.add(cabinet.transformed(dx=cabinet_offset[0], dy=cabinet_offset[1]))
-    return mesh
-
-
 def materialize(mesh, materials):
     result = Mesh()
     for points, material, uv in mesh.faces:
@@ -375,15 +373,23 @@ def make(owner, name, props, values, image, images, source_art=None):
         if key not in images:
             images[key] = Image.new("RGBA", (8, 8), color + (255,))
     if facing == "E":
-        mesh = build_south((0.0625, -0.0625)).transformed(-90)
+        offset, angle = (0.0625, -0.0625), -90
     else:
-        mesh = build_south((-0.164, -0.164))
-    mesh = materialize(mesh, materials)
+        offset, angle = (-0.164, -0.164), 0
+    rack = Mesh()
+    add_rack(rack)
+    cabinet = Mesh()
+    add_cabinet(cabinet)
+    cabinet = materialize(
+        cabinet.transformed(dx=offset[0], dy=offset[1]).transformed(angle), materials
+    )
     key = f"estate_rack_{name}_source"
     field = Image.new("RGBA", (128, 256), (63, 64, 60, 255))
     field.alpha_composite(image, (values[4], values[5]))
     images[key] = field
-    mesh = project_front(mesh, key, {materials["teal"], materials["black"]})
+    rack = materialize(rack.transformed(angle), materials)
+    mesh = project_front(rack, key, set(materials.values()) - {materials["fascia"]})
+    mesh.add(project_front(cabinet, key, {materials["teal"], materials["black"]}))
     if mesh.triangles() > 1500:
         raise ValueError("Triangle budget exceeded: " + str(mesh.triangles()))
     return (
