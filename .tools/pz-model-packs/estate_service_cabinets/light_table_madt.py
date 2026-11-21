@@ -1,5 +1,6 @@
 """Source-shaped, two-cell Estate 39 medical light table."""
 
+import math
 import random
 from statistics import median
 
@@ -7,6 +8,7 @@ from PIL import Image
 
 from mesh_clip import partition
 from model_geometry import Mesh
+from raccoon_reception_room_sundries import tube
 
 
 NAMES = {
@@ -97,11 +99,13 @@ def _source_deck_texture(facing, source_art, images):
     if not pixels:
         raise ValueError("No neutral source deck pixels found")
     color = tuple(int(median(rgb[c] for rgb in pixels)) for c in range(3))
-    result = Image.new("RGBA", (16, 16))
+    result = Image.new("RGBA", (64, 32))
     rng = random.Random(key)
-    for y in range(16):
-        for x in range(16):
-            noise = rng.choice((-2, -1, 0, 0, 0, 1, 2))
+    for y in range(32):
+        for x in range(64):
+            scuffs = 9 * math.exp(-(((x - 10) / 8) ** 2) - ((y - 13) / 10) ** 2)
+            scuffs += 12 * math.exp(-(((x - 31) / 11) ** 2) - ((y - 18) / 5) ** 2)
+            noise = rng.choice((-2, -1, 0, 0, 0, 1, 2)) - round(scuffs)
             result.putpixel(
                 (x, y), tuple(max(0, min(255, c + noise)) for c in color) + (255,)
             )
@@ -156,13 +160,17 @@ def _deck(mesh, facing, deck_material):
     hole_v0, hole_v1 = -0.105, 0.105
     us = (u0, ui0, hole_u0, hole_u1, ui1, u1)
     vs = (v0, vi0, hole_v0, hole_v1, vi1, v1)
+    lip_top = top + 0.026
 
     # Conforming grid edges keep the enamel rim, deck field and well manifold.
     for ua, ub in zip(us, us[1:]):
         for va, vb in zip(vs, vs[1:]):
             if ua == hole_u0 and ub == hole_u1 and va == hole_v0 and vb == hole_v1:
                 continue
-            points = ((ua, va, top), (ub, va, top), (ub, vb, top), (ua, vb, top))
+            points = tuple(
+                (u, v, lip_top if u in (u0, u1) or v in (v0, v1) else top)
+                for u, v in ((ua, va), (ub, va), (ub, vb), (ua, vb))
+            )
             rim = ua == u0 or ub == u1 or va == v0 or vb == v1
             material = "light_table_white_enamel" if rim else deck_material
             uv = tuple(
@@ -251,7 +259,7 @@ def _deck(mesh, facing, deck_material):
         (band0, band1, "light_table_side_gray"),
         (band1, band2, "light_table_teal_dark"),
         (band2, band3, "light_table_teal"),
-        (band3, top, "light_table_white_enamel"),
+        (band3, lip_top, "light_table_white_enamel"),
     )
     for ua, ub in zip(us, us[1:]):
         for zlo, zhi, mat in bands:
@@ -365,7 +373,7 @@ def _grille(mesh, facing):
             0.080,
             RECESS_Z,
             TOP_Z - 0.006,
-            "light_table_steel",
+            "light_table_dark_gray",
             facing,
         )
 
@@ -382,10 +390,8 @@ def _controls(mesh, facing):
         "light_table_dark_gray",
         facing,
     )
-    for i, material in enumerate(
-        ("light_table_gold", "light_table_gold", "light_table_red")
-    ):
-        u = 0.00 + i * 0.085
+    for i in range(4):
+        u = 0.00 + i * 0.066
         _box(
             mesh,
             u,
@@ -394,7 +400,7 @@ def _controls(mesh, facing):
             0.383,
             TOP_Z + 0.012,
             TOP_Z + 0.022,
-            material,
+            "light_table_gold",
             facing,
         )
 
@@ -513,7 +519,9 @@ def _pedestal(mesh, facing):
         facing,
         "light_table_dark_gray",
     )
-    _box(mesh, 0.34, 0.66, -0.255, 0.255, 0.145, 0.163, "light_table_teal_dark", facing)
+    _box(
+        mesh, 0.332, 0.668, -0.187, 0.187, 0.110, 0.131, "light_table_teal_dark", facing
+    )
     for u in (0.46, 0.53, 0.60):
         _cylinder(
             mesh, u, 0.194, 0.31, 0.325, 0.009, "light_table_white_enamel", facing, 6
@@ -582,6 +590,17 @@ def _side_console(mesh, facing, images):
             "light_table_teal_dark",
             facing,
         )
+    _box(
+        mesh,
+        u0 + 0.02,
+        u1 - 0.02,
+        v0 - 0.060,
+        v0 + 0.003,
+        z0 + 0.04,
+        z1 - 0.038,
+        "light_table_teal_dark",
+        facing,
+    )
     # Pale paddle/connector and the upper mounting brackets are joined to the console.
     _box(
         mesh,
@@ -591,9 +610,24 @@ def _side_console(mesh, facing, images):
         v1 + 0.052,
         0.40,
         0.52,
-        "light_table_white_panel",
+        "light_table_dark_gray",
         facing,
         "light_table_teal",
+    )
+    for offset in (-0.050, 0.041):
+        mesh.segment(
+            _p(offset, v1 + 0.031, 0.472, facing),
+            _p(offset, v1 + 0.066, 0.472, facing),
+            0.046,
+            "light_table_white_panel",
+            10,
+        )
+    mesh.segment(
+        _p(0, v1 + 0.072, 0.387, facing),
+        _p(0.008, v1 + 0.072, 0.561, facing),
+        0.022,
+        "light_table_teal",
+        8,
     )
     _box(
         mesh,
@@ -632,25 +666,18 @@ def _side_console(mesh, facing, images):
 
 
 def _cables(mesh, facing):
-    paths = (
-        (
-            (-0.12, 0.435, 0.34),
-            (-0.10, 0.43, 0.20),
-            (-0.015, 0.36, 0.12),
-            (0.10, 0.30, 0.082),
-        ),
-        (
-            (0.12, 0.435, 0.34),
-            (0.16, 0.43, 0.20),
-            (0.24, 0.35, 0.11),
-            (0.30, 0.30, 0.075),
-        ),
-    )
-    for path in paths:
-        for start, end in zip(path, path[1:]):
-            mesh.segment(
-                _p(*start, facing), _p(*end, facing), 0.008, "light_table_cable", 6
-            )
+    for offset in (0, 0.041):
+        path = (
+            (0.222 + offset, 0.416, 0.824),
+            (0.222 + offset, 0.452, 0.714),
+            (0.216 + offset, 0.463, 0.420),
+            (0.233 + offset, 0.445, 0.217),
+            (0.304 + offset, 0.392, 0.182),
+            (0.396 + offset, 0.307, 0.208),
+            (0.465 + offset, 0.232, 0.277),
+            (0.469 + offset, 0.189, 0.326),
+        )
+        tube(mesh, [_p(*point, facing) for point in path], 0.012, "light_table_cable")
 
 
 def _handles(mesh, facing):
