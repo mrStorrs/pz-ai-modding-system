@@ -111,7 +111,6 @@ def build_counter(images, reverse_stock=False):
     # Open, supported display bay with one real shelf and a dark inner back.
     mesh.box(-0.29, 0.29, y0 + 0.045, y0 + 0.065, zbay, zroof - 0.045, black)
     mesh.box(-0.29, 0.29, y0 + 0.055, y1 - 0.045, zbay, zbay + 0.025, shelf)
-    mesh.box(-0.29, 0.29, y0 + 0.055, y1 - 0.045, 0.405, 0.420, shelf)
     # The source shows a small set of upright books or packaged stock, resting
     # on the shelf. Their hidden backs stay restrained and fully opaque.
     prism_xz(
@@ -149,11 +148,19 @@ def build_counter(images, reverse_stock=False):
     stock.box(0.030, 0.245, 0.170, 0.180, 0.245, 0.260, maroon)
     stock.box(-0.198, -0.188, 0.312, 0.318, 0.245, 0.515, pale)
     stock.box(-0.139, -0.130, 0.307, 0.313, 0.245, 0.500, pale)
+    for x0, x1, z0, z1 in (
+        (-0.240, -0.203, 0.291, 0.478),
+        (-0.187, -0.143, 0.281, 0.463),
+    ):
+        stock.box(x0, x1, 0.315, 0.321, z0, z0 + 0.016, pale)
+        stock.box(x0, x1, 0.315, 0.321, z1, z1 + 0.012, paper)
+    stock.box(-0.104, 0.011, 0.288, 0.297, 0.269, 0.282, pale)
+    stock.box(-0.101, 0.020, 0.288, 0.297, 0.465, 0.479, pale)
     if reverse_stock:
         for points, key, uv in stock.faces:
             mesh.face(
                 [
-                    (-x * 1.10, y, 0.245 + (z - 0.245) * 0.90)
+                    (-x * 1.10, y - 0.055, 0.245 + (z - 0.245) * 0.90)
                     for x, y, z in points[::-1]
                 ],
                 key,
@@ -162,14 +169,17 @@ def build_counter(images, reverse_stock=False):
     else:
         for points, key, uv in stock.faces:
             mesh.face(
-                [(x * 1.10, y, 0.245 + (z - 0.245) * 0.90) for x, y, z in points],
+                [
+                    (x * 1.10, y - 0.055, 0.245 + (z - 0.245) * 0.90)
+                    for x, y, z in points
+                ],
                 key,
                 uv,
             )
 
     # Corrugated sides: raised continuous vertical ribs, not a painted plane.
-    for i in range(15):
-        y = -0.31 + i * (0.62 / 14)
+    for i in range(13):
+        y = -0.30 + i * 0.05
         mesh.box(
             x0 - 0.011,
             x0,

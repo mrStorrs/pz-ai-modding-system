@@ -139,7 +139,7 @@ def whole_mesh(facing, images):
     length0, length1 = -0.5, 2.5
     back0, back1 = depth0, depth0 + 0.025
     front1 = depth1
-    post = 0.04
+    post = 0.058
     joint = 0.006
     z_base0, z_base1 = 0.0, 0.085
     z_middle0, z_middle1 = 0.405, 0.485
@@ -164,33 +164,21 @@ def whole_mesh(facing, images):
         for i in range(3)
     ]
 
-    # Shelf edges penetrate the uprights and backing to form load-bearing joints.
-    for bay, (s0, s1) in enumerate(inner):
+    # Continuous boards overlap the narrow supports at both tile seams.
+    for low, high in ((z_base0, z_base1), (z_middle0, z_middle1)):
         shelf_board(
             mesh,
             axis,
-            s0 - joint,
-            s1 + joint,
+            length0 + post - joint,
+            length1 - post + joint,
             back1 - joint,
-            front1,
-            z_base0,
-            z_base1,
+            front1 - 0.019,
+            low,
+            high,
             front,
             mats,
         )
-        shelf_board(
-            mesh,
-            axis,
-            s0 - joint,
-            s1 + joint,
-            back1 - joint,
-            front1,
-            z_middle0,
-            z_middle1,
-            front,
-            mats,
-        )
-        # Backing is split between shelf boards and penetrates their rear edges.
+    for s0, s1 in inner:
         for low, high in intervals:
             oriented_box(
                 mesh,
@@ -211,6 +199,21 @@ def whole_mesh(facing, images):
     roof_face = roof_start + (3 if front == "+y" else 5)
     roof_points, _, roof_uv = mesh.faces[roof_face]
     mesh.faces[roof_face] = (roof_points, mats["edge"], roof_uv)
+    roof_key = "estate_shelves_roof_slats"
+    if roof_key not in images:
+        dark = images[mats["top"]].getpixel((0, 0))
+        line = images[mats["line"]].getpixel((0, 0))
+        texture = Image.new("RGBA", (240, 16), dark)
+        for index in range(30):
+            texture.paste(line, (index * 8 + 3, 1, index * 8 + 5, 15))
+        images[roof_key] = texture
+    points, _, _ = mesh.faces[roof_start + 1]
+    uv = (
+        [(0, 0), (1, 0), (1, 1), (0, 1)]
+        if axis == "x"
+        else [(0, 0), (0, 1), (1, 1), (1, 0)]
+    )
+    mesh.faces[roof_start + 1] = (points, roof_key, uv)
 
     # Uprights are split around the two shelf boards; their edges carry each level.
     for index, seam in enumerate(seams):
@@ -219,37 +222,28 @@ def whole_mesh(facing, images):
             s0, s1 = length0, length0 + post
         elif index == len(seams) - 1:
             s0, s1 = length1 - post, length1
+        outer = index == 0 or index == len(seams) - 1
         material = mats["back"] if index == len(seams) - 1 else mats["frame"]
-        for low, high in intervals:
+        depths = (
+            ((back0, front1),)
+            if outer
+            else (
+                (back0, back1 + joint),
+                (front1 - 0.051, front1 + 0.003),
+            )
+        )
+        for low, high in depths:
             oriented_box(
                 mesh,
                 axis,
                 s0,
                 s1,
-                back1 - joint,
-                front1,
-                low - joint,
-                high + joint,
+                low,
+                high,
+                z_base0,
+                z_top0 + joint,
                 material,
             )
-
-    # The source top is a dark surface with fine pale slats running across its depth.
-    count = 30
-    pitch = (length1 - length0) / count
-    for i in range(count):
-        center = length0 + (i + 0.5) * pitch
-        a, b = center - 0.009, center + 0.009
-        oriented_box(
-            mesh,
-            axis,
-            a,
-            b,
-            depth0 + 0.018,
-            depth1 - 0.018,
-            z_top1 - joint,
-            z_top1 + 0.001,
-            mats["line"],
-        )
 
     # The end matching the last cell has the observed slatted vent over a solid lower panel.
     end = length1
@@ -260,7 +254,7 @@ def whole_mesh(facing, images):
             w = depth0 + (i + 0.5) * spacing
             mesh.box(
                 end - joint,
-                end + 0.008,
+                end + 0.004,
                 w - 0.006,
                 w + 0.006,
                 z_middle1 + 0.006,
@@ -276,7 +270,7 @@ def whole_mesh(facing, images):
                 w - 0.006,
                 w + 0.006,
                 end - joint,
-                end + 0.008,
+                end + 0.004,
                 z_middle1 + 0.006,
                 z_top0 - 0.006,
                 mats["vent"],
