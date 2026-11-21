@@ -285,6 +285,8 @@ from raccoon_pinball_machine import make as raccoon_pinball_machine_model
 from raccoon_metal_kitchen_rack import make as raccoon_metal_kitchen_rack_model
 from raccoon_vending_machine4 import make as raccoon_vending_machine4_model
 from raccoon_industrial_searchlight import make as raccoon_industrial_searchlight_model
+from estate_structure import catalogue_entries as estate_structure_entries
+from estate_structure import make as estate_structure_model
 from map_door_models import (
     add_blank_slot_art,
     catalogue_entries as map_door_entries,
@@ -775,6 +777,7 @@ def build(owner, update=False, output=None):
         security_gate_entries(report, owner)
         | map_door_entries(report, owner)
         | palisade_entries(report, owner)
+        | estate_structure_entries(report, owner)
     )
     report["custom_moveables"].update(structural)
     needed.update(structural)
@@ -1010,6 +1013,7 @@ def build(owner, update=False, output=None):
         authored = None
         for reference_model in (
             raccoon_palisade_model,
+            partial(estate_structure_model, source_art=art),
             partial(map_door_model, source_art=art),
             partial(raccoon_boiler_and_hall_model, source_art=art),
             partial(raccoon_marked_surfaces_model, source_art=art),

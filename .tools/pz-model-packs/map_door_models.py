@@ -13,6 +13,7 @@ from source_assets import tiledefs
 
 K = 78.383666
 SOURCE_GROUPS = {
+    "Estate 39": {"robin_wallspecial01": (*range(4, 8), *range(12, 16))},
     "RaccoonCityB42": {
         "shisan_furnace": (*range(40, 56), *range(64, 80)),
         "shisan_rpd": range(48, 56),
@@ -212,7 +213,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     edge = max(-0.5, min(0.5, (bottom - anchor) / 64))
     thickness = 0.035
 
-    if "doorN" in props or "doorW" in props:
+    estate_slider = sheet == "robin_wallspecial01"
+    if estate_slider or "doorN" in props or "doorW" in props:
         edge = -0.5
     if "GarageDoor" in props:
         thickness = 0.075
@@ -230,7 +232,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     floor_intercept = anchor + edge * 64
     if abs(floor_intercept - bottom) < 5 and int(props.get("GarageDoor", 0)) < 4:
         floor_intercept = bottom
-    texture, occupied, row0 = rectify(image, u0, v0, sign * 0.5, 100)
+    # Keep the stained wood and metal hardware without filling the clear glass.
+    texture, occupied, row0 = rectify(image, u0, v0, sign * 0.5, 180 if estate_slider else 100)
     if sheet == "location_farm_accesories_spyjack_01" and 8 <= index <= 11:
         floor_intercept = row0 + max(y for _, y in occupied) + 1
     scale_x = scale_y = 1.0
@@ -265,4 +268,6 @@ def make(owner, name, props, values, image, images, source_art=None):
         mesh = mesh.transformed(degrees=rotation, dx=dx, dy=dy)
     if not 0 < mesh.triangles() < 5000:
         raise ValueError(f"Invalid door detail budget: {name}, {mesh.triangles()} triangles")
+    if estate_slider:
+        return mesh, "Timber sliding door with source-painted frame, track and handle"
     return mesh, "Source-painted door or gate with finite panel thickness and through-openings"

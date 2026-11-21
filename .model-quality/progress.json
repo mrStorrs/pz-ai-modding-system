@@ -2991,9 +2991,9 @@
     },
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
-      "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420",
-      "installed_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420",
-      "runtime": "pending",
+      "review_commit": "d77e1eb4204703e321c187735ae5b6e285df8a61",
+      "installed_commit": "d77e1eb4204703e321c187735ae5b6e285df8a61",
+      "runtime": "pending first-person confirmation",
       "families": {
         "e221cdd33fe1": {
           "label": "robin / Rella-Miku / Painting",
@@ -4672,8 +4672,11 @@
             "robin_garden02_9"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/estate-reference/garden_vessels-approved/comparisons",
-          "review_commit": "9474b34239ba34e14a1384c3f372423bdc9d56a6"
+          "evidence": [
+            ".model-quality/estate-review.md",
+            ".runtime/estate-doors/rock-review/00.jpg"
+          ],
+          "review_commit": "d77e1eb4204703e321c187735ae5b6e285df8a61"
         },
         "1c3bce0ac9eb": {
           "label": "robin_garden02 / Ro-Pergola",
@@ -5108,6 +5111,165 @@
           "status": "reviewed",
           "evidence": ".runtime/model-quality/estate-reference/tabletop-approved/comparisons",
           "review_commit": "c914f913875da14e6ef7881a298a9f870992dda4"
+        },
+        "0c3255a060ba": {
+          "label": "robin_wallspecial01 / Timber grid sliding door",
+          "sprites": [
+            "robin_wallspecial01_4",
+            "robin_wallspecial01_5",
+            "robin_wallspecial01_6",
+            "robin_wallspecial01_7"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/estate-review.md",
+            ".runtime/estate-doors/native.log"
+          ],
+          "review_commit": "bef86306711f1f5555dfa2db4b7d82bc3b7c523b"
+        },
+        "ec8aede2c1f8": {
+          "label": "robin_wallspecial01 / Plain glass sliding door",
+          "sprites": [
+            "robin_wallspecial01_12",
+            "robin_wallspecial01_13",
+            "robin_wallspecial01_14",
+            "robin_wallspecial01_15"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/estate-review.md",
+            ".runtime/estate-doors/native.log"
+          ],
+          "review_commit": "bef86306711f1f5555dfa2db4b7d82bc3b7c523b"
+        },
+        "7d3159be5ada": {
+          "label": "robin_stair01 / Metal staircase",
+          "sprites": [
+            "robin_stair01_0",
+            "robin_stair01_1",
+            "robin_stair01_10",
+            "robin_stair01_2",
+            "robin_stair01_8",
+            "robin_stair01_9"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/estate-review.md",
+            ".runtime/estate-doors/structure-native.log"
+          ],
+          "review_commit": "d77e1eb4204703e321c187735ae5b6e285df8a61"
+        },
+        "30a89c1a91ef": {
+          "label": "robin_stair01 / Timber staircase",
+          "sprites": [
+            "robin_stair01_11",
+            "robin_stair01_12",
+            "robin_stair01_13",
+            "robin_stair01_3",
+            "robin_stair01_4",
+            "robin_stair01_5"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/estate-review.md",
+            ".runtime/estate-doors/structure-native.log"
+          ],
+          "review_commit": "d77e1eb4204703e321c187735ae5b6e285df8a61"
+        },
+        "922200fadaa1": {
+          "label": "robin_roof01 / Miku Cyan sloped roof",
+          "sprites": [
+            "robin_roof01_10",
+            "robin_roof01_11",
+            "robin_roof01_16",
+            "robin_roof01_17",
+            "robin_roof01_18",
+            "robin_roof01_19",
+            "robin_roof01_2",
+            "robin_roof01_22",
+            "robin_roof01_23",
+            "robin_roof01_26",
+            "robin_roof01_27",
+            "robin_roof01_28",
+            "robin_roof01_29",
+            "robin_roof01_3",
+            "robin_roof01_33",
+            "robin_roof01_4",
+            "robin_roof01_43",
+            "robin_roof01_44",
+            "robin_roof01_5",
+            "robin_roof01_6",
+            "robin_roof01_7",
+            "robin_roof01_8",
+            "robin_roof01_9"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/estate-review.md",
+            ".runtime/estate-doors/structure-native.log"
+          ],
+          "review_commit": "d77e1eb4204703e321c187735ae5b6e285df8a61"
+        },
+        "53509cc25cf8": {
+          "label": "robin_roof_01a / Miku Cyan roof fascia",
+          "sprites": [
+            "robin_roof_01a_10",
+            "robin_roof_01a_11",
+            "robin_roof_01a_12",
+            "robin_roof_01a_13",
+            "robin_roof_01a_14",
+            "robin_roof_01a_15",
+            "robin_roof_01a_16",
+            "robin_roof_01a_17",
+            "robin_roof_01a_18",
+            "robin_roof_01a_19",
+            "robin_roof_01a_2",
+            "robin_roof_01a_22",
+            "robin_roof_01a_24",
+            "robin_roof_01a_25",
+            "robin_roof_01a_26",
+            "robin_roof_01a_27",
+            "robin_roof_01a_3",
+            "robin_roof_01a_30",
+            "robin_roof_01a_31",
+            "robin_roof_01a_32",
+            "robin_roof_01a_33",
+            "robin_roof_01a_34",
+            "robin_roof_01a_35",
+            "robin_roof_01a_38",
+            "robin_roof_01a_4",
+            "robin_roof_01a_40",
+            "robin_roof_01a_41",
+            "robin_roof_01a_42",
+            "robin_roof_01a_43",
+            "robin_roof_01a_46",
+            "robin_roof_01a_47",
+            "robin_roof_01a_5",
+            "robin_roof_01a_50",
+            "robin_roof_01a_51",
+            "robin_roof_01a_52",
+            "robin_roof_01a_53",
+            "robin_roof_01a_54",
+            "robin_roof_01a_58",
+            "robin_roof_01a_59",
+            "robin_roof_01a_6",
+            "robin_roof_01a_60",
+            "robin_roof_01a_61",
+            "robin_roof_01a_62",
+            "robin_roof_01a_63",
+            "robin_roof_01a_65",
+            "robin_roof_01a_73",
+            "robin_roof_01a_83",
+            "robin_roof_01a_84",
+            "robin_roof_01a_91",
+            "robin_roof_01a_92"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/estate-review.md",
+            ".runtime/estate-doors/structure-native.log"
+          ],
+          "review_commit": "d77e1eb4204703e321c187735ae5b6e285df8a61"
         }
       }
     },

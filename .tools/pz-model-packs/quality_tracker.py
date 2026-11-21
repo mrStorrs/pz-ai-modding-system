@@ -138,7 +138,7 @@ def render():
         "- [Cathaya review](.model-quality/cathaya-review.md): source comparisons and installation evidence.",
         "- [Constown review](.model-quality/constown-review.md): all 231 variants reviewed and installed.",
         "- [Melos review](.model-quality/melos-review.md): furniture and custom Blackpine County doors reviewed.",
-        "- [Estate 39 review](.model-quality/estate-review.md): all 610 variants reviewed and installed.",
+        "- [Estate 39 review](.model-quality/estate-review.md): furniture, sliding doors, stairs, and roofs reviewed and installed.",
         "- [Grapeseed review](.model-quality/grapeseed-review.md): all 267 variants reviewed and installed.",
         "- [Erika review](.model-quality/erikas-review.md): completed model review and installation evidence.",
         "- [Raven Creek review](.model-quality/raven-creek-review.md): completed model review and installation evidence.",

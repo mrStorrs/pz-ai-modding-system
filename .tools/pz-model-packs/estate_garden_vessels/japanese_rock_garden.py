@@ -271,15 +271,6 @@ def _front_point(u, v, component, values):
     return ((a + b + q * z) / 2.0, (-a + b + q * z) / 2.0, z)
 
 
-def _back_point(pixel, values, center, footprint_scale):
-    u, v = pixel
-    u = center[0] + (u - center[0]) * footprint_scale
-    v = center[1] + (v - center[1]) * footprint_scale
-    source_u, source_v = values[4] + u, values[5] + v
-    a, b = (source_u - 64.0) / 64.0, (source_v - 224.0) / 32.0
-    return ((a + b) / 2.0, (-a + b) / 2.0, 0.0)
-
-
 def _texture(image, base):
     pad = TEXTURE_PAD
     out = Image.new(
@@ -306,10 +297,6 @@ def _median_color(image, points):
         return (120, 120, 118)
     colors.sort()
     return colors[len(colors) // 2]
-
-
-def _swatch(color):
-    return Image.new("RGBA", (8, 8), (*color, 255))
 
 
 def _source_uv(point, crop, texture_size):
@@ -373,8 +360,13 @@ def _rock(mesh, comp, image, values, front_key, images, name, index):
         sum(p[1] for p in outline) / len(outline),
     )
     front = [_front_point(p[0], p[1], comp, values) for p in outline]
-    center = (cx, cy)
-    back = [_back_point(p, values, center, 0.72) for p in outline]
+    width = (comp["bbox"][2] - comp["bbox"][0]) / (64 * math.sqrt(2))
+    back = []
+    for point in front:
+        fraction = min(1, point[2] / comp["height"])
+        depth = width * (0.25 + 0.35 * math.sin(math.pi * fraction))
+        x, y, z = _sub(point, _scale(RAY, depth))
+        back.append((x, y, max(0, z)))
     outline_index = {p: i for i, p in enumerate(outline)}
     front_points = [front[outline_index[p]] for p in triangulated]
     front_uvs = [
@@ -406,12 +398,6 @@ def _rock(mesh, comp, image, values, front_key, images, name, index):
             a, b = tuple(a), tuple(b)
             cap_edge_uses[tuple(sorted((a, b)))].append(1 if a < b else -1)
 
-    back_key = f"jrg_{name}_stone_{index}_back"
-    edge_key = f"jrg_{name}_stone_{index}_edge"
-    color = comp["color"]
-    if back_key not in images:
-        images[back_key] = _swatch(tuple(max(0, int(c * 0.84)) for c in color))
-        images[edge_key] = _swatch(tuple(max(0, int(c * 0.68)) for c in color))
     back_ring, triangles = _triangulate(outline)
     if back_ring != outline:
         mapping = {p: i for i, p in enumerate(outline)}
@@ -425,20 +411,46 @@ def _rock(mesh, comp, image, values, front_key, images, name, index):
     )
     if back_orientation < 0:
         back_triangles = [(a, c, b) for a, b, c in back_triangles]
+    rear_uvs = [
+        _source_uv((u + (cx - u) * 0.14, v + (cy - v) * 0.14),
+                   comp["crop"], images[front_key].size)
+        for u, v in outline
+    ]
     for a, b, c in back_triangles:
-        mesh.face([back[a], back[b], back[c]], back_key, [(0.5, 0.5)] * 3)
+        mesh.face([back[a], back[b], back[c]], front_key,
+                  [rear_uvs[a], rear_uvs[b], rear_uvs[c]])
+    shoulder = []
+    for near, base in zip(front, back):
+        centerline = tuple(0.58 * a + 0.42 * b for a, b in zip(near, base))
+        depth = min(0.045 * comp["height"], centerline[2] * 0.12)
+        # Recede along the source camera ray to retain the measured silhouette.
+        shoulder.append(_sub(centerline, _scale(RAY, depth)))
+    rings = (front, shoulder, back)
+    ring_uvs = [
+        [
+            _source_uv(
+                (u + (cx - u) * inset, v + (cy - v) * inset),
+                comp["crop"],
+                images[front_key].size,
+            )
+            for u, v in outline
+        ]
+        for inset in (0, 0.18, 0.43)
+    ]
     for i in range(len(front)):
         j = (i + 1) % len(front)
-        q = [front[i], back[i], back[j], front[j]]
         segment_key = tuple(sorted((tuple(front[i]), tuple(front[j]))))
         cap_dir = cap_edge_uses[segment_key][0] * (
             1 if tuple(front[i]) < tuple(front[j]) else -1
         )
-        if cap_dir < 0:
-            q.reverse()
-        uv = [(0.5, 0.5)] * 4
-        mesh.face([q[0], q[1], q[2]], edge_key, [uv[0], uv[1], uv[2]])
-        mesh.face([q[0], q[2], q[3]], edge_key, [uv[0], uv[2], uv[3]])
+        for r, (upper, lower) in enumerate(zip(rings, rings[1:])):
+            points = [upper[i], lower[i], lower[j], upper[j]]
+            uv = [ring_uvs[r][i], ring_uvs[r + 1][i], ring_uvs[r + 1][j], ring_uvs[r][j]]
+            if cap_dir < 0:
+                points.reverse()
+                uv.reverse()
+            for a, b, c in ((0, 1, 2), (0, 2, 3)):
+                mesh.face([points[a], points[b], points[c]], front_key, [uv[a], uv[b], uv[c]])
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -487,5 +499,5 @@ def make(owner, name, props, values, image, images, source_art=None):
     _outward_normals(mesh, front_key)
     mesh.component_ranges = component_ranges
     # All shell pieces use outward geometric faces; color-mapped front normals remain geometric.
-    description = f"{len(components)} source-visible faceted stone/pebble volumes, individually closed and grounded; source-projected stone finish, inferred shaded sides and backs"
+    description = f"{len(components)} source-visible faceted stone/pebble volumes, individually closed and grounded; source-projected stone finish and textured tapered sides"
     return mesh, description

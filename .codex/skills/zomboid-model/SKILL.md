@@ -65,7 +65,10 @@ the whole object to every piece duplicates geometry.
 
 For a missing door, gate, or wall, resolve the actual map square to its source
 sprite first. Structural tiles can lack `IsMoveAble` and will be absent from
-furniture catalogues. Check native wall rendering and existing Viewpoint binds.
+furniture catalogues. Compare every placed sprite against the selected tile
+definitions and check its source siblings. Open doors can lack all door flags:
+match their artwork and confirm the game's closed-to-open sprite offsets.
+Check native rendering and existing Viewpoint binds before adding a replacement.
 For double gates, verify the active game's `DoubleDoor` roles, sprite offsets,
 and square relocations. Bind each closed/open section on its actual edge and
 test the open assembly for clearance. Keep the engine's door and collision

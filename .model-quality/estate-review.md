@@ -462,3 +462,32 @@ All 610 bindings match the reviewed worktree. Rollback
 7 verified configs. Native validation
 passed at 378,924 triangles and a 1,500-triangle maximum per mesh.
 In-game placement and representative frame-time checks remain pending.
+
+## Doors, stairs, roofs, and pack-wide visual review
+
+Estate 39's compiled map places 20 instances of the open sliding-door tiles
+`robin_wallspecial01_6`, `_7`, `_14`, and `_15`. Their tile definitions
+lack door flags. The four closed source partners are two sprite slots earlier.
+All eight now have two-sided frames and handles matching their source art.
+The clear panes are open areas in the packed geometry. The installed game
+and Viewpoint mesher confirmed all four closed-to-open sprite mappings.
+
+The installed pack adds 12 timber and metal stair variants and 73 roof and
+fascia variants. The map places 12 stair sections and 381 corresponding roof
+tiles. The models use the game's three-part stair rise, the source's roof
+pitch and ridges, and raised skylight frames with clear centers. Three stair
+flights and a west-side roof assembly were checked at their compiled map
+coordinates. All 85 structural models reached the native Viewpoint mesher.
+
+Compared all 618 previously installed models, including the new doors, with
+their original sprites and exported front and rear views. The rock garden
+review found tall stones with flat, stretched backs. Updated its 22 variants
+with textured rear surfaces and more physical depth.
+
+The full pack passed native model loading, source hashes and registration tests
+with 703 bindings. The 115 door, roof, stair, and revised rock sprites match
+the local Workshop art and tile properties. In-game appearance remains pending
+after Viewpoint reloads the pack. Review previews and logs are in `.runtime/estate-doors`.
+
+- Door install `bef86306711f1f5555dfa2db4b7d82bc3b7c523b`. Rollback `.runtime/custom-door-audit/estate-doors-install-before-20261121-130521`.
+- Stair, roof and rock install `d77e1eb4204703e321c187735ae5b6e285df8a61`. Rollback `.runtime/custom-door-audit/estate-structure-install-before-20261121-131525`.
