@@ -4,7 +4,7 @@ import hashlib
 import math
 from collections import deque
 
-from PIL import Image
+from PIL import Image, ImageDraw
 from model_geometry import Mesh
 
 OWNER = "Estate 39"
@@ -137,13 +137,6 @@ def _source_sample(source, point, turn=None):
 def _is_wood(sample):
     r, g, b = sample[:3]
     return r > g * 1.08 and g > b * 1.03 and r - b > 30
-
-
-def _is_porcelain(sample):
-    r, g, b = sample[:3]
-    blue = b > r * 1.12 and b > g * 1.04
-    pale = min(r, g, b) > 118 and r - b < 110 and g - b < 90
-    return blue or pale
 
 
 def _is_tea(sample):
@@ -760,6 +753,29 @@ def _make_keys(name):
     }
 
 
+def _porcelain_pattern(images, key, pot):
+    width, height = 128, 80
+    enamel = Image.new("RGBA", (width, height), (*PORCELAIN_FALLBACK, 255))
+    paint = ImageDraw.Draw(enamel)
+    blue = (*BLUE_FALLBACK, 255)
+    navy = (34, 66, 122, 255)
+    paint.rectangle((0, 8, width - 1, 13 if pot else 24), fill=blue)
+    paint.rectangle((0, 72, width - 1, 74), fill=(169, 144, 108, 255))
+    for center in (32, 96):
+        for angle in (0.57, 2.48, 3.88, 5.64):
+            ux, uy = math.cos(angle), math.sin(angle)
+            cx, cy = center + ux * 13, 44 + uy * 13
+            points = []
+            for k in range(20):
+                sweep = math.tau * k / 20
+                major = (11 if pot else 8) * math.cos(sweep)
+                minor = (5 if pot else 4) * math.sin(sweep)
+                points.append((cx + ux * major - uy * minor, cy + uy * major + ux * minor))
+            paint.polygon(points, fill=blue)
+        paint.ellipse((center - 3, 41, center + 3, 47), fill=navy)
+    images[key] = enamel.resize((64, 40), Image.Resampling.LANCZOS)
+
+
 def _paint_textures(images, name, keys, sources):
     zfloor = BASE_Z + TRAY_T
     zrim = zfloor + RIM_H
@@ -823,44 +839,7 @@ def _paint_textures(images, name, keys, sources):
     _uniform(images, keys["lid_white"], PORCELAIN_FALLBACK)
     _uniform(images, keys["lid_blue"], BLUE_FALLBACK)
     _uniform(images, keys["knob"], (136, 102, 70))
-    body_z = zfloor
-
-    def body_radius(v):
-        q = v * (len(POT_BODY_PROFILE) - 1)
-        i = min(len(POT_BODY_PROFILE) - 2, int(q))
-        frac = q - i
-        return POT_BODY_PROFILE[i][1] * (1 - frac) + POT_BODY_PROFILE[i + 1][1] * frac
-
-    def pot_body_point(u, v):
-        theta = u * math.tau
-        radius = body_radius(v)
-        return (
-            POT_X + radius * math.cos(theta),
-            POT_Y + radius * math.sin(theta),
-            body_z + POT_BODY_H * v,
-        )
-
-    def radial_normal(u, v):
-        theta = u * math.tau
-        return (math.cos(theta), math.sin(theta), 0)
-
-    tea_source_turns = {
-        source_name: TURNS[source["facing"]] + TEA_TURNS[source["facing"]]
-        for source_name, source in sources.items()
-    }
-    _projected_texture(
-        images,
-        keys["pot_body"],
-        (128, 64),
-        pot_body_point,
-        radial_normal,
-        sources,
-        name,
-        _is_porcelain,
-        PORCELAIN_FALLBACK,
-        tea_source_turns,
-        fill_missing=False,
-    )
+    _porcelain_pattern(images, keys["pot_body"], pot=True)
     for ordinal, (cx, cy) in enumerate(CUP_CENTERS):
         body_key, inner_key, liquid_key = (
             keys[f"cup_body{ordinal}"],
@@ -870,42 +849,8 @@ def _paint_textures(images, name, keys, sources):
         _uniform(images, keys[f"cup_rim{ordinal}"], PORCELAIN_FALLBACK)
         _uniform(images, keys[f"cup_inner_floor{ordinal}"], (190, 188, 159))
 
-        def cup_point(u, v, cx=cx, cy=cy):
-            radius = 0.050 + (0.078 - 0.050) * (0.5 - 0.5 * math.cos(math.pi * v))
-            theta = u * math.tau
-            return (
-                cx + radius * math.cos(theta),
-                cy + radius * math.sin(theta),
-                zfloor + 0.118 * v,
-            )
-
-        _projected_texture(
-            images,
-            body_key,
-            (64, 48),
-            cup_point,
-            radial_normal,
-            sources,
-            name,
-            _is_porcelain,
-            PORCELAIN_FALLBACK,
-            fill_missing=False,
-        )
-        _projected_texture(
-            images,
-            inner_key,
-            (32, 16),
-            lambda u, v, cx=cx, cy=cy: (
-                cx + 0.060 * math.cos(u * math.tau),
-                cy + 0.060 * math.sin(u * math.tau),
-                zfloor + 0.118 * v,
-            ),
-            radial_normal,
-            sources,
-            name,
-            _is_porcelain,
-            (190, 188, 159),
-        )
+        _porcelain_pattern(images, body_key, pot=False)
+        _uniform(images, inner_key, (210, 205, 182))
         _projected_texture(
             images,
             liquid_key,
@@ -964,5 +909,5 @@ def make(owner, name, props, values, image, images, source_art=None):
     mesh = mesh.transformed(TURNS[facing], dx=dx, dy=dy)
     return (
         mesh,
-        "Source-reconstructed wooden serving tray with one lidded blue-and-white porcelain teapot, a hollow spout and loop handle, and two tea-filled porcelain cups",
+        "Source-reconstructed wooden serving tray with one lidded blue-and-white porcelain teapot, a hollow spout and loop handle, and three tea-filled porcelain cups",
     )

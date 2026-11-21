@@ -156,6 +156,9 @@ def _build_form(images, source, facing):
     _ellipsoid(mesh, (0.0, 0.0, 1.77), (0.22, 0.19, 0.255), f"{PREFIX}_skin", 12, 6)
     _ellipsoid(mesh, (0.0, 0.015, 1.875), (0.245, 0.205, 0.18), f"{PREFIX}_hair", 12, 6)
     _ellipsoid(mesh, (0.0, 0.055, 1.89), (0.24, 0.18, 0.12), f"{PREFIX}_hair", 12, 5)
+    _ellipsoid(mesh, (0.0, -0.111, 1.818), (0.211, 0.125, 0.174), f"{PREFIX}_hair", 12, 6)
+    for x in (-0.131, -0.048, 0.048, 0.131):
+        _ellipsoid(mesh, (x, -0.172, 1.747), (0.059, 0.053, 0.118), f"{PREFIX}_hair", 8, 4)
     # Long bangs are individual tapered locks over the face, not a flat alpha sheet.
     for x, y, z, rx, ry, rz in (
         (-0.15, 0.205, 1.82, 0.075, 0.065, 0.20),
@@ -303,7 +306,11 @@ def make(owner, name, props, values, image, images, source_art=None):
                 projected.append((px, py))
             center_x = int(round(sum(px for px, _ in projected) / len(projected)))
             center_y = int(round(sum(py for _, py in projected) / len(projected)))
-            if source_alpha[center_y, center_x] > 0:
+            face_is_observed = source_alpha[center_y, center_x] > 0
+            hair_on_far_side = material.endswith(("_hair", "_hair_light")) and sum(
+                normal[j] * camera[j] for j in range(3)
+            ) < 0.29
+            if face_is_observed and not hair_on_far_side:
                 mesh.faces[i] = (
                     points,
                     f"{PREFIX}_print_{facing}",
