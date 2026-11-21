@@ -11,7 +11,7 @@ SURFACE_X = -0.49
 WALL_X = -0.50
 K = 78.383666
 SEAM_U = 1.5
-PRINT_GAIN = 1.32
+PRINT_GAIN = 1.30
 NAMES = {"robin_40", "robin_41"}
 EXPECTED = {
     "robin_40": {
@@ -87,11 +87,12 @@ def _texture(image):
     out.alpha_composite(image.convert("RGBA"), (3, 3))
     pixels = []
     for r, g, b, a in out.getdata():
+        gain = min(PRINT_GAIN, 255 / max(1, r, g, b))
         pixels.append(
             (
-                min(255, round(r * PRINT_GAIN)),
-                min(255, round(g * PRINT_GAIN)),
-                min(255, round(b * PRINT_GAIN)),
+                round(r * gain),
+                round(g * gain),
+                round(b * gain),
                 a,
             )
         )

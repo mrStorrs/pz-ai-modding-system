@@ -173,12 +173,9 @@ def mesh_for(props, art, images):
     cap.faces[1] = (points, cap_top, uv)
     m.add(cap)
 
-    # A single turquoise shelf intersects the inner walls and backing slightly.
-    shelf = Mesh()
-    shelf.box(
-        hx0 - 0.003, hx1 + 0.003, yback - 0.003, by1 + 0.003, 0.34, 0.375, shelf_mat
-    )
-    m.add(shelf)
+    # The lower tray and middle shelf divide the service bay as in the source.
+    m.box(hx0 - 0.003, hx1 + 0.003, yback - 0.003, by1 + 0.003, 0.273, 0.297, shelf_mat)
+    m.box(hx0 - 0.003, hx1 + 0.003, yback - 0.003, by1 - 0.035, 0.488, 0.512, shelf_mat)
     du, dv = SCREEN_ANCHOR_PX[facing]
     dx = (du / 64 + dv / 32) / 2
     dy = (dv / 32 - du / 64) / 2
