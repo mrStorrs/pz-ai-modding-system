@@ -138,8 +138,8 @@ def build_e(images, glass):
     side = material(images, "side", (30, 30, 31))
     teal = material(images, "teal", (24, 133, 134))
     dark_teal = material(images, "inside", (36, 70, 69))
-    shelf = material(images, "shelf", (103, 117, 111))
-    gold = material(images, "shelf_edge", (126, 105, 60))
+    shelf = material(images, "shelf", (94, 115, 107))
+    gold = material(images, "shelf_edge", (176, 156, 93))
     magenta = material(images, "magenta", (190, 28, 112))
     vent = material(images, "vent", (13, 14, 14))
     white = material(images, "button", (179, 201, 191))
@@ -177,7 +177,7 @@ def build_e(images, glass):
         box(
             m,
             (x1 - 0.067, x1 - 0.038, ylo + 0.008, yhi - 0.008, z + 0.012, z + 0.035),
-            gold,
+            dark_teal,
         )
         for y in (ylo + 0.015, yhi - 0.043):
             box(m, (x0 + 0.11, x1 - 0.075, y, y + 0.028, z - 0.008, z + 0.012), gold)
@@ -249,11 +249,13 @@ def make(owner, name, props, values, image, images, source_art=None):
     if tuple(values) != expected_values or art_hash(values, image) != digest:
         raise ValueError("Approved vending-machine source changed: " + name)
     source_key = source_texture(name, values, image, images)
-    glass = material(images, "glass", (80, 112, 108), 64, (16, 16))
+    glass = material(images, "glass", (90, 128, 123), 38, (16, 16))
     mesh = build_e(images, glass)
     if props["Facing"] == "S":
         mesh = mesh.transformed(90)
-    mesh = project_front(mesh, source_key, {glass})
+    mesh = project_front(
+        mesh, source_key, {glass, PREFIX + "shelf", PREFIX + "shelf_edge"}
+    )
     if mesh.triangles() > 5000:
         raise ValueError("Triangle budget exceeded: " + name)
     return (

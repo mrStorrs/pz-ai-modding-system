@@ -45,11 +45,10 @@ def _box(mesh, bounds, material):
     mesh.box(*bounds, material)
 
 
-def _mapped_materials(mesh, mapping, values):
+def _mapped_materials(mesh, projected):
     faces = []
     for points, material, uv in mesh.faces:
-        if material in mapping:
-            material = mapping[material]
+        if material in projected:
             uv = [_screen_uv(p) for p in points]
         faces.append((points, material, uv))
     mesh.faces = faces
@@ -162,6 +161,8 @@ def _build_s(name, canvas, images):
     interior = f"{PREFIX}{name}_interior"
     glass = f"{PREFIX}{name}_glass"
     cap = f"{PREFIX}{name}_caps"
+    shelf = f"{PREFIX}{name}_shelves"
+    warning = f"{PREFIX}{name}_warning"
     case_pixels = lambda x, y, r, g, b, a: (
         (min(r, g, b) > 138 and max(r, g, b) - min(r, g, b) < 52)
         or (y > 205 and max(r, g, b) < 75)
@@ -188,26 +189,18 @@ def _build_s(name, canvas, images):
         (44, 145, 144),
         lambda x, y, r, g, b, a: g > b * 1.06 and g > r * 0.84 and y < 220,
     )
-    images[contents] = _field(
-        canvas,
-        contents,
-        (117, 154, 153),
-        lambda x, y, r, g, b, a: 18 <= x <= 94 and 82 <= y <= 176,
-    )
+    images[contents] = Image.new("RGBA", (4, 4), (154, 194, 197, 255))
     images[door] = _field(
         canvas,
         door,
         (26, 29, 29),
         lambda x, y, r, g, b, a: 18 <= x <= 94 and 167 <= y <= 224,
     )
-    images[interior] = Image.new("RGBA", (8, 8), (108, 150, 151, 255))
-    images[cap] = _field(
-        canvas,
-        cap,
-        (49, 79, 80),
-        lambda x, y, r, g, b, a: 18 <= x <= 94 and 82 <= y <= 176,
-    )
-    images[glass] = Image.new("RGBA", (8, 8), (80, 174, 177, 48))
+    images[interior] = Image.new("RGBA", (4, 4), (66, 99, 101, 255))
+    images[cap] = Image.new("RGBA", (4, 4), (174, 206, 205, 255))
+    images[shelf] = Image.new("RGBA", (4, 4), (154, 189, 192, 255))
+    images[glass] = Image.new("RGBA", (4, 4), (115, 179, 185, 36))
+    images[warning] = _field(canvas, warning, (238, 177, 12))
 
     cx, cy = -0.01, -0.15
     width, depth, height = 0.95, 0.60, 1.80
@@ -245,7 +238,7 @@ def _build_s(name, canvas, images):
 
     # Recessed display cavity and its real horizontal shelves.
     for z in (1.32, 0.89):
-        _box(mesh, (fx0 + 0.015, fx1 - 0.015, back, front - 0.021, z - 0.018, z), trim)
+        _box(mesh, (fx0 + 0.015, fx1 - 0.015, back, front - 0.025, z - 0.023, z), shelf)
     # Thin pane sits in the opening; opaque contents and shelves remain behind it.
     _box(
         mesh,
@@ -258,6 +251,18 @@ def _build_s(name, canvas, images):
             zhi + 0.003,
         ),
         glass,
+    )
+    # The amber hazard sticker is printed on the outside of the pane.
+    panel_x0, panel_x1 = -0.355, -0.125
+    panel_y = front + 0.006
+    mesh.face(
+        [
+            (panel_x0, panel_y, 0.925),
+            (panel_x0, panel_y, 1.125),
+            (panel_x1, panel_y, 1.125),
+            (panel_x1, panel_y, 0.925),
+        ],
+        warning,
     )
 
     # Actual source-visible cartons, jars, and vials sit on their shelf surfaces.
@@ -310,7 +315,7 @@ def _build_s(name, canvas, images):
             ),
             cap,
         )
-    return mesh, case, marked, trim, contents, door, interior, cap
+    return mesh, (case, marked, trim, door, warning)
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -329,9 +334,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     s_canvas = _source_canvas(s_values, s_image)
     canvas = _source_canvas(values, image)
     build_canvas = canvas if props["Facing"] == "E" else s_canvas
-    mesh, case, marked, trim, contents, door, interior, cap = _build_s(
-        name, build_canvas, images
-    )
+    mesh, projected = _build_s(name, build_canvas, images)
     if props["Facing"] == "E":
         # The E source mirrors the visible cabinet side as well as the door face.
         mesh.faces = [
@@ -339,15 +342,6 @@ def make(owner, name, props, values, image, images, source_art=None):
             for points, material, uv in mesh.faces
         ]
     _fit_projected_bounds(mesh)
-    mapping = {
-        case: case,
-        marked: marked,
-        trim: trim,
-        contents: contents,
-        door: door,
-        interior: interior,
-        cap: cap,
-    }
-    _mapped_materials(mesh, mapping, values)
+    _mapped_materials(mesh, projected)
     description = "Floor-standing medicine cabinet with a glazed stocked display, two supported shelves, lower door, printed side emblem, rear service hatch, and vented base"
     return mesh, description

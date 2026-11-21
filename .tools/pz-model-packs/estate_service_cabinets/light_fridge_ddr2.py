@@ -161,15 +161,16 @@ def _make_s(name, facing, canvas, images):
             "trim",
             "glass",
             "interior",
-            "product",
-            "cap",
-            "shelf",
+            "lining",
+            "carton",
+            "bottle",
+            "jar",
+            "label",
             "base",
         )
     }
     black_px = lambda x, y, r, g, b, a: min(r, g, b) < 75
     teal_px = lambda x, y, r, g, b, a: g > r * 1.30 and g > b * 0.92 and g - r > 24
-    purple_px = lambda x, y, r, g, b, a: r > b * 1.08 and b > g * 1.03 and r > 65
     images[mats["black"]] = _field(canvas, mats["black"], (27, 27, 26), black_px)
     dark = [
         (r, g, b)
@@ -207,25 +208,16 @@ def _make_s(name, facing, canvas, images):
         (79, 174, 167),
         lambda x, y, r, g, b, a: teal_px(x, y, r, g, b, a) and max(r, g, b) > 110,
     )
-    images[mats["glass"]] = Image.new("RGBA", (8, 8), (42, 139, 134, 72))
-    images[mats["interior"]] = Image.new("RGBA", (8, 8), (35, 85, 82, 255))
-    images[mats["product"]] = _field(
-        canvas,
-        mats["product"],
-        (98, 143, 137),
-        lambda x, y, r, g, b, a: (
-            40 <= x <= 100 and 110 <= y <= 212 and not black_px(x, y, r, g, b, a)
-        ),
-    )
-    images[mats["cap"]] = _field(
-        canvas,
-        mats["cap"],
-        (105, 140, 137),
-        lambda x, y, r, g, b, a: (
-            purple_px(x, y, r, g, b, a) or (max(r, g, b) > 185 and min(r, g, b) > 95)
-        ),
-    )
-    images[mats["shelf"]] = _field(canvas, mats["shelf"], (58, 126, 121), teal_px)
+    images[mats["glass"]] = Image.new("RGBA", (8, 8), (67, 155, 150, 38))
+    images[mats["interior"]] = Image.new("RGBA", (8, 8), (35, 78, 76, 255))
+    for role, color in {
+        "lining": (108, 169, 165),
+        "carton": (151, 120, 160),
+        "bottle": (119, 174, 175),
+        "jar": (166, 186, 177),
+        "label": (175, 198, 184),
+    }.items():
+        images[mats[role]] = Image.new("RGBA", (4, 4), (*color, 255))
     images[mats["base"]] = _field(canvas, mats["base"], (35, 38, 37), black_px)
 
     mesh = Mesh()
@@ -269,12 +261,12 @@ def _make_s(name, facing, canvas, images):
     # Recessed display bay: supported shelf plates, finite stocked packages,
     # cans, two broad trays and the paired large lower containers.
     yb = y0 + 0.10
-    yf = y1 - 0.075
+    yf = y1 - 0.039
     for z in (0.32, 0.63, 0.91, 1.19):
         _box(
             mesh,
             (wx0 + 0.018, wx1 - 0.018, yb + 0.015, yf, z - 0.018, z),
-            mats["shelf"],
+            mats["lining"],
         )
         # Cleats penetrate the shell walls and meet the shelf undersides.
         for x in (wx0 - 0.002, wx1 - 0.020):
@@ -292,22 +284,22 @@ def _make_s(name, facing, canvas, images):
         _box(
             mesh,
             (x - 0.038, x + 0.038, yf - 0.075, yf - 0.018, 1.19, 1.31),
-            mats["cap"],
+            mats["carton"],
         )
         _box(
             mesh,
             (x - 0.040, x + 0.040, yf - 0.078, yf - 0.015, 1.28, 1.31),
-            mats["product"],
+            mats["label"],
         )
     for x in (-0.32, -0.21, -0.10, 0.01):
         _bottle(
-            mesh, x, yf - 0.05, 0.91, 0.23, 0.035, 0.038, mats["product"], mats["cap"]
+            mesh, x, yf - 0.05, 0.91, 0.23, 0.035, 0.038, mats["jar"], mats["carton"]
         )
     for x in (-0.29, -0.12):
         _box(
             mesh,
             (x - 0.075, x + 0.075, yb + 0.035, yf - 0.02, 0.63, 0.745),
-            mats["shelf"],
+            mats["bottle"],
         )
         for z in (0.95, 1.01):
             _box(
@@ -320,18 +312,18 @@ def _make_s(name, facing, canvas, images):
                     z - 0.323,
                     z - 0.32 + 0.012,
                 ),
-                mats["trim"],
+                mats["label"],
             )
     for x in (-0.30, -0.13):
         _box(
             mesh,
             (x - 0.070, x + 0.070, yf - 0.065, yf - 0.018, 0.32, 0.56),
-            mats["product"],
+            mats["bottle"],
         )
         _box(
             mesh,
             (x - 0.073, x + 0.073, yf - 0.068, yf - 0.015, 0.53, 0.565),
-            mats["cap"],
+            mats["label"],
         )
         # Molded front handle/shoulder on each large jug.
         _box(
@@ -412,9 +404,6 @@ def make(owner, name, props, values, image, images, source_art=None):
                 "front",
                 "teal",
                 "trim",
-                "product",
-                "cap",
-                "shelf",
                 "base",
             )
         },
