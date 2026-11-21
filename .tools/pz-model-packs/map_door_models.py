@@ -91,7 +91,7 @@ def measure(image, u0, v0):
     return sign, bottom
 
 
-def rectify(image, u0, v0, slope, threshold):
+def rectify(image, u0, v0, slope, threshold, preserve_alpha=False):
     """Remove the isometric shear while preserving the source's openings."""
     shifts = [round(slope * (x + u0 + 0.5)) for x in range(image.width)]
     row0 = v0 - max(shifts)
@@ -104,9 +104,29 @@ def rectify(image, u0, v0, slope, threshold):
             r, g, b, a = src[x, y]
             if a >= threshold:
                 row = y + v0 - shift - row0
-                dst[x, row] = (r, g, b, 255)
+                dst[x, row] = (r, g, b, a if preserve_alpha else 255)
                 occupied.add((x, row))
     return canvas, occupied, row0
+
+
+def add_estate_glazing(mesh, name, image, u0, v0, sign, point, images):
+    glass, _, _ = rectify(image, u0, v0, sign * 0.5, 70, preserve_alpha=True)
+    glass.putdata([
+        color if color[3] < 180 else (*color[:3], 0)
+        for color in glass.getdata()
+    ])
+    bounds = glass.getbbox()
+    if bounds is None:
+        return False
+    x0, y0, x1, y1 = bounds
+    key = f"{name}_glass"
+    images[key] = glass.crop(bounds)
+    rect = ((x0, y0), (x1, y0), (x1, y1), (x0, y1))
+    uv = ((0, 0), (1, 0), (1, 1), (0, 1))
+    # Keep the tint inside the frame and visible from either side.
+    for depth, order in ((0.002, slice(None)), (-0.002, slice(None, None, -1))):
+        mesh.face([point(x, y, depth) for x, y in rect[order]], key, uv[order])
+    return True
 
 
 def spans(indices):
@@ -259,6 +279,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         return edge + offset, edge - across, height
 
     mesh = profile_mesh(texture, occupied, key, point, thickness)
+    glazed = estate_slider and index not in (14, 15) and add_estate_glazing(
+        mesh, name, image, u0, v0, sign, point, images
+    )
     if source_name != name:
         rotation, dx, dy = {
             "LiuDing_Tiles_door_6": (-90, 0, 0),
@@ -269,5 +292,6 @@ def make(owner, name, props, values, image, images, source_art=None):
     if not 0 < mesh.triangles() < 5000:
         raise ValueError(f"Invalid door detail budget: {name}, {mesh.triangles()} triangles")
     if estate_slider:
-        return mesh, "Timber sliding door with source-painted frame, track and handle"
+        glass = " and source-tinted glazing in the leaf" if glazed else ""
+        return mesh, f"Timber sliding door with source-painted frame, track and handle{glass}"
     return mesh, "Source-painted door or gate with finite panel thickness and through-openings"

@@ -81,12 +81,30 @@ def roof_panel(index, values, image, key, images):
     mesh = Mesh()
     images[key] = image
     if index in SKYLIGHTS:
-        # The source roof panes sit on the lower or upper half of the pitched tile.
         axis = 0 if index < 8 else 1
-        offset = 0.19 if index in (6, 23) else -0.19
-        x0, x1 = ((offset - 0.28, offset + 0.28) if axis == 0 else (-0.36, 0.36))
-        y0, y1 = ((offset - 0.28, offset + 0.28) if axis == 1 else (-0.36, 0.36))
-        finish = key + "_clean"
+        # The alpha-127 pixels are the pane. Back-project their footprint onto
+        # the roof pitch at the pane height, using the packed sprite offsets.
+        pane_rise = 0.06
+        pane_points = []
+        pane_colors = []
+        for v in range(image.height):
+            for u in range(image.width):
+                r, g, b, a = image.getpixel((u, v))
+                if a != 127:
+                    continue
+                across = (u + values[4] + 0.5 - 64) / 64
+                distance = (v + values[5] + 0.5 - (240 - K * base) + K * pane_rise) / 32
+                y = (distance - across * (2 if axis == 0 else 1)) / 3
+                pane_points.append((y + across, y))
+                pane_colors.append((r, g, b))
+        x0, y0 = [max(-0.465, min(values)) for values in zip(*pane_points)]
+        x1, y1 = [min(0.465, max(values)) for values in zip(*pane_points)]
+        glass = "estate_skylight_glass"
+        trim = "estate_skylight_trim"
+        sides = "estate_skylight_sides"
+        images[glass] = Image.new("RGBA", (2, 2), (*map(round, map(median, zip(*pane_colors))), 127))
+        images[trim] = Image.new("RGBA", (2, 2), (104, 106, 106, 255))
+        images[sides] = Image.new("RGBA", (2, 2), (62, 64, 65, 255))
         clean = image.copy()
         ref = clean.load()
         for v in range(clean.height):
@@ -98,15 +116,23 @@ def roof_panel(index, values, image, key, images):
         for box in ((-0.5, x0, -0.5, 0.5), (x1, 0.5, -0.5, 0.5),
                     (x0, x1, -0.5, y0), (x0, x1, y1, 0.5)):
             surface(*box)
-        images[finish] = Image.new("RGBA", (2, 2), (91, 104, 109, 255))
-        for box in ((x0 - 0.032, x0 + 0.037, y0 - 0.032, y1 + 0.032),
-                    (x1 - 0.037, x1 + 0.032, y0 - 0.032, y1 + 0.032),
-                    (x0 + 0.037, x1 - 0.037, y0 - 0.032, y0 + 0.037),
-                    (x0 + 0.037, x1 - 0.037, y1 - 0.037, y1 + 0.032)):
-            a, b, c, d = box
-            corners = [(x, y, height(x, y) + 0.035) for x, y in
-                       ((a, c), (b, c), (b, d), (a, d))]
-            slab(mesh, corners, finish, [(0.5, 0.5)] * 4)
+
+        def ring(lo_x, hi_x, lo_y, hi_y, rise):
+            return [(x, y, height(x, y) + rise) for x, y in
+                    ((lo_x, lo_y), (hi_x, lo_y), (hi_x, hi_y), (lo_x, hi_y))]
+
+        pane = ring(x0, x1, y0, y1, pane_rise)
+        inner = ring(x0, x1, y0, y1, 0.155)
+        outer = ring(x0 - 0.035, x1 + 0.035, y0 - 0.035, y1 + 0.035, 0.155)
+        foot = ring(x0 - 0.035, x1 + 0.035, y0 - 0.035, y1 + 0.035, -0.018)
+        bottom = ring(x0, x1, y0, y1, -0.018)
+        for i in range(4):
+            j = (i + 1) % 4
+            mesh.face((outer[i], outer[j], inner[j], inner[i]), trim)
+            mesh.face((foot[i], foot[j], outer[j], outer[i]), sides)
+            mesh.face((bottom[j], bottom[i], inner[i], inner[j]), trim)
+            mesh.face((foot[j], foot[i], bottom[i], bottom[j]), sides)
+        slab(mesh, pane, glass, [(0.5, 0.5)] * 4)
     elif index < 32:
         surface(-0.5, 0.5, -0.5, 0.5)
     elif index < 40:
@@ -162,31 +188,33 @@ def roof_trim(index, props, values, image, key, images):
 def stair(props, image, key, images):
     (role,) = (flag for flag in props if flag.startswith("stairs"))
     section = "BMT".index(role[-2])
+    edge = key + "_edge"
     if key not in images:
-        columns = [
-            [y for y in range(image.height) if image.getpixel((x, y))[3] == 255]
-            for x in range(image.width * 3 // 8, image.width * 5 // 8)
-        ]
-        sample_row = round(median(min(column) for column in columns if column)) + 8
-        middle = image.width // 2
-        patch = image.crop((middle - 12, sample_row, middle + 12, sample_row + 5))
-        colors = [p[:3] for p in patch.getdata() if p[3] == 255]
-        wood = tuple(round(median(c)) for c in zip(*colors))
-        texture = Image.new("RGBA", patch.size)
-        texture.putdata([(*rgb[:3], 255) if rgb[3] == 255 else (*wood, 255) for rgb in patch.getdata()])
+        # The west-facing reference tread spans a parallelogram in source art.
+        # Sample along its length and depth to keep grooves and grain straight.
+        width, depth = 64, 10
+        pixels = []
+        for j in range(depth):
+            for i in range(width):
+                s, t = i / (width - 1), j / (depth - 1)
+                pixels.append(image.getpixel((round(30 + 50 * s + 8 * t), round(49 - 25 * s + 4 * t))))
+        color = tuple(round(median(c)) for c in zip(*(p[:3] for p in pixels if p[3] >= 250)))
+        texture = Image.new("RGBA", (width, depth))
+        texture.putdata([(*p[:3], 255) if p[3] >= 250 else (*color, 255) for p in pixels])
         images[key] = texture
+        images[edge] = Image.new("RGBA", (2, 2), (*[round(c * 0.72) for c in color], 255))
 
     mesh = Mesh()
     storey = math.sqrt(6)
     for i in range(5):
         y0 = 0.3 - i * 0.2
         z = (section + (i + 1) / 5) * storey / 3
-        mesh.box(-0.47, 0.47, y0, y0 + 0.2, z - 0.072, z, key)
+        mesh.box(-0.495, 0.495, y0, y0 + 0.2, z - 0.089, z, edge)
         points, _, _ = mesh.faces[-5]
         mesh.faces[-5] = (points, key, ((0, 0), (1, 0), (1, 1), (0, 1)))
     if role.endswith("W"):
         mesh = mesh.transformed(degrees=-90)
-    return mesh, "Five solid source-finished treads aligned to the native stair rise"
+    return mesh, "Five full-width treads with rectified source grain and native stair rise"
 
 
 def make(owner, name, props, values, image, images, source_art):
