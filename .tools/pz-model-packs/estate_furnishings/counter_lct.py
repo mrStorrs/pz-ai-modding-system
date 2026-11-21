@@ -492,12 +492,14 @@ def make(owner, name, props, values, image, images, source_art=None):
             x1 = 0.5287
         else:
             x0 -= 0.001
+        y0 += 0.035
         front = y1
     else:
         if gy == 0:
             y1 = 0.5246
         else:
             y0 -= 0.001
+        x0 += 0.035
         front = x1
     source = _source_material(images, name, values, image, (35, 35, 33))
     dark = _dark_finish(images, name, image)

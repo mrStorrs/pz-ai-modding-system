@@ -80,6 +80,11 @@ def textures(images, art):
         (8, 3, 90, 30),
         lambda c: 70 < max(c) < 170 and max(c) - min(c) < 25,
     )
+    painted = Image.new("RGBA", (96, 4), images["estate_counter_top"].getpixel((0, 0)))
+    stripe = images["estate_counter_top_stripe"].getpixel((0, 0))
+    for x in range(2, 96, 8):
+        painted.paste(stripe, (x, 0, x + 4, painted.height))
+    images["estate_counter_inlaid_top"] = painted
     sampled_solid(
         images,
         art,
@@ -181,14 +186,12 @@ def front_pull(mesh, axis, side, s, z, mat):
 
 
 def front_handle(mesh, axis, side, s, z, mat):
-    if axis == "y":
-        y = s
-        x = side + (0.009 if side > 0 else -0.009)
-        mesh.segment((x, y - 0.105, z), (x, y + 0.105, z), 0.009, mat, 8)
-    else:
-        x = s
-        y = side + (0.009 if side > 0 else -0.009)
-        mesh.segment((x - 0.105, y, z), (x + 0.105, y, z), 0.009, mat, 8)
+    face = side + (0.034 if side > 0 else -0.034)
+    ends = (s - 0.114, s + 0.114)
+    sockets = sorted((side, face))
+    for end in ends:
+        oriented_box(mesh, axis, *sockets, end - 0.011, end + 0.011, z - 0.012, z + 0.012, mat)
+    oriented_box(mesh, axis, face - 0.011, face + 0.011, *ends, z - 0.012, z + 0.012, mat)
 
 
 def fastener(mesh, axis, side, s, z, mat):
@@ -217,7 +220,6 @@ def counter_whole(facing, images):
     )
     mats = {
         "top": "estate_counter_top",
-        "stripe": "estate_counter_top_stripe",
         "black": "estate_counter_black",
         "teal": "estate_counter_teal",
         "white": "estate_counter_white_panel",
@@ -240,35 +242,13 @@ def counter_whole(facing, images):
         z_top1,
         mats["top"],
     )
-    # The source countertop has close, pale parallel inlays running the long axis.
-    cross0, cross1 = (w0 - 0.012, w1 + 0.012)
-    stripe_count = 12
-    step = (cross1 - cross0) / stripe_count
-    for i in range(stripe_count):
-        lo = cross0 + i * step + step * 0.20
-        hi = cross0 + i * step + step * 0.65
-        if axis_name == "y":
-            box(
-                mesh,
-                lo,
-                hi,
-                s0 - 0.012,
-                s1 + 0.012,
-                z_top1,
-                z_top1 + 0.0004,
-                mats["stripe"],
-            )
-        else:
-            box(
-                mesh,
-                s0 - 0.012,
-                s1 + 0.012,
-                lo,
-                hi,
-                z_top1,
-                z_top1 + 0.0004,
-                mats["stripe"],
-            )
+    # Continuous painted inlays cross the assembled countertop without thin overlay meshes.
+    points, _, _ = mesh.faces[-5]
+    if axis_name == "y":
+        uv = ((0, 0), (1, 0), (1, 1), (0, 1))
+    else:
+        uv = ((0, 0), (0, 1), (1, 1), (1, 0))
+    mesh.faces[-5] = (points, "estate_counter_inlaid_top", uv)
 
     # Four short dark feet overlap the lower rails and carry the carcass to Z=0.
     long_ends = (s0 + 0.105, s1 - 0.105)
