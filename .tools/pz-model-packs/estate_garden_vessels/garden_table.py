@@ -1,7 +1,7 @@
 """Estate 39 two-cell garden worktable reconstructed from its four sections."""
 
 import random
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from model_geometry import Mesh
 
@@ -22,7 +22,7 @@ COLORS = {
     "frame_light": (77, 71, 66),
     "slat": (33, 32, 31),
     "slat_edge": (121, 116, 110),
-    "peg": (26, 26, 26),
+    "peg": (48, 47, 46),
 }
 
 
@@ -39,11 +39,16 @@ def material_images(images):
                     pixels[x, y] = tuple(max(0, min(255, c + n)) for c in color) + (
                         255,
                     )
+            if key == "peg":
+                draw = ImageDraw.Draw(image)
+                for x in range(3, 32, 5):
+                    for y in range(3, 32, 5):
+                        draw.rectangle((x, y, x + 1, y + 1), fill=(22, 21, 20, 255))
             images[name] = image
     return {key: PREFIX + key for key in COLORS}
 
 
-def box_faces(bounds, material):
+def box_faces(bounds):
     x0, x1, y0, y1, z0, z1 = bounds
     a, b, c, d = (x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)
     e, f, g, h = (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)
@@ -64,115 +69,62 @@ def canonical_boxes():
     def add(x0, x1, y0, y1, z0, z1, mat):
         boxes.append(((x0, x1, y0, y1, z0, z1), mat))
 
-    # Match the differing authored end-section footprints; the first cell has
-    # a narrower lower shelf, while both worktop sections meet at the grid seam.
-    x0, x1, y0, y1 = -0.3767, 0.3231, -0.3498, 1.5
-    add(x0, x1, y0, y1, 0.5737, 0.689, "frame")
+    x0, x1, y0, y1 = -0.3767, 0.3700, -0.3498, 1.445
+    add(x0, x1, y0, y1, 0.598, 0.682, "frame")
     for i in range(9):
         plank_x = x0 + i * (x1 - x0) / 9
         next_x = x0 + (i + 1) * (x1 - x0) / 9
         add(
             plank_x + 0.001,
-            next_x - 0.010,
-            y0 + 0.002,
-            y1 - 0.002,
-            0.688,
-            0.693,
+            next_x - 0.007,
+            y0 + 0.061,
+            y1 - 0.061,
+            0.679,
+            0.708,
             "slat",
         )
         add(
+            next_x - 0.030,
             next_x - 0.009,
-            next_x - 0.001,
-            y0 + 0.002,
-            y1 - 0.002,
-            0.688,
-            0.693,
+            y0 + 0.061,
+            y1 - 0.061,
+            0.707,
+            0.710,
             "slat_edge",
         )
-    add(-0.3364, 0.394, 0.496, 1.5, 0.1542, 0.165, "wood_edge")
-    add(-0.085, 0.391, -0.2723, 0.504, 0.156, 0.164, "wood_edge")
-    for x0, x1, y0, y1, lift in (
-        (-0.085, 0.392, -0.2703, 0.501, 0),
-        (-0.3364, 0.394, 0.498, 1.498, 0.001),
-    ):
-        for i in range(5):
-            plank_x = x0 + i * (x1 - x0) / 5
-            next_x = x0 + (i + 1) * (x1 - x0) / 5
-            add(
-                plank_x + 0.002,
-                next_x - 0.007,
-                y0,
-                y1,
-                0.163 + lift,
-                0.2512 + lift,
-                "wood_light",
-            )
-            add(
-                next_x - 0.006,
-                next_x - 0.001,
-                y0,
-                y1,
-                0.163 + lift,
-                0.2512 + lift,
-                "wood_edge",
-            )
+    add(x0 + 0.019, x1 - 0.019, y0 + 0.022, y1 - 0.022, 0.138, 0.176, "wood_edge")
+    for i in range(6):
+        x = x0 + 0.022 + 0.116 * i
+        add(x, x + 0.11, y0 + 0.024, y1 - 0.024, 0.174, 0.224, "wood_light")
+    for y in (y0, y1 - 0.065):
+        add(x0 - 0.004, x1 + 0.004, y, y + 0.065, 0.671, 0.714, "wood")
+        for x in (x0, x1 - 0.081):
+            add(x, x + 0.081, y, y + 0.073, 0, 0.604, "frame")
 
-    # The source sections show one long side panel, one near post and two
-    # offset end supports; keep those authored placements instead of a regular
-    # four-corner proxy.
-    add(-0.377, -0.297, 0.5, 1.5, 0.0, 0.578, "frame")
-    add(0.2504, 0.3298, -0.3412, -0.2016, 0.0, 0.578, "frame")
-    add(0.2504, 0.3298, 1.3604, 1.5, 0.0, 0.578, "frame")
-    add(-0.3768, -0.2974, 0.5, 1.5, 0.12, 0.54, "frame_light")
-
-    # The perforated board stands along the source-observed back edge of the
-    # first section. Its lattice uses real openings rather than a painted mask.
+    # The two backs meet directly below a continuous timber cap.
     px0, px1 = -0.355, -0.325
     py0, py1 = -0.34, 0.52
-    pz0, pz1 = 0.689, 1.245
+    pz0, pz1 = 0.686, 1.245
+    add(px0 - 0.025, px1 + 0.025, py0 - 0.025, y1, pz1 - 0.035, pz1 + 0.015, "wood")
     add(
         px0 - 0.025,
         px1 + 0.025,
         py0 - 0.025,
         py1 + 0.025,
-        pz1 - 0.035,
-        pz1 + 0.015,
-        "wood",
-    )
-    add(
-        px0 - 0.025,
-        px1 + 0.025,
-        py0 - 0.025,
-        py1 + 0.025,
-        pz0 - 0.035,
+        pz0 - 0.021,
         pz0 + 0.015,
         "wood_edge",
     )
-    add(px0 - 0.025, px1 + 0.025, py0 - 0.025, py0 + 0.005, pz0, pz1, "wood_edge")
-    add(px0 - 0.025, px1 + 0.025, py1 - 0.005, py1 + 0.025, pz0, pz1, "wood_edge")
-    add(-0.3767, px0 - 0.024, py0, py1, pz0, pz0 + 0.035, "wood_edge")
-    cols, rows = 6, 6
-    gy0, gy1 = py0 + 0.032, py1 - 0.032
-    gz0, gz1 = pz0 + 0.016, pz1 - 0.036
-    span_y, span_z = gy1 - gy0, gz1 - gz0
-    bar = 0.043
-    for j in range(rows + 1):
-        z = gz0 + j * span_z / rows
-        add(px0, px1, gy0, gy1, z - bar / 2, z + bar / 2, "frame_light")
-    for i in range(cols + 1):
-        y = gy0 + i * span_y / cols
-        add(px0, px1, y - bar / 2, y + bar / 2, gz0, gz1, "frame_light")
+    for y in (py0 - 0.013, py1 - 0.012, y1 - 0.024):
+        add(px0 - 0.025, px1 + 0.025, y, y + 0.026, pz0, pz1, "wood_edge")
+    add(px0, px1, py0 + 0.003, py1 - 0.003, pz0 + 0.013, pz1 - 0.025, "peg")
+    add(px0, px1, py1 - 0.005, y1, 0.701, pz1 - 0.025, "wood_light")
 
-    # The opposite end has a shallow timber shelf and its two rising brackets.
-    sy0, sy1 = 0.99, 1.39
-    for x in (-0.34, -0.12, 0.10):
-        add(x, x + 0.19, sy0, sy1, 1.43, 1.48, "wood_light")
-    for x in (-0.355, 0.255):
-        add(x, x + 0.075, 1.25, 1.34, 0.69, 1.43, "wood_edge")
-    add(-0.28, 0.25, 1.30, 1.34, 1.245, 1.43, "wood")
-    # A pale slatted apron is visible below this end shelf.
-    for z in (0.82, 0.88, 0.94):
-        add(-0.29, 0.25, 1.30, 1.34, z, z + 0.035, "wood")
+    for x in (-0.34, -0.147):
+        add(x, x + 0.19, 0.518, 1.427, 1.139, 1.191, "wood_light")
+    for y in (0.545, 1.357):
+        add(-0.22, -0.165, y, y + 0.058, 0.706, 1.141, "frame_light")
+    add(-0.345, -0.071, 0.518, 1.427, 1.112, 1.141, "wood")
     return boxes
 
 
@@ -206,7 +158,7 @@ def build_section(facing, gx, gy, mats):
         clipped = (bx0 - gx, bx1 - gx, by0 - gy, by1 - gy, z0, z1)
         # Cross-cell boards are split at cell planes; the assembled neighboring
         # section owns the complementary boundary, avoiding duplicated caps.
-        for face in box_faces(clipped, mats[material]):
+        for face in box_faces(clipped):
             xyz = list(zip(*face))
             constant_x = max(xyz[0]) - min(xyz[0]) < 1e-8
             constant_y = max(xyz[1]) - min(xyz[1]) < 1e-8
@@ -230,7 +182,16 @@ def build_section(facing, gx, gy, mats):
                 ):
                     omit = True
             if not omit:
-                mesh.face(face, mats[material])
+                uv = None
+                if material == "peg" and (
+                    (facing == "E" and constant_x) or (facing == "S" and constant_y)
+                ):
+                    uv = [
+                        ((along - y0) / (y1 - y0), (z1 - z) / (z1 - z0))
+                        for a, b, z in face
+                        for along in ((b + gy) if facing == "E" else (a + gx),)
+                    ]
+                mesh.face(face, mats[material], uv)
     return mesh
 
 
