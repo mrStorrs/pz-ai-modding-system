@@ -10,8 +10,8 @@ from model_geometry import Mesh
 
 SCALE = 78.383666
 DECK = 0.407
-RIM = 0.671
-SOIL = 0.645
+RIM = 0.708
+SOIL = 0.679
 PLANT = {
     "robin_garden01_8": ("pink", 1.29, 1.53),
     "robin_garden01_9": ("pink", 1.29, 1.53),
@@ -133,6 +133,26 @@ def stand(wood, planter, soil, high):
         mesh.box(
             POT_X - 0.113, POT_X + 0.113, y - 0.149, y + 0.149, DECK + 0.039, SOIL, soil
         )
+        for x in (POT_X - 0.126, POT_X + 0.126):
+            mesh.box(
+                x - 0.016,
+                x + 0.016,
+                y - 0.171,
+                y + 0.171,
+                RIM - 0.023,
+                RIM + 0.003,
+                planter,
+            )
+        for edge in (y - 0.162, y + 0.162):
+            mesh.box(
+                POT_X - 0.112,
+                POT_X + 0.112,
+                edge - 0.012,
+                edge + 0.012,
+                RIM - 0.023,
+                RIM + 0.003,
+                planter,
+            )
     for y, height in ((-0.300, high - 0.087), (0.521, high - 0.149)):
         mesh.box(
             TRELLIS_X - 0.016,
@@ -173,12 +193,12 @@ def foliage_cells(canvas, family, low, high):
             brown = r > g * 1.20 and 36 < r < 133 and b > g * 0.68
             match = {"pink": pink, "yellow": yellow, "green": green, "brown": brown}
             if match[family]:
-                bins[(u // 9, v // 9, True)].append((u, v, r, g, b))
+                bins[(u // 8, v // 8, True)].append((u, v, r, g, b))
             if pink if family == "green" else green:
-                bins[(u // 11, v // 11, False)].append((u, v, r, g, b))
+                bins[(u // 8, v // 8, False)].append((u, v, r, g, b))
     plants, vines = [], []
     for (_, _, pot), pixels in bins.items():
-        if len(pixels) < (8 if pot else 5):
+        if len(pixels) < (7 if pot else 4):
             continue
         u, v = (median(p[k] for p in pixels) + 0.5 for k in range(2))
         d = (u - 64) / 64
@@ -202,9 +222,9 @@ def foliage_cells(canvas, family, low, high):
         (plants if pot else vines).append(data)
     # Spread out comparable leaf samples before retaining the densest regions.
     vines.sort(reverse=True)
-    climb = [site for site in vines if site[1][2] < high - 0.29][:8]
-    crown = [site for site in vines if site[1][2] >= high - 0.29][:8]
-    return sorted(plants, reverse=True)[:14], climb + crown
+    climb = [site for site in vines if site[1][2] < high - 0.29][:12]
+    crown = [site for site in vines if site[1][2] >= high - 0.29][:10]
+    return sorted(plants, reverse=True)[:19], climb + crown
 
 
 def leaves(mesh, center, angle, length, width, rise, color):
@@ -266,9 +286,20 @@ def plant(mesh, images, name, family, plants, vines, high):
     leafy = mottled_leaf(images, name, "understory", raise_color(leaf_rgb, 1.07))
     stem = swatch(images, name, "stem", raise_color(climber_rgb, 0.67))
     for y in POT_Y:
-        for offset, z in ((-0.055, SOIL + 0.125), (0.053, SOIL + 0.150)):
+        for offset, z in ((-0.069, SOIL + 0.115), (0.050, SOIL + 0.165)):
             mesh.ellipsoid(
-                POT_X + 0.018, y + offset, z, 0.127, 0.112, 0.176, leafy, 6, 3
+                POT_X + 0.024, y + offset, z, 0.140, 0.124, 0.182, leafy, 6, 3
+            )
+        for index in range(4):
+            angle = index * 2.4
+            leaves(
+                mesh,
+                (POT_X + 0.024, y + 0.025 * sin(angle), SOIL + 0.08 + 0.05 * index),
+                angle,
+                0.143,
+                0.042,
+                0.079,
+                leafy,
             )
     for i, (_, point, rgb) in enumerate(plants):
         x, y, z = point
@@ -311,7 +342,8 @@ def plant(mesh, images, name, family, plants, vines, high):
             root = (TRELLIS_X, rail_y, max(0.73, min(z - 0.019, high - 0.191)))
         shoot(mesh, root, point, stem)
         color = swatch(images, name, f"vine_{i}", raise_color(rgb, 1.14))
-        mesh.ellipsoid(x, y, z, 0.040, 0.047, 0.060, color, 4, 2)
+        if i % 3 == 0:
+            mesh.ellipsoid(x, y, z, 0.040, 0.047, 0.060, color, 4, 2)
         for j in range(2):
             leaves(
                 mesh,
@@ -322,6 +354,26 @@ def plant(mesh, images, name, family, plants, vines, high):
                 0.063 + 0.014 * j,
                 color,
             )
+    climber = mottled_leaf(
+        images, name, "climbing_sprigs", raise_color(climber_rgb, 1.15)
+    )
+    for index, y in enumerate((-0.266, 0.098, 0.485)):
+        roots = [
+            (POT_X - 0.038, min(POT_Y, key=lambda pos: abs(pos - y)), SOIL - 0.022),
+            (TRELLIS_X + 0.018, y, SOIL + 0.160),
+        ]
+        roots.extend(
+            (
+                TRELLIS_X + 0.021 + 0.026 * cos(level * 1.8),
+                y + 0.046 * sin(level * 1.57),
+                SOIL + 0.180 + (high - SOIL - 0.198) * level / 5,
+            )
+            for level in range(1, 6)
+        )
+        for level, (root, point) in enumerate(zip(roots, roots[1:])):
+            shoot(mesh, root, point, stem)
+            leaves(mesh, point, 2.1 * level + index, 0.112, 0.034, 0.064, climber)
+            leaves(mesh, point, 2.1 * level + index + pi, 0.090, 0.031, -0.046, climber)
 
 
 def make(owner, name, props, values, image, images, source_art=None):
