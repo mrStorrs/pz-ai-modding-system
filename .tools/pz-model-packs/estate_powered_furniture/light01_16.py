@@ -20,7 +20,9 @@ def console_ramp(mesh, x0, x1, material, dark):
     mesh.face(top, material)
     for i in range(4):
         j = (i + 1) % 4
-        mesh.face([bottom[i], bottom[j], top[j], top[i]], material)
+        mesh.face([bottom[i], bottom[j], top[j], top[i]], dark if i == 0 else material)
+    center = (x0 + x1) / 2
+    mesh.box(center - 0.13, center + 0.13, y0 - 0.024, y0 + 0.002, 1.017, 1.295, dark)
 
 
 def solid_screen(mesh, x, y, height, width, m):
@@ -45,6 +47,31 @@ def solid_screen(mesh, x, y, height, width, m):
         height + 0.374,
         m["screen"],
     )
+    # The rear shell tapers down toward its mount and carries a vent panel.
+    back = y - 0.05
+    near = [
+        (x - width / 2 + 0.025, back + 0.006, height + 0.032),
+        (x + width / 2 - 0.025, back + 0.006, height + 0.032),
+        (x + width / 2 - 0.025, back + 0.006, height + 0.378),
+        (x - width / 2 + 0.025, back + 0.006, height + 0.378),
+    ]
+    far = [
+        (x - width * 0.23, back - 0.134, height + 0.061),
+        (x + width * 0.23, back - 0.134, height + 0.061),
+        (x + width * 0.23, back - 0.134, height + 0.291),
+        (x - width * 0.23, back - 0.134, height + 0.291),
+    ]
+    mesh.face(near[::-1], m["dark"])
+    mesh.face(far, m["dark"])
+    for i in range(4):
+        j = (i + 1) % 4
+        mesh.face((near[i], near[j], far[j], far[i]), m["dark"])
+    for row in range(4):
+        z = height + 0.134 + row * 0.028
+        mesh.box(x - width * 0.16, x + width * 0.16, back - 0.137, back - 0.130,
+                 z, z + 0.009, m["vent"])
+    mesh.segment((x, back - 0.13, height + 0.075),
+                 (x, y - 0.047, 1.322), 0.014, m["vent"], 6)
 
 
 def antenna_dish(mesh, x, y, z, m):
@@ -135,6 +162,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         "teal": (58, 117, 110),
         "paper": (201, 194, 174),
         "strap": (167, 149, 94),
+        "vent": (23, 29, 28),
     }
     mats = {name: f"estate_asd_{name}" for name in colors}
     for label, rgb in colors.items():
@@ -150,7 +178,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     poster = Image.new("RGBA", (128, 256), (75, 83, 76, 255))
     poster.alpha_composite(image, (values[4], values[5]))
     images[key] = poster
-    owned = project_front(owned, key, set())
+    owned = project_front(owned, key, {mats["vent"]})
     return (
         owned,
         "Assembled command desk with drawers, control bank, printed maps, separate mounted monitors, dish, aerial and strapped field cases.",

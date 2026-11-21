@@ -21,8 +21,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         "trim": (45, 130, 132, 255),
         "interior": (72, 94, 92, 255),
         "grille": (43, 46, 48, 255),
-        "panes": (55, 144, 150, 118),
-        "stock": (86, 127, 118, 255),
+        "panes": (68, 155, 163, 55),
+        "stock": (118, 157, 151, 255),
+        "label": (180, 201, 187, 255),
         "cap": (205, 195, 171, 255),
         "ochre": (212, 171, 94, 255),
         "notice": (211, 169, 64, 255),
@@ -38,16 +39,17 @@ def make(owner, name, props, values, image, images, source_art=None):
     mesh = Mesh()
     top = 1.57 if vax else 1.82
     win_bottom, win_top = 0.77, (1.38 if vax else 1.54)
+    x0, x1, y0, front = -0.46, 0.45, -0.435, 0.21
     _shell(
         mesh,
-        -0.43,
-        0.415,
-        -0.435,
-        0.404,
+        x0,
+        x1,
+        y0,
+        front,
         0,
         top,
-        -0.358,
-        0.344,
+        -0.383,
+        0.377,
         win_bottom,
         win_top,
         m["grille"],
@@ -58,9 +60,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         m["interior"],
     )
     if vax:
-        x0, x1, y0, y1 = -0.429, 0.414, -0.434, 0.403
+        y1 = front
         b = [(x0, y0, 1.567), (x1, y0, 1.567), (x1, y1, 1.567), (x0, y1, 1.567)]
-        t = [(x0, y0, 1.79), (x1, y0, 1.79), (x1, 0.210, 1.79), (x0, 0.210, 1.79)]
+        t = [(x0, y0, 1.79), (x1, y0, 1.79), (x1, 0.017, 1.79), (x0, 0.017, 1.79)]
         lip = [(x0, y1, 1.611), (x1, y1, 1.611)]
         mesh.face(b[::-1], m["unseen"])
         mesh.face(t, m["unseen"])
@@ -70,15 +72,16 @@ def make(owner, name, props, values, image, images, source_art=None):
         mesh.face([lip[0], t[3], t[2], lip[1]], m["grille"])
         mesh.face([b[3], lip[0], lip[1], b[2]], m["trim"])
     mesh.box(
-        -0.379, 0.365, 0.374, 0.4045, win_bottom - 0.004, win_top + 0.005, m["panes"]
+        -0.386, 0.38, front - 0.006, front + 0.001, win_bottom - 0.004, win_top + 0.005, m["panes"]
     )
-    for index in range(2 if vax else 3):
-        height = win_bottom + 0.037 + 0.19 * index
-        mesh.box(-0.364, 0.350, -0.379, 0.359, height, height + 0.018, m["stock"])
-        for column in range(5 if vax else 6):
-            x = -0.283 + column * (0.139 if vax else 0.115)
+    for index in range(3):
+        height = win_bottom + 0.037 + (0.169 if vax else 0.21) * index
+        mesh.box(-0.386, 0.380, -0.386, front - 0.034, height, height + 0.018, m["interior"])
+        mesh.box(-0.385, 0.379, front - 0.038, front - 0.030, height + 0.005, height + 0.022, m["label"])
+        for column in range(6):
+            x = -0.303 + column * 0.119
             lid = m["ochre"] if (column + index) % 3 == 0 else m["cap"]
-            y = 0.143 if vax else 0.187
+            y = front - 0.139
             if vax:
                 mesh.box(
                     x - 0.051,
@@ -98,24 +101,32 @@ def make(owner, name, props, values, image, images, source_art=None):
                     height + 0.126,
                     lid,
                 )
+                mesh.box(x - 0.036, x + 0.039, y + 0.064, y + 0.067,
+                         height + 0.043, height + 0.084, m["label"])
             else:
                 mesh.frustum(x, y, height + 0.015, 0.034, 0.031, 0.094, m["stock"], 6)
                 mesh.frustum(x, y, height + 0.109, 0.030, 0.030, 0.021, lid, 6)
-    mesh.box(-0.30, 0.31, 0.398, 0.423, 0.32, 0.69, m["grille"])
+                mesh.box(x - 0.017, x + 0.017, y + 0.025, y + 0.030,
+                         height + 0.042, height + 0.074, m["label"])
+    mesh.box(-0.30, 0.31, front - 0.005, front + 0.011, 0.32, 0.69, m["grille"])
     for row in range(5):
         z = 0.355 + row * 0.052
-        mesh.box(-0.27, 0.275, 0.421, 0.430, z, z + 0.012, m["trim"])
-    mesh.box(-0.222, -0.091, 0.419, 0.440, 0.579, 0.621, m["trim"])
-    mesh.box(-0.204, -0.112, 0.436, 0.447, 0.588, 0.611, m["stock"])
+        mesh.box(-0.27, 0.275, front + 0.010, front + 0.016, z, z + 0.012, m["trim"])
+    mesh.box(-0.222, -0.091, front + 0.008, front + 0.021, 0.579, 0.621, m["trim"])
+    mesh.box(-0.204, -0.112, front + 0.020, front + 0.026, 0.588, 0.611, m["stock"])
+    mesh.box(-0.27, 0.27, y0 - 0.012, y0 + 0.002, 0.14, 0.50, m["case"])
+    for row in range(5):
+        z = 0.19 + row * 0.03
+        mesh.box(-0.21, 0.21, y0 - 0.016, y0 - 0.010, z, z + 0.010, m["grille"])
     z = 1.185 if vax else 1.112
-    mesh.box(-0.088, 0.057, 0.402, 0.411, z, z + 0.148, m["notice"])
+    mesh.box(-0.088, 0.057, front, front + 0.009, z, z + 0.148, m["notice"])
     for number in range(3):
         x = -0.061 + number * 0.036
         mesh.box(
             x,
             x + 0.021,
-            0.409,
-            0.416,
+            front + 0.008,
+            front + 0.013,
             z + 0.049 + 0.012 * (number % 2),
             z + 0.098,
             m["interior"],
@@ -125,6 +136,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     protected = {
         m["panes"],
         m["stock"],
+        m["label"],
         m["interior"],
         m["cap"],
         m["ochre"],
