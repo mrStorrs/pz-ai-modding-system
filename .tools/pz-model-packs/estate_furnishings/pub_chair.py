@@ -1,7 +1,6 @@
 """Source-shaped Estate39 pub chair with a supported padded high seat."""
 
 import hashlib
-import math
 import sys
 from pathlib import Path
 
@@ -34,7 +33,7 @@ EXPECTED = {
 }
 PREFIX = "estate_pub_chair_"
 PROJECTION_K = 78.383666
-PAD_X, PAD_Y = 64, 64
+ART_PAD = 8
 SEAT_TOP = 41 / 96 * 2.4494896
 CHAIR_TOP = 1.35
 
@@ -58,14 +57,13 @@ def sampled_material(images, source_art, label, predicate, fallback):
     return key
 
 
-def projected_texture(source, values, key, images, back):
+def projected_texture(source, key, images, back):
     if key in images:
         return
-    canvas = Image.new("RGBA", (256, 384), back + (255,))
-    canvas.alpha_composite(
-        source.convert("RGBA"), (PAD_X + values[4], PAD_Y + values[5])
+    canvas = Image.new(
+        "RGBA", (source.width + 2 * ART_PAD, source.height + 2 * ART_PAD), back + (255,)
     )
-    canvas.putalpha(255)
+    canvas.alpha_composite(source.convert("RGBA"), (ART_PAD, ART_PAD))
     images[key] = canvas
 
 
@@ -83,21 +81,6 @@ def round_square(cx, cy, width, depth, z, chamfer=0.006):
         (x0, y1 - c, z),
         (x0, y0 + c, z),
     ]
-
-
-def superellipse(cx, cy, rx, ry, z, power=3.4, count=8):
-    ring = []
-    for i in range(count):
-        angle = i * math.tau / count
-        c, s = math.cos(angle), math.sin(angle)
-        ring.append(
-            (
-                cx + rx * math.copysign(abs(c) ** (2 / power), c),
-                cy + ry * math.copysign(abs(s) ** (2 / power), s),
-                z,
-            )
-        )
-    return ring
 
 
 def cap(mesh, ring, material, reverse=False, uv=None):
@@ -129,13 +112,13 @@ def post(mesh, cx, cy, top, wood):
 
 
 def seat_shell(mesh, wood, fabric, source_key):
-    outer = superellipse(0, 0, 0.25, 0.25, 0.90, 5.0, 8)
-    outer2 = superellipse(0, 0, 0.25, 0.25, 0.955, 5.0, 8)
-    outer3 = superellipse(0, 0, 0.25, 0.25, 0.985, 5.0, 8)
-    inner = superellipse(0, 0, 0.214, 0.214, 0.985, 3.4, 8)
-    cushion1 = superellipse(0, 0, 0.214, 0.214, 0.995, 3.4, 8)
-    cushion2 = superellipse(0, 0, 0.218, 0.218, 1.025, 3.4, 8)
-    cushion3 = superellipse(0, 0, 0.205, 0.205, SEAT_TOP, 3.4, 8)
+    outer = round_square(0, 0, 0.49, 0.49, 0.90, 0.038)
+    outer2 = round_square(0, 0, 0.50, 0.50, 0.955, 0.045)
+    outer3 = round_square(0, 0, 0.50, 0.50, 0.985, 0.045)
+    inner = round_square(0, 0, 0.439, 0.434, 0.985, 0.039)
+    cushion1 = round_square(0, 0, 0.448, 0.443, 0.995, 0.043)
+    cushion2 = round_square(0, 0, 0.460, 0.451, 1.025, 0.048)
+    cushion3 = round_square(0, 0, 0.420, 0.415, SEAT_TOP, 0.041)
     cap(mesh, outer, wood, True)
     connect(mesh, outer, outer2, wood)
     connect(mesh, outer2, outer3, wood)
@@ -145,19 +128,14 @@ def seat_shell(mesh, wood, fabric, source_key):
     connect(mesh, inner, cushion1, fabric)
     connect(mesh, cushion1, cushion2, fabric)
     connect(mesh, cushion2, cushion3, fabric)
-    uv = []
-    for x, y, z in cushion3:
-        px = 64 + 64 * (x - y)
-        py = 224 + 32 * (x + y) - PROJECTION_K * z
-        uv.append(((px + PAD_X - 0.5) / 255, (py + PAD_Y - 0.5) / 383))
-    cap(mesh, cushion3, source_key, uv=uv)
+    cap(mesh, cushion3, source_key)
     mesh.smooth([fabric])
 
 
 def back_panel(mesh, wood):
     x0, x1 = -0.211, 0.211
     y0, y1 = -0.248, -0.208
-    z0, z1 = 1.105, 1.305
+    z0, z1 = 1.172, 1.305
     # Front is the +Y face; both broad faces retain source-owned wood finish.
     front = [(x0, y1, z0), (x0, y1, z1), (x1, y1, z1), (x1, y1, z0)]
     rear = [(x1, y0, z0), (x1, y0, z1), (x0, y0, z1), (x0, y0, z0)]
@@ -170,6 +148,7 @@ def back_panel(mesh, wood):
         [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)],
     ):
         mesh.face(points, wood)
+    mesh.box(x0, x1, y0 + 0.004, y1 - 0.003, 1.099, 1.130, wood)
 
 
 def orient(mesh, facing):
@@ -177,15 +156,19 @@ def orient(mesh, facing):
     return mesh.transformed(degrees)
 
 
-def apply_projected_finishes(mesh, key):
+def apply_projected_finishes(mesh, key, values, size):
     painted = Mesh()
+    width, height = size
+    left, top = values[4] - ART_PAD, values[5] - ART_PAD
     for points, material, local_uv in mesh.faces:
         if material in ("cushion_top", "back_source"):
             uv = []
             for x, y, z in points:
                 px = 64 + 64 * (x - y)
                 py = 224 + 32 * (x + y) - PROJECTION_K * z
-                uv.append(((px + PAD_X - 0.5) / 255, (py + PAD_Y - 0.5) / 383))
+                u = min(1, max(0, (px - left - 0.5) / (width - 1)))
+                v = min(1, max(0, (py - top - 0.5) / (height - 1)))
+                uv.append((u, v))
             painted.face(points, key, uv)
         else:
             painted.face(
@@ -235,7 +218,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     values, source = source_art[name]
     backdrop = images[wood].getpixel((0, 0))[:3]
     projection_key = PREFIX + "source_" + facing
-    projected_texture(source, values, projection_key, images, backdrop)
+    projected_texture(source, projection_key, images, backdrop)
     mesh = Mesh()
     rear_y, front_y = -0.225, 0.225
     left_x, right_x = -0.225, 0.225
@@ -259,7 +242,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     mesh.box(0.204, 0.244, -0.213, 0.213, foot_bottom + 0.001, foot_top - 0.001, "wood")
     back_panel(mesh, wood)
     oriented = orient(mesh, facing)
-    final = apply_projected_finishes(oriented, projection_key)
+    final = apply_projected_finishes(oriented, projection_key, values, images[projection_key].size)
     if final.triangles() > 5000:
         raise ValueError(f"Triangle budget exceeded: {name}: {final.triangles()}")
     return (

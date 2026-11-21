@@ -251,7 +251,11 @@ def finish_source_view(mesh, key, grid, origin, size):
         if length < 1e-10:
             raise ValueError("degenerate clipped table face")
         normal /= length
-        if float(normal @ CAMERA) > 0.035:
+        # Keep the leg and cushion finishes on the physical parts. The combined
+        # sprite's felt previously projected teal stripes onto the lower legs.
+        if float(normal @ CAMERA) > 0.035 and min(p[2] for p in ps) >= 0.56 and material_key not in {
+            PREFIX + "felt", PREFIX + "cushion", PREFIX + "pocket_dark"
+        }:
             projected = []
             for x, y, z in ps:
                 px = 64 + 64 * ((x + gx) - (y + gy)) - left

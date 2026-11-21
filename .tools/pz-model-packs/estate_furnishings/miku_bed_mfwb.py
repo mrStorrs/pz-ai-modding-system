@@ -9,13 +9,31 @@ from mesh_clip import partition
 NAMES = [f"robin_furniture01_{i}" for i in range(8)]
 
 
-def _sample_key(images, source_art, name):
-    values, crop = source_art[name]
-    full = Image.new("RGBA", (128, 256))
-    full.alpha_composite(crop, (values[4], values[5]))
-    key = f"miku_bed_source_{name}"
-    images[key] = full
-    return key
+def _source_fields(images, source_art, facing):
+    key = f"miku_bed_source_{facing}"
+    pillow = key + "_cotton"
+    if key not in images:
+        origin = (-64, 0)
+        full = Image.new("RGBA", (256, 320), (57, 74, 72, 255))
+        first = 0 if facing == "S" else 4
+        order = (1, 0, 3, 2) if facing == "S" else (2, 0, 3, 1)
+        grids = ((0, 1), (0, 0), (1, 1), (1, 0)) if facing == "S" else (
+            (0, 1), (1, 1), (0, 0), (1, 0)
+        )
+        for i in order:
+            values, crop = source_art[NAMES[first + i]]
+            gx, gy = grids[i]
+            full.alpha_composite(crop, (values[4] + 64 * (gx - gy) - origin[0],
+                                        values[5] + 32 * (gx + gy) - origin[1]))
+        images[key] = full
+        cotton = Image.new("RGBA", full.size)
+        cotton.putdata([
+            (r, g, b, 255) if min(r, g, b) > 92 and max(r, g, b) - min(r, g, b) < 40
+            else (213, 212, 205, 255)
+            for r, g, b, _ in full.getdata()
+        ])
+        images[pillow] = cotton
+    return key, pillow
 
 
 def _finish(images, key, rgb):
@@ -23,7 +41,7 @@ def _finish(images, key, rgb):
         images[key] = Image.new("RGBA", (16, 16), tuple(rgb) + (255,))
 
 
-def _uv_source(mesh, key, pillow_key):
+def _uv_source(mesh, key, pillow_key, grid):
     camera = (0.6123724357, 0.6123724357, 0.5)
     updated = []
     for points, material, uv in mesh.faces:
@@ -37,12 +55,13 @@ def _uv_source(mesh, key, pillow_key):
         facing_source = sum(normal[i] * camera[i] for i in range(3)) > 1e-8
         uvs = []
         for x, y, z in points:
-            screen_x = 64 + 64 * (x - y)
-            screen_y = 224 + 32 * (x + y) - 78.383666 * z
+            world_x, world_y = x + grid[0], y + grid[1]
+            screen_x = 128 + 64 * (world_x - world_y)
+            screen_y = 224 + 32 * (world_x + world_y) - 78.383666 * z
             uvs.append(
                 (
-                    max(0, min(1, (screen_x - 0.5) / 127)),
-                    max(0, min(1, (screen_y - 0.5) / 255)),
+                    max(0, min(1, (screen_x - 0.5) / 255)),
+                    max(0, min(1, (screen_y - 0.5) / 319)),
                 )
             )
         if facing_source and material in {
@@ -112,7 +131,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     if source_art is None:
         raise ValueError("Miku bed requires the complete audited source art")
     facing = props.get("Facing", "S")
-    source_key = _sample_key(images, source_art, name)
+    source_key, pillow_key = _source_fields(images, source_art, facing)
     mesh = _bed(images)
     scaled = Mesh()
     for points, material, uv in mesh.faces:
@@ -126,9 +145,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     if facing == "E":
         mesh = mesh.transformed(270, dy=1)
     mesh = mesh.transformed(dx=-gx, dy=-gy)
-    pillow_key = f"miku_bed_pillow_source_{name}"
-    images[pillow_key] = images[source_key]
-    _uv_source(mesh, source_key, pillow_key)
+    _uv_source(mesh, source_key, pillow_key, (gx, gy))
     mesh = partition(mesh, dict(props, _GridCells=[(0, 0), (0, 1), (1, 0), (1, 1)]))
     mesh.smooth({pillow_key, "miku_bed_pillow"})
     return (
