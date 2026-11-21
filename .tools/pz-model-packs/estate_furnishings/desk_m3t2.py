@@ -181,6 +181,7 @@ class Builder:
         palette = {
             "top": (203, 198, 185),
             "back": (188, 180, 164),
+            "cap": (92, 83, 75),
             "cream": cream,
             "rib": tuple(min(255, channel + 4) for channel in cream),
             "rib_shadow": tuple(max(0, channel - 6) for channel in cream),
@@ -400,8 +401,8 @@ def add_long_surfaces(b):
             {5: "rib"},
         )
     b.box(
-        (BACK_X - 0.035, BACK_X + 0.040, -0.5, 0.5, TABLE_Z + 0.278, TABLE_Z + 0.302),
-        "black",
+        (BACK_X - 0.025, BACK_X + 0.018, -0.5, 0.5, TABLE_Z + 0.282, TABLE_Z + 0.293),
+        "cap",
         **common,
     )
     b.box(
@@ -494,7 +495,11 @@ def add_speaker(b):
                 (center - 0.027, center + 0.027, 0.427, 0.445, z, z + 0.028), material
             )
     # The original source has a small labeled upper fascia and a corded pad.
-    add_top_pad(b, -0.17, 0.315, 0.28, 0.16, (4, 2), cable=True)
+    add_top_pad(b, 0.055, 0.315, 0.22, 0.15, (3, 2), cable=True)
+    b.box((-0.258, -0.249, -0.24, 0.24, 0.26, 0.58), "front")
+    for index in range(8):
+        y = -0.175 + 0.05 * index
+        b.box((-0.261, -0.256, y, y + 0.017, 0.38, 0.54), "shadow")
 
 
 def add_drawers(b):
@@ -505,6 +510,7 @@ def add_drawers(b):
             b.box((x - 0.030, x + 0.030, y - 0.030, y + 0.030, 0, 0.16), "black")
     for z0, z1 in ((0.20, 0.43), (0.46, 0.69)):
         b.box((0.277, 0.297, -0.28, 0.28, z0, z1), "drawer", {5: "drawerart"})
+        b.box((0.296, 0.307, -0.14, 0.14, z1 - 0.054, z1 - 0.03), "shadow")
 
 
 def add_console(b):
@@ -569,7 +575,11 @@ def add_console(b):
             (0.306, 0.351, center_y - 0.012, center_y + 0.012, 0.71, 0.755), "magenta"
         )
     # Physical upper pad with the source's cyan/magenta controls.
-    add_top_pad(b, -0.18, -0.21, 0.22, 0.16, (4, 3), cable=False)
+    add_top_pad(b, -0.19, -0.27, 0.17, 0.18, (4, 3), cable=False)
+    b.box((-0.105, -0.099, -0.055, 0.25, 0.44, 0.65), "front")
+    for index in range(5):
+        z = 0.48 + 0.03 * index
+        b.box((-0.109, -0.104, -0.015, 0.21, z, z + 0.012), "shadow")
 
 
 def build(name, props, values, image, images):

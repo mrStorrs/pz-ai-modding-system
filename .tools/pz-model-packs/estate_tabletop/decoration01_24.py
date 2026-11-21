@@ -6,7 +6,6 @@ import math
 from pathlib import Path
 import sys
 
-import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -20,27 +19,26 @@ SURFACE_Z = 34 / 96 * math.sqrt(6)
 BODY_LENGTH = 0.85
 BODY_DEPTH = 0.40
 BODY_HEIGHT = 0.139
-CAMERA_K = 78.383666
-SOURCE_VIEW = np.array((0.6123724357, 0.6123724357, 0.5))
+DECK_PLANES = {
+    "E": ((55, 4), (12, 8), (-49, 25)),
+    "S": ((28, 4), (49, 25), (-12, 8)),
+}
 
 
-def projected_uv(point):
-    x, y, z = point
-    u = 64 + 64 * (x - y)
-    v = 224 + 32 * (x + y) - CAMERA_K * z
-    return (
-        max(0.0, min(1.0, (u - 0.5) / 127)),
-        max(0.0, min(1.0, (v - 0.5) / 255)),
-    )
-
-
-def sampled_image(images, name, source):
-    key = PREFIX + name + "_source"
-    if key not in images:
-        texture = Image.new("RGBA", (source.width, source.height), (0, 0, 0, 255))
-        texture.paste(source.convert("RGBA"))
-        texture.putalpha(255)
-        images[key] = texture
+def deck_texture(images, name, source, facing):
+    key = PREFIX + name + "_deck"
+    origin, axis_x, axis_y = DECK_PLANES[facing]
+    texture = Image.new("RGBA", (64, 64), (42, 48, 47, 255))
+    for y in range(texture.height):
+        v = (y + 0.5) / texture.height
+        for x in range(texture.width):
+            u = (x + 0.5) / texture.width
+            sx = round(origin[0] + axis_x[0] * u + axis_y[0] * v)
+            sy = round(origin[1] + axis_x[1] * u + axis_y[1] * v)
+            r, g, b, a = source.getpixel((sx, sy))
+            if a >= 160:
+                texture.putpixel((x, y), (r, g, b, 255))
+    images[key] = texture
     return key
 
 
@@ -90,23 +88,11 @@ def palette(images, name, source):
     }
 
 
-def box(mesh, bounds, top_material, side_material):
-    x0, x1, y0, y1, z0, z1 = bounds
-    first = len(mesh.faces)
-    mesh.box(x0, x1, y0, y1, z0, z1, side_material)
-    for index in range(first, len(mesh.faces)):
-        points, _, default_uv = mesh.faces[index]
-        normal = np.cross(
-            np.subtract(points[1], points[0]), np.subtract(points[2], points[0])
-        )
-        if float(np.dot(normal, SOURCE_VIEW)) > 0.05:
-            mesh.faces[index] = (
-                points,
-                top_material,
-                [projected_uv(point) for point in points],
-            )
-        else:
-            mesh.faces[index] = (points, side_material, default_uv)
+def box(mesh, bounds, side_material, top_material=None):
+    mesh.box(*bounds, side_material)
+    if top_material:
+        points, _, _ = mesh.faces[-5]
+        mesh.faces[-5] = (points, top_material, [(0, 0), (1, 0), (1, 1), (0, 1)])
 
 
 def bounds_from_local(facing, center, along0, along1, depth0, depth1, z0, z1):
@@ -122,8 +108,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     if props.get("Facing") not in {"E", "S"}:
         raise ValueError(f"unexpected keyboard facing: {props.get('Facing')}")
 
-    canvas = Image.new("RGBA", (values[6], values[7]), (0, 0, 0, 0))
-    canvas.alpha_composite(image.convert("RGBA"), (values[4], values[5]))
+    source = image.convert("RGBA")
     facing = props["Facing"]
     # The long axis is X when viewed from S and Y when viewed from E.
     if facing == "S":
@@ -131,8 +116,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     else:
         center = (-0.11915625, 0.00603125)
 
-    material = sampled_image(images, name, canvas)
-    colors = palette(images, name, canvas)
+    colors = palette(images, name, source)
     mesh = Mesh()
     floor = SURFACE_Z
     top = floor + BODY_HEIGHT
@@ -142,27 +126,16 @@ def make(owner, name, props, values, image, images, source_art=None):
     box(
         mesh,
         bounds_from_local(facing, center, -half_l, half_l, -half_d, half_d, floor, top),
-        material,
         colors["teal"],
     )
 
     # The source has a dark control deck at the rear and a separate keybed at front.
-    panel_depth = BODY_DEPTH * 0.48
-    box(
-        mesh,
-        bounds_from_local(
-            facing,
-            center,
-            -half_l + 0.035,
-            half_l - 0.035,
-            -half_d + 0.012,
-            -half_d + panel_depth,
-            top,
-            top + 0.006,
-        ),
-        material,
-        colors["dark"],
+    panel_depth = BODY_DEPTH * 0.50
+    deck = bounds_from_local(
+        facing, center, -half_l + 0.035, half_l - 0.035,
+        -half_d + 0.012, -half_d + panel_depth, top, top + 0.006,
     )
+    box(mesh, deck, colors["dark"], deck_texture(images, name, source, facing))
     keybed_depth0 = -half_d + panel_depth + 0.012
     keybed_depth1 = half_d - 0.025
     box(
@@ -177,7 +150,6 @@ def make(owner, name, props, values, image, images, source_art=None):
             top,
             top + 0.006,
         ),
-        material,
         colors["dark"],
     )
 
@@ -199,13 +171,10 @@ def make(owner, name, props, values, image, images, source_art=None):
                 top,
                 top + 0.026,
             ),
-            material,
             colors["teal"],
         )
 
-    # Twelve separate ivory keys and the five visible chromatic sharps are closed,
-    # physically supported boxes rather than a painted keyboard stripe.
-    count = 12
+    count = 16
     key_start, key_end = -half_l + 0.075, half_l - 0.075
     gap = 0.004
     step = (key_end - key_start) / count
@@ -228,14 +197,13 @@ def make(owner, name, props, values, image, images, source_art=None):
                 white_bottom,
                 white_top,
             ),
-            material,
             colors["ivory"],
         )
 
     black_depth0 = keybed_depth0 + 0.008
     black_depth1 = keybed_depth0 + 0.105
     black_bottom, black_top = white_top, top + 0.027
-    for index in (1, 3, 6, 8, 10):
+    for index in (1, 2, 4, 5, 6, 8, 9, 11, 12, 13, 15):
         u = key_start + index * step
         black_width = key_width * 0.58
         box(
@@ -250,73 +218,30 @@ def make(owner, name, props, values, image, images, source_art=None):
                 black_bottom,
                 black_top,
             ),
-            material,
             colors["black"],
         )
 
-    # One end-facing connector panel and two recessed-looking controls match the
-    # source-visible end hardware; their face texture samples the exact source pixels.
-    port_half_width = 0.055
-    port_z0, port_z1 = floor + 0.045, floor + 0.115
-    cx, cy = center
-    if facing == "S":
-        end = cx + half_l
+    for u in (-1, 1):
+        end = u * half_l
+        port_ends = sorted((end - u * 0.002, end + u * 0.004))
         box(
             mesh,
-            (
-                end,
-                end + 0.004,
-                cy - port_half_width,
-                cy + port_half_width,
-                port_z0,
-                port_z1,
+            bounds_from_local(
+                facing, center, *port_ends, -0.062, 0.062,
+                floor + 0.045, floor + 0.117,
             ),
-            material,
             colors["black"],
         )
-        for delta in (-0.085, 0.085):
-            button = Mesh()
-            button.ellipsoid(
-                end - 0.008,
-                cy + delta,
-                floor + 0.035,
-                0.009,
-                0.014,
-                0.009,
-                colors["teal"],
-                8,
-                3,
+        contact_ends = sorted((end + u * 0.003, end + u * 0.006))
+        for depth in (-0.027, 0.028):
+            box(
+                mesh,
+                bounds_from_local(
+                    facing, center, *contact_ends, depth - 0.007, depth + 0.007,
+                    floor + 0.059, floor + 0.102,
+                ),
+                colors["ivory"],
             )
-            mesh.add(button)
-    else:
-        end = cy + half_l
-        box(
-            mesh,
-            (
-                cx - port_half_width,
-                cx + port_half_width,
-                end,
-                end + 0.004,
-                port_z0,
-                port_z1,
-            ),
-            material,
-            colors["black"],
-        )
-        for delta in (-0.085, 0.085):
-            button = Mesh()
-            button.ellipsoid(
-                cx + delta,
-                end - 0.008,
-                floor + 0.035,
-                0.014,
-                0.009,
-                0.009,
-                colors["teal"],
-                8,
-                3,
-            )
-            mesh.add(button)
 
     return (
         mesh,
