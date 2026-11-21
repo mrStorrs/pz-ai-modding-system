@@ -10,7 +10,7 @@ from PIL import Image, ImageEnhance
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / ".tools/pz-model-packs"))
 from model_geometry import Mesh
-from .pottery_finish import wrap_vessel
+from .pottery_finish import glaze, glazed_vessel, wrap_vessel
 
 OWNER = "Estate 39"
 NAMES = tuple(f"robin_garden02_{i}" for i in (22, 32, 33))
@@ -240,7 +240,24 @@ def project_material(mesh, material):
     return result
 
 
-def add_pottery_group(mesh, material):
+def add_pottery_group(mesh, images):
+    cream = (222, 208, 178)
+    clay = (153, 113, 81)
+    brown = (132, 103, 78)
+    shoulder = PREFIX + "brown_shoulder"
+    ribbed = PREFIX + "pale_crock"
+    fluted = PREFIX + "cream_flutes"
+    glaze(images, shoulder, ((0.22, clay), (0.55, cream), (0.94, brown), (1, cream)))
+    rings = tuple(
+        (height, color)
+        for index in range(6)
+        for height, color in (
+            (0.14 * index + 0.119, cream),
+            (0.14 * index + 0.14, clay),
+        )
+    )
+    glaze(images, ribbed, rings + ((1, cream),))
+    glaze(images, fluted, ((0.10, brown), (0.92, (153, 123, 91)), (1, cream)), flutes=7)
     # Rear brown-shouldered jar; its lower foot is occluded by the two foreground pieces.
     back_jar = [
         (0.00, 0.145),
@@ -264,7 +281,7 @@ def add_pottery_group(mesh, material):
         (0.07, 0.035),
     ]
     back_jar = [(z * 1.32, r * 1.30) for z, r in back_jar]
-    mesh.add(vessel(-0.285, -0.285, back_jar, material))
+    mesh.add(glazed_vessel(-0.285, -0.285, back_jar, shoulder))
     # Ribbed pale storage crock, broad shoulders and a small exposed clay lip.
     front_crock = [
         (0, 0.115),
@@ -286,7 +303,7 @@ def add_pottery_group(mesh, material):
         (0.08, 0.04),
     ]
     front_crock = [(z, r * 1.20) for z, r in front_crock]
-    mesh.add(vessel(0.020, 0.410, front_crock, material))
+    mesh.add(glazed_vessel(0.020, 0.410, front_crock, ribbed))
     # Narrow-necked, fluted oval vase with rounded body and open mouth.
     front_vase = [
         (0, 0.090),
@@ -312,7 +329,7 @@ def add_pottery_group(mesh, material):
         (0.075, 0.026),
     ]
     front_vase = [(z, r * 1.25) for z, r in front_vase]
-    mesh.add(vessel(0.327, 0.143, front_vase, material))
+    mesh.add(glazed_vessel(0.327, 0.143, front_vase, fluted))
 
 
 LEAVES_32 = [
@@ -641,11 +658,14 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError("All assigned Estate39 pottery sources are required")
     if props != PROPERTIES:
         raise ValueError("Pottery metadata changed")
-    material = source_texture(name, source_art, images)
+    material = source_texture(name, source_art, {} if name.endswith("_22") else images)
     mesh = Mesh()
     if name.endswith("_22"):
-        add_pottery_group(mesh, material)
-        description = "Three open source-specific vessels: rear brown-shouldered jar, ribbed pale crock, and narrow-necked fluted vase"
+        add_pottery_group(mesh, images)
+        return (
+            mesh,
+            "Three open vessels with continuous brown glaze, cream rings and vertical fluting",
+        )
     elif name.endswith("_32"):
         add_planter32(mesh, material)
         description = "Broad cream planter with brown rim, recessed soil, eight individually supported broad green leaves and stalks"

@@ -5,17 +5,16 @@ import math
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageEnhance
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / ".tools/pz-model-packs"))
 from model_geometry import Mesh
-from .pottery_finish import wrap_vessel
+from .pottery_finish import glaze, glazed_vessel
 
 OWNER = "Estate 39"
 NAMES = tuple(f"robin_garden01_{i}" for i in (40, 41, 46, 47))
 PREFIX = "estate_garden_pottery_"
-PAD_X, PAD_Y = 64, 64
 PROJECTION_K = 78.383666
 EXPECTED = {
     "robin_garden01_40": (
@@ -44,10 +43,7 @@ EXPECTED_PROPERTIES = {
 }
 
 
-def projected_texture(images, source_art, name):
-    key = PREFIX + "source_" + name.rsplit("_", 1)[1]
-    if key in images:
-        return key
+def vetted_canvas(source_art, name):
     values, cropped = source_art[name]
     if tuple(values) != EXPECTED[name][1]:
         raise ValueError("Approved Estate39 packing changed: " + name)
@@ -55,24 +51,7 @@ def projected_texture(images, source_art, name):
     full.alpha_composite(cropped.convert("RGBA"), (int(values[4]), int(values[5])))
     if hashlib.sha256(full.tobytes()).hexdigest() != EXPECTED[name][0]:
         raise ValueError("Approved Estate39 source changed: " + name)
-    pixels = [p[:3] for p in full.getdata() if p[3] >= 200]
-    fallback = tuple(sorted(p[c] for p in pixels)[len(pixels) // 2] for c in range(3))
-    canvas = Image.new("RGBA", (256, 384), fallback + (255,))
-    canvas.alpha_composite(full, (PAD_X, PAD_Y))
-    canvas.putalpha(255)
-    images[key] = ImageEnhance.Brightness(canvas).enhance(1.25)
-    return key
-
-
-def ring(cx, cy, z, radius, sides):
-    return [
-        (
-            cx + radius * math.cos(i * math.tau / sides),
-            cy + radius * math.sin(i * math.tau / sides),
-            z,
-        )
-        for i in range(sides)
-    ]
+    return full
 
 
 def connect(mesh, lower, upper, material):
@@ -101,19 +80,35 @@ def cap_top(mesh, points, material):
         mesh.face([center, points[i], points[j]], material)
 
 
-def lathe_open(cx, cy, profile, material, sides=10):
-    """Revolve an outer-to-rim-to-inner section into one closed vessel shell."""
-    mesh = Mesh()
-    rows = [ring(cx, cy, z, r, sides) for z, r in profile]
-    cap_bottom(mesh, rows[0], material)
-    for lower, upper in zip(rows, rows[1:]):
-        connect(mesh, lower, upper, material)
-    cap_top(mesh, rows[-1], material)
-    mesh.smooth([material])
-    return wrap_vessel(mesh, cx, cy, projection_uv)
+CREAM = (222, 208, 178)
+CLAY = (151, 116, 83)
+BROWN = (136, 101, 72)
+RED = (153, 87, 76)
+IVORY = (230, 218, 192)
+DARK = (79, 87, 83)
+RIBBED = tuple(
+    (height, color)
+    for index in range(6)
+    for height, color in ((0.14 * index + 0.122, CREAM), (0.14 * index + 0.14, CLAY))
+) + ((1, IVORY),)
+GLAZES = {
+    "large_red": ((0.14, CLAY), (0.56, CREAM), (0.92, RED), (1, IVORY)),
+    "cream_band": (
+        (0.23, CLAY),
+        (0.27, BROWN),
+        (0.54, CREAM),
+        (0.74, BROWN),
+        (1, IVORY),
+    ),
+    "small_vial": ((0.21, CLAY), (1, IVORY)),
+    "large_ribbed": RIBBED,
+    "brown_shoulder": ((0.24, CLAY), (0.59, CREAM), (0.92, BROWN), (1, IVORY)),
+    "cream_planter": ((0.27, CLAY), (0.94, CREAM), (1, IVORY)),
+    "dark_vase": ((0.20, (50, 55, 52)), (0.87, DARK), (1, (137, 138, 119))),
+}
 
 
-def make_pot(cx, cy, height, max_radius, kind, material):
+def make_pot(cx, cy, height, max_radius, kind, images):
     if kind == "large_red":
         profile = [
             (0.000, 0.116),
@@ -204,10 +199,10 @@ def make_pot(cx, cy, height, max_radius, kind, material):
             (0.54, 0.224),
             (0.575, 0.183),
             (0.605, 0.127),
-            (0.625, 0.115),
             (0.625, 0.168),
-            (0.608, 0.150),
-            (0.575, 0.143),
+            (0.625, 0.115),
+            (0.608, 0.103),
+            (0.575, 0.120),
             (0.53, 0.183),
             (0.47, 0.213),
             (0.40, 0.218),
@@ -290,7 +285,9 @@ def make_pot(cx, cy, height, max_radius, kind, material):
         raise ValueError("Unknown vessel shape: " + kind)
     scale = height / max(z for z, _radius in profile)
     profile = [(z * scale, min(r, max_radius)) for z, r in profile]
-    return lathe_open(cx, cy, profile, material, 10)
+    material = PREFIX + kind
+    glaze(images, material, GLAZES[kind])
+    return glazed_vessel(cx, cy, profile, material)
 
 
 def tube_between(a, b, radius, material, sides=5):
@@ -426,17 +423,20 @@ def map_screen_to_plane(point, depth_sum):
     return (x, y, z)
 
 
-def extruded_petal(outline, depth_sum, material):
+def extruded_petal(outline, depth_sum, material, lean):
     front = [map_screen_to_plane(p, depth_sum) for p in outline]
     center2 = (
         sum(p[0] for p in outline) / len(outline),
         sum(p[1] for p in outline) / len(outline),
     )
     center = map_screen_to_plane(center2, depth_sum)
-    normal = (1 / math.sqrt(2), 1 / math.sqrt(2), 0)
-    thickness = 0.012
+    normal = (
+        math.cos(math.pi / 4 + lean),
+        math.sin(math.pi / 4 + lean),
+        0,
+    )
+    thickness = 0.041
     front = [tuple(p[i] + normal[i] * thickness / 2 for i in range(3)) for p in front]
-    center = tuple(center[i] + normal[i] * thickness / 2 for i in range(3))
     back = [tuple(p[i] - normal[i] * thickness for i in range(3)) for p in front]
     mesh = Mesh()
     camera = (1, 1, PROJECTION_K / 64)
@@ -450,78 +450,66 @@ def extruded_petal(outline, depth_sum, material):
     if sum(face_normal[i] * camera[i] for i in range(3)) < 0:
         front.reverse()
         back.reverse()
-    center = map_screen_to_plane(center2, depth_sum)
-    center = tuple(center[i] + normal[i] * thickness / 2 for i in range(3))
-    back_center = tuple(center[i] - normal[i] * thickness for i in range(3))
+    front_center = tuple(center[i] + normal[i] * thickness * 0.88 for i in range(3))
+    back_center = tuple(center[i] - normal[i] * thickness * 0.88 for i in range(3))
     for i in range(len(front)):
         j = (i + 1) % len(front)
-        mesh.face([center, front[i], front[j]], material)
+        mesh.face([front_center, front[i], front[j]], material)
         mesh.face([back_center, back[j], back[i]], material)
         mesh.face([front[j], front[i], back[i], back[j]], material)
     return mesh
 
 
-def bouquet(mesh, cx, cy, vase_top, variant, material, source):
+def bouquet(mesh, cx, cy, vase_top, variant, images, source):
     center_depth = 0.28
     components = petal_components(source, variant)
-    mesh.frustum(cx, cy, 0.115, 0.06, 0.06, 0.07, material, 16)
+    stem = PREFIX + "wheat_stems"
+    images.setdefault(stem, Image.new("RGBA", (4, 4), (163, 138, 79, 255)))
     for index, (outline, center, bottom, _count) in enumerate(components):
-        depth_sum = center_depth + ((index * 7) % 11 - 5) * 0.030
+        depth_sum = center_depth + ((index * 7) % 11 - 5) * 0.061
         attachment_screen = (
             bottom[0] * 0.90 + center[0] * 0.10,
             bottom[1] * 0.90 + center[1] * 0.10,
         )
         attachment = map_screen_to_plane(attachment_screen, depth_sum)
         angle = math.tau * index / len(components)
-        stem_start = (cx + 0.018 * math.cos(angle), cy + 0.018 * math.sin(angle), 0.15)
-        mesh.add(tube_between(stem_start, attachment, 0.004, material, 6))
-        mesh.add(extruded_petal(outline, depth_sum, material))
+        stem_start = (
+            cx + 0.025 * math.cos(angle),
+            cy + 0.025 * math.sin(angle),
+            vase_top - 0.10,
+        )
+        mesh.add(tube_between(stem_start, attachment, 0.007, stem, 6))
+        seed = PREFIX + f"wheat_seed_{index % 3}"
+        rgb = ((222, 218, 199), (214, 208, 187), (229, 224, 206))[index % 3]
+        images.setdefault(seed, Image.new("RGBA", (4, 4), (*rgb, 255)))
+        mesh.add(extruded_petal(outline, depth_sum, seed, ((index % 5) - 2) * 0.24))
     return components
 
 
-def projection_uv(point):
-    x, y, z = point
-    px = 64 + 64 * (x - y)
-    py = 224 + 32 * (x + y) - PROJECTION_K * z
-    return ((px + PAD_X - 0.5) / 255, (py + PAD_Y - 0.5) / 383)
+def build_40(mesh, images):
+    mesh.add(make_pot(0.03, 0.03, 1.28, 0.27, "large_red", images))
+    mesh.add(make_pot(-0.35, 0.22, 0.78, 0.18, "cream_band", images))
+    mesh.add(make_pot(0.35, 0.10, 0.52, 0.10, "small_vial", images))
 
 
-def project_finish(mesh, source_key):
-    out = Mesh()
-    for i, (points, previous, uv) in enumerate(mesh.faces):
-        field = (
-            uv
-            if previous == "vessel_finish"
-            else [projection_uv(point) for point in points]
-        )
-        out.face(points, source_key, field, mesh.face_normals.get(i))
-    return out
+def build_41(mesh, images):
+    mesh.add(make_pot(0.12, -0.13, 0.80, 0.27, "large_ribbed", images))
+    mesh.add(make_pot(-0.32, 0.03, 0.62, 0.14, "cream_band", images))
+    mesh.add(make_pot(0.27, 0.30, 0.68, 0.18, "brown_shoulder", images))
 
 
-def build_40(mesh, material):
-    mesh.add(make_pot(0.03, 0.03, 1.28, 0.27, "large_red", material))
-    mesh.add(make_pot(-0.35, 0.22, 0.78, 0.18, "cream_band", material))
-    mesh.add(make_pot(0.35, 0.10, 0.52, 0.10, "small_vial", material))
-
-
-def build_41(mesh, material):
-    mesh.add(make_pot(0.12, -0.13, 0.80, 0.27, "large_ribbed", material))
-    mesh.add(make_pot(-0.32, 0.03, 0.62, 0.14, "cream_band", material))
-    mesh.add(make_pot(0.27, 0.30, 0.68, 0.18, "brown_shoulder", material))
-
-
-def build_46(mesh, material, source):
+def build_46(mesh, images, source):
     cx, cy = 0.10, 0.045
-    vase_top = 0.85
-    mesh.add(make_pot(cx, cy, vase_top, 0.241, "cream_planter", material))
-    bouquet(mesh, cx, cy, vase_top, 46, material, source)
+    vase_top = 0.64
+    mesh.add(make_pot(cx, cy, vase_top, 0.241, "cream_planter", images))
+    bouquet(mesh, cx, cy, vase_top, 46, images, source)
 
 
-def build_47(mesh, material, source):
+def build_47(mesh, images, source):
     cx, cy = 0.06, 0.028
-    vase_top = 0.85
-    mesh.add(make_pot(cx, cy, vase_top, 0.19, "dark_vase", material))
-    bouquet(mesh, cx, cy, vase_top, 47, material, source)
+    vase_top = 0.64
+    mesh.add(make_pot(cx, cy, vase_top, 0.19, "dark_vase", images))
+    bouquet(mesh, cx, cy, vase_top, 47, images, source)
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -531,29 +519,20 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError("All four approved Estate39 pottery sprites are required")
     if props != EXPECTED_PROPERTIES:
         raise ValueError("Pottery source metadata changed")
-    source_key = projected_texture(images, source_art, name)
+    source = vetted_canvas(source_art, name)
     mesh = Mesh()
     if name.endswith("_40"):
-        build_40(mesh, source_key)
+        build_40(mesh, images)
         description = "Three distinctly scaled open pottery vessels: tall two-tone urn, cream/brown banded jar, and small cream vial with tapered clay foot"
     elif name.endswith("_41"):
-        build_41(mesh, source_key)
+        build_41(mesh, images)
         description = "Three open pottery vessels: broad ribbed cream jar, smaller banded cream pot and brown-shouldered cream bottle with clay bases"
     elif name.endswith("_46"):
-        source = Image.new("RGBA", (128, 256), (0, 0, 0, 0))
-        source.alpha_composite(
-            source_art[name][1].convert("RGBA"), tuple(source_art[name][0][4:6])
-        )
-        build_46(mesh, source_key, source)
+        build_46(mesh, images, source)
         description = "Open two-tone cream and terracotta vase supporting fifteen separate golden stems and elongated white calla-like flower heads"
     else:
-        source = Image.new("RGBA", (128, 256), (0, 0, 0, 0))
-        source.alpha_composite(
-            source_art[name][1].convert("RGBA"), tuple(source_art[name][0][4:6])
-        )
-        build_47(mesh, source_key, source)
+        build_47(mesh, images, source)
         description = "Open glossy charcoal vase supporting fourteen separate golden stems and elongated white calla-like flower heads"
-    final = project_finish(mesh, source_key)
-    if final.triangles() > 5000:
-        raise ValueError(f"Triangle budget exceeded: {name}: {final.triangles()}")
-    return final, description
+    if mesh.triangles() > 5000:
+        raise ValueError(f"Triangle budget exceeded: {name}: {mesh.triangles()}")
+    return mesh, description
