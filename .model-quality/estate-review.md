@@ -491,3 +491,19 @@ after Viewpoint reloads the pack. Review previews and logs are in `.runtime/esta
 
 - Door install `bef86306711f1f5555dfa2db4b7d82bc3b7c523b`. Rollback `.runtime/custom-door-audit/estate-doors-install-before-20261121-130521`.
 - Stair, roof and rock install `d77e1eb4204703e321c187735ae5b6e285df8a61`. Rollback `.runtime/custom-door-audit/estate-structure-install-before-20261121-131525`.
+
+## CSL display cupboards and VAX consoles
+
+The two CSL cupboard variants now place their stock directly on the shelves.
+The east-facing case reflects the source's visible side, keeping its turquoise
+emblem on the correct panel. An inferred rear service hatch and vent detail
+give the previously plain housing depth.
+
+The VAX-A screens are shorter and all four vials meet their widened tray.
+The VAX-R consoles have shorter vented monitors and place the rack and printout
+on the tabletop. Six meshes changed. Their original bindings and support heights
+were checked against the installed pack. All 703 bindings passed Viewpoint's
+native loader. The final comparison is `.runtime/estate-cupboards-computers/comparison-final.jpg`.
+
+Installed `90975b03595c1dfd8d56d2d35087eb612cc33674`. Verified rollback
+`.runtime/custom-door-audit/estate-cupboards-install-before-20261121-132015`.

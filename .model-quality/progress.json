@@ -2991,8 +2991,8 @@
     },
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
-      "review_commit": "d77e1eb4204703e321c187735ae5b6e285df8a61",
-      "installed_commit": "d77e1eb4204703e321c187735ae5b6e285df8a61",
+      "review_commit": "90975b03595c1dfd8d56d2d35087eb612cc33674",
+      "installed_commit": "90975b03595c1dfd8d56d2d35087eb612cc33674",
       "runtime": "pending first-person confirmation",
       "families": {
         "e221cdd33fe1": {
@@ -4212,8 +4212,11 @@
             "robin_furniture_light01_37"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/estate-reference/service_cabinets-approved/comparisons",
-          "review_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
+          "evidence": [
+            ".model-quality/estate-review.md",
+            ".runtime/estate-cupboards-computers/comparison-final.jpg"
+          ],
+          "review_commit": "90975b03595c1dfd8d56d2d35087eb612cc33674"
         },
         "82c642c2a49f": {
           "label": "robin_furniture_light01 / Miku M1-T1 / Jukebox",
@@ -4412,8 +4415,11 @@
             "robin_furniture_light01_57"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/estate-reference/service_cabinets-approved/comparisons",
-          "review_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
+          "evidence": [
+            ".model-quality/estate-review.md",
+            ".runtime/estate-cupboards-computers/comparison-final.jpg"
+          ],
+          "review_commit": "90975b03595c1dfd8d56d2d35087eb612cc33674"
         },
         "b3c3750aa640": {
           "label": "robin_furniture_light01 / Ro-Miku VAX-G / Dec",
@@ -4442,8 +4448,11 @@
             "robin_furniture_light01_61"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
-          "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420"
+          "evidence": [
+            ".model-quality/estate-review.md",
+            ".runtime/estate-cupboards-computers/comparison-final.jpg"
+          ],
+          "review_commit": "90975b03595c1dfd8d56d2d35087eb612cc33674"
         },
         "bba71ec8849f": {
           "label": "robin_garden01 / Ro-Floriculture",

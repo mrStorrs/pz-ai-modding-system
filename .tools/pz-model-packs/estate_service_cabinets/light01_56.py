@@ -210,14 +210,14 @@ def _cylinder(
         )
 
 
-def _bottle(mesh, center, bottom_z, palette, materials, source=False):
+def _bottle(mesh, center, bottom_z, materials):
     x, y = center
     rings = [
-        (bottom_z, 0.032),
-        (bottom_z + 0.018, 0.036),
-        (bottom_z + 0.165, 0.036),
-        (bottom_z + 0.190, 0.023),
-        (bottom_z + 0.215, 0.023),
+        (bottom_z, 0.025),
+        (bottom_z + 0.018, 0.027),
+        (bottom_z + 0.105, 0.027),
+        (bottom_z + 0.120, 0.019),
+        (bottom_z + 0.138, 0.019),
     ]
     circles = [
         [
@@ -249,9 +249,9 @@ def _bottle(mesh, center, bottom_z, palette, materials, source=False):
     _cylinder(
         mesh,
         center,
-        0.026,
-        bottom_z + 0.210,
-        bottom_z + 0.241,
+        0.021,
+        bottom_z + 0.135,
+        bottom_z + 0.157,
         materials["gold"],
         materials["gold"],
         materials["gold"],
@@ -328,7 +328,7 @@ def _canonical(images, name, values, image, palette):
     # A boxed CRT housing projects behind the integrated screen face.
     _prism(
         mesh,
-        (-0.190, -0.075, -0.445, -0.115, 1.055, 1.375),
+        (-0.190, -0.075, -0.420, -0.115, 1.055, 1.320),
         0.010,
         case_side,
         source,
@@ -336,8 +336,8 @@ def _canonical(images, name, values, image, palette):
         top_source=True,
         side_source=True,
     )
-    screen_y0, screen_y1 = -0.423, -0.142
-    screen_z0, screen_z1 = 1.113, 1.380
+    screen_y0, screen_y1 = -0.394, -0.143
+    screen_z0, screen_z1 = 1.109, 1.299
     _box_x(
         mesh,
         -0.076,
@@ -392,9 +392,10 @@ def _canonical(images, name, values, image, palette):
         )
 
     # Brown accessory tray and four separate narrow blue vessels with gold closures.
+    tray_top = SUPPORT_Z + 0.038
     _prism(
         mesh,
-        (-0.360, -0.110, 0.205, 0.445, SUPPORT_Z, SUPPORT_Z + 0.035),
+        (-0.365, 0.043, 0.215, 0.445, SUPPORT_Z, tray_top),
         0.009,
         wood,
         source,
@@ -402,14 +403,8 @@ def _canonical(images, name, values, image, palette):
         top_source=True,
         side_source=True,
     )
-    for center in ((-0.337, 0.397), (-0.227, 0.383), (-0.102, 0.383), (0.023, 0.383)):
-        _bottle(
-            mesh,
-            center,
-            SUPPORT_Z + (0.032 if center[0] < -0.05 else 0),
-            palette,
-            materials,
-        )
+    for x, y in ((-0.309, 0.284), (-0.224, 0.367), (-0.132, 0.283), (-0.041, 0.367)):
+        _bottle(mesh, (x, y), tray_top - 0.001, materials)
 
     return mesh
 

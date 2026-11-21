@@ -167,7 +167,7 @@ def _build_s(name, canvas, images):
         or (y > 205 and max(r, g, b) < 75)
     )
     mark_pixels = lambda x, y, r, g, b, a: (
-        case_pixels(x, y, r, g, b, a) or (g > b * 1.12 and g > r * 1.35 and y < 160)
+        case_pixels(x, y, r, g, b, a) or (g >= r + 15 and b >= r + 10 and y < 160)
     )
     images[case] = _field(canvas, case, (224, 224, 218), case_pixels)
     samples = [
@@ -237,9 +237,15 @@ def _build_s(name, canvas, images):
         interior,
     )
 
+    service = f"{PREFIX}{name}_service"
+    images[service] = Image.new("RGBA", (4, 4), (152, 157, 155, 255))
+    _box(mesh, (x0 + 0.095, x1 - 0.095, y0 - 0.009, y0 + 0.001, 0.15, 0.54), service)
+    for z in (0.235, 0.261, 0.287, 0.313):
+        _box(mesh, (x0 + 0.17, x1 - 0.17, y0 - 0.014, y0 - 0.008, z, z + 0.009), plain)
+
     # Recessed display cavity and its real horizontal shelves.
     for z in (1.32, 0.89):
-        _box(mesh, (fx0 + 0.015, fx1 - 0.015, back, front - 0.055, z - 0.018, z), trim)
+        _box(mesh, (fx0 + 0.015, fx1 - 0.015, back, front - 0.021, z - 0.018, z), trim)
     # Thin pane sits in the opening; opaque contents and shelves remain behind it.
     _box(
         mesh,
@@ -269,13 +275,13 @@ def _build_s(name, canvas, images):
         )
     for u in (48, 54, 60, 66, 72, 78):
         x, y, z = _front_point(u, 105, 0.075)
-        _bottle(mesh, (x, y, 1.415), 0.024, 0.028, 0.19, contents, cap)
+        _bottle(mesh, (x, y, 1.32 + 0.19 / 2), 0.024, 0.028, 0.19, contents, cap)
     for i, u in enumerate((34, 44, 54, 64, 74)):
         x, y, z = _front_point(u, 128, 0.075)
-        _bottle(mesh, (x, y, 1.03), 0.039, 0.043, 0.28, contents, cap)
-    for i, u in enumerate((32, 37, 42, 47, 52, 57, 62, 67, 72, 77)):
+        _bottle(mesh, (x, y, 0.89 + 0.22 / 2), 0.039, 0.043, 0.22, contents, cap)
+    for i, u in enumerate((35, 40, 45, 50, 55, 60, 65, 70, 75, 80)):
         x, y, z = _front_point(u, 158, 0.075)
-        _bottle(mesh, (x, y, 0.75), 0.025, 0.030, 0.10, contents, cap)
+        _bottle(mesh, (x, y, zlo + 0.10 / 2), 0.025, 0.030, 0.10, contents, cap)
 
     # Pull and hinge hardware are closed pieces on the solid lower door panel.
     door_x0, door_x1 = x0 + 0.06, x1 - 0.06
@@ -327,7 +333,11 @@ def make(owner, name, props, values, image, images, source_art=None):
         name, build_canvas, images
     )
     if props["Facing"] == "E":
-        mesh = mesh.transformed(270)
+        # The E source mirrors the visible cabinet side as well as the door face.
+        mesh.faces = [
+            ([(y, x, z) for x, y, z in reversed(points)], material, uv[::-1])
+            for points, material, uv in mesh.faces
+        ]
     _fit_projected_bounds(mesh)
     mapping = {
         case: case,
@@ -339,5 +349,5 @@ def make(owner, name, props, values, image, images, source_art=None):
         cap: cap,
     }
     _mapped_materials(mesh, mapping, values)
-    description = "Floor-standing medicine cabinet with a glazed stocked display, two supported shelves, lower door, printed side emblem, and vented base"
+    description = "Floor-standing medicine cabinet with a glazed stocked display, two supported shelves, lower door, printed side emblem, rear service hatch, and vented base"
     return mesh, description

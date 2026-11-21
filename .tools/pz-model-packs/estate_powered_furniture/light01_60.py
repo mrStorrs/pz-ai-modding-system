@@ -160,7 +160,7 @@ def _build_e(images, palette, sprite):
     # CRT housing, short upright support, dark glass, and inset bezel.
     sx0, sx1 = ROOT_E[0] - 0.07, ROOT_E[0] + 0.045
     sy0, sy1 = ROOT_E[1] - 0.352, ROOT_E[1] - 0.072
-    monitor_bottom, monitor_top = deck - 0.03, LIFT + 0.50
+    monitor_bottom, monitor_top = deck - 0.03, LIFT + 0.365
     _box(
         m,
         sx0 + 0.025,
@@ -204,6 +204,11 @@ def _build_e(images, palette, sprite):
         monitor_bottom + 0.035,
         k["highlight"],
     )
+
+    for row in range(3):
+        z = monitor_bottom + 0.105 + 0.022 * row
+        _box(m, sx0 - 0.008, sx0 + 0.002, sy0 + 0.062, sy1 - 0.062,
+             z, z + 0.007, k["edge"])
 
     # Angled-looking operator display is a small raised housing with a real face.
     cx, cy = ROOT_E[0] - 0.144, ROOT_E[1] - 0.024
@@ -321,32 +326,22 @@ def _build_e(images, palette, sprite):
                 k["key"],
             )
 
-    # Side rack and sixteen individually supported capped vials.
-    rx0, rx1 = ROOT_E[0] - 0.16, ROOT_E[0] + 0.02
-    ry0, ry1 = ROOT_E[1] + 0.395, ROOT_E[1] + 0.555
-    _box(m, rx0, rx1, ry0, ry1, deck, deck + 0.018, k["edge"])
-    _box(
-        m,
-        rx0 + 0.04,
-        rx1 - 0.04,
-        ry0 - 0.065,
-        ry0 + 0.005,
-        deck - 0.055,
-        deck,
-        k["case"],
-    )
+    # The rack shares the console's tabletop support plane.
+    rx0, rx1 = ROOT_E[0] - 0.182, ROOT_E[0] + 0.016
+    ry0, ry1 = ROOT_E[1] + 0.397, ROOT_E[1] + 0.545
+    rack_top = base + 0.025
+    _box(m, rx0, rx1, ry0, ry1, base, rack_top, k["edge"])
     for row in range(3):
         for col in range(4):
-            vx = rx0 + 0.029 + col * 0.04
-            vy = ry0 + 0.02 + row * 0.039
-            z = deck + 0.018
-            m.frustum(vx, vy, z - 0.002, 0.012, 0.011, 0.160, k["glass"], 6)
-            m.frustum(vx, vy, z + 0.154, 0.009, 0.009, 0.039, k["cap"], 6)
+            vx = rx0 + 0.027 + col * 0.047
+            vy = ry0 + 0.025 + row * 0.044
+            m.frustum(vx, vy, rack_top - 0.002, 0.014, 0.012, 0.093, k["glass"], 6)
+            m.frustum(vx, vy, rack_top + 0.085, 0.011, 0.011, 0.022, k["cap"], 6)
 
-    # A loose printout rests on the forward deck and overhangs its edge slightly.
+    # A loose printout rests on the tabletop beside the console.
     paper_x0, paper_x1 = ROOT_E[0] + 0.0875, ROOT_E[0] + 0.2625
     paper_y0, paper_y1 = ROOT_E[1] + 0.3475, ROOT_E[1] + 0.5275
-    _box(m, paper_x0, paper_x1, paper_y0, paper_y1, deck, deck + 0.004, k["paper"])
+    _box(m, paper_x0, paper_x1, paper_y0, paper_y1, base, base + 0.004, k["paper"])
     for line in range(5):
         ly = paper_y0 + 0.025 + line * 0.029
         lx = paper_x0 + (0.018 if line % 2 else 0.028)
@@ -356,8 +351,8 @@ def _build_e(images, palette, sprite):
             paper_x1 - 0.018,
             ly,
             ly + 0.004,
-            deck + 0.003,
-            deck + 0.007,
+            base + 0.003,
+            base + 0.007,
             k["ink"],
         )
     _box(
@@ -366,8 +361,8 @@ def _build_e(images, palette, sprite):
         paper_x1 - 0.005,
         paper_y0 + 0.008,
         paper_y1 - 0.006,
-        deck + 0.002,
-        deck + 0.007,
+        base + 0.002,
+        base + 0.007,
         k["cap"],
     )
 
@@ -393,5 +388,5 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError(f"Unexpected source facing for {name}: {props.get('Facing')}")
     return (
         mesh,
-        "Estate 39 source-shaped workstation console with supported CRT, control displays, key decks, vial rack, and printed sheet",
+        "Estate 39 source-shaped workstation console with compact vented CRT, control panels, and tabletop-supported vial rack and printed sheet",
     )
