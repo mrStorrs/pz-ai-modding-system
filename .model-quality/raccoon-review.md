@@ -4354,3 +4354,22 @@ the game was running. The rollback copy at
 contains 1,700 verified mod files and
 7 verified config files. In-game appearance
 after Viewpoint reloads the pack remains pending.
+
+## Spiked-log perimeter
+
+The active Raccoon City lots and their same-token tweaks mirror place 2,350
+instances of six `shisan_otherfurniture` variants (0–3, 26–27). All six now
+have models with individual pointed logs and source bark and rope detail.
+Straight runs use 110 triangles per tile. The two-sided corner uses 220 and
+the single junction post uses 22. The assembled corner and post were checked
+at (9910, 9900) and (10495, 10499).
+
+The full pack passed native loading and catalogue validation at 1,698
+bindings. The native world mesher gathered all six source variants. Preview
+and test evidence is under `.runtime/raccoon-palisade`. First-person visual confirmation in the
+save remains pending until Viewpoint reloads the pack.
+
+Installed commit `dcb92366a012b889036a146596f751623b66aafd` through the existing mod symlink.
+Rollback at `.runtime/custom-door-audit/palisade-install-before-20261120-202429` holds
+1,779 verified mod files and
+7 verified configuration files.

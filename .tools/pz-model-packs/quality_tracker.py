@@ -132,7 +132,7 @@ def render():
         "",
         "- [LiuDing review](.model-quality/liuding-review.md): furniture and custom Begonia doors reviewed.",
         "- [Rocco review](.model-quality/rocco-review.md): all 1,007 variants model-complete.",
-        "- [Raccoon review](.model-quality/raccoon-review.md): furniture and security double gate reviewed and installed.",
+        "- [Raccoon review](.model-quality/raccoon-review.md): furniture, gates, and the spiked-log perimeter reviewed and installed.",
         "- [Willowbrook review](.model-quality/willow-review.md): all 986 variants reviewed and installed.",
         "- [Community review](.model-quality/community-review.md): source comparisons and installation evidence.",
         "- [Cathaya review](.model-quality/cathaya-review.md): source comparisons and installation evidence.",

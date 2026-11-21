@@ -10860,8 +10860,8 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "66595f5036cc12c513b32ba8389f95e75ffa377f",
-      "installed_commit": "66595f5036cc12c513b32ba8389f95e75ffa377f",
+      "review_commit": "dcb92366a012b889036a146596f751623b66aafd",
+      "installed_commit": "dcb92366a012b889036a146596f751623b66aafd",
       "runtime": "pending",
       "families": {
         "61375c5f15f9": {
@@ -19032,6 +19032,25 @@
             ".runtime/custom-door-audit/cjsRaccoonCity3DModels-native.log"
           ],
           "review_commit": "66595f5036cc12c513b32ba8389f95e75ffa377f"
+        },
+        "f37f55b5503e": {
+          "label": "shisan_otherfurniture / Spiked-log perimeter",
+          "sprites": [
+            "shisan_otherfurniture_0",
+            "shisan_otherfurniture_1",
+            "shisan_otherfurniture_2",
+            "shisan_otherfurniture_26",
+            "shisan_otherfurniture_27",
+            "shisan_otherfurniture_3"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/raccoon-review.md",
+            ".runtime/raccoon-palisade/comparison.png",
+            ".runtime/raccoon-palisade/junctions.png",
+            ".runtime/raccoon-palisade/native.log"
+          ],
+          "review_commit": "dcb92366a012b889036a146596f751623b66aafd"
         }
       }
     },
