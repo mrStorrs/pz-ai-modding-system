@@ -100,15 +100,15 @@ def _pull(mesh, x, z, front_y, material, width=0.15):
     for end in (left, right):
         mesh.segment(
             (end, front_y - 0.005, post_z0),
-            (end, front_y + 0.030, post_z1),
-            0.010,
+            (end, front_y + 0.047, post_z1),
+            0.016,
             material,
             6,
         )
     mesh.segment(
-        (left, front_y + 0.030, post_z1),
-        (right, front_y + 0.030, post_z1),
-        0.012,
+        (left, front_y + 0.047, post_z1),
+        (right, front_y + 0.047, post_z1),
+        0.020,
         material,
         8,
     )
@@ -246,9 +246,9 @@ def _cabinet(material):
             )
 
     _pull(
-        mesh, (x0 + divider_x - 0.018) / 2, 0.535, y1 + 0.016, material["handle"], 0.180
+        mesh, (x0 + divider_x - 0.018) / 2, 0.535, y1 + 0.016, material["handle"], 0.238
     )
-    _pull(mesh, (x0 + x1) / 2, 0.190, y1 + 0.016, material["handle"], 0.300)
+    _pull(mesh, (x0 + x1) / 2, 0.190, y1 + 0.016, material["handle"], 0.365)
 
     # Closely spaced painted grooves form the dark top-front band in both facings.
     for z0, z1, color in (

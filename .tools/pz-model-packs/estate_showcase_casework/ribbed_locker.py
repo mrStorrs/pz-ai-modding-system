@@ -19,7 +19,7 @@ def box(mesh, bounds, mat):
     mesh.box(*bounds, mat)
 
 
-def finish(mesh, facing, source, roles, field):
+def finish(mesh, facing, roles, field):
     out = Mesh()
     for points, material, uv in mesh.faces:
         if facing == "S":
@@ -63,7 +63,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     for role, rgb in colors.items():
         key = f"estate_ribbed_locker_{name}_{role}"
         mats[role] = key
-        images[key] = Image.new("RGBA", (1, 1), (*rgb, 86 if role == "glass" else 255))
+        images[key] = Image.new("RGBA", (1, 1), (*rgb, 50 if role == "glass" else 255))
     texture = Image.new("RGBA", canvas.size)
     texture.putdata(
         [
@@ -185,7 +185,10 @@ def make(owner, name, props, values, image, images, source_art=None):
             lo, hi = sorted((y - direction * 0.010, y + direction * 0.002))
             box(mesh, (x - 0.040, x + 0.040, lo, hi, 0.024, 0.062), mats["paint"])
     painted = {mats["black"], mats["paint"], mats["wood"]}
+    # The RR-CM return uses the opposite cabinet art even though both tile
+    # definitions specify E. Keep the gameplay metadata and follow the art.
+    facing = "S" if name == "robin_furniture03_38" else props["Facing"]
     return (
-        finish(mesh, props["Facing"], canvas, painted, field),
+        finish(mesh, facing, painted, field),
         "Corrugated display locker with a recessed upper drawer, supported floor runners and inset tinted glazing",
     )

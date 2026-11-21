@@ -305,8 +305,8 @@ def _shelves(b):
 
 
 def _small_cabinet(b):
-    # One upper open shelf and a separate lower lockable compartment are visible.
-    _shelf(b, 1.00, width=WIDTH - 2 * WALL, depth=DEPTH - 2 * WALL)
+    for z in (0.997, 1.285):
+        _shelf(b, z)
     x0, x1 = -0.235, 0.235
     y0, y1 = -0.245, 0.215
     z0, z1 = 0.025, 0.989
@@ -369,6 +369,6 @@ def make(owner, name, props, values, image, images, source_art=None):
     shape = (
         "open three-shelf locker with side-emblem panel, shelf handles and finite metal shell"
         if style == "shelves"
-        else "open upper locker bay above a separate lower cabinet with inset hinged door and metal pull"
+        else "two open upper locker shelves above a lower cabinet with inset hinged door and metal pull"
     )
     return b.mesh, shape
