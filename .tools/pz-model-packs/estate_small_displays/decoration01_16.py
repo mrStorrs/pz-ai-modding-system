@@ -396,89 +396,35 @@ def _machine(name, image, values, images):
     x0, x1, y0, y1 = BOUNDS
     z_body = 1.395
 
-    # The source-visible lower grate is a supported open bar assembly.
-    tx0, tx1, ty0, ty1 = -0.20, 0.12, -0.10, 0.40
+    tx0, tx1, ty0, ty1 = -0.20, 0.145, -0.145, 0.37
     grate_z, grate_rise = 1.105, 0.009
     rail = 0.012
-    _box(
-        mesh,
-        (tx0, tx1, ty0, ty0 + rail, grate_z - 0.018, grate_z),
-        images,
-        source,
-        solid,
-        "metal",
+    mesh.box(
+        BODY_FRONT - 0.025, x1 - 0.010, ty0, ty1,
+        0.94, grate_z - 0.032, solid["black"],
     )
-    _box(
-        mesh,
-        (tx0, tx1, ty1 - rail, ty1, grate_z - 0.018, grate_z),
-        images,
-        source,
-        solid,
-        "metal",
-    )
-    _box(
-        mesh,
-        (
-            tx0 - 0.001,
-            tx0 + rail,
-            ty0 + rail - 0.005,
-            ty1 - rail + 0.005,
-            grate_z - 0.020,
-            grate_z + 0.002,
-        ),
-        images,
-        source,
-        solid,
-        "metal",
-    )
-    _box(
-        mesh,
-        (
-            tx1 - rail,
-            tx1 + 0.001,
-            ty0 + rail - 0.005,
-            ty1 - rail + 0.005,
-            grate_z - 0.019,
-            grate_z + 0.001,
-        ),
-        images,
-        source,
-        solid,
-        "metal",
-    )
+    for y in (ty0, ty1 - rail):
+        mesh.box(
+            BODY_FRONT - 0.025, x1 - 0.010, y, y + rail,
+            0.94, grate_z - 0.008, solid["teal"],
+        )
+
+    mesh.box(tx0, tx1, ty0, ty1, grate_z - 0.033, grate_z - 0.020, solid["dark"])
+    for y in (ty0, ty1 - rail):
+        mesh.box(tx0, tx1, y, y + rail, grate_z - 0.021, grate_z, solid["metal"])
+    for x in (tx0, tx1 - rail):
+        mesh.box(x, x + rail, ty0, ty1, grate_z - 0.021, grate_z, solid["metal"])
     for index in range(7):
         x = tx0 + rail + 0.013 + index * ((tx1 - tx0 - 2 * rail - 0.026) / 6)
-        _box(
-            mesh,
-            (
-                x,
-                x + 0.008,
-                ty0 + rail - 0.006,
-                ty1 - rail + 0.006,
-                grate_z - 0.003,
-                grate_z + grate_rise,
-            ),
-            images,
-            source,
-            solid,
-            "bright_metal",
+        mesh.box(
+            x, x + 0.008, ty0 + rail - 0.006, ty1 - rail + 0.006,
+            grate_z - 0.008, grate_z + grate_rise, solid["bright_metal"],
         )
     for index in range(9):
         y = ty0 + rail + 0.012 + index * ((ty1 - ty0 - 2 * rail - 0.024) / 8)
-        _box(
-            mesh,
-            (
-                tx0 + rail - 0.006,
-                tx1 - rail + 0.006,
-                y,
-                y + 0.006,
-                grate_z - 0.004,
-                grate_z + grate_rise + 0.001,
-            ),
-            images,
-            source,
-            solid,
-            "metal",
+        mesh.box(
+            tx0 + rail - 0.006, tx1 - rail + 0.006, y, y + 0.006,
+            grate_z - 0.012, grate_z + grate_rise - 0.004, solid["metal"],
         )
 
     # The wide front lip encloses the tray and carries the source lettering.
@@ -492,16 +438,6 @@ def _machine(name, image, values, images):
         solid,
         "dark",
     )
-    support_rails = (ty0 + rail, min(ty1 - rail - 0.010, y1 - rail - 0.020))
-    for yy in support_rails:
-        _box(
-            mesh,
-            (BODY_FRONT, face_x + 0.005, yy, yy + 0.010, 1.084, grate_z - 0.014),
-            images,
-            source,
-            solid,
-            "metal",
-        )
     for yy in (lip_y0, lip_y1 - 0.008):
         _box(
             mesh,

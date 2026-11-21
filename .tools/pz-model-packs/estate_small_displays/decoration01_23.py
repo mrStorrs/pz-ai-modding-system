@@ -179,13 +179,15 @@ def make(owner, name, props, values, image, images, source_art=None):
         "dark": (5, 25, 16, 38),
         "frame": (14, 43, 32, 55),
         "metal": (30, 47, 34, 50),
-        "tire": (3, 63, 15, 73),
         "hub": (6, 65, 12, 71),
         "sensor": (13, 0, 29, 8),
         "lens": (24, 8, 27, 11),
     }
     for key, region in regions.items():
         images.setdefault(mats[key], _flat(image, mats[key], region))
+    rim = PREFIX + "_oxidized_wheel_rim"
+    images.setdefault(rim, Image.new("RGBA", (8, 8), (98, 109, 84, 255)))
+    images.setdefault(mats["tire"], Image.new("RGBA", (8, 8), (47, 56, 55, 255)))
     source_key = PREFIX + "_source_projected_paint"
     fill_rgb = np.asarray(images[mats["top"]])[0, 0, :3]
     images.setdefault(source_key, _source_projection(values, image, fill_rgb))
@@ -205,37 +207,35 @@ def make(owner, name, props, values, image, images, source_art=None):
     )
 
     # Three source-visible wheel assemblies and their paired hubs meet Surface=34.
-    wheel_radius = 0.041
+    wheel_radius = 0.055
     wheel_z = TABLE_Z + wheel_radius
     wheel_positions = ((-0.108, 0.126), (-0.273, -0.115), (-0.012, -0.253))
     for longitudinal, lateral in wheel_positions:
         x, y, _ = _point(longitudinal, lateral, wheel_z)
         axis = AXIS_WIDE
-        mesh.box(
-            x - 0.023,
-            x + 0.023,
-            y - 0.022,
-            y + 0.022,
-            TABLE_Z,
-            TABLE_Z + 0.014,
-            mats["tire"],
-        )
         _segment(
             mesh,
-            (x - axis[0] * 0.028, y - axis[1] * 0.028, wheel_z),
-            (x + axis[0] * 0.028, y + axis[1] * 0.028, wheel_z),
+            (x - axis[0] * 0.034, y - axis[1] * 0.034, wheel_z),
+            (x + axis[0] * 0.034, y + axis[1] * 0.034, wheel_z),
             wheel_radius,
             mats["tire"],
             10,
         )
         for side in (-1, 1):
-            cx = x + axis[0] * 0.029 * side
-            cy = y + axis[1] * 0.029 * side
+            cx = x + axis[0] * 0.036 * side
+            cy = y + axis[1] * 0.036 * side
             _segment(
                 mesh,
-                (cx - axis[0] * 0.003, cy - axis[1] * 0.003, wheel_z),
-                (cx + axis[0] * 0.003, cy + axis[1] * 0.003, wheel_z),
-                wheel_radius * 0.43,
+                (x + (cx - x) * 0.90, y + (cy - y) * 0.90, wheel_z),
+                (cx + axis[0] * side * 0.002, cy + axis[1] * side * 0.002, wheel_z),
+                wheel_radius * 0.78,
+                rim,
+            )
+            _segment(
+                mesh,
+                (cx, cy, wheel_z),
+                (cx + axis[0] * side * 0.009, cy + axis[1] * side * 0.009, wheel_z),
+                wheel_radius * 0.48,
                 mats["hub"],
                 8,
             )
@@ -244,12 +244,15 @@ def make(owner, name, props, values, image, images, source_art=None):
             max(-0.08, min(0.08, lateral * 0.75)),
             TABLE_Z + 0.375,
         )
-        _segment(mesh, (x, y, wheel_z + 0.018), inner, 0.010, mats["metal"], 6)
+        knuckle = (x, y, wheel_z + 0.074)
+        elbow = _point(longitudinal * 0.76, lateral * 0.73, TABLE_Z + 0.235)
+        _segment(mesh, knuckle, elbow, 0.014, mats["metal"], 6)
+        _segment(mesh, elbow, inner, 0.015, mats["metal"], 6)
         _segment(
             mesh,
             (x, y, wheel_z + 0.004),
-            (x, y, wheel_z + 0.050),
-            0.008,
+            knuckle,
+            0.016,
             mats["frame"],
             6,
         )
@@ -258,7 +261,7 @@ def make(owner, name, props, values, image, images, source_art=None):
             max(-0.105, min(0.105, lateral * 1.3)),
             TABLE_Z + 0.45,
         )
-        _segment(mesh, (x, y, wheel_z + 0.014), outer_mount, 0.006, mats["metal"], 6)
+        _segment(mesh, elbow, outer_mount, 0.011, mats["frame"], 6)
 
     # Beveled armor shell: the bright and dark sides follow the observed angled hull.
     _loft(
@@ -313,8 +316,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     )
 
     # The green/pink optical mark is a supported physical lens, not a flat cutout.
-    lens = _point(head_long + 0.045, head_wide, TABLE_Z + 0.778)
-    mesh.ellipsoid(*lens, 0.006, 0.010, 0.010, mats["lens"], sides=8, rings=4)
+    lens = _point(head_long + 0.071, head_wide, TABLE_Z + 0.778)
+    mesh.ellipsoid(*lens, 0.012, 0.013, 0.013, mats["lens"], sides=8, rings=4)
 
     return (
         mesh,
