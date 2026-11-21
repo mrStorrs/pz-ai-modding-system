@@ -530,11 +530,24 @@ preview rather than missing their contents.
 | `03dcf56` | 16 | Shared bed finishes align across tiles, pool table legs retain their material and pub chair cushions are squarer. | `.runtime/estate-revisions/before-20261121-145409` |
 | `d93c443` | 6 | The east-facing steel rack faces the reference direction. Wardrobes have taller cubbies and larger umbrella fittings. | `.runtime/estate-revisions/before-20261121-145611` |
 | `19be39a` | 4 | The DDR1 fridge has a clean ribbed top and rear vent. The VM02 vending machine has four shelf tiers and lighter glazing. | `.runtime/estate-revisions/before-20261121-145718` |
+| `114b031` | 6 | Storage chests have closed tops and fitted feet. Headsets have solid cups and a coiled cable. | `.runtime/estate-revisions/before-20261121-150053` |
+| `c022995` | 4 | The record box fronts carry the original sleeve art. | `.runtime/estate-revisions/before-20261121-150337` |
+| `435ebb9` | 6 | Porcelain patterns continue around each vessel, and the bust has a fuller hair shape. | `.runtime/estate-revisions/before-20261121-150601` |
+| `07b4864` | 8 | The lab counters have fitted supports, and the white corner counters use continuous marble. | `.runtime/estate-revisions/before-20261121-150905` |
+| `26b19ec` | 6 | The VAX units have supported vial racks, clean writing pads and sloped display housings. | `.runtime/estate-revisions/before-20261121-151018` |
+| `0c8fc7f` | 16 | Sectional cabinets have attached drawer pulls, narrower backs and continuous striped worktops. | `.runtime/estate-revisions/before-20261121-151211` |
+| `4156ce7` | 2 | The turntable lids show the record and tonearm through their tinted tops. | `.runtime/estate-revisions/before-20261121-151414` |
+| `4855181` | 3 | Espresso grates sit in an enclosed tray, and the MK2 has wider wheels, rims and supported suspension. | `.runtime/estate-revisions/before-20261121-151550` |
+| `d67f4be` | 8 | The keyboard graphics stay on the control deck. Both three-piece desks were assembled with closed joins, thinner trim and supported hardware. | `.runtime/estate-revisions/before-20261121-151810` |
+| `f580ef0` | 6 | CSL cabinets have lighter glass and the source's amber warning sticker. DDR2 fridge stock and VM01 empty shelf trays are easier to distinguish. | `.runtime/estate-revisions/before-20261121-152053` |
+| `75356d1` | 4 | The jukeboxes have individually colored records, thinner glazing, enclosed backs and glass or wood sides to match each source. | `.runtime/estate-revisions/before-20261121-152227` |
+| `29fcefe` | 2 | The equipment rack has deeper steel shelf fascias and plain interior materials. The cabinet retains its front graphics. | `.runtime/estate-revisions/before-20261121-152402` |
 
-Of the 361 variants originally marked for revision, 100 have received
-changes in this pass. Four additional sibling variants were updated to keep
-families consistent. There are 261 original revision rows outside those
-installs. In-game placement, lighting and state checks remain open, including
+Of the 361 variants originally marked for revision, 166 have received
+changes in this pass. Nine additional variants were updated. There are 195
+original revision rows outside those installs. The per-model tracker is
+`.runtime/estate-revisions/progress.csv`. In-game placement, lighting and state
+checks remain open, including
 the installed stair flights whose native rise was preserved when the visible
 treads were widened. First-person appearance was assessed with offline renders.
 
