@@ -1,7 +1,7 @@
 """Finite, source-fitted rock and pebble assemblies for Estate 39 Ro-JRG."""
 
 import math
-from collections import defaultdict
+from collections import defaultdict, deque
 
 from PIL import Image
 
@@ -9,6 +9,7 @@ from model_geometry import Mesh
 
 OWNER = "Estate 39"
 NAMES = tuple(f"robin_garden02_{i}" for i in range(22))
+ROUNDED_NAMES = {f"robin_garden02_{i}" for i in (2, 3, 6, 7, 9, 11, 13, 15, 16, 17, 18, 19, 20, 21)}
 CAMERA_K = 78.383666
 PIXEL_HEIGHT = CAMERA_K
 ALPHA_THRESHOLD = 96
@@ -453,6 +454,119 @@ def _rock(mesh, comp, image, values, front_key, images, name, index):
                 mesh.face([points[a], points[b], points[c]], front_key, [uv[a], uv[b], uv[c]])
 
 
+def _rear_finish(name, index, image, comp, images):
+    colors = sorted((image.getpixel(p)[:3] for p in comp["points"]), key=sum)
+    colors = colors[len(colors) // 7 : len(colors) * 6 // 7]
+    key = f"jrg_{name}_{index}_stone"
+    texture = Image.new("RGBA", (16, 16))
+    for y in range(texture.height):
+        for x in range(texture.width):
+            mottling = 0.55 + 0.20 * math.sin(x * 0.26 + y * 0.49) + 0.14 * math.sin(x * 1.7 - y * 0.83)
+            sample = colors[min(len(colors) - 1, int(mottling * len(colors)))]
+            texture.putpixel((x, y), (*sample, 255))
+    images[key] = texture
+    return key
+
+
+def _paint_field(image, comp, key, images):
+    left, top, right, bottom = comp["bbox"]
+    padded = Image.new("RGBA", (right - left, bottom - top))
+    grow = deque()
+    for x, y in comp["points"]:
+        point = (x - left, y - top)
+        padded.putpixel(point, (*image.getpixel((x, y))[:3], 255))
+        grow.append(point)
+    while grow:
+        x, y = grow.popleft()
+        color = padded.getpixel((x, y))
+        for dx, dy in ((1, 0), (-1, 0), (0, -1), (0, 1)):
+            a, b = x + dx, y + dy
+            if 0 <= a < padded.width and 0 <= b < padded.height and not padded.getpixel((a, b))[3]:
+                padded.putpixel((a, b), color)
+                grow.append((a, b))
+    images[key] = padded
+
+
+def _rounded_pebble(mesh, comp, image, values, front_key, images, name, index):
+    left, top, right, bottom = comp["bbox"]
+    width, height = right - left, bottom - top
+    aspect = height / width
+    pixels = comp["points"]
+    # Keep the crown aligned with the upper source outline on tall stones.
+    high_band = [x for x, y in pixels if y < top + height * 0.24]
+    shift = ((sum(high_band) / len(high_band) - left) / width - 0.5) * 1.32
+    peak = max(0.19, min(0.68, 0.61 - aspect * 0.31))
+    count = 10
+    rings = []
+    shoulder = 0.63 if aspect > 1.25 else 0.81
+    for tier, (z, radius) in enumerate(((0.0, 0.72), (0.28, 1.0), (0.75, shoulder), (1.0, peak))):
+        level = []
+        for i in range(count):
+            theta = i * math.tau / count + 0.13
+            edge = radius * (1.0 + math.sin(i * 7.7 + index * 1.4) * 0.08)
+            lift = (0 if tier == 0 else math.sin(i * 3.1 + index * 1.9) * min(z * 0.18, 0.105))
+            level.append((
+                edge * math.cos(theta) + z * shift,
+                edge * math.sin(theta) * 0.85 - z * shift,
+                z + lift,
+            ))
+        rings.append(level)
+
+    def project(point):
+        x, y, z = point
+        return 64 + 64 * (x - y), 224 + 32 * (x + y) - CAMERA_K * z
+
+    flat = [p for ring in rings for p in ring]
+    projected = [project(p) for p in flat]
+    lo, hi = min(p[0] for p in projected), max(p[0] for p in projected)
+    radius_scale = width / (hi - lo)
+    dx = ((left + right) / 2 + values[4] - (64 + ((lo + hi) / 2 - 64) * radius_scale)) / 128
+
+    def fit_vertical(scale):
+        return [224 + 32 * radius_scale * (x + y) - CAMERA_K * z * scale for x, y, z in flat]
+
+    low, high = min(0.023, comp["height"]), max(0.1, height / CAMERA_K * 1.6)
+    for _ in range(20):
+        mid = (low + high) / 2
+        view = fit_vertical(mid)
+        if max(view) - min(view) < height:
+            low = mid
+        else:
+            high = mid
+    zscale = high
+    dy = (bottom + values[5] - max(fit_vertical(zscale))) / 64
+    rings = [
+        [(x * radius_scale + dx + dy, y * radius_scale - dx + dy, z * zscale) for x, y, z in ring]
+        for ring in rings
+    ]
+    stone = _rear_finish(name, index, image, comp, images)
+    front = f"{front_key}_{index}"
+    _paint_field(image, comp, front, images)
+
+    def visible_uv(point):
+        u, v = project(point)
+        return (
+            min(1, max(0, (u - values[4] - left - 0.5) / (width - 1))),
+            min(1, max(0, (v - values[5] - top - 0.5) / (height - 1))),
+        )
+
+    def facet(points, use_source=True):
+        orientation = _cross(_sub(points[1], points[0]), _sub(points[2], points[0]))
+        if use_source and _dot(orientation, RAY) > 0:
+            mesh.face(points, front, [visible_uv(p) for p in points])
+        else:
+            mesh.face(points, stone)
+
+    facet(rings[0][::-1], False)
+    cover = tuple(sum(p[axis] for p in rings[-1]) / count for axis in range(3))
+    for i in range(count):
+        j = (i + 1) % count
+        facet([rings[-1][i], rings[-1][j], cover])
+        for lower, upper in zip(rings, rings[1:]):
+            facet([lower[i], lower[j], upper[j]])
+            facet([lower[i], upper[j], upper[i]])
+
+
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != OWNER or name not in NAMES:
         return None
@@ -481,23 +595,27 @@ def make(owner, name, props, values, image, images, source_art=None):
     colors = [c["color"] for c in components]
     base = tuple(sorted(c[i] for c in colors)[len(colors) // 2] for i in range(3))
     front_key = f"jrg_{name}_source_front"
-    if front_key not in images:
+    rounded = name in ROUNDED_NAMES
+    if not rounded and front_key not in images:
         crop = image.crop(crop_box)
         front = _texture(crop, base)
         for comp in components:
             comp["crop"] = crop_box
         images[front_key] = front
-    else:
+    elif not rounded:
         for comp in components:
             comp["crop"] = crop_box
     mesh = Mesh()
     component_ranges = []
+    add_stone = _rounded_pebble if rounded else _rock
     for index, comp in enumerate(components):
         start = len(mesh.faces)
-        _rock(mesh, comp, image, values, front_key, images, name, index)
+        add_stone(mesh, comp, image, values, front_key, images, name, index)
         component_ranges.append((start, len(mesh.faces)))
     _outward_normals(mesh, front_key)
     mesh.component_ranges = component_ranges
     # All shell pieces use outward geometric faces; color-mapped front normals remain geometric.
     description = f"{len(components)} source-visible faceted stone/pebble volumes, individually closed and grounded; source-projected stone finish and textured tapered sides"
+    if rounded:
+        description = f"{len(components)} individually grounded pebble volumes with fitted source-facing colors and rounded, mottled backs"
     return mesh, description
