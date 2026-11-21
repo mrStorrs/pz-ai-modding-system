@@ -215,6 +215,7 @@ class Builder:
             zbase + height,
             back,
         )
+        return cx, cy, zbase + height
 
     def square_open_box(
         self,
@@ -275,7 +276,15 @@ class Builder:
         return zt - wall * 1.04, (cx, cy, zt - wall * 1.04)
 
     def pot(
-        self, center_u, bottom_v, zbase, diameter_px, height_px, kind="white", fill=0.76
+        self,
+        center_u,
+        bottom_v,
+        zbase,
+        diameter_px,
+        height_px,
+        kind="white",
+        fill=0.76,
+        shape="pot",
     ):
         radius = diameter_px / (128 * math.sqrt(2))
         foot = 32 * math.sqrt(2) * radius
@@ -297,7 +306,30 @@ class Builder:
             (r * 0.70, fill_z),
             (0, fill_z),
         ]
-        sides = 8 if radius < 0.11 else 10
+        if shape == "stack":
+            profile[4:5] = [
+                (r * scale, zbase + height * rise)
+                for rise, scale in (
+                    (0.50, 0.94),
+                    (0.61, 1.02),
+                    (0.66, 0.94),
+                    (0.73, 0.96),
+                    (0.79, 1.03),
+                    (0.84, 0.96),
+                )
+            ]
+        elif shape == "bowl":
+            profile[2:7] = [
+                (r * scale, zbase + height * rise)
+                for rise, scale in (
+                    (0.08, 0.83),
+                    (0.30, 1.10),
+                    (0.55, 1.13),
+                    (0.82, 0.91),
+                    (1.0, 0.82),
+                )
+            ]
+        sides = 8 if radius < 0.11 else 12
         rings = [
             [
                 (
@@ -311,7 +343,7 @@ class Builder:
         ]
         part = Mesh()
         for row, ((r0, z0), (r1, z1)) in enumerate(zip(profile, profile[1:])):
-            back = "soil" if row >= 8 else kind
+            material = self.key("soil" if row >= len(profile) - 3 else kind)
             if r0 == 0 and r1 == 0:
                 continue
             if r0 == 0 or r1 == 0:
@@ -324,22 +356,29 @@ class Builder:
                         if r0 == 0
                         else [ring[i], ring[j], center]
                     )
-                    self.emit(part, pts, "soil" if row >= 8 else kind)
+                    part.face(pts, material)
                 continue
             for i in range(sides):
                 j = (i + 1) % sides
-                self.emit(
-                    part,
+                part.face(
                     [
                         rings[row][i],
                         rings[row][j],
                         rings[row + 1][j],
                         rings[row + 1][i],
                     ],
-                    back,
+                    material,
                 )
+        part.smooth({self.key(kind)})
         self.mesh.add(part)
         return zbase + height, fill_z, (cx, cy, fill_z)
+
+    def pot_on(
+        self, x, y, z, diameter_px, height_px, kind="white", fill=0.76, shape="pot"
+    ):
+        u = 64 + 64 * (x - y) - self.values[4]
+        v = 224 + 32 * (x + y) - K * z - self.values[5] + diameter_px / 4
+        return self.pot(u, v, z, diameter_px, height_px, kind, fill, shape)
 
     def segment(self, a, b, radius, kind="wood", sides=5):
         if math.dist(a, b) < 1e-5:
@@ -542,22 +581,41 @@ def arrangement_23(b):
                 z + 0.038,
                 "wood",
             )
-    b.square_open_box(33, 69, 0.36, 30, 0.42, 0.018, "tan", soil=True)
-    b.pot(65, 52, 0.36, 26, 52, "terracotta", 0.22)
-    b.pot(89, 58, 0.36, 25, 31, "gray", 0.76)
-    b.screen_box(62, 69, 0.36, 0.28, 0.25, 0.18, "dark")
+    b.square_open_box(33, 67, 0.36, 30, 0.26, 0.027, "tan", soil=True)
+    b.pot(62, 50, 0.36, 26, 35, "terracotta", 0.38)
+    b.pot(55, 47, 0.36, 23, 26, "terracotta", 0.50)
+    b.pot(85, 62, 0.36, 26, 28, "white", 0.68)
+    b.screen_box(62, 76, 0.36, 0.30, 0.26, 0.15, "dark")
 
 
 def arrangement_29(b):
     _, (x, y, _) = b.square_open_box(61, 75, 0, 58, 0.34, 0.018, "tan", soil=False)
     b.box(x - 0.212, x + 0.212, y - 0.212, y + 0.281, 0.014, 0.326, "tan")
-    for u, bottom, h, width in (
-        (47, 52, 0.50, 25),
-        (61, 48, 0.56, 23),
-        (75, 52, 0.48, 22),
+    for i, (dx, dy, height) in enumerate(
+        ((-0.106, -0.081, 0.39), (0.013, -0.104, 0.44), (0.105, -0.060, 0.34))
     ):
-        span = width / 128
-        b.screen_box(u, bottom, 0.305, span * 0.55, span * 0.40, h, "tan")
+        sx, sy = x + dx, y + dy
+        b.box(
+            sx - 0.061, sx + 0.061, sy - 0.051, sy + 0.051, 0.319, 0.319 + height, "tan"
+        )
+        b.box(
+            sx - 0.049,
+            sx + 0.049,
+            sy - 0.049,
+            sy + 0.049,
+            0.318 + height,
+            0.333 + height,
+            "wood",
+        )
+        b.box(
+            sx - 0.017,
+            sx + 0.017,
+            sy - 0.054,
+            sy - 0.050,
+            0.34,
+            0.322 + height,
+            "paper",
+        )
     b.pot(20, 97, 0, 27, 43, "terracotta", 0.55)
     b.pot(77, 83, 0, 25, 37, "white", 0.64)
     b.pot(89, 72, 0, 20, 31, "gray", 0.70)
@@ -568,38 +626,48 @@ def arrangement_29(b):
 
 def arrangement_30(b):
     b.screen_box(55, 128, 0, 0.87, 0.73, 0.07, "wood")
-    b.screen_box(48, 105, 0.063, 0.64, 0.48, 0.386, "dark")
-    b.screen_box(91, 94, 0.066, 0.31, 0.36, 0.26, "dark")
-    b.screen_box(57, 72, 0.443, 0.78, 0.49, 0.041, "leaf")
-    b.box(-0.375, -0.153, 0.180, 0.452, 0.250, 0.486, "dark")
-    _, _, soil = b.pot(22, 70, 0.478, 18, 24, "white", 0.62)
-    for du, dv, dz in (
-        (-6, -64, 0.50),
-        (2, -74, 0.60),
-        (8, -58, 0.43),
-        (-1, -70, 0.54),
+    x, y, z = b.screen_box(40, 103, 0.063, 0.48, 0.44, 0.386, "dark")
+    right = b.screen_box(89, 103, 0.066, 0.36, 0.36, 0.26, "dark")
+    _, _, soil = b.pot_on(
+        x - 0.058, y + 0.059, z - 0.002, 21, 22, "white", 0.75, "bowl"
+    )
+    root = (soil[0], soil[1], soil[2] - 0.015)
+    for dx, dy, height in (
+        (-0.07, -0.092, 0.40),
+        (0.11, -0.082, 0.54),
+        (0.15, 0.014, 0.37),
+        (0.034, -0.18, 0.45),
     ):
-        root = (soil[0], soil[1], soil[2] - 0.014)
-        joint = world(22 + du * 0.45, 69 + dv * 0.45, 0.62 + dz * 0.48, b.values)
-        tip = world(22 + du, 69 + dv, 0.62 + dz, b.values)
-        end = tuple(x + (x - y) * 0.052 for x, y in zip(joint, root))
-        b.segment(root, end, 0.008, "wood", 4)
+        joint = (root[0] + dx * 0.48, root[1] + dy * 0.52, root[2] + height * 0.59)
+        tip = (root[0] + dx, root[1] + dy, root[2] + height)
+        b.segment(root, joint, 0.008, "wood", 4)
         b.segment(joint, tip, 0.0055, "wood", 4)
-    _, soil = b.square_open_box(66, 108, 0.068, 30, 0.267, 0.018, "tan", soil=True)
-    b.leaf_mass(soil, 66, 76, 103, "leaf", 11, 31, 300, 0.147, 0.047)
-    b.box(0.271, 0.596, -0.161, 0.177, 0.395, 0.491, "leaf")
-    b.pot(97, 77, 0.480, 10, 18, "tan", 0.5)
-    b.pot(104, 80, 0.480, 9, 16, "white", 0.5)
+    bx, by = x + 0.117, y - 0.095
+    b.box(
+        bx - 0.103,
+        bx + 0.118,
+        by - 0.105,
+        by + 0.103,
+        z - 0.003,
+        z + 0.118,
+        "teal_case",
+    )
+    b.box(bx - 0.018, bx + 0.052, by - 0.013, by + 0.018, z + 0.115, z + 0.142, "paper")
+    _, soil = b.square_open_box(62, 119, 0.064, 31, 0.252, 0.020, "tan", soil=True)
+    b.leaf_mass(soil, 62, 84, 106, "leaf", 9, 21, 300, 0.099, 0.040)
+    tx, ty, tz = right
+    b.pot_on(tx + 0.067, ty + 0.055, tz - 0.002, 12, 22, "tan", 0.75)
+    b.pot_on(tx - 0.029, ty - 0.072, tz - 0.002, 13, 23, "white", 0.83)
 
 
 def arrangement_31(b):
-    b.screen_box(65, 88, 0, 0.40, 0.38, 0.483, "dark")
-    _, _, soil = b.pot(72, 43, 0.477, 24, 27, "white", 0.70)
-    b.leaf_mass(soil, 67, 3, 37, "leaf", 11, 38, 310, 0.102, 0.045)
+    x, y, z = b.screen_box(65, 88, 0, 0.40, 0.38, 0.483, "dark")
+    _, _, soil = b.pot_on(x, y, z - 0.002, 24, 27, "white", 0.72)
+    b.ellipsoid((x, y, soil[2] + 0.106), (0, 0, 1), 0.145, 0.129, 0.115, "shrub", 8, 3)
+    b.leaf_mass(soil, 67, 6, 33, "leaf", 9, 26, 310, 0.069, 0.025)
     _, soil = b.square_open_box(20, 88, 0, 35, 0.18, 0.018, "tan", soil=True)
     b.leaf_mass(soil, 27, 2, 74, "leaf", 10, 42, 311, 0.156, 0.055)
-    _, _, soil = b.pot(48, 89, 0, 30, 33, "terracotta", 0.72)
-    b.leaf_mass(soil, 48, 43, 76, "leaf", 7, 23, 312, 0.089, 0.034)
+    b.pot(46, 90, 0, 30, 43, "terracotta", 0.72, "stack")
 
 
 def arrangement_38(b):
@@ -647,6 +715,9 @@ def make(owner, name, props, values, image, images, source_art=None):
     if source_art is None or not NAMES.issubset(source_art):
         raise ValueError("all seven floriculture sources are required")
     colors = sampled_palette(image)
+    colors.update(teal_case=(76, 133, 125), shrub=(109, 142, 74))
+    if name.endswith(("_23", "_29", "_30", "_31")):
+        colors["white"] = (211, 211, 203)
     builder = Builder(name, values, image, images, colors)
     BUILDERS[name](builder)
     if builder.mesh.triangles() > 5000:

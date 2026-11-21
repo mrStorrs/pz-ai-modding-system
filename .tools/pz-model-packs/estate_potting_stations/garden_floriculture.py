@@ -161,6 +161,27 @@ def _materials(images, name, source):
     )
     mats["black"] = _solid(images, name + "_black", (35, 35, 31))
     mats["water"] = _solid(images, name + "_water", (59, 142, 166))
+    if name.endswith(("24", "25", "27", "28")):
+        images[mats["white"]] = Image.new("RGBA", (4, 4), (211, 211, 202, 255))
+        seed = random.Random(name)
+        soil = Image.new("RGBA", (16, 16))
+        soil.putdata(
+            [
+                tuple(c + n for c in (63, 56, 43)) + (255,)
+                for n in (seed.randint(-14, 15) for _ in range(256))
+            ]
+        )
+        images[mats["soil"]] = soil
+    if name.endswith(("24", "25")):
+        wood = Image.new("RGBA", (32, 32))
+        base = images[mats["wood"]].getpixel((0, 0))[:3]
+        for y in range(32):
+            for x in range(32):
+                grain = round(8 * math.sin(1.9 * x + 0.3 * math.sin(y / 5)))
+                wood.putpixel(
+                    (x, y), tuple(max(0, min(255, c + grain)) for c in base) + (255,)
+                )
+        images[mats["wood"]] = wood
     return mats
 
 
@@ -189,9 +210,16 @@ def _rod(mesh, a, b, radius, mat, sides=7):
 
 def _lathe_pot(mesh, center, z0, height, radius, mat, soil_mat, sides=12, shape="pot"):
     x, y = center
-    sides = 10 if radius > 0.155 else 6 if radius < 0.118 else 8
+    sides = sides if radius > 0.115 else min(8, sides)
     if shape == "bowl":
-        profile = [(0.0, 0.78), (0.12, 0.91), (0.28, 1.0), (0.90, 1.0), (1.0, 0.98)]
+        profile = [
+            (0.0, 0.76),
+            (0.12, 0.90),
+            (0.32, 0.97),
+            (0.86, 0.98),
+            (0.94, 1.04),
+            (1.0, 1.02),
+        ]
         thickness = 0.10
     elif shape == "urn":
         profile = [
@@ -204,8 +232,17 @@ def _lathe_pot(mesh, center, z0, height, radius, mat, soil_mat, sides=12, shape=
         ]
         thickness = 0.075
     else:
-        profile = [(0.0, 0.70), (0.08, 0.86), (0.48, 0.95), (0.90, 1.0), (1.0, 0.98)]
+        profile = [
+            (0.0, 0.70),
+            (0.08, 0.81),
+            (0.48, 0.89),
+            (0.83, 0.94),
+            (0.91, 1.04),
+            (1.0, 1.02),
+        ]
         thickness = 0.085
+        if shape == "stack":
+            profile[3:4] = [(0.55, 0.97), (0.63, 1.02), (0.68, 0.92), (0.83, 0.94)]
     outer = []
     for t, scale in profile:
         outer.append(
@@ -220,7 +257,7 @@ def _lathe_pot(mesh, center, z0, height, radius, mat, soil_mat, sides=12, shape=
         )
     inner_top_radius = radius * (profile[-1][1] - thickness)
     inner_bottom_radius = max(radius * 0.44, inner_top_radius * 0.70)
-    soil_z = z0 + height * 0.82
+    soil_z = z0 + height * (0.63 if shape == "urn" else 0.73)
     inner_bottom = [
         (
             x + inner_bottom_radius * math.cos(i * math.tau / sides),
@@ -237,6 +274,7 @@ def _lathe_pot(mesh, center, z0, height, radius, mat, soil_mat, sides=12, shape=
         )
         for i in range(sides)
     ]
+    first = len(mesh.faces)
     bottom = outer[0]
     mesh.face(list(reversed(bottom)), mat)
     for low, high in zip(outer, outer[1:]):
@@ -248,6 +286,12 @@ def _lathe_pot(mesh, center, z0, height, radius, mat, soil_mat, sides=12, shape=
         j = (i + 1) % sides
         mesh.face([outer_rim[i], outer_rim[j], inner_top[j], inner_top[i]], mat)
         mesh.face([inner_top[i], inner_top[j], inner_bottom[j], inner_bottom[i]], mat)
+    part = Mesh()
+    part.faces = mesh.faces[first:]
+    part.smooth({mat})
+    mesh.face_normals.update(
+        {first + i: normal for i, normal in part.face_normals.items()}
+    )
     mesh.face(inner_bottom, soil_mat)
     return (x, y, z0 + height), (x, y, soil_z)
 
@@ -278,25 +322,25 @@ def _crate(mesh, center, width, depth, height, wood, dark, slats=4):
         _box(
             mesh,
             (px, y + depth / 2 - board / 2, z),
-            (plank_w - 0.008, board, wall_height),
+            (plank_w - 0.014, board, wall_height),
             wood,
         )
         _box(
             mesh,
             (px, y - depth / 2 + board / 2, z),
-            (plank_w - 0.008, board, wall_height),
+            (plank_w - 0.014, board, wall_height),
             wood,
         )
         _box(
             mesh,
             (x + width / 2 - board / 2, py, z),
-            (board, plank_w - 0.008, wall_height),
+            (board, plank_w - 0.014, wall_height),
             wood,
         )
         _box(
             mesh,
             (x - width / 2 + board / 2, py, z),
-            (board, plank_w - 0.008, wall_height),
+            (board, plank_w - 0.014, wall_height),
             wood,
         )
     for sy in (-1, 1):
@@ -340,6 +384,15 @@ def _apply_finishes(mesh, source, mats, images, name):
         "blue",
         "purple",
     ):
+        if name.rsplit("_", 1)[1] in {"24", "25", "26", "27", "28"} and category in {
+            "white",
+            "gray",
+            "terracotta",
+            "green",
+            "blue",
+            "purple",
+        }:
+            continue
         mat = mats[category]
         if mat not in used:
             continue
@@ -373,7 +426,7 @@ def _apply_finishes(mesh, source, mats, images, name):
         nx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1])
         ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])
         nz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
-        if nx + ny + 0.81 * nz > 0:
+        if nx + ny + 0.81 * nz > 0 and i not in mesh.face_normals:
             uv = [
                 (
                     max(0, min(1, (63.5 + 64 * (x - y)) / 127)),
@@ -802,26 +855,25 @@ def _add_crate_stock(mesh, name, mats):
     )
     if name.endswith("24"):
         data = [
-            (43, 170, 0.135, 0.31, "terracotta", "pot"),
-            (76, 169, 0.135, 0.31, "terracotta", "pot"),
-            (37, 193, 0.20, 0.24, "white", "bowl"),
-            (68, 196, 0.20, 0.23, "white", "bowl"),
-            (98, 188, 0.135, 0.26, "white", "pot"),
+            (-0.23, -0.02, 0.128, 0.31, "terracotta", "stack"),
+            (0.01, -0.26, 0.128, 0.31, "terracotta", "stack"),
+            (-0.20, 0.23, 0.159, 0.24, "white", "bowl"),
+            (0.115, 0.215, 0.158, 0.23, "white", "bowl"),
+            (0.271, -0.079, 0.133, 0.26, "white", "pot"),
         ]
     else:
         data = [
-            (37, 164, 0.18, 0.38, "white", "urn"),
-            (62, 169, 0.13, 0.30, "terracotta", "pot"),
-            (83, 166, 0.13, 0.30, "terracotta", "pot"),
-            (67, 194, 0.19, 0.22, "gray", "bowl"),
-            (99, 188, 0.135, 0.26, "white", "pot"),
+            (-0.206, 0.037, 0.165, 0.38, "white", "urn"),
+            (-0.128, -0.254, 0.123, 0.30, "terracotta", "stack"),
+            (0.151, -0.254, 0.120, 0.30, "terracotta", "stack"),
+            (0.002, 0.250, 0.161, 0.22, "gray", "bowl"),
+            (0.267, -0.009, 0.132, 0.26, "white", "pot"),
         ]
-    for sx, sy, radius, h, category, shape in data:
-        z0 = height - 0.012
-        x, y, _ = _screen_xy(sx, sy, z0)
+    for dx, dy, radius, h, category, shape in data:
+        z0 = height + 0.003
         _lathe_pot(
             mesh,
-            (x, y),
+            (root[0] + dx, root[1] + dy),
             z0,
             h,
             radius,
@@ -863,8 +915,8 @@ def _add_boxed_supplies(mesh, name, mats):
             label=mats["white"],
         )
         for sx, sy, r, h, c in (
-            (89, 194, 0.16, 0.39, "white"),
-            (76, 211, 0.125, 0.27, "terracotta"),
+            (89, 225, 0.15, 0.32, "white"),
+            (76, 232, 0.105, 0.23, "terracotta"),
         ):
             x, y, _ = _screen_xy(sx, sy, 0)
             _lathe_pot(mesh, (x, y), 0, h, r, mats[c], mats["soil"], sides=12)
@@ -890,12 +942,20 @@ def _add_boxed_supplies(mesh, name, mats):
             label=mats["white"],
         )
         # Two nested terracotta stock pots at the foreground.
-        for z, r in ((0.0, 0.15), (0.16, 0.14)):
-            cx, cy, _ = _screen_xy(56, 223 - z * K, z)
-            _lathe_pot(mesh, (cx, cy), z, 0.27, r, mats["wood"], mats["soil"], sides=12)
+        cx, cy, _ = _screen_xy(60, 229, 0)
+        _lathe_pot(
+            mesh,
+            (cx, cy),
+            0,
+            0.37,
+            0.147,
+            mats["terracotta"],
+            mats["soil"],
+            shape="stack",
+        )
         pedestal = _screen_xy(88, 234, 0)
         _box(mesh, (pedestal[0], pedestal[1], 0), (0.45, 0.42, 0.62), mats["gray"])
-        px, py, _ = _screen_xy(91, 190, 0.62)
+        px, py = pedestal[:2]
         top, soil = _lathe_pot(
             mesh, (px, py), 0.62, 0.38, 0.17, mats["white"], mats["soil"], sides=12
         )
@@ -1202,31 +1262,46 @@ def make(owner, name, props, values, image, images, source_art=None):
         _box(mesh, (root[0], root[1], 0), (0.48, 0.48, 0.66), mats["gray"])
         right = _screen_xy(93, 222, 0)
         _box(mesh, (right[0], right[1], 0), (0.45, 0.44, 0.64), mats["gray"])
-        tray = _screen_xy(39, 181, 0.66)
+        tray = (root[0] - 0.072, root[1] - 0.058)
         _box(mesh, (tray[0], tray[1], 0.66), (0.31, 0.27, 0.045), mats["black"])
-        plant = _screen_xy(41, 173, 0.705)
+        plant = (tray[0], tray[1])
         top, soil = _lathe_pot(
             mesh, plant[:2], 0.705, 0.16, 0.105, mats["wood"], mats["soil"], sides=10
         )
         _greenery(mesh, soil, 223, (31, 145, 54, 165), mats, 12, 2601, (0.05, 0.11))
         # Two distinct blue liquid bottles and the lidded tool case are source-observed.
-        for dx, height in ((66, 0.38), (78, 0.34)):
-            bx, by, _ = _screen_xy(dx, 172, 0.66)
-            _bottle(mesh, (bx, by), 0.64, height, 0.042, mats["blue"], mats["white"])
-        case = _screen_xy(96, 187, 0.64)
-        _box(mesh, (case[0], case[1], 0.64), (0.43, 0.26, 0.22), mats["wood"])
+        for dx, dy, height in ((0.13, -0.132, 0.38), (0.066, -0.092, 0.34)):
+            _bottle(
+                mesh,
+                (root[0] + dx, root[1] + dy),
+                0.66,
+                height,
+                0.039,
+                mats["blue"],
+                mats["white"],
+            )
+        case = (right[0], right[1] + 0.008)
+        case_color = _solid(images, name + "_case", (143, 72, 56))
+        lid_color = _solid(images, name + "_case_lid", (165, 82, 62))
+        _box(mesh, (case[0], case[1], 0.638), (0.414, 0.254, 0.153), case_color)
+        _box(mesh, (case[0], case[1], 0.788), (0.428, 0.266, 0.051), lid_color)
         _rod(
             mesh,
-            (case[0] - 0.20, case[1] + 0.132, 0.80),
-            (case[0] + 0.20, case[1] + 0.132, 0.80),
+            (case[0] - 0.20, case[1] + 0.131, 0.787),
+            (case[0] + 0.20, case[1] + 0.131, 0.787),
             0.003,
             mats["darkgreen"],
             5,
         )
-        _box(
-            mesh, (case[0], case[1] - 0.015, 0.86), (0.12, 0.025, 0.025), mats["white"]
-        )
-        scissors = _screen_xy(47, 186, 0.66)
+        for dx in (-0.053, 0.053):
+            _box(
+                mesh,
+                (case[0] + dx, case[1], 0.836),
+                (0.018, 0.034, 0.036),
+                mats["metal"],
+            )
+        _box(mesh, (case[0], case[1], 0.865), (0.12, 0.022, 0.013), mats["white"])
+        scissors = (root[0] + 0.051, root[1] + 0.128)
         _shears(mesh, scissors[:2], 0.656, mats["metal"], mats["pink"])
         planter = _screen_xy(65, 234, 0)
         _box(mesh, (planter[0], planter[1], 0), (0.33, 0.31, 0.36), mats["tan"])
