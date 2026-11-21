@@ -1,4 +1,4 @@
-"""Source-matched estate double sink counter and its separate floor plate."""
+"""Estate 39 raised rectangular sink and its separate floor plate."""
 
 import math
 
@@ -95,88 +95,28 @@ def _prism(mesh, cx, cy, rx, ry, corner, z0, z1, mat):
         mesh.face([low[i], low[j], high[j], high[i]], mat)
 
 
-def _basin(mesh, cx, cy, metal, inside, floor, rim):
-    """Closed bowl shell with a real upper opening and inset flat well."""
-    outside_bottom = _ring(cx, cy, 0.165, 0.154, 0.052, 0.788)
-    outside_rim = _ring(cx, cy, 0.205, 0.183, 0.061, 0.893)
-    inside_rim = _ring(cx, cy, 0.177, 0.155, 0.050, 0.893)
-    inside_floor = _ring(cx, cy, 0.139, 0.111, 0.039, 0.816)
-    mesh.face(list(reversed(outside_bottom)), metal)
+def _counter_shell(mesh, counter, back_y, metal, inside, floor, rim):
+    cx, cy = 0, 0.018
+    bottom = _ring(cx, 0, 0.485, 0.325, 0.018, 0.760)
+    deck = _ring(cx, 0, 0.485, 0.325, 0.018, 0.893)
+    for ring in (bottom, deck):
+        for i in (0, 1, 2, 7):
+            x, y, z = ring[i]
+            ring[i] = (x, back_y + (0.018 if i in (2, 7) else 0), z)
+    mount = _ring(cx, cy, 0.386, 0.214, 0.032, 0.893)
+    lip = _ring(cx, cy, 0.386, 0.214, 0.032, 1.009)
+    inner_lip = _ring(cx, cy, 0.344, 0.173, 0.023, 1.009)
+    well = _ring(cx, cy, 0.287, 0.122, 0.020, 0.855)
+
+    mesh.face(bottom[::-1], counter)
     for i in range(8):
         j = (i + 1) % 8
-        mesh.face(
-            [outside_bottom[i], outside_bottom[j], outside_rim[j], outside_rim[i]],
-            metal,
-        )
-        mesh.face([outside_rim[i], outside_rim[j], inside_rim[j], inside_rim[i]], rim)
-        mesh.face(
-            [inside_rim[i], inside_rim[j], inside_floor[j], inside_floor[i]], inside
-        )
-    mesh.face(inside_floor, floor)
-
-
-def _counter_slab(mesh, counter, back_y, z0=0.760, z1=0.893):
-    x0, x1, y0, y1 = -0.485, 0.485, back_y, 0.325
-    xs = [x0, -0.33, -0.03, 0.03, 0.33, x1]
-    ys = [y0, -0.105, 0.105, y1]
-    perimeter = [(x, y0) for x in xs]
-    perimeter += [(x1, y) for y in ys[1:]]
-    perimeter += [(x, y1) for x in reversed(xs[:-1])]
-    perimeter += [(x0, y) for y in reversed(ys[1:-1])]
-    center = ((x0 + x1) / 2, (y0 + y1) / 2, z0)
-    for i, point in enumerate(perimeter):
-        nxt = perimeter[(i + 1) % len(perimeter)]
-        mesh.face([center, (nxt[0], nxt[1], z0), (point[0], point[1], z0)], counter)
-    for a, b in zip(perimeter, perimeter[1:] + perimeter[:1]):
-        mesh.face(
-            [(a[0], a[1], z0), (b[0], b[1], z0), (b[0], b[1], z1), (a[0], a[1], z1)],
-            counter,
-        )
-    for xi in range(len(xs) - 1):
-        for yi in range(len(ys) - 1):
-            cx, cy = (xs[xi] + xs[xi + 1]) * 0.5, (ys[yi] + ys[yi + 1]) * 0.5
-            in_basin = any(
-                abs(cx - bx) < 0.14 and abs(cy) < 0.10 for bx in (-0.18, 0.18)
-            )
-            if in_basin:
-                continue
-            mesh.face(
-                [
-                    (xs[xi], ys[yi], z1),
-                    (xs[xi + 1], ys[yi], z1),
-                    (xs[xi + 1], ys[yi + 1], z1),
-                    (xs[xi], ys[yi + 1], z1),
-                ],
-                counter,
-            )
-
-
-def _rect_basin(mesh, cx, metal, inside, floor, rim):
-    outer_top = [
-        (round(cx - 0.15, 3), -0.105, 0.893),
-        (round(cx + 0.15, 3), -0.105, 0.893),
-        (round(cx + 0.15, 3), 0.105, 0.893),
-        (round(cx - 0.15, 3), 0.105, 0.893),
-    ]
-    raised = [(x, y, 0.957) for x, y, _ in outer_top]
-    inner_top = [
-        (cx - 0.126, -0.081, 0.957),
-        (cx + 0.126, -0.081, 0.957),
-        (cx + 0.126, 0.081, 0.957),
-        (cx - 0.126, 0.081, 0.957),
-    ]
-    inner_floor = [
-        (cx - 0.103, -0.061, 0.816),
-        (cx + 0.103, -0.061, 0.816),
-        (cx + 0.103, 0.061, 0.816),
-        (cx - 0.103, 0.061, 0.816),
-    ]
-    for i in range(4):
-        j = (i + 1) % 4
-        mesh.face([outer_top[i], outer_top[j], raised[j], raised[i]], metal)
-        mesh.face([raised[i], raised[j], inner_top[j], inner_top[i]], rim)
-        mesh.face([inner_top[i], inner_top[j], inner_floor[j], inner_floor[i]], inside)
-    mesh.face(inner_floor, floor)
+        mesh.face((bottom[i], bottom[j], deck[j], deck[i]), counter)
+        mesh.face((deck[i], deck[j], mount[j], mount[i]), counter)
+        mesh.face((mount[i], mount[j], lip[j], lip[i]), metal)
+        mesh.face((lip[i], lip[j], inner_lip[j], inner_lip[i]), rim)
+        mesh.face((inner_lip[i], inner_lip[j], well[j], well[i]), inside)
+    mesh.face(well, floor)
 
 
 def _cylinder(mesh, x, y, z, radius, height, mat, sides=10):
@@ -367,7 +307,6 @@ def make(owner, name, props, values, image, images, source_art=None):
     cabinet = _material(images, name + "_cabinet", cabinet_rgb)
     counter = _material(images, name + "_counter", counter_rgb)
     rim = _material(images, name + "_rim", rim_rgb)
-    basin = _material(images, name + "_basin", basin_rgb)
     drain = _material(images, name + "_drain", tuple(max(0, c - 38) for c in basin_rgb))
     chrome = _material(images, name + "_chrome", chrome_rgb)
     _material(images, "plate_edge", (57, 64, 65))
@@ -393,7 +332,11 @@ def make(owner, name, props, values, image, images, source_art=None):
         0.770,
         cabinet,
     )
-    _counter_slab(mesh, counter, back_y)
+    basin_wall = _material(images, name + "_basin_wall", tuple(round(c * 0.77) for c in basin_rgb))
+    basin_floor = _material(images, name + "_basin_floor", tuple(min(255, round(c * 1.24)) for c in basin_rgb))
+    _counter_shell(mesh, counter, min(back_y, -0.225), rim, basin_wall, basin_floor, rim)
+    mesh.box(-0.052, 0.052, -0.024, 0.006, 0.853, 0.861, chrome)
+    mesh.box(-0.040, 0.040, -0.019, 0.001, 0.860, 0.863, drain)
     shift_u, shift_v = ORIENTATION_SHIFTS[facing]
     if facing in {"S", "N"}:
         support_y = (
@@ -409,19 +352,15 @@ def make(owner, name, props, values, image, images, source_art=None):
         )
     mesh.box(-0.29, 0.29, support_y, back_y + 0.014, lower_z + 0.04, 0.745, cabinet)
 
-    # Two basin shells meet rectangular countertop apertures at their rims.
-    for cx in (-0.18, 0.18):
-        _rect_basin(mesh, cx, cabinet, basin, basin, rim)
-
     # Source-visible raised silver mixer and short dark control at the central rim.
-    _cylinder(mesh, 0.0, 0.204, 0.888, 0.024, 0.060, chrome, 10)
-    _rod(mesh, (0.0, 0.204, 0.943), (0.0, 0.204, 1.160), 0.015, chrome, 10)
-    _rod(mesh, (0.0, 0.204, 1.160), (0.0, 0.150, 1.200), 0.015, chrome, 10)
-    _rod(mesh, (0.0, 0.150, 1.200), (0.0, 0.045, 1.200), 0.015, chrome, 10)
+    _cylinder(mesh, 0.0, 0.245, 0.888, 0.024, 0.060, chrome, 10)
+    _rod(mesh, (0.0, 0.245, 0.943), (0.0, 0.245, 1.160), 0.015, chrome, 10)
+    _rod(mesh, (0.0, 0.245, 1.160), (0.0, 0.190, 1.200), 0.015, chrome, 10)
+    _rod(mesh, (0.0, 0.190, 1.200), (0.0, 0.045, 1.200), 0.015, chrome, 10)
     _rod(mesh, (0.0, 0.045, 1.200), (0.0, 0.015, 1.174), 0.013, chrome, 10)
     for point in (
-        (0.0, 0.204, 1.160),
-        (0.0, 0.150, 1.200),
+        (0.0, 0.245, 1.160),
+        (0.0, 0.190, 1.200),
         (0.0, 0.045, 1.200),
         (0.0, 0.015, 1.174),
     ):
@@ -432,5 +371,5 @@ def make(owner, name, props, values, image, images, source_art=None):
     mesh.faces = plate.faces + mesh.faces
     return (
         mesh,
-        "Estate double sink counter with wall-supported dark cabinet, white slab, twin open recessed basins, source-visible mixer/control, and a separate source-shaped floor plate",
+        "Estate sink with wall-supported dark cabinet, white slab, one raised rectangular basin and drain, silver mixer, and separate source-shaped floor plate",
     )

@@ -67,10 +67,10 @@ def _counter_shell(mesh, wood, edge, dark, basin, drain):
     band0 = _ring(cx, cy, 0.400, 0.400, 0.030, 0.405)
     band1 = _ring(cx, cy, 0.400, 0.400, 0.030, 0.419)
     counter1 = _ring(cx, cy, 0.400, 0.400, 0.030, 0.445)
-    rim_outer = _ring(cx, cy, 0.286, 0.256, 0.028, 0.445)
-    rim_top = _ring(cx, cy, 0.286, 0.256, 0.028, 0.512)
-    rim_inner = _ring(cx, cy, 0.259, 0.229, 0.023, 0.512)
-    bowl0 = _ring(cx, cy, 0.233, 0.202, 0.020, 0.423)
+    rim_outer = _ring(cx, cy, 0.332, 0.265, 0.028, 0.445)
+    rim_top = _ring(cx, cy, 0.332, 0.265, 0.028, 0.552)
+    rim_inner = _ring(cx, cy, 0.299, 0.233, 0.023, 0.552)
+    bowl0 = _ring(cx, cy, 0.247, 0.166, 0.020, 0.421)
     mesh.face(list(reversed(counter0)), wood)
     for i in range(8):
         j = (i + 1) % 8
@@ -80,11 +80,11 @@ def _counter_shell(mesh, wood, edge, dark, basin, drain):
         mesh.face([counter1[i], counter1[j], rim_outer[j], rim_outer[i]], wood)
         mesh.face([rim_outer[i], rim_outer[j], rim_top[j], rim_top[i]], dark)
         mesh.face([rim_top[i], rim_top[j], rim_inner[j], rim_inner[i]], dark)
-        mesh.face([rim_inner[i], rim_inner[j], bowl0[j], bowl0[i]], dark)
+        mesh.face([rim_inner[i], rim_inner[j], bowl0[j], bowl0[i]], basin)
     mesh.face(bowl0, basin)
 
     # Drain is a shallow, dark round fitting centered on the basin floor.
-    mesh.frustum(cx, cy, 0.422, 0.018, 0.018, 0.005, drain, sides=12)
+    mesh.frustum(cx, cy, 0.421, 0.026, 0.026, 0.005, drain, sides=12)
 
 
 def _cyl_z(mesh, x, y, z0, z1, r, mat, sides=10):
