@@ -6,6 +6,7 @@ from PIL import Image
 
 from model_geometry import Mesh
 from mesh_clip import clean_polygon, clip_polygon
+from estate_tabletop.light_arsenal_counter_s import _reflect_diagonal
 
 
 OWNER = "Estate 39"
@@ -147,8 +148,8 @@ def _whole(images, source_art):
     m = Mesh()
     x0, x1 = -0.375, 1.50
     y0, y1 = -0.25, 0.25
-    # Four narrow rectangular steel uprights form the complete open support frame.
-    post = 0.025
+    # The folded uprights on the source are visibly wider at the shelf ends.
+    post = 0.043
     for x in (x0, x1):
         for y in (y0 + post / 2, y1 - post / 2):
             _box(
@@ -156,6 +157,7 @@ def _whole(images, source_art):
                 (x - post / 2, x + post / 2, y - post / 2, y + post / 2, 0, 1.535),
                 k["frame"],
             )
+    _box(m, (0.47, 0.53, y0, y0 + post, 0, 1.535), k["frame"])
     # Thin solid metal plates with folded front and rear returns; the returns meet the posts.
     for level in LEVELS:
         top = level + 0.035
@@ -180,7 +182,7 @@ def _whole(images, source_art):
     # White-edged color tags are separate finite plates fixed to the near shelf returns.
     for level in LEVELS:
         for x, color in LABELS:
-            width, height = 0.255, 0.082
+            width, height = 0.188, 0.070
             zc = level + 0.025
             backing = (
                 x - width / 2,
@@ -198,8 +200,8 @@ def _whole(images, source_art):
                 zc - height / 2 + 0.010,
                 zc + height / 2 - 0.010,
             )
-            m.add(_tilted_box(backing, k["white"], 0.40))
-            m.add(_tilted_box(fill, k[color], 0.40))
+            m.add(_tilted_box(backing, k["white"], 0.17))
+            m.add(_tilted_box(fill, k[color], 0.17))
     return m
 
 
@@ -231,11 +233,11 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError("The source art is required for sampled steel finishes")
     full = _whole(images, source_art)
     facing = props["Facing"]
-    world = full.transformed(degrees=90 if facing == "E" else 0)
+    world = _reflect_diagonal(full) if facing == "E" else full
     gx, gy = map(int, props.get("SpriteGridPos", "0,0").split(","))
     local_world = world.transformed(dx=-gx, dy=-gy)
     section = _partition_local(local_world, 1 if facing == "E" else 0, gx + gy, SEAM)
     return (
         section,
-        "Source-fitted open three-tier steel rack, four corner uprights, three colored shelf tags per tier",
+        "Open three-tier steel rack with corner uprights, rear center support and flush shelf tags",
     )

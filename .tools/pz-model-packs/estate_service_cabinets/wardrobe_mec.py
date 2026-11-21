@@ -292,14 +292,19 @@ def _map_cloth_print(mesh, material):
 
 def _umbrella(mesh, x, y, mat, variant):
     shaft = (x, y, 0.660)
-    top = (x + (0.009 if variant else -0.007), y, 1.036)
-    mesh.segment(shaft, top, 0.007, mat["shaft"], 8)
+    direction = 1 if variant else -1
+    top = (x + 0.013 * direction, y, 1.041 if variant else 1.093)
+    mesh.segment(shaft, top, 0.016, mat["shaft"], 8)
+    handle = (top[0] + 0.025 * direction, y, top[2] + 0.027)
+    mesh.segment(top, handle, 0.011, mat["cloth_light"], 6)
+    mesh.segment(handle, (handle[0] + 0.023 * direction, y, handle[2] - 0.017),
+                 0.011, mat["cloth_light"], 6)
     base = mat["cloth_blue"] if variant else mat["cloth"]
     middle = mat["cloth_light"] if variant else mat["cloth_blue"]
     tip = mat["cloth_pink"]
     mesh.frustum(x, y, 0.624, 0.076, 0.054, 0.079, base, 8)
     mesh.frustum(x, y, 0.700, 0.054, 0.031, 0.081, middle, 8)
-    mesh.frustum(x, y, 0.778, 0.031, 0.009, 0.046, tip, 8)
+    mesh.frustum(x, y, 0.778, 0.031, 0.015, 0.068, tip, 8)
     mesh.segment((x, y, 0.628), (x, y, 0.641), 0.004, mat["frame"], 6)
     for k in range(3):
         yy = y + (k - 1) * 0.011
@@ -450,7 +455,7 @@ def _source_fit_xy(mesh):
             (
                 center_x + 0.94 * (x - center_x),
                 center_y + 0.94 * (y - center_y) + 1 / 64,
-                z,
+                z * 1.18,
             )
             for x, y, z in points
         ]
