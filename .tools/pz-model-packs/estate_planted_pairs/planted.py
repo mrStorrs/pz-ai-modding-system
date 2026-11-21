@@ -125,32 +125,47 @@ def point_at(u, v, z):
 
 
 def glaze(images, name, label, canvas, ceramic, u, v, radius, height):
-    base = BASE[ceramic]
+    fallback = BASE[ceramic]
     key = f"estate_plant_pair_{name}_{label}_glaze"
-    field = Image.new("RGBA", canvas.size)
-    span = radius * 91
-    top = v - height * SCALE - radius * 45
-    data = []
-    for i, (r, g, b, a) in enumerate(canvas.getdata()):
-        x, y = i % 128, i // 128
-        rgb = (r, g, b)
-        within = abs(x - u) < span + 4 and top <= y <= v + radius * 44
+    span = radius * 72
+    top = v - height * SCALE - radius * 22
+    bounds = (
+        max(0, round(u - span)),
+        max(0, round(top)),
+        min(128, round(u + span)),
+        min(256, round(v + radius * 22)),
+    )
+    samples = []
+    for r, g, b, alpha in canvas.crop(bounds).getdata():
         if ceramic == "terracotta":
-            ceramic_pixel = r > g * 1.22 and g > b * 1.05 and 53 < r < 196
+            valid = r > g * 1.17 and g > b * 1.05 and 57 < r < 200
         else:
-            ceramic_pixel = max(rgb) - min(rgb) < 73 and min(rgb) > (
-                65 if ceramic == "gray" else 113
+            valid = max(r, g, b) - min(r, g, b) < 47 and min(r, g, b) > (
+                62 if ceramic == "gray" else 134
             )
-        if within and a >= 190 and ceramic_pixel:
-            color = tuple(
-                round(src * 0.76 + fallback * 0.24)
-                for src, fallback in zip(shade(rgb, 1.12), base)
+        if alpha >= 175 and valid:
+            samples.append((r, g, b))
+    base = (
+        tuple(
+            round(fallback[c] * 0.60 + median(p[c] for p in samples) * 0.44)
+            for c in range(3)
+        )
+        if samples
+        else fallback
+    )
+    texture = Image.new("RGBA", (48, 64))
+    for y in range(64):
+        for x in range(48):
+            angle = x * 2 * pi / 47
+            gain = (
+                1 + 0.032 * sin(angle * 4 + y * 0.26) + 0.023 * sin(y / 8 + angle * 6)
             )
-        else:
-            color = base
-        data.append((*color, 255))
-    field.putdata(data)
-    images[key] = field
+            if y < 2 and ceramic != "gray":
+                gain += 0.045
+            if y > 58:
+                gain -= 0.045
+            texture.putpixel((x, y), (*shade(base, gain), 255))
+    images[key] = texture
     return key
 
 
@@ -174,25 +189,18 @@ def vessel(mesh, x, y, radius, h, profile, outer, inside, dirt, finish):
     part = Mesh()
     part.face(list(reversed(rings[0])), outer)
     for step, (low, high) in enumerate(zip(rings, rings[1:])):
-        mat = inside if step >= len(PROFILES[profile]) else outer
+        mat = inside if step >= len(PROFILES[profile]) else finish
+        low_v, high_v = (1 - ring[0][2] / h for ring in (low, high))
         for i in range(sides):
             j = (i + 1) % sides
-            part.face([low[i], low[j], high[j], high[i]], mat)
+            u0, u1 = i / sides, (i + 1) / sides
+            part.face(
+                [low[i], low[j], high[j], high[i]],
+                mat,
+                [(u0, low_v), (u1, low_v), (u1, high_v), (u0, high_v)],
+            )
     part.face(rings[-1], inside)
-    part.smooth({outer})
-    for i, (points, material, uv) in enumerate(part.faces):
-        if material != outer or i == 0:
-            continue
-        front = tuple(sum(point[k] for point in points) / len(points) for k in range(2))
-        if front[0] + front[1] > x + y:
-            uv = [
-                (
-                    max(0, min(1, (63.5 + 64 * (px - py)) / 127)),
-                    max(0, min(1, (223.5 + 32 * (px + py) - SCALE * pz) / 255)),
-                )
-                for px, py, pz in points
-            ]
-            part.faces[i] = (points, finish, uv)
+    part.smooth({finish, inside})
     mesh.add(part)
     soil_z = h - 0.049
     mesh.frustum(
@@ -309,21 +317,19 @@ def grow(mesh, images, name, tag, x, y, z, seeds, wood, leafy, dense):
     bark = tile(images, name, tag + "_stalk", wood)
     if dense:
         color = tile(images, name, tag + "_crown", shade(leafy, 1.12), True)
-        for i in range(2 if tag == "small" else 3):
-            angle = i * 2 * pi / 3 + 0.32
-            radius = 0.104 if tag == "large" else 0.068
-            height = (
-                (0.46 + 0.17 * (i % 2)) if tag == "large" else (0.20 + 0.069 * (i % 2))
-            )
+        for i in range(4 if tag == "small" else 7):
+            angle = i * 2.399963 + 0.32
+            radius = (0.097 + 0.031 * sin(i * 1.92)) if tag == "large" else 0.068
+            height = (0.28 + 0.105 * i) if tag == "large" else (0.12 + 0.073 * i)
             center = (x + radius * cos(angle), y + radius * sin(angle), z + height)
             shoot(mesh, (x, y, z - 0.020 + i * 0.001), center, 0.007, bark, 3)
-            scale = 1 if tag == "large" else 0.79
+            scale = (1.03 - 0.052 * i) if tag == "large" else 0.79
             mesh.ellipsoid(
                 *center, 0.153 * scale, 0.132 * scale, 0.160 * scale, color, 6, 2
             )
     for i, (density, u, v, rgb, flower) in enumerate(seeds):
         d = (u - 64) / 64
-        diagonal = x + y + 0.142 * sin(i * 2.399)
+        diagonal = x + y + (0.246 if tag == "large" else 0.158) * sin(i * 2.399)
         point = (
             (diagonal + d) / 2,
             (diagonal - d) / 2,
@@ -338,7 +344,7 @@ def grow(mesh, images, name, tag, x, y, z, seeds, wood, leafy, dense):
         length = (
             (0.063 + 0.007 * sqrt(density))
             if flower
-            else (0.119 + 0.008 * sqrt(density))
+            else (0.088 + 0.006 * sqrt(density))
         )
         shoot_base = lerp(root, point, 0.76)
         if flower:
@@ -370,29 +376,29 @@ def grow(mesh, images, name, tag, x, y, z, seeds, wood, leafy, dense):
                     mesh,
                     lerp(shoot_base, point, 0.93 - j * 0.13),
                     tip,
-                    length * 0.32,
+                    length * 0.30,
                     material,
                 )
 
 
 def strap(mesh, a, b, c, d, width, material):
     path = (a, b, c, d)
-    widths = (0.43, 1, 0.70, 0.11)
+    widths = (0.48, 1, 0.76, 0.14)
+    side = norm(cross((0, 0, 1), tuple(q - p for p, q in zip(a, b))))
     rings = []
     for i, center in enumerate(path):
         unit = norm(
             tuple(q - p for p, q in zip(path[max(0, i - 1)], path[min(3, i + 1)]))
         )
-        side = norm(cross((0, 0, 1), unit))
         dorsal = cross(unit, side)
         rings.append(
             [
                 tuple(p + ac * s + bc * t for p, s, t in zip(center, side, dorsal))
                 for ac, bc in (
                     (width * widths[i], 0),
-                    (0, 0.007),
+                    (0, 0.013),
                     (-width * widths[i], 0),
-                    (0, -0.004),
+                    (0, -0.008),
                 )
             ]
         )
@@ -400,7 +406,8 @@ def strap(mesh, a, b, c, d, width, material):
     for first, second in zip(rings, rings[1:]):
         for i in range(4):
             j = (i + 1) % 4
-            mesh.face([first[i], first[j], second[j], second[i]], material)
+            mesh.face([first[i], first[j], second[j]], material)
+            mesh.face([first[i], second[j], second[i]], material)
     mesh.face(rings[-1], material)
 
 
@@ -419,11 +426,11 @@ def dracaena(mesh, images, name, x, y, z):
         a = (x + dx * 0.4, y + dy * 0.4, z - 0.029)
         end = (x + dx, y + dy, z + h)
         shoot(mesh, a, end, 0.012 if j < 2 else 0.009, stem)
-        for i in range(5):
-            angle = i * 2 * pi / 5 + j * 0.82
+        for i in range(7 if j < 2 else 6):
+            angle = i * 2.399963 + j * 0.82
             height = 0.019 + i % 3 * 0.079
             anchor = lerp(a, end, 1 - height / h)
-            side = 0.194 + i % 3 * 0.037 if j < 2 else 0.160 + i % 3 * 0.026
+            side = 0.226 + i % 3 * 0.037 if j < 2 else 0.174 + i % 3 * 0.029
             ridge = (
                 anchor[0] + side * 0.47 * cos(angle),
                 anchor[1] + side * 0.47 * sin(angle),
@@ -435,9 +442,9 @@ def dracaena(mesh, images, name, x, y, z):
                 anchor[2] - 0.010,
             )
             tip = (
-                anchor[0] + side * cos(angle),
-                anchor[1] + side * sin(angle),
-                anchor[2] - 0.332 - i % 2 * 0.076,
+                anchor[0] + side * 0.78 * cos(angle + 0.14),
+                anchor[1] + side * 0.78 * sin(angle + 0.14),
+                anchor[2] - 0.387 - i % 2 * 0.072,
             )
             strap(
                 mesh,
@@ -445,8 +452,47 @@ def dracaena(mesh, images, name, x, y, z):
                 ridge,
                 middle,
                 tip,
-                0.046 if j < 2 else 0.037,
+                0.044 if j < 2 else 0.034,
                 green if i % 3 else dark,
+            )
+
+
+def add_clustered_flowers(mesh, images, name, family, label, root, bloom, leafy):
+    berry = family in ("white_berries", "red_berries")
+    lavender = family == "lavender" and label == "large"
+    if not berry and not lavender:
+        return
+    x, y, z = root
+    stalk = tile(images, name, label + "_flower_stalk", shade(leafy, 0.90))
+    bright = tile(images, name, label + "_flower_tips", shade(bloom, 1.18), True)
+    for index in range(11 if label == "large" else 9):
+        angle = index * 2.399963
+        radius = (
+            0.10 + 0.07 * (index % 3) / 2
+            if label == "large"
+            else 0.070 + 0.027 * (index % 2)
+        )
+        height = (
+            0.31 + 0.49 * index / 10 if label == "large" else 0.11 + 0.22 * index / 8
+        )
+        if lavender:
+            height += 0.09
+        tip = (x + radius * cos(angle), y + radius * sin(angle), z + height)
+        shoot(mesh, root, tip, 0.0048, stalk, 4)
+        for knot in range(3 if lavender else 2):
+            lift = -0.058 * knot if lavender else 0.031 * knot
+            dx = 0.021 * cos(angle + knot * pi)
+            dy = 0.021 * sin(angle + knot * pi)
+            mesh.ellipsoid(
+                tip[0] + dx,
+                tip[1] + dy,
+                tip[2] + lift,
+                0.027 if lavender else 0.022,
+                0.022 if lavender else 0.021,
+                0.035 if lavender else 0.020,
+                bright,
+                5,
+                2,
             )
 
 
@@ -476,7 +522,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         else:
             sites = plant_sites(canvas, data, other, color, (bloom,), label == "small")
             seeds = occupy(
-                sites, 17 if label == "large" else 9, 8 if label == "large" else 5
+                sites, 26 if label == "large" else 13, 15 if label == "large" else 8
             )
             bark = (
                 (91, 64, 45)
@@ -487,6 +533,9 @@ def make(owner, name, props, values, image, images, source_art=None):
                 label == "small" or family != "lavender"
             )
             grow(mesh, images, name, label, x, y, z, seeds, bark, color, dense)
+            add_clustered_flowers(
+                mesh, images, name, family, label, (x, y, z), bloom, color
+            )
     return (
         mesh,
         f"Paired planted {family.replace('_', ' ')} display with open ceramic vessels and rooted foliage",
