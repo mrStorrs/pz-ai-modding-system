@@ -2,6 +2,7 @@
 
 import hashlib
 import math
+import random
 import sys
 from pathlib import Path
 
@@ -34,7 +35,6 @@ EXPECTED = {
 }
 PREFIX = "estate_white_corner_counter_"
 CAMERA_K = 78.383666
-PAD_X, PAD_Y = 64, 64
 FLOOR, BODY_TOP, TOP = 0.0, 0.78, 0.90
 NOTCH = 0.12
 SOURCE_FIT = {"N": (-0.5, 1.5), "E": (0.0, 1.5), "S": (-1.0, 1.5), "W": (-2.0, 1.5)}
@@ -58,11 +58,8 @@ def profile(scale=1.0):
 def projection_image(image, values, key, images):
     if key in images:
         return
-    canvas = Image.new("RGBA", (256, 384), (24, 24, 24, 255))
-    source = Image.new("RGBA", (values[6], values[7]), (0, 0, 0, 0))
-    source.alpha_composite(image.convert("RGBA"), (values[4], values[5]))
-    canvas.alpha_composite(source, (PAD_X, PAD_Y))
-    canvas.putalpha(255)
+    canvas = Image.new("RGBA", (128, 256), (24, 24, 24, 255))
+    canvas.alpha_composite(image.convert("RGBA"), (values[4], values[5]))
     images[key] = canvas
     visible_dark = [
         p[:3] for p in image.convert("RGBA").getdata() if p[3] > 127 and max(p[:3]) < 88
@@ -80,7 +77,7 @@ def local_uv(point):
     x, y, z = point
     px = 64 + 64 * (x - y)
     py = 224 + 32 * (x + y) - CAMERA_K * z
-    return ((px + PAD_X - 0.5) / 255, (py + PAD_Y - 0.5) / 383)
+    return (min(1, max(0, (px - 0.5) / 127)), min(1, max(0, (py - 0.5) / 255)))
 
 
 def face(mesh, points, source_material, dark_material):
@@ -196,7 +193,7 @@ def door_leaf(mesh, start, end, surface_mat, edge_mat, dark_mat):
     oriented_box(mesh, inset_a, inset_b, 0.006, 0.123, 0.702, surface_mat, dark_mat)
 
 
-def counter_mesh(key, dark):
+def counter_mesh(key, dark, interior, trim, panel):
     mesh = Mesh()
     # A short tapered plinth transitions into the source-measured full-height carcass.
     shell(mesh, [(FLOOR, 0.94), (0.045, 0.94), (0.10, 1.0), (BODY_TOP, 1.0)], key, dark)
@@ -205,25 +202,25 @@ def counter_mesh(key, dark):
 
     # The source's S-facing open cabinet has two leaves hinged at the re-entrant corner.
     # The leaves swing into the void between the two L arms; the rest of the facings hide them.
-    door_leaf(mesh, (0.22, 0.22), (0.48, 0.145), key, key, dark)
-    door_leaf(mesh, (0.22, 0.22), (0.145, 0.48), key, key, dark)
+    door_leaf(mesh, (0.22, 0.22), (0.48, 0.145), panel, trim, interior)
+    door_leaf(mesh, (0.22, 0.22), (0.145, 0.48), panel, trim, interior)
     # A diagonal rear panel closes the observed dark cabinet cavity behind the open leaves.
-    oriented_box(mesh, (0.12, 0.32), (0.32, 0.12), 0.025, 0.08, BODY_TOP, key, dark)
+    oriented_box(mesh, (0.12, 0.32), (0.32, 0.12), 0.025, 0.08, BODY_TOP, interior, interior)
     # The central spine and hinge bridge the leaves into both carcass returns.
-    oriented_box(mesh, (0.12, 0.12), (0.22, 0.22), 0.034, 0.08, 0.75, key, dark)
-    vertical_box(mesh, 0.20, 0.24, 0.20, 0.24, 0.08, 0.75, key, dark)
-    mesh.ellipsoid(0.405, 0.187, 0.43, 0.012, 0.012, 0.012, key, sides=8, rings=4)
-    mesh.ellipsoid(0.187, 0.405, 0.43, 0.012, 0.012, 0.012, key, sides=8, rings=4)
+    oriented_box(mesh, (0.12, 0.12), (0.22, 0.22), 0.034, 0.08, 0.75, interior, interior)
+    vertical_box(mesh, 0.20, 0.24, 0.20, 0.24, 0.08, 0.75, interior, interior)
+    mesh.ellipsoid(0.405, 0.187, 0.43, 0.012, 0.012, 0.012, trim, sides=8, rings=4)
+    mesh.ellipsoid(0.187, 0.405, 0.43, 0.012, 0.012, 0.012, trim, sides=8, rings=4)
     return mesh
 
 
-def orient_projected(mesh, degrees, material, dark, facing):
+def orient_projected(mesh, degrees, material, dark, stone, facing):
     out = Mesh()
     c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
     du, dv = SOURCE_FIT[facing]
     dx = du / 128 + dv / 64
     dy = -du / 128 + dv / 64
-    for points, _old_material, _uv in mesh.faces:
+    for points, old_material, uv in mesh.faces:
         world = [
             (
                 SOURCE_SCALE_XY * (x * c - y * s) + dx,
@@ -239,7 +236,16 @@ def orient_projected(mesh, degrees, material, dark, facing):
             a[2] * b[0] - a[0] * b[2],
             a[0] * b[1] - a[1] * b[0],
         )
-        if n[0] * 0.519615 + n[1] * 0.69282 + n[2] * 0.5 > 1e-10:
+        if old_material not in (material, dark):
+            out.face(world, old_material, uv)
+        elif all(p[2] >= BODY_TOP for p in points):
+            out.face(world, stone, [
+                (x + 0.5, y + 0.5) if n[2] > 0 else (
+                    (x if abs(n[1]) > abs(n[0]) else y) + 0.5, (TOP - z) / (TOP - BODY_TOP)
+                )
+                for x, y, z in points
+            ])
+        elif n[0] * 0.519615 + n[1] * 0.69282 + n[2] * 0.5 > 1e-10:
             out.face(world, material, [local_uv(p) for p in world])
         else:
             out.face(world, dark, [(0.5, 0.5)] * len(world))
@@ -272,9 +278,34 @@ def make(owner, name, props, values, image, images, source_art=None):
     dark = PREFIX + "dark_" + facing
     values, source = source_art[name]
     projection_image(source, values, material, images)
+    stone = PREFIX + "worktop"
+    if stone not in images:
+        _, finish = source_art["robin_cooking01_44"]
+        tones = sorted(
+            (p for p in finish.getdata() if p[3] >= 250 and min(p[:3]) >= 135
+             and max(p[:3]) - min(p[:3]) < 44),
+            key=lambda p: sum(p[:3]),
+        )
+        if not tones:
+            raise ValueError("White corner counter has no visible worktop finish")
+        rng = random.Random("Estate 39 pale stone")
+        grain = Image.new("RGBA", (32, 32))
+        grain.putdata([
+            rng.choice(tones[len(tones) // 6 : max(1, len(tones) * 5 // 6)])
+            for _ in range(32 * 32)
+        ])
+        images[stone] = grain
+    finishes = {
+        "interior": (26, 28, 28),
+        "trim": (46, 141, 137),
+        "door": (187, 193, 185),
+    }
+    for label, color in finishes.items():
+        images.setdefault(PREFIX + label, Image.new("RGBA", (2, 2), (*color, 255)))
     rotation = {"S": 0, "E": 270, "N": 180, "W": 90}[facing]
     mesh = orient_projected(
-        counter_mesh(material, dark), rotation, material, dark, facing
+        counter_mesh(material, dark, PREFIX + "interior", PREFIX + "trim", PREFIX + "door"),
+        rotation, material, dark, stone, facing
     )
     if mesh.triangles() > 5000:
         raise ValueError(f"Triangle budget exceeded: {name} {mesh.triangles()}")

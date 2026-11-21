@@ -24,7 +24,7 @@ Z0, ZTOP = 0.12, 0.90
 BODY_X0, BODY_X1 = X0 + 0.025, X1 - 0.025
 BODY_Y0, BODY_Y1 = Y0 + 0.025, Y1 - 0.025
 BODY_TOP = 0.84
-LOWER_OPENING = 0.27
+LOWER_OPENING = 0.30
 PANEL_X0, PANEL_X1 = BODY_X0 + 0.06, BODY_X1 - 0.06
 PANEL_Z0, PANEL_Z1 = 0.44, 0.78
 
@@ -415,20 +415,21 @@ def panel(m, src, images):
 
 def legs(m):
     steel = PREFIX + "leg"
-    size = 0.034
+    size = 0.043
     inset = 0.035
     put_box(
         m,
-        (BODY_X0, BODY_X1, BODY_Y0, BODY_Y0 + 0.035, 0.0, LOWER_OPENING + 0.015),
+        (BODY_X0 + 0.038, BODY_X1 - 0.038, BODY_Y0 + 0.007, BODY_Y0 + 0.030,
+         0.034, LOWER_OPENING + 0.015),
         {
             "all": PREFIX + "body_rear",
         },
     )
     for x in (BODY_X0 + inset, BODY_X1 - inset - size):
-        y = BODY_Y1 - inset - size
-        put_box(
-            m, (x, x + size, y, y + size, 0.0, LOWER_OPENING + 0.025), {"all": steel}
-        )
+        for y in (BODY_Y0 + 0.003, BODY_Y1 - inset - size):
+            put_box(
+                m, (x, x + size, y, y + size, 0.0, LOWER_OPENING + 0.025), {"all": steel}
+            )
 
 
 def build(owner, name, props, values, image, images, source_art):
