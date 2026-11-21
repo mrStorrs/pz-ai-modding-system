@@ -309,11 +309,7 @@ def _tube_path(mesh, path, radii, side, cap, sides=8):
 def _canonical_mesh(images, name, values, image, palette):
     source_key = PREFIX + name + "_source"
     images.setdefault(source_key, _opaque(_canvas(values, image)))
-    glass_key = PREFIX + name + "_glass"
-    if glass_key not in images:
-        pixels = np.asarray(_canvas(values, image).convert("RGBA")).copy()
-        pixels[pixels[:, :, 3] > 128, 3] = 0
-        images[glass_key] = Image.fromarray(pixels, "RGBA")
+    glass_key = _material(images, PREFIX + "cover_glass", (86, 170, 167), 62, (4, 4))
     source = source_key
     body = _material(images, PREFIX + "body", palette["teal"])
     body_dark = _material(images, PREFIX + "body_dark", (29, 74, 72))
@@ -336,12 +332,13 @@ def _canonical_mesh(images, name, values, image, palette):
         SUPPORT_Z,
         deck,
         0.012,
-        source,
+        body,
         body,
         body_dark,
-        top_source=False,
-        side_source=True,
     )
+    for i, (points, material, uv) in enumerate(mesh.faces):
+        if all(p[0] == x1 for p in points) or all(p[1] == y1 for p in points):
+            mesh.faces[i] = (points, source, [_source_uv(p) for p in points])
 
     px0, px1, py0, py1 = PANEL
     panel_bottom = 1.145
@@ -357,8 +354,7 @@ def _canonical_mesh(images, name, values, image, palette):
         0.006,
         lid_edge,
         glass_key,
-        lid_edge,
-        top_source=True,
+        glass_key,
     )
     side_glass = PREFIX + name + "_side_glass"
     images[side_glass] = Image.new("RGBA", (1, 1), (54, 149, 146, 78))
@@ -515,8 +511,6 @@ def make(owner, name, props, values, image, images, source_art=None):
             mapped = [_facing_point(point) for point in reversed(points)]
             if material == PREFIX + name + "_source":
                 uv = [_source_uv(point) for point in mapped]
-            elif material == PREFIX + name + "_glass":
-                uv = [_source_uv(point) for point in mapped]
             else:
                 uv = list(reversed(uv))
             normals = mesh.face_normals.get(face_index)
@@ -529,7 +523,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     if mesh.triangles() > 5000:
         raise ValueError(f"Triangle budget exceeded for {name}: {mesh.triangles()}")
     return mesh, (
-        f"{facing}-facing compact turntable: chamfered teal case, source-alpha translucent raised cover, "
+        f"{facing}-facing compact turntable: chamfered teal case and translucent raised cover, "
         f"dark vinyl platter with pale label, continuous tonearm, spindle and source-positioned controls; "
         f"Surface34 support at Z={SUPPORT_Z:.9f}; {mesh.triangles()} triangles"
     )
