@@ -971,8 +971,8 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "b749fed559fd7604520e3035ef12baeb295d01ff",
-      "installed_commit": "b749fed559fd7604520e3035ef12baeb295d01ff",
+      "review_commit": "6a341b2a2c9cb25c40cd50601801ce9f81921190",
+      "installed_commit": "6a341b2a2c9cb25c40cd50601801ce9f81921190",
       "runtime": "pending",
       "families": {
         "96afe2a80cc2": {
@@ -1842,6 +1842,36 @@
           "status": "reviewed",
           "evidence": ".runtime/model-quality/community-tipped-dumpsters-pack-review-v1",
           "review_commit": "ce9ad99fc4e0d8d494d2b01fe64d460266bdf6b2"
+        },
+        "570e69a8a78e": {
+          "label": "location_farm_accesories_spyjack_01 / Door and gate / 8\u201311",
+          "sprites": [
+            "location_farm_accesories_spyjack_01_10",
+            "location_farm_accesories_spyjack_01_11",
+            "location_farm_accesories_spyjack_01_8",
+            "location_farm_accesories_spyjack_01_9"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsCommunityTilePack3DModels-native.log"
+          ],
+          "review_commit": "6a341b2a2c9cb25c40cd50601801ce9f81921190"
+        },
+        "b50c703d880e": {
+          "label": "location_farm_accesories_spyjack_01 / Door and gate / 12\u201315",
+          "sprites": [
+            "location_farm_accesories_spyjack_01_12",
+            "location_farm_accesories_spyjack_01_13",
+            "location_farm_accesories_spyjack_01_14",
+            "location_farm_accesories_spyjack_01_15"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsCommunityTilePack3DModels-native.log"
+          ],
+          "review_commit": "6a341b2a2c9cb25c40cd50601801ce9f81921190"
         }
       },
       "companion_mods": [
@@ -6014,8 +6044,8 @@
     },
     "cjsHavenFall3DModels": {
       "source": "cjsHavenFall3DModels",
-      "review_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537",
-      "installed_commit": "b7345a0748cdd156bb89c91bb8a2b531f4cf6537",
+      "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159",
+      "installed_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159",
       "runtime": "836 bindings registered, 7 inventory probes passed",
       "families": {
         "13f62436ef55": {
@@ -8869,13 +8899,223 @@
           "status": "reviewed",
           "evidence": ".runtime/model-quality/havenfall-window-states-pack-review-v1",
           "review_commit": "2bc0d75b8b06a601f653c43931ed8c8206216cd0"
+        },
+        "aa2badfc6e9d": {
+          "label": "HavenFall-doors-01 / Door and gate / 8\u201311",
+          "sprites": [
+            "HavenFall-doors-01_10",
+            "HavenFall-doors-01_11",
+            "HavenFall-doors-01_8",
+            "HavenFall-doors-01_9"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsHavenFall3DModels-native.log"
+          ],
+          "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159"
+        },
+        "0b9e9aafba03": {
+          "label": "HavenFall-doors-01 / Door and gate / 12\u201315",
+          "sprites": [
+            "HavenFall-doors-01_12",
+            "HavenFall-doors-01_13",
+            "HavenFall-doors-01_14",
+            "HavenFall-doors-01_15"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsHavenFall3DModels-native.log"
+          ],
+          "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159"
+        },
+        "022b3c65325a": {
+          "label": "HavenFall-doors-01 / Door and gate / 16\u201319",
+          "sprites": [
+            "HavenFall-doors-01_16",
+            "HavenFall-doors-01_17",
+            "HavenFall-doors-01_18",
+            "HavenFall-doors-01_19"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsHavenFall3DModels-native.log"
+          ],
+          "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159"
+        },
+        "822268b407ac": {
+          "label": "HavenFall-doors-01 / Door and gate / 20\u201323",
+          "sprites": [
+            "HavenFall-doors-01_20",
+            "HavenFall-doors-01_21",
+            "HavenFall-doors-01_22",
+            "HavenFall-doors-01_23"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsHavenFall3DModels-native.log"
+          ],
+          "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159"
+        },
+        "d7e1bd792ad7": {
+          "label": "HavenFall-doors-01 / Door and gate / 24\u201327",
+          "sprites": [
+            "HavenFall-doors-01_24",
+            "HavenFall-doors-01_25",
+            "HavenFall-doors-01_26",
+            "HavenFall-doors-01_27"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsHavenFall3DModels-native.log"
+          ],
+          "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159"
+        },
+        "9fb88adb48df": {
+          "label": "HavenFall-doors-01 / Door and gate / 32\u201335",
+          "sprites": [
+            "HavenFall-doors-01_32",
+            "HavenFall-doors-01_33",
+            "HavenFall-doors-01_34",
+            "HavenFall-doors-01_35"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsHavenFall3DModels-native.log"
+          ],
+          "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159"
+        },
+        "6e4d2afe6c2c": {
+          "label": "HavenFall-doors-01 / Door and gate / 36\u201339",
+          "sprites": [
+            "HavenFall-doors-01_36",
+            "HavenFall-doors-01_37",
+            "HavenFall-doors-01_38",
+            "HavenFall-doors-01_39"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsHavenFall3DModels-native.log"
+          ],
+          "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159"
+        },
+        "3b7ab8a823c5": {
+          "label": "HavenFall-doors-01 / Door and gate / 80\u201383",
+          "sprites": [
+            "HavenFall-doors-01_80",
+            "HavenFall-doors-01_81",
+            "HavenFall-doors-01_82",
+            "HavenFall-doors-01_83"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsHavenFall3DModels-native.log"
+          ],
+          "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159"
+        },
+        "0fc75c65a693": {
+          "label": "HavenFall-doors-01 / Door and gate / 84\u201387",
+          "sprites": [
+            "HavenFall-doors-01_84",
+            "HavenFall-doors-01_85",
+            "HavenFall-doors-01_86",
+            "HavenFall-doors-01_87"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsHavenFall3DModels-native.log"
+          ],
+          "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159"
+        },
+        "0f22ca47969c": {
+          "label": "HavenFall-doors-01 / Door and gate / 88\u201391",
+          "sprites": [
+            "HavenFall-doors-01_88",
+            "HavenFall-doors-01_89",
+            "HavenFall-doors-01_90",
+            "HavenFall-doors-01_91"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsHavenFall3DModels-native.log"
+          ],
+          "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159"
+        },
+        "2f85f34e51de": {
+          "label": "HavenFall-doors-01 / Door and gate / 92\u201395",
+          "sprites": [
+            "HavenFall-doors-01_92",
+            "HavenFall-doors-01_93",
+            "HavenFall-doors-01_94",
+            "HavenFall-doors-01_95"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsHavenFall3DModels-native.log"
+          ],
+          "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159"
+        },
+        "1460372a117b": {
+          "label": "HavenFall-doors-01 / Door and gate / 96\u201399",
+          "sprites": [
+            "HavenFall-doors-01_96",
+            "HavenFall-doors-01_97",
+            "HavenFall-doors-01_98",
+            "HavenFall-doors-01_99"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsHavenFall3DModels-native.log"
+          ],
+          "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159"
+        },
+        "3b1673f8cbce": {
+          "label": "HavenFall-doors-01 / Door and gate / 100\u2013103",
+          "sprites": [
+            "HavenFall-doors-01_100",
+            "HavenFall-doors-01_101",
+            "HavenFall-doors-01_102",
+            "HavenFall-doors-01_103"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsHavenFall3DModels-native.log"
+          ],
+          "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159"
+        },
+        "14a4b838bd10": {
+          "label": "HavenFall-doors-01 / Door and gate / 108\u2013111",
+          "sprites": [
+            "HavenFall-doors-01_108",
+            "HavenFall-doors-01_109",
+            "HavenFall-doors-01_110",
+            "HavenFall-doors-01_111"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsHavenFall3DModels-native.log"
+          ],
+          "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159"
         }
       }
     },
     "cjsLiuDingTiles3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsLiuDingTiles3DModels",
-      "review_commit": "c224b6b20404eeef3c55506de78c1ccc6a3f1162",
-      "installed_commit": "c224b6b20404eeef3c55506de78c1ccc6a3f1162",
+      "review_commit": "58b0e3948e4e485100ee14f2c63c21500647f7d0",
+      "installed_commit": "58b0e3948e4e485100ee14f2c63c21500647f7d0",
       "runtime": "pending",
       "families": {
         "8f37954cf8da": {
@@ -9559,13 +9799,43 @@
           "evidence": [
             ".model-quality/liuding-review.md"
           ]
+        },
+        "c6476e9cdcc6": {
+          "label": "LiuDing_Tiles_door / Door and gate / 0\u20133",
+          "sprites": [
+            "LiuDing_Tiles_door_0",
+            "LiuDing_Tiles_door_1",
+            "LiuDing_Tiles_door_2",
+            "LiuDing_Tiles_door_3"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsLiuDingTiles3DModels-native.log"
+          ],
+          "review_commit": "58b0e3948e4e485100ee14f2c63c21500647f7d0"
+        },
+        "c320f55c044a": {
+          "label": "LiuDing_Tiles_door / Door and gate / 4\u20137",
+          "sprites": [
+            "LiuDing_Tiles_door_4",
+            "LiuDing_Tiles_door_5",
+            "LiuDing_Tiles_door_6",
+            "LiuDing_Tiles_door_7"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsLiuDingTiles3DModels-native.log"
+          ],
+          "review_commit": "58b0e3948e4e485100ee14f2c63c21500647f7d0"
         }
       }
     },
     "cjsMelosTilesForMiles3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsMelosTilesForMiles3DModels",
-      "review_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9",
-      "installed_commit": "17478fd5810a116471ccdd71d5eaa8321b42ada9",
+      "review_commit": "0a0169cca13ca7542d022eb3e9c53e312a2c3676",
+      "installed_commit": "0a0169cca13ca7542d022eb3e9c53e312a2c3676",
       "runtime": "pending",
       "families": {
         "921376c4ba68": {
@@ -10446,6 +10716,51 @@
           "status": "reviewed",
           "evidence": ".runtime/model-quality/melos-reference/wall_fixtures-approved/comparisons",
           "review_commit": "4880e8796bdbc95876c01ae4827fd42e7fc2cc32"
+        },
+        "4e10eb9a239c": {
+          "label": "melos_tiles_doors_01 / Door and gate / 52\u201355",
+          "sprites": [
+            "melos_tiles_doors_01_52",
+            "melos_tiles_doors_01_53",
+            "melos_tiles_doors_01_54",
+            "melos_tiles_doors_01_55"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsMelosTilesForMiles3DModels-native.log"
+          ],
+          "review_commit": "0a0169cca13ca7542d022eb3e9c53e312a2c3676"
+        },
+        "4ecb4d7bbfcb": {
+          "label": "melos_tiles_doors_01 / Door and gate / 108\u2013111",
+          "sprites": [
+            "melos_tiles_doors_01_108",
+            "melos_tiles_doors_01_109",
+            "melos_tiles_doors_01_110",
+            "melos_tiles_doors_01_111"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsMelosTilesForMiles3DModels-native.log"
+          ],
+          "review_commit": "0a0169cca13ca7542d022eb3e9c53e312a2c3676"
+        },
+        "35fb7d2192bf": {
+          "label": "melos_tiles_doors_02 / Door and gate / 64\u201367",
+          "sprites": [
+            "melos_tiles_doors_02_64",
+            "melos_tiles_doors_02_65",
+            "melos_tiles_doors_02_66",
+            "melos_tiles_doors_02_67"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsMelosTilesForMiles3DModels-native.log"
+          ],
+          "review_commit": "0a0169cca13ca7542d022eb3e9c53e312a2c3676"
         }
       }
     },
@@ -10545,8 +10860,8 @@
     },
     "cjsRaccoonCity3DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-      "review_commit": "2c6a8a5539cf0f81f4d549a18de5dab8557d84e0",
-      "installed_commit": "2c6a8a5539cf0f81f4d549a18de5dab8557d84e0",
+      "review_commit": "66595f5036cc12c513b32ba8389f95e75ffa377f",
+      "installed_commit": "66595f5036cc12c513b32ba8389f95e75ffa377f",
       "runtime": "pending",
       "families": {
         "61375c5f15f9": {
@@ -16176,8 +16491,11 @@
             "shisan_resident_53"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/raccoon-reference/desks_seating_and_utilities-approved/comparisons",
-          "review_commit": "649f4e179635561ce51e40be24eb59b52d46b0ed"
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/jill-comparison.png"
+          ],
+          "review_commit": "66595f5036cc12c513b32ba8389f95e75ffa377f"
         },
         "fea030725cf0": {
           "label": "shisan_resident / Lady Dimitrescu1",
@@ -18589,6 +18907,131 @@
             ".runtime/raccoon-gate-diagnosis/live-install.json"
           ],
           "review_commit": "2c6a8a5539cf0f81f4d549a18de5dab8557d84e0"
+        },
+        "c69329d48975": {
+          "label": "shisan_furnace / Door and gate / 40\u201379",
+          "sprites": [
+            "shisan_furnace_40",
+            "shisan_furnace_41",
+            "shisan_furnace_42",
+            "shisan_furnace_43",
+            "shisan_furnace_44",
+            "shisan_furnace_45",
+            "shisan_furnace_46",
+            "shisan_furnace_47",
+            "shisan_furnace_48",
+            "shisan_furnace_49",
+            "shisan_furnace_50",
+            "shisan_furnace_51",
+            "shisan_furnace_52",
+            "shisan_furnace_53",
+            "shisan_furnace_54",
+            "shisan_furnace_55",
+            "shisan_furnace_64",
+            "shisan_furnace_65",
+            "shisan_furnace_66",
+            "shisan_furnace_67",
+            "shisan_furnace_68",
+            "shisan_furnace_69",
+            "shisan_furnace_70",
+            "shisan_furnace_71",
+            "shisan_furnace_72",
+            "shisan_furnace_73",
+            "shisan_furnace_74",
+            "shisan_furnace_75",
+            "shisan_furnace_76",
+            "shisan_furnace_77",
+            "shisan_furnace_78",
+            "shisan_furnace_79"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsRaccoonCity3DModels-native.log"
+          ],
+          "review_commit": "66595f5036cc12c513b32ba8389f95e75ffa377f"
+        },
+        "a5520f540ff1": {
+          "label": "shisan_rpd / Door and gate / 48\u201351",
+          "sprites": [
+            "shisan_rpd_48",
+            "shisan_rpd_49",
+            "shisan_rpd_50",
+            "shisan_rpd_51"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsRaccoonCity3DModels-native.log"
+          ],
+          "review_commit": "66595f5036cc12c513b32ba8389f95e75ffa377f"
+        },
+        "b508812efc7a": {
+          "label": "shisan_rpd / Door and gate / 52\u201355",
+          "sprites": [
+            "shisan_rpd_52",
+            "shisan_rpd_53",
+            "shisan_rpd_54",
+            "shisan_rpd_55"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsRaccoonCity3DModels-native.log"
+          ],
+          "review_commit": "66595f5036cc12c513b32ba8389f95e75ffa377f"
+        },
+        "b72fdd107e50": {
+          "label": "shisan_rpd2 / Door and gate / 104\u2013107",
+          "sprites": [
+            "shisan_rpd2_104",
+            "shisan_rpd2_105",
+            "shisan_rpd2_106",
+            "shisan_rpd2_107"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsRaccoonCity3DModels-native.log"
+          ],
+          "review_commit": "66595f5036cc12c513b32ba8389f95e75ffa377f"
+        },
+        "6dc910738a64": {
+          "label": "shisan_rpd3 / Door and gate / 93\u201395",
+          "sprites": [
+            "shisan_rpd3_93",
+            "shisan_rpd3_94",
+            "shisan_rpd3_95"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsRaccoonCity3DModels-native.log"
+          ],
+          "review_commit": "66595f5036cc12c513b32ba8389f95e75ffa377f"
+        },
+        "1d8ecec1d6f8": {
+          "label": "shisan_rpd7 / Door and gate / 80\u201393",
+          "sprites": [
+            "shisan_rpd7_80",
+            "shisan_rpd7_81",
+            "shisan_rpd7_82",
+            "shisan_rpd7_83",
+            "shisan_rpd7_84",
+            "shisan_rpd7_85",
+            "shisan_rpd7_88",
+            "shisan_rpd7_89",
+            "shisan_rpd7_90",
+            "shisan_rpd7_91",
+            "shisan_rpd7_92",
+            "shisan_rpd7_93"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".model-quality/map-doors.md",
+            ".runtime/custom-door-audit/cjsRaccoonCity3DModels-native.log"
+          ],
+          "review_commit": "66595f5036cc12c513b32ba8389f95e75ffa377f"
         }
       }
     },

@@ -13,16 +13,16 @@ Shared libraries are reviewed once for every map that uses them.
 | Pack | Families reviewed | Sprite variants reviewed | Model status | Installed reviewed commit | In-game |
 |---|---:|---:|---|---|---|
 | cjsCathayaValley3DModels | 88/88 | 256/256 | Model-complete | Yes | pending |
-| cjsCommunityTilePack3DModels | 50/50 | 468/468 | Model-complete | Yes | pending |
+| cjsCommunityTilePack3DModels | 52/52 | 476/476 | Model-complete | Yes | pending |
 | cjsConstown3DModels | 91/91 | 231/231 | Model-complete | Yes | pending |
 | cjsErikasTiles3DModels | 6/6 | 76/76 | Model-complete | Yes | pending |
 | cjsEstate393DModels | 188/188 | 610/610 | Model-complete | Yes | pending |
 | cjsGrapeseed3DModels | 82/82 | 267/267 | Model-complete | Yes | 267 bindings registered, 7 inventory probes passed |
-| cjsHavenFall3DModels | 252/252 | 836/836 | Model-complete | Yes | 836 bindings registered, 7 inventory probes passed |
-| cjsLiuDingTiles3DModels | 50/50 | 232/232 | Model-complete | Yes | pending |
-| cjsMelosTilesForMiles3DModels | 50/50 | 479/479 | Model-complete | Yes | pending |
+| cjsHavenFall3DModels | 266/266 | 892/892 | Model-complete | Yes | 836 bindings registered, 7 inventory probes passed |
+| cjsLiuDingTiles3DModels | 52/52 | 240/240 | Model-complete | Yes | pending |
+| cjsMelosTilesForMiles3DModels | 53/53 | 491/491 | Model-complete | Yes | pending |
 | cjsPertsPartyTiles3DModels | 8/8 | 22/22 | Model-complete | Yes | pending |
-| cjsRaccoonCity3DModels | 568/568 | 1633/1633 | Model-complete | Yes | pending |
+| cjsRaccoonCity3DModels | 574/574 | 1692/1692 | Model-complete | Yes | pending |
 | cjsRavenCreek3DModels | 1/1 | 4/4 | Model-complete | Yes | pending |
 | cjsRoccosTiles3DModels | 269/269 | 1007/1007 | Model-complete | Yes | pending |
 | cjsWillowbrookBastion3DModels | 147/147 | 986/986 | Model-complete | Yes | pending |
@@ -43,19 +43,20 @@ only task files locally, and do not push.
 
 ## Current evidence
 
-- [LiuDing review](.model-quality/liuding-review.md): all 232 variants model-complete.
+- [LiuDing review](.model-quality/liuding-review.md): furniture and custom Begonia doors reviewed.
 - [Rocco review](.model-quality/rocco-review.md): all 1,007 variants model-complete.
 - [Raccoon review](.model-quality/raccoon-review.md): furniture and security double gate reviewed and installed.
 - [Willowbrook review](.model-quality/willow-review.md): all 986 variants reviewed and installed.
 - [Community review](.model-quality/community-review.md): source comparisons and installation evidence.
 - [Cathaya review](.model-quality/cathaya-review.md): source comparisons and installation evidence.
 - [Constown review](.model-quality/constown-review.md): all 231 variants reviewed and installed.
-- [Melos review](.model-quality/melos-review.md): all 479 variants reviewed and installed.
+- [Melos review](.model-quality/melos-review.md): furniture and custom Blackpine County doors reviewed.
 - [Estate 39 review](.model-quality/estate-review.md): all 610 variants reviewed and installed.
 - [Grapeseed review](.model-quality/grapeseed-review.md): all 267 variants reviewed and installed.
 - [Erika review](.model-quality/erikas-review.md): completed model review and installation evidence.
 - [Raven Creek review](.model-quality/raven-creek-review.md): completed model review and installation evidence.
 - [Begonia first pass](BEGONIA_MODEL_QUALITY.md): original 160-variant review and install history.
+- [Custom map doors and gates](.model-quality/map-doors.md): 143 new bindings across five packs.
 - Initial installed payload and pack inventory: [rollout](MODEL_MOD_ROLLOUT.md).
 
 ## Companion placement repairs

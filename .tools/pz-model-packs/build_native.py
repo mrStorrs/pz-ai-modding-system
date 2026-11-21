@@ -285,6 +285,11 @@ from raccoon_pinball_machine import make as raccoon_pinball_machine_model
 from raccoon_metal_kitchen_rack import make as raccoon_metal_kitchen_rack_model
 from raccoon_vending_machine4 import make as raccoon_vending_machine4_model
 from raccoon_industrial_searchlight import make as raccoon_industrial_searchlight_model
+from map_door_models import (
+    add_blank_slot_art,
+    catalogue_entries as map_door_entries,
+    make as map_door_model,
+)
 from raccoon_security_gate import catalogue_entries as security_gate_entries
 from raccoon_security_gate import make as raccoon_security_gate_model
 from raccoon_wire_mesh_restricted2 import make as raccoon_wire_mesh_restricted2_model
@@ -764,9 +769,9 @@ def build(owner, update=False, output=None):
     needed = {name for name, value in census.items() if value["owner"] == owner}
     if update:
         needed.update(prior["requested_candidates"])
-    gates = security_gate_entries(report, owner)
-    report["custom_moveables"].update(gates)
-    needed.update(gates)
+    doors = security_gate_entries(report, owner) | map_door_entries(report, owner)
+    report["custom_moveables"].update(doors)
+    needed.update(doors)
     wanted_families = {
         family(name, report["custom_moveables"][name]["properties"]) for name in needed
     }
@@ -861,6 +866,7 @@ def build(owner, update=False, output=None):
                         "sha256": hashlib.sha256(pack.read_bytes()).hexdigest(),
                     }
                 )
+    add_blank_slot_art(art)
     semantic_file = AUDIT / "semantic-matches.json"
     semantic_candidates = (
         json.loads(semantic_file.read_text()) if semantic_file.exists() else {}
@@ -997,6 +1003,7 @@ def build(owner, update=False, output=None):
             continue
         authored = None
         for reference_model in (
+            partial(map_door_model, source_art=art),
             partial(raccoon_boiler_and_hall_model, source_art=art),
             partial(raccoon_marked_surfaces_model, source_art=art),
             partial(raccoon_standing_displays_model, source_art=art),
@@ -1902,21 +1909,21 @@ def build(owner, update=False, output=None):
                     a, b = positions[left], positions[right]
                     items[a], items[b] = items[b], items[a]
                     positions[left], positions[right] = b, a
-        missing_gates = gates.keys() - meshes.keys()
-        if missing_gates:
-            raise ValueError(f"Missing security gate models: {sorted(missing_gates)}")
+        missing_doors = doors.keys() - meshes.keys()
+        if missing_doors:
+            raise ValueError(f"Missing custom door models: {sorted(missing_doors)}")
         # Keep the existing furniture atlas allocations when adding gate tiles.
-        items.sort(key=lambda item: item[0] in gates)
-        gate_start = len(items) - len(gates)
+        items.sort(key=lambda item: item[0] in doors)
+        door_start = len(items) - len(doors)
         atlas_bytes = 0
         start = 0
         page = 0
         while start < len(items):
             count = min(96, len(items) - start)
-            if start < gate_start:
-                count = min(count, gate_start - start)
+            if start < door_start:
+                count = min(count, door_start - start)
             # Small measured groups avoid doubling a full shared page's allocation.
-            detail_end = len(items) - len(compact_details)
+            detail_end = door_start - len(compact_details)
             regular_end = detail_end - len(separate_details)
             if start < regular_end:
                 count = min(count, regular_end - start)
@@ -1926,9 +1933,9 @@ def build(owner, update=False, output=None):
                 # Measured partitions limit atlas memory for source-painted furniture.
                 stops = (12, 58, 111, 179, 263, 351, regular_end)
                 count = min(count, next(stop - start for stop in stops if stop > start))
-            if owner == "HavenFall":
+            if owner == "HavenFall" and start < door_start:
                 # Measured partitions keep full-resolution finishes within thirteen pages.
-                stops = (49, 102, 146, 220, 247, 286, 378, 467, 543, 639, 707, 778, len(items))
+                stops = (49, 102, 146, 220, 247, 286, 378, 467, 543, 639, 707, 778, door_start)
                 count = min(count, next(stop - start for stop in stops if stop > start))
             while True:
                 group = items[start : start + count]
@@ -2085,7 +2092,7 @@ sources. It refuses live-linked edits; use a separate Git worktree for updates.
         )
         families = collections.defaultdict(list)
         for name, entry in records.items():
-            if name in gates:
+            if name in doors:
                 continue
             p = entry["properties"]
             label = (
