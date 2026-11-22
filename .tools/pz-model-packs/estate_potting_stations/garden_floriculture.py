@@ -172,6 +172,9 @@ def _materials(images, name, source):
             ]
         )
         images[mats["soil"]] = soil
+    if name.endswith(("56", "58")):
+        shade = (116, 81, 87, 255) if name.endswith("56") else (156, 94, 106, 255)
+        images[mats["darkpink"]] = Image.new("RGBA", (2, 2), shade)
     if name.endswith(("24", "25")):
         wood = Image.new("RGBA", (32, 32))
         base = images[mats["wood"]].getpixel((0, 0))[:3]
@@ -589,10 +592,20 @@ def _leaf(mesh, center, length, width, angle, mat, thickness=0.008):
             mesh.face([low[i], low[j], high[j], high[i]], mat)
 
 
-def _flower(mesh, center, radius, yellow, center_mat, petals=10, petal_scale=0.32):
+def _flower(
+    mesh,
+    center,
+    radius,
+    yellow,
+    center_mat,
+    petals=10,
+    petal_scale=0.32,
+    upright=False,
+    heading=0.0,
+):
     x, y, z = center
     blossom = Mesh()
-    petals = min(petals, 8)
+    petals = min(petals, 12 if upright else 8)
     for i in range(petals):
         angle = math.tau * i / petals
         dx, dy = math.cos(angle), math.sin(angle)
@@ -614,7 +627,24 @@ def _flower(mesh, center, radius, yellow, center_mat, petals=10, petal_scale=0.3
     )
     for points, material, uv in blossom.faces:
         # Lean the disc toward the source view while the centre stays on its stem.
-        bent = [(px, py, pz - 0.40 * ((px - x) + (py - y))) for px, py, pz in points]
+        if upright:
+            bent = []
+            for px, py, pz in points:
+                u = (px - x - (py - y)) * 0.7071
+                depth = (px - x + py - y) * 0.7071
+                offset = depth * 0.40 + (pz - z) * 0.9165
+                dx, dy = (u + offset) * 0.7071, (offset - u) * 0.7071
+                bent.append(
+                    (
+                        x + dx * math.cos(heading) - dy * math.sin(heading),
+                        y + dx * math.sin(heading) + dy * math.cos(heading),
+                        z - depth * 0.9165 + (pz - z) * 0.40,
+                    )
+                )
+        else:
+            bent = [
+                (px, py, pz - 0.40 * ((px - x) + (py - y))) for px, py, pz in points
+            ]
         mesh.face(bent, material, uv)
 
 
@@ -657,14 +687,15 @@ def _greenery(
     seed,
     size_range=(0.09, 0.18),
     flower_color=None,
+    dense=False,
 ):
     rng = random.Random(seed)
     x0, y0, x1, y1 = bounds
     tips = []
-    for i in range(min(count, 18)):
+    for i in range(min(count, 49 if dense else 18)):
         sx = rng.uniform(x0, x1)
         sy = rng.uniform(y0, y1)
-        depth = rng.uniform(-0.056, 0.112)
+        depth = rng.uniform(-0.20, 0.23) if dense else rng.uniform(-0.056, 0.112)
         height = max(root[2] + 0.035, (ground_sy - sy) / K + depth * 0.81)
         leaf_center = _screen_xy(sx, sy, height)
         length = rng.uniform(*size_range)
@@ -714,6 +745,7 @@ def _bud_shrub(
     pink=True,
     count=32,
     flower_color=None,
+    fine=False,
 ):
     rng = random.Random(seed)
     x0, y0, x1, y1 = bounds
@@ -729,9 +761,12 @@ def _bud_shrub(
 
     # A woody open branch skeleton supports the small flower clusters.
     branch_points = []
-    for i in range(7):
+    for i in range(12 if fine else 7):
         sx, sy = sample_canopy()
-        z = max(root[2] + 0.06, (ground_sy - sy) / K)
+        z = max(
+            root[2] + 0.06,
+            (ground_sy - sy) / K + (rng.uniform(-0.14, 0.18) if fine else 0),
+        )
         tip = _screen_xy(sx, sy, z)
         branch_points.append(tip)
         _rod(
@@ -743,7 +778,7 @@ def _bud_shrub(
             4,
         )
     flower_mat = materials[flower_color or ("pink" if pink else "yellow")]
-    if root[2] < 0.60:
+    if not fine and root[2] < 0.60:
         for i, (sx, sy) in enumerate(
             (
                 (cx - rx * 0.38, cy + ry * 0.12),
@@ -762,9 +797,29 @@ def _bud_shrub(
                 4,
             )
             mesh.ellipsoid(*point, 0.124, 0.100, 0.156, flower_mat, 6, 2)
-    for i in range(min(count, 7 if root[2] > 0.9 else 18)):
+    if fine:
+        for i in range(22):
+            angle = i * 2.399963
+            sx = cx + math.cos(angle) * rx * 0.47
+            sy = cy + math.sin(angle) * ry * 0.63
+            z = max(root[2] + 0.08, (ground_sy - sy) / K + 0.23 * math.sin(angle * 3))
+            point = _screen_xy(sx, sy, z)
+            base = branch_points[i % len(branch_points)]
+            joint = tuple(0.58 * a + 0.42 * b for a, b in zip(base, root))
+            _rod(mesh, joint, point, 0.004, materials["darkwood"], 4)
+            size = 0.048 + (i % 4) * 0.008
+            mesh.ellipsoid(
+                *point, size, size * 0.82, size * 0.67, materials["darkpink"], 5, 2
+            )
+    limit = 68 if fine else 7 if root[2] > 0.9 else 18
+    for i in range(min(count, limit)):
         sx, sy = sample_canopy()
-        z = max(root[2] + 0.04, (ground_sy - sy) / K + rng.uniform(-0.064, 0.095))
+        z = max(
+            root[2] + 0.04,
+            (ground_sy - sy) / K + rng.uniform(-0.17, 0.19)
+            if fine
+            else (ground_sy - sy) / K + rng.uniform(-0.064, 0.095),
+        )
         point = _screen_xy(sx, sy, z)
         nearest = min(
             branch_points,
@@ -775,14 +830,20 @@ def _bud_shrub(
         if math.dist(nearest, point) > 0.01:
             anchor = tuple(p * 0.975 + q * 0.025 for p, q in zip(nearest, root))
             _rod(mesh, anchor, point, 0.0045, materials["darkgreen"], 4)
-        r = rng.uniform(0.072, 0.121)
-        mesh.ellipsoid(*point, r, r * 0.73, r * 0.67, flower_mat, sides=5, rings=2)
-        if i % 2 == 0:
+        r = rng.uniform(0.042, 0.077) if fine else rng.uniform(0.072, 0.121)
+        shade = (
+            materials["darkpink"] if fine and (i % 5 != 0 or sy > cy) else flower_mat
+        )
+        mesh.ellipsoid(*point, r, r * 0.73, r * 0.67, shade, sides=5, rings=2)
+        if fine:
+            side = (point[0] + r * 0.63, point[1] - r * 0.40, point[2] + r * 0.57)
+            mesh.ellipsoid(*side, r * 0.68, r * 0.62, r * 0.71, shade, 5, 2)
+        if i % (4 if fine else 2) == 0:
             _leaf(
                 mesh,
                 point,
-                0.14,
-                0.073,
+                0.091 if fine else 0.14,
+                0.041 if fine else 0.073,
                 rng.uniform(0, math.tau),
                 materials["green"],
                 0.014,
@@ -807,11 +868,13 @@ def _sunflower_plant(
         _flower(
             mesh,
             flower,
-            size,
+            size * (1.08 if size > 0.1 else 1),
             materials["yellow"],
             materials["wood"],
             petals=14,
-            petal_scale=0.43,
+            petal_scale=0.48,
+            upright=True,
+            heading=(-0.43, 0.33, -0.10)[i % 3],
         )
         # Petal lights are separate source-sampled petals; the darker outer edge
         # retains the painted ring seen on the three individual source heads.
@@ -820,9 +883,10 @@ def _sunflower_plant(
     for i in range(min(leaf_count, 9 if small else 25)):
         sx = rng.uniform(x0, x1)
         sy = rng.uniform(y0, ground_sy - 22)
-        height = max(root[2] + 0.045, (ground_sy - sy) / K)
+        depth = rng.uniform(-0.12, 0.16) if not small else 0
+        height = max(root[2] + 0.045, (ground_sy - sy) / K + depth)
         leaf_center = _screen_xy(sx, sy, height)
-        length = rng.uniform(0.084, 0.135) if small else rng.uniform(0.254, 0.400)
+        length = rng.uniform(0.084, 0.135) if small else rng.uniform(0.21, 0.34)
         angle = rng.uniform(0, math.tau)
         _leaf(
             mesh,
@@ -966,51 +1030,89 @@ def _add_boxed_supplies(mesh, name, mats):
 def _add_florist_bench(mesh, name, mats):
     sx = 34 if name.endswith("29") else 35
     root = _screen_xy(sx, 221, 0)
-    _box(mesh, (root[0], root[1], 0), (0.44, 0.40, 0.86), mats["gray"])
-    bowl_center = _screen_xy(sx + 4, 173 if name.endswith("29") else 171, 0.86)
+    _box(mesh, (*root[:2], 0), (0.46, 0.44, 0.471), mats["gray"])
+    _box(mesh, (*root[:2], 0.465), (0.54, 0.49, 0.062), mats["gray"])
+    bowl_center = root
     top, soil = _lathe_pot(
         mesh,
         bowl_center[:2],
-        0.86,
-        0.18,
-        0.34,
-        mats["black"],
+        0.522,
+        0.178,
+        0.233,
+        mats["black" if name.endswith("29") else "white"],
         mats["water"],
         sides=14,
         shape="bowl",
     )
-    # Water is visible as a separate inset disk at the bowl's bottom.
-    if name.endswith("29"):
-        _flower_target(mesh, soil, 240, 44, 148, 0.047, mats, color="yellow", petals=8)
-        _small_bloom_cluster(
-            mesh,
-            soil,
-            240,
-            ((31, 124), (28, 119), (34, 117), (38, 122)),
-            mats["white"],
-            2902,
+    _flower_target(
+        mesh,
+        soil,
+        224,
+        32,
+        150,
+        0.049,
+        mats,
+        color="yellow" if name.endswith("29") else "orange",
+        petals=8,
+    )
+    _flower_target(
+        mesh,
+        soil,
+        224,
+        38,
+        158,
+        0.039,
+        mats,
+        color="yellow" if name.endswith("29") else "orange",
+        petals=8,
+    )
+    _small_bloom_cluster(
+        mesh,
+        soil,
+        224,
+        ((25, 117), (28, 126), (29, 119), (37, 123)),
+        mats["white"],
+        2902,
+    )
+    sprays = (
+        (
+            ((50, 102), (66, 66), (46, 117), (60, 90), (54, 97), (67, 78), (64, 86)),
+            (
+                (49, 137),
+                (100, 142),
+                (65, 152),
+                (77, 146),
+                (88, 146),
+                (59, 138),
+                (72, 132),
+            ),
         )
-        _bud_shrub(mesh, soil, 240, (51, 64, 87, 153), mats, 2901, pink=True, count=30)
-    else:
-        _flower_target(mesh, soil, 240, 30, 135, 0.052, mats, color="orange", petals=8)
-        _small_bloom_cluster(
-            mesh, soil, 240, ((24, 122), (27, 119), (31, 124)), mats["white"], 3003
+        if name.endswith("29")
+        else (
+            ((40, 112), (43, 86), (27, 96), (42, 101), (49, 111), (33, 108), (49, 121)),
+            (
+                (53, 137),
+                (83, 109),
+                (60, 124),
+                (64, 117),
+                (70, 111),
+                (77, 122),
+                (58, 141),
+            ),
         )
-        _bud_shrub(
-            mesh,
-            soil,
-            240,
-            (48, 86, 91, 151),
-            mats,
-            3001,
-            pink=False,
-            count=17,
-            flower_color="orange",
-        )
-        # Purple flowering arm with its own support stem and visible leaves.
-        _small_bloom_cluster(
-            mesh, soil, 240, ((81, 121), (84, 124)), mats["purple"], 3002
-        )
+    )
+    color = mats["pink" if name.endswith("29") else "purple"]
+    for i, (joint, tip, *buds) in enumerate(sprays):
+        a = _screen_xy(*joint, (224 - joint[1]) / K + 0.06 * i)
+        b = _screen_xy(*tip, (224 - tip[1]) / K - 0.045 * i)
+        _rod(mesh, soil, a, 0.012, mats["darkgreen"], 6)
+        _rod(mesh, a, b, 0.007, mats["darkgreen"], 5)
+        for j, (u, v) in enumerate(buds + [tip]):
+            center = _screen_xy(u, v, (224 - v) / K + 0.06 * math.sin(j * 1.1))
+            origin = tuple(x + (y - x) * min(1, 0.39 + j * 0.096) for x, y in zip(a, b))
+            _rod(mesh, origin, center, 0.005, mats["green"], 5)
+            mesh.ellipsoid(*center, 0.029, 0.024, 0.039, color, 6, 2)
+            _leaf(mesh, origin, 0.088, 0.042, j * 2.4, mats["green"], 0.012)
 
     table_center = _screen_xy(87, 222, 0)
     _shelf_table(mesh, table_center[:2], 0.70, 0.36, 0.58, mats["wood"])
@@ -1111,7 +1213,15 @@ def _pot_plant_group(mesh, name, mats):
             shape="pot",
         )
         _bud_shrub(
-            mesh, soil, 227, (23, 102, 105, 173), mats, 5601, pink=True, count=50
+            mesh,
+            soil,
+            227,
+            (22, 106, 106, 191),
+            mats,
+            5601,
+            pink=True,
+            count=65,
+            fine=True,
         )
         small = _screen_xy(79, 228, 0)
         top2, soil2 = _lathe_pot(
@@ -1134,21 +1244,47 @@ def _pot_plant_group(mesh, name, mats):
         top1, soil1 = _lathe_pot(
             mesh, left[:2], 0, 0.35, 0.105, mats["white"], mats["soil"], sides=11
         )
-        _rod(mesh, soil1, (soil1[0], soil1[1], 0.77), 0.012, mats["green"], 7)
-        for z, side in ((0.48, -1), (0.61, 1), (0.70, -1)):
-            _rod(
-                mesh,
-                (soil1[0], soil1[1], z),
-                (soil1[0] + side * 0.055, soil1[1], z + 0.08),
-                0.009,
-                mats["green"],
+        x, y, z = soil1
+        mesh.ellipsoid(x, y, z + 0.22, 0.039, 0.032, 0.235, mats["green"], 8, 4)
+        for dz, dx, dy, height in (
+            (0.12, -0.064, -0.012, 0.14),
+            (0.24, 0.054, 0.035, 0.17),
+            (0.33, -0.048, 0.017, 0.12),
+            (0.14, 0.081, 0.029, 0.115),
+        ):
+            mesh.segment(
+                (x, y, z + dz - 0.02),
+                (x + dx, y + dy, z + dz + 0.036),
+                0.023,
+                mats["darkgreen"],
+                6,
+            )
+            mesh.ellipsoid(
+                x + dx,
+                y + dy,
+                z + dz + 0.06,
+                0.026,
+                0.029,
+                height * 0.55,
+                mats["lightgreen"],
                 7,
+                3,
             )
         center = _screen_xy(64, 235, 0)
         top2, soil2 = _lathe_pot(
             mesh, center[:2], 0, 0.32, 0.17, mats["wood"], mats["soil"], sides=13
         )
-        _greenery(mesh, soil2, 235, (39, 136, 82, 180), mats, 50, 5701, (0.16, 0.27))
+        _greenery(
+            mesh,
+            soil2,
+            235,
+            (36, 137, 85, 193),
+            mats,
+            49,
+            5701,
+            (0.126, 0.195),
+            dense=True,
+        )
         for i, (u, v) in enumerate(((58, 163), (61, 151), (64, 145))):
             point = _screen_xy(u, v, (235 - v) / K + 0.045 * (i - 1))
             _rod(
@@ -1174,6 +1310,7 @@ def _pot_plant_group(mesh, name, mats):
             5702,
             (0.09, 0.17),
             flower_color="blue",
+            dense=True,
         )
     else:
         main = _screen_xy(52, 234, 0)
@@ -1188,7 +1325,17 @@ def _pot_plant_group(mesh, name, mats):
             sides=14,
             shape="urn",
         )
-        _bud_shrub(mesh, soil, 234, (15, 128, 91, 186), mats, 5801, pink=True, count=54)
+        _bud_shrub(
+            mesh,
+            soil,
+            234,
+            (15, 125, 91, 199),
+            mats,
+            5801,
+            pink=True,
+            count=64,
+            fine=True,
+        )
         small = _screen_xy(79, 231, 0)
         top2, soil2 = _lathe_pot(
             mesh, small[:2], 0, 0.33, 0.13, mats["white"], mats["soil"], sides=11
