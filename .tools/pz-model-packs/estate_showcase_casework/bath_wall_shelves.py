@@ -77,6 +77,9 @@ RGB = {
     "label_lavender": (149, 132, 187),
     "label_teal": (48, 155, 124),
     "label_yellow": (185, 157, 52),
+    "ice_print": (204, 201, 215),
+    "turquoise_print": (202, 226, 211),
+    "plum_print": (209, 181, 117),
     "cap": (41, 62, 63),
 }
 MATNAMES = tuple(RGB)
@@ -100,6 +103,28 @@ def materials_for(name, source_art, images):
         key = PREFIX + name.rsplit("_", 1)[1] + "_" + material
         if key not in images:
             images[key] = Image.new("RGBA", (8, 8), rgb + (255,))
+    centers = (
+        ((68, 99), (42, 108), (33, 114))
+        if facing == "E"
+        else ((56, 99), (79, 108), (90, 114))
+    )
+    for material, (u, v), extent in zip(
+        ("ice_print", "turquoise_print", "plum_print"), centers, (9, 6, 6)
+    ):
+        u0, u1 = u - extent / 2, u + extent / 2
+        top, lower = v - 7, v + 7
+        skew = extent * (0.19 if facing == "S" else -0.19)
+        crop = canvas.transform(
+            (extent, 14),
+            Image.Transform.QUAD,
+            (u0, top - skew, u0, lower - skew, u1, lower + skew, u1, top + skew),
+            Image.Resampling.BILINEAR,
+        )
+        field = Image.new("RGBA", crop.size, (*RGB[material], 255))
+        field.alpha_composite(crop)
+        if facing == "E":
+            field = field.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        images[PREFIX + name.rsplit("_", 1)[1] + "_" + material] = field
     return {
         material: PREFIX + name.rsplit("_", 1)[1] + "_" + material
         for material in MATNAMES
@@ -164,8 +189,6 @@ def bottle(
     body,
     cap="cap",
     label=None,
-    label_color="label_pale",
-    accent=None,
 ):
     """Closed square-shouldered bottle with an actual front label and closure."""
     shoulder = min(0.10, height * 0.22)
@@ -209,29 +232,13 @@ def bottle(
         label_w = width * 0.70
         label_z = zbase + height * 0.39
         front_y = y + depth * 0.50
-        add_box(
-            mesh,
-            x - label_w / 2,
-            x + label_w / 2,
-            front_y,
-            front_y + 0.003,
-            label_z - label_h / 2,
-            label_z + label_h / 2,
-            label_color,
-        )
-        if accent:
-            stripe_h = label_h * 0.13
-            for dz in (-label_h * 0.26, 0, label_h * 0.26):
-                add_box(
-                    mesh,
-                    x - label_w * 0.38,
-                    x + label_w * 0.38,
-                    front_y + 0.001,
-                    front_y + 0.006,
-                    label_z + dz - stripe_h / 2,
-                    label_z + dz + stripe_h / 2,
-                    accent,
-                )
+        panel = [
+            (x - label_w / 2, front_y + 0.001, label_z - label_h / 2),
+            (x - label_w / 2, front_y + 0.001, label_z + label_h / 2),
+            (x + label_w / 2, front_y + 0.001, label_z + label_h / 2),
+            (x + label_w / 2, front_y + 0.001, label_z - label_h / 2),
+        ]
+        mesh.face(panel, label, [(0, 1), (0, 0), (1, 0), (1, 1)])
 
 
 def package(mesh, x, y, zbase, width, depth, height):
@@ -295,7 +302,7 @@ def towel(
     mesh, x0, x1, yfront, yback, ztop, zbottom, base, light, shadow, fold_phase=0
 ):
     """Closed, pleated cloth sheet with front/back skins and a folded hem."""
-    nx, nz = 6, 6
+    nx, nz = 9, 7
     center = (x0 + x1) / 2
     width = x1 - x0
     front = []
@@ -310,11 +317,16 @@ def towel(
             taper = 1 - 0.055 * t + 0.012 * math.sin(i * 1.7 + fold_phase) * t
             x = center + (u - 0.5) * width * taper
             z = ztop * (1 - t) + zbottom * t
-            wav = 0.008 * fold * (0.35 + 0.65 * t) + 0.004 * math.sin(
+            wav = 0.014 * fold * (0.27 + 0.73 * t) + 0.004 * math.sin(
                 t * math.pi * 2 + fold_phase
             )
-            rowf.append((x, yfront + wav, z - 0.012 * math.sin(math.pi * u) * t))
-            rowb.append((x, yback + wav * 0.6, z - 0.012 * math.sin(math.pi * u) * t))
+            opening = min(1, t * 3.3)
+            front_edge = yback + (yfront - yback) * opening
+            lower = z - 0.018 * math.sin(math.pi * u * 1.52) * t
+            rowf.append((x, front_edge + wav, lower))
+            rowb.append(
+                (x, front_edge - 0.024 - 0.022 * (1 - opening) + wav * 0.61, lower)
+            )
         front.append(rowf)
         back.append(rowb)
     for j in range(nz):
@@ -396,8 +408,8 @@ def build_south():
         -0.375,
         -0.105,
         -0.265,
-        -0.415,
-        0.862,
+        -0.352,
+        0.872,
         0.53,
         "cream",
         "cream_light",
@@ -409,8 +421,8 @@ def build_south():
         -0.085,
         0.255,
         -0.265,
-        -0.415,
-        0.862,
+        -0.352,
+        0.872,
         0.59,
         "towel_blue",
         "towel_blue_light",
@@ -427,9 +439,7 @@ def build_south():
         0.085,
         0.50,
         "bottle_ice",
-        label="label_lavender",
-        label_color="label_pale",
-        accent="label_lavender",
+        label="ice_print",
     )
     bottle(
         mesh,
@@ -440,9 +450,7 @@ def build_south():
         0.085,
         0.48,
         "bottle_ice",
-        label="label_lavender",
-        label_color="label_pale",
-        accent="label_lavender",
+        label="ice_print",
     )
     bottle(mesh, -0.165, -0.432, 0.95, 0.085, 0.075, 0.42, "green_bottle", label=None)
     # Dark gold-trim product, teal pump, plum bottle and small pink tube.
@@ -457,9 +465,7 @@ def build_south():
         0.44,
         "aqua",
         "cap",
-        label="label_pale",
-        label_color="aqua_light",
-        accent="label_teal",
+        label="turquoise_print",
     )
     # A real pump stem and forward nozzle rise from the aqua bottle neck.
     cylinder_x(mesh, 0.071, 0.118, -0.420, 1.396, 0.011, "aqua", 8)
@@ -474,9 +480,7 @@ def build_south():
         0.43,
         "purple",
         "cap",
-        label="label_yellow",
-        label_color="label_yellow",
-        accent="purple",
+        label="plum_print",
     )
     bottle(
         mesh, 0.335, -0.414, 0.95, 0.070, 0.067, 0.23, "pink", "pink_light", label=None

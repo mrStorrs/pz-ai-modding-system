@@ -85,15 +85,24 @@ def hollow_pot(mesh, x, y, z, teal, dark):
 
 
 def pump_bottle(mesh, x, y, z, dark, gold, porcelain):
-    # Square soap reservoirs sit on a thin brass-colored tray foot.
-    mesh.box(x - 0.071, x + 0.071, y - 0.061, y + 0.061, z, z + 0.014, gold)
-    mesh.box(x - 0.063, x + 0.063, y - 0.055, y + 0.055, z + 0.014, z + 0.115, dark)
-    mesh.box(x - 0.067, x + 0.067, y - 0.059, y + 0.059, z + 0.110, z + 0.120, gold)
-    mesh.box(
-        x - 0.020, x + 0.020, y - 0.018, y + 0.018, z + 0.120, z + 0.205, porcelain
+    reservoir = [
+        ring(x, y, 0.062, 0.055, z, 8, 0.011),
+        ring(x, y, 0.069, 0.061, z + 0.013, 8, 0.013),
+        ring(x, y, 0.063, 0.055, z + 0.037, 8, 0.011),
+        ring(x, y, 0.065, 0.057, z + 0.115, 8, 0.013),
+        ring(x, y, 0.056, 0.052, z + 0.145, 8, 0.011),
+        ring(x, y, 0.027, 0.025, z + 0.158, 8, 0.005),
+    ]
+    mesh.face(reservoir[0][::-1], gold)
+    for a, b, coating in zip(reservoir, reservoir[1:], (gold, gold, dark, dark, gold)):
+        connect(mesh, a, b, coating)
+    mesh.face(reservoir[-1], gold)
+    mesh.segment((x, y, z + 0.155), (x, y, z + 0.224), 0.012, porcelain, 10)
+    mesh.segment(
+        (x - 0.005, y, z + 0.221), (x + 0.047, y, z + 0.234), 0.010, porcelain, 8
     )
     mesh.segment(
-        (x + 0.005, y, z + 0.198), (x + 0.050, y, z + 0.198), 0.008, porcelain, 8
+        (x + 0.045, y, z + 0.234), (x + 0.048, y, z + 0.220), 0.008, porcelain, 7
     )
 
 
@@ -135,54 +144,99 @@ def make(owner, name, props, values, image, images, source_art=None):
     base_z = float(props.get("Surface", 34)) / 96.0 * 2.4494896
     tray_top = make_tray(mesh, base_z, wood_top, wood_side, inner)
 
-    # Three individually hollow paper rolls occupy the rear half of the tray.
-    for x, y, height in (
-        (-0.245, 0.045, 0.275),
-        (-0.045, 0.105, 0.330),
-        (0.155, 0.045, 0.275),
-    ):
-        hollow_roll(mesh, x, y, tray_top, 0.092, height, paper, core)
-
-    # The two square dispensers are in front of the paper cluster.
-    pump_bottle(mesh, -0.225, 0.145, tray_top, bottle_dark, gold, porcelain)
-    pump_bottle(mesh, 0.085, 0.145, tray_top, bottle_dark, gold, porcelain)
-
-    # A glazed turquoise reed pot occupies the free right corner.
-    pot_x, pot_y = 0.100, -0.240
-    hollow_pot(mesh, pot_x, pot_y, tray_top, teal, soil)
-    stems = (
-        (
-            (pot_x - 0.020, pot_y + 0.020, tray_top + 0.045),
-            (pot_x + 0.045, pot_y + 0.115, tray_top + 0.62),
-            (pot_x + 0.080, pot_y + 0.200, tray_top + 0.66),
-        ),
-        (
-            (pot_x + 0.030, pot_y - 0.030, tray_top + 0.045),
-            (pot_x - 0.045, pot_y + 0.080, tray_top + 0.48),
-            (pot_x - 0.080, pot_y + 0.120, tray_top + 0.52),
-        ),
-    )
-    for start, bend, tip in stems:
-        mesh.segment(start, bend, 0.007, reed, 7)
-        mesh.segment(bend, tip, 0.006, reed, 7)
-        mesh.ellipsoid(*tip, 0.012, 0.010, 0.018, reed_tip, 8, 4)
-
-    # The four source sprites are two repeated views; their painted Facings do
-    # not follow the usual cardinal turn table for this family.
-    turns = {"S": 0, "N": 0, "E": 270, "W": 270}
-    turn = turns.get(props.get("Facing"), 0)
+    index = int(name.rsplit("_", 1)[1])
+    facing = props.get("Facing")
+    turn = {"S": 0, "N": 0, "E": 270, "W": 270}.get(facing, 0)
+    dx, dy = {
+        8: (-0.148, 0.023),
+        9: (0.008, -0.133),
+        10: (0.141, -0.016),
+        11: (-0.023, 0.148),
+    }[index]
     scaled = Mesh()
     for points, key, uv in mesh.faces:
         scaled.face([(x * 0.80, y * 0.80, z) for x, y, z in points], key, uv)
-    fitted = scaled.transformed(turn)
-    pixel_anchor = {
-        "robin_furniture02_8": (-0.148, 0.023),
-        "robin_furniture02_9": (0.008, -0.133),
-        "robin_furniture02_10": (0.141, -0.016),
-        "robin_furniture02_11": (-0.023, 0.148),
+    fitted = scaled.transformed(turn, dx=dx, dy=dy)
+
+    layouts = {
+        8: (
+            ((52, 124), (64, 119), (74, 125)),
+            ((45, 139), (54, 131)),
+            (34, 134),
+            ((39, 103), (44, 112)),
+        ),
+        9: (
+            ((42, 125), (52, 119), (64, 124)),
+            ((61, 131), (73, 140)),
+            (79, 134),
+            ((74, 103), (69, 111)),
+        ),
+        10: (
+            ((89, 141), (91, 130), (102, 136)),
+            ((41, 142), (53, 134)),
+            (65, 154),
+            ((70, 122), (64, 128)),
+        ),
+        11: (
+            ((32, 136), (42, 130), (44, 142)),
+            ((65, 134), (75, 142)),
+            (59, 154),
+            ((54, 123), (59, 129)),
+        ),
     }
-    dx, dy = pixel_anchor[name]
-    fitted = fitted.transformed(dx=dx, dy=dy)
+    rolls, pumps, pot, reeds = layouts[index]
+
+    def place(uv, wanted, radius):
+        u, v = uv
+        diff = (u - 64) / 64
+        depth = (v - 224 + 78.383666 * (tray_top + wanted)) / 32
+        x, y = (depth + diff) / 2, (depth - diff) / 2
+        half_x, half_y = (0.33, 0.204) if turn == 0 else (0.204, 0.33)
+        low = max(dx - half_x + radius - x, dy - half_y + radius - y)
+        high = min(dx + half_x - radius - x, dy + half_y - radius - y)
+        if low <= high:
+            shift = min(max(0, low), high)
+            x, y, wanted = x + shift, y + shift, wanted + 64 * shift / 78.383666
+        else:
+            x = min(max(x, dx - half_x + radius), dx + half_x - radius)
+            y = min(max(y, dy - half_y + radius), dy + half_y - radius)
+            wanted = (224 + 32 * (x + y) - v) / 78.383666 - tray_top
+        return x, y, max(wanted, 0.075)
+
+    round_stock = {
+        9: ((-0.229, 0.001), (-0.224, -0.155), (-0.066, -0.088)),
+        10: ((0.247, -0.077), (0.133, -0.197), (0.275, -0.268)),
+    }
+    for i, (u, v) in enumerate(rolls):
+        x, y, height = place((u, v), 0.287, 0.069)
+        if index in round_stock:
+            x, y = round_stock[index][i]
+            height = (224 + 32 * (x + y) - v) / 78.383666 - tray_top
+        hollow_roll(fitted, x, y, tray_top, 0.069, max(0.175, height), paper, core)
+    for uv in pumps:
+        x, y, _ = place(uv, 0.223, 0.062)
+        pump_bottle(fitted, x, y, tray_top, bottle_dark, gold, porcelain)
+    x, y, _ = place(pot, 0.105, 0.056)
+    hollow_pot(fitted, x, y, tray_top, teal, soil)
+    for i, (u, v) in enumerate(reeds):
+        shift = 0.07 * (1 if i == 0 else -1)
+        difference = (u - 64) / 64
+        summation = x + y + shift
+        tip = (
+            (summation + difference) / 2,
+            (summation - difference) / 2,
+            (224 + 32 * summation - v) / 78.383666,
+        )
+        root = (x + i * 0.018, y - 0.008 * i, tray_top + 0.050)
+        stem = (
+            root[0] * 0.28 + tip[0] * 0.72,
+            root[1] * 0.28 + tip[1] * 0.72,
+            root[2] * 0.21 + tip[2] * 0.79,
+        )
+        fitted.segment(root, stem, 0.0067, reed, 7)
+        fitted.segment(stem, tip, 0.0059, reed, 7)
+        fitted.ellipsoid(*tip, 0.012, 0.010, 0.017, reed_tip, 7, 3)
+
     return (
         fitted,
         "Open wood organizer with three hollow rolls, two pump dispensers and supported leaning reeds; the facing-specific XY anchor is measured from the original source canvas and keeps the base on its tabletop surface.",

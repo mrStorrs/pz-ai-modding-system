@@ -297,10 +297,9 @@ def _torus(mesh, center, major, minor, material, axis=(0, 0, 1), sides=12, rings
 
 
 def _pan(mesh, mat):
-    cx, cy = -0.22, 0.035
-    half = 0.28
-    x0, x1 = cx - half, cx + half
-    y0, y1 = cy - half, cy + half
+    cx, cy = -0.297, -0.016
+    x0, x1 = cx - 0.125, cx + 0.125
+    y0, y1 = cy - 0.443, cy + 0.443
     # Thin closed floor tray, with source-matched divided tile cap pieces.
     _box(mesh, x0, x1, y0, y1, 0, 0.025, mat["pan_dark"])
     ny = 5
@@ -308,7 +307,7 @@ def _pan(mesh, mat):
     z0 = 0.021
     z1 = 0.043
     dy = (y1 - y0) / ny
-    drains = ((x0 + 0.09, y1 - 0.09), (x1 - 0.09, y0 + 0.09))
+    drains = ((cx, y1 - 0.091), (cx, y0 + 0.106))
     dr = 0.047
     for iy in range(ny):
         ay0 = y0 + iy * dy + gap / 2
@@ -360,10 +359,10 @@ def _wall_disc(mesh, y, z, radius, thickness, mat):
 
 def _build_e(mesh, mat):
     _pan(mesh, mat)
-    rail_y = -0.07
+    rail_y = -0.061
     # Wall-backed riser and three substantial wall anchors.
-    _wall_disc(mesh, rail_y, 2.06, 0.075, 0.025, mat)
-    _wall_disc(mesh, rail_y, 1.55, 0.044, 0.022, mat)
+    _wall_disc(mesh, rail_y, 2.098, 0.089, 0.029, mat)
+    _wall_disc(mesh, rail_y, 1.55, 0.058, 0.025, mat)
     _wall_disc(mesh, rail_y, 0.79, 0.058, 0.024, mat)
     _tube(
         mesh,
@@ -386,41 +385,42 @@ def _build_e(mesh, mat):
         [
             (-0.478, rail_y, 1.91),
             (-0.454, rail_y, 2.01),
-            (-0.375, rail_y, 2.055),
-            (-0.325, rail_y, 2.03),
+            (-0.387, rail_y + 0.018, 2.122),
+            (-0.314, -0.011, 2.082),
         ],
         0.014,
         mat["chrome"],
         sides=8,
     )
     normal = (0.72, 0.48, -0.50)
-    head_center = (-0.309, rail_y, 2.015)
+    head_center = (-0.298, -0.006, 2.071)
     axis = tuple(normal[k] * 0.035 for k in range(3))
     front = tuple(head_center[k] + axis[k] * 0.5 for k in range(3))
     back = tuple(head_center[k] - axis[k] * 0.5 for k in range(3))
-    w, u, v = _cylinder(mesh, back, front, 0.064, mat["chrome"], sides=10)
+    _, u, v = _cylinder(mesh, back, front, 0.078, mat["chrome"], sides=14)
     _cylinder(
         mesh,
         tuple(front[k] - normal[k] * 0.002 for k in range(3)),
         tuple(front[k] + normal[k] * 0.006 for k in range(3)),
-        0.059,
+        0.072,
         mat["chrome_high"],
-        sides=10,
+        sides=14,
     )
     _torus(
         mesh,
         tuple(front[k] + normal[k] * 0.005 for k in range(3)),
-        0.051,
+        0.065,
         0.005,
         mat["chrome_dark"],
         axis=normal,
         sides=10,
         rings=4,
     )
-    for row in range(3):
-        for col in range(3):
-            du = (col - 1) * 0.022
-            dv = (row - 1) * 0.022
+    for row in range(-2, 3):
+        for col in range(-2, 3):
+            if row * row + col * col > 5:
+                continue
+            du, dv = col * 0.019, row * 0.019
             center = tuple(
                 front[k] + u[k] * du + v[k] * dv + normal[k] * 0.004 for k in range(3)
             )
@@ -450,9 +450,27 @@ def _build_e(mesh, mat):
         sides=8,
     )
     # Low cross pipe and two wall plates, joined into the riser and pan area.
-    y0, y1 = rail_y - 0.30, rail_y + 0.23
-    _wall_disc(mesh, y0, 0.70, 0.045, 0.022, mat)
-    _wall_disc(mesh, y1, 0.70, 0.045, 0.022, mat)
+    y0, y1 = -0.298, 0.128
+    for y in (y0, y1):
+        _wall_disc(mesh, y, 0.70, 0.066, 0.024, mat)
+        _cylinder(
+            mesh,
+            (-0.470, y, 0.70),
+            (-0.405, y, 0.70),
+            0.028,
+            mat["chrome_high"],
+            sides=10,
+        )
+        _torus(
+            mesh,
+            (-0.418, y, 0.70),
+            0.028,
+            0.005,
+            mat["chrome_dark"],
+            axis=(1, 0, 0),
+            sides=10,
+            rings=4,
+        )
     _tube(
         mesh,
         [(-0.478, y0, 0.70), (-0.462, rail_y, 0.72), (-0.478, y1, 0.70)],
