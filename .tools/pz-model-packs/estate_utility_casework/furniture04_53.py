@@ -270,7 +270,7 @@ def _open_cup(mesh, x, y, z, body, inside, liquid, radius=0.046, height=0.075):
     for i in range(sides):
         j = (i + 1) % sides
         mesh.face([outer0[i], outer0[j], outer1[j], outer1[i]], body)
-        mesh.face([outer1[i], outer1[j], inner1[j], inner1[i]], inside)
+        mesh.face([outer1[i], outer1[j], inner1[j], inner1[i]], body)
         mesh.face([inner1[i], inner1[j], inner0[j], inner0[i]], inside)
     mesh.face(inner0, inside)
     liquid_r = top_r - 0.014
@@ -282,7 +282,7 @@ def _open_cup(mesh, x, y, z, body, inside, liquid, radius=0.046, height=0.075):
         )
         for i in range(sides)
     ]
-    liquid_bottom = [(px, py, pz - 0.06) for px, py, pz in liquid_top]
+    liquid_bottom = [(px, py, max(z + 0.014, pz - 0.053)) for px, py, pz in liquid_top]
     mesh.face(liquid_bottom[::-1], liquid)
     mesh.face(liquid_top, liquid)
     for i in range(sides):
@@ -322,7 +322,7 @@ def _shelf(mesh, x0, x1, y0, y1, z, wood, edge, support_bottom=None):
 
 
 def _fixture(
-    mesh, wood, side, water, ceramic, teal, navy, gold, purple, towel, dark, steel
+    mesh, wood, side, ceramic, teal, navy, gold, purple, towel, dark, steel, cascade
 ):
     # Rim-mounted toiletries at the near-left corner.
     _shelf(mesh, -0.49, -0.27, 1.77, 2.48, SHELF_Z, wood, side, 0.12)
@@ -340,15 +340,15 @@ def _fixture(
                 "east": side,
             },
         )
-    _bottle(mesh, -0.40, 1.95, SHELF_Z - 0.003, ceramic, navy, gold, 1.55)
-    _open_cup(mesh, -0.41, 2.12, SHELF_Z - 0.003, ceramic, navy, navy, 0.046, 0.07)
-    _open_cup(mesh, -0.39, 2.29, SHELF_Z - 0.003, ceramic, navy, navy, 0.043, 0.067)
-    _open_cup(mesh, -0.35, 2.41, SHELF_Z - 0.003, ceramic, navy, navy, 0.044, 0.069)
+    _bottle(mesh, -0.375, 1.96, SHELF_Z - 0.003, ceramic, navy, gold, 1.62)
+    _open_cup(mesh, -0.38, 2.12, SHELF_Z - 0.003, ceramic, navy, navy, 0.054, 0.065)
+    _open_cup(mesh, -0.38, 2.28, SHELF_Z - 0.003, ceramic, navy, navy, 0.052, 0.064)
+    _open_cup(mesh, -0.35, 2.42, SHELF_Z - 0.003, ceramic, navy, navy, 0.050, 0.061)
 
     # Back-corner shelf, folded towels and individual bath-product bottles.
-    _shelf(mesh, -0.48, 0.95, 0.02, 0.34, SHELF_Z, wood, side, 0.12)
+    _shelf(mesh, -0.48, 0.007, 0.02, 0.34, SHELF_Z, wood, side, 0.12)
     # These two concealed stretcher brackets bridge each shelf foot back to the tub rim.
-    for x in (-0.42, 0.89):
+    for x in (-0.42, -0.042):
         _box(
             mesh,
             (x - 0.018, x + 0.018, -0.51, 0.07, 0.08, 0.12),
@@ -377,15 +377,20 @@ def _fixture(
         12,
         "x",
     )
-    _bottle(mesh, 0.22, 0.18, SHELF_Z, teal, navy, navy, 1.05)
-    _bottle(mesh, 0.39, 0.18, SHELF_Z, teal, purple, navy, 1.12)
-    _bottle(mesh, 0.56, 0.18, SHELF_Z, purple, gold, gold, 1.04)
-    _bottle(mesh, 0.73, 0.18, SHELF_Z, navy, teal, gold, 0.9)
+    _shelf(mesh, 0.024, 0.677, -0.286, -0.056, SHELF_Z, wood, side, RIM_Z - 0.013)
+    for x, y, main, label, cap, height in (
+        (0.127, -0.174, teal, ceramic, ceramic, 1.61),
+        (0.248, -0.194, teal, ceramic, ceramic, 1.69),
+        (0.326, -0.121, teal, purple, ceramic, 1.25),
+        (0.475, -0.192, purple, gold, gold, 1.28),
+        (0.560, -0.119, navy, gold, gold, 1.15),
+    ):
+        _bottle(mesh, x, y, SHELF_Z - 0.002, main, label, cap, height)
 
     # The source's square stone fixture has a supported metal waterfall lip.
     _box(
         mesh,
-        (0.96, 1.40, -0.025, 0.285, RIM_Z - 0.02, RIM_Z + 0.10),
+        (0.96, 1.40, -0.345, -0.035, RIM_Z - 0.02, RIM_Z + 0.10),
         {
             "bottom": dark,
             "top": side,
@@ -397,7 +402,19 @@ def _fixture(
     )
     _box(
         mesh,
-        (1.01, 1.35, 0.075, 0.355, RIM_Z + 0.10, RIM_Z + 0.14),
+        (0.910, 1.390, -0.342, -0.049, RIM_Z + 0.096, RIM_Z + 0.297),
+        {
+            "bottom": dark,
+            "top": wood,
+            "south": side,
+            "north": side,
+            "west": side,
+            "east": side,
+        },
+    )
+    _box(
+        mesh,
+        (0.945, 1.363, -0.167, 0.054, RIM_Z + 0.284, RIM_Z + 0.324),
         {
             "bottom": dark,
             "top": steel,
@@ -409,7 +426,7 @@ def _fixture(
     )
     _box(
         mesh,
-        (1.04, 1.32, 0.255, 0.455, RIM_Z + 0.12, RIM_Z + 0.15),
+        (1.02, 1.320, -0.029, 0.145, RIM_Z + 0.285, RIM_Z + 0.306),
         {
             "bottom": dark,
             "top": steel,
@@ -423,11 +440,16 @@ def _fixture(
     for x, mat in ((1.07, navy), (1.20, teal), (1.33, gold)):
         _disk_rings(
             mesh,
-            (x, 0.10, RIM_Z + 0.15),
+            (x, -0.210, RIM_Z + 0.306),
             ((-0.015, 0.018), (0.012, 0.018)),
             (mat, mat, mat),
             8,
         )
+    _box(
+        mesh,
+        (1.051, 1.292, 0.127, 0.144, WATER_Z + 0.002, RIM_Z + 0.289),
+        dict.fromkeys(("bottom", "top", "south", "north", "west", "east"), cascade),
+    )
 
 
 def _build_whole(source, images):
@@ -469,6 +491,8 @@ def _build_whole(source, images):
     navy = _material(images, "source_blue_bottles", blue_rgb)
     steel = _material(images, "source_fixture_steel", steel_rgb)
     ceramic = _material(images, "source_white_bathware", ceramic_rgb)
+    cascade = PREFIX + "waterfall"
+    images[cascade] = Image.new("RGBA", (8, 32), (122, 181, 183, 59))
     gold = _material(
         images,
         "source_cap_gold",
@@ -650,10 +674,8 @@ def _build_whole(source, images):
         )
 
     _fixture(
-        mesh, wood, side, water, ceramic, teal, navy, gold, purple, towel, dark, steel
+        mesh, wood, side, ceramic, teal, navy, gold, purple, towel, dark, steel, cascade
     )
-    # Hide the alias while retaining it in the finish helper signature for symmetry with source fields.
-    del water
     return mesh
 
 

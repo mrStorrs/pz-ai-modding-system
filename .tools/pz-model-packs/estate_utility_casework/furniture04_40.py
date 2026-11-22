@@ -287,7 +287,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     z0 = SURFACE_Z
     tray_top = z0 + 0.05
     # Shallow rectangular wooden holder supports the upright toiletries and vase.
-    m.box(-0.28, 0.28, -0.55, -0.08, z0, tray_top, wood)
+    m.box(-0.30, 0.30, -0.51, -0.062, z0, tray_top, wood)
 
     vase_x, vase_y = -0.003, -0.143
     vase(m, vase_x, vase_y, tray_top, wicker, inner, rim)
@@ -304,10 +304,15 @@ def make(owner, name, props, values, image, images, source_art=None):
         (0.12, 0.055, 0.47),
         (0.00, -0.18, 0.55),
         (0.095, -0.18, 0.49),
+        (-0.13, -0.18, 0.49),
+        (0.10, -0.22, 0.56),
+        (-0.06, 0.10, 0.47),
+        (0.05, 0.085, 0.50),
+        (0.12, 0.11, 0.43),
     ]
     for i, (dx, dy, rise) in enumerate(heads):
-        bx, by = vase_x + dx, vase_y + dy
-        top = tray_top + rise
+        bx, by = vase_x + dx * 1.14, vase_y + dy * 1.12
+        top = tray_top + rise + 0.073
         m.segment(
             (vase_x + dx * 0.09, vase_y + dy * 0.09, tray_top + 0.27),
             (bx, by, top - 0.017),
@@ -339,17 +344,26 @@ def make(owner, name, props, values, image, images, source_art=None):
 
     # The wrapped linen roll lies across the front edge, with its rolled end visible.
     roll = Mesh()
-    flat_roll(roll, -0.50, 0.38, 0.06, z0, 0.142, towel)
+    roll_y = 0.010
+    flat_roll(roll, -0.46, 0.39, roll_y, z0, 0.142, towel)
     m.add(roll)
     # Concentric folded layers are finite surface rings on the visible end of the roll.
     endz = z0 + math.sqrt(0.142 * 0.142 - (0.142 * 0.56) ** 2)
-    for endx, direction in ((-0.507, -1), (0.387, 1)):
-        m.ellipsoid(endx, 0.06, endz, 0.009, 0.107, 0.107, towel, 10, 2)
+    for endx, direction in ((-0.467, -1), (0.397, 1)):
+        m.ellipsoid(endx, roll_y, endz, 0.009, 0.107, 0.107, towel, 10, 2)
         m.ellipsoid(
-            endx + direction * 0.006, 0.06, endz, 0.011, 0.072, 0.072, towel, 10, 2
+            endx + direction * 0.006, roll_y, endz, 0.011, 0.072, 0.072, towel, 10, 2
         )
         m.ellipsoid(
-            endx + direction * 0.013, 0.06, endz, 0.010, 0.040, 0.040, towel_fold, 8, 2
+            endx + direction * 0.013,
+            roll_y,
+            endz,
+            0.010,
+            0.040,
+            0.040,
+            towel_fold,
+            8,
+            2,
         )
 
     # Five differently sized bottles remain separately modeled and supported by the board.
