@@ -123,34 +123,6 @@ def opaque_source_canvas(images, name, source, wood):
     return key
 
 
-def source_projection(images, name, source, label, fallback):
-    key = PREFIX + name + "_" + label
-    if key not in images:
-        source = source.convert("RGBA")
-        texture = Image.new("RGBA", source.size, fallback + (255,))
-        texture.alpha_composite(source)
-        texture.putalpha(255)
-        images[key] = texture
-    return key
-
-
-def project_front_faces(mesh, first, material):
-    view = np.array((0.6123724357, 0.6123724357, 0.5))
-    for index in range(first, len(mesh.faces)):
-        points, _, _ = mesh.faces[index]
-        normal = np.cross(
-            np.subtract(points[1], points[0]), np.subtract(points[2], points[0])
-        )
-        length = float(np.linalg.norm(normal))
-        if length <= 1e-12 or float(normal @ view) <= length * 0.05:
-            continue
-        mesh.faces[index] = (
-            points,
-            material,
-            [projected_uv(point) for point in points],
-        )
-
-
 def tray_box(mesh, bounds, top, side):
     first = len(mesh.faces)
     mesh.box(*bounds, side)
@@ -177,7 +149,7 @@ def lathe_open(
 ):
     """Build one closed, outward ceramic shell with a real open rim and inner floor."""
     x, y = center
-    sides = 10
+    sides = 14
     outer = []
     for z, radius in profile:
         outer.append(
@@ -241,7 +213,6 @@ def soil_insert(mesh, center, z, radius, height, material, sides=12):
 
 def leaf(mesh, base, tip, width, thickness, material):
     """Closed narrow leaf prism, attached at its base to a stem."""
-    import numpy as np
 
     b, t = np.array(base, dtype=float), np.array(tip, dtype=float)
     axis = t - b
@@ -275,36 +246,13 @@ def tray_supported_center(center, radius, bounds):
     )
 
 
-def refine_anchor_and_height(
-    mesh, surface, tray_material, ceramic_material, plant_material, facing
-):
-    dx, dy, vertical_scale = -0.1015625, -0.0859375, 0.92
-    horizontal_scale, screen_shift = 1.0, 0
-    projected_u = [
-        64 + 64 * (x - y) for points, _, _ in mesh.faces for x, y, _ in points
-    ]
-    horizontal_center = (min(projected_u) + max(projected_u)) / 2
-    projected_materials = {tray_material, ceramic_material, plant_material}
+def refine_anchor_and_height(mesh, surface, tray_material):
     for index, (points, material, uv) in enumerate(mesh.faces):
-        transformed = []
-        for x, y, z in points:
-            x += dx
-            y += dy
-            u = 64 + 64 * (x - y)
-            u = (
-                horizontal_center
-                + (u - horizontal_center) * horizontal_scale
-                + screen_shift
-            )
-            horizontal_delta = (u - (64 + 64 * (x - y))) / 128
-            transformed.append(
-                (
-                    x + horizontal_delta,
-                    y - horizontal_delta,
-                    surface + (z - surface) * vertical_scale,
-                )
-            )
-        if material in projected_materials:
+        transformed = [
+            (x - 0.1015625, y - 0.0859375, surface + (z - surface) * 0.92)
+            for x, y, z in points
+        ]
+        if material == tray_material:
             uv = [projected_uv(point) for point in transformed]
         mesh.faces[index] = (transformed, material, uv)
 
@@ -369,16 +317,6 @@ def make(owner, name, props, values, image, images, source_art=None):
     )
     source_wood = images[wood].getpixel((0, 0))[:3]
     tray_top = opaque_source_canvas(images, name, source, source_wood)
-    ceramic_source = source_projection(
-        images, name, source, "ceramic_projection", images[ivory].getpixel((0, 0))[:3]
-    )
-    plant_source = source_projection(
-        images,
-        name,
-        source,
-        "plant_projection",
-        images[leaf_green].getpixel((0, 0))[:3],
-    )
 
     mesh = Mesh()
     surface = float(props.get("Surface", 34)) / 96 * math.sqrt(6)
@@ -397,33 +335,31 @@ def make(owner, name, props, values, image, images, source_art=None):
 
     # The potted lavender is a true hollow, blue-banded ceramic planter.
     plant_xy = tray_supported_center(
-        set_mesh_center(layout["plant"], board_top + 0.13), 0.062, tray_bounds
+        set_mesh_center(layout["plant"], board_top + 0.13), 0.095, tray_bounds
     )
     pot_profiles = [
         (0.0, 0.062),
         (0.025, 0.102),
         (0.09, 0.132),
         (0.17, 0.105),
-        (0.205, 0.065),
-        (0.24, 0.067),
+        (0.196, 0.077),
+        (0.229, 0.066),
+        (0.24, 0.075),
     ]
-    pot_inner = [(0.24, 0.050), (0.21, 0.048), (0.12, 0.080)]
-    first_pot_face = len(mesh.faces)
+    pot_inner = [(0.24, 0.058), (0.21, 0.048), (0.12, 0.080)]
     lathe_open(
         mesh,
         plant_xy,
         top,
         pot_profiles,
         pot_inner,
-        [ivory, blue, ivory, ivory, ivory],
+        [ivory, blue, ivory, ivory, ivory, blue],
         dark_blue,
         ivory,
         close_inner=False,
     )
-    project_front_faces(mesh, first_pot_face, ceramic_source)
     soil_z = top + 0.12
     soil_insert(mesh, plant_xy, soil_z, 0.080, 0.006, wood, 10)
-    first_plant_face = len(mesh.faces)
     foliage_xy = plant_xy
     stem_base = (foliage_xy[0], foliage_xy[1], soil_z + 0.005)
     bloom_z = top + 0.73
@@ -476,8 +412,8 @@ def make(owner, name, props, values, image, images, source_art=None):
                 5,
                 2,
             )
-    project_front_faces(mesh, first_plant_face, plant_source)
 
+    jug_start = len(mesh.faces)
     # Small cream jug/carafe has a real mouth, cobalt foot band, spout and handle.
     jug_xy = tray_supported_center(
         set_mesh_center(layout["jug"], board_top + 0.13), 0.045, tray_bounds
@@ -489,10 +425,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         (0.14, 0.068),
         (0.18, 0.038),
         (0.215, 0.036),
-        (0.235, 0.046),
+        (0.24, 0.051),
     ]
-    jug_inner = [(0.235, 0.032), (0.21, 0.030), (0.14, 0.044)]
-    first_jug_face = len(mesh.faces)
+    jug_inner = [(0.24, 0.037), (0.21, 0.030), (0.14, 0.044)]
     lathe_open(
         mesh,
         jug_xy,
@@ -503,23 +438,32 @@ def make(owner, name, props, values, image, images, source_art=None):
         ivory,
         ivory,
     )
-    # Handle loop is made from overlapping closed tube segments anchored into the body.
     hx, hy = jug_xy
+    axis = {"E": (1, 0), "S": (0, 1), "W": (-1, 0), "N": (0, -1)}[props["Facing"]]
     handle_points = [
-        (hx + 0.052, hy, top + 0.185),
-        (hx + 0.105, hy, top + 0.205),
-        (hx + 0.125, hy, top + 0.145),
-        (hx + 0.108, hy, top + 0.075),
-        (hx + 0.059, hy, top + 0.060),
+        (hx + dx * axis[0], hy + dx * axis[1], top + z)
+        for dx, z in (
+            (0.039, 0.195),
+            (0.077, 0.192),
+            (0.112, 0.167),
+            (0.114, 0.121),
+            (0.097, 0.084),
+            (0.075, 0.072),
+        )
     ]
     for a, b in zip(handle_points, handle_points[1:]):
-        mesh.segment(a, b, 0.009, ivory, 6)
-    # Short hollow-looking pouring lip: closed tapered spout intersects the jug shoulder.
-    spout_direction = 1 if props.get("Facing") in {"S", "E"} else -1
-    start = (hx - 0.055 * spout_direction, hy, top + 0.16)
-    end = (hx - 0.13 * spout_direction, hy, top + 0.195)
-    mesh.segment(start, end, 0.022, ivory, 8)
-    project_front_faces(mesh, first_jug_face, ceramic_source)
+        mesh.segment(a, b, 0.012, ivory, 8)
+    start = (hx - 0.03 * axis[0], hy - 0.03 * axis[1], top + 0.202)
+    end = (hx - 0.086 * axis[0], hy - 0.086 * axis[1], top + 0.233)
+    mesh.segment(start, end, 0.023, ivory, 8)
+
+    for i in range(jug_start, len(mesh.faces)):
+        points, material, uv = mesh.faces[i]
+        mesh.faces[i] = (
+            [(x, y, top + 1.20 * (z - top)) for x, y, z in points],
+            material,
+            uv,
+        )
 
     # Three low bowls/cups; each has a blue interior visible through its actual opening.
     for cupx, cupy in layout["cups"]:
@@ -530,24 +474,26 @@ def make(owner, name, props, values, image, images, source_art=None):
             0.035,
             tray_bounds,
         )
-        first_cup_face = len(mesh.faces)
-        cup_profiles = [(0.0, 0.035), (0.014, 0.060), (0.052, 0.073), (0.087, 0.076)]
-        cup_inner = [(0.087, 0.061), (0.069, 0.060), (0.026, 0.037)]
+        cup_profiles = [
+            (0.0, 0.035),
+            (0.014, 0.060),
+            (0.055, 0.078),
+            (0.077, 0.081),
+            (0.093, 0.082),
+        ]
+        cup_inner = [(0.093, 0.066), (0.069, 0.062), (0.026, 0.037)]
         lathe_open(
             mesh,
             cup_xy,
             top,
             cup_profiles,
             cup_inner,
-            [ivory, ivory, blue],
+            [ivory, ivory, blue, ivory],
             dark_blue,
             ivory,
         )
-        project_front_faces(mesh, first_cup_face, ceramic_source)
 
-    refine_anchor_and_height(
-        mesh, surface, tray_top, ceramic_source, plant_source, props["Facing"]
-    )
+    refine_anchor_and_height(mesh, surface, tray_top)
     return mesh, (
         "Finite shallow wood serving tray with source-sampled grain, three open blue-lined cups, "
         "open cobalt-banded cream jug, and a hollow ceramic lavender planter with connected stems, "

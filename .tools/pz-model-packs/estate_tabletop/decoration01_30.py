@@ -398,40 +398,71 @@ def _machine(mesh, mats):
     x0, x1 = min(p[0] for p in corners), max(p[0] for p in corners)
     y0, y1 = min(p[1] for p in corners), max(p[1] for p in corners)
     z0, z1 = BOARD_TOP, BOARD_TOP + 0.34
-    _box(
-        mesh,
-        (x0, x1, y0, y1, z0, z1),
-        {
-            "body": mats["machine_teal"],
-            "top": mats["machine_top"],
-            "south": mats["machine_front"],
-            "north": mats["machine_back"],
-            "west": mats["machine_side"],
-            "east": mats["machine_vent_base"],
-        },
-    )
+    levels = ((z0, 0.032), (z0 + 0.032, 0.0), (z1 - 0.085, 0.0), (z1, 0.070))
+    rings = []
+    for z, inset in levels:
+        a, b, c, d = x0 + inset, x1 - inset, y0 + inset, y1 - inset
+        bevel = 0.036
+        rings.append(
+            [
+                (a + bevel, c, z),
+                (b - bevel, c, z),
+                (b, c + bevel, z),
+                (b, d - bevel, z),
+                (b - bevel, d, z),
+                (a + bevel, d, z),
+                (a, d - bevel, z),
+                (a, c + bevel, z),
+            ]
+        )
+    mesh.face(rings[0][::-1], mats["machine_teal"])
+    mesh.face(rings[-1], mats["machine_top"])
+    for level, (lower, upper) in enumerate(zip(rings, rings[1:])):
+        for index in range(len(lower)):
+            following = (index + 1) % len(lower)
+            keys = (
+                "machine_side",
+                "trim",
+                "machine_vent_base",
+                "trim",
+                "machine_front",
+                "trim",
+                "machine_back",
+                "trim",
+            )
+            key = "trim" if level == 2 else keys[index]
+            mesh.face(
+                [lower[index], lower[following], upper[following], upper[index]],
+                mats[key],
+            )
     # Magenta control/trim panel on the camera-facing side, with a narrow raised edge.
     panel = (x0 + 0.04, x0 + 0.26, y1 - 0.008, y1 + 0.006, z0 + 0.075, z1 - 0.035)
     _box(mesh, panel, {"body": mats["magenta"]})
     # Source-visible vent is a real dark side panel with individual raised ribs.
     _box(
         mesh,
-        (x1 - 0.007, x1 + 0.008, y0 + 0.045, y1 - 0.03, z0 + 0.12, z1 - 0.035),
+        (x1 - 0.007, x1 + 0.008, y0 + 0.045, y1 - 0.035, z0 + 0.095, z1 - 0.088),
         {"body": mats["vent_dark"]},
     )
-    for i in range(5):
-        ya = y0 + 0.07 + i * (y1 - y0 - 0.20) / 5
-        yb = min(y1 - 0.045, ya + 0.13)
+    for i in range(7):
+        center = y0 + 0.061 + i * (y1 - y0 - 0.13) / 6
         _plate(
             mesh,
             [
-                (x1 + 0.012, ya, z0 + 0.15),
-                (x1 + 0.012, yb, z0 + 0.30),
-                (x1 + 0.012, yb, z0 + 0.32),
-                (x1 + 0.012, ya, z0 + 0.17),
+                (x1 + 0.008, center - 0.032, z0 + 0.104),
+                (x1 + 0.008, center + 0.023, z1 - 0.098),
+                (x1 + 0.008, center + 0.034, z1 - 0.098),
+                (x1 + 0.008, center - 0.020, z0 + 0.104),
             ],
-            0.012,
+            0.007,
             mats["vent_rib"],
+        )
+    for i in range(3):
+        low = z0 + 0.125 + i * 0.046
+        _box(
+            mesh,
+            (x0 + 0.06, x1 - 0.06, y0 - 0.006, y0, low, low + 0.015),
+            {"body": mats["vent_dark"]},
         )
     # Front status strip and controls are physically mounted to the casing.
     _box(
@@ -460,12 +491,13 @@ def _reservoir(mesh, mats):
     # Cyan capped vessel mounted to the back half of the appliance top.
     cx = cy = -0.07
     base = BOARD_TOP + 0.34
+    _cylinder(mesh, (cx, cy), 0.145, base, base + 0.041, mats["reservoir_base"], 20)
     _cylinder(
         mesh,
         (cx, cy),
-        0.155,
-        base,
-        base + 0.41,
+        0.128,
+        base + 0.025,
+        base + 0.402,
         mats["reservoir"],
         20,
         mats["reservoir_top"],
@@ -474,9 +506,20 @@ def _reservoir(mesh, mats):
     _cylinder(
         mesh,
         (cx, cy),
-        0.174,
-        base + 0.39,
-        base + 0.44,
+        0.113,
+        base + 0.046,
+        base + 0.196,
+        mats["reservoir_cloud"],
+        20,
+        mats["reservoir_top"],
+        mats["reservoir_cloud"],
+    )
+    _cylinder(
+        mesh,
+        (cx, cy),
+        0.141,
+        base + 0.395,
+        base + 0.433,
         mats["cap_ring"],
         20,
         mats["cap_top"],
@@ -485,25 +528,13 @@ def _reservoir(mesh, mats):
     _cylinder(
         mesh,
         (cx, cy),
-        0.104,
-        base + 0.435,
-        base + 0.47,
+        0.096,
+        base + 0.428,
+        base + 0.456,
         mats["cap_center"],
         20,
         mats["cap_top"],
         mats["cap_top"],
-    )
-    # A lower cloudy band and a thin fill line follow the cylindrical wall.
-    _cylinder(
-        mesh,
-        (cx, cy),
-        0.156,
-        base + 0.10,
-        base + 0.18,
-        mats["reservoir_cloud"],
-        20,
-        mats["reservoir_cloud"],
-        mats["reservoir_cloud"],
     )
 
 
@@ -707,6 +738,28 @@ def make(owner, name, props, values, image, images, source_art=None):
     mats = {
         key: _mat(images, key, color, facing_prefix) for key, color in palette.items()
     }
+    for glass, opacity in (
+        ("reservoir", 119),
+        ("reservoir_cloud", 196),
+        ("reservoir_top", 155),
+    ):
+        images[mats[glass]].putalpha(opacity)
+    for part, tint in {
+        "toaster_top": (185, 205, 200),
+        "toaster_trim": (133, 187, 184),
+        "toaster_front": (83, 136, 138),
+        "machine_front": (64, 112, 111),
+        "machine_teal": (61, 110, 113),
+        "machine_back": (56, 95, 96),
+        "machine_side": (47, 100, 101),
+        "trim": (75, 162, 162),
+        "magenta": (125, 42, 88),
+        "vent_rib": (87, 142, 147),
+        "vent_dark": (26, 39, 46),
+        "cap_ring": (26, 89, 97),
+        "cap_top": (56, 125, 133),
+    }.items():
+        images[mats[part]] = Image.new("RGBA", (8, 8), (*tint, 255))
     mesh = Mesh()
     _tray(mesh, mats)
     _toaster(mesh, mats)
