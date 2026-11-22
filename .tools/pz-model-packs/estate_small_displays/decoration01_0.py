@@ -323,10 +323,17 @@ def _make(name, props, values, image, images):
 
     mesh = Mesh()
     _add_slab(
-        mesh, spec["corners"], SURFACE_RISE, SURFACE_RISE + 0.045, wood_key, timber_key
+        mesh, spec["corners"], SURFACE_RISE, SURFACE_RISE + 0.034, wood_key, timber_key
     )
-
-    base_top = SURFACE_RISE + 0.045
+    mid_u, mid_v = (sum(p[i] for p in spec["corners"]) / 4 for i in range(2))
+    inset = [
+        (mid_u + (u - mid_u) * 0.92, mid_v + (v - mid_v) * 0.91)
+        for u, v in spec["corners"]
+    ]
+    _add_slab(
+        mesh, inset, SURFACE_RISE + 0.031, SURFACE_RISE + 0.050, wood_key, wood_key
+    )
+    base_top = SURFACE_RISE + 0.050
     c_v = sum(p[1] for p in spec["corners"]) / 4
     foot_xy = _point(spec["post_u"], c_v, base_top)
     _add_box(
@@ -336,7 +343,7 @@ def _make(name, props, values, image, images):
         timber_key,
     )
     top_z = base_top + (c_v - spec["post_top_v"]) / 78.383666
-    depth = -0.24
+    depth = -0.07
     cam = (0.6123724357, 0.6123724357, 0.5)
     post_bottom = (foot_xy[0], foot_xy[1], base_top + 0.035)
     post_upper = (
@@ -365,23 +372,29 @@ def _make(name, props, values, image, images):
                 hi[2] - 0.16 + cam[2] * -0.16,
             )
             _add_beam(mesh, low, high, 0.05, 0.145, timber_key)
-        # Cross saddles meet both sword undersides and join the central upright/rail.
+        # Each wooden saddle meets the underside and cups the scabbard from both sides.
         support_t = max(
             0.08, min(0.92, (spec["post_u"] - line[0][0]) / (line[1][0] - line[0][0]))
         )
-        for t in (support_t,):
-            c = tuple(a[j] * (1 - t) + b[j] * t for j in range(3))
-            screen_v = line[0][1] * (1 - t) + line[1][1] * t
-            post_z = base_top + (c_v - screen_v) / 78.383666
-            post_fraction = max(
-                0.0, min(1.0, (post_z - base_top) / max(1e-6, top_z - base_top))
-            )
-            rear = (
-                foot_xy[0] + cam[0] * depth * post_fraction,
-                foot_xy[1] + cam[1] * depth * post_fraction,
-                post_z + cam[2] * depth * post_fraction,
-            )
-            _add_beam(mesh, rear, c, 0.025, 0.025, timber_key)
+        c = tuple(a[j] * (1 - support_t) + b[j] * support_t for j in range(3))
+        post_t = max(
+            0.0,
+            min(
+                1.0, (c[2] - 0.043 - post_bottom[2]) / (post_upper[2] - post_bottom[2])
+            ),
+        )
+        join = tuple(lo + (hi - lo) * post_t for lo, hi in zip(post_bottom, post_upper))
+        center = (c[0], c[1], c[2] - 0.048)
+        if math.hypot(join[0] - center[0], join[1] - center[1]) > 1e-5:
+            _add_beam(mesh, join, center, 0.044, 0.041, timber_key)
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        span = math.hypot(dx, dy)
+        for direction in (-1, 1):
+            px, py = direction * -dy / span, direction * dx / span
+            edge = (center[0] + px * 0.035, center[1] + py * 0.035, center[2] + 0.010)
+            prong = (center[0] + px * 0.045, center[1] + py * 0.045, center[2] + 0.060)
+            _add_beam(mesh, center, edge, 0.050, 0.029, timber_key)
+            _add_beam(mesh, edge, prong, 0.048, 0.033, timber_key)
 
     for index, line in enumerate((spec["upper"], spec["lower"])):
         z = spec["z"][index]
@@ -424,9 +437,7 @@ def _make(name, props, values, image, images):
             * gd,
             g[2],
         )
-        _add_tube(
-            mesh, ga, gb, 0.057, 0.048, gold_key if index == 0 else gold_key, sides=10
-        )
+        _add_tube(mesh, ga, gb, 0.057, 0.048, gold_key, sides=10)
         # Finite end fittings echo the visible ferrule and pommel silhouettes.
         u = (end[0] - start[0]) / math.hypot(end[0] - start[0], end[1] - start[1])
         v = (end[1] - start[1]) / math.hypot(end[0] - start[0], end[1] - start[1])

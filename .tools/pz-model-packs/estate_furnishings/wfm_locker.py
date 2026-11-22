@@ -266,7 +266,7 @@ def _surface_depth(u, v, width, height):
     ornament = 0.008 * (
         gaussian(4.0, 51.0, 3.5, 10.0) + gaussian(45.0, 48.0, 3.5, 10.0)
     )
-    return 0.12 * (0.003 + face + cheeks + muzzle + nose + ear_relief + ornament)
+    return 0.7 * (0.003 + face + cheeks + muzzle + nose + ear_relief + ornament)
 
 
 def _front_point(pixel, values, facing, depth):
@@ -281,7 +281,11 @@ def _front_point(pixel, values, facing, depth):
         x = FRONT - 1.0 + full_u / 64.0
         z = (224.0 + 32.0 * (x + FRONT) - full_v) / CAMERA_K
         y = FRONT + depth
-    return (x, y, z)
+    if facing == "E":
+        y += depth
+    else:
+        x += depth
+    return (x, y, z + 64.0 * depth / CAMERA_K)
 
 
 def _source_finish(image, base):
@@ -347,9 +351,21 @@ def _uv_for_world(point, values, image):
     )
 
 
-def _back_point(front, facing):
-    x, y, z = front
-    return (WALL, y, z) if facing == "E" else (x, WALL, z)
+def _back_point(point, values, facing, depth):
+    x, y, z = _front_point(point, values, facing, depth)
+    offset = WALL - FRONT
+    return (x + offset, y, z) if facing == "E" else (x, y + offset, z)
+
+
+def _inner_finish(image, cream):
+    interior = Image.new("RGBA", image.size)
+    for v in range(image.height):
+        for u in range(image.width):
+            relief = _surface_depth(u, v, *image.size)
+            grain = math.sin(u * 1.51 - v * 0.84) * 0.016
+            tint = 0.81 - relief * 4.2 + grain
+            interior.putpixel((u, v), (*(round(c * tint) for c in cream), 255))
+    return _source_finish(interior, cream)
 
 
 def _render_mesh(image, values, props, name, images):
@@ -380,7 +396,7 @@ def _render_mesh(image, values, props, name, images):
     if front_key not in images:
         images[front_key] = _source_finish(image, cream)
     if back_key not in images:
-        images[back_key] = _swatch(cream, back_key)
+        images[back_key] = _inner_finish(image, cream)
     if edge_key not in images:
         images[edge_key] = _swatch(edge_color, edge_key)
 
@@ -391,7 +407,10 @@ def _render_mesh(image, values, props, name, images):
         front_ring = [
             _front_point(p, values, facing, _surface_depth(*p, *size)) for p in outline
         ]
-        back_ring = [_back_point(p, facing) for p in front_ring]
+        back_ring = [
+            _back_point(p, values, facing, 0.22 * _surface_depth(*p, *size))
+            for p in outline
+        ]
 
         for a, b, c in triangles:
             pa, pb, pc = outline[a], outline[b], outline[c]
@@ -408,12 +427,19 @@ def _render_mesh(image, values, props, name, images):
             ):
                 mesh.face(points, front_key, texcoords)
 
-            # The rear is a simple source-derived ivory backing with opposite winding.
-            mesh.face(
-                [back_ring[c], back_ring[b], back_ring[a]],
-                back_key,
-                [uvs[2], uvs[1], uvs[0]],
+            inner_center = _back_point(
+                center, values, facing, 0.85 * _surface_depth(*center, *size)
             )
+            for i, j, uv_i, uv_j in (
+                (b, a, uvs[1], uvs[0]),
+                (c, b, uvs[2], uvs[1]),
+                (a, c, uvs[0], uvs[2]),
+            ):
+                mesh.face(
+                    [back_ring[i], back_ring[j], inner_center],
+                    back_key,
+                    [uv_i, uv_j, uv_center],
+                )
 
         for i, p in enumerate(outline):
             j = (i + 1) % len(outline)
@@ -449,7 +475,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     description = (
         f"Closed curved fox-mask shell with {components} source-connected silhouette part(s), "
         "source-shaped ears, cheek/muzzle/nose relief, "
-        "painted source detail, warm sampled rear and dark source-sampled edge; rear face "
+        "painted source detail, recessed molded interior and dark source-sampled edge; rear rim "
         "contacts the facing-specific wall plane"
     )
     return mesh, description
