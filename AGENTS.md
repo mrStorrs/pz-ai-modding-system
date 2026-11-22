@@ -79,9 +79,12 @@ Do not invoke this guide merely because a mod contains loot-related items, capsu
 - `.tools/pz-continue-debug.sh` is a tracked local debug launcher that starts Project Zomboid, clicks through Continue, and captures diagnostics under ignored `.runtime/`.
 - `.lua-scripts/` is scratch space for one-off in-game Lua repair snippets. Do not track it unless a script is deliberately promoted into reusable tooling.
 
-## Save Backup Preference
+## Backups and rollback
 
-CJ manages save backups with a separate backup program. Do not create automatic
-save backups unless CJ explicitly requests one. Keep mod/configuration rollback
-copies and local Git commits for mod changes. This preference was given on
-2026-11-14 and overrides older automatic-save-backup workflow instructions.
+Use the existing Git commit as the rollback for committed mod files. Make a
+verified timestamped copy before changing affected files Git cannot restore,
+such as live configuration, direct installs, or uncommitted content at risk.
+
+CJ manages Zomboid save backups separately. Create a save backup only when CJ
+explicitly requests one. This rule also applies when another local workflow
+calls for an automatic save backup.
