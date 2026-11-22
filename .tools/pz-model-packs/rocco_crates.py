@@ -1,10 +1,30 @@
 """Physical mouldings, planks and chipped concrete for inspected Rocco props."""
 
+import math
 import random
 from PIL import Image, ImageDraw, ImageEnhance
 from model_geometry import Mesh
 from begonia_furniture import material, chamfer, orient
 from authored_models import project_front
+
+
+def fit_crate_stack(mesh, props, radii, bottom, top, width):
+    # FixStackableObjects raises the next crate by Surface; Viewpoint renders that offset in world units.
+    height = int(props["Surface"]) * math.sqrt(6) / 96
+    for index, (points, material, uv) in enumerate(mesh.faces):
+        mesh.faces[index] = (
+            [
+                (
+                    x * width / (2 * radii[0]),
+                    y * width / (2 * radii[1]),
+                    (z - bottom) * height / (top - bottom),
+                )
+                for x, y, z in points
+            ],
+            material,
+            uv,
+        )
+    return orient(mesh, props)
 
 
 def make(owner, name, props, values, image, solid):
@@ -80,7 +100,9 @@ def make(owner, name, props, values, image, solid):
             m.box(-0.015, 0.015, 0.356, 0.37, 0.38, 0.43, dark)
             for x in (-0.20, 0.20):
                 m.box(x - 0.04, x + 0.04, -0.345, -0.331, 0.475, 0.55, metal)
-            return orient(m, props), "Rocco reference planked wooden crate"
+            return fit_crate_stack(
+                m, props, (0.375, 0.335), 0.025, 0.555, 0.89
+            ), "Rocco reference planked wooden crate"
         body = material(
             solid,
             "military_crate_green" if index < 24 else "military_crate_olive",
@@ -111,7 +133,9 @@ def make(owner, name, props, values, image, solid):
         for y in (-0.325, 0.325):
             m.box(-0.13, 0.13, y - 0.003, y + 0.003, 0.525, 0.595, dark)
             m.box(-0.11, 0.11, y - 0.007, y + 0.007, 0.525, 0.54, body)
-        return orient(m, props), "Rocco reference ribbed military crate"
+        return fit_crate_stack(
+            m, props, (0.38, 0.32), 0.02, 0.66, 0.86
+        ), "Rocco reference ribbed military crate"
     if name.startswith("Roccos_Tiles_Construction_01_") and index in (8, 9):
         stone = material(solid, "broken_concrete", (151, 151, 136))
         shade = material(solid, "broken_concrete_shadow", (123, 124, 110))

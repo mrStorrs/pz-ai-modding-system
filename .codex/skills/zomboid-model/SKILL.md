@@ -101,6 +101,10 @@ For verified `IsTableTop` + `IsSurfaceOffset` items, vanilla placement subtracts
 Verify the active packed-model route before compensating, and test both floor
 and table offsets through `Recipe/Cook`. Do not interpret `Surface` as inches
 or apply this compensation to objects without those flags.
+For stackable crates, replay the placed sprite sequence through
+`IsoGridSquare.FixStackableObjects` and `WorldMesher.rise`. Match the resolved
+model's bearing height to the native stack pitch and check mixed facings for
+flush contact. Check replacement sprites before baking a tier offset.
 The confirmed renderer centers tile-model origins at square X/Y plus 0.5. For
 verified north/west wall-mounted art, check local Y/X near -0.5 with appropriate
 face clearance (the established planar-art default is -0.47). A 2D source fit can
