@@ -1,6 +1,6 @@
 ---
 name: zomboid-review
-description: Review gate for Project Zomboid B42.20 mod code changes, bug fixes, live installs, and post-change audits. Use after any code changes made while using zomboid-modding or zomboid-bug-fixing; use when asked to review or audit Project Zomboid mod changes; use for B42.20 packaging, Lua/Kahlua API, Java bridge calls, loot/EasyDistro, save data, scripts, sandbox options, UI, world entities, economy, or live-install risk checks.
+description: Performance-first review gate for Project Zomboid B42.20 mod code changes, bug fixes, live installs, and post-change audits. Use after any code changes made while using zomboid-modding or zomboid-bug-fixing; use when asked to review or audit Project Zomboid mod changes; use for B42.20 packaging, Lua/Kahlua API, Java bridge calls, loot/EasyDistro, save data, scripts, sandbox options, UI, world entities, economy, or live-install risk checks.
 ---
 
 # Zomboid Review
@@ -8,6 +8,15 @@ description: Review gate for Project Zomboid B42.20 mod code changes, bug fixes,
 Use this skill as a focused review gate for Project Zomboid mods. The goal is to catch failures that local syntax checks miss: active load roots, B42 packaging, live-install drift, Kahlua/Java API mismatches, save-state shape, loot paths, and end-to-end gameplay contracts.
 
 When invoked from `zomboid-modding` or `zomboid-bug-fixing` after implementation, review the current code changes before final closeout. If the user asked for implementation rather than review-only work, apply focused fixes for confirmed findings, then rerun the relevant review checks.
+
+## Performance Gate
+
+Performance is the highest engineering priority. Review it first on every change. Favor stable frame times, responsive input, low allocation and GC pressure, and bounded CPU and memory use over extra features, convenience, implementation speed, and cosmetic polish. Preserve correct gameplay and save integrity as minimum requirements. Simplify or defer behavior that cannot meet both requirements.
+
+- Trace every changed runtime entry point. Identify how often it runs, what its work scales with, what it allocates or retains, and how it behaves when events arrive in bursts. Pay particular attention to render, tick, input, inventory refresh, chunk streaming, and loops over players, entities, containers, or items.
+- Flag per-frame scans, sorting, reflection discovery, filesystem access, repeated logging, and avoidable Lua–Java calls or allocations. Prefer existing events, cheap early exits, bounded work, and caches with explicit invalidation and limits. Trace cache cleanup on world unload, session change, or entity removal when relevant.
+- For material changes to hot paths or resource use, compare before and after under the same workload. Use representative late-game saves and supported speed multipliers where relevant. Check frame-time spikes, input responsiveness, allocation and memory growth, or the specific metric that reflects the affected path. A successful functional test or average FPS alone does not establish performance.
+- Treat a demonstrated material regression or an unbounded hot path as at least High severity. If measurements are unavailable and static review cannot bound a credible material risk, leave the performance gate open and state the exact workload and metric needed. Changes with no runtime impact need only a brief explanation.
 
 ## Baseline Gate
 
@@ -115,7 +124,7 @@ Run only the probes relevant to the changed files and user request.
 
 ## Findings Format
 
-Report findings first, ordered by severity:
+Report findings first, ordered by severity, with performance findings first within each severity. State the performance gate result and the evidence behind it, including any missing measurements.
 
 - `Critical` or `High`: blocks closeout until fixed or explicitly accepted by the user.
 - `Medium`: likely user-facing bug, compatibility risk, or incomplete requested behavior.
