@@ -305,7 +305,9 @@ def make(owner, name, props, values, image, images, source_art=None):
 
     m = Mesh()
     # The chalkboard backing makes a real rear surface at the E/attachedW wall plane.
-    _box(m, (WALL, WALL + 0.026, -0.445, 0.295, 1.81, 2.41), frame)
+    panel_back = PREFIX + "board_back"
+    images[panel_back] = Image.new("RGBA", (4, 4), (48, 59, 55, 255))
+    _box(m, (WALL, WALL + 0.026, -0.445, 0.295, 1.81, 2.41), panel_back)
     # The inset print is a thin closed board insert, not a source-alpha cutout.
     inset = [(20, 32), (62, 10), (62, 53), (20, 75)]
     panel_x = WALL + 0.042
@@ -353,7 +355,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     _box(m, (WALL + 0.022, WALL + 0.052, 0.295, 0.32, 1.83, 2.395), frame)
 
     # Thin shelf top and perimeter frame leave the underside and container bays open.
-    shelf_x0, shelf_x1 = -0.30, 0.05
+    shelf_x0, shelf_x1 = -0.30, 0.118
     shelf_y0, shelf_y1 = -0.15, 0.48
     _box(
         m, (shelf_x0, shelf_x1, shelf_y0, shelf_y1, SHELF_TOP - 0.018, SHELF_TOP), shelf
@@ -383,7 +385,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         frame,
     )
     # Five source-visible front dividers form open cubbies and support the upper board.
-    for y in (-0.05, 0.08, 0.21, 0.34, 0.47):
+    for y in (-0.141, -0.036, 0.083, 0.200, 0.317, 0.449):
         _box(
             m,
             (0.105, 0.125, y, y + 0.018, SHELF_BOTTOM + 0.022, SHELF_TOP - 0.012),
@@ -398,6 +400,42 @@ def make(owner, name, props, values, image, images, source_art=None):
             m, (0.035, 0.11, y, y + 0.018, SHELF_TOP - 0.020, SHELF_TOP - 0.002), shelf
         )
     # Wall cleats and paired diagonal braces carry the shelf into the attachedW plane.
+    _box(
+        m,
+        (
+            shelf_x0,
+            shelf_x1 + 0.012,
+            shelf_y0,
+            shelf_y0 + 0.017,
+            SHELF_TOP,
+            SHELF_TOP + 0.043,
+        ),
+        shelf,
+    )
+    _box(
+        m,
+        (
+            shelf_x0,
+            shelf_x1 + 0.012,
+            shelf_y1 - 0.017,
+            shelf_y1,
+            SHELF_TOP,
+            SHELF_TOP + 0.043,
+        ),
+        shelf,
+    )
+    _box(
+        m,
+        (
+            shelf_x1,
+            shelf_x1 + 0.016,
+            shelf_y0,
+            shelf_y1,
+            SHELF_TOP + 0.028,
+            SHELF_TOP + 0.044,
+        ),
+        shelf,
+    )
     for y in (-0.34, 0.30):
         _box(
             m, (WALL, WALL + 0.035, y, y + 0.05, SHELF_BOTTOM, SHELF_TOP + 0.012), frame
@@ -415,9 +453,9 @@ def make(owner, name, props, values, image, images, source_art=None):
 
     # Three distinct narrow bottles and six shallow jars reflect the source layout and palette.
     goods = [
-        (16, 77, 1.94, 0.033, "rose_glass", "bottle"),
-        (26, 81, 1.94, 0.034, "green_glass", "bottle"),
-        (37, 81, 1.93, 0.032, "teal_glass", "bottle"),
+        (16, 77, 1.94, 0.041, "rose_glass", "bottle"),
+        (26, 81, 1.94, 0.037, "green_glass", "bottle"),
+        (37, 81, 1.93, 0.036, "teal_glass", "bottle"),
         (44, 78, 1.88, 0.062, "cream_container", "jar"),
         (57, 74, 1.85, 0.064, "cream_container", "jar"),
         (68, 75, 1.85, 0.064, "cream_container", "jar"),
@@ -456,6 +494,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         )
         _container(m, images, art, x, y, top_z, radius, body, lid, kind)
 
+    for material in (green_glass, rose_glass, teal_glass):
+        rgb = images[material].getpixel((0, 0))[:3]
+        images[material] = Image.new("RGBA", (4, 4), (*rgb, 219))
     m.smooth({green_glass, rose_glass, teal_glass, neutral_container})
     if m.triangles() > 5000:
         raise ValueError(

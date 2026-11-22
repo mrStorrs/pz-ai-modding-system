@@ -360,40 +360,65 @@ def _lantern(mesh, mats):
     rim = 0.035
     inner = (topx0 + rim, topx1 - rim, topy0 + rim, topy1 - rim)
     _frame_ring(mesh, (topx0, topx1, topy0, topy1), inner, 0.23, 0.245, mats["wood"])
-    midx, midy = (topx0 + topx1) / 2, (topy0 + topy1) / 2
-    panel(
-        (inner[0] - 0.001, inner[1] + 0.001, midy - 0.008, midy + 0.008, 0.23, 0.245),
-        "dark",
-    )
-    panel(
-        (midx - 0.008, midx + 0.008, inner[2] - 0.001, inner[3] + 0.001, 0.229, 0.244),
-        "dark",
-    )
-    for xa, xb in (
-        (inner[0] - 0.001, midx - 0.008 + 0.001),
-        (midx + 0.008 - 0.001, inner[1] + 0.001),
-    ):
-        for ya, yb in (
-            (inner[2] - 0.001, midy - 0.008 + 0.001),
-            (midy + 0.008 - 0.001, inner[3] + 0.001),
-        ):
-            panel((xa, xb, ya, yb, 0.229, 0.245), "pane_top")
+
+    def dividers(low, high):
+        gap = (high - low) / 3
+        return (low + gap, low + gap * 2)
+
+    div_x, div_y = dividers(*inner[:2]), dividers(*inner[2:])
+    rail_radius = 0.0065
+    for x in div_x:
+        panel(
+            (x - rail_radius, x + rail_radius, inner[2], inner[3], 0.233, 0.251), "wood"
+        )
+    for y in div_y:
+        panel(
+            (inner[0], inner[1], y - rail_radius, y + rail_radius, 0.232, 0.249), "wood"
+        )
+
+    def panes(low, high, cuts):
+        a, b = cuts
+        return (
+            (low, a - rail_radius),
+            (a + rail_radius, b - rail_radius),
+            (b + rail_radius, high),
+        )
+
+    for xa, xb in panes(*inner[:2], div_x):
+        for ya, yb in panes(*inner[2:], div_y):
+            panel((xa, xb, ya, yb, 0.225, 0.239), "pane_top")
     return cx, cy
 
 
-def _stones(mesh, mats, source, name):
-    for u, v, w, h in STONES[name]:
-        lobes = ((-0.20, 0.57), (0.20, 0.57)) if w >= 17 else ((0, 1),)
+def _stones(mesh, mats, source, name, images):
+    for index, (u, v, w, h) in enumerate(STONES[name]):
+        patch = source.crop(
+            (int(u - w / 2), int(v - h / 2), int(u + w / 2 + 1), int(v + h / 2 + 1))
+        )
+        pixels = sorted(
+            (p[:3] for p in patch.getdata() if p[3] > 170 and min(p[:3]) > 70), key=sum
+        )
+        finish = mats["stone"]
+        if len(pixels) > 3:
+            finish = f"{name}_stone_{index}"
+            texture = Image.new("RGBA", (12, 12))
+            for y in range(texture.height):
+                for x in range(texture.width):
+                    n = math.sin(x * 0.72 + y * 0.43 + index) * 0.15
+                    sample = pixels[int((0.62 + n) * (len(pixels) - 1))]
+                    texture.putpixel(
+                        (x, y), (*(min(255, round(c * 1.12)) for c in sample), 255)
+                    )
+            images[finish] = texture
+        lobes = ((-0.19, 0.62), (0.20, 0.59)) if w >= 17 else ((0, 1),)
         for shift, scale in lobes:
             part_w = w * scale
             part_u = u + w * shift
-            rx = max(0.009, part_w / 210) * 1.18
-            ry = max(0.007, part_w / 341) * 1.18
-            rz = max(0.008, (h - 64 * (rx + ry)) / (2 * K)) * 1.18
+            rx = max(0.011, part_w / 193)
+            ry = max(0.008, part_w / 229)
+            rz = max(0.015, (h - 33 * (rx + ry)) / (1.65 * K))
             x, y = _world_from_pixel(part_u, v, rz)
-            # Broader patches break into touching real rounded forms instead
-            # of a single flat photographic blob.
-            _ellipsoid(mesh, (x, y, rz), (rx, ry, rz), mats["stone"], sides=10, rings=4)
+            _ellipsoid(mesh, (x, y, rz), (rx, ry, rz), finish, sides=10, rings=4)
 
 
 def _fit_source_aspect(mesh, cx, cy):
@@ -449,8 +474,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     mesh = Mesh()
     cx, cy = _lantern(mesh, mats)
     _fit_source_aspect(mesh, cx, cy)
-    _stones(mesh, mats, own, name)
+    _stones(mesh, mats, own, name, images)
     return (
         mesh,
-        "Low square timber light box with a four-pane top, three lit side courses and separate grounded pale forms",
+        "Low square timber light box with a nine-pane top, three lit side courses and separate grounded pale forms",
     )

@@ -235,24 +235,39 @@ def make(owner, name, props, values, image, images, source_art=None):
         white,
     )
 
-    # Colored small stock and hanging pieces follow the visible source positions.
-    contents = [
-        (25, 91, -0.27, 4.5, 13, teal),
-        (31, 92, -0.25, 4.5, 14, tan),
-        (37, 92, -0.23, 4.5, 13, dark),
-        (43, 94, -0.21, 4.5, 14, teal),
-        (49, 95, -0.19, 4.5, 14, tan),
-    ]
-    for u, v, x, width, height, material in contents:
-        center = projected_point(u, v, x)
-        add_screen_box(mesh, u, v, x, width, height, 0.034, material)
+    # Colored tools have visible grips and their shanks stay inside the hanging rack.
+    rail_z = 1.51
+    mesh.box(
+        -0.38, -0.34, rack_y0 + 0.025, rack_y1 - 0.018, rail_z, rail_z + 0.024, metal
+    )
+    for i, u in enumerate((25, 31, 37, 43, 49)):
+        x = -0.35 - (i % 2) * 0.014
+        _, y, z = projected_point(u, 89 + i * 0.7, x)
+        bottom = (x, y, rail_z + 0.010)
+        kink = (x + 0.016, y, max(z - 0.104, rail_z + 0.069))
+        tip = (x + 0.012, y, max(z + 0.032, rail_z + 0.172))
+        mesh.segment(bottom, kink, 0.009, tan, 7)
+        mesh.segment(kink, tip, 0.017, teal, 8)
+        mesh.ellipsoid(*tip, 0.017, 0.017, 0.014, teal, 6, 2)
+    roll_x, roll_z = -0.215, 1.438
+    y0, y1 = -0.105, 0.232
+    mesh.segment(
+        (roll_x, y0 - 0.023, roll_z), (roll_x, y1 + 0.024, roll_z), 0.022, metal, 10
+    )
+    mesh.segment((roll_x, y0, roll_z), (roll_x, y1, roll_z), 0.059, white, 16)
+    for y in (y0 - 0.025, y1 + 0.024):
         mesh.segment(
-            (x - 0.034, center[1], center[2]),
-            (WALL_X, center[1], center[2]),
-            0.009,
-            metal,
-            sides=8,
+            (rack_x_front - 0.02, y, deck_z), (roll_x, y, roll_z), 0.013, white, 8
         )
+    mesh.box(
+        roll_x + 0.046,
+        roll_x + 0.061,
+        y0 + 0.011,
+        y1 - 0.010,
+        roll_z - 0.063,
+        roll_z - 0.007,
+        white,
+    )
 
     # The two tan hanging pieces taper below their attachment points.
     for u, v, w, h in ((35, 127.5, 10.0, 25), (50, 121.5, 15.0, 23)):
