@@ -2,6 +2,8 @@
 
 import unittest
 from rocco_cabinets import make
+from rocco_displays import make as make_shop_counter
+from rocco_counter_geometry import COUNTER_TOP, TOP_THICKNESS
 
 
 class RoccoCabinetTests(unittest.TestCase):
@@ -69,6 +71,78 @@ class RoccoCabinetTests(unittest.TestCase):
             ]
             self.assertTrue(hardware)
             self.assertEqual(sum(hardware) / len(hardware) > 0, positive)
+
+    def test_counter_runs_join_in_every_orientation(self):
+        layouts = {
+            "S": ((1, 0, "S"), (0, 1, "E")),
+            "E": ((0, -1, "E"), (1, 0, "N")),
+            "N": ((-1, 0, "N"), (0, -1, "W")),
+            "W": ((0, 1, "W"), (-1, 0, "S")),
+        }
+        for build, prefix, group, custom, height, thickness in (
+            (
+                make,
+                "Roccos_Tiles_Counters_01_",
+                "A Raw",
+                "Counter",
+                COUNTER_TOP,
+                TOP_THICKNESS,
+            ),
+            (
+                make,
+                "Roccos_Tiles_Counters_01_",
+                "C Raw",
+                "Counter",
+                COUNTER_TOP,
+                TOP_THICKNESS,
+            ),
+            (make, "Roccos_Tiles_Counters_01_", "A Raw", "Wall Counter", 2.43, 0.64),
+            (
+                make_shop_counter,
+                "Roccos_Tiles_StoreCounters_01_",
+                "A Raw",
+                "Store Counter",
+                COUNTER_TOP,
+                TOP_THICKNESS,
+            ),
+        ):
+
+            def mesh(label, facing):
+                props = {"GroupName": label, "CustomName": custom, "Facing": facing}
+                return build("Roccos_Tiles", prefix + "1", props, None, None, {})[0]
+
+            for facing, joins in layouts.items():
+                corner = mesh(group + " Corner", facing)
+                for dx, dy, neighbor in joins:
+                    with self.subTest(
+                        kind=custom, group=group, facing=facing, offset=(dx, dy)
+                    ):
+                        straight = mesh(group, neighbor).transformed(dx=dx, dy=dy)
+                        axis = 0 if dx else 1
+                        plane = (dx or dy) / 2
+                        for z in (height, height - thickness):
+
+                            def cross_section(piece):
+                                return {
+                                    round(p[1 - axis], 4)
+                                    for points, _, _ in piece.faces
+                                    for p in points
+                                    if abs(p[axis] - plane) < 1e-6
+                                    and abs(p[2] - z) < 1e-6
+                                }
+
+                            self.assertTrue(cross_section(corner))
+                            self.assertTrue(cross_section(straight))
+                            self.assertEqual(
+                                (
+                                    min(cross_section(corner)),
+                                    max(cross_section(corner)),
+                                ),
+                                (
+                                    min(cross_section(straight)),
+                                    max(cross_section(straight)),
+                                ),
+                            )
 
     def test_wall_cabinet_is_horizontal_and_mounted(self):
         mesh, images = self.build(

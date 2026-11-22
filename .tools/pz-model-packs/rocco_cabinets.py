@@ -2,6 +2,16 @@
 
 from model_geometry import Mesh
 from begonia_furniture import material, chamfer, handle, orient
+from rocco_counter_geometry import (
+    COUNTER_BACK,
+    COUNTER_FRONT,
+    COUNTER_TOP,
+    TOP_THICKNESS,
+    WALL_BACK,
+    WALL_FRONT,
+    corner_slab,
+    fit_straight_counter,
+)
 
 
 PALETTES = {
@@ -63,14 +73,6 @@ def carcass(m, x0, x1, y0, y1, z0, z1, body, inside):
     m.face([(a, c, f), (a, y1, f), (a, y1, z1), (a, c, z1)], inside)
     m.face([(b, c, z1), (b, y1, z1), (b, y1, f), (b, c, f)], inside)
     m.face([(a, c, f), (b, c, f), (b, y1, f), (a, y1, f)], inside)
-
-
-def prism(m, ring, z0, z1, body):
-    m.face([(x, y, z0) for x, y in reversed(ring)], body)
-    m.face([(x, y, z1) for x, y in ring], body)
-    for i, (x, y) in enumerate(ring):
-        a, b = ring[(i + 1) % len(ring)]
-        m.face([(x, y, z0), (a, b, z0), (a, b, z1), (x, y, z1)], body)
 
 
 def make(owner, name, props, values, image, solid):
@@ -142,27 +144,34 @@ def make(owner, name, props, values, image, solid):
         wall = custom == "Wall Counter"
         corner = "Corner" in group
         if wall:
-            z0, z1 = 1.35, 1.98
+            z0, z1 = 1.79, 2.43
             if corner:
-                m.box(-0.48, 0.48, -0.50, -0.18, z0, z1, body)
-                m.box(-0.48, -0.16, -0.18, 0.45, z0, z1, body)
+                corner_slab(m, 0.5, WALL_BACK, WALL_FRONT, z0, z1, body)
                 panel_door(
-                    m, -0.13, 0.45, -0.178, z0 + 0.035, z1 - 0.035, body, trim, metal
+                    m,
+                    WALL_FRONT + 0.018,
+                    0.478,
+                    WALL_FRONT,
+                    z0 + 0.035,
+                    z1 - 0.035,
+                    body,
+                    trim,
+                    metal,
                 )
                 part = Mesh()
                 panel_door(
-                    part, -0.27, 0.27, 0, z0 + 0.035, z1 - 0.035, body, trim, metal
+                    part, -0.207, 0.207, 0, z0 + 0.035, z1 - 0.035, body, trim, metal
                 )
-                m.add(part.transformed(-90, dx=-0.158, dy=0.135))
+                m.add(part.transformed(-90, dx=WALL_FRONT, dy=(0.5 + WALL_FRONT) / 2))
             else:
-                carcass(m, -0.48, 0.48, -0.50, -0.18, z0, z1, body, inside)
-                m.box(-0.48, 0.48, -0.50, -0.18, z1 - 0.03, z1, body)
+                carcass(m, -0.5, 0.5, WALL_BACK, WALL_FRONT, z0, z1, body, inside)
+                m.box(-0.5, 0.5, WALL_BACK, WALL_FRONT, z1 - 0.03, z1, body)
                 if letter == "D":
                     m.box(
-                        -0.45,
-                        0.45,
-                        -0.47,
-                        -0.19,
+                        -0.475,
+                        0.475,
+                        WALL_BACK + 0.03,
+                        WALL_FRONT - 0.01,
                         (z0 + z1) / 2,
                         (z0 + z1) / 2 + 0.025,
                         body,
@@ -172,13 +181,15 @@ def make(owner, name, props, values, image, solid):
                         hinge = (
                             ("left" if i == 0 else "right")
                             if letter == "A"
-                            else "right" if letter == "B" else "left"
+                            else "right"
+                            if letter == "B"
+                            else "left"
                         )
                         panel_door(
                             m,
                             a,
                             b,
-                            -0.178,
+                            WALL_FRONT,
                             z0 + 0.035,
                             z1 - 0.035,
                             body,
@@ -186,43 +197,47 @@ def make(owner, name, props, values, image, solid):
                             metal,
                             hinge,
                         )
-            world = orient(m, props)
-            if values is not None:
-                # Packed trim offsets retain the source's mounting height.
-                pts = [p for ps, mat, uv in world.faces for p in ps]
-                target = values[5] + image.getchannel("A").getbbox()[1]
-                shift = (
-                    min(224 + 32 * (x + y) - 78.383666 * z for x, y, z in pts) - target
-                ) / 78.383666
-                world = world.transformed(dz=shift)
-            return world, "Rocco reference " + group + " wall cabinet"
+            return orient(m, props), "Rocco reference " + group + " wall cabinet"
+        slab_bottom = COUNTER_TOP - TOP_THICKNESS
         if letter == "Surface":
-            m.box(-0.49, 0.49, -0.38, 0.38, 0.88, 0.935, top)
+            m.box(-0.5, 0.5, COUNTER_BACK, COUNTER_FRONT, slab_bottom, COUNTER_TOP, top)
             return orient(m, props), "Rocco reference countertop slab"
         if corner:
-            if letter in ("A", "B"):
-                m.box(-0.47, 0.47, -0.36, -0.015, 0.04, 0.88, body)
-                m.box(-0.47, -0.015, -0.015, 0.44, 0.04, 0.88, body)
-                m.box(-0.49, 0.49, -0.38, 0.005, 0.88, 0.935, top)
-                m.box(-0.49, 0.005, 0.005, 0.46, 0.88, 0.935, top)
-                m.box(-0.45, 0.47, -0.36, -0.31, 0.01, 0.04, inside)
-                m.box(-0.47, -0.42, -0.31, 0.43, 0.01, 0.04, inside)
-            else:
-                ring = [
-                    (-0.47, -0.36),
-                    (0.47, -0.36),
-                    (0.47, 0.04),
-                    (0.06, 0.44),
-                    (-0.47, 0.44),
-                ]
-                prism(m, ring, 0.04, 0.88, body)
-                prism(m, [(x * 1.035, y * 1.045) for x, y in ring], 0.88, 0.935, top)
+            beveled = letter == "C"
+            case_back, case_front, case_end = (
+                COUNTER_BACK + 0.017,
+                COUNTER_FRONT - 0.017,
+                0.478,
+            )
+            corner_slab(
+                m, case_end, case_back, case_front, 0.035, slab_bottom, body, beveled
+            )
+            corner_slab(
+                m,
+                0.5,
+                COUNTER_BACK,
+                COUNTER_FRONT,
+                slab_bottom,
+                COUNTER_TOP,
+                top,
+                beveled,
+            )
+            corner_slab(
+                m,
+                case_end - 0.014,
+                case_back + 0.014,
+                case_front - 0.014,
+                0.006,
+                0.035,
+                inside,
+                beveled,
+            )
+            if beveled:
                 part = Mesh()
-                panel_door(part, -0.265, -0.006, 0, 0.10, 0.81, body, trim, metal)
-                panel_door(
-                    part, 0.006, 0.265, 0, 0.10, 0.81, body, trim, metal, "right"
-                )
-                m.add(part.transformed(-44.3, dx=0.266, dy=0.242))
+                panel_door(part, -0.23, -0.006, 0, 0.09, 0.81, body, trim, metal)
+                panel_door(part, 0.006, 0.23, 0, 0.09, 0.81, body, trim, metal, "right")
+                center = (case_end + case_front) / 2
+                m.add(part.transformed(-45, dx=center, dy=center))
             return orient(m, props), "Rocco reference " + group + " corner cabinet"
         if letter == "E":
             m.box(-0.47, 0.47, -0.36, 0.36, 0.70, 0.88, body)
@@ -273,7 +288,7 @@ def make(owner, name, props, values, image, solid):
                 panel_door(
                     m, 0.012, 0.44, 0.361, 0.085, 0.85, body, trim, metal, "right"
                 )
-        m.box(-0.49, 0.49, -0.38, 0.38, 0.88, 0.935, top)
+        m.box(-0.5, 0.5, -0.38, 0.38, 0.88, 0.935, top)
         if letter == "F":
             for x in (-0.33, 0.33):
                 m.box(x - 0.02, x + 0.02, -0.32, -0.04, 0.935, 1.92, body)
@@ -281,6 +296,7 @@ def make(owner, name, props, values, image, solid):
             for z in (1.24, 1.57):
                 m.box(-0.31, 0.31, -0.295, -0.025, z, z + 0.028, body)
             m.box(-0.36, 0.36, -0.35, -0.01, 1.92, 1.97, top)
+        fit_straight_counter(m, 0.38, 0.935)
         return orient(m, props), "Rocco reference " + group + " counter"
     if office:
         h = 0.94
@@ -359,7 +375,9 @@ def make(owner, name, props, values, image, solid):
             else (
                 (8, 2, 1.65)
                 if custom == "Mail Locker"
-                else (2, 2, 1.84) if "4 Doors" in custom else (1, 2, 1.84)
+                else (2, 2, 1.84)
+                if "4 Doors" in custom
+                else (1, 2, 1.84)
             )
         )
         carcass(m, -0.43, 0.43, -0.27, 0.27, 0.04, h, body, inside)

@@ -5,6 +5,14 @@ from PIL import Image, ImageDraw
 from model_geometry import Mesh
 from begonia_furniture import material, orient, wheel
 from rocco_bathroom import connect, superellipse
+from rocco_counter_geometry import (
+    COUNTER_BACK,
+    COUNTER_FRONT,
+    COUNTER_TOP,
+    TOP_THICKNESS,
+    corner_slab,
+    fit_straight_counter,
+)
 import random
 from authored_models import project_front
 from source_foliage import make as foliage
@@ -141,27 +149,42 @@ def make(owner, name, props, values, image, images):
         )
         corner = "Corner" in group
         if corner:
-            for z in (0.055, 0.43, 0.835):
-                board(m, -0.445, 0.445, -0.335, 0, z, 0.035, wood)
-                board(m, -0.445, 0, 0, 0.415, z, 0.035, wood)
-            for a, b, c, d in (
-                (-0.47, 0.47, -0.36, -0.335),
-                (-0.47, -0.445, -0.335, 0.44),
-                (0.445, 0.47, -0.335, 0),
-                (-0.445, 0, 0.415, 0.44),
+            back, front, end = COUNTER_BACK + 0.018, COUNTER_FRONT - 0.02, 0.475
+            for z in (0.048, 0.412):
+                corner_slab(m, end, back, front, z, z + 0.035, wood)
+            for x0, x1, y0, y1 in (
+                (back, end, back, back + 0.023),
+                (back, back + 0.023, back + 0.023, end),
+                (end - 0.019, end, back + 0.023, front),
+                (back + 0.023, front, end - 0.019, end),
             ):
-                m.box(a, b, c, d, 0.065, 0.835, paint)
+                m.box(x0, x1, y0, y1, 0.045, COUNTER_TOP - TOP_THICKNESS, paint)
             for x, y in (
-                (-0.46, -0.35),
-                (0.46, -0.35),
-                (0.46, -0.005),
-                (-0.005, -0.005),
-                (-0.005, 0.43),
-                (-0.46, 0.43),
+                (back + 0.014, back + 0.014),
+                (end - 0.013, back + 0.014),
+                (end - 0.013, front - 0.012),
+                (front - 0.012, front - 0.012),
+                (front - 0.012, end - 0.013),
+                (back + 0.014, end - 0.013),
             ):
-                m.box(x - 0.019, x + 0.019, y - 0.019, y + 0.019, 0.035, 0.85, wood)
-            board(m, -0.49, 0.49, -0.38, 0.015, 0.87, 0.045, wood)
-            board(m, -0.49, 0.015, 0.015, 0.46, 0.87, 0.045, wood)
+                m.box(
+                    x - 0.016,
+                    x + 0.016,
+                    y - 0.016,
+                    y + 0.016,
+                    0.024,
+                    COUNTER_TOP - TOP_THICKNESS,
+                    wood,
+                )
+            corner_slab(
+                m,
+                0.5,
+                COUNTER_BACK,
+                COUNTER_FRONT,
+                COUNTER_TOP - TOP_THICKNESS,
+                COUNTER_TOP,
+                wood,
+            )
         else:
             for z in (0.055, 0.43, 0.82):
                 board(m, -0.47, 0.47, -0.33, 0.33, z, 0.035, wood)
@@ -179,7 +202,8 @@ def make(owner, name, props, values, image, images):
                     )
                 for y in (-0.32, 0.32):
                     m.box(x - 0.02, x + 0.02, y - 0.02, y + 0.02, 0.035, 0.85, wood)
-            board(m, -0.49, 0.49, -0.36, 0.36, 0.85, 0.045, wood)
+            board(m, -0.5, 0.5, -0.36, 0.36, 0.84, 0.055, wood)
+            fit_straight_counter(m, 0.36, 0.895)
         return orient(m, props), "Rocco reference " + group + " open shop counter"
     if name.startswith("Roccos_Tiles_Store_01_"):
         if custom == "Little Metal Shelves":
