@@ -93,7 +93,10 @@ def _scale_xy(mesh, scale=0.92):
     out = Mesh()
     for points, material, uv in mesh.faces:
         out.face(
-            [(0.5 + (x - 0.5) * scale, y * scale, z) for x, y, z in points],
+            [
+                (0.5 + (x - 0.5) * scale, -0.432 + (y * scale + 0.432) * 0.845, z)
+                for x, y, z in points
+            ],
             material,
             uv,
         )
@@ -208,7 +211,12 @@ def _whole(images, artwork, facing):
             mesh.ellipsoid(x, -0.360, z, 0.018, 0.015, 0.018, metal_dark, 8, 3)
     _beam(mesh, (-0.30, -0.40, 0.89), (1.30, -0.40, 0.89), 0.045, 0.045, metal)
     for x in (-0.20, 1.20):
-        _beam(mesh, (x, -0.37, 0.79), (x, -0.43, 1.10), 0.035, 0.035, metal_dark)
+        _beam(mesh, (x, -0.371, 0.791), (x, -0.43, 1.10), 0.035, 0.035, metal_dark)
+        _add_surface_box(mesh, (x - 0.018, x + 0.018, -0.505, -0.48, 0.86, 1.58), metal)
+    for z in (0.91, 1.54):
+        _add_surface_box(
+            mesh, (-0.405, 1.405, -0.506, -0.486, z, z + 0.026), metal_dark
+        )
 
     # Cross-braced steel trestles are finite closed members with real top joints.
     for x in (-0.33, 1.33):
@@ -224,8 +232,7 @@ def _whole(images, artwork, facing):
         mesh.ellipsoid(x, 0, 0.40, 0.052, 0.036, 0.052, metal_dark, 10, 4)
         mesh.ellipsoid(x, -0.039, 0.40, 0.025, 0.014, 0.025, metal, 8, 3)
     # Lower tie bar and short end braces join both trestles without a false floor slab.
-    _beam(mesh, (-0.33, 0.31, 0.13), (1.33, 0.31, 0.13), 0.055, 0.055, metal)
-    _beam(mesh, (-0.33, -0.31, 0.13), (1.33, -0.31, 0.13), 0.045, 0.045, metal_dark)
+    _beam(mesh, (-0.326, 0.272, 0.143), (1.326, 0.272, 0.143), 0.054, 0.051, metal)
     for x in (-0.33, 1.33):
         for y in (-0.30, 0.30):
             _beam(mesh, (x, y, 0.18), (x, y * 0.70, 0.40), 0.040, 0.040, metal)
@@ -248,6 +255,13 @@ def _whole(images, artwork, facing):
             x - 0.012, 0.385, 1.088 - 0.012 * (i % 2), 0.018, 0, 0.025, black, 8
         )
     pencil_end = len(mesh.faces)
+    for i in range(pencil_start, pencil_end):
+        points, material, uv = mesh.faces[i]
+        mesh.faces[i] = (
+            [(x, y + 0.055, 0.851 + 0.70 * (z - 0.851)) for x, y, z in points],
+            material,
+            uv,
+        )
 
     # Compact drafting carriage at the right near corner, bolted to the tabletop edge.
     carriage_start = len(mesh.faces)
@@ -267,6 +281,16 @@ def _whole(images, artwork, facing):
     _beam(mesh, (1.28, 0.18, 0.88), (1.28, 0.18, 0.61), 0.036, 0.045, cyan)
     _beam(mesh, (1.12, 0.18, 0.61), (1.28, 0.18, 0.61), 0.036, 0.045, cyan_light)
     carriage_end = len(mesh.faces)
+    for i in range(carriage_start, carriage_end):
+        points, material, uv = mesh.faces[i]
+        mesh.faces[i] = (
+            [
+                (x, y, 0.84 + (z - 0.84) * (0.61 if z > 0.84 else 1))
+                for x, y, z in points
+            ],
+            material,
+            uv,
+        )
 
     if facing == "E":
         # The alternate facing art places the left-owned pencil rack at the

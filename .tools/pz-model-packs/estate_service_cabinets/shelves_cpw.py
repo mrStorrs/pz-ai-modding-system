@@ -220,95 +220,69 @@ def source_mesh(name, props, values, image, board_material, bin_material):
         )
     if not is_bin:
         return mesh
-    binmesh = Mesh()
-
-    # Fit the open bin rim from its own source rows at the observed top height.
-    tx0, tx1, ty0, ty1 = plane_bounds(image, values, 0.82, (52, 76))
-    cx, cy = (tx0 + tx1) / 2, (ty0 + ty1) / 2
-    width, depth = max(0.28, tx1 - tx0), max(0.28, ty1 - ty0)
+    east = props["Facing"] == "E"
+    u = 51.4 if east else 76.6
+    sum_xy, diff_xy = (213.4 - 224) / 32, (u - 64) / 64
+    cx, cy = (sum_xy + diff_xy) / 2, (sum_xy - diff_xy) / 2
+    width, depth = (0.36, 0.82) if east else (0.82, 0.36)
     x0, x1, y0, y1 = cx - width / 2, cx + width / 2, cy - depth / 2, cy + depth / 2
-    z0, z1 = 0.32, 0.82
-    rail = min(0.06, width * 0.13, depth * 0.13)
-    joint_overlap = 0.002
+    rail = 0.028
+    bounds = (x0, x1, y0, y1)
     add_box(
-        binmesh,
-        x0 + rail - joint_overlap,
-        y0 + rail - joint_overlap,
-        z0,
-        width - 2 * rail + 2 * joint_overlap,
-        depth - 2 * rail + 2 * joint_overlap,
-        0.075 + joint_overlap,
+        mesh,
+        x0 + 0.012,
+        y0 + 0.012,
+        0.0,
+        width - 0.024,
+        depth - 0.024,
+        0.043,
         bin_material,
     )
-    for low, high in (
-        (z0 + 0.075, z0 + 0.145),
-        (z0 + 0.32, z0 + 0.38),
-        (z1 - rail, z1),
+    for low, high in ((0.016, 0.057), (0.095, 0.124), (0.197, 0.223)):
+        rect_ring(mesh, bounds, rail, low, high, bin_material)
+
+    # Staves line the four inner walls and extend above the woven bands.
+    for axis, (start, span, low, high) in enumerate(
+        ((x0, width, y0, y1), (y0, depth, x0, x1))
     ):
-        rect_ring(binmesh, (x0, x1, y0, y1), rail, low, high, bin_material)
-    slat_bottom = z0 + 0.145
-    slat_h = z1 - rail - slat_bottom
-    count = 13
-    slat = max(0.016, min(0.024, width / (count * 3)))
-    for i in range(count):
-        x = x0 + rail + (i + 0.5) * (width - 2 * rail) / count - slat / 2
-        add_box(binmesh, x, y0 + rail, slat_bottom, slat, rail, slat_h, bin_material)
-        add_box(
-            binmesh, x, y1 - 2 * rail, slat_bottom, slat, rail, slat_h, bin_material
-        )
-    end_count = 6
-    for i in range(end_count):
-        y = y0 + rail + (i + 0.5) * (depth - 2 * rail) / end_count - slat / 2
-        add_box(binmesh, x0 + rail, y, slat_bottom, rail, slat, slat_h, bin_material)
-        add_box(
-            binmesh, x1 - 2 * rail, y, slat_bottom, rail, slat, slat_h, bin_material
-        )
-    add_box(
-        binmesh,
-        x0 + rail,
-        cy - 0.025,
-        z1 - 0.035,
-        width - 2 * rail,
-        0.05,
-        0.035,
+        count = 14 if span > 0.5 else 7
+        for i in range(count):
+            along = start + (i + 0.47) * span / count
+            height = 0.388 + (0.011 if i % 3 == 1 else 0)
+            for across in (low + 0.008, high - 0.028):
+                if axis == 0:
+                    add_box(
+                        mesh,
+                        along - 0.014,
+                        across,
+                        0.029,
+                        0.026,
+                        0.022,
+                        height - 0.029,
+                        bin_material,
+                    )
+                else:
+                    add_box(
+                        mesh,
+                        across,
+                        along - 0.014,
+                        0.029,
+                        0.022,
+                        0.026,
+                        height - 0.029,
+                        bin_material,
+                    )
+    for x in (x0 + rail, x1 - rail - 0.027):
+        for y in (y0 + rail, y1 - rail - 0.027):
+            add_box(mesh, x, y, 0.033, 0.027, 0.027, 0.331, bin_material)
+    rect_ring(
+        mesh,
+        (x0 + 0.013, x1 - 0.013, y0 + 0.013, y1 - 0.013),
+        0.018,
+        0.292,
+        0.313,
         bin_material,
     )
-    if props.get("Facing") == "S":
-        distance = y0 + 0.5
-        for x in (x0 + rail, x1 - rail):
-            z = z0 + 0.12
-            binmesh.segment(
-                (x, y0, z),
-                (x - distance, -0.41, max(0.04, z - 0.818 * distance)),
-                0.018,
-                bin_material,
-                sides=6,
-            )
-    else:
-        distance = x0 + 0.5
-        for y in (y0 + rail, y1 - rail):
-            z = z0 + 0.12
-            binmesh.segment(
-                (x0, y, z),
-                (-0.418, y - distance, max(0.04, z - 0.818 * distance)),
-                0.018,
-                bin_material,
-                sides=6,
-            )
-    dx, dy = (-0.075, 0.075) if props.get("Facing") == "E" else (0.082, -0.082)
-    mesh.add(binmesh.transformed(dx=dx, dy=dy, dz=-0.013))
-    if props["Facing"] == "E":
-        box(
-            mesh,
-            (-0.5, x0 + dx + rail * 1.4, cy + dy - 0.12, cy + dy + 0.12, 0.407, 0.457),
-            bin_material,
-        )
-    else:
-        box(
-            mesh,
-            (cx + dx - 0.12, cx + dx + 0.12, -0.5, y0 + dy + rail * 1.4, 0.407, 0.457),
-            bin_material,
-        )
     return mesh
 
 

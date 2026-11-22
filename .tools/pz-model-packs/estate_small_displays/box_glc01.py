@@ -17,12 +17,12 @@ GIFTS = (
     {
         "key": "main",
         "bounds": (-0.45, -0.14, -0.43, -0.12),
-        "height": 0.28,
+        "height": 0.439,
         "body": "cream",
         "ribbon": "red",
         "bow": "bow_red",
-        "loop": 0.075,
-        "bow_rise": 0.12,
+        "loop": 0.083,
+        "bow_rise": 0.155,
         "ribbon_width": 0.055,
     },
     {
@@ -191,11 +191,12 @@ def _ellipsoid(mesh, x, y, z, rx, ry, rz, material):
 
 def _bow_lobe(mesh, x, y, z, rx, ry, rz, angle, material):
     temp = Mesh()
-    temp.ellipsoid(0, 0, 0, rx, ry, rz, material, sides=8, rings=3)
+    temp.torus(0, 0, 0, 1.0, 0.21, material, 12, 4)
     c, s = math.cos(angle), math.sin(angle)
     for points, key, uv in temp.faces:
         mapped = [
-            (x + px * c - py * s, y + px * s + py * c, z + pz) for px, py, pz in points
+            (x + c * px * rx + s * pz * ry, y + s * px * rx - c * pz * ry, z + py * rz)
+            for px, py, pz in points
         ]
         mesh.face(mapped, key, uv)
 
@@ -207,32 +208,10 @@ def _bow(mesh, spec, material):
     cy = (y0 + y1) / 2
     radius = spec["loop"]
     rise = spec["bow_rise"]
-    if spec["key"] == "blue_bow":
-        petal = radius * 0.42
-        for dx, dy, scale in (
-            (0, 0, 1.0),
-            (-0.62, 0, 0.88),
-            (0.62, 0, 0.88),
-            (0, -0.58, 0.82),
-            (0, 0.58, 0.82),
-            (-0.38, -0.38, 0.70),
-            (0.38, 0.38, 0.70),
-        ):
-            _ellipsoid(
-                mesh,
-                cx + dx * radius,
-                cy + dy * radius,
-                height + 0.018,
-                petal * scale,
-                petal * scale * 0.82,
-                min(0.034, radius * 0.31) * scale,
-                material,
-            )
-        return
     lobe_rz = max(0.030, min(0.060, rise * 0.50))
-    lobe_z = height + rise * 0.38
-    lobe_rx = radius * 0.88
-    lobe_ry = radius * 0.50
+    lobe_z = height + rise * 0.32
+    lobe_rx = radius * 0.69
+    lobe_ry = radius * 0.31
     _bow_lobe(
         mesh,
         cx - radius * 0.55,
@@ -283,46 +262,89 @@ def _bow(mesh, spec, material):
     )
 
 
-def _draped_ribbon(mesh, bounds, height, material):
-    x0, x1, y0, y1 = bounds
-    cx = (x0 + x1) / 2
-    width = min(0.095, (x1 - x0) * 0.32)
-    thickness = 0.006
-    # The two broad tails wrap down the source-visible front face of the large parcel.
-    for face_y, upper_y in ((y0, False), (y1, True)):
-        front = face_y + (thickness if upper_y else -thickness)
-        back = face_y - (thickness * 0.25 if upper_y else -thickness * 0.25)
-        for shift, lean in ((-width * 0.62, -0.080), (width * 0.62, 0.080)):
-            top = cx + shift
-            bottom = top + lean
-            left_top, right_top = top - width * 0.42, top + width * 0.42
-            left_bottom, right_bottom = bottom - width * 0.42, bottom + width * 0.42
-            upper = max(0.015, height - 0.006)
-            lower = 0.012
-            a = [
-                (left_top, front, upper),
-                (right_top, front, upper),
-                (right_bottom, front, lower),
-                (left_bottom, front, lower),
+def _flower_bundle(mesh, gift, colors):
+    x0, x1, y0, y1 = gift["bounds"]
+    cx, cy = (x0 + x1) / 2 + 0.065, (y0 + y1) / 2 + 0.045
+    rows = []
+    for z, rx, ry, offset in (
+        (0, 0.042, 0.035, 0),
+        (0.084, 0.054, 0.047, 0),
+        (0.382, 0.177, 0.128, -0.040),
+        (0.382, 0.159, 0.112, -0.040),
+        (0.073, 0.041, 0.038, 0),
+    ):
+        rows.append(
+            [
+                (
+                    cx + rx * math.cos(i * math.tau / 8) + offset,
+                    cy + ry * math.sin(i * math.tau / 8),
+                    z,
+                )
+                for i in range(8)
             ]
-            b = [(x, back, z) for x, _, z in a]
-            front_face = a if upper_y else list(reversed(a))
-            back_face = list(reversed(b)) if upper_y else b
-            faces = [front_face, back_face]
-            for i in range(4):
-                j = (i + 1) % 4
-                side = [a[i], a[j], b[j], b[i]]
-                faces.append(list(reversed(side)) if upper_y else side)
-            for face in faces:
-                mesh.face(face, material, [(0, 0), (1, 0), (1, 1), (0, 1)])
+        )
+    mesh.face(rows[0][::-1], colors["gold"])
+    mesh.face(rows[-1], colors["ivory"])
+    for row, (a, b) in enumerate(zip(rows, rows[1:])):
+        for i in range(8):
+            j = (i + 1) % 8
+            mat = (
+                colors["gold"]
+                if row != 3 and (i % 2 == 0 or row == 0)
+                else colors["ivory"]
+            )
+            mesh.face([a[i], a[j], b[j], b[i]], mat)
+    for i in range(10):
+        angle = i * 2.399963
+        radius = (0.27 + (i % 4) * 0.18) * 0.156
+        pos = (
+            cx - 0.040 + radius * math.cos(angle),
+            cy + radius * math.sin(angle) * 0.84,
+            0.392 + i % 4 * 0.023,
+        )
+        mesh.segment((cx, cy, 0.067), pos, 0.006, colors["gold"], 5)
+        for j in range(4):
+            phase = j * math.tau / 4 + angle
+            _ellipsoid(
+                mesh,
+                pos[0] + 0.026 * math.cos(phase),
+                pos[1] + 0.026 * math.sin(phase),
+                pos[2] + (j % 2) * 0.012,
+                0.027,
+                0.025,
+                0.023,
+                colors["blue"],
+            )
+        _ellipsoid(
+            mesh,
+            pos[0],
+            pos[1],
+            pos[2] + 0.017,
+            0.015,
+            0.015,
+            0.019,
+            colors["pale_blue"],
+        )
+    _bow(
+        mesh,
+        {
+            "bounds": (cx - 0.044, cx + 0.044, cy - 0.032, cy + 0.032),
+            "height": 0.033,
+            "loop": 0.041,
+            "bow_rise": 0.064,
+        },
+        colors["rose"],
+    )
 
 
 def _make(owner, facing, source_art, images):
     full = _source_canvas(*source_art["robin_furniture02_48"])
-    for key in SAMPLES:
-        _material(images, key, full)
+    colors = {key: _material(images, key, full) for key in SAMPLES}
     mesh = Mesh()
     for gift in GIFTS:
+        if gift["key"] == "blue_bow":
+            _flower_bundle(mesh, gift, colors)
+            continue
         x0, x1, y0, y1 = gift["bounds"]
         bounds = gift["bounds"]
         height = gift["height"]
@@ -334,10 +356,6 @@ def _make(owner, facing, source_art, images):
             _material(images, gift["ribbon"], full),
             gift["ribbon_width"],
         )
-        if gift["key"] == "blue_bow":
-            _draped_ribbon(
-                mesh, bounds, height, _material(images, gift["ribbon"], full)
-            )
         _bow(mesh, gift, _material(images, gift["bow"], full))
     return mesh
 

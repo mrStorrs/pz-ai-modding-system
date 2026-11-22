@@ -119,7 +119,9 @@ def _rounded_case(mesh, center, size, levels, materials, corner):
             mesh.face([low[i], low[j], high[j], high[i]], material)
 
 
-def _open_wrap(mesh, cx, cy, bottom_size, top_size, z0, z1, floor_z, material):
+def _open_wrap(
+    mesh, cx, cy, bottom_size, top_size, z0, z1, floor_z, material, printed_rear, inner
+):
     bx, by = bottom_size[0] / 2, bottom_size[1] / 2
     tx, ty = top_size[0] / 2, top_size[1] / 2
     outer0 = [
@@ -147,13 +149,17 @@ def _open_wrap(mesh, cx, cy, bottom_size, top_size, z0, z1, floor_z, material):
         (cx - bx + 0.025, cy + by - 0.025, floor_z),
     ]
     inside_bottom = inner0
-    mesh.face(inside_bottom, material)
-    mesh.face(list(reversed(outer0)), material)
+    mesh.face(inside_bottom, inner)
+    mesh.face(list(reversed(outer0)), inner)
     for i in range(4):
         j = (i + 1) % 4
-        mesh.face([outer0[i], outer0[j], outer1[j], outer1[i]], material)
-        mesh.face([inner1[i], inner1[j], inner0[j], inner0[i]], material)
-        mesh.face([outer1[i], outer1[j], inner1[j], inner1[i]], material)
+        mesh.face(
+            [outer0[i], outer0[j], outer1[j], outer1[i]],
+            material if i in (1, 2) else printed_rear,
+            [(0, 1), (1, 1), (1, 0), (0, 0)],
+        )
+        mesh.face([inner1[i], inner1[j], inner0[j], inner0[i]], inner)
+        mesh.face([outer1[i], outer1[j], inner1[j], inner1[i]], inner)
 
 
 def _cylinder_x(mesh, x0, x1, y, z, radius, material, sides=10):
@@ -205,6 +211,8 @@ def _build(name, canvas, images):
             "flower_pink",
             "gold",
             "white",
+            "paper_stripe",
+            "case_rib",
         )
     }
     images[mat["source"]] = _field(canvas, (15, 126, 115))
@@ -221,6 +229,21 @@ def _build(name, canvas, images):
     images[mat["gold"]] = Image.new("RGBA", (8, 8), (219, 163, 61, 255))
     images[mat["white"]] = Image.new("RGBA", (8, 8), (229, 226, 220, 255))
 
+    images[mat["case_rib"]] = Image.new("RGBA", (6, 6), (30, 119, 110, 255))
+    paper_back = Image.new("RGBA", (32, 40))
+    for y in range(40):
+        for x in range(32):
+            phase = (x + y // 7) % 12
+            color = (
+                (179, 91, 100)
+                if phase < 3
+                else (224, 174, 151)
+                if phase < 5
+                else (242, 218, 195)
+            )
+            paper_back.putpixel((x, y), (*color, 255))
+    images[mat["paper_stripe"]] = paper_back
+
     mesh = Mesh()
     cx, cy = -0.166, -0.106
     x0, x1 = cx - 0.35, cx + 0.35
@@ -233,8 +256,8 @@ def _build(name, canvas, images):
             (0.06, 0.64, 0.24, 0.82),
             (0.10, 0.70, 0.30, 1),
             (0.74, 0.70, 0.30, 1, 0),
-            (0.81, 0.54, 0.22, 1, -0.04),
-            (0.97, 0.64, 0.25, 1, 0.18),
+            (0.88, 0.69, 0.29, 1, 0.012),
+            (0.97, 0.60, 0.22, 1, 0.060),
         ),
         {
             "bottom": mat["case_back"],
@@ -246,42 +269,43 @@ def _build(name, canvas, images):
         0.055,
     )
 
-    # White rounded corner guards are discrete supported shell pieces.
-    for x in (x0 + 0.018 + 0.01, x1 - 0.050 + 0.01):
-        for y in (y0 + 0.012, y1 - 0.026):
+    # The rear half has molded ribs and the belt wraps the rounded corners.
+    for x in (cx - 0.23, cx - 0.14, cx + 0.14, cx + 0.23):
+        for low, high in ((0.16, 0.548), (0.611, 0.862)):
             _box(
-                mesh, (x, x + 0.032, y, y + 0.014, 0.74, 0.855), {"all": mat["source"]}
+                mesh,
+                (x - 0.014, x + 0.014, y0 - 0.012, y0 + 0.004, low, high),
+                {"all": mat["case_rib"]},
             )
-    for x in (x0 + 0.02, x1 - 0.05):
-        for y in (y0 + 0.01, y1 - 0.024):
-            _box(mesh, (x, x + 0.03, y, y + 0.014, 0.18, 0.25), {"all": mat["source"]})
-
-    # Magenta luggage belt crosses both observed faces and wraps the body.
-    belt0, belt1 = 0.565, 0.595
-    _box(
+    for x in (x0 + 0.035, x1 - 0.062):
+        for y in (y0 + 0.013, y1 - 0.027):
+            _box(
+                mesh, (x, x + 0.032, y, y + 0.014, 0.828, 0.912), {"all": mat["metal"]}
+            )
+            _box(mesh, (x, x + 0.028, y, y + 0.014, 0.14, 0.211), {"all": mat["metal"]})
+    belt = {key: mat["pink"] for key in ("top", "bottom", "side", "front", "back")}
+    _rounded_case(
         mesh,
-        (x0 + 0.025, x1 - 0.025, y1, y1 + 0.012, belt0, belt1),
-        {"all": mat["source"]},
+        (cx, cy),
+        (0.718, 0.317),
+        ((0.563, 0.718, 0.317, 1), (0.592, 0.718, 0.317, 1)),
+        belt,
+        0.057,
     )
     _box(
         mesh,
-        (x1, x1 + 0.012, y0 + 0.025, y1 - 0.025, belt0, belt1),
-        {"all": mat["source"]},
+        (cx - 0.051, cx + 0.051, y0 - 0.022, y0 - 0.007, 0.549, 0.608),
+        {"all": mat["metal"]},
     )
     _box(
         mesh,
-        (x0 + 0.025, x1 - 0.025, y0 - 0.012, y0, belt0, belt1),
-        {"all": mat["source"]},
-    )
-    _box(
-        mesh,
-        (x0 - 0.012, x0, y0 + 0.025, y1 - 0.025, belt0, belt1),
-        {"all": mat["source"]},
+        (cx - 0.031, cx + 0.031, y0 - 0.028, y0 - 0.018, 0.559, 0.599),
+        {"all": mat["dark"]},
     )
 
     # Top carry grip is recessed in a metal-trimmed well; no extended pull rod
     # is visible in either original facing.
-    hx = cx + 0.18
+    hx = cx + 0.063
     _box(
         mesh,
         (hx - 0.115, hx + 0.115, cy - 0.035, cy + 0.035, 0.969, 0.977),
@@ -364,7 +388,19 @@ def _build(name, canvas, images):
     )
 
     fx, fy = 0.30, 0.01
-    _open_wrap(mesh, fx, fy, (0.23, 0.15), (0.36, 0.22), 0, 0.47, 0.055, mat["source"])
+    _open_wrap(
+        mesh,
+        fx,
+        fy,
+        (0.23, 0.15),
+        (0.36, 0.22),
+        0,
+        0.47,
+        0.055,
+        mat["source"],
+        mat["paper_stripe"],
+        mat["paper"],
+    )
     # A second small printed parcel is tucked behind the wrapper.
     px, py = 0.445, -0.185
     _box(
