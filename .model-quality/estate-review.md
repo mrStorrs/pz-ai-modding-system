@@ -542,16 +542,35 @@ preview rather than missing their contents.
 | `f580ef0` | 6 | CSL cabinets have lighter glass and the source's amber warning sticker. DDR2 fridge stock and VM01 empty shelf trays are easier to distinguish. | `.runtime/estate-revisions/before-20261121-152053` |
 | `75356d1` | 4 | The jukeboxes have individually colored records, thinner glazing, enclosed backs and glass or wood sides to match each source. | `.runtime/estate-revisions/before-20261121-152227` |
 | `29fcefe` | 2 | The equipment rack has deeper steel shelf fascias and plain interior materials. The cabinet retains its front graphics. | `.runtime/estate-revisions/before-20261121-152402` |
+| `a68ba9a` | 6 | ASR workbenches have source-specific screens, separate short or glazed tall pegboards and supported tabletop accessories. | `.runtime/estate-revisions/before-20261121-152744` |
+| `7dcd05e` | 4 | Assembled vanity mirrors span the join. Striped worktops and original dresser lettering have dedicated finishes. | `.runtime/estate-revisions/before-20261121-152953` |
+| `5edd112` | 4 | Medical light tables have raised rims, dark grille slots and cables attached at both ends. Both two-tile layouts were checked assembled. | `.runtime/estate-revisions/before-20261121-153127` |
+| `76bb239` | 2 | GLC counter faces use the source stone finish, and the book groups sit inside the display surface. | `.runtime/estate-revisions/before-20261121-153310` |
+| `1644292` | 4 | Garden worktable slats and shelves continue across the join. Leg and bracket positions follow the assembled reference. | `.runtime/estate-revisions/before-20261121-153553` |
+| `615003b` | 4 | The four P01 urns have continuous glaze bands and dark recessed interiors. | `.runtime/estate-revisions/before-20261121-153643` |
+| `42ffca0` | 5 | Pottery groups have continuous glazed rings and open rims. Seed heads have depth and separated stems. | `.runtime/estate-revisions/before-20261121-153916` |
+| `c444845` | 9 | Crate pots, tabletop stock and cases sit on supported surfaces. The floriculture pots have differentiated rims and recessed soil. | `.runtime/estate-revisions/before-20261121-154407` |
+| `3b33bb5` | 12 | Garden shelf sets have fuller potted stock, clearer sprayers and a watering can with a formed spout and handles. | `.runtime/estate-revisions/before-20261121-154628` |
+| `59515fd` | 8 | Trellis pots have fitted lips, and the climbing vines run from the planters to the upper frame. | `.runtime/estate-revisions/before-20261121-154812` |
+| `b90c14b` | 15 | Raised beds have deeper slat gaps, filled shrub crowns, and species-specific flower colors and forms. | `.runtime/estate-revisions/before-20261121-155138` |
 
-Of the 361 variants originally marked for revision, 166 have received
-changes in this pass. Nine additional variants were updated. There are 195
+| `b203201` | 12 | Paired planters have rounded ceramic backs, denser berries and lavender, and thicker dracaena leaves. | `.runtime/estate-revisions/before-20261121-155432` |
+| `46aa7a7` | 8 | Wardrobes have clear glazing and clean seams. Recycling frames and workshop cabinets have fitted braces. | `.runtime/estate-revisions/before-20261121-155619` |
+| `91def22` | 10 | Both three-bay shelf arrangements have continuous boards and upright posts at joins. | `.runtime/estate-revisions/before-20261121-155739` |
+| `7c999b3` | 12 | Lab furniture has casters and fitted frames. Both assembled spa beds retain the source height and foot positions. | `.runtime/estate-revisions/before-20261121-160055` |
+| `5238242` | 8 | Revised bathware includes the cup and bottle groups, wooden fixture, cascade and vase. The six-section arrangement was checked assembled. | `.runtime/estate-revisions/before-20261121-160502` |
+| `6e51da3` | 10 | Stock has supported bottles and open handles. Folded textiles and microscopes use formed geometry. | `.runtime/estate-revisions/before-20261121-160956` |
+| `042b50d` | 8 | Boulders use closed faceted volumes and separate pebble clusters. Pale mineral veins continue around the larger stones. | `.runtime/estate-revisions/before-20261121-161408` |
+| `e072917` | 6 | Wooden display cradles now support both scabbards. The wall-mounted fox masks have sculpted faces and molded backs. | `.runtime/estate-revisions/before-20261121-161541` |
+
+Of the 361 variants originally marked for revision, 306 have received
+changes in this pass. Sixteen additional variants were updated. There are 55
 original revision rows outside those installs. The per-model tracker is
 `.runtime/estate-revisions/progress.csv`. In-game placement, lighting and state
 checks remain open, including
 the installed stair flights whose native rise was preserved when the visible
 treads were widened. First-person appearance was assessed with offline renders.
 
-The 15 raised planters have a reviewed draft in
-`.runtime/estate-revisions/planters-after`. The draft still falls short of
-the reference canopy density and adds too many triangles for the result.
-Their live meshes are still the baseline versions.
+The installed raised-bed comparisons are in
+`.runtime/estate-revisions/raisebeds-after`. The earlier rejected draft is
+in `.runtime/estate-revisions/planters-after`.
