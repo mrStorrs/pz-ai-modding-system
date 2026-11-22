@@ -353,12 +353,13 @@ def _flower(mesh, center, size, flower_index):
         "table_flower_purple_pale",
     )
     phase = (flower_index % 3) * 0.19
-    petals = 4 if flower_index in (0, 1, 3) else 2
+    petals = 5 if flower_index < 7 else 3
     for i in range(petals):
         angle = math.tau * i / petals + phase
         du = math.cos(angle) * size * 0.63
         dz = -math.sin(angle) * size * 0.48
-        petal_center = (x + du * 0.5, y - du * 0.5, z + dz)
+        turn = math.sin(flower_index * 1.9) * 0.35
+        petal_center = (x + du * (0.5 + turn), y - du * (0.5 - turn), z + dz)
         mesh.ellipsoid(
             *petal_center,
             size * 0.60,
@@ -410,12 +411,12 @@ def _bouquet(mesh, center_u, center_s, source_art):
     )
     for index, (xpix, ypix) in enumerate(zip(px, py)):
         u = (xpix - 64) / 64
-        s = center_s + ((index * 5) % 7 - 3) * 0.028
+        s = center_s + ((index * 5) % 7 - 3) * 0.061
         z = (224 + 32 * s - (ypix + 0.4)) / K
         head = _world(u, s, z)
         root_s = center_s + ((index % 3) - 1) * 0.025
         root = _world(center_u + roots_u[index], root_s, SURFACE_Z + 0.040)
-        mesh.segment(root, head, 0.0038, "table_flower_stem", 4)
+        mesh.segment(root, head, 0.0054, "table_flower_stem", 5)
         if index in (7, 8):
             tip_x, tip_y = (71.0, 100.2) if index == 7 else (64.0, 98.0)
             tip_u = (tip_x - 64) / 64
@@ -447,7 +448,12 @@ def _bouquet(mesh, center_u, center_s, source_art):
             _lozenge(
                 mesh, leaf_base, leaf_tip, 0.013, 0.008, "table_flower_leaf_light", 4
             )
-        _flower(mesh, head, flower_sizes[index], index)
+        _flower(mesh, head, flower_sizes[index] * 1.14, index)
+        if index < 6:
+            branch = (head[0] + side * 0.049, head[1] - side * 0.047, head[2] - 0.095)
+            attach = tuple(root[k] + (head[k] - root[k]) * 0.66 for k in range(3))
+            mesh.segment(attach, branch, 0.0042, "table_flower_stem", 5)
+            _flower(mesh, branch, flower_sizes[index] * 0.77, index + 10)
 
 
 def _arrangement():

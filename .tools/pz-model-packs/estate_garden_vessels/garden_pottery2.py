@@ -10,7 +10,7 @@ from PIL import Image, ImageEnhance
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / ".tools/pz-model-packs"))
 from model_geometry import Mesh
-from .pottery_finish import glaze, glazed_vessel, wrap_vessel
+from .pottery_finish import glaze, glazed_vessel
 
 OWNER = "Estate 39"
 NAMES = tuple(f"robin_garden02_{i}" for i in (22, 32, 33))
@@ -95,17 +95,6 @@ def fan(mesh, points, top, material):
         )
 
 
-def vessel(cx, cy, profile, material, sides=10):
-    """Make one closed lathed shell; the profile crosses the lip into the cavity."""
-    mesh = Mesh()
-    rows = [ring(cx, cy, z, radius, sides) for z, radius in profile]
-    fan(mesh, rows[0], False, material)
-    for lower, upper in zip(rows, rows[1:]):
-        connect(mesh, lower, upper, material)
-    fan(mesh, rows[-1], True, material)
-    return wrap_vessel(mesh, cx, cy, finish_uv)
-
-
 def tube_between(a, b, radius, material, sides=5):
     return MeshSegment(a, b, radius, material, sides)
 
@@ -173,7 +162,7 @@ def map_screen(point, depth_sum):
     )
 
 
-def leaf_mesh(outline, depth_sum, material, thickness=0.018, crown=0.024):
+def leaf_mesh(outline, depth_sum, material, thickness, crown, slope, rear):
     """Build a closed, slightly cupped leaf with a raised midrib surface."""
     center2 = (
         sum(p[0] for p in outline) / len(outline),
@@ -183,7 +172,14 @@ def leaf_mesh(outline, depth_sum, material, thickness=0.018, crown=0.024):
     normal = (0.5, 0.5, (K / 64) / math.sqrt(2 + (K / 64) ** 2))
     norm = math.sqrt(sum(v * v for v in normal))
     normal = tuple(v / norm for v in normal)
-    edge = [map_screen(point, depth_sum) for point in outline]
+
+    def tilted(point):
+        u, v = point
+        lateral = (u - center2[0]) * slope
+        rise = (v - center2[1]) * (abs(slope) * 0.65 - 0.013)
+        return map_screen(point, depth_sum + lateral + rise)
+
+    edge = [tilted(point) for point in outline]
     dot = lambda a, b: sum(a[i] * b[i] for i in range(3))
     cross = lambda a, b: (
         a[1] * b[2] - a[2] * b[1],
@@ -210,15 +206,29 @@ def leaf_mesh(outline, depth_sum, material, thickness=0.018, crown=0.024):
     ):
         front.reverse()
         back.reverse()
+    min_u, max_u = min(p[0] for p in outline), max(p[0] for p in outline)
+    min_v, max_v = min(p[1] for p in outline), max(p[1] for p in outline)
+
+    def underside_uv(point):
+        x, y, z = point
+        u = 64 + 64 * (x - y)
+        v = 224 + 32 * (x + y) - K * z
+        return (
+            max(0, min(1, (u - min_u) / (max_u - min_u))),
+            max(0, min(1, (v - min_v) / (max_v - min_v))),
+        )
+
     mesh = Mesh()
     for index in range(len(front)):
         nxt = (index + 1) % len(front)
         mesh.face([front_center, front[index], front[nxt]], material)
-        mesh.face([back_center, back[nxt], back[index]], material)
-        mesh.face([front[nxt], front[index], back[index], back[nxt]], material)
+        for points in (
+            [back_center, back[nxt], back[index]],
+            [front[nxt], front[index], back[index], back[nxt]],
+        ):
+            mesh.face(points, rear, [underside_uv(p) for p in points])
     lowest = max(outline, key=lambda p: p[1])
-    attach = map_screen(lowest, depth_sum)
-    return mesh, attach, map_screen(center2, depth_sum)
+    return mesh, tilted(lowest)
 
 
 def finish_uv(point):
@@ -231,12 +241,8 @@ def finish_uv(point):
 def project_material(mesh, material):
     result = Mesh()
     for i, (points, previous, uv) in enumerate(mesh.faces):
-        field = (
-            uv
-            if previous == "vessel_finish"
-            else [finish_uv(point) for point in points]
-        )
-        result.face(points, material, field, mesh.face_normals.get(i))
+        field = [finish_uv(point) for point in points] if previous == material else uv
+        result.face(points, previous, field, mesh.face_normals.get(i))
     return result
 
 
@@ -567,6 +573,8 @@ def add_plant(
     leaf_thickness,
     leaf_bulge,
     stem_radius,
+    rear,
+    stem,
 ):
     root = map_screen(root_pixel, depth_sum)
     root = (root[0], root[1], soil_z)
@@ -579,9 +587,14 @@ def add_plant(
             )
             for point in original_outline
         ]
-        leaf_depth = depth_sum + (index - (len(leaves) - 1) / 2) * 0.026
-        blade, attach, center = leaf_mesh(
-            outline, leaf_depth, material, leaf_thickness, leaf_bulge
+        leaf_depth = (
+            depth_sum
+            + 0.22 * math.sin(index * 2.37)
+            + (index - (len(leaves) - 1) / 2) * 0.024
+        )
+        slope = 0.016 * math.sin(index * 2.39 + 0.5)
+        blade, attach = leaf_mesh(
+            outline, leaf_depth, material, leaf_thickness, leaf_bulge, slope, rear
         )
         mesh.add(blade)
         # Every stalk begins inside the modeled soil/water fill and overlaps its blade base.
@@ -590,13 +603,70 @@ def add_plant(
                 root,
                 (attach[0], attach[1], attach[2] + 0.012),
                 stem_radius,
-                material,
+                stem,
                 6,
             )
         )
 
 
-def add_planter32(mesh, material):
+def _planter_finishes(name, images, floral):
+    ceramic = PREFIX + name + "_wrap"
+    brown, cream = (128, 86, 51), (224, 207, 169)
+    glaze(
+        images,
+        ceramic,
+        (
+            (0.17, (117, 133, 91)),
+            (0.33, (176, 151, 111)),
+            (0.78, cream),
+            (0.86, (197, 170, 127)),
+            (1, brown),
+        ),
+    )
+    if floral:
+        texture = images[ceramic]
+        for x in (0, 16, 32):
+            for dx in range(-7, 8):
+                for dy in range(-18, 19):
+                    u, v = dx / 7, dy / 18
+                    angle = math.atan2(v, u)
+                    distance = math.hypot(u, v)
+                    petals = 0.23 + 0.65 * max(0, math.cos(6 * angle)) ** 1.2
+                    if distance < petals:
+                        texture.putpixel(
+                            ((x + dx) % texture.width, 43 + dy), (*brown, 255)
+                        )
+    rear = PREFIX + name + "_leaf_underside"
+    stem = PREFIX + name + "_stem"
+    fill = PREFIX + name + "_fill"
+    leaf_color = (72, 107, 75) if floral else (99, 112, 62)
+    underside = Image.new("RGBA", (20, 24))
+    for y in range(underside.height):
+        for x in range(underside.width):
+            from_center = abs(x - 9.5)
+            midvein = 15 * math.exp(-from_center / 1.25)
+            branch = 8 * math.exp(-(((y + 0.7 * from_center) % 5 - 2) ** 2))
+            shade = round(midvein + branch) - (x * y % 5)
+            underside.putpixel((x, y), (*(c + shade for c in leaf_color), 255))
+    images[rear] = underside
+    images[stem] = Image.new(
+        "RGBA", (4, 4), (83, 118, 82, 255) if floral else (105, 130, 70, 255)
+    )
+    surface = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            ripples = round(9 * math.sin(y * 1.7 + x * 0.23))
+            grains = (19 * x + 17 * y + 31 * x * y) % 27 - 13
+            base, delta = (
+                ((80, 152, 148), ripples) if floral else ((64, 52, 37), grains)
+            )
+            surface.putpixel((x, y), (*(c + delta for c in base), 255))
+    images[fill] = surface
+    return ceramic, rear, stem, fill
+
+
+def add_planter32(mesh, material, finishes):
+    ceramic, rear, stem, fill = finishes
     cx = cy = 0.1875
     profile = [
         (0, 0.225),
@@ -616,15 +686,28 @@ def add_planter32(mesh, material):
         (0.08, 0.211),
         (0.075, 0.07),
     ]
-    mesh.add(vessel(cx, cy, profile, material, 16))
+    mesh.add(glazed_vessel(cx, cy, profile, ceramic, 16))
     # The dark root mass is recessed below the brown-and-white rolled rim.
     soil = Mesh()
-    soil.frustum(cx, cy, 0.405, 0.248, 0.246, 0.028, material, 14)
+    soil.frustum(cx, cy, 0.405, 0.248, 0.246, 0.028, fill, 14)
     mesh.add(soil)
-    add_plant(mesh, material, LEAVES_32, 0.375, (64, 202), 0.414, 0.018, 0.025, 0.005)
+    add_plant(
+        mesh,
+        material,
+        LEAVES_32,
+        0.375,
+        (64, 202),
+        0.414,
+        0.025,
+        0.040,
+        0.006,
+        rear,
+        stem,
+    )
 
 
-def add_planter33(mesh, material):
+def add_planter33(mesh, material, finishes):
+    ceramic, rear, stem, fill = finishes
     cx = cy = 0.225
     profile = [
         (0, 0.195),
@@ -644,11 +727,23 @@ def add_planter33(mesh, material):
         (0.09, 0.198),
         (0.075, 0.055),
     ]
-    mesh.add(vessel(cx, cy, profile, material, 16))
+    mesh.add(glazed_vessel(cx, cy, profile, ceramic, 16))
     water = Mesh()
-    water.frustum(cx, cy, 0.382, 0.226, 0.224, 0.018, material, 14)
+    water.frustum(cx, cy, 0.382, 0.226, 0.224, 0.018, fill, 14)
     mesh.add(water)
-    add_plant(mesh, material, LEAVES_33, 0.45, (64, 191), 0.383, 0.016, 0.012, 0.004)
+    add_plant(
+        mesh,
+        material,
+        LEAVES_33,
+        0.45,
+        (64, 191),
+        0.383,
+        0.023,
+        0.027,
+        0.006,
+        rear,
+        stem,
+    )
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -667,10 +762,10 @@ def make(owner, name, props, values, image, images, source_art=None):
             "Three open vessels with continuous brown glaze, cream rings and vertical fluting",
         )
     elif name.endswith("_32"):
-        add_planter32(mesh, material)
+        add_planter32(mesh, material, _planter_finishes(name, images, False))
         description = "Broad cream planter with brown rim, recessed soil, eight individually supported broad green leaves and stalks"
     else:
-        add_planter33(mesh, material)
+        add_planter33(mesh, material, _planter_finishes(name, images, True))
         description = "Round floral ceramic planter with brown rim, visible blue water, and ten compact individually supported oval leaves"
     output = project_material(mesh, material)
     if output.triangles() > 5000:

@@ -34,6 +34,7 @@ def sampled_palette(image):
             "soil",
             "leaf",
             "pink",
+            "orange",
             "white",
             "gray",
             "dark",
@@ -53,6 +54,8 @@ def sampled_palette(image):
             groups["leaf"].append((r, g, b))
         if r > 120 and b > 80 and r > g * 1.13 and b > g * 1.10:
             groups["pink"].append((r, g, b))
+        if r > 148 and r > g * 1.30 and g > b * 1.15:
+            groups["orange"].append((r, g, b))
         if min(r, g, b) > 170 and max(r, g, b) - min(r, g, b) < 60:
             groups["white"].append((r, g, b))
             groups["paper"].append((r, g, b))
@@ -66,6 +69,7 @@ def sampled_palette(image):
         "soil": median(groups["soil"], (62, 48, 31)),
         "leaf": median(groups["leaf"], (76, 111, 48)),
         "pink": median(groups["pink"], (157, 91, 139)),
+        "orange": median(groups["orange"], (202, 115, 64)),
         "white": median(groups["white"], (201, 198, 183)),
         "gray": median(groups["gray"], (131, 131, 125)),
         "dark": median(groups["dark"], (48, 45, 40)),
@@ -438,7 +442,7 @@ class Builder:
         stem_start = (root[0], root[1], root[2] - 0.021)
         if self.name.endswith(("_38", "_39", "_40")):
             kind_sample = (88, 113, 65) if kind == "leaf" else (152, 110, 132)
-            size = 10 if width_px > 40 else 7
+            size = 6 if width_px > 40 else 5
             area = {}
             for v in range(max(0, top_v), min(self.image.height, bottom_v)):
                 for u in range(
@@ -475,7 +479,12 @@ class Builder:
                 )
         for i, (u, v) in enumerate(seeds):
             angle = i * 2.399963
-            diagonal = root[0] + root[1] + 0.13 * math.sin(angle)
+            depth = (
+                0.29
+                if self.name.endswith(("_38", "_39", "_40")) and width_px > 38
+                else 0.13
+            )
+            diagonal = root[0] + root[1] + depth * math.sin(angle)
             z = (224 + 32 * diagonal - v - self.values[5]) / K
             z = max(root[2] + 0.052, z)
             center = world(u, v, z, self.values)
@@ -672,27 +681,27 @@ def arrangement_31(b):
 
 def arrangement_38(b):
     _, _, soil = b.pot(42, 104, 0, 42, 31, "white", 0.73)
-    b.leaf_mass(soil, 42, -2, 76, "leaf", 24, 60, 380, 0.114, 0.056)
+    b.leaf_mass(soil, 42, -2, 76, "leaf", 60, 60, 380, 0.096, 0.049)
     _, _, soil = b.pot(13, 103, 0, 18, 23, "gray", 0.68)
-    b.flower_shrub(soil, 13, 76, 98, 0.50, "pink", 5, 381, 12)
+    b.flower_shrub(soil, 13, 76, 98, 0.50, "orange", 6, 381, 12)
     _, _, soil = b.pot(62, 104, 0, 20, 25, "terracotta", 0.70)
     b.leaf_mass(soil, 56, 66, 94, "leaf", 10, 29, 382, 0.086, 0.046)
 
 
 def arrangement_39(b):
     _, _, soil = b.pot(43, 113, 0, 34, 26, "white", 0.72)
-    b.leaf_mass(soil, 43, -2, 95, "pink", 16, 70, 390, 0.132, 0.053)
-    b.flower_shrub(soil, 43, 8, 88, 1.14, "pink", 10, 391, 27)
+    b.leaf_mass(soil, 43, -2, 95, "pink", 53, 70, 390, 0.102, 0.044)
+    b.flower_shrub(soil, 43, 8, 88, 1.14, "pink", 18, 391, 27)
     _, _, soil = b.pot(14, 108, 0, 18, 22, "white", 0.70)
-    b.flower_shrub(soil, 14, 83, 102, 0.48, "pink", 5, 392, 12)
+    b.flower_shrub(soil, 14, 83, 102, 0.48, "orange", 6, 392, 12)
     _, _, soil = b.pot(72, 111, 0, 22, 24, "white", 0.72)
     b.leaf_mass(soil, 72, 81, 101, "leaf", 9, 24, 393, 0.080, 0.044)
 
 
 def arrangement_40(b):
     _, _, soil = b.pot(38, 113, 0, 40, 31, "terracotta", 0.74)
-    b.leaf_mass(soil, 38, -3, 95, "pink", 16, 70, 400, 0.130, 0.054)
-    b.flower_shrub(soil, 38, 9, 88, 1.08, "pink", 13, 401, 31)
+    b.leaf_mass(soil, 38, -3, 95, "pink", 55, 70, 400, 0.107, 0.044)
+    b.flower_shrub(soil, 38, 9, 88, 1.08, "pink", 21, 401, 31)
     _, _, soil = b.pot(73, 111, 0, 22, 26, "white", 0.72)
     b.leaf_mass(soil, 73, 78, 100, "leaf", 11, 22, 402, 0.073, 0.041)
     b.flower_shrub(soil, 73, 81, 100, 0.52, "white", 6, 403, 12)
