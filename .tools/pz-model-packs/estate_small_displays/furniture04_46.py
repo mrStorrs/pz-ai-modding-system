@@ -225,104 +225,81 @@ def _vase(mesh):
     _face(mesh, inner_low, MATERIALS["wood"], (0, 0, 1))
 
 
-def _record_stack(mesh):
+def _record_stack(mesh, images):
     cx, cy = 0.0625, -0.1575
-    dx, dy = 0.48, 0.30
-    x0, x1, y0, y1 = cx - dx / 2, cx + dx / 2, cy - dy / 2, cy + dy / 2
-    levels = [
-        SURFACE_Z,
-        SURFACE_Z + 0.040,
-        SURFACE_Z + 0.095,
-        SURFACE_Z + 0.150,
-        SURFACE_Z + 0.210,
-        SURFACE_Z + 0.265,
-    ]
-    top_z = levels[-1]
-    rim = 0.030
-    floor_z = top_z - 0.050
-    ix0, ix1, iy0, iy1 = x0 + rim, x1 - rim, y0 + rim, y1 - rim
-    _face(
-        mesh,
+    z = SURFACE_Z
+    for index, (color, height) in enumerate(
         (
-            (x0, y0, levels[0]),
-            (x0, y1, levels[0]),
-            (x1, y1, levels[0]),
-            (x1, y0, levels[0]),
-        ),
-        MATERIALS["stack"],
-        (0, 0, -1),
-    )
-    for low, high in zip(levels, levels[1:]):
-        for points, normal in (
-            (
-                ((x0, y0, low), (x1, y0, low), (x1, y0, high), (x0, y0, high)),
-                (0, -1, 0),
-            ),
-            (((x1, y1, low), (x0, y1, low), (x0, y1, high), (x1, y1, high)), (0, 1, 0)),
-            (
-                ((x0, y1, low), (x0, y0, low), (x0, y0, high), (x0, y1, high)),
-                (-1, 0, 0),
-            ),
-            (((x1, y0, low), (x1, y1, low), (x1, y1, high), (x1, y0, high)), (1, 0, 0)),
-        ):
-            _face(mesh, points, MATERIALS["stack"], normal)
-    for points in (
-        ((x0, y0, top_z), (x1, y0, top_z), (ix1, iy0, top_z), (ix0, iy0, top_z)),
-        ((ix0, iy1, top_z), (ix1, iy1, top_z), (x1, y1, top_z), (x0, y1, top_z)),
-        ((x0, y0, top_z), (ix0, iy0, top_z), (ix0, iy1, top_z), (x0, y1, top_z)),
-        ((ix1, iy0, top_z), (x1, y0, top_z), (x1, y1, top_z), (ix1, iy1, top_z)),
+            ((223, 217, 199), 0.048),
+            ((122, 158, 177), 0.053),
+            ((231, 224, 207), 0.047),
+            ((183, 147, 111), 0.051),
+            ((230, 218, 195), 0.060),
+        )
     ):
-        _face(mesh, points, MATERIALS["stack"], (0, 0, 1))
-    for points, normal in (
-        (
-            (
-                (ix0, iy0, floor_z),
-                (ix1, iy0, floor_z),
-                (ix1, iy0, top_z),
-                (ix0, iy0, top_z),
-            ),
-            (0, 1, 0),
-        ),
-        (
-            (
-                (ix1, iy1, floor_z),
-                (ix0, iy1, floor_z),
-                (ix0, iy1, top_z),
-                (ix1, iy1, top_z),
-            ),
-            (0, -1, 0),
-        ),
-        (
-            (
-                (ix0, iy1, floor_z),
-                (ix0, iy0, floor_z),
-                (ix0, iy0, top_z),
-                (ix0, iy1, top_z),
-            ),
-            (1, 0, 0),
-        ),
-        (
-            (
-                (ix1, iy0, floor_z),
-                (ix1, iy1, floor_z),
-                (ix1, iy1, top_z),
-                (ix1, iy0, top_z),
-            ),
-            (-1, 0, 0),
-        ),
+        key = f"{MATERIALS['stack']}_fold_{index}"
+        images[key] = Image.new("RGBA", (4, 4), (*color, 255))
+        width = 0.47 + 0.010 * (index % 2)
+        depth = 0.30 - 0.007 * (index % 2)
+        shift = (index % 2) * 0.006
+        mesh.box(
+            cx - width / 2 + shift,
+            cx + width / 2 + shift,
+            cy - depth / 2,
+            cy + depth / 2,
+            z,
+            z + height,
+            key,
+        )
+        z += height - 0.004
+        if index < 4:
+            hem = key + "_hem"
+            images[hem] = Image.new(
+                "RGBA", (4, 4), (*[round(c * 0.85) for c in color], 255)
+            )
+            mesh.box(
+                cx - width / 2 + 0.007 + shift,
+                cx + width / 2 - 0.007 + shift,
+                cy - depth / 2 + 0.006,
+                cy + depth / 2 - 0.006,
+                z - 0.011,
+                z + 0.004,
+                hem,
+            )
+
+    # The top sleeve is open around a recessed insert visible in the original.
+    outer_x0, outer_x1 = cx - 0.182, cx + 0.186
+    outer_y0, outer_y1 = cy - 0.095, cy + 0.110
+    rim = 0.028
+    base = MATERIALS["stack"] + "_insert"
+    edge = MATERIALS["stack"] + "_edge"
+    images[base] = Image.new("RGBA", (4, 4), (174, 178, 177, 255))
+    images[edge] = Image.new("RGBA", (4, 4), (234, 228, 212, 255))
+    mesh.box(outer_x0, outer_x1, outer_y0, outer_y1, z, z + 0.021, base)
+    for x in (outer_x0, outer_x1 - rim):
+        mesh.box(x, x + rim, outer_y0, outer_y1, z + 0.010, z + 0.061, edge)
+    for y in (outer_y0, outer_y1 - rim):
+        mesh.box(
+            outer_x0 + rim - 0.002,
+            outer_x1 - rim + 0.002,
+            y,
+            y + rim,
+            z + 0.011,
+            z + 0.059,
+            edge,
+        )
+    fold = Mesh()
+    fold.box(-0.103, 0.103, -0.062, 0.062, z + 0.019, z + 0.045, edge)
+    fold.box(-0.066, 0.066, -0.037, 0.037, z + 0.044, z + 0.053, base)
+    mesh.add(fold.transformed(-18, dx=cx, dy=cy))
+    red = MATERIALS["stack"] + "_petal"
+    images[red] = Image.new("RGBA", (4, 4), (154, 53, 57, 255))
+    for dx, dy, height in (
+        (-0.052, 0.020, 0.052),
+        (0.101, -0.078, 0.058),
+        (-0.141, 0.091, 0.057),
     ):
-        _face(mesh, points, MATERIALS["stack"], normal)
-    _face(
-        mesh,
-        (
-            (ix0, iy0, floor_z),
-            (ix0, iy1, floor_z),
-            (ix1, iy1, floor_z),
-            (ix1, iy0, floor_z),
-        ),
-        MATERIALS["stack"],
-        (0, 0, 1),
-    )
+        mesh.ellipsoid(cx + dx, cy + dy, z + height, 0.016, 0.010, 0.004, red, 6, 2)
 
 
 def _plant(mesh):
@@ -378,7 +355,7 @@ def _plant(mesh):
         (39.0, 110.5, 4),
     ]
     for index, (sx, sy, area) in enumerate(leaves):
-        z = 1.252 + (131 - sy) * 0.0102
+        z = 1.252 + (131 - sy) * 0.0102 + 0.072 * math.sin(index * 2.399963)
         center = _source_point(sx, sy, z)
         nearest = _nearest_path_point(center, supported)
         if math.dist(nearest, center) > 0.002:
@@ -433,7 +410,6 @@ def _finish_images(image, values):
         "vase": (12, 43, 33, 88),
         "wood": (0, 0, 64, 63),
         "red": (0, 0, 64, 88),
-        "stack": (34, 17, 92, 88),
     }
     textures = {}
     for key, (x0, y0, x1, y1) in regions.items():
@@ -452,7 +428,7 @@ def _finish_images(image, values):
         )
         if key in ("wood", "vase"):
             opaque &= ~red_dominant
-        if key in ("vase", "stack"):
+        if key == "vase":
             opaque &= ~warm_dark
         if key == "wood":
             opaque &= np.max(region[:, :, :3], axis=2) < 145
@@ -466,7 +442,7 @@ def _finish_images(image, values):
         # stamp neighboring petals, vase paint or sleeve art onto another part.
         samples = rgba[yy, xx, :3].astype(np.float32)
         exposure = 1.0
-        lit_exposure = {"vase": 1.12, "wood": 1.30, "red": 1.24, "stack": 1.34}[key]
+        lit_exposure = {"vase": 1.12, "wood": 1.30, "red": 1.24}[key]
         base = np.median(samples, axis=0)
         full[:, :, :3] = np.clip(base * exposure, 0, 255)
         for y in range(y0, y1):
@@ -495,7 +471,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     for key, texture in _finish_images(image, values).items():
         images.setdefault(key, texture)
     mesh = Mesh()
-    _record_stack(mesh)
+    _record_stack(mesh, images)
     _vase(mesh)
     _plant(mesh)
     _petals(mesh)

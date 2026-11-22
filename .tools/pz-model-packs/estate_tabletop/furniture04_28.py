@@ -16,55 +16,46 @@ ROTATIONS = {
     "robin_furniture04_30": 0,
     "robin_furniture04_31": 180,
 }
-FINAL_OFFSETS = {
-    "robin_furniture04_28": (0.051, -0.098),
-    "robin_furniture04_29": (-0.070, 0.023),
-    "robin_furniture04_30": (0.043, 0.113),
-    "robin_furniture04_31": (0.098, 0.059),
-}
-DIAGONAL_SPREAD = {}
-GROUP_PIXEL_OFFSETS = {
+# Anchor pixels identify the same physical point on all four source sprites.
+PLACEMENTS = {
     "robin_furniture04_28": (
-        (8, -12),
-        (8, -12),
-        (-10, 2),
-        (-10, 2),
-        (0, -10),
-        (0, -10),
-        (5, -5),
-        (-13, 12),
+        (41, 15),
+        (46, 27),
+        (38, 30),
+        (12, 38),
+        (16, 33),
+        (29, 41),
+        (62, 26),
     ),
     "robin_furniture04_29": (
-        (8, -10),
-        (8, -10),
-        (4, 3),
-        (4, 3),
-        (-1, 12),
-        (-1, 12),
-        (5, 14),
-        (10, 0),
+        (31, 15),
+        (26, 27),
+        (34, 30),
+        (60, 38),
+        (56, 33),
+        (43, 41),
+        (10, 26),
     ),
     "robin_furniture04_30": (
-        (-15, 5),
-        (-15, 5),
-        (15, 0),
-        (15, 0),
-        (0, 5),
-        (0, 5),
-        (-28, 8),
-        (35, -5),
+        (31, 46),
+        (28, 25),
+        (20, 29),
+        (56, 42),
+        (61, 36),
+        (8, 44),
+        (45, 26),
     ),
     "robin_furniture04_31": (
-        (30, 0),
-        (30, 0),
-        (0, 0),
-        (0, 0),
-        (5, -20),
-        (5, -20),
-        (35, -8),
-        (-38, 7),
+        (41, 46),
+        (44, 25),
+        (52, 29),
+        (16, 42),
+        (11, 36),
+        (64, 44),
+        (27, 26),
     ),
 }
+K = 78.383666
 
 
 def _full(values, crop):
@@ -329,28 +320,63 @@ def _cup(x, y, z, materials):
     return mesh
 
 
+def _cosmetic_tube(x, y, z, height, label, mats):
+    mesh = Mesh()
+    sections = (
+        (0, 0.030, 0.020),
+        (0.044, 0.031, 0.021),
+        (height * 0.34, 0.042, 0.020),
+        (height * 0.83, 0.047, 0.019),
+        (height, 0.043, 0.010),
+    )
+    rings = [
+        [
+            (
+                x + wx * math.cos(i * math.tau / 10),
+                y + wy * math.sin(i * math.tau / 10),
+                z + h,
+            )
+            for i in range(10)
+        ]
+        for h, wx, wy in sections
+    ]
+    finish = mats["package_side"]
+    mesh.face(rings[0][::-1], finish)
+    for lower, upper in zip(rings, rings[1:]):
+        for i in range(10):
+            j = (i + 1) % 10
+            mesh.face([lower[i], lower[j], upper[j], upper[i]], finish)
+    mesh.face(rings[-1], finish)
+    for sign in (-1, 1):
+        face_y = y + sign * 0.021
+        points = [
+            (x - 0.030, face_y, z + 0.069),
+            (x - 0.030, face_y, z + height - 0.032),
+            (x + 0.030, face_y, z + height - 0.032),
+            (x + 0.030, face_y, z + 0.069),
+        ]
+        uv = [(0, 1), (0, 0), (1, 0), (1, 1)]
+        mesh.face(
+            points if sign > 0 else points[::-1],
+            mats[label],
+            uv if sign > 0 else uv[::-1],
+        )
+    return mesh
+
+
 def _components(materials):
     z = SURFACE_Z
     groups = []
-    # The paired rolls are separate grounded cylinders with spiral-textured end faces.
-    groups.append([_rolled_towel(0.075, -0.310, z + 0.078, 0.300, 0.078, materials)])
-    groups.append([_rolled_towel(0.185, -0.200, z + 0.078, 0.300, 0.078, materials)])
-
-    # Two upright personal-care cartons with source-colored front panels.
-    for x, y, w, d, height, label in (
-        (-0.040, 0.000, 0.095, 0.080, 0.390, "red_label"),
-        (-0.030, -0.140, 0.095, 0.080, 0.325, "teal_label"),
-    ):
-        box = Mesh()
-        base = {
-            side: materials["package_side"]
-            for side in ("bottom", "top", "front", "back", "left", "right")
-        }
-        base["top"] = materials["package_side"]
-        base["front"] = materials[label]
-        base["right"] = materials[label]
-        _box(box, (x - w / 2, x + w / 2, y - d / 2, y + d / 2), z, z + height, base)
-        groups.append([box])
+    towels = _rolled_towel(0, -0.055, z + 0.077, 0.312, 0.077, materials)
+    towels.add(_rolled_towel(-0.027, 0.027, z + 0.143, 0.286, 0.072, materials))
+    groups.append((towels, (0, -0.01, z + 0.137)))
+    for height, label in ((0.374, "red_label"), (0.323, "teal_label")):
+        groups.append(
+            (
+                _cosmetic_tube(0, 0, z, height, label, materials),
+                (0, 0, z + height * 0.50),
+            )
+        )
 
     # Two wrapped bars of soap sit separately on the surface.
     for x, y in ((0.010, -0.580), (0.150, -0.580)):
@@ -361,7 +387,7 @@ def _components(materials):
         }
         faces["top"] = materials["soap"]
         _box(bar, (x - 0.090, x + 0.090, y - 0.070, y + 0.070), z, z + 0.040, faces)
-        groups.append([bar])
+        groups.append((bar, (x, y, z + 0.027)))
 
     # A single cream jar with a tan lid and a visible printed band.
     jar = Mesh()
@@ -381,7 +407,7 @@ def _components(materials):
         materials["lid"],
     )
     jar.add(lid)
-    groups.append([jar])
+    groups.append((jar, (0.080, -0.330, z + 0.085)))
 
     # A hollow flowered cup holds two toothbrushes; each handle intersects its cavity floor.
     cup_x, cup_y = -0.020, 0.220
@@ -409,7 +435,7 @@ def _components(materials):
         high = (
             cup_x + dx + (-0.025 if index == 0 else 0.020),
             cup_y + dy + 0.012,
-            z + 0.490,
+            z + 0.365,
         )
         brush.segment(low, high, 0.008, materials[color], sides=8)
         hx, hy, hz = high
@@ -427,7 +453,7 @@ def _components(materials):
         )
         cup.add(brush)
         cup.add(h)
-    groups.append([cup])
+    groups.append((cup, (cup_x, cup_y, z + 0.091)))
     return groups
 
 
@@ -452,30 +478,20 @@ def make(owner, name, props, values, image, images, source_art=None):
         materials[name_suffix] = key
     result = Mesh()
     angle = ROTATIONS[name]
-    spread = DIAGONAL_SPREAD.get(name, 1.0)
-    final_dx, final_dy = FINAL_OFFSETS[name]
-    groups = _components(materials)
-    centers = []
-    for group in groups:
-        points = [
-            point for part in group for face, _, _ in part.faces for point in face
-        ]
-        cx = (min(point[0] for point in points) + max(point[0] for point in points)) / 2
-        cy = (min(point[1] for point in points) + max(point[1] for point in points)) / 2
-        centers.append((cx, cy))
-    center_v = -0.13
-    for group_index, (group, (cx, cy)) in enumerate(zip(groups, centers)):
-        u, v = cx - cy, cx + cy
-        target_u = u
-        target_v = center_v + spread * (v - center_v)
-        target_x, target_y = (target_u + target_v) / 2, (target_v - target_u) / 2
-        dx, dy = target_x - cx, target_y - cy
-        pixel_u, pixel_v = GROUP_PIXEL_OFFSETS[name][group_index]
-        dx += (pixel_u / 64 + pixel_v / 32) / 2
-        dy += (pixel_v / 32 - pixel_u / 64) / 2
-        for part in group:
-            result.add(part.transformed(angle, dx=dx + final_dx, dy=dy + final_dy))
+    radians = math.radians(angle)
+    cosine, sine = math.cos(radians), math.sin(radians)
+    for (part, (x, y, z)), (u, v) in zip(_components(materials), PLACEMENTS[name]):
+        dx = (u + values[4] - 64) / 64
+        dy = (v + values[5] - 224 + K * z) / 32
+        world_x, world_y = (dx + dy) / 2, (dy - dx) / 2
+        result.add(
+            part.transformed(
+                angle,
+                dx=world_x - (x * cosine - y * sine),
+                dy=world_y - (x * sine + y * cosine),
+            )
+        )
     return (
         result,
-        "Supported tabletop bundle of two rolled towels, two soap bars, lidded cream jar, two labeled cartons, flower cup and two toothbrushes",
+        "Supported tabletop bundle of two rolled towels, two soap bars, lidded cream jar, two labeled toiletry tubes, flower cup and two toothbrushes",
     )

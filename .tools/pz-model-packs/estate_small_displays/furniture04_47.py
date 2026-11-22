@@ -103,6 +103,32 @@ def _stack(mesh, center, z0, width, depth, heights, materials):
         z += thickness
 
 
+def _binder_row(mesh, center, z0, count, width, depth, height, color, pages):
+    x, y = center
+    pitch = width / count
+    for index in range(count):
+        left = x - width / 2 + index * pitch
+        raise_z = height * (0.96 + 0.007 * (index % 3))
+        mesh.box(
+            left,
+            left + pitch - 0.004,
+            y - depth / 2,
+            y + depth / 2,
+            z0,
+            z0 + raise_z,
+            color,
+        )
+        mesh.box(
+            left + 0.005,
+            left + pitch - 0.009,
+            y - depth / 2 + 0.009,
+            y + depth / 2 - 0.009,
+            z0 + raise_z - 0.003,
+            z0 + raise_z + 0.003,
+            pages,
+        )
+
+
 def _planter(mesh, center, z0, material):
     x, y = center
     hx, hy, height = 0.135, 0.105, 0.25
@@ -258,8 +284,10 @@ def _build(images, source, alpha, name):
     teal_mats = [f"{PREFIX}_teal", f"{PREFIX}_teal_light"]
     mauve_mats = [f"{PREFIX}_mauve", f"{PREFIX}_mauve_light"]
     blue_mats = [f"{PREFIX}_blue", f"{PREFIX}_blue_light"]
-    _stack(mesh, teal, z0, 0.40, 0.18, [0.043] * 5, teal_mats)
-    _stack(mesh, mauve, z0, 0.27, 0.19, [0.062] * 3, mauve_mats)
+    _binder_row(mesh, teal, z0, 5, 0.37, 0.16, 0.226, teal_mats[0], f"{PREFIX}_pages")
+    _binder_row(
+        mesh, mauve, z0, 3, 0.28, 0.179, 0.240, mauve_mats[0], f"{PREFIX}_pages"
+    )
     _stack(mesh, center_books, z0, 0.25, 0.18, [0.042, 0.034, 0.045, 0.038], blue_mats)
 
     _planter(mesh, planter, z0, f"{PREFIX}_planter")
@@ -361,6 +389,12 @@ def _build(images, source, alpha, name):
 
     # Preserve solid opaque forms; source alpha controls only which faces receive the print.
     for i, (points, material, uv) in enumerate(mesh.faces):
+        if material not in {teal_mats[0], mauve_mats[0], f"{PREFIX}_walnut"}:
+            continue
+        if any(p[2] < z0 + 0.022 for p in points) and all(
+            p[2] < z0 + 0.029 for p in points
+        ):
+            continue
         if sum(_normal(points)[j] * CAMERA[j] for j in range(3)) <= 0.04:
             continue
         projected = [_project_uv(p) for p in points]
@@ -377,6 +411,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     source, alpha = _source_canvas(values, image)
     palette = {
         "teal": (47, 91, 96),
+        "pages": (201, 190, 163),
         "teal_light": (84, 127, 130),
         "mauve": (145, 91, 135),
         "mauve_light": (190, 151, 177),

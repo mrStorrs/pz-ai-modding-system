@@ -172,8 +172,8 @@ def _bottle(mesh, center, z0, body, cap):
         [
             (z0, 0.126, 0.087),
             (z0 + 0.024, 0.145, 0.103),
-            (z0 + 0.315, 0.143, 0.104),
-            (z0 + 0.368, 0.126, 0.095),
+            (z0 + 0.264, 0.140, 0.103),
+            (z0 + 0.312, 0.121, 0.084),
         ],
         body,
         sides=10,
@@ -182,22 +182,22 @@ def _bottle(mesh, center, z0, body, cap):
         mesh,
         neck,
         [
-            (z0 + 0.317, 0.094, 0.086),
-            (z0 + 0.415, 0.093, 0.072),
+            (z0 + 0.284, 0.084, 0.078),
+            (z0 + 0.399, 0.079, 0.067),
             (z0 + 0.482, 0.059, 0.055),
         ],
         body,
         sides=10,
     )
     path = (
-        (x - 0.104, y, z0 + 0.330),
-        (x - 0.129, y, z0 + 0.429),
-        (x - 0.080, y - 0.004, z0 + 0.481),
-        (x + 0.017, y - 0.008, z0 + 0.468),
+        (x - 0.106, y, z0 + 0.280),
+        (x - 0.133, y, z0 + 0.371),
+        (x - 0.095, y - 0.004, z0 + 0.444),
+        (x + 0.016, y - 0.008, z0 + 0.451),
     )
     for a, b in zip(path, path[1:]):
         tip = tuple(q + (q - p) * 0.13 for p, q in zip(a, b))
-        mesh.segment(a, tip, 0.027, body, 6)
+        mesh.segment(a, tip, 0.023, body, 8)
     _loft(
         mesh,
         neck,
@@ -230,7 +230,7 @@ def _layout(name):
             "purple": (0.207, 0.012),
             "pot": (0.36, -0.08),
         }
-    return {"pot": (-0.085, 0.335), "white": (0.22, 0.25), "purple": (0.375, 0.155)}
+    return {"pot": (-0.085, 0.335), "white": (0.161, 0.298), "purple": (0.396, 0.110)}
 
 
 def _build(images, source, alpha, name):
@@ -257,6 +257,9 @@ def _build(images, source, alpha, name):
         (0.00, 0.105, 1.39),
         (-0.075, -0.015, 1.29),
         (0.078, 0.005, 1.30),
+        (0.035, 0.112, 1.30),
+        (-0.109, 0.104, 1.24),
+        (0.122, -0.084, 1.24),
     ]
     for i, (dx, dy, z) in enumerate(blooms):
         fx, fy = pot[0] + dx, pot[1] + dy
@@ -274,7 +277,7 @@ def _build(images, source, alpha, name):
             0.034,
         )
         flower_mat = f"{PREFIX}_rose" if i % 3 == 0 else f"{PREFIX}_pink_flower"
-        _flower(mesh, (fx, fy, z), flower_mat, f"{PREFIX}_rose_center", petals=3)
+        _flower(mesh, (fx, fy, z), flower_mat, f"{PREFIX}_rose_center", petals=4)
 
     # Jointly fit the whole arrangement to its canvas anchor while keeping each
     # bottle and vase base exactly on the authored tabletop offset.
@@ -293,9 +296,11 @@ def _build(images, source, alpha, name):
             fitted.append((x, y, z0 + (z - z0) * z_scale))
         mesh.faces[i] = (fitted, material, uv)
 
-    # Keep each surface wholly opaque; alpha only selects where its sampled art is.
+    # Project bottle graphics onto their own outward panels.
     camera = (0.6123724357, 0.6123724357, 0.5)
     for i, (points, material, uv) in enumerate(mesh.faces):
+        if material not in {f"{PREFIX}_cream", f"{PREFIX}_ivory"}:
+            continue
         if sum(_normal(points)[j] * camera[j] for j in range(3)) <= 0.05:
             continue
         pixels = []

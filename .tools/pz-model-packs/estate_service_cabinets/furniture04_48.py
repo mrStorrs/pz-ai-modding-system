@@ -82,74 +82,112 @@ def _tube(mesh, a, b, radius, material, sides=10):
     mesh.segment(a, b, radius, material, sides)
 
 
-def _microscope(m, optics=True):
+def _rounded_housing(mesh, bounds, radius, material):
+    x0, x1, y0, y1, z0, z1 = bounds
+    ring = (
+        (x0 + radius, y0),
+        (x1 - radius, y0),
+        (x1, y0 + radius),
+        (x1, y1 - radius),
+        (x1 - radius, y1),
+        (x0 + radius, y1),
+        (x0, y1 - radius),
+        (x0, y0 + radius),
+    )
+    lower = [(x, y, z0) for x, y in ring]
+    upper = [(x, y, z1) for x, y in ring]
+    mesh.face(lower[::-1], material)
+    mesh.face(upper, material)
+    for i in range(len(ring)):
+        j = (i + 1) % len(ring)
+        mesh.face((lower[i], lower[j], upper[j], upper[i]), material)
+
+
+def _microscope(m):
     mesh = Mesh()
     z = TABLE_Z
 
     # Three overlapping, closed stages carry the upright optical assembly.
-    _box(mesh, (-0.08, 0.28, 0.12, 0.28, z, z + 0.085), m["teal"])
-    _box(mesh, (-0.07, 0.28, 0.12, 0.28, z + 0.045, z + 0.205), m["body"])
-    _box(mesh, (-0.045, 0.25, 0.14, 0.26, z + 0.170, z + 0.205), m["body_light"])
+    _rounded_housing(mesh, (-0.08, 0.28, 0.12, 0.28, z, z + 0.085), 0.022, m["teal"])
+    _rounded_housing(
+        mesh, (-0.07, 0.28, 0.12, 0.28, z + 0.045, z + 0.181), 0.020, m["body"]
+    )
+    _box(mesh, (-0.045, 0.25, 0.14, 0.26, z + 0.156, z + 0.184), m["body_light"])
 
     # Column and arm connect the head to the base with a broad rear support.
-    _box(mesh, (0.015, 0.205, 0.14, 0.29, z + 0.18, z + 0.455), m["body"])
+    _rounded_housing(
+        mesh, (0.015, 0.169, 0.150, 0.285, z + 0.18, z + 0.455), 0.028, m["body"]
+    )
     _box(mesh, (0.015, 0.225, 0.15, 0.29, z + 0.425, z + 0.475), m["body_light"])
     _box(mesh, (0.06, 0.245, 0.14, 0.29, z + 0.335, z + 0.365), m["teal"])
-    _box(mesh, (0.015, 0.245, 0.14, 0.30, z + 0.445, z + 0.545), m["body"])
-    _box(mesh, (0.015, 0.245, 0.14, 0.30, z + 0.525, z + 0.560), m["body_light"])
+    _rounded_housing(
+        mesh, (0.008, 0.245, 0.135, 0.309, z + 0.445, z + 0.557), 0.030, m["body"]
+    )
+    _rounded_housing(
+        mesh, (0.016, 0.236, 0.146, 0.294, z + 0.550, z + 0.578), 0.024, m["body_light"]
+    )
 
     # Eyepiece pair: real capped tubes rise from the optical housing.
-    if optics:
-        for y0, y1 in ((0.19, 0.235), (0.255, 0.300)):
-            _tube(
-                mesh,
-                (0.095, y0, z + 0.540),
-                (0.155, y1, z + 0.640),
-                0.027,
-                m["body_light"],
-                10,
-            )
-            _tube(
-                mesh,
-                (0.155, y1, z + 0.640),
-                (0.185, y1 + 0.008, z + 0.670),
-                0.022,
-                m["dark"],
-                10,
-            )
+    for y0, y1 in ((0.172, 0.208), (0.252, 0.295)):
+        _tube(
+            mesh,
+            (0.092, y0, z + 0.558),
+            (0.169, y1, z + 0.706),
+            0.029,
+            m["body_light"],
+            10,
+        )
+        _tube(
+            mesh,
+            (0.165, y1 - 0.002, z + 0.695),
+            (0.199, y1 + 0.014, z + 0.748),
+            0.029,
+            m["dark"],
+            10,
+        )
 
     # The lens barrel is mounted to the right-facing optical face, with a dark
     # aperture and a smaller teal glass core.
-    if optics:
-        _tube(
-            mesh,
-            (0.205, 0.275, z + 0.510),
-            (0.242, 0.275, z + 0.510),
-            0.047,
-            m["dark"],
-            16,
-        )
-        _tube(
-            mesh,
-            (0.239, 0.275, z + 0.510),
-            (0.252, 0.275, z + 0.510),
-            0.029,
-            m["glass"],
-            16,
-        )
-        _tube(
-            mesh,
-            (0.251, 0.275, z + 0.510),
-            (0.257, 0.275, z + 0.510),
-            0.014,
-            m["dark"],
-            12,
-        )
+    _tube(
+        mesh,
+        (0.205, 0.275, z + 0.510),
+        (0.242, 0.275, z + 0.510),
+        0.047,
+        m["dark"],
+        16,
+    )
+    _tube(
+        mesh,
+        (0.239, 0.275, z + 0.510),
+        (0.252, 0.275, z + 0.510),
+        0.029,
+        m["glass"],
+        16,
+    )
+    _tube(
+        mesh,
+        (0.251, 0.275, z + 0.510),
+        (0.257, 0.275, z + 0.510),
+        0.014,
+        m["dark"],
+        12,
+    )
 
     # Stage and slide extend from the body; their overlap forms an actual joint.
     _box(mesh, (0.08, 0.265, 0.105, 0.205, z + 0.315, z + 0.355), m["body_shadow"])
     _box(mesh, (0.09, 0.275, 0.105, 0.195, z + 0.345, z + 0.380), m["blue"])
     _box(mesh, (0.12, 0.235, 0.125, 0.175, z + 0.377, z + 0.385), m["dark"])
+    _tube(
+        mesh, (0.199, 0.179, z + 0.446), (0.199, 0.179, z + 0.403), 0.030, m["dark"], 10
+    )
+    _tube(
+        mesh,
+        (0.196, 0.179, z + 0.414),
+        (0.196, 0.179, z + 0.387),
+        0.014,
+        m["body_light"],
+        8,
+    )
 
     # A finite tray to the left holds six individual narrow sample tubes.
     _box(mesh, (-0.345, -0.155, 0.20, 0.37, z, z + 0.035), m["body_shadow"])
@@ -158,8 +196,8 @@ def _microscope(m, optics=True):
         x = -0.326 + column * 0.046
         for row in range(4):
             y = 0.215 + row * 0.040
-            _tube(mesh, (x, y, z + 0.050), (x, y, z + 0.300), 0.014, m["rack"], 8)
-            _tube(mesh, (x, y, z + 0.294), (x, y, z + 0.304), 0.015, m["body_light"], 8)
+            _tube(mesh, (x, y, z + 0.050), (x, y, z + 0.280), 0.011, m["rack"], 8)
+            _tube(mesh, (x, y, z + 0.272), (x, y, z + 0.293), 0.013, m["body_light"], 8)
     # Retaining lips keep the sample tubes supported in the tray.
     _box(mesh, (-0.348, -0.153, 0.198, 0.207, z + 0.035, z + 0.125), m["body"])
     _box(mesh, (-0.348, -0.153, 0.363, 0.372, z + 0.035, z + 0.125), m["body"])
@@ -168,44 +206,12 @@ def _microscope(m, optics=True):
 
 def _rotate_n_to_w(mesh):
     turned = Mesh()
-    for index, (points, material, uv) in enumerate(mesh.faces):
-        turned.face([(0.483 - y, x - 0.047, z) for x, y, z in points], material, uv)
-    # The W source exposes the ocular face that is hidden after the body turn.
-    # Rebuild its visible fittings on the corresponding physical housing side.
-    z = TABLE_Z
-    for x0, x1 in ((0.25, 0.17), (0.33, 0.24)):
-        _tube(
-            turned,
-            (x0, 0.158, z + 0.550),
-            (x1, 0.238, z + 0.660),
-            0.024,
-            PREFIX + "robin_furniture04_49_body_light",
-            10,
+    for points, material, uv in mesh.faces:
+        turned.face(
+            [(y + 0.032, x - 0.047, z) for x, y, z in reversed(points)],
+            material,
+            uv[::-1],
         )
-        _tube(
-            turned,
-            (x1, 0.250, z + 0.660),
-            (x1 - 0.012, 0.292, z + 0.673),
-            0.019,
-            PREFIX + "robin_furniture04_49_dark",
-            10,
-        )
-    _tube(
-        turned,
-        (0.345, 0.158, z + 0.510),
-        (0.345, 0.207, z + 0.510),
-        0.046,
-        PREFIX + "robin_furniture04_49_dark",
-        16,
-    )
-    _tube(
-        turned,
-        (0.345, 0.203, z + 0.510),
-        (0.345, 0.217, z + 0.510),
-        0.028,
-        PREFIX + "robin_furniture04_49_glass",
-        16,
-    )
     return turned
 
 
@@ -221,7 +227,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     if actual_hash != HASHES[name]:
         raise ValueError(f"VAX-M source image drift for {name}")
     materials = _materials(source, name, images)
-    mesh = _microscope(materials, optics=NAMES[name] == "N")
+    mesh = _microscope(materials)
     if NAMES[name] == "W":
         mesh = _rotate_n_to_w(mesh)
     if mesh.triangles() > 5000:
