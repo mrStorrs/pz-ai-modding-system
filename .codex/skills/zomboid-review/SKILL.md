@@ -1,13 +1,24 @@
 ---
 name: zomboid-review
-description: Performance-first review gate for Project Zomboid B42.20 mod code changes, bug fixes, live installs, and post-change audits. Use after any code changes made while using zomboid-modding or zomboid-bug-fixing; use when asked to review or audit Project Zomboid mod changes; use for B42.20 packaging, Lua/Kahlua API, Java bridge calls, loot/EasyDistro, save data, scripts, sandbox options, UI, world entities, economy, or live-install risk checks.
+description: Performance-first Vigil review for Project Zomboid B42.20 mod code changes, bug fixes, live installs, and post-change audits. Use after any code changes made while using zomboid-modding or zomboid-bug-fixing; use when asked to review or audit Project Zomboid mod changes; use for B42.20 packaging, Lua/Kahlua API, Java bridge calls, loot/EasyDistro, save data, scripts, sandbox options, UI, world entities, economy, or live-install risk checks.
 ---
 
 # Zomboid Review
 
 Use this skill as a focused review gate for Project Zomboid mods. The goal is to catch failures that local syntax checks miss: active load roots, B42 packaging, live-install drift, Kahlua/Java API mismatches, save-state shape, loot paths, and end-to-end gameplay contracts.
 
-When invoked from `zomboid-modding` or `zomboid-bug-fixing` after implementation, review the current code changes before final closeout. If the user asked for implementation rather than review-only work, apply focused fixes for confirmed findings, then rerun the relevant review checks.
+## Run the Review
+
+The calling agent delegates every review to one subagent using `spawn_agent` with `agent_type: "vigil"`. Use Vigil directly for this skill. Assign a fresh absolute report path under the target worktree’s `.dreamers/reviews/` and request the complete report in both the artifact and Vigil’s final reply.
+
+Include the following in the prompt, even when Vigil inherits the conversation:
+
+- **Context and review basis** — the user’s requested behavior, acceptance criteria, and additional review notes. Include the absolute plan path and any applicable verbatim Grill transcript if available. Otherwise say `no plan binding` and summarize the agreed requirements.
+- **Prior work and evidence** — the worktree and base ref or exact diff scope, changed file paths, relevant game and loadout details, known risks, and absolute paths to available logs, tests, and profiling results. Distinguish verified results from assumptions.
+- **Performance and Zomboid constraints** — include the full Performance Gate below verbatim and state that it takes priority. Provide this skill’s absolute path and direct Vigil to read it in full and apply the Baseline Gate, Causality Review, and all applicable packaging and domain checks. Pass task-specific instructions and exceptions explicitly.
+- **Deliverable and definition of done** — review the scoped change using Vigil’s report format and the Findings Format below. Report the performance gate result and evidence even when there are zero findings. Include any remaining in-game verification. Vigil may inspect files and run read-only checks. Its assigned report is its only write, with code, tests, live installs, saves, and Git changes owned by the calling agent.
+
+Wait for Vigil’s report before closing the review. For implementation work, the calling agent applies focused fixes for confirmed findings, reruns the relevant checks, and sends the revised diff and evidence to Vigil for follow-up. If Vigil cannot run or return a report, record the review as pending.
 
 ## Performance Gate
 
