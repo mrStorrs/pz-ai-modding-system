@@ -57,6 +57,10 @@ Example: `CJS Grapeseed 3D Models` / `cjsGrapeseed3DModels` /
 `pz-cjs-grapeseed-3d-models`. Keep model assets, bindings, registration, and tools
 in that separate project; require the target and Viewpoint, not the tweaks mod.
 
+- For all cupboard models, match the comparable vanilla depth. Use about 0.60
+  tiles for standard base cupboards. Verify straight and corner pieces meet
+  flush at the same depth and height in every facing.
+
 ## Root-Cause Fixes
 
 - Do not build defensively by default. Fix the proven cause instead of adding broad nil guards, `pcall` fallbacks, catch-all skips, silent cleanup, or code that deletes broken state to make an error disappear.
