@@ -192,9 +192,15 @@ def _flat(images, key, color):
 
 
 def _tagged_part(mesh, output, source_key, rear_key):
-    for index, (points, _, uv) in enumerate(mesh.faces):
+    for index, (points, coating, uv) in enumerate(mesh.faces):
         normal = _cross(points[0], points[1], points[2])
-        material = source_key if _dot(normal, CAMERA) > 1e-9 else rear_key
+        material = (
+            source_key
+            if coating == source_key and _dot(normal, CAMERA) > 1e-9
+            else rear_key
+            if coating == source_key
+            else coating
+        )
         normals = mesh.face_normals.get(index)
         output.face(points, material, uv, normals)
 
@@ -361,6 +367,7 @@ def _scene(name, image, images, source_art):
             ("pages", "paper"),
             ("book", "teal"),
             ("vase", "vase"),
+            ("band", "band"),
             ("pot_inner", "dark"),
             ("flowers", "flower"),
             ("flower_dark", "flower_dark"),
@@ -425,18 +432,43 @@ def _scene(name, image, images, source_art):
 
     # A fitted leaf/page block with the original paper grain on its visible surface.
     page_top_z = SURFACE_Z + 0.026
-    page = _box_part(
-        PAGE_TOP, page_top_z, SURFACE_Z, source_key, mats["pages"], mats["pages"]
-    )
-    add("pages", page)
+    for index in range(3):
+        inset = [(u + index * 0.55, v + index * 0.45) for u, v in PAGE_TOP]
+        page = _box_part(
+            inset,
+            SURFACE_Z + (index + 1) * 0.009,
+            SURFACE_Z + index * 0.0085,
+            source_key,
+            mats["pages"],
+            mats["pages"],
+        )
+        add("pages", page)
 
     # Closed teal hardback and its original gold cover art sit on the page block.
     book_top_z = SURFACE_Z + 0.092
     book_bottom_z = page_top_z - 0.002
-    book_top = _box_part(
-        BOOK_TOP, book_top_z, book_bottom_z, source_key, mats["book"], mats["book"]
+    cover = _box_part(
+        BOOK_TOP, book_top_z, book_top_z - 0.012, source_key, mats["book"], mats["book"]
     )
-    add("book", book_top)
+    add("book", cover)
+    bound = [_world(u, v, book_top_z) for u, v in BOOK_TOP]
+    center_u, center_v = (
+        sum(_screen(p)[axis] for p in bound) / len(bound) for axis in range(2)
+    )
+    block = [
+        (center_u + (u - center_u) * 0.94, center_v + (v - center_v) * 0.90)
+        for u, v in BOOK_TOP
+    ]
+    for outline, high, low, material in (
+        (BOOK_TOP, book_bottom_z + 0.011, book_bottom_z, mats["book"]),
+        (block, book_top_z - 0.011, book_bottom_z + 0.010, mats["pages"]),
+    ):
+        lower = _box_part(outline, book_top_z, low, material, material, material)
+        lower.faces = [
+            ([(x, y, high if z == book_top_z else z) for x, y, z in points], m, uv)
+            for points, m, uv in lower.faces
+        ]
+        add("book", lower)
 
     # The gold pencil lies across the exposed lower paper edge.
     pa = _world(69, 155, SURFACE_Z + 0.005)
@@ -473,7 +505,7 @@ def _scene(name, image, images, source_art):
     outer_keys = [mats["vase"]] * len(outer)
     for i, (lo, hi) in enumerate(zip(outer, outer[1:])):
         if hi[0] > 0.135 and lo[0] < 0.211:
-            outer_keys[i] = mats["dark"]
+            outer_keys[i] = mats["band"]
     cup = _lathe_cup(
         center_xy,
         vase_base,
@@ -521,45 +553,55 @@ def _scene(name, image, images, source_art):
             )
             add("leaves", leaf)
 
-        bloom = Mesh()
-        bloom.ellipsoid(
-            head[0],
-            head[1],
-            head[2],
-            0.042,
-            0.040,
-            0.015,
-            mats["flowers"],
-            sides=6,
-            rings=2,
-        )
-        add("flowers", bloom)
-        for petal in range(5):
-            theta = petal * math.tau / 5
-            petal_mesh = Mesh()
-            petal_mesh.ellipsoid(
-                0.013, 0, 0, 0.034, 0.020, 0.010, mats["flowers"], sides=5, rings=2
+        face_angle = math.radians(50 + flower_index * 3)
+        azimuth = math.radians(-49 + (flower_index % 3) * 12)
+        radius = 0.058 - (flower_index % 3) * 0.005
+
+        def tilt(bloom_part):
+            result = Mesh()
+            for points, material, uv in bloom_part.faces:
+                transformed = []
+                for x, y, z in points:
+                    slope = y * math.cos(face_angle) - z * math.sin(face_angle)
+                    rise = y * math.sin(face_angle) + z * math.cos(face_angle)
+                    transformed.append(
+                        (
+                            head[0] + x * math.cos(azimuth) - slope * math.sin(azimuth),
+                            head[1] + x * math.sin(azimuth) + slope * math.cos(azimuth),
+                            head[2] - rise,
+                        )
+                    )
+                result.face(transformed[::-1], material, uv[::-1])
+            return result
+
+        for petal in range(8):
+            theta = petal * math.tau / 8
+            lobe = Mesh()
+            lobe.ellipsoid(
+                radius * 0.72,
+                0,
+                0,
+                radius * 0.39,
+                radius * 0.25,
+                0.010,
+                mats["flowers"],
+                sides=6,
+                rings=2,
             )
-            petal_mesh = petal_mesh.transformed(
-                math.degrees(theta),
-                dx=head[0] + 0.024 * math.cos(theta),
-                dy=head[1] + 0.024 * math.sin(theta),
-                dz=head[2],
-            )
-            add("flowers", petal_mesh)
+            add("flowers", tilt(lobe.transformed(math.degrees(theta))))
         center = Mesh()
         center.ellipsoid(
-            head[0],
-            head[1],
-            head[2] + 0.003,
-            0.023,
-            0.023,
-            0.013,
+            0,
+            0,
+            -0.007,
+            radius * 0.48,
+            radius * 0.48,
+            0.014,
             mats["flower_dark"],
-            sides=5,
+            sides=8,
             rings=2,
         )
-        add("dark", center)
+        add("flower_dark", tilt(center))
 
     parts = [(label, _fit_source(part)) for label, part in parts]
     if facing == "S":
@@ -595,7 +637,23 @@ def make(owner, name, props, values, image, images, source_art=None):
     canvas = _canvas(values, image)
     from projected_solid_finish import finish_source_surfaces
 
-    finish_source_surfaces(mesh, canvas, images, PREFIX + name + "_finish_")
+    def keep_material_color(key, pixel):
+        r, g, b = pixel[:3]
+        if key.endswith("_rear_flowers"):
+            return r > g * 1.02 and g > b * 1.15 and r > 125
+        if key.endswith("_rear_flower_dark"):
+            return max(r, g, b) < 130
+        if key.endswith("_rear_leaves"):
+            return g > r and g > b
+        return True
+
+    finish_source_surfaces(
+        mesh,
+        canvas,
+        images,
+        PREFIX + name + "_finish_",
+        accept_source_pixel=keep_material_color,
+    )
     if mesh.triangles() > 5000:
         raise ValueError(f"triangle budget exceeded for {name}: {mesh.triangles()}")
     return mesh, (

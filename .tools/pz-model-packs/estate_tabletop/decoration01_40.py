@@ -142,6 +142,7 @@ def _source_ellipsoid(
     rz_override=None,
     flat_bottom_z=None,
     key_prefix=None,
+    rear_color=None,
 ):
     x0, y0, x1, y1 = box
     width, height = x1 - x0, y1 - y0
@@ -184,6 +185,19 @@ def _source_ellipsoid(
             max(0.0, min(1.0, (local_v - 0.5) / max(1, height - 1))),
         )
 
+    rear_material = material + "_back"
+    if rear_color is not None:
+        images.setdefault(rear_material, Image.new("RGBA", (8, 8), (*rear_color, 255)))
+
+    def face(points, normals):
+        visibility = sum(
+            n[0] * 0.612372 + n[1] * 0.612372 + n[2] * 0.5 for n in normals
+        ) / len(normals)
+        if rear_color is None or visibility > 0.17:
+            mesh.face(points, material, [uv(p) for p in points], normals)
+        else:
+            mesh.face(points, rear_material, normals=normals)
+
     if flat_bottom_z is None:
         rows = [
             [
@@ -210,30 +224,15 @@ def _source_ellipsoid(
         if flat_bottom_z is None:
             low_pole = (cx, cy, zcenter - rz)
             lower = [low_pole, rows[0][nxt], rows[0][i]]
-            mesh.face(
-                lower,
-                material,
-                [uv(p) for p in lower],
-                [_smooth_normal(p, center, radii) for p in lower],
-            )
+            face(lower, [_smooth_normal(p, center, radii) for p in lower])
         else:
             lower_center = (cx, cy, flat_bottom_z)
             lower = [lower_center, rows[0][nxt], rows[0][i]]
-            mesh.face(lower, material, [uv(p) for p in lower], [(0, 0, -1)] * 3)
-        mesh.face(
-            upper,
-            material,
-            [uv(p) for p in upper],
-            [_smooth_normal(p, center, radii) for p in upper],
-        )
+            face(lower, [(0, 0, -1)] * 3)
+        face(upper, [_smooth_normal(p, center, radii) for p in upper])
         for a, b in zip(rows, rows[1:]):
-            face = [a[i], a[nxt], b[nxt], b[i]]
-            mesh.face(
-                face,
-                material,
-                [uv(p) for p in face],
-                [_smooth_normal(p, center, radii) for p in face],
-            )
+            points = [a[i], a[nxt], b[nxt], b[i]]
+            face(points, [_smooth_normal(p, center, radii) for p in points])
     return (cx, cy, zcenter, rx, rz)
 
 
@@ -435,11 +434,13 @@ def _add_lathed_bowl(
     dark = _wood(image, wood_box, prefix + name + "_inside", images, dark=True)
     rim = _wood(image, wood_box, prefix + name + "_rim", images)
     profile = [
-        (radius * 0.42, 0.00),
-        (radius * 0.76, height * 0.38),
-        (radius, height),
-        (radius * 0.88, height),
-        (radius * 0.68, height * 0.40),
+        (radius * 0.48, 0.00),
+        (radius * 0.63, height * 0.14),
+        (radius * 0.86, height * 0.45),
+        (radius, height * 0.96),
+        (radius * 0.98, height),
+        (radius * 0.90, height),
+        (radius * 0.71, height * 0.43),
         (radius * 0.25, height * 0.23),
     ]
     _lathe(
@@ -448,9 +449,9 @@ def _add_lathed_bowl(
         cy,
         BASE,
         profile,
-        [wood, wood, rim, rim, dark, dark],
+        [wood, wood, wood, rim, rim, dark, dark, dark],
         images,
-        sides=10,
+        sides=16,
     )
     return cx, cy
 
@@ -653,13 +654,37 @@ def _build(name, props, values, image, images):
         mesh.add(fill)
         parts.append((label + " contents", fill))
 
+    lower_fruit = (
+        (-0.067, 0.022, 0.105, (171, 118, 58)),
+        (0.059, 0.067, 0.105, (153, 73, 42)),
+        (0.037, -0.073, 0.087, (186, 142, 62)),
+        (-0.064, -0.082, 0.081, (111, 126, 52)),
+    )
+    for i, (dx, dy, radius, color) in enumerate(lower_fruit):
+        mat = PREFIX + name + f"_lower_fruit_{i}"
+        images[mat] = Image.new("RGBA", (2, 2), (*color, 255))
+        fruit = Mesh()
+        fruit.ellipsoid(
+            bowl_xy[0] + dx,
+            bowl_xy[1] + dy,
+            BASE + 0.189,
+            radius,
+            radius * 0.91,
+            radius * 0.91,
+            mat,
+            9,
+            4,
+        )
+        mesh.add(fruit)
+        parts.append((f"lower fruit {i}", fruit))
+
     # Separate rounded fruit forms sit within and overlap the serving bowl rim.
     fruit_data = [
-        ("yellow pear", "pear", BASE + 0.31),
-        ("red fruit", "red_fruit", BASE + 0.36),
-        ("strawberry", "strawberry", BASE + 0.34),
+        ("yellow pear", "pear", BASE + 0.31, -0.07, (212, 170, 87)),
+        ("red fruit", "red_fruit", BASE + 0.36, -0.10, (170, 88, 56)),
+        ("strawberry", "strawberry", BASE + 0.34, 0.06, (183, 62, 47)),
     ]
-    for label, region_name, z in fruit_data:
+    for label, region_name, z, depth, color in fruit_data:
         box = _region(region_name, mirror)
         fruit = Mesh()
         _source_ellipsoid(
@@ -672,7 +697,8 @@ def _build(name, props, values, image, images):
             images,
             rings=4,
             sides=8,
-            sum_hint=bowl_sum,
+            sum_hint=bowl_sum + depth,
+            rear_color=color,
             key_prefix=PREFIX + name + "_",
         )
         mesh.add(fruit)
@@ -718,7 +744,8 @@ def _build(name, props, values, image, images):
             images,
             rings=3,
             sides=5,
-            sum_hint=bowl_sum,
+            sum_hint=bowl_sum + 0.09 + (index % 3) * 0.032,
+            rear_color=(53 + (index % 4) * 3, 47, 84 + (index % 3) * 4),
             key_prefix=PREFIX + name + "_",
         )
         mesh.add(grape)
