@@ -1,5 +1,36 @@
 # cjsEstate393DModels source quality review
 
+
+## Full-pack review on 2026-11-21
+
+Visually compared all 703 Estate 39 models with the local map sprites.
+Reviewed fixed-scale source projections and oblique views. The finished
+revision updates all 361 models initially flagged for visual changes and 16
+related variants. The live pack is at `3c9fd78`.
+
+The Viewpoint model loader and the headless first-person render-recipe
+substitution passed for all 703 bindings. The substitution test used actual
+map example coordinates for 483 sprites and a synthetic square for the other
+220. A separate run covered four closed-to-open door transitions. The
+generator regression suite passed all 317 tests.
+
+The final pack has 497,490 triangles, with a 3,840-triangle maximum.
+Unreferenced atlases were removed and 14 active pages were cropped. The
+65 remaining pages total 175.36 MiB of unpadded RGBA across four mip levels,
+down from 199.22 MiB at the start of this full-pack review. All 145,262
+remapped UVs retain their sampled texels and the geometry is byte-identical
+to the version before atlas compaction.
+
+The per-model review and install history is in
+`.runtime/estate-revisions/progress.csv`. The original side-by-side comparisons
+are in `.runtime/estate-individual-review/`. Revision comparisons and the
+native audit logs are in `.runtime/estate-revisions/`. See the placement and
+lighting column in the tracker for the original 124 gameplay checks. Actual
+first-person lighting, interaction and placement were outside the offline
+verification.
+
+## Previous furniture review
+
 2026-11-20. **188/188 families and 610/610 variants reviewed.**
 
 All source and native-loader checks passed. In-game checks remain pending.
@@ -563,13 +594,19 @@ preview rather than missing their contents.
 | `042b50d` | 8 | Boulders use closed faceted volumes and separate pebble clusters. Pale mineral veins continue around the larger stones. | `.runtime/estate-revisions/before-20261121-161408` |
 | `e072917` | 6 | Wooden display cradles now support both scabbards. The wall-mounted fox masks have sculpted faces and molded backs. | `.runtime/estate-revisions/before-20261121-161541` |
 
-Of the 361 variants originally marked for revision, 306 have received
-changes in this pass. Sixteen additional variants were updated. There are 55
-original revision rows outside those installs. The per-model tracker is
-`.runtime/estate-revisions/progress.csv`. In-game placement, lighting and state
-checks remain open, including
-the installed stair flights whose native rise was preserved when the visible
-treads were widened. First-person appearance was assessed with offline renders.
+| `5ceff5e` | 6 | Open cups have cream rims, the jugs sit on their trays, and beverage dispensers have tinted reservoirs and formed housings. | `.runtime/estate-revisions/before-20261121-161725` |
+| `4cc653f` | 6 | The fruit bowls have a lower layer of fruit to support the top cluster. The flower heads, book covers and page stack are separate volumes. | `.runtime/estate-revisions/before-20261121-161936` |
+| `ff5a132` | 8 | Florist bowls sit on their plinths, with finer stems, fuller canopies and sunflowers angled to read from the sides. | `.runtime/estate-revisions/before-20261121-162404` |
+| `ec3eb29` | 6 | The two decorative planters have wrapped glaze and broader leaves at several depths. Flowering pots and the tabletop bouquet have fuller foliage. | `.runtime/estate-revisions/before-20261121-162558` |
+| `bfd4c05` | 4 | The sakura branches cross the two tile boundaries. Both complete arrangements were compared for height, spread and join placement. | `.runtime/estate-revisions/before-20261121-162757` |
+| `c041e4c` | 7 | Shelves have supported tools and stock, the lanterns have nine panes, and the sign has a linked strand and shaped hanging ornament. | `.runtime/estate-revisions/before-20261121-162819` |
+| `66cabe4` | 8 | Toiletries sit on their individual tray positions. Shower pan and chrome hardware follow the source silhouettes. Towels drape from the wall shelves. | `.runtime/estate-revisions/before-20261121-163215` |
+| `d3e6daf` | 10 | Baskets have standing wicker staves, gift displays have ribbon loops and continuous luggage straps, and the two assembled drafting desks have single foot rails. | `.runtime/estate-revisions/before-20261121-163523` |
+| `3c9fd78` | Assets | Removed six unused texture pages and cropped 14 others. Geometry and sampled texture pixels were preserved. | `.runtime/estate-revisions/before-20261121-163833` |
+
+All 361 visual findings have revised models installed. The five related
+models that also had placement or lighting flags retain those flags for
+the in-game check. The revised stair flights preserve their native rise.
 
 The installed raised-bed comparisons are in
 `.runtime/estate-revisions/raisebeds-after`. The earlier rejected draft is
