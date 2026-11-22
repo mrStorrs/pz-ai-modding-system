@@ -12,12 +12,12 @@ OWNER = "Estate 39"
 NAMES = {f"robin_furniture04_{i}" for i in (42, 43, 44, 45)}
 PREFIX = "estate_furniture04_42_"
 K = 78.383666
-X0, X1 = -0.05, 0.83
-Y0, Y1 = 0.02, 1.72
-Z_FABRIC, Z_BOTTOM = 0.93, 0.60
-FRAME_X0, FRAME_X1 = X0 - 0.045, X1 + 0.045
-FRAME_Y0, FRAME_Y1 = Y0 - 0.045, Y1 + 0.045
-FRAME_Z0, FRAME_Z1 = 0.34, 0.605
+X0, X1 = -0.352, 0.528
+Y0, Y1 = -0.282, 1.418
+Z_FABRIC, Z_BOTTOM = 0.661, 0.428
+FRAME_X0, FRAME_X1 = X0 - 0.026, X1 + 0.026
+FRAME_Y0, FRAME_Y1 = Y0 - 0.026, Y1 + 0.026
+FRAME_Z0, FRAME_Z1 = 0.276, 0.434
 
 
 def _whole_source(source_art, facing):
@@ -249,7 +249,7 @@ def _mattress(mesh, top_key, side_key):
 
 
 def _leg(mesh, xc, yc, wood):
-    z0, z1 = 0.0, 0.365
+    z0, z1 = 0.0, FRAME_Z0 + 0.018
     wb, wt = 0.050, 0.062
     bottom = [
         (xc - wb / 2, yc - wb / 2, z0),

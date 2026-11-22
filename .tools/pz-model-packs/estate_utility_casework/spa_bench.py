@@ -180,6 +180,10 @@ def table(mesh, name, source_art, images):
     closed_box(
         mesh, xmin + edge, xmax - edge, ymin + edge, ymax - edge, 0.824, 0.855, stone
     )
+    for y in (ymin + 0.014, ymax - 0.037):
+        closed_box(mesh, xmin + 0.014, xmax - 0.014, y, y + 0.021, 0.847, 0.899, stone)
+    for x in (xmin + 0.014, xmax - 0.037):
+        closed_box(mesh, x, x + 0.022, ymin + 0.033, ymax - 0.033, 0.847, 0.898, stone)
     return xmin, xmax, ymin, ymax, (cu, cv)
 
 
@@ -224,8 +228,8 @@ def bowl(mesh, center, z, porcelain, pink):
     rings = [
         [
             (
-                x + r * math.cos(i * math.tau / sides),
-                y + r * math.sin(i * math.tau / sides),
+                x + r * 1.18 * math.cos(i * math.tau / sides),
+                y + r * 1.18 * math.sin(i * math.tau / sides),
                 z + h,
             )
             for i in range(sides)
@@ -303,7 +307,10 @@ def accessories(mesh, name, source_art, images, bounds):
     def tabletop(u, v):
         x, y = pixel_xy(u, v, top_z)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        return cx + (x - cx) * 0.56, cy + (y - cy) * 0.56
+        return (
+            max(x0 + 0.116, min(x1 - 0.116, cx + (x - cx) * 0.73)),
+            max(y0 + 0.116, min(y1 - 0.116, cy + (y - cy) * 0.73)),
+        )
 
     bx, by = tabletop(*placements["diffuser"])
     round_solid(
@@ -322,6 +329,17 @@ def accessories(mesh, name, source_art, images, bounds):
         gold,
     )
     round_solid(mesh, bx, by, top_z + 0.203, [(0.018, 0), (0.020, 0.035)], cap, 8)
+    for n in range(8):
+        angle = n * math.tau / 8
+        x, y = 0.055 * math.cos(angle), 0.055 * math.sin(angle)
+        cylinder(
+            mesh,
+            (bx + x, by + y, top_z + 0.022),
+            (bx + x * 0.84, by + y * 0.84, top_z + 0.148),
+            0.005,
+            cream,
+            5,
+        )
     # Five real reed stems meet the diffuser neck and vary in height as observed.
     for j, (dx, dy, h) in enumerate(
         (
@@ -335,8 +353,8 @@ def accessories(mesh, name, source_art, images, bounds):
         cylinder(
             mesh,
             (bx, by, top_z + 0.228),
-            (bx + dx, by + dy, top_z + h),
-            0.0045,
+            (bx + dx * 1.12, by + dy, top_z + h + 0.145),
+            0.0055,
             gold,
             6,
         )

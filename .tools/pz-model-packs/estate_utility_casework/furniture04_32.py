@@ -379,27 +379,32 @@ class Builder:
                     (x - 0.008, x + 0.008, y - 0.0085, y + 0.0085, 0, 0.004), "dark"
                 )
 
-        long_brace = tuple((-leg_x + 2 * leg_x * step, leg_y, 0.15) for step in (0, 1))
-        short_brace = tuple(
-            (
-                leg_x,
-                leg_y - 2 * leg_y * step / 8,
-                0.15 + 0.10 * math.sin(math.pi * step / 8),
+        brace_mid = 0.153
+        for x in (-leg_x, leg_x):
+            short_brace = tuple(
+                (
+                    x,
+                    leg_y - 2 * leg_y * step / 10,
+                    0.055 + (brace_mid - 0.055) * math.sin(math.pi * step / 10),
+                )
+                for step in range(11)
             )
-            for step in range(9)
+            self.sweep(short_brace, 0.019, "fascia", sides=6)
+        self.sweep(
+            ((-leg_x, 0, brace_mid), (leg_x, 0, brace_mid)), 0.020, "fascia", sides=6
         )
-        self.sweep(long_brace, 0.012, "steel")
-        self.sweep(short_brace, 0.012, "steel")
 
         base = top + 0.006
         self.box((-0.31, 0.31, -0.09, 0.09, base, base + 0.009), "teal_dark")
         self.box((-0.34, 0.34, -0.102, -0.09, base + 0.007, base + 0.018), "steel")
         self.box((-0.34, 0.34, 0.09, 0.102, base + 0.007, base + 0.018), "steel")
+        for x in (-0.31, 0, 0.31):
+            self.box((x - 0.008, x + 0.008, -0.101, 0.101, base, base + 0.019), "aqua")
         for y in (-0.063, 0.063):
             self.sweep(
-                ((-0.27, y, base + 0.021), (0.27, y, base + 0.021)),
-                0.009,
-                "rim",
+                ((-0.27, y, base + 0.021), (0.25, y, base + 0.021)),
+                0.013,
+                "aqua",
                 sides=8,
             )
             self.cylinder(0.27, y, base + 0.018, base + 0.032, 0.012, "white", 8)
