@@ -38,15 +38,14 @@ Zomboid installations or user-data trees.
   and edit the named semicolon-delimited preset line. Preserve load order and
   dependencies. Verify each enabled ID appears once and each disabled ID is
   absent from the intended lists.
-- Before reporting a loadout change complete, parse both game lists with the
-  active game's `ActiveModsFile.read`. Compare the full ordered `getMods()`
-  lists. In a headless audit, pass the parsed default to
-  `ActiveMods.setLoadedMods` and the parsed save to `ActiveMods.requiresResetLua`.
-  If the check returns `true`, identify the exact additions, omissions, or
-  order differences.
-  Reconcile unintended differences within the authorized scope and rerun the
-  check. Report any intentional or unresolved difference and the expected
-  Lua reload. If the check could not run, report that verification gap.
+- Before reporting a loadout change complete, run
+  `.tools/pz-check-continue-mods.sh`. It parses both game lists with
+  `ActiveModsFile.read` and checks the full ordered mod lists with
+  `ActiveMods.requiresResetLua`. Exit 0 means a match, 1 means a reload is
+  required, and 2 means the check failed. Reconcile unintended differences
+  within the authorized scope and rerun the check. Report any intentional or
+  unresolved difference and the expected Lua reload. If the check could not
+  run, report that verification gap.
 - Use the active load points above. `Lua/saved_builds.txt` stores character
   builds. Legacy B41 mod-manager files are relevant only when named by the user.
 
