@@ -388,6 +388,17 @@ tweaks directories, instead of resolving a partial directory.
   Zomboid was not launched.
 - Maplewood's incremental pre-install load-list backup is
   `/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/.codex-backups/map-rollout-20260719-maplewood-preinstall`.
+- The October 16 Workshop refresh separates the basements of five houses and
+  the police station from their above-ground building definitions. Build 42.22.2
+  had been reconstructing the rooms in the house at `8376,8440` as player-built,
+  which blocked grid power while the grid was on. Native fixtures with the
+  active save's region data reproduced the loss of power with the old map and
+  verified restored power with the update. Fresh-world probes confirmed an
+  interior with grid power in each of the six affected buildings.
+- The refresh keeps Maplewood's four cells, map token, mod ID, and existing
+  load order. The game reports `requiresResetLua=false` for Continue. The old
+  installed map is archived under the active Zomboid user directory at
+  `.codex-backups/maplewood-grid-power-20261123-210330-465287/Maplewood`.
 - Blackpine County's current Build 42 payload occupies all 40 cells in the
   rectangle from `38_55` through `45_59`. Every cell was clear against the
   cumulative ledger and the active save had no generated footprint in that
