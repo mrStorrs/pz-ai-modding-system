@@ -26,6 +26,30 @@ Treat B42.20 as the only active and supported build. Use the game and user-data
 roots defined in `b42.20-codex-instructions.md`; do not target retired Project
 Zomboid installations or user-data trees.
 
+## Mod Loadouts and Continue
+
+- For every loadout change, resolve Continue's save from the active user-data
+  `latestSave.ini` (save name, then mode). Update its `Saves/<mode>/<save>/mods.txt`,
+  the main-menu list in `mods/default.txt`, and the intended preset in
+  `Lua/pz_modlist_settings.cfg` (normally `b42-4`), unless the user narrows the
+  scope. Preserve other saves and presets.
+- Use the ID from the selected `mod.info`. Check for existing entries before
+  editing. Add or remove `mod = ModId,` inside each game list's `mods { }` block
+  and edit the named semicolon-delimited preset line. Preserve load order and
+  dependencies. Verify each enabled ID appears once and each disabled ID is
+  absent from the intended lists.
+- Before reporting a loadout change complete, parse both game lists with the
+  active game's `ActiveModsFile.read`. Compare the full ordered `getMods()`
+  lists. In a headless audit, pass the parsed default to
+  `ActiveMods.setLoadedMods` and the parsed save to `ActiveMods.requiresResetLua`.
+  If the check returns `true`, identify the exact additions, omissions, or
+  order differences.
+  Reconcile unintended differences within the authorized scope and rerun the
+  check. Report any intentional or unresolved difference and the expected
+  Lua reload. If the check could not run, report that verification gap.
+- Use the active load points above. `Lua/saved_builds.txt` stores character
+  builds. Legacy B41 mod-manager files are relevant only when named by the user.
+
 ## Map Mods
 
 Before discovering, evaluating, installing, updating, patching, enabling,

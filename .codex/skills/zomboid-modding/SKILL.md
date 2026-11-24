@@ -83,23 +83,7 @@ in that separate project; require the target and Viewpoint, not the tweaks mod.
 
 ## Mod List Updates
 
-When enabling, disabling, adding, or removing mods from a loadout, update all active load points unless the user explicitly narrows the scope:
-
-- Save-specific lists: `/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Saves/*/*/mods.txt`. Add or remove `mod = \ModId,` entries inside the `mods {}` block.
-- Main game/default list: `/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods/default.txt`. Keep the same `mod = \ModId,` block format.
-- Saved preset list: `/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/Lua/pz_modlist_settings.cfg`. Update the named preset line such as `b42-4:` with `\ModId;` entries.
-
-Rules:
-
-- Use the actual `id=` from the relevant `mod.info`, not the display name or folder name.
-- Resolve Continue's current save from the active user-data `latestSave.ini` (save name, then game mode) on each loadout change; do not reuse a remembered save path or infer it from `mods.txt` modification times. Verify that save's ordered IDs against the intended default loadout.
-- Separate multiple `mod.info` dependency IDs with commas (for example `require=\GunsOfMarz,\ZombieBuddy`); concatenated backslash-prefixed IDs are not separate dependencies.
-- Search for existing entries before editing; do not duplicate an ID.
-- Parse the containing block when editing or auditing `mods.txt` and `default.txt`. A `mod =` entry inside `maps {}` is ignored by the game, even though a whole-file search finds it. Insert before the closing brace of `mods {}`, never the last brace in the file. Verify changed lists with the active game's `ActiveModsFile.read` parser and compare its ordered `getMods()` result, not just regex counts.
-- Preserve the existing load order. For additions, append near the matching tail of the active list or preset instead of alphabetizing.
-- Treat `Lua/saved_builds.txt` as character occupation/trait builds, not a mod load list.
-- Treat legacy B41/mod-manager files such as `Lua/saved_modlists.txt`, `Lua/modmanager-mods.txt`, and `Lua/saved_modlists_server.txt` as stale unless the user specifically names them.
-- After editing, verify the ID appears exactly once in each intended load point with `rg -n "ModId" ...` or an equivalent count.
+Follow [Mod Loadouts and Continue](../../../AGENTS.md#mod-loadouts-and-continue).
 
 ## Project-Backed Live Links
 
@@ -181,6 +165,7 @@ author=CJ Storrs
 Guidelines:
 
 - Keep `id` stable and unique. Prefer the folder name for new CJS mods, e.g. `cjsQuickZoom`.
+- Separate multiple `mod.info` dependency IDs with commas (for example `require=\GunsOfMarz,\ZombieBuddy`); concatenated backslash-prefixed IDs are not separate dependencies.
 - Ensure every `poster=` path exists relative to the folder containing that `mod.info`.
 - Use `versionMin=42.0.0` only when nearby mods or the requested packaging style uses it; many local CJS mods omit it.
 - Avoid duplicate `description=` lines unless preserving upstream metadata.
