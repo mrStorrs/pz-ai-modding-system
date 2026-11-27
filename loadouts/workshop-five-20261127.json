@@ -1,0 +1,43 @@
+{
+  "installed": [
+    {
+      "workshop": "3842787432",
+      "folder": "HotBrassViewpoint",
+      "id": "HotBrassViewpoint",
+      "workshop_files": 15,
+      "version": "1.2.1"
+    },
+    {
+      "workshop": "3837443948",
+      "folder": "JoesHallOfTheDead",
+      "id": "JoesHallOfTheDead",
+      "workshop_files": 19,
+      "version": "1.0.0"
+    },
+    {
+      "workshop": "3791228868",
+      "folder": "SprintDiveWindows",
+      "id": "SprintDiveWindows",
+      "workshop_files": 14,
+      "version": "2.1",
+      "local_asset": "42/poster.png is an exact copy of upstream 42/preview.png"
+    },
+    {
+      "workshop": "3831390901",
+      "folder": "ReadableHottieZ",
+      "id": "ReadableHottieZ",
+      "workshop_files": 3119,
+      "version": "2.2.1"
+    },
+    {
+      "workshop": "3764593186",
+      "folder": "AdvancedSoundSearch",
+      "id": "AdvancedVolumeEnablerSearch",
+      "workshop_files": 6
+    }
+  ],
+  "save": "Saves/Sandbox/2026-11-23_21-15-39/mods.txt",
+  "preset": "b42-4",
+  "replaced_request": "3786888415 AdvancedSoundOptions superseded by 3764593186",
+  "rollback": "/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/.codex-backups/workshop-five-20261127-090337"
+}
