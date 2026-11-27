@@ -2991,9 +2991,9 @@
     },
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
-      "review_commit": "b46415a5d83661f01eefb7b81687bec4380a5dac",
-      "installed_commit": "b46415a5d83661f01eefb7b81687bec4380a5dac",
-      "runtime": "equipment update pending first-person confirmation",
+      "review_commit": "66410faa2ac07447825c67a49fdb9da5af9cdfb5",
+      "installed_commit": "66410faa2ac07447825c67a49fdb9da5af9cdfb5",
+      "runtime": "rebuilt command desk pending first-person confirmation",
       "families": {
         "e221cdd33fe1": {
           "label": "robin / Rella-Miku / Painting",
@@ -4276,9 +4276,12 @@
           "evidence": [
             ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
             ".runtime/model-quality/estate-tech/orbit",
-            ".runtime/model-quality/estate-tech/support-approved.log"
+            ".runtime/model-quality/estate-tech/support-approved.log",
+            ".runtime/model-quality/estate-console-closeup/after",
+            ".runtime/model-quality/estate-console-closeup/final/comparisons",
+            ".runtime/model-quality/estate-console-closeup/support.log"
           ],
-          "review_commit": "b46415a5d83661f01eefb7b81687bec4380a5dac"
+          "review_commit": "66410faa2ac07447825c67a49fdb9da5af9cdfb5"
         },
         "2fc1a20d5c29": {
           "label": "robin_furniture_light01 / Ro-MG ASR-H / Counter",

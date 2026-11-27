@@ -1,233 +1,440 @@
-"""Three-cell command desk with electronics, casework and joined cabling."""
+"""Estate 39 ASD command desk with separate displays and operator controls."""
 
-import numpy as np
-from PIL import Image
+import math
+from itertools import pairwise
 
 from estate_tabletop.light_arsenal_counter_s import _reflect_diagonal
 from mesh_clip import partition
 from model_geometry import Mesh
-
+from PIL import Image, ImageDraw
+from raccoon_reception_room_sundries import tube
 
 NAMES = {f"robin_furniture_light01_{i}" for i in range(16, 22)}
+DECK = 0.92
+PALETTE = {
+    "frame": (69, 71, 68),
+    "paint": (192, 190, 170),
+    "drawer": (202, 213, 207),
+    "teal": (51, 134, 126),
+    "bezel": (43, 49, 49),
+    "panel": (141, 135, 107),
+    "light_panel": (176, 170, 132),
+    "graphite": (81, 85, 89),
+    "key": (197, 190, 157),
+    "amber": (220, 154, 58),
+    "red": (173, 78, 57),
+    "blue": (87, 126, 178),
+    "cyan": (82, 184, 180),
+    "green": (113, 161, 91),
+    "white": (216, 211, 187),
+    "case": (107, 111, 72),
+    "strap": (174, 154, 97),
+    "cable": (43, 49, 44),
+}
+
+# Rectify only the visible display glass and the printed map. Hardware and
+# occluding objects lie outside these crops.
+PRINTS = {
+    "tactical": ((83, 84), (116, 92), (113, 114), (81, 105)),
+    "radar": ((130, 100), (151, 111), (146, 134), (124, 123)),
+    "left_crt": ((76, 120), (88, 125), (83, 138), (69, 132)),
+    "right_crt": ((184, 176), (201, 184), (194, 196), (178, 188)),
+    "map": ((90, 165), (149, 194), (117, 208), (60, 181)),
+}
 
 
-def console_ramp(mesh, x0, x1, material, dark):
-    y0, y1 = -0.36, 0.025
-    base, high, low = 0.916, 1.443, 1.122
-    bottom = [(x0, y0, base), (x1, y0, base), (x1, y1, base), (x0, y1, base)]
-    top = [(x0, y0, high), (x1, y0, high), (x1, y1, low), (x0, y1, low)]
-    mesh.face(bottom[::-1], dark)
-    mesh.face(top, material)
-    for i in range(4):
-        j = (i + 1) % 4
-        mesh.face([bottom[i], bottom[j], top[j], top[i]], dark if i == 0 else material)
-    center = (x0 + x1) / 2
-    mesh.box(center - 0.13, center + 0.13, y0 - 0.024, y0 + 0.002, 1.017, 1.295, dark)
-
-
-def solid_screen(mesh, x, y, height, width, m):
-    mesh.box(
-        x - 0.054, x + 0.054, y - 0.064, y + 0.061, 1.26, height + 0.033, m["metal"]
-    )
-    mesh.box(
-        x - width / 2,
-        x + width / 2,
-        y - 0.050,
-        y + 0.055,
-        height,
-        height + 0.41,
-        m["metal"],
-    )
-    mesh.box(
-        x - width / 2 + 0.028,
-        x + width / 2 - 0.030,
-        y + 0.052,
-        y + 0.062,
-        height + 0.032,
-        height + 0.374,
-        m["screen"],
-    )
-    # The rear shell tapers down toward its mount and carries a vent panel.
-    back = y - 0.05
-    near = [
-        (x - width / 2 + 0.025, back + 0.006, height + 0.032),
-        (x + width / 2 - 0.025, back + 0.006, height + 0.032),
-        (x + width / 2 - 0.025, back + 0.006, height + 0.378),
-        (x - width / 2 + 0.025, back + 0.006, height + 0.378),
-    ]
-    far = [
-        (x - width * 0.23, back - 0.134, height + 0.061),
-        (x + width * 0.23, back - 0.134, height + 0.061),
-        (x + width * 0.23, back - 0.134, height + 0.291),
-        (x - width * 0.23, back - 0.134, height + 0.291),
-    ]
-    mesh.face(near[::-1], m["dark"])
-    mesh.face(far, m["dark"])
-    for i in range(4):
-        j = (i + 1) % 4
-        mesh.face((near[i], near[j], far[j], far[i]), m["dark"])
-    for row in range(4):
-        z = height + 0.134 + row * 0.028
-        mesh.box(
-            x - width * 0.16,
-            x + width * 0.16,
-            back - 0.137,
-            back - 0.130,
-            z,
-            z + 0.009,
-            m["vent"],
+def materials(images, artwork):
+    mats = {
+        label: "estate_asd_" + label
+        for label in PALETTE.keys() | PRINTS.keys() | {"notes"}
+    }
+    if mats["map"] in images:
+        return mats
+    for name, color in PALETTE.items():
+        images[mats[name]] = Image.new("RGBA", (2, 2), (*color, 255))
+    source = Image.new("RGBA", (256, 320), (40, 48, 46, 255))
+    for i in range(3):
+        data, tile = artwork[f"robin_furniture_light01_{19 + i}"]
+        source.alpha_composite(tile, (data[4] + 64 * i, data[5] + 32 * i))
+    for label, (tl, tr, br, bl) in PRINTS.items():
+        size = (96, 48) if label == "map" else (48, 40)
+        images[mats[label]] = source.transform(
+            size, Image.Transform.QUAD, (*tl, *bl, *br, *tr), Image.Resampling.BILINEAR
         )
+    paper = Image.new("RGBA", (40, 28), (222, 216, 190, 255))
+    draw = ImageDraw.Draw(paper)
+    draw.rectangle((4, 4, 23, 5), fill=(139, 68, 64))
+    for row in (9, 12, 15, 18, 22):
+        draw.line((5, row, 33 - row % 7, row), fill=(151, 145, 131))
+    images[mats["notes"]] = paper
+    return mats
+
+
+def textured_top(mesh, x0, x1, y0, y1, z0, z1, body, print_face):
+    start = len(mesh.faces)
+    mesh.box(x0, x1, y0, y1, z0, z1, body)
+    points, _, _ = mesh.faces[start + 1]
+    mesh.faces[start + 1] = points, print_face, [(0, 0), (1, 0), (1, 1), (0, 1)]
+
+
+def drawers(mesh, x0, x1, m):
+    mesh.box(x0, x1, -0.389, 0.418, 0, 0.912, m["frame"])
+    mesh.box(x0 + 0.035, x1 - 0.028, -0.364, 0.388, 0.002, 0.056, m["bezel"])
+    for row in range(4):
+        z = 0.067 + row * 0.197
+        mesh.box(x0 + 0.017, x1 - 0.015, 0.411, 0.441, z, z + 0.181, m["teal"])
+        mesh.box(
+            x0 + 0.033, x1 - 0.031, 0.439, 0.453, z + 0.015, z + 0.164, m["drawer"]
+        )
+        cx = (x0 + x1) / 2
+        for x in (cx - 0.066, cx + 0.050):
+            mesh.box(x, x + 0.018, 0.451, 0.479, z + 0.093, z + 0.111, m["teal"])
+        mesh.box(cx - 0.064, cx + 0.066, 0.470, 0.488, z + 0.096, z + 0.112, m["teal"])
+
+
+def upright_monitor(x, y, bottom, width, height, turn, graphics, m):
+    panel = Mesh()
+    panel.box(-width / 2, width / 2, -0.070, 0.019, 0, height, m["panel"])
+    panel.box(
+        -width / 2 + 0.011,
+        width / 2 - 0.011,
+        0.016,
+        0.027,
+        0.013,
+        height - 0.013,
+        m["bezel"],
+    )
+    start = len(panel.faces)
+    panel.box(
+        -width / 2 + 0.037,
+        width / 2 - 0.037,
+        0.025,
+        0.033,
+        0.038,
+        height - 0.038,
+        m["bezel"],
+    )
+    points, _, _ = panel.faces[start + 3]
+    panel.faces[start + 3] = points, graphics, [(1, 1), (0, 1), (0, 0), (1, 0)]
+    panel.box(-0.039, 0.039, -0.062, -0.011, -0.137, 0.034, m["frame"])
+    panel.box(-0.12, 0.12, -0.105, 0.047, -0.149, -0.118, m["panel"])
+    panel.box(
+        -width * 0.34, width * 0.34, -0.105, -0.066, 0.026, height - 0.033, m["frame"]
+    )
+    for row in range(4):
+        z = height * 0.42 + row * 0.023
+        panel.box(-width * 0.24, width * 0.24, -0.108, -0.103, z, z + 0.007, m["bezel"])
+    return panel.transformed(turn, dx=x, dy=y, dz=bottom)
+
+
+def add_mesh(mesh, part):
+    for points, material, uv in part.faces:
+        mesh.face(points, material, uv)
+
+
+def operator_module(mesh, x0, x1, kind, m):
+    """Housing and components share the same inclined panel coordinates."""
+    rear, front = -0.286, 0.125
+    high = 1.434 if kind != "dials" else 1.404
+    low = 1.041
+    lower = [
+        (x0, rear, DECK - 0.004),
+        (x1, rear, DECK - 0.004),
+        (x1, front, DECK - 0.004),
+        (x0, front, DECK - 0.004),
+    ]
+    upper = [(x0, rear, high), (x1, rear, high), (x1, front, low), (x0, front, low)]
+    mesh.face(lower[::-1], m["frame"])
+    mesh.face(upper, m["teal"])
+    for i in range(4):
+        j = (i + 1) % 4
+        mesh.face([lower[i], lower[j], upper[j], upper[i]], m["frame"])
+
+    def component(u0, u1, v0, v1, low_offset, high_offset, material, top=None):
+        def corners(offset):
+            return [
+                (
+                    x0 + (x1 - x0) * u,
+                    rear + (front - rear) * v,
+                    high + (low - high) * v + offset,
+                )
+                for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))
+            ]
+
+        base, cap = corners(low_offset), corners(high_offset)
+        mesh.face(base[::-1], material)
+        mesh.face(cap, top or material, [(0, 0), (1, 0), (1, 1), (0, 1)])
+        for i in range(4):
+            j = (i + 1) % 4
+            mesh.face([base[i], base[j], cap[j], cap[i]], material)
+
+    component(
+        0.038,
+        0.962,
+        0.043,
+        0.96,
+        -0.005,
+        0.015,
+        m["graphite" if kind == "dials" else "light_panel"],
+    )
+    if kind in ("left_crt", "right_crt"):
+        component(0.10, 0.81, 0.10, 0.59, 0.012, 0.028, m["bezel"])
+        component(0.15, 0.76, 0.15, 0.54, 0.025, 0.033, m["bezel"], m[kind])
+        for row in range(2):
+            for col in range(5):
+                u, v = 0.14 + col * 0.138, 0.65 + row * 0.113
+                key = ("cyan", "key", "red", "key", "blue")[col]
+                component(u, u + 0.085, v, v + 0.066, 0.012, 0.035, m[key])
+    elif kind == "dials":
+        component(0.08, 0.92, 0.09, 0.91, 0.010, 0.027, m["bezel"])
+        for x in (0.235, 0.50, 0.765):
+            for color, radius, lift in (
+                ("frame", 0.081, 0.041),
+                ("blue", 0.062, 0.049),
+            ):
+                px = x0 + (x1 - x0) * x
+                py = rear + (front - rear) * 0.34
+                pz = high + (low - high) * 0.34
+                # The axis follows the panel normal so every knob sits flush.
+                mesh.segment(
+                    (px, py + 0.015, pz + 0.015),
+                    (px, py + lift, pz + lift),
+                    radius,
+                    m[color],
+                    12,
+                )
+        for col in range(5):
+            u = 0.14 + col * 0.15
+            component(
+                u,
+                u + 0.077,
+                0.65,
+                0.75,
+                0.023,
+                0.044,
+                m["green" if col % 2 else "blue"],
+            )
+            component(
+                u, u + 0.105, 0.80, 0.86, 0.023, 0.039, m["red" if col < 4 else "amber"]
+            )
+    else:
+        component(0.12, 0.43, 0.15, 0.36, 0.012, 0.031, m["bezel"])
+        component(0.16, 0.39, 0.19, 0.32, 0.028, 0.041, m["cyan"])
+        for row in range(3):
+            v = 0.25 + row * 0.17
+            component(0.58, 0.82, v, v + 0.09, 0.012, 0.030, m["key"])
+        component(0.15, 0.39, 0.66, 0.88, 0.011, 0.036, m["green"])
+        component(0.58, 0.86, 0.77, 0.90, 0.011, 0.035, m["blue"])
+        component(0.80, 0.88, 0.12, 0.19, 0.010, 0.038, m["red"])
+
+
+def antenna_dish(mesh, x, z, m):
+    y = -0.278
+    mesh.box(x - 0.107, x + 0.107, y - 0.078, y + 0.098, 1.407, 1.479, m["panel"])
+    mesh.segment((x, y - 0.066, 1.466), (x, y - 0.129, z), 0.027, m["frame"], 8)
+    # A thin bowl has a concave front, raised rim, and tapered back.
+    count = 20
+    profile = (
+        (0.15, -0.136),
+        (0.71, -0.101),
+        (1, 0.041),
+        (0.963, 0.050),
+        (0.62, -0.038),
+        (0.15, -0.079),
+    )
+    rings = [
+        [
+            (
+                x + 0.213 * r * math.cos(a * math.tau / count),
+                y + d,
+                z + 0.246 * r * math.sin(a * math.tau / count),
+            )
+            for a in range(count)
+        ]
+        for r, d in profile
+    ]
+    mesh.face(rings[0], m["frame"])
+    mesh.face(rings[-1][::-1], m["paint"])
+    for i, (a, b) in enumerate(pairwise(rings)):
+        for j in range(count):
+            k = (j + 1) % count
+            mesh.face([a[k], a[j], b[j], b[k]], m["paint"] if i >= 2 else m["panel"])
+    focus = (x, y + 0.207, z + 0.016)
+    for j, dx in ((2, 0.009), (8, -0.008), (15, 0)):
+        mesh.segment(rings[3][j], (focus[0] + dx, *focus[1:]), 0.007, m["frame"], 6)
     mesh.segment(
-        (x, back - 0.13, height + 0.075), (x, y - 0.047, 1.322), 0.014, m["vent"], 6
+        (x, y + 0.176, z + 0.015), (x, y + 0.233, z + 0.019), 0.022, m["case"], 8
     )
 
 
-def antenna_dish(mesh, x, y, z, m):
-    mesh.box(x - 0.12, x + 0.12, y - 0.09, y + 0.09, 1.26, 1.472, m["dark"])
-    mesh.segment((x, y, 1.45), (x, y - 0.045, z), 0.026, m["metal"], 8)
-    mesh.ellipsoid(x, y - 0.041, z, 0.226, 0.075, 0.284, m["metal"], 12, 5)
-    mesh.segment(
-        (x, y + 0.015, z), (x + 0.016, y + 0.143, z + 0.023), 0.016, m["dark"], 6
-    )
-    mesh.segment(
-        (x - 0.12, y + 0.004, z - 0.116),
-        (x + 0.016, y + 0.137, z + 0.021),
-        0.008,
-        m["dark"],
-        6,
-    )
+def stacked_cases(mesh, m):
+    for index, z in enumerate((0, 0.334)):
+        x0, x1 = 2.159 + 0.006 * index, 2.651 + 0.003 * index
+        y0, y1 = 0.185, 0.670
+        mesh.box(x0, x1, y0, y1, z, z + 0.344, m["case"])
+        mesh.box(
+            x0 - 0.006,
+            x1 + 0.006,
+            y0 - 0.006,
+            y1 + 0.006,
+            z + 0.273,
+            z + 0.327,
+            m["strap"],
+        )
+        for x in (x0 + 0.055, x1 - 0.089):
+            mesh.box(
+                x, x + 0.028, y0 - 0.009, y1 + 0.009, z + 0.012, z + 0.309, m["strap"]
+            )
+        for x in (x0 + 0.11, x1 - 0.135):
+            mesh.box(
+                x, x + 0.036, y1 - 0.002, y1 + 0.013, z + 0.241, z + 0.293, m["frame"]
+            )
+        mesh.box(
+            x0 + 0.140,
+            x1 - 0.128,
+            y1 - 0.002,
+            y1 + 0.009,
+            z + 0.127,
+            z + 0.187,
+            m["frame"],
+        )
+        for x in (x0 + 0.148, x1 - 0.145):
+            mesh.box(
+                x, x + 0.018, y1 + 0.004, y1 + 0.035, z + 0.139, z + 0.167, m["bezel"]
+            )
+        mesh.box(
+            x0 + 0.154,
+            x1 - 0.134,
+            y1 + 0.023,
+            y1 + 0.041,
+            z + 0.145,
+            z + 0.164,
+            m["bezel"],
+        )
+    mesh.box(2.279, 2.480, 0.321, 0.514, 0.666, 0.719, m["frame"])
+    mesh.segment((2.386, 0.416, 0.707), (2.386, 0.416, 2.34), 0.009, m["panel"], 8)
 
 
 def build(m):
     mesh = Mesh()
-    for x0, x1 in ((-0.314, 0.142), (1.653, 2.229)):
-        mesh.box(x0, x1, -0.385, 0.443, 0, 0.925, m["dark"])
-        for row in range(5):
-            z = 0.087 + row * 0.156
-            mesh.box(x0 + 0.028, x1 - 0.020, 0.437, 0.464, z, z + 0.133, m["teal"])
-            mesh.box(
-                x0 + 0.055, x1 - 0.047, 0.459, 0.471, z + 0.016, z + 0.117, m["metal"]
-            )
-            center = (x0 + x1) / 2
-            mesh.box(
-                center - 0.065,
-                center + 0.062,
-                0.469,
-                0.480,
-                z + 0.061,
-                z + 0.078,
-                m["dark"],
-            )
-    mesh.box(0.142, 0.381, -0.374, -0.182, 0, 0.905, m["dark"])
-    mesh.box(-0.352, 2.267, -0.422, 0.493, 0.860, 0.921, m["metal"])
-    for x0, x1 in ((-0.315, 0.185), (0.192, 0.803), (0.815, 1.477), (1.485, 2.225)):
-        console_ramp(mesh, x0, x1, m["teal"], m["dark"])
-        center = (x0 + x1) / 2
-        mesh.box(center - 0.147, center + 0.156, -0.180, -0.061, 1.15, 1.287, m["dark"])
-        for step in range(4):
-            x = center - 0.15 + 0.076 * step
-            mesh.box(x, x + 0.051, -0.041, -0.004, 1.125, 1.164, m["dark"])
-    solid_screen(mesh, 0.287, -0.238, 1.402, 0.59, m)
-    solid_screen(mesh, 0.951, -0.227, 1.460, 0.55, m)
-    antenna_dish(mesh, 1.571, -0.228, 1.746, m)
-    mesh.box(0.197, 1.471, 0.028, 0.452, 0.916, 0.940, m["paper"])
-    for x, y in ((-0.23, 0.205), (1.71, 0.198), (1.955, 0.36)):
-        mesh.box(x - 0.125, x + 0.136, y - 0.092, y + 0.091, 0.918, 0.943, m["paper"])
-        mesh.box(x - 0.108, x + 0.114, y - 0.075, y + 0.074, 0.939, 0.954, m["metal"])
-    mesh.frustum(0.115, 0.230, 0.917, 0.048, 0.033, 0.111, m["teal"], 8)
-    for level, z in enumerate((0.0, 0.333)):
-        x0, x1 = (2.166, 2.656) if level else (2.159, 2.651)
-        y0, y1 = (0.185, 0.679) if level else (0.185, 0.679)
-        mesh.box(x0, x1, y0, y1, z, z + 0.343, m["olive"])
-        for x in (x0 + 0.054, x1 - 0.106):
-            mesh.box(
-                x, x + 0.037, y0 - 0.004, y1 + 0.006, z + 0.018, z + 0.326, m["strap"]
-            )
+    drawers(mesh, -0.324, 0.160, m)
+    drawers(mesh, 1.662, 2.236, m)
+    mesh.box(0.128, 1.707, -0.369, -0.207, 0.400, 0.916, m["frame"])
+    mesh.box(0.165, 0.339, -0.249, -0.095, 0, 0.878, m["graphite"])
+    for i in range(4):
+        x = 0.191 + 0.028 * i
         mesh.box(
-            x0 + 0.111,
-            x1 - 0.098,
-            y1 - 0.006,
-            y1 + 0.015,
-            z + 0.202,
-            z + 0.240,
-            m["dark"],
+            x,
+            x + 0.010,
+            -0.099,
+            -0.089,
+            0.168,
+            0.198,
+            m["cyan"] if i < 3 else m["amber"],
         )
-    mesh.box(2.221, 2.567, 0.318, 0.538, 0.667, 0.695, m["metal"])
-    mesh.segment((2.393, 0.425, 0.691), (2.393, 0.425, 2.361), 0.011, m["metal"], 7)
-    mesh.segment((2.393, 0.425, 2.176), (2.361, 0.392, 2.281), 0.009, m["olive"], 6)
-    mesh.segment((2.361, 0.392, 2.281), (2.393, 0.425, 2.346), 0.009, m["olive"], 6)
+    mesh.box(-0.359, 2.272, -0.398, 0.494, 0.856, DECK, m["paint"])
+
+    modules = (
+        (-0.28, 0.323, "left_crt"),
+        (0.329, 1.112, "dials"),
+        (1.120, 1.605, "utility"),
+        (1.612, 2.225, "right_crt"),
+    )
+    for x0, x1, kind in modules:
+        operator_module(mesh, x0, x1, kind, m)
+        mesh.box(x0 + 0.062, x1 - 0.060, -0.294, -0.284, 1.093, 1.276, m["graphite"])
+        for row in range(3):
+            z = 1.205 + row * 0.013
+            mesh.box(x0 + 0.095, x1 - 0.094, -0.297, -0.292, z, z + 0.006, m["bezel"])
+
+    # A narrow service rail supports both monitor stands and the antenna bracket.
+    mesh.box(-0.243, 2.214, -0.361, -0.128, 1.387, 1.427, m["paint"])
+    add_mesh(
+        mesh, upright_monitor(0.281, -0.249, 1.545, 0.560, 0.343, -17, m["tactical"], m)
+    )
+    add_mesh(
+        mesh, upright_monitor(0.927, -0.239, 1.475, 0.505, 0.395, 7, m["radar"], m)
+    )
+    antenna_dish(mesh, 1.563, 1.728, m)
+
+    textured_top(
+        mesh,
+        0.305,
+        1.502,
+        0.141,
+        0.468,
+        DECK - 0.002,
+        DECK + 0.006,
+        m["white"],
+        m["map"],
+    )
+    textured_top(
+        mesh,
+        -0.259,
+        0.066,
+        0.260,
+        0.463,
+        DECK - 0.003,
+        DECK + 0.017,
+        m["white"],
+        m["notes"],
+    )
+    textured_top(
+        mesh,
+        1.778,
+        2.127,
+        0.259,
+        0.460,
+        DECK - 0.003,
+        DECK + 0.017,
+        m["white"],
+        m["notes"],
+    )
+    mesh.box(1.528, 1.728, 0.264, 0.426, DECK - 0.002, DECK + 0.030, m["case"])
+    mesh.frustum(0.155, 0.275, DECK - 0.002, 0.034, 0.043, 0.085, m["white"], 12)
+    mesh.frustum(0.155, 0.275, DECK + 0.078, 0.042, 0.043, 0.015, m["teal"], 12)
+    mesh.box(2.057, 2.153, -0.218, -0.112, 1.423, 1.557, m["case"])
+    mesh.segment((2.109, -0.162, 1.553), (2.109, -0.162, 1.658), 0.006, m["bezel"], 6)
+    stacked_cases(mesh, m)
+    tube(
+        mesh,
+        [
+            (2.387, 0.418, 0.711),
+            (2.348, 0.424, 0.789),
+            (2.272, 0.447, 0.915),
+            (2.182, 0.436, 0.947),
+            (2.216, 0.247, 0.954),
+            (2.211, 0.124, 1.098),
+        ],
+        0.007,
+        m["cable"],
+    )
+    tube(
+        mesh,
+        [
+            (1.563, -0.279, 1.423),
+            (1.691, -0.322, 1.369),
+            (1.782, -0.332, 1.258),
+            (1.850, -0.291, 1.184),
+        ],
+        0.008,
+        m["cable"],
+    )
+
     return mesh
 
 
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != "Estate 39" or name not in NAMES:
         return None
-    colors = {
-        "dark": (52, 54, 51),
-        "metal": (175, 175, 158),
-        "olive": (111, 109, 68),
-        "screen": (32, 52, 43),
-        "teal": (58, 117, 110),
-        "paper": (201, 194, 174),
-        "strap": (167, 149, 94),
-        "vent": (23, 29, 28),
-    }
-    mats = {name: f"estate_asd_{name}" for name in colors}
-    for label, rgb in colors.items():
-        images[mats[label]] = Image.new("RGBA", (2, 2), (*rgb, 255))
-    mesh = build(mats)
+    mesh = build(materials(images, source_art))
     gx, gy = map(int, props["SpriteGridPos"].split(","))
     cells = ((0, 0), (1, 0), (2, 0))
     if props["Facing"] == "E":
         mesh = _reflect_diagonal(mesh)
         cells = ((0, 0), (0, 1), (0, 2))
     owned = partition(mesh.transformed(dx=-gx, dy=-gy), dict(props, _GridCells=cells))
-    owned = _finish(owned, props["Facing"], cells, gx, gy, source_art, images, mats)
     return (
         owned,
-        "Joined command desk with source-aligned display art across tile seams, drawer stacks, control bank, mounted screens and dish, and strapped field cases.",
+        "Three-cell ASD command desk with separate framed screens, sloped control housings, physical controls, antenna dish, printed worktop map, and drawer stacks.",
     )
-
-
-def _finish(mesh, facing, cells, gx, gy, source_art, images, mats):
-    key = f"estate_asd_{facing}_assembly"
-    left = min(64 * (x - y) for x, y in cells)
-    canvas_key = key + "_source"
-    if canvas_key not in images:
-        sprites = (18, 17, 16) if facing == "E" else (19, 20, 21)
-        canvas = Image.new("RGBA", (256, 320))
-        for index, (x, y) in zip(sprites, cells):
-            values, sprite = source_art[f"robin_furniture_light01_{index}"]
-            canvas.alpha_composite(
-                sprite, (values[4] + 64 * (x - y) - left, values[5] + 32 * (x + y))
-            )
-        images[canvas_key] = canvas
-    canvas = images[canvas_key]
-    box = canvas.getbbox()
-    art = canvas.crop(box)
-    for index, (points, material, uv) in enumerate(mesh.faces):
-        if material == mats["vent"]:
-            continue
-        a, b, c = np.asarray(points[:3])
-        normal = np.cross(b - a, c - a)
-        normal /= np.linalg.norm(normal)
-        if normal @ (0.6124, 0.6124, 0.5) <= 0.05:
-            continue
-        uvs = []
-        for x, y, z in points:
-            sx = 64 + 64 * (x + gx - y - gy) - left - box[0]
-            sy = 224 + 32 * (x + gx + y + gy) - 78.383666 * z - box[1]
-            uvs.append(
-                (
-                    float(np.clip(sx - 0.5, 0, art.width - 1)) / (art.width - 1),
-                    float(np.clip(sy - 0.5, 0, art.height - 1)) / (art.height - 1),
-                )
-            )
-        finish = key
-        if finish not in images:
-            color = (61, 66, 63, 255)
-            page = Image.new("RGBA", art.size, color)
-            page.alpha_composite(art)
-            images[finish] = page
-        mesh.faces[index] = points, finish, uvs
-    return mesh

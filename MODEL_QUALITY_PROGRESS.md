@@ -16,7 +16,7 @@ Shared libraries are reviewed once for every map that uses them.
 | cjsCommunityTilePack3DModels | 52/52 | 476/476 | Model-complete | Yes | pending |
 | cjsConstown3DModels | 91/91 | 231/231 | Model-complete | Yes | pending |
 | cjsErikasTiles3DModels | 6/6 | 76/76 | Model-complete | Yes | pending |
-| cjsEstate393DModels | 194/194 | 703/703 | Model-complete | Yes | equipment update pending first-person confirmation |
+| cjsEstate393DModels | 194/194 | 703/703 | Model-complete | Yes | rebuilt command desk pending first-person confirmation |
 | cjsGrapeseed3DModels | 82/82 | 267/267 | Model-complete | Yes | 267 bindings registered, 7 inventory probes passed |
 | cjsHavenFall3DModels | 266/266 | 892/892 | Model-complete | Yes | 836 bindings registered, 7 inventory probes passed |
 | cjsLiuDingTiles3DModels | 52/52 | 240/240 | Model-complete | Yes | pending |

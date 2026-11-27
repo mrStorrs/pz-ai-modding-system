@@ -171,6 +171,8 @@ inspection rather than an assumed index-to-rotation rule.
   establish a broad opening. Check other facings and the actual rim geometry.
   Check that source features hit their actual modeled parts, such as hub pixels
   hitting hub faces: low RGB error can conceal hardware painted onto a wrong surface.
+  On consoles, map graphics only to their own screens or printed surfaces. Build
+  housings and controls separately, and check eye-level perspective on the actual export.
   Also measure corresponding floor/cap/rim/panel corners: equal outer bounds
   can conceal a wrong front/side depth split or carcass height.
   Solve shared landmarks jointly across matching facings; a diagonal image
