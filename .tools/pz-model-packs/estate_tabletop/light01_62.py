@@ -162,8 +162,8 @@ def source_mesh(images, name, source, surface):
     shell = Mesh()
 
     xhalf, front_y, back_y = 0.29, 0.21, -0.21
-    base_top = surface + 0.28
-    front_z, back_z = surface + 0.33, surface + 0.49
+    base_top = surface + 0.20
+    front_z, back_z = surface + 0.225, surface + 0.49
     profile = [
         (back_y, surface),
         (front_y, surface),
@@ -183,9 +183,11 @@ def source_mesh(images, name, source, surface):
     )
 
     # A recessed sloped CRT/control area and its small monochrome status display.
-    tangent = (0.0, -0.812, 0.584)
-    normal = (0.0, 0.584, 0.812)
-    panel_y = 0.095
+    depth, rise = front_y + 0.025, back_z - front_z
+    length = math.hypot(depth, rise)
+    tangent = (0.0, -depth / length, rise / length)
+    normal = (0.0, rise / length, depth / length)
+    panel_y = 0.072
     panel_z = surface_height(panel_y, front_y, front_z, -0.025, back_z)
     bezel = source_material(
         images, name, source, "screen_bezel", lambda c: max(c) < 115, (60, 70, 68)
@@ -219,7 +221,7 @@ def source_mesh(images, name, source, surface):
         bezel,
     )
 
-    status_y = 0.115
+    status_y = 0.085
     status_z = surface_height(status_y, front_y, front_z, -0.025, back_z)
     planar_prism(
         shell,
@@ -260,18 +262,38 @@ def source_mesh(images, name, source, surface):
             shell, (x, x + 0.012, surface + 0.17, surface + 0.178, front_y), grille
         )
 
-    # Side ventilation field and visible grille cuts are physically attached to the casing.
-    side_x = xhalf
+    # The two orthogonal source facings both show lower side ventilation.
+    # Keep the vents flush with the housing and break up the rear service cover.
+    for side in (-1, 1):
+        outer = sorted((side * xhalf, side * (xhalf + 0.002)))
+        shell.box(*outer, -0.157, -0.025, surface + 0.06, surface + 0.177, edge)
+        slot = sorted((side * (xhalf + 0.001), side * (xhalf + 0.003)))
+        for row in range(5):
+            y = -0.145 + row * 0.023
+            for col in range(5):
+                z = surface + 0.074 + col * 0.018
+                shell.box(*slot, y, y + 0.010, z, z + 0.005, grille)
     shell.box(
-        side_x, side_x + 0.004, -0.155, -0.035, surface + 0.085, surface + 0.185, dark
+        -0.199,
+        0.199,
+        back_y - 0.004,
+        back_y + 0.001,
+        surface + 0.078,
+        surface + 0.379,
+        edge,
     )
     for row in range(5):
-        y = -0.146 + row * 0.022
-        for col in range(5):
-            z = surface + 0.095 + col * 0.017
-            shell.box(
-                side_x + 0.004, side_x + 0.006, y, y + 0.010, z, z + 0.007, grille
-            )
+        z = surface + 0.235 + row * 0.020
+        shell.box(-0.117, 0.117, back_y - 0.006, back_y - 0.003, z, z + 0.006, grille)
+    shell.box(
+        -0.145,
+        -0.067,
+        back_y - 0.008,
+        back_y - 0.003,
+        surface + 0.121,
+        surface + 0.153,
+        dark,
+    )
 
     # Broad top cover seam and a short hinge-like service line are shallow molded details.
     shell.box(-0.205, 0.205, -0.13, -0.124, back_z - 0.002, back_z + 0.001, edge)
@@ -346,5 +368,5 @@ def make(owner, name, props, values, image, images, source_art=None):
     mesh = align_bbox(mesh, source, {projection})
     return mesh, (
         "Finite light-gray VAX-G countertop terminal with an angled source-textured display/control plane, "
-        "separate dark status window, lower front controls, side ventilation and a grounded closed housing."
+        "separate dark status window, lower front controls, flush side vents and a fitted rear service cover."
     )

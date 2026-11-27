@@ -29,7 +29,7 @@ def _project(point):
 
 def _screen_uv(point):
     sx, sy = _project(point)
-    return (min(1, max(0, sx / 127)), min(1, max(0, sy / 255)))
+    return (min(1, max(0, (sx - 0.5) / 127)), min(1, max(0, (sy - 0.5) / 255)))
 
 
 def _solid(images, label, color):
@@ -384,6 +384,7 @@ def _machine(name, image, values, images):
         "dark": _solid(images, "dark", (34, 33, 34)),
         "black": _solid(images, "black", (27, 25, 22)),
         "metal": _solid(images, "metal", (122, 122, 122)),
+        "grate_cross": _solid(images, "grate_cross", (92, 92, 93)),
         "bright_metal": _solid(images, "bright_metal", (180, 180, 180)),
         "white": _solid(images, "white", (216, 216, 216)),
         "teal": _solid(images, "teal", (58, 155, 150)),
@@ -397,34 +398,62 @@ def _machine(name, image, values, images):
     z_body = 1.395
 
     tx0, tx1, ty0, ty1 = -0.20, 0.145, -0.145, 0.37
-    grate_z, grate_rise = 1.105, 0.009
+    grate_z, grate_rise = 1.093, 0.006
     rail = 0.012
     mesh.box(
-        BODY_FRONT - 0.025, x1 - 0.010, ty0, ty1,
-        0.94, grate_z - 0.032, solid["black"],
+        BODY_FRONT - 0.025,
+        x1 - 0.010,
+        ty0,
+        ty1,
+        0.94,
+        grate_z - 0.032,
+        solid["black"],
     )
     for y in (ty0, ty1 - rail):
         mesh.box(
-            BODY_FRONT - 0.025, x1 - 0.010, y, y + rail,
-            0.94, grate_z - 0.008, solid["teal"],
+            BODY_FRONT - 0.025,
+            x1 - 0.010,
+            y,
+            y + rail,
+            0.939,
+            grate_z - 0.008,
+            solid["teal"],
         )
 
     mesh.box(tx0, tx1, ty0, ty1, grate_z - 0.033, grate_z - 0.020, solid["dark"])
     for y in (ty0, ty1 - rail):
         mesh.box(tx0, tx1, y, y + rail, grate_z - 0.021, grate_z, solid["metal"])
     for x in (tx0, tx1 - rail):
-        mesh.box(x, x + rail, ty0, ty1, grate_z - 0.021, grate_z, solid["metal"])
+        mesh.box(
+            x,
+            x + rail,
+            ty0 + 0.001,
+            ty1 - 0.001,
+            grate_z - 0.022,
+            grate_z,
+            solid["metal"],
+        )
     for index in range(7):
         x = tx0 + rail + 0.013 + index * ((tx1 - tx0 - 2 * rail - 0.026) / 6)
         mesh.box(
-            x, x + 0.008, ty0 + rail - 0.006, ty1 - rail + 0.006,
-            grate_z - 0.008, grate_z + grate_rise, solid["bright_metal"],
+            x,
+            x + 0.008,
+            ty0 + rail - 0.006,
+            ty1 - rail + 0.006,
+            grate_z - 0.008,
+            grate_z + grate_rise,
+            solid["metal"],
         )
     for index in range(9):
         y = ty0 + rail + 0.012 + index * ((ty1 - ty0 - 2 * rail - 0.024) / 8)
         mesh.box(
-            tx0 + rail - 0.006, tx1 - rail + 0.006, y, y + 0.006,
-            grate_z - 0.012, grate_z + grate_rise - 0.004, solid["metal"],
+            tx0 + rail - 0.006,
+            tx1 - rail + 0.006,
+            y,
+            y + 0.006,
+            grate_z - 0.012,
+            grate_z + grate_rise - 0.004,
+            solid["grate_cross"],
         )
 
     # The wide front lip encloses the tray and carries the source lettering.
@@ -503,27 +532,30 @@ def _machine(name, image, values, images):
             "pink",
         )
 
-    # The observed top vent is modeled as a shallow open grille with solid slats.
-    vx0, vx1, vy0, vy1 = -0.32, -0.22, 0.08, 0.17
-    vent_floor = TOP - 0.012
-    _box(
-        mesh,
-        (vx0, vx1, vy0, vy1, vent_floor - 0.004, vent_floor),
-        images,
-        source,
-        solid,
-        "black",
+    # The top vent is already printed at its measured location. The rear
+    # service plate and vents give the hidden casing a separate finish.
+    mesh.box(
+        x0 - 0.003, x0 + 0.002, y0 + 0.035, y1 - 0.037, 1.015, 1.372, solid["dark"]
     )
-    for index in range(6):
-        x = vx0 + 0.008 + index * 0.011
-        _box(
-            mesh,
-            (x, x + 0.004, vy0 + 0.006, vy1 - 0.006, vent_floor, TOP + 0.002),
-            images,
-            source,
-            solid,
-            "metal",
+    for row in range(5):
+        z = 1.290 + row * 0.012
+        mesh.box(
+            x0 - 0.004, x0 - 0.002, y0 + 0.086, y1 - 0.083, z, z + 0.004, solid["black"]
         )
+    mesh.box(
+        x0 - 0.004, x0 + 0.001, y0 + 0.036, y1 - 0.038, 1.014, 1.025, solid["teal"]
+    )
+    mesh.box(
+        x0 + 0.035,
+        BODY_FRONT + 0.002,
+        y0 - 0.003,
+        y0 + 0.002,
+        1.020,
+        1.340,
+        solid["dark"],
+    )
+    for x in (-0.32, -0.27, -0.22, -0.17):
+        mesh.box(x, x + 0.014, y0 - 0.004, y0 - 0.002, 1.306, 1.350, solid["teal"])
 
     # Cyan seam accents are narrow attached strips at the head/body joint.
     strip_z0, strip_z1 = z_body - 0.006, z_body + 0.004
@@ -607,5 +639,5 @@ def make(owner, name, props, values, image, images, source_art=None):
         mesh = _mirror_s(mesh)
     return (
         mesh,
-        f"Finite espresso machine with open brew bay, supported grate tray, source-matched surfaces and Surface 34 base at {BASE:.9f}",
+        f"Finite espresso machine with open brew bay, low-profile grate, rear service panel, source-matched surfaces and Surface 34 base at {BASE:.9f}",
     )

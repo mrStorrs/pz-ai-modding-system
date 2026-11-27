@@ -1,9 +1,9 @@
 """Three-cell command desk with electronics, casework and joined cabling."""
 
+import numpy as np
 from PIL import Image
 
 from estate_tabletop.light_arsenal_counter_s import _reflect_diagonal
-from estate_tabletop.light_jukebox_m1t1 import project_front
 from mesh_clip import partition
 from model_geometry import Mesh
 
@@ -68,10 +68,18 @@ def solid_screen(mesh, x, y, height, width, m):
         mesh.face((near[i], near[j], far[j], far[i]), m["dark"])
     for row in range(4):
         z = height + 0.134 + row * 0.028
-        mesh.box(x - width * 0.16, x + width * 0.16, back - 0.137, back - 0.130,
-                 z, z + 0.009, m["vent"])
-    mesh.segment((x, back - 0.13, height + 0.075),
-                 (x, y - 0.047, 1.322), 0.014, m["vent"], 6)
+        mesh.box(
+            x - width * 0.16,
+            x + width * 0.16,
+            back - 0.137,
+            back - 0.130,
+            z,
+            z + 0.009,
+            m["vent"],
+        )
+    mesh.segment(
+        (x, back - 0.13, height + 0.075), (x, y - 0.047, 1.322), 0.014, m["vent"], 6
+    )
 
 
 def antenna_dish(mesh, x, y, z, m):
@@ -92,7 +100,7 @@ def antenna_dish(mesh, x, y, z, m):
 
 def build(m):
     mesh = Mesh()
-    for x0, x1 in ((-0.423, 0.142), (1.653, 2.229)):
+    for x0, x1 in ((-0.314, 0.142), (1.653, 2.229)):
         mesh.box(x0, x1, -0.385, 0.443, 0, 0.925, m["dark"])
         for row in range(5):
             z = 0.087 + row * 0.156
@@ -111,8 +119,8 @@ def build(m):
                 m["dark"],
             )
     mesh.box(0.142, 0.381, -0.374, -0.182, 0, 0.905, m["dark"])
-    mesh.box(-0.464, 2.267, -0.422, 0.493, 0.860, 0.921, m["metal"])
-    for x0, x1 in ((-0.425, 0.185), (0.192, 0.803), (0.815, 1.477), (1.485, 2.225)):
+    mesh.box(-0.352, 2.267, -0.422, 0.493, 0.860, 0.921, m["metal"])
+    for x0, x1 in ((-0.315, 0.185), (0.192, 0.803), (0.815, 1.477), (1.485, 2.225)):
         console_ramp(mesh, x0, x1, m["teal"], m["dark"])
         center = (x0 + x1) / 2
         mesh.box(center - 0.147, center + 0.156, -0.180, -0.061, 1.15, 1.287, m["dark"])
@@ -128,8 +136,8 @@ def build(m):
         mesh.box(x - 0.108, x + 0.114, y - 0.075, y + 0.074, 0.939, 0.954, m["metal"])
     mesh.frustum(0.115, 0.230, 0.917, 0.048, 0.033, 0.111, m["teal"], 8)
     for level, z in enumerate((0.0, 0.333)):
-        x0, x1 = (2.159, 2.656) if level else (2.152, 2.663)
-        y0, y1 = (0.185, 0.679) if level else (0.181, 0.688)
+        x0, x1 = (2.166, 2.656) if level else (2.159, 2.651)
+        y0, y1 = (0.185, 0.679) if level else (0.185, 0.679)
         mesh.box(x0, x1, y0, y1, z, z + 0.343, m["olive"])
         for x in (x0 + 0.054, x1 - 0.106):
             mesh.box(
@@ -174,12 +182,52 @@ def make(owner, name, props, values, image, images, source_art=None):
         mesh = _reflect_diagonal(mesh)
         cells = ((0, 0), (0, 1), (0, 2))
     owned = partition(mesh.transformed(dx=-gx, dy=-gy), dict(props, _GridCells=cells))
-    key = f"estate_asd_{name}_art"
-    poster = Image.new("RGBA", (128, 256), (75, 83, 76, 255))
-    poster.alpha_composite(image, (values[4], values[5]))
-    images[key] = poster
-    owned = project_front(owned, key, {mats["vent"]})
+    owned = _finish(owned, props["Facing"], cells, gx, gy, source_art, images, mats)
     return (
         owned,
-        "Assembled command desk with drawers, control bank, printed maps, separate mounted monitors, dish, aerial and strapped field cases.",
+        "Joined command desk with source-aligned display art across tile seams, drawer stacks, control bank, mounted screens and dish, and strapped field cases.",
     )
+
+
+def _finish(mesh, facing, cells, gx, gy, source_art, images, mats):
+    key = f"estate_asd_{facing}_assembly"
+    left = min(64 * (x - y) for x, y in cells)
+    canvas_key = key + "_source"
+    if canvas_key not in images:
+        sprites = (18, 17, 16) if facing == "E" else (19, 20, 21)
+        canvas = Image.new("RGBA", (256, 320))
+        for index, (x, y) in zip(sprites, cells):
+            values, sprite = source_art[f"robin_furniture_light01_{index}"]
+            canvas.alpha_composite(
+                sprite, (values[4] + 64 * (x - y) - left, values[5] + 32 * (x + y))
+            )
+        images[canvas_key] = canvas
+    canvas = images[canvas_key]
+    box = canvas.getbbox()
+    art = canvas.crop(box)
+    for index, (points, material, uv) in enumerate(mesh.faces):
+        if material == mats["vent"]:
+            continue
+        a, b, c = np.asarray(points[:3])
+        normal = np.cross(b - a, c - a)
+        normal /= np.linalg.norm(normal)
+        if normal @ (0.6124, 0.6124, 0.5) <= 0.05:
+            continue
+        uvs = []
+        for x, y, z in points:
+            sx = 64 + 64 * (x + gx - y - gy) - left - box[0]
+            sy = 224 + 32 * (x + gx + y + gy) - 78.383666 * z - box[1]
+            uvs.append(
+                (
+                    float(np.clip(sx - 0.5, 0, art.width - 1)) / (art.width - 1),
+                    float(np.clip(sy - 0.5, 0, art.height - 1)) / (art.height - 1),
+                )
+            )
+        finish = key
+        if finish not in images:
+            color = (61, 66, 63, 255)
+            page = Image.new("RGBA", art.size, color)
+            page.alpha_composite(art)
+            images[finish] = page
+        mesh.faces[index] = points, finish, uvs
+    return mesh

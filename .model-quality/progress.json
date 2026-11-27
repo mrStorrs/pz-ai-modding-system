@@ -2991,9 +2991,9 @@
     },
     "cjsEstate393DModels": {
       "source": ".runtime/begonia-model-quality/worktrees/cjsEstate393DModels",
-      "review_commit": "90975b03595c1dfd8d56d2d35087eb612cc33674",
-      "installed_commit": "90975b03595c1dfd8d56d2d35087eb612cc33674",
-      "runtime": "pending first-person confirmation",
+      "review_commit": "b46415a5d83661f01eefb7b81687bec4380a5dac",
+      "installed_commit": "b46415a5d83661f01eefb7b81687bec4380a5dac",
+      "runtime": "equipment update pending first-person confirmation",
       "families": {
         "e221cdd33fe1": {
           "label": "robin / Rella-Miku / Painting",
@@ -3438,8 +3438,12 @@
             "robin_decoration01_17"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
-          "review_commit": "9e0efe5c4c17a22c71de29400c41dddf608ddb2a"
+          "evidence": [
+            ".runtime/model-quality/estate-reference/small_displays-approved/comparisons",
+            ".runtime/model-quality/estate-tech/orbit",
+            ".runtime/model-quality/estate-tech/support-approved.log"
+          ],
+          "review_commit": "b46415a5d83661f01eefb7b81687bec4380a5dac"
         },
         "841deaca7788": {
           "label": "robin_decoration01 / Ro-Miku MD-FP / Dec",
@@ -4269,8 +4273,12 @@
             "robin_furniture_light01_21"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
-          "review_commit": "34cb3c98a54727ab24615933db1bcc1cf1ec5420"
+          "evidence": [
+            ".runtime/model-quality/estate-reference/powered_furniture-approved/comparisons",
+            ".runtime/model-quality/estate-tech/orbit",
+            ".runtime/model-quality/estate-tech/support-approved.log"
+          ],
+          "review_commit": "b46415a5d83661f01eefb7b81687bec4380a5dac"
         },
         "2fc1a20d5c29": {
           "label": "robin_furniture_light01 / Ro-MG ASR-H / Counter",
@@ -4361,8 +4369,12 @@
             "robin_furniture_light01_51"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/estate-reference/service_cabinets-approved/comparisons",
-          "review_commit": "f64fc63864b5cc67ce069c1c5f45b99d33fbcf8f"
+          "evidence": [
+            ".runtime/model-quality/estate-reference/service_cabinets-approved/comparisons",
+            ".runtime/model-quality/estate-tech/orbit",
+            ".runtime/model-quality/estate-tech/support-approved.log"
+          ],
+          "review_commit": "b46415a5d83661f01eefb7b81687bec4380a5dac"
         },
         "fe7d770ba5de": {
           "label": "robin_furniture_light01 / Ro-Miku MA-VM01 / Machine",
@@ -4428,8 +4440,12 @@
             "robin_furniture_light01_63"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/estate-reference/tabletop-approved/comparisons",
-          "review_commit": "c914f913875da14e6ef7881a298a9f870992dda4"
+          "evidence": [
+            ".runtime/model-quality/estate-reference/tabletop-approved/comparisons",
+            ".runtime/model-quality/estate-tech/orbit",
+            ".runtime/model-quality/estate-tech/support-approved.log"
+          ],
+          "review_commit": "b46415a5d83661f01eefb7b81687bec4380a5dac"
         },
         "ee658d570f81": {
           "label": "robin_furniture_light01 / Ro-Miku VAX-P / Dec",
@@ -4450,9 +4466,11 @@
           "status": "reviewed",
           "evidence": [
             ".model-quality/estate-review.md",
-            ".runtime/estate-cupboards-computers/comparison-final.jpg"
+            ".runtime/estate-cupboards-computers/comparison-final.jpg",
+            ".runtime/model-quality/estate-tech/orbit",
+            ".runtime/model-quality/estate-tech/support-approved.log"
           ],
-          "review_commit": "90975b03595c1dfd8d56d2d35087eb612cc33674"
+          "review_commit": "b46415a5d83661f01eefb7b81687bec4380a5dac"
         },
         "bba71ec8849f": {
           "label": "robin_garden01 / Ro-Floriculture",

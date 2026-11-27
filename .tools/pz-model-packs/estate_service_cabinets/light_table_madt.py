@@ -57,13 +57,16 @@ def _texture(images, key):
 def _p(u, v, z, facing):
     if facing == "E":
         return (u, v, z)
-    return (-v, u, z)
+    return (v, u, z)
 
 
 def _face(mesh, points, material, facing, uv=None):
     if uv is None:
         uv = ((0, 0), (1, 0), (1, 1), (0, 1))
-    mesh.face([_p(*point, facing) for point in points], material, uv)
+    points = [_p(*point, facing) for point in points]
+    if facing == "S":
+        points, uv = points[::-1], uv[::-1]
+    mesh.face(points, material, uv)
 
 
 def _source_deck_texture(facing, source_art, images):
