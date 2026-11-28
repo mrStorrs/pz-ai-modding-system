@@ -123,8 +123,11 @@ addon manager; enabled PZ load lists alone do not prove pack selection. Do not
 edit consent records to bypass that selection.
 
 Use bounded, offline-generated geometry, shared textures/materials, modest
-polygon counts, and deterministic builds. Volumetric furniture needs real
-geometry; thin wall art or decals can use appropriately placed planar surfaces.
+polygon counts, and deterministic builds. Recreate volumetric objects in 3D
+from the reference. Model each visible part, opening, and depth change that
+defines the object. Keep whole-sprite projection off volumetric meshes. Map
+cropped source art to the specific surface it belongs to, such as screen
+glass, labels, or upholstery. Thin wall art and decals can use planar surfaces.
 Avoid per-frame Lua, scene scans, runtime texture extraction, or object mutation.
 Do not cache offline meshes by `id(images)`: Python can reuse object IDs between
 builds. Cache textures in the supplied per-build dictionary, or rebuild cheap meshes.
@@ -171,8 +174,8 @@ inspection rather than an assumed index-to-rotation rule.
   establish a broad opening. Check other facings and the actual rim geometry.
   Check that source features hit their actual modeled parts, such as hub pixels
   hitting hub faces: low RGB error can conceal hardware painted onto a wrong surface.
-  On consoles, map graphics only to their own screens or printed surfaces. Build
-  housings and controls separately, and check eye-level perspective on the actual export.
+  Check the actual export in close, eye-level perspective for stretched graphics,
+  painted-on depth, and missing geometry.
   Also measure corresponding floor/cap/rim/panel corners: equal outer bounds
   can conceal a wrong front/side depth split or carcass height.
   Solve shared landmarks jointly across matching facings; a diagonal image
