@@ -1362,8 +1362,6 @@ cell_x	cell_y	cell	mod_id	live_folder	map_folder	source_layout	source_file	owner
 49	2	49_2	PIE42	PIE42	PIElots	common	common/media/maps/PIElots/49_2.lotheader	1	1	CLEAR
 49	3	49_3	PIE42	PIE42	PIElots	common	common/media/maps/PIElots/49_3.lotheader	1	1	CLEAR
 49	4	49_4	Louisville_River_Marina	Louisville River Marina	Louisville_River_Marina	common	common/media/maps/Louisville_River_Marina/49_4.lotheader	1	1	CLEAR
-49	5	49_5	cjsBatemanTower	cjsBatemanTower	BatemanTown	common	common/media/maps/BatemanTown/49_5.lotheader	1	1	CLEAR
-49	6	49_6	cjsBatemanTower	cjsBatemanTower	BatemanTown	common	common/media/maps/BatemanTown/49_6.lotheader	1	1	CLEAR
 49	23	49_23	HazelnutManor	Hazelnut Manor	Hazelnut Manor	common	common/media/maps/Hazelnut Manor/49_23.lotheader	1	1	CLEAR
 49	24	49_24	HazelnutManor	Hazelnut Manor	Hazelnut Manor	common	common/media/maps/Hazelnut Manor/49_24.lotheader	1	1	CLEAR
 50	0	50_0	PIE42	PIE42	PIElots	common	common/media/maps/PIElots/50_0.lotheader	1	1	CLEAR
