@@ -114,7 +114,7 @@ tracked separately because they do not claim physical cells by themselves.
 | `Estate 39` | `Estate 39` | Physical map | — | 4 | 2 | Conflicts with Willowbrook Bastion |
 | `Fort_Boonesborough` | `Fort Boonesborough` | Physical map | — | 3 | 0 | — |
 | `HazelnutManor` | `Hazelnut Manor` | Physical map | — | 4 | 0 | — |
-| `Louisville_Quarantine_Zone` | `Louisville Quarantine Zone` | Physical map | — | 6 | 0 | — |
+| `Louisville_Quarantine_Zone` | `Louisville Quarantine Zone` | Physical map | — | 6 | 0 | CJS tweaks restore saved room flags for duplicate room IDs on reload. |
 | `Louisville_River_Marina` | `Louisville River Marina` | Physical map | — | 6 | 3 | Conflicts with PIE42 |
 | `Louisville_Riverboat` | `Louisville_Riverboat` | Physical map | — | 1 | 0 | — |
 | `PIE42` | `PIE42` | Physical map/large map layer | — | 1,169 | 3 | Conflicts with Louisville River Marina |
