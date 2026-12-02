@@ -971,9 +971,9 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "851e46c6dd5cb569339659715a63c4b1689d14a7",
-      "installed_commit": "851e46c6dd5cb569339659715a63c4b1689d14a7",
-      "runtime": "Cathaya industrial additions pending first-person confirmation",
+      "review_commit": "072d00ea02e6468c5417d4e005f954b00ad16d65",
+      "installed_commit": "072d00ea02e6468c5417d4e005f954b00ad16d65",
+      "runtime": "Cathaya industrial additions and junkpile revisions pending first-person confirmation",
       "families": {
         "96afe2a80cc2": {
           "label": "DylansClutter01 / Desk Lamp",
@@ -1290,8 +1290,8 @@
             "DylansJunkstacks01_9"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/community-junkstacks1-pack-review-v1",
-          "review_commit": "1298b69ba1ddc4c79ebab0801fad710278af02d8"
+          "evidence": ".runtime/cathaya-junk-rework",
+          "review_commit": "072d00ea02e6468c5417d4e005f954b00ad16d65"
         },
         "0b4797a1cb7d": {
           "label": "DylansJunkstacks02 / Junkpile",
@@ -1362,8 +1362,8 @@
             "DylansJunkstacks02_9"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/community-junkstacks2-pack-review-v1",
-          "review_commit": "48834d2598de32b3d7f696f4b3b8582819876f2b"
+          "evidence": ".runtime/cathaya-junk-rework",
+          "review_commit": "072d00ea02e6468c5417d4e005f954b00ad16d65"
         },
         "80eb7c78933f": {
           "label": "DylansOvergrown01 / Overgrown Object",

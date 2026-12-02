@@ -4,9 +4,9 @@ from hashlib import sha256
 import math
 import statistics
 
-from PIL import Image
+from PIL import Image, ImageDraw
 from model_geometry import Mesh
-from nearest_pixels import nearest_pixels
+from junkpile_materials import worn_finish
 
 OWNER = "UnofficialMappersCommunityTilePack"
 NAMES = {f"DylansJunkstacks01_{i}" for i in range(64)}
@@ -466,20 +466,8 @@ def _project(point):
     return 64 + 64 * (x - y), 224 + 32 * (x + y) - K * z
 
 
-def _front_uv(values, point):
-    u, v = _project(point)
-    ox, oy, width, height = values[4], values[5], values[2], values[3]
-    return (
-        max(0.0, min(1.0, (u - ox - 0.5) / max(1, width - 1))),
-        max(0.0, min(1.0, (v - oy - 0.5) / max(1, height - 1))),
-    )
-
-
 def _face(mesh, points, normal, values, front_key, back_key):
-    if _dot(normal, CAMERA) > 0:
-        mesh.face(points, front_key, [_front_uv(values, p) for p in points])
-    else:
-        mesh.face(points, back_key, [(0.5, 0.5)] * len(points))
+    mesh.face(points, back_key)
 
 
 def _quad(mesh, points, values, front_key, back_key):
@@ -1135,7 +1123,19 @@ def _machine(mesh, kind, cx, cy, z0, w, d, h, values, front, back):
             12,
             6,
         )
+    if kind == "fridge":
+        trim_y = face_y + panel_t * 0.65
+        _box(mesh, cx, trim_y, z0 + h * 0.69, w * 0.87, panel_t * 0.38,
+             h * 0.018, values, front, "darkmetal")
+        for level, length in ((0.49, 0.16), (0.73, 0.10)):
+            _box(mesh, cx - w * 0.31, trim_y + panel_t * 0.48,
+                 z0 + h * level, w * 0.036, panel_t, h * length,
+                 values, front, "metal")
     if kind == "washer":
+        for dx in (-0.29, 0.29):
+            _cylinder(mesh, (cx + w * dx, face_y, z0 + h * 0.84),
+                      (cx + w * dx, face_y + panel_t * 1.25, z0 + h * 0.84),
+                      min(w, h) * 0.032, 8, values, front, "darkmetal")
         radius = min(w, h) * 0.24
         _torus(
             mesh,
@@ -1146,7 +1146,7 @@ def _machine(mesh, kind, cx, cy, z0, w, d, h, values, front, back):
             panel_t * 0.55,
             values,
             front,
-            back,
+            "metal",
             axis="y",
         )
         _ellipsoid(
@@ -1159,7 +1159,7 @@ def _machine(mesh, kind, cx, cy, z0, w, d, h, values, front, back):
             radius * 0.72,
             values,
             front,
-            back,
+            "screen",
         )
     elif kind in ("microwave", "monitor", "radio", "stereo", "generator", "turntable"):
         _box(
@@ -1172,7 +1172,7 @@ def _machine(mesh, kind, cx, cy, z0, w, d, h, values, front, back):
             h * 0.58,
             values,
             front,
-            back,
+            "screen",
         )
     elif kind in ("stove", "grill"):
         for dx in (-0.22, 0.22):
@@ -1457,8 +1457,8 @@ def _flag(mesh, a, b, c, thickness, values, front, back, axis="y"):
     offset = (thickness, 0, 0) if axis == "x" else (0, thickness, 0)
     front_points = [a, b, c] if axis == "x" else [c, b, a]
     back_points = [tuple(p[i] + offset[i] for i in range(3)) for p in front_points]
-    mesh.face(front_points, front, [_front_uv(values, p) for p in front_points])
-    mesh.face(list(reversed(back_points)), back, [(0.5, 0.5)] * 3)
+    mesh.face(front_points, back)
+    mesh.face(list(reversed(back_points)), back)
     for i in range(3):
         p0, p1 = front_points[i], front_points[(i + 1) % 3]
         q0, q1 = back_points[i], back_points[(i + 1) % 3]
@@ -2190,10 +2190,7 @@ def _part_back(images, source, values, cx, cy, z0, height):
         if colors
         else (112, 104, 88)
     )
-    key = "community_junkpile_finish_" + "".join(f"{c:02x}" for c in color)
-    if key not in images:
-        images[key] = Image.new("RGBA", (8, 8), color + (255,))
-    return key
+    return worn_finish(images, color)
 
 
 def _screen_point(u, v, z):
@@ -2658,28 +2655,6 @@ def _nested_chair_cone_scene(mesh, values, source, images, front):
     _box(mesh, 0.151, 0.235, 0.495, 0.112, 0.101, 0.074, values, front, litter)
 
 
-def _opaque_source_finish(source):
-    width, height = source.size
-    pixels = list(source.getdata())
-    art_pixels = [(i % width, i // width) for i, p in enumerate(pixels) if p[3] >= 128]
-    if not art_pixels:
-        raise ValueError("The source finish has no visible painted region")
-    nearest = nearest_pixels(art_pixels, width, height)
-    finished = []
-    for i, pixel in enumerate(pixels):
-        if pixel[3] < 128:
-            x, y = nearest[i]
-            pixel = pixels[y * width + x]
-        # Preserve hue when source highlights exceed the shaded material range.
-        exposure = max(0.80, max(pixel[:3]) / 255)
-        finished.append(
-            tuple(min(255, round(channel / exposure)) for channel in pixel[:3]) + (255,)
-        )
-    texture = Image.new("RGBA", source.size)
-    texture.putdata(finished)
-    return texture
-
-
 def _apply_geometry_fit(mesh, design, source_values, front_key):
     sx, sy, sz, dx, dy = design
     points = [point for polygon, _, _ in mesh.faces for point in polygon]
@@ -2691,9 +2666,113 @@ def _apply_geometry_fit(mesh, design, source_values, front_key):
             (cx + (x - cx) * sx + dx, cy + (y - cy) * sy + dy, z * sz)
             for x, y, z in polygon
         ]
-        if key == front_key:
-            uv = [_front_uv(source_values, p) for p in transformed]
         mesh.faces[i] = transformed, key, uv
+
+
+def _appliance_pile(mesh, index, values, images):
+    cream = worn_finish(images, (195, 191, 167))
+    steel = worn_finish(images, (134, 137, 136))
+    wood = worn_finish(images, (117, 83, 55), "wood")
+
+    def box(x, y, z, w, d, h, mat):
+        _box(mesh, x, y, z, w, d, h, values, mat, mat)
+
+    if index in (32, 43):
+        height = 1.63 if index == 32 else 1.48
+        box(0, -.04, 0, .66, .59, height, steel)
+        box(0, .258, height * .47, .65, .008, .014, "darkmetal")
+        # The discarded door rests upright against the refrigerator.
+        y = .285
+        box(0, y, 0, .66, .06, height * .48, wood)
+        for side in (-1, 1):
+            box(side * .285, y, height * .48, .09, .06, height * .46, wood)
+        box(0, y, height * .94, .66, .06, height * .06, wood)
+        box(0, y, height * .48, .48, .018, height * .46, "lightblue")
+        if index == 43:
+            box(0, y+.018, height*.48, .025, .025, height*.46, wood)
+            box(0, y+.018, height*.69, .49, .025, .029, wood)
+        box(.23, y+.039, height*.41, .072, .038, .027, "metal")
+        if index == 32:
+            _pallet_stack(mesh,0,-.04,height,.53,.48,.09,values,wood,wood,1)
+            for x,y,z in ((-.12,-.13,0),(.1,-.12,0),(-.12,.07,0),(.1,.07,0),(-.11,0,.14)):
+                box(x,y,height+.09+z,.18,.17,.14,"tan")
+        else:
+            for i, mat in enumerate(("paper",wood,"maroon")):
+                box(-.08+i*.013,-.1,height+i*.042,.32,.25,.042,mat)
+        return
+    if index == 28:
+        box(0,0,0,.72,.69,.78,cream)
+        box(0,0,.78,.74,.71,.045,"blue")
+        box(-.25,.357,.21,.033,.026,.43,"darkmetal")
+        for row in range(4):
+            box(.13,.352,.14+row*.026,.19,.012,.009,"metal")
+        box(0,0,.825,.60,.57,.47,wood)
+        for x,z in ((-.115,1.295),(.10,1.295),(-.01,1.465)):
+            _cylinder(mesh,(x,-.31,z+.10),(x,.31,z+.10),.105,12,
+                      values,steel,steel,inner_radius=.080)
+        return
+    # The reference shows three salvaged ovens stacked on a timber crate.
+    _crate_stack(mesh,0,0,0,.81,.63,.38,values,wood,wood,1)
+    for i in range(3):
+        z=.38+i*.33
+        x=i*.016
+        box(x,0,z,.64,.55,.33,cream if i else steel)
+        box(x-.065,.284,z+.055,.41,.018,.215,"darkmetal")
+        box(x-.065,.298,z+.078,.35,.015,.166,"screen")
+        for j in range(3):
+            box(x+.232,.287,z+.075+j*.06,.066,.022,.027,"metal")
+    box(0,.366,.36,.48,.18,.105,"maroon")
+    for x in (-.19,.19):
+        box(x,.366,.465,.023,.032,.046,"darkmetal")
+    box(0,.366,.50,.40,.032,.021,"darkmetal")
+    for x in (-.34,-.23,-.12,0,.12,.23,.34):
+        box(x,.403,.025,.021,.022,.30,steel)
+    for z in (.028,.30):
+        box(0,.403,z,.73,.025,.025,steel)
+    for x,mat in ((-.19,"blue"),(.16,"maroon")):
+        _cylinder(mesh,(x,.16,1.37),(x,.16,1.50),.055,10,values,mat,mat)
+
+
+def _flag_fridge(mesh, values, images):
+    cream = worn_finish(images, (213, 210, 177))
+    _machine(mesh, "fridge", 0, 0, 0, .69, .65, 1.56, values, cream, cream)
+    flag = Image.new("RGBA", (39, 60), "#d8cbb1")
+    paint = ImageDraw.Draw(flag)
+    for stripe in range(0, 13, 2):
+        paint.rectangle((stripe * 3, 0, stripe * 3 + 2, 59), fill="#99413e")
+    paint.rectangle((0, 0, 20, 25), fill="#34465d")
+    for row in range(9):
+        for col in range(5 + (row % 2 == 0)):
+            x = 1 + col * 3 + row % 2
+            paint.point((x, 2 + row * 2), fill="#ddd6c4")
+    images["junk_hanging_flag"] = flag
+    for i in range(12):
+        points = []
+        for j, low in ((i, True), (i, False), (i + 1, False), (i + 1, True)):
+            t = j / 12
+            fold = math.sin(t * math.tau * 3)
+            points.append((.36 + .013 * fold, -.27 + .54 * t,
+                           .44 + .025 * fold if low else 1.52))
+        uv = [(i / 12, 1), (i / 12, 0), ((i + 1) / 12, 0), ((i + 1) / 12, 1)]
+        mesh.face(points[::-1], "junk_hanging_flag", uv[::-1])
+        mesh.face(points, "junk_hanging_flag", uv)
+    sign = Image.new("RGBA", (48, 48), "#a33c33")
+    draw = ImageDraw.Draw(sign)
+    ring = [(24 + 22 * math.cos((j+.5)*math.tau/8),
+             24 + 22 * math.sin((j+.5)*math.tau/8)) for j in range(8)]
+    draw.polygon(ring, outline="#e3dccc", width=2)
+    draw.text((24, 24), "STOP", anchor="mm", fill="#f0e8db")
+    images["junk_stop_sign"] = sign
+    uv = [(x/47, y/47) for x,y in ring]
+    face = [(-.22 + (u-.5)*.4, .37 + v*.07, (max(p[1] for p in uv)-v)*.42) for u,v in uv]
+    rear = [(x,y-.013,z) for x,y,z in face]
+    mesh.face(face, "junk_stop_sign", uv)
+    mesh.face(rear[::-1], "metal")
+    for j in range(8):
+        k = (j+1)%8
+        mesh.face([face[k], face[j], rear[j], rear[k]], "metal")
+    for x,y in ((-.15,.11),(.15,-.10)):
+        _part(mesh, "bottle", x,y,1.56,.105,.105,.24,values,cream,"green")
 
 
 def _scene_geometry(name, props, values, source, images):
@@ -2702,9 +2781,13 @@ def _scene_geometry(name, props, values, source, images):
         raise ValueError(f"Unexpected junkpile metadata for {name}: {props!r}")
     (anchor_x, anchor_y, span, height), bbox = _fit(values, source)
     front_key = f"community_junkpile_front_{name}"
-    if front_key not in images:
-        images[front_key] = _opaque_source_finish(source)
     mesh = Mesh()
+    if index in (28, 32, 43, 53):
+        _appliance_pile(mesh, index, values, images)
+        return mesh, "Salvaged appliances with individually modeled cargo and hardware."
+    if index == 42:
+        _flag_fridge(mesh, values, images)
+        return mesh, "Enamel refrigerator with a folded hanging flag, bottles and octagonal stop sign."
     if index == 16:
         _nested_chair_cone_scene(mesh, values, source, images, front_key)
         return (
@@ -3176,7 +3259,7 @@ def _scene_geometry(name, props, values, source, images):
         )
         back = _part_back(images, source, values, x, y, z, h * height)
         if index == 23 and kind == "smallbox":
-            back = front_key
+            back = "darkmetal"
         if index == 46 and kind == "tire" and i == 1:
             _part(
                 mesh,

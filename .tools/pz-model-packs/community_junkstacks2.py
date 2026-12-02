@@ -5,9 +5,8 @@ from __future__ import annotations
 import math
 from collections import Counter
 from hashlib import sha256
-from PIL import Image
 
-from nearest_pixels import nearest_pixels
+from junkpile_materials import worn_finish
 from model_geometry import Mesh
 
 OWNER = "UnofficialMappersCommunityTilePack"
@@ -888,10 +887,7 @@ def _material_set(images, name, image):
         color = min(
             palette, key=lambda rgb: sum((rgb[i] - target[i]) ** 2 for i in range(3))
         )
-        key = "community_junkpile02_finish_" + "".join(f"{c:02x}" for c in color)
-        if key not in images:
-            images[key] = Image.new("RGBA", (8, 8), color + (255,))
-        result[role] = key
+        result[role] = worn_finish(images, color, role)
     return result
 
 
@@ -1767,52 +1763,6 @@ def _fit_opaque_hull(mesh, design):
         mesh.faces[face] = converted, material, uv
 
 
-def _source_finish(mesh, name, values, source, images):
-    key = f"community_junkpile02_front_{name}"
-    width, height = source.size
-    origin_x, origin_y = values[4:6]
-    if key not in images:
-        pixels = list(source.getdata())
-        visible = [
-            (i % width, i // width) for i, pixel in enumerate(pixels) if pixel[3] >= 128
-        ]
-        if not visible:
-            raise ValueError(f"No visible source finish for {name}")
-        nearest = nearest_pixels(visible, width, height)
-        field = Image.new("RGBA", source.size)
-        colors = []
-        for i, pixel in enumerate(pixels):
-            if pixel[3] < 128:
-                x, y = nearest[i]
-                pixel = pixels[y * width + x]
-            exposure = max(0.80, max(pixel[:3]) / 255)
-            colors.append(
-                tuple(min(255, round(channel / exposure)) for channel in pixel[:3])
-                + (255,)
-            )
-        field.putdata(colors)
-        images[key] = field
-    for i, (points, material, uv) in enumerate(mesh.faces):
-        p, q, r = points[:3]
-        a = tuple(q[j] - p[j] for j in range(3))
-        b = tuple(r[j] - p[j] for j in range(3))
-        nx, ny, nz = (
-            a[1] * b[2] - a[2] * b[1],
-            a[2] * b[0] - a[0] * b[2],
-            a[0] * b[1] - a[1] * b[0],
-        )
-        if nx + ny + 0.8164966 * nz <= 0:
-            continue
-        projected = []
-        for x, y, z in points:
-            u = (64 + 64 * (x - y) - origin_x - 0.5) / max(1, width - 1)
-            v = (224 + 32 * (x + y) - 78.383666 * z - origin_y - 0.5) / max(
-                1, height - 1
-            )
-            projected.append((min(1, max(0, u)), min(1, max(0, v))))
-        mesh.faces[i] = points, key, projected
-
-
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != OWNER or name not in NAMES:
         return None
@@ -1907,9 +1857,8 @@ def make(owner, name, props, values, image, images, source_art=None):
                 break
             mesh = build(round_scale)
         _fit_to_source(mesh, values, image, anchor_alpha)
-        description = "Source-fitted junk stack with modeled supports and a source-painted finish."
+        description = "Source-fitted junk stack with modeled supports and individually finished parts."
     _fit_opaque_hull(mesh, SILHOUETTE_FITS[index])
-    _source_finish(mesh, name, values, image, images)
     if min(point[2] for ps, _, _ in mesh.faces for point in ps) < -1e-7:
         raise ValueError(f"Junkpile geometry extends below the floor: {name}")
     return mesh, description
