@@ -548,6 +548,8 @@ from cathaya_fixtures import make as cathaya_fixtures_model
 from cathaya_final_furniture import make as cathaya_final_furniture_model
 from community_short_plastic_bins import make as community_short_plastic_bins_model
 from community_tall_plastic_bins import make as community_tall_plastic_bins_model
+from community_cathaya_industrial import catalogue_entries as community_cathaya_entries
+from community_cathaya_industrial import make as community_cathaya_industrial_model
 from community_industrial_crate import make as community_industrial_crate_model
 from community_fire_extinguisher_boxes import (
     make as community_fire_extinguisher_boxes_model,
@@ -778,6 +780,7 @@ def build(owner, update=False, output=None):
         | map_door_entries(report, owner)
         | palisade_entries(report, owner)
         | estate_structure_entries(report, owner)
+        | community_cathaya_entries(report, owner)
     )
     report["custom_moveables"].update(structural)
     needed.update(structural)
@@ -1426,6 +1429,7 @@ def build(owner, update=False, output=None):
             partial(community_waterbeach_paintings_model, source_art=art),
             partial(community_short_plastic_bins_model, source_art=art),
             partial(community_tall_plastic_bins_model, source_art=art),
+            partial(community_cathaya_industrial_model, source_art=art),
             partial(community_industrial_crate_model, source_art=art),
             partial(community_fire_extinguisher_boxes_model, source_art=art),
             partial(community_electronic_devices_model, source_art=art),

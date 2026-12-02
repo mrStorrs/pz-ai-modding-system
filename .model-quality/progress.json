@@ -971,9 +971,9 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "6a341b2a2c9cb25c40cd50601801ce9f81921190",
-      "installed_commit": "6a341b2a2c9cb25c40cd50601801ce9f81921190",
-      "runtime": "pending",
+      "review_commit": "851e46c6dd5cb569339659715a63c4b1689d14a7",
+      "installed_commit": "851e46c6dd5cb569339659715a63c4b1689d14a7",
+      "runtime": "Cathaya industrial additions pending first-person confirmation",
       "families": {
         "96afe2a80cc2": {
           "label": "DylansClutter01 / Desk Lamp",
@@ -1872,6 +1872,61 @@
             ".runtime/custom-door-audit/cjsCommunityTilePack3DModels-native.log"
           ],
           "review_commit": "6a341b2a2c9cb25c40cd50601801ce9f81921190"
+        },
+        "ef31972808aa": {
+          "label": "industry_ddd_01",
+          "sprites": [
+            "industry_ddd_01_0",
+            "industry_ddd_01_1",
+            "industry_ddd_01_10",
+            "industry_ddd_01_4",
+            "industry_ddd_01_5",
+            "industry_ddd_01_52",
+            "industry_ddd_01_53",
+            "industry_ddd_01_54",
+            "industry_ddd_01_55",
+            "industry_ddd_01_57",
+            "industry_ddd_01_6",
+            "industry_ddd_01_7",
+            "industry_ddd_01_8"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/cathaya-live-render/final-views",
+            ".runtime/cathaya-live-render/support-final.log"
+          ],
+          "review_commit": "851e46c6dd5cb569339659715a63c4b1689d14a7"
+        },
+        "19678783c3bc": {
+          "label": "industry_ddd_02 / Stacked Crate",
+          "sprites": [
+            "industry_ddd_02_40"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/cathaya-live-render/final-views",
+            ".runtime/cathaya-live-render/support-final.log"
+          ],
+          "review_commit": "851e46c6dd5cb569339659715a63c4b1689d14a7"
+        },
+        "68c94b0c51ec": {
+          "label": "rus_industry_crane_ddd_01",
+          "sprites": [
+            "rus_industry_crane_ddd_01_12",
+            "rus_industry_crane_ddd_01_13",
+            "rus_industry_crane_ddd_01_16",
+            "rus_industry_crane_ddd_01_17",
+            "rus_industry_crane_ddd_01_18",
+            "rus_industry_crane_ddd_01_19",
+            "rus_industry_crane_ddd_01_24",
+            "rus_industry_crane_ddd_01_25"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/cathaya-live-render/final-views",
+            ".runtime/cathaya-live-render/support-final.log"
+          ],
+          "review_commit": "851e46c6dd5cb569339659715a63c4b1689d14a7"
         }
       },
       "companion_mods": [

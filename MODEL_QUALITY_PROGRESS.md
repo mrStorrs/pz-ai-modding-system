@@ -13,7 +13,7 @@ Shared libraries are reviewed once for every map that uses them.
 | Pack | Families reviewed | Sprite variants reviewed | Model status | Installed reviewed commit | In-game |
 |---|---:|---:|---|---|---|
 | cjsCathayaValley3DModels | 88/88 | 256/256 | Model-complete | Yes | pending |
-| cjsCommunityTilePack3DModels | 52/52 | 476/476 | Model-complete | Yes | pending |
+| cjsCommunityTilePack3DModels | 55/55 | 498/498 | Model-complete | Yes | Cathaya industrial additions pending first-person confirmation |
 | cjsConstown3DModels | 91/91 | 231/231 | Model-complete | Yes | pending |
 | cjsErikasTiles3DModels | 6/6 | 76/76 | Model-complete | Yes | pending |
 | cjsEstate393DModels | 194/194 | 703/703 | Model-complete | Yes | rebuilt command desk pending first-person confirmation |
