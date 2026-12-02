@@ -6,6 +6,7 @@ import math
 from collections import Counter
 from hashlib import sha256
 
+import community_salvage_reference
 from junkpile_materials import worn_finish
 from model_geometry import Mesh
 
@@ -1787,6 +1788,8 @@ def make(owner, name, props, values, image, images, source_art=None):
             or sha256(crop.tobytes()).hexdigest() != SOURCE_RGBA[index]
         ):
             raise ValueError(f"Audited source artwork changed: {name}")
+    if name in community_salvage_reference.NAMES:
+        return community_salvage_reference.make(name, values, image, images)
     materials = _material_set(images, name, image)
     anchor_alpha = 32 if index == 54 else 1
 

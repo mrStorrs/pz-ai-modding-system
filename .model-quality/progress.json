@@ -971,9 +971,9 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "072d00ea02e6468c5417d4e005f954b00ad16d65",
-      "installed_commit": "072d00ea02e6468c5417d4e005f954b00ad16d65",
-      "runtime": "Cathaya industrial additions and junkpile revisions pending first-person confirmation",
+      "review_commit": "419309ca04b7afba2a3e66e3db0b0f8ef93eaba3",
+      "installed_commit": "419309ca04b7afba2a3e66e3db0b0f8ef93eaba3",
+      "runtime": "30 Cathaya junkyard reconstructions and industrial additions pending in-game confirmation",
       "families": {
         "96afe2a80cc2": {
           "label": "DylansClutter01 / Desk Lamp",
@@ -1290,8 +1290,8 @@
             "DylansJunkstacks01_9"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/cathaya-junk-rework",
-          "review_commit": "072d00ea02e6468c5417d4e005f954b00ad16d65"
+          "evidence": ".runtime/cathaya-pile-reference",
+          "review_commit": "419309ca04b7afba2a3e66e3db0b0f8ef93eaba3"
         },
         "0b4797a1cb7d": {
           "label": "DylansJunkstacks02 / Junkpile",
@@ -1362,8 +1362,8 @@
             "DylansJunkstacks02_9"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/cathaya-junk-rework",
-          "review_commit": "072d00ea02e6468c5417d4e005f954b00ad16d65"
+          "evidence": ".runtime/cathaya-pile-reference",
+          "review_commit": "419309ca04b7afba2a3e66e3db0b0f8ef93eaba3"
         },
         "80eb7c78933f": {
           "label": "DylansOvergrown01 / Overgrown Object",
