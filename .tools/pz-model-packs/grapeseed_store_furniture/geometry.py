@@ -5,7 +5,7 @@ import math
 from PIL import Image
 
 from havenfall_storage01_furniture.paint import paint_observed_faces
-from . import cash_machine
+from . import cash_machine, games_console
 from model_geometry import Mesh
 from projected_solid_finish import finish_source_surfaces
 
@@ -15,7 +15,6 @@ FIT = {
     10: (1, 1, 1, 0, 0),
     38: (0.687, 1.345, 0.983, 0.121, 0.023),
     39: (1.115, 1.065, 0.984, -0.031, -0.013),
-    46: (1.115, 0.968, 0.844, 0, 0),
     47: (1.151, 1.000, 0.885, 0.021, -0.031),
     56: (1.026, 1.410, 1.345, 0, -0.115),
     57: (0.812, 1.000, 1.328, -0.151, 0.044),
@@ -255,33 +254,6 @@ def chair():
     return m
 
 
-def console():
-    m = Mesh()
-    rounded(
-        m,
-        0.018,
-        0.005,
-        (
-            (TOP, 0.298, 0.274),
-            (0.905, 0.313, 0.281),
-            (1.056, 0.316, 0.287),
-            (1.090, 0.304, 0.277),
-        ),
-        "plastic",
-        6,
-    )
-    add(m, -0.286, 0.315, 0.265, 0.283, 0.898, 1.018, "seam")
-    add(m, -0.289, 0.312, 0.266, 0.293, 1.022, 1.053, "plastic")
-    add(m, -0.280, 0.306, 0.259, 0.288, 0.874, 0.921, "plastic")
-    add(m, -0.207, 0.154, -0.247, 0.268, 1.066, 1.105, "plastic")
-    add(m, 0.223, 0.285, -0.144, 0.202, 1.056, 1.092, "steel")
-    for y in (-0.191, -0.151, -0.113, -0.074):
-        add(m, 0.106, 0.263, y - 0.009, y + 0.009, 1.072, 1.087, "seam")
-    for x in (-0.214, 0.071):
-        add(m, x, x + 0.076, 0.277, 0.290, 0.947, 0.969, "seam")
-    return m
-
-
 def appliance():
     m = Mesh()
     rounded(
@@ -501,8 +473,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     elif n in (40, 41):
         return cash_machine.make(name, values, image, images)
     elif n == 46:
-        m = console()
-        label = "Layered tabletop game console with a separate faceplate, controller slots and ventilation"
+        return games_console.make(name, values, image, images)
     elif n == 47:
         m = appliance()
         label = "Toppled appliance with vented pale metal panel, side shell and separated handle"
