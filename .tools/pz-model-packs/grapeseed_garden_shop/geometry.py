@@ -5,11 +5,11 @@ from math import cos, sin
 from PIL import Image
 
 from grapeseed_garden_bench_plants.geometry import (
-    PALETTE, color, join, position, pot_finish
+    PALETTE, color, position, pot_finish
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
-from . import bear, bert, birdbath, dark_planter, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter, pallet_pots, soil_barrel, wire_racks, wood_shelves
+from . import bear, bert, birdbath, dark_planter, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter, pallet_pots, soil_barrel, soil_stacks, wire_racks, wood_shelves
 from model_geometry import Mesh
 
 OWNER = "42Grapeseed"
@@ -47,28 +47,6 @@ def stock_pallet(m, sx=.47,sy=.44, z=0):
     for j in range(6):
         y=-sy+(2*sy/6)*j
         box(m,-sx-.008,sx+.008,y+.003,y+(2*sy/6)-.004,z+.069,z+.119,"pale_wood")
-
-
-def bag(m,x,y,z,rx,ry):
-    def row(height,factor):
-        a,b=rx*factor,ry*factor
-        return [(x+u,y+v,height) for u,v in (
-            (-a,-.68*b),(-.73*a,-b),(.73*a,-b),(a,-.68*b),
-            (a,.68*b),(.73*a,b),(-.73*a,b),(-a,.68*b))]
-    a,b=(row(height,f) for height,f in ((z,.97),(z+.105,1)))
-    m.face(a[::-1],color("soil_bag"))
-    join(m,a,b,"soil_bag")
-    m.face(b,color("bag_green"))
-
-
-def bag_stock(m,n):
-    stock_pallet(m)
-    rows={42:6,43:8,44:3,45:10}[n]
-    for layer in range(rows):
-        for x in (-.233,.233):
-            for y in (-.221,.221):
-                offset=.012*sin(layer*2.1+x*5+y*2.4)
-                bag(m,x+offset,y-offset,.108+layer*.095+x*.005+y*.007,.236,.222)
 
 
 def wood_panels(m,name,props,art):
@@ -149,9 +127,8 @@ def make(owner,name,props,values,image,materials,art):
         return wood_shelves.make(name,values,image,art,materials)
     elif n in wire_racks.FRAMES:
         return wire_racks.make(n,props,values,image,art,materials)
-    elif n in (42,43,44,45):
-        bag_stock(m,n)
-        description="Individual soil sacks stacked on a supported slatted wooden shipping pallet"
+    elif n in soil_stacks.STACKS:
+        return soil_stacks.make(name,values,image,materials)
     elif n==46:
         hedge(m)
         description="Rounded multi-volume box hedge with planted base and source foliage"

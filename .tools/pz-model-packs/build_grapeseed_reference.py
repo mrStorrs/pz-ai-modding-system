@@ -176,6 +176,7 @@ def build(output):
                 atlas_width = 256
             elif module in (grapeseed_picket_fences, grapeseed_privacy_fences, grapeseed_low_fences):
                 atlas_width = 512
+            gutter = 12 if module is grapeseed_garden_shop else 16
             atlas = Atlas(
                 textures,
                 width=atlas_width,
@@ -192,7 +193,7 @@ def build(output):
                     grapeseed_paperco_machines,
                     grapeseed_hanging_shoes,
                 )
-                else 16,
+                else gutter,
             )
             stem = f"reference-{tag}"
             atlas.image.save(staged / f"{stem}.png")
