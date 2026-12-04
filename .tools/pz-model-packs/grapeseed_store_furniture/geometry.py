@@ -5,7 +5,7 @@ import math
 from PIL import Image
 
 from havenfall_storage01_furniture.paint import paint_observed_faces
-from . import cash_machine, games_console, toppled_appliance, toppled_chair, torn_chair
+from . import speaker_crate, cash_machine, games_console, toppled_appliance, toppled_chair, torn_chair
 from model_geometry import Mesh
 from projected_solid_finish import finish_source_surfaces
 
@@ -13,7 +13,6 @@ OWNER = "42Grapeseed"
 PREFIX = "grapeseed_store_furniture_"
 FIT = {
     10: (1, 1, 1, 0, 0),
-    56: (1.026, 1.410, 1.345, 0, -0.115),
     57: (0.812, 1.000, 1.328, -0.151, 0.044),
     58: (1.025, 1.271, 1.196, -0.136, -0.014),
     59: (1.165, 1.345, 1.378, -0.063, 0.051),
@@ -24,6 +23,8 @@ NAMES = tuple(
     for n in (10, 38, 39, 40, 41, 46, 47, 56, 57, 58, 59, 60)
 )
 TOP = 0.87
+# All five Paper Co tabletop arrangements sit on the native Long White Table.
+LONG_WHITE_TABLE_TOP = .7955
 COLORS = {
     "oak": (117, 85, 57),
     "end": (138, 102, 66),
@@ -316,14 +317,7 @@ def books(m, x, y, z, count):
 
 def clutter(n):
     m = Mesh()
-    if n == 56:
-        open_crate(m, -0.162, 0.023, TOP, 0.170, 0.152, 0.253, "green")
-        add(m, 0.199, 0.379, -0.166, 0.103, TOP, TOP + 0.463, "plastic")
-        for z, r in ((TOP + 0.274, 0.067), (TOP + 0.377, 0.027)):
-            m.segment((0.288, 0.099, z), (0.288, 0.111, z), r, PREFIX + "seam", 12)
-        m.frustum(-0.294, 0.280, TOP, 0.063, 0.068, 0.029, PREFIX + "tan", 9)
-        m.frustum(-0.293, 0.281, TOP + 0.019, 0.020, 0.017, 0.179, PREFIX + "paper", 8)
-    elif n == 57:
+    if n == 57:
         open_crate(m, 0.060, -0.139, TOP, 0.206, 0.182, 0.224, "green")
         open_crate(m, 0.061, -0.140, TOP + 0.212, 0.206, 0.183, 0.198, "green")
         x, y = -0.220, 0.161
@@ -408,6 +402,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     if n == 10:
         m = table()
         label = "Timber worktable with a raised five-plank shelf, joined rails and folded linen corners"
+    elif n == 56:
+        return speaker_crate.make(name, values, image, images, LONG_WHITE_TABLE_TOP)
     elif n == 38:
         return toppled_chair.make(name, values, image, images)
     elif n == 39:
@@ -433,7 +429,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     ]
     if n == 10:
         table_finish(m, name, values, image, images)
-    elif n in (56, 57, 59, 60):
+    elif n in (57, 59, 60):
         fitted_finish(m, name, values, image, images)
     else:
         paint_observed_faces(m, name, values, image, images)
