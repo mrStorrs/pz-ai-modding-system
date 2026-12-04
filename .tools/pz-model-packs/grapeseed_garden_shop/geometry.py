@@ -9,7 +9,7 @@ from grapeseed_garden_bench_plants.geometry import (
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
-from . import bear, bert, flower_display, gnome_stock, mounted, pale_planter
+from . import bear, bert, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter
 from model_geometry import Mesh
 
 OWNER = "42Grapeseed"
@@ -241,29 +241,10 @@ def birdbath(m,x,y,z,h):
     m.face(rings[-1],color("basin"))
 
 
-def garden_stock(m,n):
+def birdbath_pallet(m):
     stock_pallet(m)
-    if n==31:
-        for x,y,h in ((-.19,-.19,1.02),(.22,-.17,.89),(-.18,.23,.89)):
-            birdbath(m,x,y,.113,h)
-        return []
-    pots=(
-        ((-.223,.097,.162,.379,"ceramic"),(.247,-.089,.165,.381,"ceramic"))
-        if n in (20,21) else
-        ((-.25,-.18,.175,.337,"plastic"),(.22,-.19,.174,.335,"plastic"),
-         (-.22,.20,.169,.335,"plastic"),(.20,.217,.174,.334,"plastic"))
-    )
-    roots=[]
-    for i,(x,y,r,h,key) in enumerate(pots):
-        if n==23 and i==3:
-            x+=.068
-            y+=.060
-        if n==23:
-            h=.44 if i!=3 else .386
-        roots.append(topped_pot(m,x,y,.113,r,h,("plastic" if n==21 else key)))
-        if n==23:
-            topped_pot(m,x,y,.113+h-.096,r*.96,h*.99,key)
-    return roots if n!=23 else []
+    for x,y,h in ((-.19,-.19,1.02),(.22,-.17,.89),(-.18,.23,.89)):
+        birdbath(m,x,y,.113,h)
 
 
 def wood_panels(m,name,props,art):
@@ -351,8 +332,10 @@ def make(owner,name,props,values,image,materials,art):
     elif n==30:
         barrel(m)
         description="Seated timber barrel with rolled liner, three metal hoops and recessed dirt"
-    elif n in (20,21,22,23,31):
-        roots=garden_stock(m,n)
+    elif n in (20,21,22,23):
+        return nursery_pallet.make(name,values,image,art,materials)
+    elif n==31:
+        birdbath_pallet(m)
         description="Slatted stock pallet with individual seated containers and supported contents"
     elif n in (32,33,34,35,36,37,38,39,40,41):
         roots=fixture(m,n,tabletop)
