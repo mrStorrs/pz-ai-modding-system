@@ -8,7 +8,7 @@ from PIL import Image
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
 from model_geometry import Mesh
-from . import stone_pillar, lidded_container
+from . import stone_pillar, lidded_container, full_bin
 
 OWNER = "42Grapeseed"
 SHEET = "misc_street_details_01_"
@@ -35,8 +35,6 @@ FITS = {
     49: (1.082, 0.903, 1.041, 0.033, 0.065),
     50: (0.876, 1.082, 0.999, 0.048, 0.13),
     51: (1.065, 0.885, 0.999, 0.057, 0.115),
-    52: (1.1, 1.148, 1.163, 0.097, 0.065),
-    53: (1.182, 1.197, 1.089, -0.05, 0.032),
     56: (1.264, 1.329, 1.33, 0.083, 0.083),
 }
 NAMES = tuple(SHEET + str(i) for i in (*range(16, 32), 33, *range(40, 54), 56))
@@ -292,61 +290,6 @@ def dumpster():
     return m
 
 
-def wheelie(n):
-    m = Mesh()
-    rows = (
-        (0.030, 0.195),
-        (0.080, 0.261),
-        (0.666, 0.327),
-        (0.733, 0.347),
-        (0.730, 0.291),
-        (0.683, 0.280),
-        (0.113, 0.211),
-    )
-    rings = [
-        [
-            (r * math.cos(i * math.tau / 12), 0.90 * r * math.sin(i * math.tau / 12), z)
-            for i in range(12)
-        ]
-        for z, r in rows
-    ]
-    m.face(rings[0][::-1], PREFIX + "green")
-    for a, b in zip(rings, rings[1:]):
-        for i in range(12):
-            j = (i + 1) % 12
-            m.face([a[i], a[j], b[j], b[i]], PREFIX + "green")
-    m.face(rings[-1], PREFIX + "rim")
-    add(m, (-0.150, 0.150, 0.106, 0.201, 0, 0.058), "green")
-    for x in (-0.23, 0.23):
-        m.segment(
-            (x - 0.035, -0.181, 0.078),
-            (x + 0.032, -0.181, 0.078),
-            0.073,
-            PREFIX + "wheel",
-            10,
-        )
-        m.segment(
-            (x * 0.74, -0.174, 0.077), (x, -0.181, 0.076), 0.026, PREFIX + "rim", 7
-        )
-    for j, (x, y, z, rx, ry, rz) in enumerate(
-        (
-            (-0.123, -0.105, 0.741, 0.157, 0.173, 0.140),
-            (0.106, -0.022, 0.763, 0.193, 0.159, 0.162),
-            (0.001, 0.157, 0.724, 0.143, 0.113, 0.121),
-        )
-    ):
-        m.ellipsoid(
-            x, y, z, rx, ry, rz, PREFIX + ("bag" if j % 2 else "bag_light"), 10, 4
-        )
-        m.frustum(
-            x + 0.026, y - 0.021, z + rz * 0.83, 0.028, 0.043, 0.041, PREFIX + "bag", 7
-        )
-    add(m, (-0.264, -0.195, -0.041, 0.155, 0.740, 0.874), "paper")
-    if n == 53:
-        reflect(m, 0.012, -0.016)
-    return m
-
-
 def advert(n):
     m = Mesh()
     for x in (-0.346, 0.346):
@@ -429,8 +372,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         m = advert(n)
         description = "Physical A-frame advert board with source print and supported front and rear timber legs"
     elif n in (52, 53):
-        m = wheelie(n)
-        description = "Open green refuse bin with a grounded case, wheels, supported trash bags and separate ties"
+        return full_bin.make(name,values,image,images)
     else:
         m = old_tire()
         description = (
