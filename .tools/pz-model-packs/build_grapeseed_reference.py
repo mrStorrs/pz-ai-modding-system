@@ -17,6 +17,7 @@ import grapeseed_road_signs
 import grapeseed_facade_letters
 import grapeseed_shop_boards
 import grapeseed_mascot
+import grapeseed_low_fences
 import grapeseed_privacy_fences
 import grapeseed_picket_fences
 import grapeseed_hanging_shoes
@@ -41,6 +42,7 @@ LIVE = (
     / PACK_ID
 )
 FIXED = (
+    *grapeseed_low_fences.NAMES,
     *grapeseed_privacy_fences.NAMES,
     *grapeseed_picket_fences.NAMES,
     *grapeseed_hanging_shoes.NAMES,
@@ -53,6 +55,7 @@ FIXED = (
     *grapeseed_utility_fixtures.NAMES,
 )
 STAGES = (
+    ("low-fences", grapeseed_low_fences),
     ("privacy-fences", grapeseed_privacy_fences),
     ("picket-fences", grapeseed_picket_fences),
     ("hanging-shoes", grapeseed_hanging_shoes),
@@ -168,7 +171,7 @@ def build(output):
             atlas_width = 1024
             if module in (grapeseed_mascot, grapeseed_station_fixtures, grapeseed_hanging_shoes, grapeseed_utility_fixtures):
                 atlas_width = 256
-            elif module in (grapeseed_picket_fences, grapeseed_privacy_fences):
+            elif module in (grapeseed_picket_fences, grapeseed_privacy_fences, grapeseed_low_fences):
                 atlas_width = 512
             atlas = Atlas(
                 textures,
@@ -181,6 +184,7 @@ def build(output):
                     grapeseed_floor_placeables,
                     grapeseed_picket_fences,
                     grapeseed_privacy_fences,
+                    grapeseed_low_fences,
                     grapeseed_paperco_machines,
                     grapeseed_hanging_shoes,
                 )
