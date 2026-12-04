@@ -95,11 +95,13 @@ _PROPS = {
 def _water_field(source):
     key = PREFIX + "water_source"
     field = Image.new("RGBA", SOURCE_SIZE, (87, 109, 112, 255))
-    polygon = ((192, 217), (275, 259), (128, 333), (38, 291))
+    polygon = ((191, 209), (281, 252), (128, 327), (38, 283))
 
-    def inside(x, y):
+    fixture = ((209, 223), (230, 209), (268, 228), (268, 236), (250, 250), (209, 231))
+
+    def inside(points, x, y):
         hit = False
-        for (ax, ay), (bx, by) in zip(polygon, polygon[1:] + polygon[:1]):
+        for (ax, ay), (bx, by) in zip(points, points[1:] + points[:1]):
             if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
                 hit = not hit
         return hit
@@ -108,11 +110,15 @@ def _water_field(source):
     out = field.load()
     for y in range(SOURCE_SIZE[1]):
         for x in range(SOURCE_SIZE[0]):
-            if not inside(x + 0.5, y + 0.5):
+            if not inside(polygon, x + 0.5, y + 0.5):
                 continue
             r, g, b, a = src[x, y]
-            blue = a > 180 and g >= r + 8 and b >= r + 8
+            blue = a > 180 and g >= r and b >= r
             petal = a > 180 and r >= g * 1.18 and b >= g * 1.12
+            if not petal and inside(fixture, x + 0.5, y + 0.5):
+                # Borrow submerged mosaic from directly inboard of the modeled spout.
+                r, g, b, a = src[x - 22, y + 17]
+                blue = a > 180 and g >= r and b >= r
             if blue or petal:
                 out[x, y] = (r, g, b, 255)
     field.info["kind"] = "source-derived spa water surface"
@@ -436,14 +442,12 @@ def _fixture(
             "east": steel,
         },
     )
-    # Compact rectangular controls enter the rim fixture instead of floating beside it.
-    for x, mat in ((1.07, navy), (1.20, teal), (1.33, gold)):
-        _disk_rings(
+    # The two raised control bars run across the housing at opposite ends.
+    for x, finish in ((0.985, navy), (1.305, purple)):
+        _box(
             mesh,
-            (x, -0.210, RIM_Z + 0.306),
-            ((-0.015, 0.018), (0.012, 0.018)),
-            (mat, mat, mat),
-            8,
+            (x, x + 0.046, -0.310, -0.106, RIM_Z + 0.293, RIM_Z + 0.340),
+            dict.fromkeys(("bottom", "top", "south", "north", "west", "east"), finish),
         )
     _box(
         mesh,
@@ -570,13 +574,12 @@ def _build_whole(source, images):
             dark,
         ),
     ):
-        mesh.face(
-            pts,
-            mat,
-            [_project_uv(p) for p in pts]
-            if mat.startswith(PREFIX + "source_wood")
-            else None,
-        )
+        if mat == side and (all(p[0] == x0 for p in pts) or all(p[1] == y0 for p in pts)):
+            # The original ISO only exposes two apron faces. Use the opposite board for each hidden face.
+            surface_uv = [_project_uv((x0 + x1 - x, y0 + y1 - y, z)) for x, y, z in pts]
+        else:
+            surface_uv = [_project_uv(p) for p in pts]
+        mesh.face(pts, mat, surface_uv)
     mesh.face(
         [
             (x0, y1, BOTTOM_Z),
@@ -653,8 +656,10 @@ def _build_whole(source, images):
     corners = [(ix0, iy0), (ix1, iy0), (ix1, iy1), (ix0, iy1)]
 
     def uv_for(x, y, z):
-        u = 192 + 64 * (x - y)
-        v = 224 + 32 * (x + y) - CAMERA_K * z
+        across = (x - ix0) / (ix1 - ix0)
+        along = (y - iy0) / (iy1 - iy0)
+        u = 191 + 90 * across - 153 * along
+        v = 209 + 43 * across + 74 * along + across * along
         return (u / (SOURCE_SIZE[0] - 1), v / (SOURCE_SIZE[1] - 1))
 
     top = [(x, y, WATER_Z) for x, y in corners]
