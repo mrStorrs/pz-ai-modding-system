@@ -5,11 +5,11 @@ from math import cos, sin, tau
 from PIL import Image
 
 from grapeseed_garden_bench_plants.geometry import (
-    K, PALETTE, canvas_canopy, color, crown_root, join, paint_materials, plant_pot, position, pot_finish, ring, screen, sculpture
+    K, PALETTE, canvas_canopy, color, crown_root, join, paint_materials, plant_pot, position, pot_finish, ring, screen
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
-from . import bear, bert, gnome_stock
+from . import bear, bert, gnome_stock, mounted
 from model_geometry import Mesh
 
 OWNER = "42Grapeseed"
@@ -278,29 +278,6 @@ def tabletop_flowers(m,n,z):
     return roots
 
 
-def gnome(m,n,values,image):
-    if n in (5,6):
-        x,y,_=position(65,215,0)
-        m.frustum(x,y,0,.026,.015,.63,color("frame"),6)
-        m.ellipsoid(x,y,.60,.244,.184,.149,color("flamingo"),10,3)
-        t=-1
-        tail=(x+.136,y-.080,.628)
-        m.segment(tail,(x+.258,y-.154,.665),.058,color("pink_dark"),7)
-        neck=(x+t*.102,y-t*.09,.657)
-        tip=(x+t*.196,y-t*.181,.940)
-        m.segment(neck,tip,.040,color("flamingo"),8)
-        m.ellipsoid(*tip,.065,.056,.050,color("flamingo"),8,3)
-        m.segment(tip,(tip[0]+t*.023,tip[1]-t*.034,tip[2]-.102),.032,color("beak"),6)
-        u,v=screen((x,y,.57))
-        statue=Mesh()
-        _,v_floor=screen((x,y,0))
-        sculpture(statue,u,v_floor+4,.885)
-        m.add(statue.transformed(dz=.601))
-    if n == 6:
-        cx=position(64,220,0)[0]-position(64,220,0)[1]
-        m.faces=[([(y+cx,x-cx,z) for x,y,z in ps[::-1]],k,uv[::-1]) for ps,k,uv in m.faces]
-
-
 def wood_panels(m,name,props,art):
     group,west=PANELS[name]
     cells=((0,0),(0,1)) if west else ((0,0),(1,0))
@@ -375,8 +352,7 @@ def make(owner,name,props,values,image,materials,art):
     elif n in gnome_stock.STAMPS:
         return gnome_stock.make(name,values,image,art,materials)
     elif n in (5,6):
-        gnome(m,n,values,image)
-        description="Fitted gnome figures with modeled hats, faces, beards and shoes"
+        return mounted.make(name,values,image,art,materials)
     elif n in (10,11,12):
         roots=tabletop_flowers(m,n,tabletop)
         description="Individual pots with recessed soil and original flowers arranged on the tabletop"
