@@ -1,14 +1,12 @@
 """Two-cell sand garden with a flowering tree and a mounted lantern."""
 
+from itertools import pairwise
 from math import cos, sin, tau
-from random import Random
 
-from PIL import Image
-
+import numpy as np
 from estate_tabletop.light_arsenal_counter_s import _reflect_diagonal
-from mesh_clip import partition
 from model_geometry import Mesh
-
+from PIL import Image
 
 NAMES = {f"robin_furniture_light01_{i}" for i in range(28, 32)}
 SURFACE = 0.43376
@@ -52,105 +50,222 @@ def lantern(mesh, x, y, m):
         mesh.face([roof[i], roof[j], cap[j], cap[i]], m["beam"])
 
 
-def flowering_tree(mesh, m):
-    trunk = [
-        ((0.377, 0.004, 0.417), (0.407, -0.025, 0.760), 0.037),
-        ((0.407, -0.025, 0.760), (0.344, 0.016, 1.199), 0.030),
-        ((0.344, 0.016, 1.199), (0.387, -0.028, 1.548), 0.024),
-        ((0.387, -0.028, 1.548), (0.315, -0.014, 1.894), 0.018),
-        ((0.315, -0.014, 1.894), (0.385, 0.005, 2.238), 0.011),
-    ]
-    for a, b, radius in trunk:
-        mesh.segment(a, b, radius * 1.17, m["bark"], 7)
-        mesh.ellipsoid(*a, radius * 1.12, radius * 1.12, radius * 1.46, m["bark"], 6, 3)
-    boughs = [
-        ((0.404, -0.024, 0.77), (0.152, 0.011, 1.055), (-0.122, 0.052, 1.382)),
-        ((0.357, 0.009, 1.115), (0.651, -0.069, 1.325), (0.949, -0.033, 1.493)),
-        ((0.362, 0.001, 1.326), (0.188, -0.111, 1.488), (-0.086, -0.146, 1.678)),
-        ((0.386, -0.027, 1.542), (0.557, 0.047, 1.695), (0.814, 0.079, 1.892)),
-        ((0.330, -0.015, 1.829), (0.153, -0.018, 1.930), (0.102, 0.011, 2.121)),
-        ((0.347, -0.004, 2.055), (0.481, 0.070, 2.194), (0.495, 0.060, 2.340)),
-    ]
-    rng = Random(1628)
-    for i, (a, b, c) in enumerate(boughs):
-        mesh.segment(a, b, 0.026 - i * 0.002, m["bark"], 7)
-        mesh.segment(b, c, 0.017 - i * 0.001, m["bark"], 6)
-        mesh.ellipsoid(*b, 0.014, 0.014, 0.019, m["bark"], 5, 2)
-        for j, direction in enumerate((-1, 1, -1, 1)):
-            offset = 0.14 + 0.23 * j
-            start = tuple(b[k] * (1 - offset) + c[k] * offset for k in range(3))
-            tip = (
-                start[0] + direction * rng.uniform(0.07, 0.205),
-                start[1] + (-1) ** (i + j) * rng.uniform(0.08, 0.23),
-                start[2] + rng.uniform(0.078, 0.205),
-            )
-            mesh.segment(start, tip, 0.0067, m["bark"], 5)
-            end = (
-                tip[0] + (tip[0] - start[0]) * 0.28,
-                tip[1] + (tip[1] - start[1]) * 0.22,
-                tip[2] + 0.065,
-            )
-            mesh.segment(tip, end, 0.004, m["twig"], 5)
-            bloom(mesh, end, m, i + j)
-            point = tuple(start[k] + 0.66 * (tip[k] - start[k]) for k in range(3))
-            bloom(mesh, point, m, i + j + 13, 0.72)
-        bloom(mesh, c, m, i)
-    bloom(mesh, trunk[-1][1], m, 0)
-    for x, y, z in (
-        (0.155, 0.068, 0.441),
-        (0.556, 0.185, 0.436),
-        (0.528, -0.173, 0.438),
-        (0.264, -0.179, 0.441),
-    ):
-        stem = (0.377, 0.004, 0.482)
-        joint = (0.56 * x + 0.44 * stem[0], 0.56 * y + 0.44 * stem[1], 0.445)
-        mesh.segment(stem, joint, 0.033, m["bark"], 7)
-        mesh.segment(joint, (x, y, z), 0.018, m["twig"], 6)
-        mesh.ellipsoid(x, y, z, 0.11, 0.069, 0.024, m["moss"], 8, 3)
-        mesh.ellipsoid(
-            x + 0.059, y + 0.037, z + 0.008, 0.061, 0.043, 0.023, m["root_stone"], 7, 3
-        )
-
-
-def bloom(mesh, pos, m, variation, scale=1.0):
-    x, y, z = pos
-    radius = 0.025 * scale
-    mesh.ellipsoid(
-        x, y, z, radius * 0.87, radius * 0.87, radius * 0.80, m["pink"], 5, 2
+def tree_point(sx, sy, depth):
+    across = (sx - 64) / 64
+    return (
+        (depth + across) * 0.5,
+        (depth - across) * 0.5,
+        (224 + 32 * depth - sy) / 78.383666,
     )
-    heading = variation * 2.399963
-    for petal in range(5):
-        angle = tau * petal / 5 + 0.18 * (variation % 4)
-        outward = radius * 1.04 * cos(angle)
-        mesh.ellipsoid(
-            x + outward * cos(heading),
-            y + outward * sin(heading),
-            z + radius * 1.07 * sin(angle),
-            radius * 0.79,
-            radius * 0.76,
-            radius * 0.86,
-            m["pink"] if (variation + petal) % 4 == 0 else m["petal"],
-            5,
-            2,
+
+
+def blossom(mesh, tip, mats, heading, size):
+    # Each petal has two folded sides, so a flower keeps its shape in reverse.
+    x, y, z = tip
+    turn = heading * 2.39996
+    tilt = 0.30 + (0.5 + 0.5 * sin(heading * 1.47)) * 0.93
+
+    def point(a, b, h):
+        v = b * cos(tilt) - h * sin(tilt)
+        return (
+            x + a * cos(turn) - v * sin(turn),
+            y + a * sin(turn) + v * cos(turn),
+            z + b * sin(tilt) + h * cos(tilt),
         )
 
+    for petal in range(5):
+        a = petal * tau / 5 + heading * 0.25
 
-def build(m):
-    mesh = Mesh()
-    mesh.box(-0.44, 1.454, -0.384, 0.373, 0.289, 0.409, m["board"])
-    for x0, x1 in ((-0.418, -0.091), (1.121, 1.431)):
-        mesh.box(x0, x1, -0.366, 0.355, 0, 0.319, m["board"])
-    mesh.box(-0.448, 1.460, -0.390, 0.381, 0.402, 0.430, m["trim"])
-    mesh.box(-0.422, 1.435, -0.365, 0.357, 0.423, SURFACE, m["sand"])
-    tree = Mesh()
-    flowering_tree(tree, m)
-    for points, surface, uv in tree.faces:
-        moved = [
-            (0.377 + (x - 0.377) * 1.41, y * 1.17, SURFACE + (z - SURFACE) * 0.81)
-            for x, y, z in points
+        def local(s, t, h, a=a):
+            return point(
+                size * (s * cos(a) - t * sin(a)),
+                size * (s * sin(a) + t * cos(a)),
+                size * h,
+            )
+
+        outline = [
+            local(0.08, 0, 0),
+            local(0.69, -0.34, 0.15),
+            local(1.06, 0, 0.32),
+            local(0.69, 0.34, 0.15),
         ]
-        mesh.face(moved, surface, uv)
-    lantern(mesh, 1.14, 0.037, m)
+        top = local(0.62, 0, 0.29)
+        for i, p in enumerate(outline):
+            q = outline[(i + 1) % 4]
+            mesh.face(
+                (p, q, top), mats["petal" if (i + petal + heading) % 4 else "pink"]
+            )
+        mesh.face(outline[::-1], mats["pink"])
+    mesh.ellipsoid(
+        x, y, z + 0.002, size * 0.20, size * 0.20, size * 0.16, mats["pollen"], 4, 2
+    )
+
+
+def flowering_tree(mesh, m):
+    root = (78, 195, 0.19)
+    spine = [
+        root,
+        (78, 185, 0.19),
+        (77, 172, 0.18),
+        (80, 159, 0.19),
+        (85, 147, 0.21),
+        (84, 134, 0.24),
+        (78, 122, 0.19),
+        (80, 112, 0.21),
+        (82, 105, 0.15),
+        (79, 97, 0.12),
+        (76, 89, 0.10),
+        (79, 82, 0.05),
+        (75, 73, 0.01),
+        (69, 61, -0.08),
+    ]
+    limbs = [
+        [
+            spine[2],
+            (68, 160, 0.05),
+            (60, 153, -0.06),
+            (48, 149, -0.18),
+            (35, 144, -0.29),
+            (23, 140, -0.38),
+            (11, 133, -0.48),
+        ],
+        [spine[3], (74, 150, 0.36), (71, 144, 0.44), (68, 139, 0.50)],
+        [
+            spine[3],
+            (89, 148, 0.04),
+            (99, 143, -0.10),
+            (110, 141, -0.21),
+            (122, 138, -0.30),
+            (138, 126, -0.40),
+        ],
+        [spine[4], (100, 145, 0.38), (112, 147, 0.47), (127, 152, 0.62)],
+        [spine[5], (90, 128, 0.31), (89, 122, 0.43)],
+        [
+            spine[6],
+            (66, 114, 0.06),
+            (59, 109, -0.09),
+            (51, 101, -0.20),
+            (38, 95, -0.34),
+        ],
+        [spine[8], (93, 104, 0.31), (103, 100, 0.45), (115, 96, 0.56), (122, 94, 0.60)],
+        [spine[10], (69, 87, 0.25), (61, 82, 0.38), (53, 80, 0.45)],
+        [spine[11], (82, 80, -0.11), (88, 73, -0.26)],
+    ]
+
+    def branch(path, r0, r1):
+        for i, (a, b) in enumerate(pairwise(path)):
+            f = i / max(1, len(path) - 2)
+            mesh.segment(
+                tree_point(*a),
+                tree_point(*b),
+                r0 * (1 - f) + r1 * f,
+                m["bark" if r0 > 0.010 else "twig"],
+                7 if r0 > 0.014 else 5,
+            )
+
+    branch(spine, 0.050, 0.008)
+    for i, path in enumerate(limbs):
+        branch(path, 0.025 if i < 7 else 0.014, 0.005)
+    sprays = [
+        (0, 1, 63, 145),
+        (0, 2, 48, 141),
+        (0, 3, 50, 130),
+        (0, 4, 31, 150),
+        (0, 5, 26, 137),
+        (1, 1, 70, 137),
+        (2, 2, 97, 134),
+        (2, 3, 107, 125),
+        (2, 4, 126, 131),
+        (3, 2, 117, 156),
+        (3, 3, 125, 145),
+        (4, 1, 92, 128),
+        (5, 2, 43, 105),
+        (5, 3, 53, 99),
+        (5, 1, 64, 107),
+        (6, 1, 99, 96),
+        (6, 2, 102, 109),
+        (6, 3, 113, 91),
+        (7, 1, 61, 89),
+        (7, 2, 69, 85),
+        (8, 1, 83, 87),
+    ]
+    tips = []
+    for i, (limb, j, x, y) in enumerate(sprays):
+        a = limbs[limb][j]
+        b = (x, y, a[2] + 0.17 * sin(i * 2.4))
+        branch([a, b], 0.006, 0.004)
+        tips.append(b)
+    tips.extend(path[-1] for path in limbs)
+    tips.extend(
+        [
+            spine[-1],
+            spine[-2],
+            spine[-3],
+            limbs[0][2],
+            limbs[2][2],
+            limbs[5][2],
+            limbs[6][2],
+        ]
+    )
+    for i, t in enumerate(tips):
+        blossom(mesh, tree_point(*t), m, i, 0.054 if i % 4 else 0.063)
+        if i % 3:
+            a = (t[0] + 2.5 * cos(i), t[1] - 2.3, t[2] + 0.065 * sin(i + 1))
+            branch([t, a], 0.004, 0.004)
+            blossom(mesh, tree_point(*a), m, i + 17, 0.043)
+    base = tree_point(*root)
+    for i, (sx, sy, rad) in enumerate(
+        [(70, 202, 0.112), (86, 192, 0.105), (96, 195, 0.086), (68, 194, 0.077)]
+    ):
+        delta = (sx - 64) / 64
+        depth = (sy - 224 + 78.383666 * (SURFACE + 0.038)) / 32
+        pos = ((depth + delta) / 2, (depth - delta) / 2, SURFACE + 0.026)
+        mesh.segment(base, pos, 0.024, m["bark"], 7)
+        mesh.ellipsoid(*pos, rad, rad * 0.82, rad * 0.56, m["moss"], 9, 4)
+        for j in range(4):
+            a = i + j * 1.7
+            mesh.ellipsoid(
+                pos[0] + rad * 0.53 * cos(a),
+                pos[1] + rad * 0.49 * sin(a),
+                pos[2] + rad * 0.37,
+                rad * 0.29,
+                rad * 0.26,
+                rad * 0.16,
+                m["lichen"],
+                6,
+                2,
+            )
+
+
+def build(m, half):
+    mesh = Mesh()
+    lo, hi = (-0.44, 0.4999) if half == 0 else (0.5001, 1.454)
+    mesh.box(lo, hi, -0.384, 0.373, 0.289, 0.409, m["board"])
+    x0, x1 = ((-0.418, -0.091), (1.121, 1.431))[half]
+    mesh.box(x0, x1, -0.366, 0.355, 0, 0.319, m["pedestal"])
+    mesh.box(
+        lo - (0.008 if not half else 0),
+        hi + (0.006 if half else 0),
+        -0.390,
+        0.381,
+        0.402,
+        0.430,
+        m["trim"],
+    )
+    mesh.box(
+        lo + (0.018 if not half else 0),
+        hi - (0.019 if half else 0),
+        -0.365,
+        0.357,
+        0.423,
+        SURFACE,
+        m["sand"],
+    )
+    if half == 0:
+        flowering_tree(mesh, m)
+    else:
+        lantern(mesh, 1.14, 0.037, m)
+        mesh.ellipsoid(1.14, 0.037, 0.773, 0.017, 0.017, 0.012, m["pink"], 6, 2)
     for x, y, radius in (
         (-0.26, 0.13, 0.054),
         (-0.171, 0.08, 0.044),
@@ -160,8 +275,10 @@ def build(m):
         (1.303, -0.14, 0.056),
         (1.28, 0.187, 0.045),
     ):
+        if (x > 0.5) != bool(half):
+            continue
         mesh.ellipsoid(
-            x, y, SURFACE + 0.013, radius, radius * 0.80, 0.023, m["stone"], 7, 3
+            x, y, SURFACE + 0.013, radius, radius * 0.87, 0.037, m["stone"], 7, 3
         )
     for x, y in (
         (-0.03, 0.25),
@@ -170,6 +287,8 @@ def build(m):
         (0.63, -0.108),
         (1.22, 0.228),
     ):
+        if (x > 0.5) != bool(half):
+            continue
         mesh.ellipsoid(x, y, SURFACE + 0.002, 0.026, 0.016, 0.007, m["petal"], 5, 2)
     return mesh
 
@@ -184,7 +303,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         "beam": (76, 48, 27),
         "paper": (223, 201, 177),
         "stone": (231, 226, 207),
-        "moss": (103, 115, 63),
+        "moss": (81, 82, 38),
+        "lichen": (143, 145, 80),
+        "pollen": (169, 93, 87),
         "bark": (118, 105, 88),
         "twig": (139, 118, 105),
         "root_stone": (143, 136, 112),
@@ -192,22 +313,49 @@ def make(owner, name, props, values, image, images, source_art=None):
         "pink": (216, 146, 163),
     }
     mats = {label: f"estate_sand_garden_{label}" for label in palette}
-    for label, rgb in palette.items():
-        images[mats[label]] = Image.new("RGBA", (2, 2), (*rgb, 255))
-    sand = Image.new("RGBA", (64, 32))
-    for x in range(sand.width):
-        for y in range(sand.height):
-            rake = round(6 * sin(y * 1.63 + 0.31 * sin(x * 0.17)))
-            grain = (13 * x + 19 * y + x * y * 3) % 11 - 5
-            sand.putpixel((x, y), (*(c + rake + grain for c in palette["sand"]), 255))
-    images[mats["sand"]] = sand
-    mesh = build(mats)
+    if not source_art or not NAMES.issubset(source_art):
+        raise ValueError("All four sand garden source tiles are required")
+    ref = Image.new("RGBA", (192, 288))
+    for index, n in enumerate(
+        ("robin_furniture_light01_30", "robin_furniture_light01_31")
+    ):
+        v, p = source_art[n]
+        ref.alpha_composite(p, (v[4] + index * 64, v[5] + index * 32))
+    regions = {
+        "board": (18, 202, 37, 216),
+        "trim": (13, 184, 53, 209),
+        "sand": (37, 177, 73, 204),
+        "beam": (119, 188, 149, 220),
+        "paper": (122, 196, 144, 217),
+        "stone": (40, 175, 65, 187),
+        "moss": (64, 185, 103, 206),
+        "lichen": (64, 185, 103, 206),
+        "bark": (74, 166, 83, 189),
+        "twig": (40, 141, 68, 157),
+        "petal": (10, 60, 150, 175),
+        "pink": (10, 60, 150, 175),
+        "pollen": (10, 60, 150, 175),
+    }
+    for label, region in regions.items():
+        key = mats[label]
+        if key in images:
+            continue
+        pixels = np.array(ref.crop(region), dtype=int)
+        error = ((pixels[:, :, :3] - palette[label]) ** 2).sum(axis=2)
+        error[pixels[:, :, 3] < 220] = 1000000
+        y, x = np.unravel_index(error.argmin(), error.shape)
+        yy = np.clip(np.arange(-4, 4) + y, 0, pixels.shape[0] - 1)
+        xx = np.clip(np.arange(-5, 5) + x, 0, pixels.shape[1] - 1)
+        patch = pixels[yy[:, None], xx].copy()
+        patch[error[yy[:, None], xx] > error[y, x] + 1300] = pixels[y, x]
+        images[key] = Image.fromarray(patch.astype("uint8"))
+    mats["pedestal"] = "estate_sand_garden_pedestal"
+    images[mats["pedestal"]] = ref.crop((19, 205, 35, 222))
     gx, gy = map(int, props["SpriteGridPos"].split(","))
-    cells = ((0, 0), (1, 0))
+    mesh = build(mats, gx + gy)
     if props["Facing"] == "E":
         mesh = _reflect_diagonal(mesh)
-        cells = ((0, 0), (0, 1))
-    owned = partition(mesh.transformed(dx=-gx, dy=-gy), dict(props, _GridCells=cells))
+    owned = mesh.transformed(dx=-gx, dy=-gy)
     return (
         owned,
         "Two-cell sand garden with an open pedestal base, rooted flowering tree, white stones and a framed lantern.",
