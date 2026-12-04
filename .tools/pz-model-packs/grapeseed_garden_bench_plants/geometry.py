@@ -299,7 +299,7 @@ def cover(m):
 
 def dense_topiary(m,root,n):
     x,y,soil,r,u,v=root
-    rx,ry,height={14:(.171,.184,.482),34:(.223,.183,1.03),35:(.278,.302,.75)}[n]
+    rx,ry,height={34:(.223,.183,1.03),35:(.278,.302,.75)}[n]
     z0=soil-.018
     for index in range(5):
         z=(index+.5)/5
@@ -388,6 +388,9 @@ def make(owner,name,props,values,image,materials,art):
     if n in (13,23):
         from .flowering_shrubs import make as flowering_shrub
         return flowering_shrub(name,values,image,materials)
+    if n==14:
+        from .white_topiary import make as white_topiary
+        return white_topiary(name,values,image,materials)
     if n in POTS:
         raised=masonry(m,n) if 32<=n<=35 else 0
         roots=[plant_pot(m,POTS[n],raised)]
@@ -417,7 +420,7 @@ def make(owner,name,props,values,image,materials,art):
             materials[color(key)] = pot_finish(key,rgb) if key in (
                 "plastic","ceramic","ochre","terra","grey"
             ) else Image.new("RGBA",(1,1),(*rgb,255))
-    if n in (14,34,35):
+    if n in (34,35):
         dense_topiary(m,roots[0],n)
     timber={"tray_edge","tray_side","stave"}
     ceramic={"ceramic","ochre","terra","grey","plastic"}
