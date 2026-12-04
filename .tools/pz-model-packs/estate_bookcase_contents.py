@@ -8,10 +8,17 @@ K = 78.383666
 
 
 def make(index, values, image, images):
-    if index not in (49, 51):
+    if index not in (49, 51, 55):
         raise ValueError(index)
     src = Image.new("RGBA", (128, 256))
     src.alpha_composite(image, tuple(values[4:6]))
+    if index == 55:
+        src = src.transpose(Image.Transpose.FLIP_LEFT_RIGHT).transform(
+            src.size,
+            Image.Transform.AFFINE,
+            (1, 0, 2, 0, 1, 2),
+            Image.Resampling.NEAREST,
+        )
     mesh = Mesh()
 
     def project(point):
@@ -178,6 +185,51 @@ def make(index, values, image, images):
             ),
         )
         exposed = (0, 5, 13)
+    if index == 55:
+        groups = (
+            (
+                0.1379,
+                26,
+                224,
+                [
+                    (4, 14, 19, 0),
+                    (3.5, 14, 19, 0),
+                    (4, 14, 21, 0),
+                    (5, 15, 32, 0),
+                    (4, 15, 32, 0),
+                    (5, 15, 29, 0),
+                    (4, 15, 30, 0),
+                    (5, 14, 29, 0),
+                    (5, 14, 31, 0),
+                ],
+            ),
+            (
+                0.8877,
+                47,
+                154,
+                [
+                    (4, 14, 27, 0),
+                    (4, 14, 27, 0),
+                    (5, 14, 28, 0),
+                    (4, 14, 29, 0),
+                    (4, 14, 22, 0),
+                ],
+            ),
+            (
+                1.6005,
+                50,
+                98,
+                [
+                    (5, 14, 25, 0),
+                    (5, 14, 24, 0),
+                    (5, 14, 24, 0),
+                    (6, 14, 25, 0),
+                    (4, 14, 32, 0),
+                    (6, 14, 32, 0),
+                ],
+            ),
+        )
+        exposed = (0, 9, 14)
     j = 0
     for z, s, t, specs in groups:
         for span, depth, height, lean in specs:
@@ -260,6 +312,136 @@ def make(index, values, image, images):
         s, t = project(front)
         for k in range(4):
             book(100 + k, s + k * 5.1, t - k * 2.55, 4.3, 13.4, 27 + k % 2, 0.154, 0)
+    if index == 55:
+
+        def center(s, t, z):
+            x = (s - 64) / 128 + (t - 224 + K * z) / 64
+            return x, x - (s - 64) / 64
+
+        def finish(label, region):
+            key = f"estate_rf_55_{label}"
+            patch = src.crop(region)
+            valid = [p for p in patch.getdata() if p[3] >= 128]
+            if not valid:
+                raise ValueError(label)
+            patch.putdata(
+                [
+                    (*p[:3], 255) if p[3] >= 128 else (*valid[0][:3], 255)
+                    for p in patch.getdata()
+                ]
+            )
+            images[key] = patch
+            return key
+
+        def carton(label, s, t, z, w, d, h):
+            x, y = center(s, t, z)
+            a, b, c, e = (x - d, y - w, z), (x, y - w, z), (x, y, z), (x - d, y, z)
+            f, g, k, l = [(xx, yy, zz + h) for xx, yy, zz in (a, b, c, e)]
+            default = finish(
+                label + "_rear",
+                (
+                    round(s) - 2,
+                    round(t - h * K * 0.5) - 2,
+                    round(s) + 1,
+                    round(t - h * K * 0.5) + 1,
+                ),
+            )
+            for j, quad in enumerate(
+                (
+                    (a, e, c, b),
+                    (f, g, k, l),
+                    (a, b, g, f),
+                    (e, l, k, c),
+                    (a, f, l, e),
+                    (b, c, k, g),
+                )
+            ):
+                key = default
+                if j in (1, 3, 5):
+                    tl, tr, br, bl = map(project, quad)
+                    sw = max(2, round(math.dist(tl, tr)))
+                    sh = max(2, round(math.dist(tl, bl)))
+                    im = src.transform(
+                        (sw, sh),
+                        Image.Transform.QUAD,
+                        (*tl, *bl, *br, *tr),
+                        Image.Resampling.NEAREST,
+                    )
+                    bg = images[default].getpixel((0, 0))
+                    im.putdata(
+                        [(*p[:3], 255) if p[3] > 128 else bg for p in im.getdata()]
+                    )
+                    key = f"estate_rf_55_{label}_{j}"
+                    images[key] = im
+                mesh.face(quad, key, [(0, 0), (1, 0), (1, 1), (0, 1)])
+            return x - d / 2, y - w / 2
+
+        carton("parcel", 67, 206, 0.1379, 0.25, 0.25, 0.31)
+        carton("keepsake_case", 28, 108, 1.6005, 0.304, 0.251, 0.132)
+        base = 0.8877
+        for j in range(4):
+            z = base + j * 0.053
+            cx, cy = carton(
+                f"paperback_{j}", 26, 165 - j * 0.053 * K, z, 0.275, 0.217, 0.053
+            )
+
+        def oval(cx, cy, cz, rx, ry, rz, material):
+            rings = []
+            for lat in range(1, 8):
+                a = math.pi * (lat / 8 - 0.5)
+                rings.append(
+                    [
+                        (
+                            cx + rx * math.cos(a) * math.cos(k * math.tau / 12),
+                            cy + ry * math.cos(a) * math.sin(k * math.tau / 12),
+                            cz + rz * math.sin(a),
+                        )
+                        for k in range(12)
+                    ]
+                )
+            for k in range(12):
+                n = (k + 1) % 12
+                mesh.face([(cx, cy, cz - rz), rings[0][n], rings[0][k]], material)
+                mesh.face([rings[-1][k], rings[-1][n], (cx, cy, cz + rz)], material)
+            for low, high in zip(rings, rings[1:]):
+                for k in range(12):
+                    n = (k + 1) % 12
+                    mesh.face([low[k], low[n], high[n], high[k]], material)
+
+        wool = finish("wool", (23, 134, 28, 138))
+        face = finish("face", (18, 131, 20, 134))
+        z = base + 4 * 0.053
+        for dx in (-0.046, 0.046):
+            for dy in (-0.03, 0.03):
+                mesh.segment(
+                    (cx + dx, cy + dy, z), (cx + dx, cy + dy, z + 0.059), 0.014, face, 7
+                )
+        oval(cx, cy, z + 0.089, 0.093, 0.055, 0.058, wool)
+        oval(cx - 0.062, cy + 0.044, z + 0.133, 0.049, 0.037, 0.044, wool)
+        oval(cx - 0.071, cy + 0.068, z + 0.125, 0.030, 0.027, 0.029, face)
+        oval(cx + 0.085, cy - 0.012, z + 0.122, 0.023, 0.018, 0.024, wool)
+        cx, cy = center(74, 141, base)
+        pot = finish("ceramic", (71, 132, 74, 138))
+        soil = finish("soil", (72, 120, 75, 122))
+        plant = finish("cactus", (71, 108, 76, 116))
+        mesh.frustum(cx, cy, base, 0.052, 0.073, 0.218, pot, 12)
+        mesh.frustum(cx, cy, base + 0.218, 0.067, 0.067, 0.005, soil, 12)
+        z = base + 0.223
+        for dx, dy, dz, rx, ry, rz in [
+            (0, 0, 0.08, 0.045, 0.034, 0.093),
+            (0.016, 0.024, 0.202, 0.035, 0.023, 0.067),
+            (-0.013, 0.053, 0.122, 0.034, 0.025, 0.065),
+            (0.032, -0.038, 0.133, 0.032, 0.023, 0.064),
+        ]:
+            oval(cx + dx, cy + dy, z + dz, rx, ry, rz, plant)
+        reflected = Mesh()
+        for pts, key, uv in mesh.faces:
+            reflected.face(
+                [(y + 0.0078125, x + 0.0546875, z) for x, y, z in pts[::-1]],
+                key,
+                uv[::-1],
+            )
+        mesh = reflected
     return (
         mesh,
         "Three rows of individually source-textured volumes on the stocked bookcase.",

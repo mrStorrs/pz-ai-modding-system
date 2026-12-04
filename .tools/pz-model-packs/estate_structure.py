@@ -21,7 +21,7 @@ from source_assets import tiledefs
 
 OWNER = "Estate 39"
 GROUPS = {
-    "robin_furniture01": (9, 11, 13, 15, 17, 19, 43, 45, 49, 51, 53, *LOCKER_CONTENT_INDICES),
+    "robin_furniture01": (9, 11, 13, 15, 17, 19, 43, 45, 49, 51, 53, 55, *LOCKER_CONTENT_INDICES),
     "robin_roof01": (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 17, 18, 19, 22, 23, 26, 27, 28, 29, 33, 43, 44),
     "robin_roof_01a": (
         2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22,
@@ -242,7 +242,7 @@ def make(owner, name, props, values, image, images, source_art):
             return wardrobe_contents(index, values, image, images)
         if index in (43, 45):
             return shoe_contents(index, values, image, images)
-        if index in (49, 51):
+        if index in (49, 51, 55):
             return bookcase_contents(index, values, image, images)
         if index == 53:
             return corner_bookcase_contents(index, values, image, images)
