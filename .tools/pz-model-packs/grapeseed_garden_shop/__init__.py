@@ -11,6 +11,7 @@ NAMES = tuple(SOURCE)
 DARK_PLANTERS = tuple(f"location_garden_goods_01_{i}" for i in range(24,30))
 SOURCE_MEMBERS = {
     **dict.fromkeys(DARK_PLANTERS, DARK_PLANTERS),
+    **{f"location_garden_goods_01_{i}": (f"location_garden_goods_01_{i}", "location_garden_goods_01_10") for i in (32,33)},
     "location_garden_goods_01_40": tuple(f"location_garden_goods_01_{i}" for i in (40,41,23)),
     "location_garden_goods_01_41": tuple(f"location_garden_goods_01_{i}" for i in (40,41,23,10,12)),
     "location_garden_goods_01_38": tuple(f"location_garden_goods_01_{i}" for i in (38,39,40)),

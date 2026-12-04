@@ -9,7 +9,7 @@ from grapeseed_garden_bench_plants.geometry import (
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
-from . import bear, bert, birdbath, dark_planter, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter, pallet_pots, soil_barrel, wood_shelves
+from . import bear, bert, birdbath, dark_planter, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter, pallet_pots, soil_barrel, wire_racks, wood_shelves
 from model_geometry import Mesh
 
 OWNER = "42Grapeseed"
@@ -73,13 +73,13 @@ def bag_stock(m,n):
 
 def fixture(m,n,tabletop):
     z=tabletop
-    west=n in (33,35,37)
+    west=n in (35,37)
     rx,ry=(.180,.362) if west else (.362,.180)
-    u,v={32:(51,184),33:(55,174),34:(73,173),35:(73,183),
+    u,v={34:(73,173),35:(73,183),
          36:(50,184),37:(54,174)}[n]
     dx,dy,_=position(u,v-(rx+ry)*32-1,z)
-    upper={32:.392,33:.405,34:.407,35:.405,36:.393,37:.416}[n]
-    levels=(upper-.282,upper) if n<=33 else (.072,upper)
+    upper={34:.407,35:.405,36:.393,37:.416}[n]
+    levels=(.072,upper)
     for x in (-rx,rx):
         for y in (-ry,ry):
             box(m,x-.012,x+.012,y-.012,y+.012,z,z+upper+.091,"frame")
@@ -107,10 +107,6 @@ def fixture(m,n,tabletop):
             box(m,-rx,rx,y-.011,y+.011,h-.001,h+.022,"steel")
     m.faces=[([(x+dx,y+dy,z) for x,y,z in ps],k,uv) for ps,k,uv in m.faces]
     pots = {
-        32: ((34,122,8,.146,1), (48,126,8,.146,1), (63,132,8,.146,1),
-             (34,143,8,.146,0), (49,148,8,.146,0), (63,153,8,.146,0)),
-        33: ((40,126,8,.145,1), (57,120,8,.145,1), (72,113,8,.145,1),
-             (40,147,8,.145,0), (54,142,8,.145,0), (69,135,8,.145,0)),
         34: ((60,108,8,.149,1),),
         35: ((55,125,7,.14,1),(65,132,8,.15,1),(80,123,8,.15,1),(94,117,8,.15,1)),
         36: ((38,113,11,.233,1),(64,126,11,.232,1)),
@@ -235,7 +231,9 @@ def make(owner,name,props,values,image,materials,art):
         return pallet_pots.make(name,values,image,art,materials)
     elif n in (40,41):
         return wood_shelves.make(name,values,image,art,materials)
-    elif n in (32,33,34,35,36,37):
+    elif n in wire_racks.FRAMES:
+        return wire_racks.make(n,props,values,image,art,materials)
+    elif n in (34,35,36,37):
         roots=fixture(m,n,tabletop)
         description="Physical open shelving with fitted supports, tiered shelves and individually seated stock"
     elif n in (42,43,44,45):
