@@ -400,6 +400,12 @@ def make(owner,name,props,values,image,materials,art):
     if n in (17,18):
         from .multistem import make as multistem
         return multistem(name,values,image,materials)
+    if n==20:
+        from .needle_shrub import make as needle_shrub
+        return needle_shrub(name,values,image,materials)
+    if n==19:
+        from .golden_shrub import make as golden_shrub
+        return golden_shrub(name,values,image,materials)
     if n in POTS:
         raised=masonry(m,n) if 32<=n<=35 else 0
         roots=[plant_pot(m,POTS[n],raised)]
