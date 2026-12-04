@@ -84,6 +84,12 @@ Follow these steps for every new or rebuilt family. The rules below and
    a generator is rebuilt.
 7. Complete the verification and delivery steps below.
 
+## Pace for catalogue batches
+
+- Record the start time when picking up a design. Iterate on its own four-angle preview. Once its structure, source wear and required checks pass, queue it for integration. Each additional polish pass needs a specific visible defect or failed check.
+- Use **10 minutes on one design or two unsuccessful fixes for the same defect**, whichever comes first, as the default checkpoint. At the next action boundary, tell CJ what is failing and how many designs are installed toward the next email. Save the best candidate, comparison and remaining defect in the ledger. If the fix is still open-ended, move to the next independent design and revisit the open item before catalogue close-out.
+- Integrate ready designs from the same pack together. Run the full build, native loader, atlas budget, semantic comparison and reproducibility check on the integration. Inspect each changed design's actual exported views before installation. Count distinct designs toward the requested email interval only after verifying the live files.
+
 ## Catalogue before modeling
 
 Read the selected binary `.tiles` definitions as authoritative, checking the
