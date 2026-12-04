@@ -276,27 +276,6 @@ def sculpture(m,u,bottom,h,green=False):
     m.ellipsoid(x+.053,y+.053,h*.632,radius*.38,radius*.34,h*.042,color("skin"),6,2)
 
 
-def cover(m):
-    x,y,_=position(63,226,0)
-    for i in range(6):
-        a=i*tau/6
-        m.box(x+.192*cos(a)-.069,x+.192*cos(a)+.069,
-              y+.192*sin(a)-.069,y+.192*sin(a)+.069,0,.064,color("stone"))
-    base,mid,rim,inner,floor=(ring(x,y,z,r) for z,r in
-        ((.041,.256),(.244,.30),(.275,.309),(.272,.27),(.199,.249)))
-    m.face(base[::-1],color("light_circle"))
-    for a,b in zip((base,mid,rim,inner),(mid,rim,inner,floor)):
-        join(m,a,b,"light_circle")
-    m.face(floor,color("dark_circle"))
-    m.ellipsoid(x,y,.256,.257,.257,.145,color("dark_circle"),12,3)
-    for sign in (-1,1):
-        a=(x+sign*.215,y-sign*.215,.258)
-        b=(x+sign*.242,y-sign*.242,.290)
-        c=(x+sign*.248,y-sign*.248,.250)
-        m.segment(a,b,.013,color("light_circle"),6)
-        m.segment(b,c,.013,color("light_circle"),6)
-
-
 def dense_topiary(m,root,n):
     x,y,soil,r,u,v=root
     rx,ry,height={34:(.223,.183,1.03),35:(.278,.302,.75)}[n]
@@ -425,9 +404,8 @@ def make(owner,name,props,values,image,materials,art):
         sculpture(m,61,246,1.08)
         description="wooden flower bench beside a shaped garden gnome with distinct hat, beard and boots"
     elif n==30:
-        cover(m)
-        roots=[]
-        description="masonry foundation, finite metal collar, curved inset cover and side handles"
+        from .covered_basin import make as covered_basin
+        return covered_basin(name,values,image,materials)
     else:
         raise ValueError(name)
     for key,rgb in PALETTE.items():
