@@ -183,7 +183,9 @@ with `width-coordinate`; apply the pixel-center conversion exactly once.
   onto them. Rectify worn finishes with `nearest=True`; bilinear sampling
   averages away the sprite's grime.
   Judge a large close-up render as well as the 220 px sheets.
-  `community_filing_cabinet_pile.py` is the reference junk-pile rebuild.
+  `community_filing_cabinet_pile.py` is the reference junk-pile rebuild;
+  the pile workflow and `pile_tools.py` are under "Junk piles" in
+  `references/family-lessons.md`.
 - Native parsing and low polygon counts do not establish good visuals or
   measured runtime performance.
   Compare source art with actual OBJ previews: empty-view checks cannot detect

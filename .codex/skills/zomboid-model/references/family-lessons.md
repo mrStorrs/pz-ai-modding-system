@@ -166,3 +166,56 @@ onto hidden sides or search sideways through transparent pixels: both fold
 paint bands around the rear. Continue a clean label-free paint field across a
 periodic seam. Infer empty-container depth from the visible inner floor and
 sample inner paint only where that surface is visible through the opening.
+
+## Junk piles (Community salvage)
+
+Each rebuilt pile is a generator `community_<name>_pile.py` built on
+`fitted_parts.py`; `community_filing_cabinet_pile.py` is the reference and
+`community_wicker_chair_pile.py` a compact multi-part example. A module holds
+`NAME`, `CANVAS` (the packed values; `make` rejects other packing), `P` (named
+world dimensions), `build(p)` returning a `Model`, `classify(canvas)` and
+`masks(canvas)` (one source mask per fitted part), `labelled(p)` and
+`make(name, values, source, images)` returning `(Mesh, description)`.
+Finishes: `make_plane` rectifies visible faces (`nearest=True`, with `fill`
+for unseen texels); `weathered` and `swatch` build hidden and curved finishes
+from the part's own pixels; per-sprite key prefixes avoid first-writer
+collisions; `assemble` maps planar roles by their plane and the rest by bounds.
+
+Rebuild one pile, then integrate a batch (all from the workspace root, with
+`T=.tools/pz-model-packs/pile_tools.py`, `O=` a scratch directory):
+
+1. Name the object and its parts from the source (`python3 $T MODULE $O masks`
+   shows the masks you write). Split parts that share colours by screen
+   position (a polyline or box on the 128x256 canvas), not by colour alone.
+2. `python3 $T MODULE $O fit '[[group],[group]]' '{"part": weight}'`, coarse
+   groups first (main body, then parts resting on it, then small items), then
+   `show` and inspect `$O/overlay.png`. A stalled score usually means wrong
+   structure (a monitor facing the wrong way, posts that should run up into
+   armrests), not wrong numbers. Reject degenerate or impossible values (a
+   1 cm chair back, a footprint past the tile edge): pin a real value in
+   `fit.json` and refit the rest. Remeasure anything derived from fitted
+   faces (a screen rectangle) after refitting. `bake` writes `fit.json`
+   into `P`.
+3. Hook the sprite's scene in `community_salvage_reference.py`:
+   `from community_X_pile import make`; `mesh, _ = make(s.name, values,
+   s.source, s.images)`; `s.mesh.add(mesh)`. Several sprites share a scene
+   function, so branch on `idx`. Edit only that function: the `SCENES` table
+   follows the last one, so cutting "to the next def" deletes it. Check
+   `len(SCENES)` after editing.
+4. `python3 $T MODULE $O preview`; judge `close.png` and `views.png`.
+   Rectification below its coverage floor means the face is mostly hidden:
+   lower coverage and fill it from a visible panel. Take colours of thin parts
+   (flags, labels) from their own mask; projecting a guessed outline samples
+   whatever is behind it. Swatches drop outlines and highlights
+   (`tolerance`), or the part looks shattered.
+5. Batch: `git -C cjsCommunityTilePack3DModels worktree add
+   $PWD/.runtime/claude-worktrees/NAME -b NAME main`;
+   `build_native.py --owner UnofficialMappersCommunityTilePack
+   --update-unlinked --output WORKTREE` (about 2 min);
+   `pack_equivalence.py cjsCommunityTilePack3DModels WORKTREE` must list only
+   the batch's sprites; commit in the worktree; `source_fit.py built SPRITES
+   --pack WORKTREE` must match the generator scores; `check_reproducible.py
+   OWNER WORKTREE` must report an exact reproduction; `python3 $T $O
+   before-after SPRITES` before installing; fast-forward the pack's main
+   (live-linked), remove the worktree and branch; commit the generators to the
+   workspace by path. The rebuild queue is in `MODEL_AGENT_WORK.md`.

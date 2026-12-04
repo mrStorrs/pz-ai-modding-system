@@ -12,8 +12,8 @@ def dot(a, b):
     return sum(x * y for x, y in zip(a, b))
 
 
-def render(mesh, atlas, rear=False):
-    width, height = 220, 220
+def render(mesh, atlas, rear=False, size=220):
+    width = height = size
     image = Image.new("RGB", (width, height), (33, 38, 45))
     pixels = image.load()
     depth = [-1e9] * (width * height)
@@ -23,13 +23,14 @@ def render(mesh, atlas, rear=False):
     camera = (-0.519615, -0.69282, 0.5) if rear else (0.519615, 0.69282, 0.5)
     vertices = [p for ps, _, _ in mesh.faces for p in ps]
     xs, ys = [dot(p, u) for p in vertices], [dot(p, v) for p in vertices]
-    scale = min(190 / max(max(xs) - min(xs), 0.1), 190 / max(max(ys) - min(ys), 0.1))
+    scale = min(size * 19 / 22 / max(max(xs) - min(xs), 0.1),
+                size * 19 / 22 / max(max(ys) - min(ys), 0.1))
     midx, midy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
 
     def project(p):
         return (
-            110 + (dot(p, u) - midx) * scale,
-            110 - (dot(p, v) - midy) * scale,
+            size / 2 + (dot(p, u) - midx) * scale,
+            size / 2 - (dot(p, v) - midy) * scale,
             dot(p, camera),
         )
 
