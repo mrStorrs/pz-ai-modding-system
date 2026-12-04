@@ -361,6 +361,9 @@ def make(owner,name,props,values,image,materials,art):
     if n==0:
         from .violet_shoots import make as violet_trough
         return violet_trough(name,values,image,materials)
+    if n==1:
+        from .cream_sprays import make as cream_trough
+        return cream_trough(name,values,image,materials)
     if n<8:
         roots=bench(m,n in (0,2,4,6))
         description="four-legged wooden garden bench with raised planting tray and individual supported leaves"
