@@ -17,11 +17,11 @@ CANVAS = (128, 256)
 PADDED = (130, 258)
 K = 78.383666
 CAMERA = (0.519615, 0.69282, 0.5)
-BASE_BOUNDS = (-0.5131001, 0.5071001, -0.1220761, 0.4582760)
+BASE_BOUNDS = (-0.498, 0.498, -0.118, 0.498)
 BODY_BOTTOM = 0.060
 BODY_TOP = 0.779
 COUNTER_BOTTOM = 0.775
-COUNTER_TOP = 0.877
+COUNTER_TOP = 35 / 96 * 2.4494896
 FRONT_Y = BASE_BOUNDS[2]
 FRAME = {
     "default": (-0.4406, 0.46565, 0.1123, 0.7374),
@@ -32,9 +32,9 @@ CENTER_GAP = 0.026
 SLAT_COUNT = 12
 FACING_TRANSFORM = {
     "N": (0, 0.0, 0.0),
-    "E": (90, 0.0, -0.0062),
-    "S": (180, -0.0070, 0.0),
-    "W": (270, 0.0, -0.0158),
+    "E": (90, 0.0, 0.0),
+    "S": (180, 0.0, 0.0),
+    "W": (270, 0.0, 0.0),
 }
 COMMON_PROPS = {
     "BlocksPlacement": "",

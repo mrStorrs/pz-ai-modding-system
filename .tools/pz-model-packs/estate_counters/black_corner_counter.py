@@ -221,18 +221,30 @@ def orient(mesh, facing):
     return mesh.transformed(degrees)
 
 
-def paint_source_projection(mesh, facing, key):
+def paint_source_projection(mesh, source_art, images):
+    for facing in ("S", "N"):
+        values, image = source_art[FACING_NAMES[facing]]
+        projection(image, values, PREFIX + "source_" + facing, images)
     painted = Mesh()
     for points, material, local_uv in mesh.faces:
-        if material != "inner":
+        if material == "top":
             painted.face(points, PREFIX + material, local_uv)
             continue
+        a, b, c = points[:3]
+        normal_x = (b[1]-a[1])*(c[2]-a[2]) - (b[2]-a[2])*(c[1]-a[1])
+        normal_y = (b[2]-a[2])*(c[0]-a[0]) - (b[0]-a[0])*(c[2]-a[2])
+        if material != "inner" and abs(normal_x) + abs(normal_y) < 1e-9:
+            painted.face(points, PREFIX + material, local_uv)
+            continue
+        # Both inset doors are visible together in the south source. The reverse shows both exterior panels.
+        facing = "S" if material == "inner" or normal_x + normal_y >= 0 else "N"
+        sign = 1 if facing == "S" else -1
         uv = []
         for x, y, z in points:
-            px = 64 + 64 * (x - y)
-            py = 224 + 32 * (x + y) - CAMERA_K * z
+            px = 64 + sign * 64 * (x - y)
+            py = 224 + sign * 32 * (x + y) - CAMERA_K * z
             uv.append(((px + PAD_X - 0.5) / 255, (py + PAD_Y - 0.5) / 383))
-        painted.face(points, key, uv)
+        painted.face(points, PREFIX + "source_" + facing, uv)
     return painted
 
 
@@ -268,10 +280,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         lambda r, g, b: abs(r - g) < 8 and abs(g - b) < 8 and 130 <= r <= 190,
         (160, 160, 160),
     )
-    material = PREFIX + "source_" + facing
-    values, source = source_art[name]
-    projection(source, values, material, images)
-    mesh = paint_source_projection(orient(physical_mesh(), facing), facing, material)
+    mesh = orient(paint_source_projection(physical_mesh(), source_art, images), facing)
     if mesh.triangles() > 5000:
         raise ValueError(f"Triangle budget exceeded: {name} {mesh.triangles()}")
     return (

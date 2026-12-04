@@ -15,14 +15,13 @@ NAMES = {
 }
 K = 78.383666
 FACING = {"S": 0, "E": 270, "N": 180, "W": 90}
-SCREEN_ANCHOR_PX = {"S": (0, 0), "E": (-4, 0), "N": (-5, 4), "W": (4, 3)}
 
 # Source S corners: (59,125), (123,156), (86,175), (22,143).
-X0, X1 = -0.484, 0.516
-Y0, Y1 = -0.406, 0.172
-Z0, ZTOP = 0.12, 0.90
+X0, X1 = -0.5, 0.5
+Y0, Y1 = -0.5, 0.13
+Z0, ZTOP = 0.12, 35 / 96 * 2.4494896
 BODY_X0, BODY_X1 = X0 + 0.025, X1 - 0.025
-BODY_Y0, BODY_Y1 = Y0 + 0.025, Y1 - 0.025
+BODY_Y0, BODY_Y1 = Y0 + 0.055, Y1 - 0.014
 BODY_TOP = 0.84
 LOWER_OPENING = 0.30
 PANEL_X0, PANEL_X1 = BODY_X0 + 0.06, BODY_X1 - 0.06
@@ -484,13 +483,10 @@ def build(owner, name, props, values, image, images, source_art):
     cap_shell(mesh, mats)
     legs(mesh)
     panel(mesh, source_south, images)
-    du, dv = SCREEN_ANCHOR_PX[facing]
-    dx = (du / 64 + dv / 32) / 2
-    dy = (dv / 32 - du / 64) / 2
-    mesh = mesh.transformed(degrees=FACING[facing], dx=dx, dy=dy)
+    mesh = mesh.transformed(degrees=FACING[facing])
     return (
         mesh,
-        "Estate 39 Ro-Miku lab counter: finite 1.0 by 0.58 tile body, sampled pale steel worktop, four feet, and one recessed teal-framed ribbed front panel with a pale pull; source-facing rotation "
+        "Estate 39 Ro-Miku lab counter: finite 1.0 by 0.63 tile body, sampled pale steel worktop, four feet, and one recessed teal-framed ribbed front panel with a pale pull; source-facing rotation "
         + facing,
     )
 

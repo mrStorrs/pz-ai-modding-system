@@ -147,7 +147,8 @@ def _source_projection(mesh, name, values, image, images):
             uvs = []
             for x, y, z in points:
                 px = 64 + 64 * (x - y)
-                py = 224 + 32 * (x + y) - 78.383666 * z
+                sample_z = max(z, 0.065) if material == PREFIX + "plinth" else z
+                py = 224 + 32 * (x + y) - 78.383666 * sample_z
                 uvs.append(
                     (
                         max(0.0, min(1.0, (px - 0.5) / (source.width - 1))),
@@ -439,8 +440,27 @@ def make(owner, name, props, values, image, images, source_art=None):
     facing = props.get("Facing", NAMES[name])
     if facing != NAMES[name]:
         raise ValueError(f"Source facing changed for {name}: {facing}")
-    mesh = _rotate(mesh, facing)
-    mesh = _source_projection(mesh, name, values, image, images)
+    # The two opposing source sprites expose the inset doors and the outer case separately.
+    front_name = next(n for n, side in NAMES.items() if side == "S")
+    back_name = next(n for n, side in NAMES.items() if side == "N")
+    front = _source_projection(_rotate(mesh, "S"), front_name, *source_art[front_name], images)
+    back = _source_projection(_rotate(mesh, "N"), back_name, *source_art[back_name], images)
+    # Both perpendicular runs use a 0.63-tile top and end at the square boundary.
+    def footprint(v):
+        return 0.13 + (1.26 if v < 0 else 0.74) * v
+
+    oriented = Mesh()
+    for points, material, uv in mesh.faces:
+        oriented.face([(footprint(x), footprint(y), z) for x, y, z in points], material, uv)
+    oriented = oriented.transformed({"S": 0, "E": -90, "W": 90, "N": 180}[facing])
+    for i, (points, material, uv) in enumerate(oriented.faces):
+        if material == mats["top"]:
+            continue
+        _, face_key, face_uv = front.faces[i]
+        if face_key == material:
+            _, face_key, face_uv = back.faces[i]
+        oriented.faces[i] = (points, face_key, face_uv)
+    mesh = oriented
     return (
         mesh,
         "Estate39 source-derived one-tile L counter / two inner framed doors / "
