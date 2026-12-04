@@ -9,6 +9,7 @@ from grapeseed_garden_bench_plants.geometry import (
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
+from . import bear
 from model_geometry import Mesh
 
 OWNER = "42Grapeseed"
@@ -352,24 +353,6 @@ def hedge(m):
     m.frustum(x,y,0,.31,.36,.25,color("leaf_dark"),9)
 
 
-def bear(m):
-    x,y,_=position(62,222,0)
-    box(m,x-.371,x+.357,y-.360,y+.358,0,.49,"stone_base")
-    for j in (-1,1):
-        m.ellipsoid(x+j*.12,y+.03,.56,.127,.153,.084,color("dark_wood"),9,3)
-        m.segment((x+j*.102,y,.57),(x+j*.102,y-.018,.99),.104,color("charcoal"),8)
-    m.ellipsoid(x,y-.029,1.12,.232,.179,.291,color("blue"),11,4)
-    m.ellipsoid(x+.085,y+.110,1.03,.144,.132,.204,color("gold"),8,3)
-    for j in (-1,1):
-        m.segment((x+j*.146,y-.014,1.285),(x+j*.202,y+.032,1.012),.068,color("blue"),8)
-        m.ellipsoid(x+j*.200,y+.039,1.015,.071,.073,.077,color("ear"),7,3)
-    m.ellipsoid(x,y-.045,1.562,.173,.150,.193,color("ear"),11,4)
-    m.ellipsoid(x+.054,y+.058,1.521,.137,.123,.100,color("muzzle"),10,3)
-    m.ellipsoid(x-.011,y-.062,1.703,.167,.148,.062,color("charcoal"),10,3)
-    for j in (-1,1):
-        m.ellipsoid(x+j*.115,y-.081,1.662,.061,.063,.060,color("ear"),7,3)
-
-
 def plant_pixel(n,u,v,rgba,roots):
     r,g,b,a=rgba
     if a<125:
@@ -401,8 +384,7 @@ def make(owner,name,props,values,image,materials,art):
     roots=[]
     tabletop=.87 if "IsTableTop" in props else 0
     if name==BEAR:
-        bear(m)
-        description="Shaped bear statue with separate head, jacket, hands, and boots on a masonry plinth"
+        return bear.make(values, image, materials)
     elif n in (5,6,8,9,16,17,18,19):
         gnome(m,n,values,image)
         description="Fitted gnome figures with modeled hats, faces, beards and shoes"
