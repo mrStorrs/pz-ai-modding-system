@@ -376,6 +376,9 @@ def make(owner,name,props,values,image,materials,art):
     if n in (8,9,22):
         from .oval_shrubs import make as oval_shrub
         return oval_shrub(name,values,image,materials)
+    if n in (10,21):
+        from .branching_pots import make as branching_shrub
+        return branching_shrub(name,values,image,materials)
     if n in POTS:
         raised=masonry(m,n) if 32<=n<=35 else 0
         roots=[plant_pot(m,POTS[n],raised)]

@@ -34,9 +34,9 @@ def paint(mesh,vertices,key):
     mesh.face(vertices,key,coords)
 
 
-def branches(mesh,wood):
+def branches(mesh,wood,paths=PATHS):
     segments = []
-    for path in PATHS:
+    for path in paths:
         nodes = [point(*p) for p in path]
         rings = []
         for j,node in enumerate(nodes[:-1]):

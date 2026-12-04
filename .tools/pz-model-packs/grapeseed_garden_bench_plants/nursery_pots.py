@@ -17,6 +17,7 @@ from source_fit import K
 DIGESTS = {
     "vegetation_indoor_01_33":"1cb43fefbec5a70fb11d00ad9fda7358dce0e3abf917fd4da5e7c881f49c9011",
     "vegetation_indoor_01_34":"6e12a52ddac643d3227d27d005a8849f15d16ef0ff9d4691f60d9664f0060e82",
+    "vegetation_indoor_01_35":"0b04c8813b0848b2f418a7ffcb5624df9ee5f9e30cb5f47cd216bafa5281fdfd",
     "vegetation_foliage_01_1":"300ee9ac8319c212b33803dc20c389840b35da480f8c068eea8b3c9c991082ec",
 }
 
@@ -36,7 +37,7 @@ def pot(kind,origin,materials):
     source = stamp[y.min():y.max()+1,x.min():x.max()+1]
     h,w = source.shape[:2]
     cx = (w-1)/2
-    if kind==33:
+    if kind in (33,35):
         width,depth,du,dv,height = 1.,1.08,.64,-.45,1.084
         cv = 43.9
         levels = ((13.9,0),(15.4,2.3),(18.6,25.8),(19.8,28.1),(19.8,30.1),(17.3,30.1),(16.5,25.7))
@@ -47,6 +48,9 @@ def pot(kind,origin,materials):
     uc,vc = origin[0]+x.min()+cx+du,origin[1]+y.min()+cv+dv
     red,green,blue,alpha = source.transpose(2,0,1)
     earth = (red>green*1.06)&(green>blue*1.08)&(alpha>165)
+    if kind==35:
+        yy,xx = np.indices(red.shape)
+        earth &= (((xx-cx)/16.5)**2+((yy-16.4)/10.1)**2<1)&(red<green*1.28)
     pigment = (alpha>175)&(~earth)
     wall = filled_field(source,pigment)
     dirt = filled_field(source,earth)
