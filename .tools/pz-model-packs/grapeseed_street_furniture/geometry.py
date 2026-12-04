@@ -433,14 +433,6 @@ def make(owner, name, props, values, image, images, source_art=None):
         description = "Open green refuse bin with a grounded case, wheels, supported trash bags and separate ties"
     else:
         m = old_tire()
-        for label, rgb in (
-            ("rubber", (59, 57, 55)),
-            ("rubber_inner", (44, 44, 43)),
-            ("rubber_side", (65, 63, 60)),
-        ):
-            images["grapeseed_floor_placeables_" + label] = Image.new(
-                "RGBA", (1, 1), (*rgb, 255)
-            )
         description = (
             "Seated used tire with a hollow bore, visible tread and thick sidewalls"
         )
@@ -450,5 +442,10 @@ def make(owner, name, props, values, image, images, source_art=None):
             ([(x * sx + dx, y * sy + dy, z * sz) for x, y, z in ps], key, uv)
             for ps, key, uv in m.faces
         ]
-    paint_observed_faces(m, name, values, image, images)
+    if n == 56:
+        from grapeseed_floor_placeables.geometry import tire_finish
+
+        tire_finish(m, name, image, images)
+    else:
+        paint_observed_faces(m, name, values, image, images)
     return m, description

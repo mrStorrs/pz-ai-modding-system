@@ -89,16 +89,32 @@ def ring(m, x, y, sections, sides, closed):
         m.face(rows[0][::-1], PREFIX + sections[0][-1])
     else:
         rows.append(rows[0])
+    height = max(z for z, _, _ in sections) - sections[0][0]
+    radius = max(r for _, r, _ in sections)
     for level, (a, b) in enumerate(zip(rows, rows[1:])):
-        material = PREFIX + sections[(level + 1) % len(sections)][2]
-        z0, z1 = sections[level][0], sections[(level + 1) % len(sections)][0]
+        next_level = (level + 1) % len(sections)
+        material = PREFIX + sections[next_level][2]
+        if (
+            material.endswith("rubber_side")
+            and max(sections[level][0], sections[next_level][0])
+            < sections[0][0] + height * 0.2
+        ):
+            material = PREFIX + "rubber"
+        v = []
+        for section in (sections[level], sections[(level + 1) % len(sections)]):
+            z, r, _ = section
+            if material.endswith("rubber_side"):
+                v.append(max(0, min(1, (r / radius - 0.65) / 0.35)))
+            else:
+                v.append(1 - (z - sections[0][0]) / height)
+        v0, v1 = v
         for i in range(sides):
             j = (i + 1) % sides
             uv = [
-                (i / sides, z0),
-                ((i + 1) / sides, z0),
-                ((i + 1) / sides, z1),
-                (i / sides, z1),
+                (i / sides, v0),
+                ((i + 1) / sides, v0),
+                ((i + 1) / sides, v1),
+                (i / sides, v1),
             ]
             m.face(
                 [a[i], a[j], b[j], b[i]],
@@ -143,13 +159,42 @@ def tires(n, values):
     return m
 
 
-def tread_image():
-    tex = Image.new("RGBA", (24, 24))
-    for y in range(24):
-        for x in range(24):
-            shade = 50 + 5 * ((x + y // 3) % 3) - 6 * ((x + 2 * y) % 6 == 0)
-            tex.putpixel((x, y), (shade, shade, shade - 2, 255))
-    return tex
+def tire_finish(mesh, name, image, images):
+    # Top course is common to both stack heights. Follow its ellipse so the tread,
+    # shoulder and inner bead each sample only their own band of rubber.
+    alpha = image.getchannel("A")
+    top = alpha.point(lambda a: 255 if a >= 200 else 0).getbbox()[1]
+    xs = [x for x in range(image.width) if alpha.getpixel((x, top + 2)) >= 200]
+    center = (min(xs) + max(xs)) / 2
+    for role in ("rubber", "rubber_side", "rubber_inner"):
+        field = Image.new("RGBA", (144, 16))
+        for ix in range(field.width):
+            t = math.tau * ix / (field.width - 1) - math.pi / 4
+            horizontal = 0.85 * math.sin(t)
+            arc = math.sqrt(1 - horizontal * horizontal)
+            for iy in range(field.height):
+                v = iy / (field.height - 1)
+                if role == "rubber":
+                    x = center + 36 * horizontal
+                    y = top + 18 + 18 * arc + 2 + 14 * v
+                elif role == "rubber_side":
+                    r = 30.5 + 4.5 * v
+                    x = center + r * horizontal
+                    y = top + 19 + 0.5 * r * arc + 1.5 * v
+                else:
+                    x = center + 21 * horizontal
+                    y = top + 18 - 12 * arc + 2 + 9 * v
+                color = image.getpixel((round(x), round(y)))
+                if color[3] < 200:
+                    raise ValueError(f"{name} samples outside solid rubber on {role}")
+                rgb = color[:3]
+                field.putpixel(
+                    (ix, iy), tuple(min(255, round(c * 1.13)) for c in rgb) + (255,)
+                )
+        images[name + "_" + role] = field
+    mesh.faces = [
+        (ps, name + "_" + mat.removeprefix(PREFIX), uv) for ps, mat, uv in mesh.faces
+    ]
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -165,7 +210,10 @@ def make(owner, name, props, values, image, images, source_art=None):
         return workshop_drum(name, values, image, images)
     else:
         mesh = tires(n, values)
-        images[PREFIX + "rubber"] = tread_image()
-        label = "Stacked rubber tires with hollow centers, thick sidewalls and textured wear"
+        tire_finish(mesh, name, image, images)
+        return (
+            mesh,
+            "Stacked rubber tires with hollow centers, thick sidewalls and circumferential tread wear",
+        )
     paint_observed_faces(mesh, name, values, image, images)
     return mesh, label

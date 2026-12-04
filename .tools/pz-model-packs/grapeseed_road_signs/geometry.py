@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from statistics import median
+from random import Random
 
 from PIL import Image
 
@@ -86,17 +87,22 @@ def sign_fields(media, west):
     return points, posts
 
 
-def sign_plate(m, loop, west, plane, key):
+def sign_plate(m, loop, west, plane):
     front = [wall_point(u, v, west, plane + 0.019) for u, v in loop]
     back = [wall_point(u, v, west, plane - 0.007) for u, v in loop]
-    for cap, role in ((back[::-1], key), (front, "face")):
+    corners = [(0, 0), (1, 0), (1, 1), (0, 1)]
+    for cap, role, uv in (
+        (back[::-1], "back", corners[::-1]),
+        (front, "face", corners),
+    ):
         center = tuple(sum(p[j] for p in cap) / len(cap) for j in range(3))
         for i, a in enumerate(cap):
-            m.face([center, a, cap[(i + 1) % len(cap)]], PREFIX + role)
+            j = (i + 1) % len(cap)
+            m.face([center, a, cap[j]], PREFIX + role, [(0.5, 0.5), uv[i], uv[j]])
     for i in range(len(front)):
         j = (i + 1) % len(front)
-        m.face([back[i], back[j], front[j]], PREFIX + key)
-        m.face([back[i], front[j], front[i]], PREFIX + key)
+        m.face([back[i], back[j], front[j]], PREFIX + "rim")
+        m.face([back[i], front[j], front[i]], PREFIX + "rim")
     return loop
 
 
@@ -144,7 +150,7 @@ def post(m, x, y, tx, ty, height, r, role):
     m.face(b, key)
     for i in range(4):
         j = (i + 1) % 4
-        m.face([a[i], a[j], b[j], b[i]], key)
+        m.face([a[i], a[j], b[j], b[i]], key, [(0, 1), (1, 1), (1, 0), (0, 0)])
 
 
 def solid_sign(media, west, post_material, split=False):
@@ -152,7 +158,7 @@ def solid_sign(media, west, post_material, split=False):
     points, feet = sign_fields(media, west)
     foot_points = [position(u, v) for u, v, r in feet]
     depth_axis = 0 if west else 1
-    plane = sum(p[depth_axis] for p in foot_points) / len(foot_points)
+    plane = max(p[depth_axis] for p in foot_points)
     if post_material == "wood":
         plates = [
             [
@@ -167,7 +173,7 @@ def solid_sign(media, west, post_material, split=False):
     else:
         plates = rectangular_plates(points, west, split)
     for loop in plates:
-        sign_plate(m, loop, west, plane, post_material)
+        sign_plate(m, loop, west, plane + (0.101 if post_material == "wood" else 0.052))
     for (u, v, r), (x, y, z) in zip(feet, foot_points):
         panel = min(
             plates, key=lambda loop: abs(u - sum(p[0] for p in loop) / len(loop))
@@ -178,7 +184,7 @@ def solid_sign(media, west, post_material, split=False):
         divide = high + (low - high) * 0.43 + slope * u
         if post_material == "wood":
             divide = min(v for a0, v in points if abs(a0 - u) < 4) + 0.5
-        tx, ty, up = wall_point(u, divide, west, plane - 0.009)
+        tx, ty, up = wall_point(u, divide, west, plane)
         if post_material == "wood":
             radius = 0.099
             m.frustum(x, y, 0, radius, radius, 0.075, PREFIX + "wood", 12)
@@ -223,13 +229,61 @@ def make(owner, name, props, values, image, images, source_art=None):
         )
         image = artwork(media, west, gx, gy)
         values = (0, 0, 128, 256, 0, 0, 128, 256)
-    for role, rgb in (
-        ("steel", (115, 116, 110)),
-        ("wood", (123, 96, 71)),
-        ("face", (139, 140, 132)),
-    ):
-        images[PREFIX + role] = Image.new("RGBA", (1, 1), (*rgb, 255))
-    paint_observed_faces(m, name, values, image, images)
+    # Bare pole pixels below the lettering preserve the darkened foot on all sides.
+    native = media[group.index(name)][1]
+    alpha = native.getchannel("A")
+    bottom = alpha.point(lambda a: 255 if a >= 128 else 0).getbbox()[3]
+    xs = [x for x in range(native.width) if alpha.getpixel((x, bottom - 5)) >= 200]
+    strip = (
+        native.crop((min(xs) + 1, bottom - 44, max(xs), bottom - 5))
+        .convert("RGB")
+        .convert("RGBA")
+    )
+    pole_key = PREFIX + name + "_post"
+    images[pole_key] = strip
+    plate = PREFIX + group[0] + "_galvanized"
+    steel = media[0][1] if post == "steel" else source_art[DECO + "17"][1]
+    base = steel.height - 16
+    xs = [x for x in range(steel.width) if steel.getpixel((x, base))[3] >= 200]
+    sample = steel.crop((min(xs) + 1, base - 9, max(xs), base + 6)).convert("RGB")
+    # The unprinted metal backing takes its mottling from bare galvanized steel.
+    finish = Image.new("RGBA", (48, 32))
+    grain = list(sample.getdata())
+    rng = Random(2860)
+    finish.putdata(
+        [
+            tuple(round(c * 0.30 + 78) for c in rng.choice(grain)) + (255,)
+            for _ in range(finish.width * finish.height)
+        ]
+    )
+    images[plate] = finish
+    rim = plate + "_rim"
+    images[rim] = Image.new(
+        "RGBA", (1, 1), (*sample.getpixel((sample.width // 2, 0)), 255)
+    )
+    materials = {PREFIX + post: pole_key, PREFIX + "back": plate, PREFIX + "rim": rim}
+    m.faces = [(ps, materials.get(role, role), uv) for ps, role, uv in m.faces]
+    if post == "wood":
+        cap = pole_key + "_end_grain"
+        images[cap] = (
+            native.crop((12, 8, 22, 11) if n == 61 else (32, 5, 42, 8))
+            .convert("RGB")
+            .convert("RGBA")
+        )
+        height = max(z for ps, role, _ in m.faces if role == pole_key for x, y, z in ps)
+        m.faces = [
+            (
+                ps,
+                cap
+                if role == pole_key and min(p[2] for p in ps) > height - 0.008
+                else role,
+                uv,
+            )
+            for ps, role, uv in m.faces
+        ]
+    paint_observed_faces(
+        m, name, values, image, images, painted_materials={PREFIX + "face"}
+    )
     return (
         m,
         "Source-printed road sign plates with thickness, grounded rails, and physical support",
