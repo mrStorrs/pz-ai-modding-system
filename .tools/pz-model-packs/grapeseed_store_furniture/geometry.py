@@ -5,7 +5,7 @@ import math
 from PIL import Image
 
 from havenfall_storage01_furniture.paint import paint_observed_faces
-from . import record_crates, flower_crates, speaker_crate, cash_machine, games_console, toppled_appliance, toppled_chair, torn_chair
+from . import boxed_books, record_crates, flower_crates, speaker_crate, cash_machine, games_console, toppled_appliance, toppled_chair, torn_chair
 from model_geometry import Mesh
 from projected_solid_finish import finish_source_surfaces
 
@@ -13,7 +13,6 @@ OWNER = "42Grapeseed"
 PREFIX = "grapeseed_store_furniture_"
 FIT = {
     10: (1, 1, 1, 0, 0),
-    59: (1.165, 1.345, 1.378, -0.063, 0.051),
     60: (1, 1, 1, 0, 0),
 }
 NAMES = tuple(
@@ -300,22 +299,13 @@ def open_crate(m, x, y, z, rx, ry, height, color):
 
 def clutter(n):
     m = Mesh()
-    if n == 59:
-        open_crate(m, 0.221, -0.163, TOP, 0.197, 0.173, 0.217, "wood")
-        open_crate(m, 0.222, -0.162, TOP + 0.207, 0.194, 0.169, 0.208, "green")
-        add(m, -0.298, -0.064, -0.038, 0.226, TOP, TOP + 0.254, "tan")
-        add(m, -0.273, -0.057, -0.018, 0.205, TOP + 0.241, TOP + 0.397, "red")
-        add(m, -0.270, -0.048, -0.043, 0.213, TOP + 0.376, TOP + 0.419, "red")
-        add(m, 0.010, 0.059, 0.148, 0.322, TOP, TOP + 0.226, "paper")
-        add(m, 0.064, 0.124, 0.142, 0.313, TOP, TOP + 0.254, "red")
-    else:
-        open_crate(m, -0.210, -0.164, TOP, 0.233, 0.167, 0.285, "blue")
-        open_crate(m, 0.027, 0.271, TOP, 0.195, 0.155, 0.231, "tan")
-        add(m, -0.268, -0.152, 0.125, 0.378, TOP + 0.150, TOP + 0.180, "wood")
-        add(m, -0.095, 0.099, 0.202, 0.339, TOP + 0.052, TOP + 0.147, "blue")
-        add(m, 0.191, 0.401, -0.389, -0.149, TOP, TOP + 0.312, "paper")
-        m.frustum(0.391, 0.125, TOP, 0.063, 0.068, 0.224, PREFIX + "steel", 12)
-        m.frustum(0.391, 0.125, TOP + 0.209, 0.072, 0.070, 0.021, PREFIX + "steel", 12)
+    open_crate(m, -0.210, -0.164, TOP, 0.233, 0.167, 0.285, "blue")
+    open_crate(m, 0.027, 0.271, TOP, 0.195, 0.155, 0.231, "tan")
+    add(m, -0.268, -0.152, 0.125, 0.378, TOP + 0.150, TOP + 0.180, "wood")
+    add(m, -0.095, 0.099, 0.202, 0.339, TOP + 0.052, TOP + 0.147, "blue")
+    add(m, 0.191, 0.401, -0.389, -0.149, TOP, TOP + 0.312, "paper")
+    m.frustum(0.391, 0.125, TOP, 0.063, 0.068, 0.224, PREFIX + "steel", 12)
+    m.frustum(0.391, 0.125, TOP + 0.209, 0.072, 0.070, 0.021, PREFIX + "steel", 12)
     return m
 
 
@@ -361,6 +351,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     if n == 10:
         m = table()
         label = "Timber worktable with a raised five-plank shelf, joined rails and folded linen corners"
+    elif n == 59:
+        return boxed_books.make(name, values, image, images, LONG_WHITE_TABLE_TOP)
     elif n == 58:
         return record_crates.make(name, values, image, images, LONG_WHITE_TABLE_TOP)
     elif n == 57:
@@ -392,7 +384,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     ]
     if n == 10:
         table_finish(m, name, values, image, images)
-    elif n in (59, 60):
+    elif n == 60:
         fitted_finish(m, name, values, image, images)
     else:
         paint_observed_faces(m, name, values, image, images)
