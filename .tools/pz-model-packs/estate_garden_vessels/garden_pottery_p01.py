@@ -87,28 +87,58 @@ def palette(source_art):
     return _median_color(cream), _median_color(brown), _median_color(deep)
 
 
-def palette_image(colors, inner=False):
-    cream, brown, dark = colors
+def interior_glaze(colors):
+    cream, _, dark = colors
     image = Image.new("RGBA", (48, 128))
-    px = image.load()
     for y in range(image.height):
         height = 1 - y / (image.height - 1)
-        if inner:
-            blend = max(0, min(0.83, (height - 0.85) * 5.7))
-            color = tuple(round(a + (b - a) * blend) for a, b in zip(dark, cream))
-        elif height < 0.225:
-            color = tuple(round(c * 0.93) for c in brown)
-        elif 0.249 <= height < 0.277 or 0.585 <= height < 0.728:
-            color = brown
-        elif 0.277 <= height < 0.295:
-            color = tuple(round(0.49 * a + 0.51 * b) for a, b in zip(cream, brown))
-        else:
-            color = cream
+        blend = max(0, min(0.83, (height - 0.85) * 5.7))
+        color = tuple(round(a + (b - a) * blend) for a, b in zip(dark, cream))
         for x in range(image.width):
             fired = 2 * math.sin(x * math.tau / (image.width - 1) * 3 + y * 0.25)
             fired += ((x * 7 + y * 13) % 5) - 2
-            px[x, y] = tuple(max(0, min(255, round(c + fired))) for c in color) + (255,)
+            image.putpixel((x, y), tuple(max(0, min(255, round(c + fired))) for c in color) + (255,))
     return image
+
+
+def fired_glaze(image, values, center):
+    source = image.convert("RGBA")
+    rows = [[x for x in range(source.width) if source.getpixel((x, y))[3] >= 192]
+            for y in range(source.height)]
+    valid_y = [y for y, xs in enumerate(rows) if xs]
+    foot_row = max(y for y in valid_y if len(rows[y]) >= 0.44 * source.width)
+    field = Image.new("RGBA", (96, 96))
+    cx, cy = center
+    for v in range(field.height):
+        z = HEIGHT * (1 - v / (field.height - 1))
+        level = z / Z_SCALE + 0.020
+        # The first profile segment is the underside disk; the last flat ring is the lip.
+        radius = OUTER_PROFILE[-2][0]
+        for (r0, h0), (r1, h1) in zip(OUTER_PROFILE, OUTER_PROFILE[1:]):
+            if h0 <= level <= h1 and h1 > h0:
+                radius = r0 + (r1 - r0) * (level - h0) / (h1 - h0)
+                break
+        for u in range(field.width):
+            angle = math.tau * u / (field.width - 1)
+            dx, dy = radius * math.cos(angle), radius * math.sin(angle)
+            side = 0.55 * (dx - dy)
+            depth = math.sqrt(max(0, 2 * radius * radius - side * side))
+            x = round(64 + 64 * (cx - cy + side) - values[4] - 0.5)
+            y = round(224 + 32 * (cx + cy + depth) - 78.383666 * z - values[5] - 0.5)
+            if y > foot_row:
+                y = foot_row
+                clay = rows[y]
+                fraction = 0.5 + 0.38 * math.cos(angle + math.pi / 4)
+                x = clay[round(fraction * (len(clay) - 1))]
+            y = min(valid_y, key=lambda row: abs(row - y)) if y not in valid_y else y
+            x = min(rows[y], key=lambda col: abs(col - x)) if x not in rows[y] else x
+            if v < 2:
+                # The top ring is narrower than a texel at the source rim.
+                rim = [col for col in rows[y] if min(source.getpixel((col, y))[:3]) >= 155]
+                if rim:
+                    x = min(rim, key=lambda col: abs(col - x))
+            field.putpixel((u, v), (*source.getpixel((x, y))[:3], 255))
+    return field
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -116,12 +146,12 @@ def make(owner, name, props, values, image, images, source_art=None):
         return None
     if source_art is None or not NAMES.issubset(source_art):
         raise ValueError("all four original pottery facings are required")
-    outer_key = PREFIX + "outer_fill"
+    outer_key = PREFIX + name
     inner_key = PREFIX + "inner_fill"
     if outer_key not in images:
         colors = palette(source_art)
-        images[outer_key] = palette_image(colors)
-        images[inner_key] = palette_image(colors, inner=True)
+        images[outer_key] = fired_glaze(image, values, CENTERS[name])
+        images.setdefault(inner_key, interior_glaze(colors))
     cx, cy = CENTERS[name]
     mesh = Mesh()
     profile = OUTER_PROFILE + INNER_PROFILE
