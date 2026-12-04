@@ -1,7 +1,7 @@
 """L-shaped RF-BS01 bookcase following its two native back panels and three shelf levels."""
 
 from PIL import Image
-from estate_furnishings.furniture01_48 import opaque_nearest_fill
+from estate_straight_bookcases import opaque_nearest_fill
 from model_geometry import Mesh
 
 K = 78.383666

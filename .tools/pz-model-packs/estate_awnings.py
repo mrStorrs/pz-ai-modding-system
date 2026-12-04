@@ -4,7 +4,7 @@ from math import atan2, cos, pi, sin
 
 from PIL import Image
 
-from estate_furnishings.furniture01_48 import opaque_nearest_fill
+from estate_straight_bookcases import opaque_nearest_fill
 from model_geometry import Mesh
 
 
