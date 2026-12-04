@@ -23,6 +23,7 @@ import grapeseed_privacy_fences
 import grapeseed_eaves_gutters
 import grapeseed_tool_chest
 import grapeseed_tool_cabinet
+import grapeseed_safe
 import grapeseed_downspouts
 import grapeseed_finial_fences
 import grapeseed_slatted_fences
@@ -158,7 +159,7 @@ def build(output):
     report = json.loads(AUDIT_PATH.read_text())
     coverage = legacy_catalog(report, output)
     selected = {name for _, module in STAGES for name in module.NAMES}
-    source_art = load_art(report, OWNER, selected | set(grapeseed_tool_chest.NAMES) | set(grapeseed_tool_cabinet.NAMES))
+    source_art = load_art(report, OWNER, selected | set(grapeseed_tool_chest.NAMES) | set(grapeseed_tool_cabinet.NAMES) | set(grapeseed_safe.NAMES))
     assets = output / "42.22/media/grapeseed-viewpoint"
     manifest_path = assets / "package.properties"
     lines = manifest_path.read_text().splitlines()
@@ -247,11 +248,29 @@ def build(output):
                     raise ValueError(f"{asset_name} facing changed: {name}")
                 coverage["sprites"][name].update(triangles=mesh.triangles(), authored_shape=description)
             write_models(staged, tag, {asset_name: mesh}, Atlas(textures, width=width, gutter=4))
+        safe_textures = {}
+        safes = {}
+        for name, angle, asset_name in zip(grapeseed_safe.NAMES, grapeseed_safe.ANGLES, ("safe", "safe_east")):
+            mesh = grapeseed_safe.make(source_art, safe_textures, name)
+            validate_local_uv(mesh, asset_name)
+            safes[asset_name] = mesh
+            old = f"bind.{name}=safe,{angle},0,0,0,1"
+            binding = f"bind.{name}={asset_name},{angle},0,0,0,1"
+            if old in lines:
+                lines[lines.index(old)] = binding
+            elif binding not in lines:
+                raise ValueError(f"Unexpected safe binding for {name}")
+            declaration = f"model.{asset_name}={asset_name}.obj"
+            if declaration not in lines:
+                lines.append(declaration)
+            coverage["sprites"][name].update(model=asset_name, triangles=mesh.triangles(),
+                authored_shape="Worn steel safe with handed cross handle, paired locks and rimmed casing")
+        write_models(staged, "safe", safes, Atlas(safe_textures, width=256, gutter=4))
         for asset in sorted(staged.iterdir()):
             asset.replace(assets / asset.name)
         manifest_path.write_text("\n".join(lines) + "\n")
         (output / "coverage.json").write_text(json.dumps(coverage, indent=2) + "\n")
-    print(f"Rebuilt {len(selected)+len(workshop_models)} authored models in the original Grapeseed package")
+    print(f"Rebuilt {len(selected)+len(workshop_models)+len(safes)} authored models in the original Grapeseed package")
 
 
 if __name__ == "__main__":
