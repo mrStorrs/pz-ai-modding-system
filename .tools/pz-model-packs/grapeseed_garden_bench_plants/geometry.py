@@ -367,6 +367,9 @@ def make(owner,name,props,values,image,materials,art):
     if n==2:
         from .pale_shrub import make as pale_trough
         return pale_trough(name,values,image,materials)
+    if n==3:
+        from .double_roses import make as rose_trough
+        return rose_trough(name,values,image,materials)
     if n<8:
         roots=bench(m,n in (0,2,4,6))
         description="four-legged wooden garden bench with raised planting tray and individual supported leaves"
