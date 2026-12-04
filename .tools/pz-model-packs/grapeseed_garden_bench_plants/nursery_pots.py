@@ -19,6 +19,8 @@ DIGESTS = {
     "vegetation_indoor_01_34":"6e12a52ddac643d3227d27d005a8849f15d16ef0ff9d4691f60d9664f0060e82",
     "vegetation_indoor_01_35":"0b04c8813b0848b2f418a7ffcb5624df9ee5f9e30cb5f47cd216bafa5281fdfd",
     "vegetation_indoor_01_36":"b2e5c949ddcadfef198798dc721a9d7b46aedf0e9d1b5ec98a56e849a119bb91",
+    "vegetation_indoor_01_37":"a57d2d427aa46d0992b54cad288430dd46dc4349598acdc482f53dee45378f63",
+    "vegetation_foliage_01_13":"0a9dd56a987840b0a82d2af460f57fa4a4d96031a27f960cddaa4624dd93a7cf",
     "vegetation_foliage_01_1":"300ee9ac8319c212b33803dc20c389840b35da480f8c068eea8b3c9c991082ec",
 }
 
@@ -44,6 +46,10 @@ def pot(kind,origin,materials):
         levels = ((13.9,0),(15.4,2.3),(18.6,25.8),(19.8,28.1),(19.8,30.1),(17.3,30.1),(16.5,25.7))
         if kind==36:
             levels = ((13.9,0),(15.4,2.3),(17.1,22.5),(19.7,23.8),(19.8,30.1),(17.3,30.1),(16.5,25.7))
+    elif kind==37:
+        width,depth,du,dv,height = 1.,1.272,.55,1.28,1.
+        cv = 43.9
+        levels = ((15.12,0),(16.63,2.4),(18.57,23.99),(19.85,26.29),(19.85,32.29),(17.4,32.29),(16.4,26.4))
     else:
         width,depth,du,dv,height = 1.045,1.075,.72,1.44,1.147
         cv = 40.6
@@ -51,7 +57,7 @@ def pot(kind,origin,materials):
     uc,vc = origin[0]+x.min()+cx+du,origin[1]+y.min()+cv+dv
     red,green,blue,alpha = source.transpose(2,0,1)
     earth = (red>green*1.06)&(green>blue*1.08)&(alpha>165)
-    if kind==35:
+    if kind in (35,37):
         yy,xx = np.indices(red.shape)
         earth &= (((xx-cx)/16.5)**2+((yy-16.4)/10.1)**2<1)&(red<green*1.28)
     pigment = (alpha>175)&(~earth)

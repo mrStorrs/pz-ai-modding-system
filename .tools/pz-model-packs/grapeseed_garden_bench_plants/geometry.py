@@ -382,6 +382,9 @@ def make(owner,name,props,values,image,materials,art):
     if n==11:
         from .charcoal_flowers import make as charcoal_flowers
         return charcoal_flowers(name,values,image,materials)
+    if n==12:
+        from .autumn_shrub import make as autumn_shrub
+        return autumn_shrub(name,values,image,materials)
     if n in POTS:
         raised=masonry(m,n) if 32<=n<=35 else 0
         roots=[plant_pot(m,POTS[n],raised)]
