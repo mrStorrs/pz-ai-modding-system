@@ -301,7 +301,103 @@ def trim_plane(index, props):
     return sign, edge, slope
 
 
+def gable_ridge_trim(index, values, image, key, images):
+    from nearest_pixels import nearest_pixels
+
+    w, h = image.size
+    m = Mesh()
+    cross_x = index in (65, 73)
+    low_end = index in (65, 83, 84)
+    along0, along1 = (-0.5, -0.25) if low_end else (0.25, 0.5)
+    base = (192 - (96 if index in (83, 91) else 64)) / K
+
+    def point(cross, along, rise):
+        x, y = (cross, along) if cross_x else (along, cross)
+        return x, y, base + (0.5 - abs(cross)) * 32 / K + rise
+
+    for role in ("roof", "board"):
+        seeds = []
+        for y in range(h):
+            for x in range(w):
+                red, green, blue, alpha = image.getpixel((x, y))
+                if alpha == 255 and (
+                    (min(green, blue) > red + 17)
+                    if role == "roof"
+                    else (
+                        min(red, green, blue) > 98
+                        and max(red, green, blue) - min(red, green, blue) < 28
+                    )
+                ):
+                    seeds.append((x, y))
+        nearest = nearest_pixels(seeds, w, h)
+        field = Image.new("RGBA", image.size)
+        field.putdata([image.getpixel(p) for p in nearest])
+        images[key + role] = field
+
+    def face(points, role):
+        if not cross_x:
+            points = points[::-1]
+        m.face(points, key + role, [source_uv(p, values, image.size) for p in points])
+
+    rings = []
+    for cross, rise in (
+        (-0.5, 0),
+        (-0.036, 0),
+        (-0.032, 0.009),
+        (0, 0.009),
+        (0.032, 0.009),
+        (0.036, 0),
+        (0.5, 0),
+    ):
+        rings.append(
+            [
+                point(cross, along, z)
+                for along, z in (
+                    (along0, rise),
+                    (along1, rise),
+                    (along1, -0.026),
+                    (along0, -0.026),
+                )
+            ]
+        )
+    for left, right in zip(rings, rings[1:]):
+        for j in range(4):
+            k = (j + 1) % 4
+            face([left[j], right[j], right[k], left[k]], "roof" if j != 2 else "board")
+    face(rings[0], "roof")
+    face(rings[-1][::-1], "roof")
+    # The white bargeboard is set back from the drip edge on the source tile.
+    back = along1 - 0.079 if low_end else along0 + 0.079
+    lip = back - 0.053 if low_end else back + 0.053
+    start, end = sorted((back, lip))
+    sections = []
+    for cross in (-0.5, 0, 0.5):
+        sections.append(
+            [
+                point(cross, along, z)
+                for along, z in (
+                    (start, -0.026),
+                    (end, -0.026),
+                    (end, -0.209),
+                    (start, -0.209),
+                )
+            ]
+        )
+    for left, right in zip(sections, sections[1:]):
+        for j in range(4):
+            k = (j + 1) % 4
+            face([left[j], right[j], right[k], left[k]], "board")
+    face(sections[0], "board")
+    face(sections[-1][::-1], "board")
+    return (
+        m,
+        "Cyan gable ridge end with a folded metal cap and recessed pale bargeboard joined to the roof crest",
+    )
+
+
 def roof_trim(index, props, values, image, key, images):
+    if index in (65, 73, 83, 84, 91, 92):
+        return gable_ridge_trim(index, values, image, key, images)
     sign, edge, slope = trim_plane(index, props)
     u0, v0 = values[4:6]
     texture, occupied, row0 = rectify(image, u0, v0, slope, 150)
