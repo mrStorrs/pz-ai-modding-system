@@ -25,7 +25,7 @@ SURFACE = 34
 SUPPORT_Z = SURFACE / 96 * 2.4494896
 K = 78.383666
 RING_SEGMENTS = 24
-BODY = (-0.3750, 0.0000, -0.3100, 0.4060)
+BODY = (-0.334, 0.065, -0.240, 0.471)
 PANEL = (-0.3300, 0.0610, -0.2360, 0.4670)
 S_MIRROR_X = -0.03125
 S_MIRROR_Y = 0.03125
@@ -74,7 +74,7 @@ def _palette(source_art):
             np.asarray(image.convert("RGBA"))[
                 np.asarray(image.convert("RGBA"))[:, :, 3] >= 200, :3
             ]
-            for _, image in source_art.values()
+            for _, image in (source_art[n] for n in NAMES)
         ],
         axis=0,
     ).astype(np.int16)
@@ -306,7 +306,7 @@ def _tube_path(mesh, path, radii, side, cap, sides=8):
             )
 
 
-def _canonical_mesh(images, name, values, image, palette):
+def _canonical_mesh(images, name, values, image, palette, finish_art):
     source_key = PREFIX + name + "_source"
     images.setdefault(source_key, _opaque(_canvas(values, image)))
     glass_key = _material(images, PREFIX + "cover_glass", (86, 170, 167), 62, (4, 4))
@@ -319,6 +319,30 @@ def _canonical_mesh(images, name, values, image, palette):
     label = _material(images, PREFIX + "label", palette["light"])
     metal = _material(images, PREFIX + "tonearm", palette["metal"])
     purple = _material(images, PREFIX + "controls", palette["purple"])
+
+    colors = np.asarray(finish_art.convert("RGBA")).astype(float)
+    for material in (
+        body,
+        body_dark,
+        lid_edge,
+        record_edge,
+        vinyl,
+        label,
+        metal,
+        purple,
+    ):
+        if images[material].size == (3, 3):
+            continue
+        target = np.array(images[material].getpixel((0, 0))[:3])
+        patches = np.lib.stride_tricks.sliding_window_view(colors, (3, 3), axis=(0, 1))
+        distances = np.abs(patches[:, :, :3] - target[:, None, None]).mean(
+            axis=(2, 3, 4)
+        )
+        distances[patches[:, :, 3].min(axis=(2, 3)) < 200] = np.inf
+        y, x = np.unravel_index(distances.argmin(), distances.shape)
+        images[material] = (
+            finish_art.crop((x, y, x + 3, y + 3)).convert("RGB").convert("RGBA")
+        )
 
     mesh = Mesh()
     x0, x1, y0, y1 = BODY
@@ -336,9 +360,36 @@ def _canonical_mesh(images, name, values, image, palette):
         body,
         body_dark,
     )
+    # Rectify the two source fascia planes so their lettering stays on the case.
+    face_art = (
+        image
+        if NAMES[name] == "E"
+        else image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    )
+    face_art = _opaque(face_art)
     for i, (points, material, uv) in enumerate(mesh.faces):
-        if all(p[0] == x1 for p in points) or all(p[1] == y1 for p in points):
-            mesh.faces[i] = (points, source, [_source_uv(p) for p in points])
+        if all(p[0] == x1 for p in points):
+            corners = ((27, 46), (27, 55), (70, 34), (70, 25))
+            horizontal = [(y1 - p[1]) / (y1 - y0) for p in points]
+            key = PREFIX + name + "_pow_fascia"
+        elif all(p[1] == y1 for p in points):
+            corners = ((1, 34), (1, 43), (25, 55), (25, 46))
+            horizontal = [(p[0] - x0) / (x1 - x0) for p in points]
+            key = PREFIX + name + "_end_fascia"
+        else:
+            continue
+        quad = tuple(value for point in corners for value in point)
+        images[key] = face_art.transform(
+            (48, 8), Image.Transform.QUAD, quad, Image.Resampling.NEAREST
+        )
+        mesh.faces[i] = (
+            points,
+            key,
+            [
+                (u, (deck - p[2]) / (deck - SUPPORT_Z))
+                for u, p in zip(horizontal, points)
+            ],
+        )
 
     px0, px1, py0, py1 = PANEL
     panel_bottom = 1.145
@@ -504,7 +555,9 @@ def make(owner, name, props, values, image, images, source_art=None):
     if tuple(values[6:8]) != (128, 256):
         raise ValueError(f"Unexpected source canvas for {name}: {values}")
     palette = _palette(source_art)
-    mesh = _canonical_mesh(images, name, values, image, palette)
+    mesh = _canonical_mesh(
+        images, name, values, image, palette, source_art["robin_decoration01_10"][1]
+    )
     if facing == "S":
         transformed = Mesh()
         for face_index, (points, material, uv) in enumerate(mesh.faces):
@@ -522,8 +575,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         mesh = transformed
     if mesh.triangles() > 5000:
         raise ValueError(f"Triangle budget exceeded for {name}: {mesh.triangles()}")
+    mesh = mesh.transformed(dz=0.909 - SUPPORT_Z)
     return mesh, (
         f"{facing}-facing compact turntable: chamfered teal case and translucent raised cover, "
         f"dark vinyl platter with pale label, continuous tonearm, spindle and source-positioned controls; "
-        f"Surface34 support at Z={SUPPORT_Z:.9f}; {mesh.triangles()} triangles"
+        f"RR-CM locker slat contact at Z=0.909; {mesh.triangles()} triangles"
     )
