@@ -207,7 +207,11 @@ Rebuild one pile, then integrate a batch (all from the workspace root, with
    lower coverage and fill it from a visible panel. Take colours of thin parts
    (flags, labels) from their own mask; projecting a guessed outline samples
    whatever is behind it. Swatches drop outlines and highlights
-   (`tolerance`), or the part looks shattered.
+   (`tolerance`), or the part looks shattered. For lumpy fill (rubbish
+   heaps, bags), rectify one plane square to the view (normal
+   `(1, 1, 64/78.383666)`; see `community_pallet_rubbish_pile.view_plane`) and
+   give it to every face that faces the viewer: each lump then reads its own
+   pixels. Faces turned away take a crop of the fill, not a median swatch.
 5. Batch: `git -C cjsCommunityTilePack3DModels worktree add
    $PWD/.runtime/claude-worktrees/NAME -b NAME main`;
    `build_native.py --owner UnofficialMappersCommunityTilePack

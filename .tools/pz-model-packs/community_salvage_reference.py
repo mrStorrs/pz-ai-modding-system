@@ -255,44 +255,11 @@ def pipe_carton(s, idx, values):
 
 
 def flagged_fridge(s, idx, values):
-    from community_junkstacks1 import _cylinder
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_flagged_fridge_pile import make as flagged_fridge_pile
 
-    h = s.box(31, 53, 29, 55, 115, 0, top="white", leftmat="white", rightmat="white")
-    # Four shallow folds carry contiguous quarters of this flag alone.
-    for i in range(4):
-        x0, x1 = 43 + i * 11.4, 43 + (i + 1) * 11.4
-        quad = [
-            (x0, 58 - i * 5.4),
-            (x1, 58 - (i + 1) * 5.4),
-            (x1, 136 - (i + 1) * 5.3),
-            (x0, 136 - i * 5.3),
-        ]
-        z = (168 - 136) / RISE + (i % 2) * 0.008
-        s.panel(quad, z, 0.012, "maroon")
-    sign = s.tile([(1, 134), (28, 143), (28, 177), (1, 168)])
-    rim = [
-        (0.30, 0.04),
-        (0.72, 0.04),
-        (0.97, 0.28),
-        (0.97, 0.73),
-        (0.72, 0.96),
-        (0.28, 0.96),
-        (0.04, 0.72),
-        (0.04, 0.28),
-    ]
-    vertices = [
-        s.point(1 + 27 * u, 134 + 9 * u + 34 * v, (0.96 - v) * 34 / RISE)
-        for u, v in rim
-    ]
-    rear = [(x - 0.012, y - 0.012, z) for x, y, z in vertices]
-    s.mesh.face(vertices, sign, rim)
-    s.mesh.face(rear[::-1], "metal")
-    for j in range(8):
-        k = (j + 1) % 8
-        s.mesh.face([vertices[k], vertices[j], rear[j], rear[k]], "metal")
-    for u, v, mat in ((15, 34, "green"), (24, 40, "wood")):
-        x, y, _ = s.point(u, v, h)
-        _cylinder(s.mesh, (x, y, h), (x, y, h + 0.21), 0.047, 10, values, mat, mat)
+    mesh, _ = flagged_fridge_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def chair_and_radio(s, idx, values):
@@ -467,17 +434,11 @@ def generator_table(s, idx, values):
 
 
 def tire_dresser(s, idx, values):
-    from community_junkstacks1 import _cylinder, _torus
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_tire_dresser_pile import make as tire_dresser_pile
 
-    h = s.box(37, 53, 34, 35, 63, 0, top="lightwood", leftmat="lightwood")
-    h = s.box(38, 43, 36, 37, 9, h, top="wood", leftmat="wood", rightmat="darkwood")
-    x, y, _ = s.point(50, 28, h)
-    _torus(
-        s.mesh, x, y, h + 0.08, 0.22, 0.075, values, "black", "black", sides=20, rings=8
-    )
-    s.panel([(70, 15), (94, 3), (101, 106), (75, 120)], 0, 0.042)
-    x, y, _ = s.point(57, 118, 0)
-    _cylinder(s.mesh, (x, y, 0), (x, y, 0.26), 0.052, 10, values, "orange", "orange")
+    mesh, _ = tire_dresser_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def tv_cabinet(s, idx, values):
@@ -597,56 +558,11 @@ def brick_pedestal(s, idx, values):
 
 
 def pallet_rubbish(s, idx, values):
-    from community_junkstacks1 import _ellipsoid
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_pallet_rubbish_pile import make as pallet_rubbish_pile
 
-    for i in range(6):
-        v = 64 + i * 10.7
-        s.box(61, v, 58, 59, 8, (5 - i) * 10.7 / RISE, top="wood")
-        if i:
-            for u, y in ((10, v - 24), (60, v - 1), (110, v - 24)):
-                s.box(
-                    u,
-                    y,
-                    4,
-                    4,
-                    3,
-                    (5 - i) * 10.7 / RISE + 8 / RISE,
-                    top="wood",
-                    leftmat="darkwood",
-                    rightmat="wood",
-                )
-    h = 61.5 / RISE
-    for u, v, r, mat in [
-        (63, 17, 13, "paper"),
-        (95, 26, 12, "paper"),
-        (42, 19, 10, "tan"),
-        (29, 42, 12, "paper"),
-        (51, 43, 12, "darkwood"),
-        (75, 46, 12, "paper"),
-        (19, 33, 8, "tan"),
-        (94, 35, 9, "darkmetal"),
-    ]:
-        x, y, z = s.point(u, v, h + 0.10)
-        patch = s.tile([(u - 5, v - 4), (u + 5, v - 4), (u + 5, v + 3), (u - 5, v + 3)])
-        _ellipsoid(s.mesh, x, y, z, r / 65, r / 70, r / 106, values, patch, patch, 8, 4)
-    s.box(
-        64,
-        40,
-        16,
-        14,
-        5,
-        h + 0.09,
-        top=s.tile([(43, 18), (66, 21), (78, 36), (55, 35)]),
-        leftmat="green",
-        rightmat="green",
-    )
-    for u, v, quad in (
-        (26, 38, [(9, 30), (25, 26), (35, 31), (19, 36)]),
-        (81, 51, [(69, 46), (85, 40), (94, 45), (76, 52)]),
-    ):
-        s.box(
-            u, v, 9, 8, 3, h + 0.04, top=s.tile(quad), leftmat="paper", rightmat="wood"
-        )
+    mesh, _ = pallet_rubbish_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def mailbox_and_toilet(s, idx, values):
