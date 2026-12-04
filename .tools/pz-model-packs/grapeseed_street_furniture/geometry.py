@@ -5,9 +5,8 @@ from statistics import median
 
 from PIL import Image
 
-from havenfall_storage01_furniture.paint import paint_observed_faces
 from model_geometry import Mesh
-from . import stone_pillar, lidded_container, full_bin, yellow_dumpster
+from . import stone_pillar, lidded_container, full_bin, yellow_dumpster, advert_board
 
 OWNER = "42Grapeseed"
 SHEET = "misc_street_details_01_"
@@ -30,10 +29,6 @@ FITS = {
     29: (1.082, 1.033, 1.033, 0.0, 0.0),
     30: (1.016, 0.959, 1.033, 0.0, 0.0),
     31: (1.132, 1.065, 1.016, 0.0, 0.0),
-    48: (0.9, 1.049, 0.952, -0.066, 0.0),
-    49: (1.082, 0.903, 1.041, 0.033, 0.065),
-    50: (0.876, 1.082, 0.999, 0.048, 0.13),
-    51: (1.065, 0.885, 0.999, 0.057, 0.115),
     56: (1.264, 1.329, 1.33, 0.083, 0.083),
 }
 NAMES = tuple(SHEET + str(i) for i in (*range(16, 32), 33, *range(40, 54), 56))
@@ -57,8 +52,6 @@ PALETTE = {
     "paper": (132, 132, 106),
     "brick": (143, 110, 54),
     "mortar": (104, 80, 54),
-    "advert": (122, 105, 91),
-    "surface": (169, 160, 135),
 }
 
 
@@ -80,13 +73,6 @@ def position(u, v, z=0):
     d = (u - 64) / 64
     s = (v - 224 + K * z) / 32
     return ((s + d) / 2, (s - d) / 2, z)
-
-
-def reflect(m, dx=0, dy=0):
-    m.faces = [
-        ([(y + dx, x + dy, z) for x, y, z in ps[::-1]], key, uv[::-1])
-        for ps, key, uv in m.faces
-    ]
 
 
 def tube_box(m, lo, hi, section, body, endcap):
@@ -264,33 +250,6 @@ def mailbox(n, values, image, images):
     return m
 
 
-def advert(n):
-    m = Mesh()
-    for x in (-0.346, 0.346):
-        m.segment((x, 0.28, 0.022), (x, -0.016, 1.034), 0.035, PREFIX + "advert", 5)
-        m.segment((x, -0.275, 0.022), (x, -0.016, 1.032), 0.035, PREFIX + "advert", 5)
-        add(m, (x - 0.029, x + 0.029, 0.247, 0.318, 0, 0.045), "advert")
-        add(m, (x - 0.029, x + 0.029, -0.307, -0.242, 0, 0.045), "advert")
-    for front in (True, False):
-        points = [
-            (-0.356, 0.252, 0.208),
-            (0.356, 0.252, 0.208),
-            (0.356, 0.010, 0.995),
-            (-0.356, 0.010, 0.995),
-        ]
-        if not front:
-            points = [(x, -y, z) for x, y, z in points[::-1]]
-        back = [(x, y + (-0.040 if front else 0.040), z) for x, y, z in points]
-        m.face(points[::-1], PREFIX + "surface")
-        m.face(back, PREFIX + "advert")
-        for i in range(4):
-            j = (i + 1) % 4
-            m.face([points[i], points[j], back[j], back[i]], PREFIX + "advert")
-    if n in (49, 51):
-        reflect(m)
-    return m
-
-
 def old_tire():
     from grapeseed_floor_placeables.geometry import ring
 
@@ -328,8 +287,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         images.update(materials)
         return mesh, "Two-cell yellow dumpster with chipped steel sides and paired curved lids"
     elif n in (48, 49, 50, 51):
-        m = advert(n)
-        description = "Physical A-frame advert board with source print and supported front and rear timber legs"
+        return advert_board.make(name,values,image,images)
     elif n in (52, 53):
         return full_bin.make(name,values,image,images)
     else:
@@ -347,6 +305,4 @@ def make(owner, name, props, values, image, images, source_art=None):
         from grapeseed_floor_placeables.geometry import tire_finish
 
         tire_finish(m, name, image, images)
-    elif n >= 32:
-        paint_observed_faces(m, name, values, image, images)
     return m, description
