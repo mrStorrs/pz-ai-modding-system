@@ -75,3 +75,24 @@ def verify_crop(name, values, image):
         or sha256(image.tobytes()).hexdigest() != digest
     ):
         raise ValueError(f"Audited Grapeseed artwork changed: {name}")
+
+
+def crop_sampled_materials(mesh, textures):
+    """Preserve texel centres when trimming the unused margins of projected artwork."""
+    import math
+
+    by_material = {}
+    for i, (_, key, uv) in enumerate(mesh.faces):
+        by_material.setdefault(key, []).append((i, uv))
+    for key, faces in by_material.items():
+        image = textures[key]
+        w, h = image.size
+        pixels = [(u*(w-1),v*(h-1)) for _, uv in faces for u,v in uv]
+        xs, ys = zip(*pixels)
+        left, top = max(0,math.floor(min(xs))-2), max(0,math.floor(min(ys))-2)
+        right, bottom = min(w,math.ceil(max(xs))+3), min(h,math.ceil(max(ys))+3)
+        textures[key] = image.crop((left,top,right,bottom))
+        for i, uv in faces:
+            points = mesh.faces[i][0]
+            mesh.faces[i] = points, key, [((u*(w-1)-left)/(right-left-1),
+                                          (v*(h-1)-top)/(bottom-top-1)) for u,v in uv]

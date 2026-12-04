@@ -5,7 +5,7 @@ import math
 from PIL import Image
 
 from havenfall_storage01_furniture.paint import paint_observed_faces
-from . import cash_machine, games_console
+from . import cash_machine, games_console, toppled_appliance
 from model_geometry import Mesh
 from projected_solid_finish import finish_source_surfaces
 
@@ -15,7 +15,6 @@ FIT = {
     10: (1, 1, 1, 0, 0),
     38: (0.687, 1.345, 0.983, 0.121, 0.023),
     39: (1.115, 1.065, 0.984, -0.031, -0.013),
-    47: (1.151, 1.000, 0.885, 0.021, -0.031),
     56: (1.026, 1.410, 1.345, 0, -0.115),
     57: (0.812, 1.000, 1.328, -0.151, 0.044),
     58: (1.025, 1.271, 1.196, -0.136, -0.014),
@@ -254,32 +253,6 @@ def chair():
     return m
 
 
-def appliance():
-    m = Mesh()
-    rounded(
-        m,
-        -0.010,
-        0.013,
-        (
-            (0, 0.408, 0.415),
-            (0.041, 0.442, 0.429),
-            (0.733, 0.438, 0.429),
-            (0.759, 0.414, 0.401),
-        ),
-        "blue",
-        6,
-    )
-    add(m, -0.452, 0.419, -0.401, 0.435, 0.742, 0.788, "plastic")
-    add(m, -0.448, -0.411, -0.408, 0.429, 0.072, 0.770, "plastic")
-    for y in (-0.194, -0.128, -0.062, 0.004, 0.071):
-        add(m, -0.284, 0.066, y - 0.016, y + 0.016, 0.783, 0.792, "seam")
-    key = PREFIX + "steel"
-    m.segment((-0.455, -0.232, 0.160), (-0.455, -0.228, 0.564), 0.018, key, 8)
-    for z in (0.178, 0.548):
-        m.segment((-0.429, -0.228, z), (-0.460, -0.228, z), 0.016, key, 7)
-    return m
-
-
 def open_crate(m, x, y, z, rx, ry, height, color):
     add(m, x - rx, x + rx, y - ry, y + ry, z, z + 0.054, color)
     for u in (-rx, rx - 0.045):
@@ -475,8 +448,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     elif n == 46:
         return games_console.make(name, values, image, images)
     elif n == 47:
-        m = appliance()
-        label = "Toppled appliance with vented pale metal panel, side shell and separated handle"
+        return toppled_appliance.make(name, values, image, images)
     else:
         m = clutter(n)
         label = "Source-arranged tabletop items with recessed crates and distinct supported objects"
