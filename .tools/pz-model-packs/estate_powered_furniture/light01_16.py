@@ -4,7 +4,6 @@ import math
 from itertools import pairwise
 
 from estate_tabletop.light_arsenal_counter_s import _reflect_diagonal
-from mesh_clip import partition
 from model_geometry import Mesh
 from PIL import Image, ImageDraw
 from raccoon_reception_room_sundries import tube
@@ -46,7 +45,7 @@ PRINTS = {
 def materials(images, artwork):
     mats = {
         label: "estate_asd_" + label
-        for label in PALETTE.keys() | PRINTS.keys() | {"notes"}
+        for label in PALETTE.keys() | PRINTS.keys() | {"notes", "service"}
     }
     if mats["map"] in images:
         return mats
@@ -56,6 +55,20 @@ def materials(images, artwork):
     for i in range(3):
         data, tile = artwork[f"robin_furniture_light01_{19 + i}"]
         source.alpha_composite(tile, (data[4] + 64 * i, data[5] + 32 * i))
+    surfaces = {
+        "case": ((188, 261), (200, 267), (200, 279), (188, 273)),
+        "service": ((60, 210), (84, 198), (84, 222), (60, 234)),
+        "drawer": ((141, 248), (166, 260), (166, 266), (141, 254)),
+        "paint": ((25, 164), (48, 175), (48, 179), (25, 168)),
+    }
+    images[mats["frame"]] = source.crop((61, 207, 74, 217))
+    for label, (tl, tr, br, bl) in surfaces.items():
+        images[mats[label]] = source.transform(
+            (32, 24),
+            Image.Transform.QUAD,
+            (*tl, *bl, *br, *tr),
+            Image.Resampling.BILINEAR,
+        )
     for label, (tl, tr, br, bl) in PRINTS.items():
         size = (96, 48) if label == "map" else (48, 40)
         images[mats[label]] = source.transform(
@@ -77,8 +90,11 @@ def textured_top(mesh, x0, x1, y0, y1, z0, z1, body, print_face):
     mesh.faces[start + 1] = points, print_face, [(0, 0), (1, 0), (1, 1), (0, 1)]
 
 
-def drawers(mesh, x0, x1, m):
+def drawers(mesh, x0, x1, m, service=False):
     mesh.box(x0, x1, -0.389, 0.418, 0, 0.912, m["frame"])
+    if service:
+        points, _, uv = mesh.faces[-1]
+        mesh.faces[-1] = points, m["service"], uv
     mesh.box(x0 + 0.035, x1 - 0.028, -0.364, 0.388, 0.002, 0.056, m["bezel"])
     for row in range(4):
         z = 0.067 + row * 0.197
@@ -312,14 +328,20 @@ def stacked_cases(mesh, m):
             m["bezel"],
         )
     mesh.box(2.279, 2.480, 0.321, 0.514, 0.666, 0.719, m["frame"])
-    mesh.segment((2.386, 0.416, 0.707), (2.386, 0.416, 2.34), 0.009, m["panel"], 8)
+    mesh.segment((2.386, 0.416, 0.707), (2.386, 0.416, 1.37), 0.009, m["panel"], 8)
 
 
-def build(m):
-    mesh = Mesh()
-    drawers(mesh, -0.324, 0.160, m)
-    drawers(mesh, 1.662, 2.236, m)
-    mesh.box(0.128, 1.707, -0.369, -0.207, 0.400, 0.916, m["frame"])
+def build(m, section):
+    pieces = [Mesh() for _ in range(3)]
+    mesh = pieces[0]
+
+    def beam(x0, x1, *dimensions):
+        for part, lo, hi in zip(pieces, (x0, 0.3261, 1.6086), (0.3259, 1.6084, x1)):
+            part.box(lo, hi, *dimensions)
+
+    drawers(mesh, -0.324, 0.160, m, service=True)
+    drawers(pieces[2], 1.662, 2.236, m)
+    beam(0.128, 1.707, -0.369, -0.207, 0.400, 0.916, m["frame"])
     mesh.box(0.165, 0.339, -0.249, -0.095, 0, 0.878, m["graphite"])
     for i in range(4):
         x = 0.191 + 0.028 * i
@@ -332,7 +354,7 @@ def build(m):
             0.198,
             m["cyan"] if i < 3 else m["amber"],
         )
-    mesh.box(-0.359, 2.272, -0.398, 0.494, 0.856, DECK, m["paint"])
+    beam(-0.359, 2.272, -0.398, 0.494, 0.856, DECK, m["paint"])
 
     modules = (
         (-0.28, 0.323, "left_crt"),
@@ -341,6 +363,7 @@ def build(m):
         (1.612, 2.225, "right_crt"),
     )
     for x0, x1, kind in modules:
+        mesh = pieces[0 if kind == "left_crt" else 2 if kind == "right_crt" else 1]
         operator_module(mesh, x0, x1, kind, m)
         mesh.box(x0 + 0.062, x1 - 0.060, -0.294, -0.284, 1.093, 1.276, m["graphite"])
         for row in range(3):
@@ -348,17 +371,18 @@ def build(m):
             mesh.box(x0 + 0.095, x1 - 0.094, -0.297, -0.292, z, z + 0.006, m["bezel"])
 
     # A narrow service rail supports both monitor stands and the antenna bracket.
-    mesh.box(-0.243, 2.214, -0.361, -0.128, 1.387, 1.427, m["paint"])
+    beam(-0.243, 2.214, -0.361, -0.128, 1.387, 1.427, m["paint"])
     add_mesh(
-        mesh, upright_monitor(0.281, -0.249, 1.545, 0.560, 0.343, -17, m["tactical"], m)
+        pieces[0],
+        upright_monitor(0.281, -0.249, 1.545, 0.560, 0.343, -17, m["tactical"], m),
     )
     add_mesh(
-        mesh, upright_monitor(0.927, -0.239, 1.475, 0.505, 0.395, 7, m["radar"], m)
+        pieces[1], upright_monitor(0.927, -0.239, 1.475, 0.505, 0.395, 7, m["radar"], m)
     )
-    antenna_dish(mesh, 1.563, 1.728, m)
+    antenna_dish(pieces[1], 1.563, 1.728, m)
 
     textured_top(
-        mesh,
+        pieces[1],
         0.305,
         1.502,
         0.141,
@@ -369,7 +393,7 @@ def build(m):
         m["map"],
     )
     textured_top(
-        mesh,
+        pieces[0],
         -0.259,
         0.066,
         0.260,
@@ -391,8 +415,8 @@ def build(m):
         m["notes"],
     )
     mesh.box(1.528, 1.728, 0.264, 0.426, DECK - 0.002, DECK + 0.030, m["case"])
-    mesh.frustum(0.155, 0.275, DECK - 0.002, 0.034, 0.043, 0.085, m["white"], 12)
-    mesh.frustum(0.155, 0.275, DECK + 0.078, 0.042, 0.043, 0.015, m["teal"], 12)
+    pieces[0].frustum(0.155, 0.275, DECK - 0.002, 0.034, 0.043, 0.085, m["white"], 12)
+    pieces[0].frustum(0.155, 0.275, DECK + 0.078, 0.042, 0.043, 0.015, m["teal"], 12)
     mesh.box(2.057, 2.153, -0.218, -0.112, 1.423, 1.557, m["case"])
     mesh.segment((2.109, -0.162, 1.553), (2.109, -0.162, 1.658), 0.006, m["bezel"], 6)
     stacked_cases(mesh, m)
@@ -410,30 +434,28 @@ def build(m):
         m["cable"],
     )
     tube(
-        mesh,
+        pieces[1],
         [
             (1.563, -0.279, 1.423),
-            (1.691, -0.322, 1.369),
-            (1.782, -0.332, 1.258),
-            (1.850, -0.291, 1.184),
+            (1.493, -0.322, 1.369),
+            (1.414, -0.332, 1.258),
+            (1.368, -0.289, 1.184),
         ],
         0.008,
         m["cable"],
     )
 
-    return mesh
+    return pieces[section]
 
 
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != "Estate 39" or name not in NAMES:
         return None
-    mesh = build(materials(images, source_art))
     gx, gy = map(int, props["SpriteGridPos"].split(","))
-    cells = ((0, 0), (1, 0), (2, 0))
+    mesh = build(materials(images, source_art), gx + gy)
     if props["Facing"] == "E":
         mesh = _reflect_diagonal(mesh)
-        cells = ((0, 0), (0, 1), (0, 2))
-    owned = partition(mesh.transformed(dx=-gx, dy=-gy), dict(props, _GridCells=cells))
+    owned = mesh.transformed(dx=-gx, dy=-gy)
     return (
         owned,
         "Three-cell ASD command desk with separate framed screens, sloped control housings, physical controls, antenna dish, printed worktop map, and drawer stacks.",
