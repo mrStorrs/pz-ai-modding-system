@@ -3,6 +3,7 @@
 import hashlib
 import math
 
+import numpy as np
 from PIL import Image
 
 from model_geometry import Mesh
@@ -135,7 +136,9 @@ def _prism_quad(
         _face(mesh, side, side_material, expected)
 
 
-def _record_card(mesh, q, material, back_material, thickness=0.025, offset=0, cover=False):
+def _record_card(
+    mesh, q, material, back_material, thickness=0.025, offset=0, cover=False
+):
     normal = _normal(q)
     if sum(a * b for a, b in zip(normal, CAMERA)) < 0:
         q = list(reversed(q))
@@ -348,10 +351,56 @@ def _materials(source, name):
     album = Image.new("RGBA", source.size, colors["album_back"] + (255,))
     album.alpha_composite(source)
     images[album_key] = record_cover_art(album, FACING[name])
+    canonical = (
+        source
+        if FACING[name] == "E"
+        else source.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    )
+    pixels = np.asarray(canonical.crop(canonical.getbbox())).astype(float)
+    patches = np.lib.stride_tricks.sliding_window_view(pixels, (3, 3), axis=(0, 1))
     for key, color in colors.items():
         material = P + name + "_" + key
-        images[material] = Image.new("RGBA", (8, 8), color + (255,))
+        distances = np.abs(patches[:, :, :3] - np.asarray(color)[:, None, None]).mean(
+            axis=(2, 3, 4)
+        )
+        distances[patches[:, :, 3].min(axis=(2, 3)) < 200] = np.inf
+        y, x = np.unravel_index(distances.argmin(), distances.shape)
+        patch = pixels[y : y + 3, x : x + 3, :3]
+        swatch = np.clip(
+            np.asarray(color) + np.clip(patch - patch.mean(axis=(0, 1)), -15, 15),
+            0,
+            255,
+        ).astype(np.uint8)
+        images[material] = Image.fromarray(swatch).convert("RGBA")
+        if key in ("crate", "pot"):
+            quad = (
+                (63, 144, 63, 155, 89, 142, 89, 131)
+                if key == "crate"
+                else (16, 147, 16, 157, 29, 164, 29, 154)
+            )
+            images[material] = (
+                canonical.transform(
+                    (24, 10), Image.Transform.QUAD, quad, Image.Resampling.NEAREST
+                )
+                .convert("RGB")
+                .convert("RGBA")
+            )
         keys[key] = material
+    for index, (u, v) in enumerate(
+        ((64, 99), (60, 101), (56, 103), (52, 105), (48, 107), (42, 110))
+    ):
+        key = P + name + f"_printed_edge_{index}"
+        images[key] = (
+            canonical.transform(
+                (28, 3),
+                Image.Transform.QUAD,
+                (u, v, u - 2, v + 1, u + 19, v + 12, u + 21, v + 11),
+                Image.Resampling.NEAREST,
+            )
+            .convert("RGB")
+            .convert("RGBA")
+        )
+        keys[f"edge{index}"] = key
     keys["album"] = album_key
     return images, keys
 
@@ -360,7 +409,7 @@ def _build_e(mesh, material):
     surface = SURFACE_Z
     box_center = _source_world((72, 155), surface)
     bx, by = box_center[:2]
-    box_bounds = (bx - 0.214, bx + 0.214, by - 0.146, by + 0.146)
+    box_bounds = (bx - 0.214, bx + 0.214, by - 0.210, by + 0.210)
     _box_shell(
         mesh,
         box_bounds,
@@ -398,7 +447,7 @@ def _build_e(mesh, material):
     record_bottom = surface + 0.021
     for i, offset in enumerate((-0.162, -0.107, -0.047, 0.009, 0.067, 0.127)):
         x = bx + offset
-        width = 0.239 - 0.004 * (i % 2)
+        width = 0.360 - 0.004 * (i % 2)
         top = record_bottom + (0.55, 0.59, 0.58, 0.558, 0.56, 0.51)[i]
         face = [
             (x, by - width / 2, record_bottom),
@@ -407,8 +456,23 @@ def _build_e(mesh, material):
             (x - 0.016, by - width / 2, top),
         ]
         paper = material["album_back"] if i % 3 == 0 else material[f"spine{i % 3 + 1}"]
-        _record_card(mesh, face, material["album"] if i == 5 else paper, paper,
-                     thickness=0.021, cover=i == 5)
+        start = len(mesh.faces)
+        _record_card(
+            mesh,
+            face,
+            material["album"] if i == 5 else paper,
+            paper,
+            thickness=0.035,
+            cover=i == 5,
+        )
+        for j in range(start + 2, len(mesh.faces)):
+            pts, _, _ = mesh.faces[j]
+            # The long dimension follows each exposed sleeve edge.
+            mesh.faces[j] = (
+                pts,
+                material[f"edge{i}"],
+                [(1, 0), (0, 0), (0, 1), (1, 1)],
+            )
 
     cup_a = _source_world((43, 168), surface)
     cup_b = _source_world((51, 160), surface)
@@ -483,12 +547,12 @@ def _build_e(mesh, material):
         b = (cx + end[0], cy + end[1], base_z + end[2])
         mesh.segment(a, b, 0.0035, material["leaf"], sides=6)
         flower_tips.append(b)
-        for branch, sign in enumerate((-1, 1)):
-            t = 0.46 + branch * 0.22
+        for branch, sign in enumerate((-1, 1, -1, 1)):
+            t = 0.35 + branch * 0.19
             c = tuple(a[k] * (1 - t) + b[k] * t for k in range(3))
             leaf_end = (
                 c[0] + sign * (0.045 + 0.004 * (i % 3)),
-                c[1] + (0.035 if i % 2 else -0.035),
+                c[1] + (0.042 if (i + branch // 2) % 2 else -0.042),
                 c[2] + (0.025 if branch else -0.005),
             )
             axis = tuple(leaf_end[k] - c[k] for k in range(3))
@@ -497,8 +561,8 @@ def _build_e(mesh, material):
                 mesh,
                 leaf_center,
                 axis,
-                0.09,
-                0.037,
+                0.12,
+                0.061,
                 material["leaf_light"] if (i + branch) % 3 == 0 else material["leaf"],
             )
     for i in (1, 3, 5, 7):
@@ -565,6 +629,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         mesh = _transform_s(mesh)
     for key in ("cup1_src", "cup2_src"):
         crop_projected_art(mesh, images, material[key])
+    # Center the full arrangement on the narrow SGT-BCM counter.
+    dx, dy = (-0.128, 0) if FACING[name] == "E" else (0, -0.128)
+    mesh = mesh.transformed(dx=dx, dy=dy, dz=math.sqrt(6) / 96)
     return (
         mesh,
         f"{FACING[name]}-facing tabletop still life with open record bin, upright printed sleeves, two banded cups and planted square pot",
