@@ -1,6 +1,5 @@
 """Source-shaped, wall-supported fox mask for Estate 39 WFM sprites."""
 
-import hashlib
 import math
 from collections import defaultdict
 
@@ -328,17 +327,19 @@ def _sample_colors(image):
     return cream[len(cream) // 2], edge[len(edge) // 2]
 
 
-def _swatch(color, seed):
-    image = Image.new("RGBA", (16, 16))
-    digest = hashlib.sha256(seed.encode()).digest()
-    for y in range(16):
-        for x in range(16):
-            variation = digest[(y * 16 + x) % len(digest)] % 3 - 1
-            image.putpixel(
-                (x, y),
-                tuple(max(0, min(255, c + variation)) for c in color) + (255,),
+def _swatch(image, color):
+    patch = Image.new("RGBA", (4, 4))
+    best = float("inf")
+    for y in range(image.height - 3):
+        for x in range(image.width - 3):
+            block = image.crop((x, y, x + 4, y + 4))
+            score = sum(
+                sum(abs(p[i] - color[i]) for i in range(3)) + 4 * (255 - p[3])
+                for p in block.getdata()
             )
-    return image
+            if score < best:
+                best, patch = score, block
+    return patch.convert("RGB").convert("RGBA")
 
 
 def _uv_for_world(point, values, image):
@@ -357,12 +358,15 @@ def _back_point(point, values, facing, depth):
     return (x + offset, y, z) if facing == "E" else (x, y + offset, z)
 
 
-def _inner_finish(image, cream):
+def _inner_finish(image, cream, facing):
+    grain_patch = _swatch(image, cream)
     interior = Image.new("RGBA", image.size)
     for v in range(image.height):
         for u in range(image.width):
-            relief = _surface_depth(u, v, *image.size)
-            grain = math.sin(u * 1.51 - v * 0.84) * 0.016
+            relief = _surface_depth(
+                u if facing == "E" else image.width - u, v, *image.size
+            )
+            grain = (sum(grain_patch.getpixel((u % 4, v % 4))[:3]) - sum(cream)) / 1700
             tint = 0.81 - relief * 4.2 + grain
             interior.putpixel((u, v), (*(round(c * tint) for c in cream), 255))
     return _source_finish(interior, cream)
@@ -396,60 +400,53 @@ def _render_mesh(image, values, props, name, images):
     if front_key not in images:
         images[front_key] = _source_finish(image, cream)
     if back_key not in images:
-        images[back_key] = _inner_finish(image, cream)
+        images[back_key] = _inner_finish(image, cream, facing)
     if edge_key not in images:
-        images[edge_key] = _swatch(edge_color, edge_key)
+        images[edge_key] = _swatch(image, edge_color)
 
     mesh = Mesh()
     size = image.size
     component_count = len(components)
     for _, outline, triangles in components:
-        front_ring = [
-            _front_point(p, values, facing, _surface_depth(*p, *size)) for p in outline
-        ]
-        back_ring = [
-            _back_point(p, values, facing, 0.22 * _surface_depth(*p, *size))
-            for p in outline
-        ]
+
+        def middle(a, b):
+            return tuple((x + y) * 0.5 for x, y in zip(a, b))
+
+        def relief(p):
+            u, v = p
+            return _surface_depth(u if facing == "E" else size[0] - u, v, *size)
+
+        boundary = set(map(tuple, outline))
+        boundary.update(
+            middle(p, outline[(i + 1) % len(outline)]) for i, p in enumerate(outline)
+        )
+
+        def shell(p):
+            depth = relief(p)
+            front = _front_point(p, values, facing, depth)
+            back = _back_point(
+                p, values, facing, 0 if tuple(p) in boundary else 0.8 * depth
+            )
+            return front, back, _uv_for_world(front, values, image)
 
         for a, b, c in triangles:
             pa, pb, pc = outline[a], outline[b], outline[c]
-            center = ((pa[0] + pb[0] + pc[0]) / 3, (pa[1] + pb[1] + pc[1]) / 3)
-            pcen = _front_point(center, values, facing, _surface_depth(*center, *size))
-            uvs = [
-                _uv_for_world(front_ring[index], values, image) for index in (a, b, c)
-            ]
-            uv_center = _uv_for_world(pcen, values, image)
-            for points, texcoords in (
-                ([front_ring[a], front_ring[b], pcen], [uvs[0], uvs[1], uv_center]),
-                ([front_ring[b], front_ring[c], pcen], [uvs[1], uvs[2], uv_center]),
-                ([front_ring[c], front_ring[a], pcen], [uvs[2], uvs[0], uv_center]),
-            ):
-                mesh.face(points, front_key, texcoords)
-
-            inner_center = _back_point(
-                center, values, facing, 0.85 * _surface_depth(*center, *size)
-            )
-            for i, j, uv_i, uv_j in (
-                (b, a, uvs[1], uvs[0]),
-                (c, b, uvs[2], uvs[1]),
-                (a, c, uvs[0], uvs[2]),
-            ):
-                mesh.face(
-                    [back_ring[i], back_ring[j], inner_center],
-                    back_key,
-                    [uv_i, uv_j, uv_center],
-                )
-
+            ab, bc, ca = middle(pa, pb), middle(pb, pc), middle(pc, pa)
+            for tri in ((pa, ab, ca), (ab, pb, bc), (ca, bc, pc), (ab, bc, ca)):
+                points, backs, uv = zip(*(shell(p) for p in tri))
+                mesh.face(points, front_key, uv)
+                mesh.face(backs[::-1], back_key, uv[::-1])
         for i, p in enumerate(outline):
-            j = (i + 1) % len(outline)
-            # The winding closes the front boundary and points the edge outward.
-            mesh.face([front_ring[i], back_ring[i], back_ring[j]], edge_key)
-            mesh.face([front_ring[i], back_ring[j], front_ring[j]], edge_key)
-
-    mesh.smooth({front_key})
+            q = outline[(i + 1) % len(outline)]
+            mid = middle(p, q)
+            for a, b in ((p, mid), (mid, q)):
+                fa, ba, _ = shell(a)
+                fb, bb, _ = shell(b)
+                mesh.face([fa, ba, bb], edge_key)
+                mesh.face([fa, bb, fb], edge_key)
+    mesh.smooth({front_key, back_key})
     for index, (points, material, _) in enumerate(mesh.faces):
-        if material != front_key:
+        if material not in (front_key, back_key):
             continue
         first = tuple(points[1][axis] - points[0][axis] for axis in range(3))
         second = tuple(points[2][axis] - points[0][axis] for axis in range(3))
