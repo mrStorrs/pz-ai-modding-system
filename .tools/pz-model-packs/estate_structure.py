@@ -168,81 +168,117 @@ def folded_roof(index, values, image, key, images):
 def roof_panel(index, values, image, key, images):
     if index not in SKYLIGHTS:
         return folded_roof(index, values, image, key, images)
-    top = SKYLIGHTS.get(index, values[5])
-    base = (192 - top) / K
-
-    def height(x, y):
-        if index < 8:
-            return base - (x + 0.5) * 32 / K
-        if index < 16:
-            return base + (x + 0.5) * 32 / K
-        if index < 24:
-            return base - (y + 0.5) * 32 / K
-        if index < 32:
-            return base + (y + 0.5) * 32 / K
-        return base + (0.5 - abs(x if index < 40 else y)) * 32 / K
-
-    def surface(x0, x1, y0, y1):
-        points = [(x, y, height(x, y)) for x, y in
-                  ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
-        slab(mesh, points, key, [source_uv(p, values, image.size) for p in points])
+    from nearest_pixels import nearest_pixels
 
     mesh = Mesh()
-    images[key] = image
-    if index in SKYLIGHTS:
-        axis = 0 if index < 8 else 1
-        # The alpha-127 pixels are the pane. Back-project their footprint onto
-        # the roof pitch at the pane height, using the packed sprite offsets.
-        pane_rise = 0.06
-        pane_points = []
-        pane_colors = []
-        for v in range(image.height):
-            for u in range(image.width):
-                r, g, b, a = image.getpixel((u, v))
-                if a != 127:
-                    continue
+    base = (192 - SKYLIGHTS[index]) / K
+    axis = 0 if index in (6, 7) else 1
+    open_high = index in (6, 23)
+
+    def height(x, y):
+        return base - ((x, y)[axis] + 0.5) * 32 / K
+
+    pane_rise = 0.06
+    pane_points = []
+    pane_colors = []
+    roof_pixels = []
+    metal_pixels = []
+    w, h = image.size
+    for v in range(h):
+        for u in range(w):
+            red, green, blue, alpha = image.getpixel((u, v))
+            if alpha == 127:
                 across = (u + values[4] + 0.5 - 64) / 64
-                distance = (v + values[5] + 0.5 - (240 - K * base) + K * pane_rise) / 32
+                distance = (v + values[5] + 0.5 - 240 + K * (base + pane_rise)) / 32
                 y = (distance - across * (2 if axis == 0 else 1)) / 3
                 pane_points.append((y + across, y))
-                pane_colors.append((r, g, b))
-        x0, y0 = [max(-0.465, min(values)) for values in zip(*pane_points)]
-        x1, y1 = [min(0.465, max(values)) for values in zip(*pane_points)]
-        glass = "estate_skylight_glass"
-        trim = "estate_skylight_trim"
-        sides = "estate_skylight_sides"
-        images[glass] = Image.new("RGBA", (2, 2), (*map(round, map(median, zip(*pane_colors))), 127))
-        images[trim] = Image.new("RGBA", (2, 2), (104, 106, 106, 255))
-        images[sides] = Image.new("RGBA", (2, 2), (62, 64, 65, 255))
-        clean = image.copy()
-        ref = clean.load()
-        for v in range(clean.height):
-            for u in range(clean.width):
-                r, g, b, a = ref[u, v]
-                if a and (a < 150 or max(r, g, b) - min(r, g, b) < 34 and r > 42):
-                    ref[u, v] = (24, 62, 65, 255)
-        images[key] = clean
-        for box in ((-0.5, x0, -0.5, 0.5), (x1, 0.5, -0.5, 0.5),
-                    (x0, x1, -0.5, y0), (x0, x1, y1, 0.5)):
-            surface(*box)
+                pane_colors.append((red, green, blue))
+            elif alpha == 255:
+                if min(green, blue) > red + 20:
+                    roof_pixels.append((u, v))
+                elif (
+                    max(red, green, blue) - min(red, green, blue) < 15
+                    and 54 < green < 168
+                ):
+                    metal_pixels.append((u, v))
+    xs, ys = zip(*pane_points)
+    bounds = [min(xs), max(xs), min(ys), max(ys)]
+    seam = axis * 2 + int(open_high)
+    bounds[seam] = 0.5 if open_high else -0.5
+    x0, x1, y0, y1 = bounds
+    clean = Image.new("RGBA", image.size)
+    clean.putdata([image.getpixel(p) for p in nearest_pixels(roof_pixels, w, h)])
+    images[key] = clean
+    glass = key + "_pane"
+    trim = key + "_metal"
+    side = key + "_jamb"
+    images[glass] = Image.new(
+        "RGBA", (2, 2), (*map(round, map(median, zip(*pane_colors))), 127)
+    )
+    metal_field = nearest_pixels(metal_pixels, w, h)
+    for material, gain in ((trim, 1.0), (side, 0.76)):
+        center = min(
+            metal_pixels,
+            key=lambda xy: abs(
+                image.getpixel(xy)[1] - (98 if material == trim else 72)
+            ),
+        )
+        field = Image.new("RGBA", (12, 4))
+        for v in range(field.height):
+            for u in range(field.width):
+                sx = min(w - 1, max(0, center[0] + u - 6))
+                sy = min(h - 1, max(0, center[1] + v - 2))
+                pixel = image.getpixel(metal_field[sy * w + sx])
+                field.putpixel(
+                    (u, v), tuple(round(c * gain) for c in pixel[:3]) + (255,)
+                )
+        images[material] = field
 
-        def ring(lo_x, hi_x, lo_y, hi_y, rise):
-            return [(x, y, height(x, y) + rise) for x, y in
-                    ((lo_x, lo_y), (hi_x, lo_y), (hi_x, hi_y), (lo_x, hi_y))]
+    def ring(box, rise):
+        a, b, c, d = box
+        return [
+            (x, y, height(x, y) + rise) for x, y in ((a, c), (b, c), (b, d), (a, d))
+        ]
 
-        pane = ring(x0, x1, y0, y1, pane_rise)
-        inner = ring(x0, x1, y0, y1, 0.155)
-        outer = ring(x0 - 0.035, x1 + 0.035, y0 - 0.035, y1 + 0.035, 0.155)
-        foot = ring(x0 - 0.035, x1 + 0.035, y0 - 0.035, y1 + 0.035, -0.018)
-        bottom = ring(x0, x1, y0, y1, -0.018)
-        for i in range(4):
-            j = (i + 1) % 4
-            mesh.face((outer[i], outer[j], inner[j], inner[i]), trim)
-            mesh.face((foot[i], foot[j], outer[j], outer[i]), sides)
-            mesh.face((bottom[j], bottom[i], inner[i], inner[j]), trim)
-            mesh.face((foot[j], foot[i], bottom[i], bottom[j]), sides)
-        slab(mesh, pane, glass, [(0.5, 0.5)] * 4)
-    return mesh, "Source-painted pitched roof panel with finite thickness and matching tile seams"
+    for box in (
+        (-0.5, x0, -0.5, 0.5),
+        (x1, 0.5, -0.5, 0.5),
+        (x0, x1, -0.5, y0),
+        (x0, x1, y1, 0.5),
+    ):
+        if box[1] - box[0] > 1e-7 and box[3] - box[2] > 1e-7:
+            points = ring(box, 0)
+            slab(mesh, points, key, [source_uv(p, values, image.size) for p in points])
+    outside = [
+        v + (-0.042 if j % 2 == 0 else 0.042) if j != seam else v
+        for j, v in enumerate(bounds)
+    ]
+    inner = ring(bounds, 0.155)
+    outer = ring(outside, 0.155)
+    foot = ring(outside, -0.018)
+    bottom = ring(bounds, -0.018)
+    leave_open = (3, 1, 0, 2)[seam]
+    for i in range(4):
+        j = (i + 1) % 4
+        if i == leave_open:
+            mesh.face([foot[i], bottom[i], inner[i], outer[i]], side)
+            mesh.face([bottom[j], foot[j], outer[j], inner[j]], side)
+            continue
+        mesh.face([outer[i], outer[j], inner[j], inner[i]], trim)
+        mesh.face([foot[i], foot[j], outer[j], outer[i]], side)
+        mesh.face([bottom[j], bottom[i], inner[i], inner[j]], trim)
+        mesh.face([foot[j], foot[i], bottom[i], bottom[j]], side)
+    pane = ring(bounds, pane_rise)
+    mesh.face(pane, glass)
+    lower = ring(bounds, pane_rise - 0.004)
+    mesh.face(lower[::-1], glass)
+    for i in range(4):
+        j = (i + 1) % 4
+        mesh.face((pane[j], pane[i], lower[i], lower[j]), glass)
+    return (
+        mesh,
+        "One half of a paired cyan roof skylight with uninterrupted glazing and a source-textured three-sided metal frame",
+    )
 
 
 def trim_plane(index, props):
