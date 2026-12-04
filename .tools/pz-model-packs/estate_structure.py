@@ -230,7 +230,8 @@ def make(owner, name, props, values, image, images, source_art):
     index = int(raw_index)
     if sheet == "robin_wallspecial01":
         if index in SKIRTING_INDICES:
-            return skirting(index, source_art, images), "Timber skirting with molded profile, mitered return and interrupted doorway pieces"
+            finish = "Timber" if index < 40 else "Painted"
+            return skirting(index, source_art, images), f"{finish} skirting with molded profile, mitered return and interrupted doorway pieces"
         if index in CORNICE_INDICES:
             return cornice(index, source_art, images), "Wall-mounted colored cornice with directional source finish and flush corner returns"
         return timber_border(index, source_art, images), "Low timber landscaping border with ground-set post and directional rail or end"
