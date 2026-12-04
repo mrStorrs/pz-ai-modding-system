@@ -290,6 +290,50 @@ def make(owner, name, props, values, image, images, source_art=None):
         return None
     for role, rgb in PALETTE.items():
         images[PREFIX + role] = Image.new("RGBA", (1, 1), (*rgb, 255))
+    if name in (GARDEN + "60", GARDEN + "61"):
+        west = "attachedW" in props
+        slope = -0.5 if west else 0.5
+        left, top = (1, 14.75) if west else (0, 0.75)
+        width, height = 28, 14
+        paint = Image.new("RGBA", (width, height))
+        for x in range(width):
+            for y in range(height):
+                paint.putpixel(
+                    (x, y),
+                    image.getpixel((left + x, round(top + slope * (left + x) + y)))[:3]
+                    + (255,),
+                )
+        images[name] = paint
+        uv = [(0, 0), (1, 0), (1, 1), (0, 1)]
+        front = []
+        for u, v in uv:
+            x = left + u * width
+            y = top + slope * x + v * height
+            front.append(wall_point(x + values[4], y + values[5], west, -0.488))
+        back = [(x - 0.012, y, z) if west else (x, y - 0.012, z) for x, y, z in front]
+        mesh = Mesh()
+        mesh.face(front, name, uv)
+        mesh.face(back[::-1], name + "_return", uv[::-1])
+        for i in range(4):
+            j = (i + 1) % 4
+            mesh.face([front[j], front[i], back[i], back[j]], name + "_return")
+        neutral = sorted(
+            (r, g, b)
+            for r, g, b, a in image.getdata()
+            if a >= 200 and max(r, g, b) - min(r, g, b) < 8
+        )
+        case = Image.new("RGBA", (4, 4))
+        case.putdata(
+            [
+                neutral[int((0.05 + 0.25 * i / 15) * (len(neutral) - 1))] + (255,)
+                for i in range(16)
+            ]
+        )
+        images[name + "_return"] = case
+        return (
+            mesh,
+            "Security Alert plaque with source-printed red stripe and matching grey metal edges",
+        )
     if name in (WALL + "14", WALL + "15"):
         return bound_book(name, values, image, images)
     if name in BOOKS or name in RUGS:

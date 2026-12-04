@@ -14,6 +14,8 @@ import grapeseed_garden_shop
 import grapeseed_letter_signs
 import grapeseed_prints_and_fabric
 import grapeseed_road_signs
+import grapeseed_facade_letters
+import grapeseed_shop_boards
 import grapeseed_mascot
 import grapeseed_station_fixtures
 import grapeseed_utility_fixtures
@@ -35,12 +37,16 @@ LIVE = (
     / PACK_ID
 )
 FIXED = (
+    *grapeseed_facade_letters.NAMES,
+    *grapeseed_shop_boards.NAMES,
     *grapeseed_letter_signs.FIXED,
     *grapeseed_mascot.NAMES,
     *grapeseed_station_fixtures.NAMES,
     *grapeseed_utility_fixtures.NAMES,
 )
 STAGES = (
+    ("facade-letters", grapeseed_facade_letters),
+    ("shop-boards", grapeseed_shop_boards),
     ("mascot", grapeseed_mascot),
     ("utility-fixtures", grapeseed_utility_fixtures),
     ("station-fixtures", grapeseed_station_fixtures),

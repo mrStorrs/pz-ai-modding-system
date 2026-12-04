@@ -105,6 +105,30 @@ def make(owner, name, props, values, image, images, source_art=None):
     cafe = name.startswith(DECO) and n < 16
     west = paper or props.get("Facing") == "E"
     thickness = 0.105 if arcade else 0.065 if cafe or grimm else 0.007
+
+    def side(r, g, b):
+        return (
+            (arcade and r < 122)
+            or (grimm and min(r, g, b) < 140)
+            or (cafe and r < 147 and r - b > 20)
+        )
+
+    return traced(
+        name,
+        values,
+        image,
+        images,
+        west,
+        thickness,
+        side,
+        0.72 if cafe else 1.0,
+        name.startswith(DECO) and not cafe,
+    )
+
+
+def traced(
+    name, values, image, images, west, thickness, side, tolerance=1.0, pitted=False
+):
     face_depth = -0.5 + thickness
     front_key = name + "_paint"
     metal_key = name + "_return"
@@ -114,17 +138,12 @@ def make(owner, name, props, values, image, images, source_art=None):
             r, g, b, a = image.getpixel((x, y))
             if a < 128:
                 continue
-            side = (
-                (arcade and r < 122)
-                or (grimm and min(r, g, b) < 140)
-                or (cafe and r < 147 and r - b > 20)
-            )
-            (casing if side else painted).append((x, y))
+            (casing if side(r, g, b) else painted).append((x, y))
     field = image.copy()
     field.putdata(
         [image.getpixel(p)[:3] + (255,) for p in nearest_pixels(painted, *image.size)]
     )
-    if name.startswith(DECO) and not cafe:
+    if pitted:
         # The PLAMF paint is one RGB tone. Its coverage channel carries the pitting.
         for j in range(image.height):
             for i in range(image.width):
@@ -148,7 +167,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         ]
     )
     images[metal_key] = metal
-    loops = contours(bridge_corners(set(painted)), tolerance=0.72 if cafe else 1.0)
+    loops = contours(bridge_corners(set(painted)), tolerance=tolerance)
     mesh = Mesh()
 
     def vertex(p):
