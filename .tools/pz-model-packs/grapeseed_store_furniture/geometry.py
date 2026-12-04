@@ -4,17 +4,11 @@ import math
 
 from PIL import Image
 
-from havenfall_storage01_furniture.paint import paint_observed_faces
-from . import boxed_books, record_crates, flower_crates, speaker_crate, cash_machine, games_console, toppled_appliance, toppled_chair, torn_chair
+from . import open_carton, boxed_books, record_crates, flower_crates, speaker_crate, cash_machine, games_console, toppled_appliance, toppled_chair, torn_chair
 from model_geometry import Mesh
-from projected_solid_finish import finish_source_surfaces
 
 OWNER = "42Grapeseed"
 PREFIX = "grapeseed_store_furniture_"
-FIT = {
-    10: (1, 1, 1, 0, 0),
-    60: (1, 1, 1, 0, 0),
-}
 NAMES = tuple(
     f"location_gas_paperco_01_{n}"
     for n in (10, 38, 39, 40, 41, 46, 47, 56, 57, 58, 59, 60)
@@ -249,99 +243,6 @@ def chair():
     return m
 
 
-def open_crate(m, x, y, z, rx, ry, height, color):
-    add(m, x - rx, x + rx, y - ry, y + ry, z, z + 0.054, color)
-    for u in (-rx, rx - 0.045):
-        add(
-            m,
-            x + u,
-            x + u + 0.045,
-            y - ry + 0.018,
-            y + ry - 0.018,
-            z + 0.035,
-            z + height,
-            color,
-        )
-    for v in (-ry, ry - 0.043):
-        add(
-            m,
-            x - rx + 0.02,
-            x + rx - 0.019,
-            y + v,
-            y + v + 0.044,
-            z + 0.035,
-            z + height,
-            color,
-        )
-    for v in (-ry - 0.007, ry - 0.040):
-        add(
-            m,
-            x - rx - 0.004,
-            x + rx + 0.004,
-            y + v,
-            y + v + 0.045,
-            z + height - 0.041,
-            z + height + 0.007,
-            color,
-        )
-    for u in (-rx - 0.006, rx - 0.040):
-        add(
-            m,
-            x + u,
-            x + u + 0.045,
-            y - ry + 0.009,
-            y + ry - 0.009,
-            z + height - 0.046,
-            z + height + 0.007,
-            color,
-        )
-
-
-def clutter(n):
-    m = Mesh()
-    open_crate(m, -0.210, -0.164, TOP, 0.233, 0.167, 0.285, "blue")
-    open_crate(m, 0.027, 0.271, TOP, 0.195, 0.155, 0.231, "tan")
-    add(m, -0.268, -0.152, 0.125, 0.378, TOP + 0.150, TOP + 0.180, "wood")
-    add(m, -0.095, 0.099, 0.202, 0.339, TOP + 0.052, TOP + 0.147, "blue")
-    add(m, 0.191, 0.401, -0.389, -0.149, TOP, TOP + 0.312, "paper")
-    m.frustum(0.391, 0.125, TOP, 0.063, 0.068, 0.224, PREFIX + "steel", 12)
-    m.frustum(0.391, 0.125, TOP + 0.209, 0.072, 0.070, 0.021, PREFIX + "steel", 12)
-    return m
-
-
-def fitted_finish(mesh, name, values, image, images):
-    canvas = Image.new("RGBA", (128, 256))
-    canvas.alpha_composite(image, tuple(values[4:6]))
-
-    def accept(key, pixel):
-        r, g, b, _ = pixel
-        role = key.rsplit(PREFIX, 1)[-1]
-        high, low = max(r, g, b), min(r, g, b)
-        if role == "green":
-            return g >= r + 3 and g >= b + 5
-        if role == "blue":
-            return (
-                b >= r + (7 if name.endswith("_60") else 0)
-                and b >= g - 4
-                and high < 179
-            )
-        if role in {"wood", "oak", "end", "tan"}:
-            return r > g * 1.07 and r > b * 1.15
-        if role == "linen":
-            return low >= 127 and high - low < 32
-        if role in {"paper", "plastic", "steel"}:
-            return high - low < 33 or low >= 151
-        if role == "red":
-            return r > g + 21 and r > b + 11
-        if role == "orange_petals":
-            return r > g + 20 and g > b + 12
-        return True
-
-    finish_source_surfaces(
-        mesh, canvas, images, PREFIX + name + "_", accept_source_pixel=accept
-    )
-
-
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != OWNER or name not in NAMES:
         return None
@@ -350,7 +251,8 @@ def make(owner, name, props, values, image, images, source_art=None):
         images[PREFIX + key] = Image.new("RGBA", (1, 1), (*rgb, 255))
     if n == 10:
         m = table()
-        label = "Timber worktable with a raised five-plank shelf, joined rails and folded linen corners"
+        table_finish(m, name, values, image, images)
+        return m, "Timber worktable with a raised five-plank shelf, joined rails and folded linen corners"
     elif n == 59:
         return boxed_books.make(name, values, image, images, LONG_WHITE_TABLE_TOP)
     elif n == 58:
@@ -369,23 +271,4 @@ def make(owner, name, props, values, image, images, source_art=None):
         return games_console.make(name, values, image, images)
     elif n == 47:
         return toppled_appliance.make(name, values, image, images)
-    else:
-        m = clutter(n)
-        label = "Source-arranged tabletop items with recessed crates and distinct supported objects"
-    sx, sy, sz, dx, dy = FIT[n]
-    pivot = TOP if "IsTableTop" in props else 0
-    m.faces = [
-        (
-            [(x * sx + dx, y * sy + dy, pivot + (z - pivot) * sz) for x, y, z in ps],
-            key,
-            uv,
-        )
-        for ps, key, uv in m.faces
-    ]
-    if n == 10:
-        table_finish(m, name, values, image, images)
-    elif n == 60:
-        fitted_finish(m, name, values, image, images)
-    else:
-        paint_observed_faces(m, name, values, image, images)
-    return m, label
+    return open_carton.make(name, values, image, images, LONG_WHITE_TABLE_TOP)
