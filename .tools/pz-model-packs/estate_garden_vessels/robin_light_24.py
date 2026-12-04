@@ -18,8 +18,11 @@ STONES = {
         (35.9, 209.8, 8, 6),
         (86.9, 209.4, 9, 6),
         (25.1, 219.7, 9, 6),
-        (93.1, 223.3, 22, 13),
-        (35.1, 222.9, 9, 9),
+        (88.2, 226.1, 13, 7),
+        (97.3, 220.8, 13, 8),
+        (34.6, 221, 7, 5),
+        (35.8, 225.2, 8, 5),
+        (42.7, 205.7, 7, 6),
         (112, 225.5, 5, 4),
         (73.6, 238.6, 8, 4),
     ],
@@ -27,16 +30,28 @@ STONES = {
         (105.4, 219.1, 6, 5),
         (95.9, 222.4, 9, 6),
         (36, 225.5, 5, 4),
+        (44, 229.5, 8, 7),
+        (82.3, 216.7, 8, 6),
         (22.6, 227.7, 8, 6),
     ],
     "robin_light_26": [
         (26.4, 219.6, 10, 6),
-        (94.9, 222.7, 19, 12),
+        (92.2, 221.7, 12, 11),
+        (100.6, 225.5, 8, 6),
+        (39.0, 210.4, 7, 4),
+        (43, 211.7, 6, 5),
         (109.2, 222.6, 7, 6),
         (15.4, 222.4, 8, 4),
         (46.2, 231.8, 5, 4),
     ],
-    "robin_light_27": [(26.6, 214.4, 6, 4), (93.6, 214.4, 8, 4), (104.2, 226.8, 5, 4)],
+    "robin_light_27": [
+        (26.6, 214.4, 6, 4),
+        (35.9, 218.4, 5, 4),
+        (40.7, 217.5, 6, 4),
+        (82.8, 211.7, 9, 6),
+        (93.6, 214.4, 8, 4),
+        (104.2, 226.8, 5, 4),
+    ],
 }
 
 
@@ -190,72 +205,28 @@ def _ellipsoid(mesh, center, radii, material, sides=8, rings=4):
         )
 
 
-def _material(images, source, name, mask, fallback, gain=1.18):
-    key = PREFIX + name
-    if key in images:
-        return key
-    pixels = np.asarray(source, dtype=np.uint8)
-    rgb = pixels[:, :, :3].astype(float)
-    selected = rgb[mask & (pixels[:, :, 3] >= 128)]
-    base = (
-        np.median(selected, axis=0)
-        if len(selected)
-        else np.asarray(fallback, dtype=float)
-    )
-    base = np.clip(base * np.asarray(gain, dtype=float), 0, 255).astype(np.uint8)
-    image = Image.new("RGBA", (16, 16), tuple(map(int, base)) + (255,))
-    images[key] = image
-    return key
-
-
 def _palette(images, source, name):
-    px = np.asarray(source, dtype=np.uint8)
-    r, g, b = (px[:, :, i] for i in range(3))
-    alpha = px[:, :, 3] >= 128
-    yy, xx = np.mgrid[:256, :128]
-    bright = alpha & (r > 150) & (g > 150) & (b > 150)
-    pane_region = (xx >= 28) & (xx <= 94) & (yy <= 218)
-    pane_mask = bright & pane_region
-    return {
-        "wood": _material(
-            images,
-            source,
-            name + "_wood",
-            alpha & (r > g * 1.12) & (g > b * 1.05) & (r > 55) & (r < 190),
-            (131, 92, 58),
-            (1.26, 1.29, 1.26),
-        ),
-        "dark": _material(
-            images,
-            source,
-            name + "_dark",
-            alpha & (r < 120) & (g < 105) & (b < 90),
-            (85, 58, 38),
-            (1.35, 1.49, 1.84),
-        ),
-        "pane": _material(
-            images, source, name + "_pane", pane_mask, (197, 192, 187), 1.21
-        ),
-        "pane_top": _material(
-            images, source, name + "_pane_top", pane_mask, (197, 192, 187), 1.05
-        ),
-        "stone": _material(
-            images,
-            source,
-            name + "_stone",
-            alpha & (r > 175) & (g > 175) & (b > 175),
-            (221, 220, 213),
-            1.35,
-        ),
-        "shadow": _material(
-            images,
-            source,
-            name + "_shadow",
-            alpha & (r < 115) & (g < 115) & (b < 115),
-            (95, 91, 85),
-            1.15,
-        ),
+    surfaces = {
+        "wood": ((45, 197, 59, 204, 59, 206, 45, 199), (16, 3)),
+        "dark": ((65, 229, 77, 223, 77, 225, 65, 231), (16, 3)),
+        "pane": ((47, 203.5, 57, 208.5, 57, 210.5, 47, 205.5), (12, 3)),
+        "pane_top": ((61, 197, 63, 197, 63, 199, 61, 199), (4, 3)),
     }
+    materials = {}
+    for material, (quad, dimensions) in surfaces.items():
+        ax, ay, bx, by, cx, cy, dx, dy = quad
+        key = PREFIX + name + "_" + material
+        image = source.transform(
+            dimensions,
+            Image.Transform.QUAD,
+            (ax, ay, dx, dy, cx, cy, bx, by),
+            Image.Resampling.NEAREST,
+        )
+        if image.getchannel("A").getextrema()[0] < 200:
+            raise ValueError(f"Lantern finish crosses the source silhouette: {key}")
+        images[key] = image.convert("RGB").convert("RGBA")
+        materials[material] = key
+    return materials
 
 
 def _world_from_pixel(u, v, z):
@@ -325,8 +296,8 @@ def _lantern(mesh, mats):
 
         _tapered_prism(mesh, bounds(h0), bounds(h1), z0, z1, mats["wood"], mats["wood"])
 
-    for z in (0.045, 0.102, 0.159, 0.216, 0.23):
-        height = 0.014 if z in (0.045, 0.23) else 0.012
+    for z in (0.045, 0.102, 0.159, 0.216):
+        height = 0.014 if z == 0.045 else 0.012
         for axis in ("x", "y"):
             for side in (-1, 1):
                 rail(axis, side, z, z + height, 0.022)
@@ -359,7 +330,14 @@ def _lantern(mesh, mats):
     # A single ring keeps the top rim closed around its actual opening.
     rim = 0.035
     inner = (topx0 + rim, topx1 - rim, topy0 + rim, topy1 - rim)
-    _frame_ring(mesh, (topx0, topx1, topy0, topy1), inner, 0.23, 0.245, mats["wood"])
+    _frame_ring(
+        mesh,
+        (topx0 - 0.012, topx1 + 0.012, topy0 - 0.012, topy1 + 0.012),
+        inner,
+        0.23,
+        0.245,
+        mats["wood"],
+    )
 
     def dividers(low, high):
         gap = (high - low) / 3
@@ -390,51 +368,65 @@ def _lantern(mesh, mats):
     return cx, cy
 
 
-def _stones(mesh, mats, source, name, images):
+def _stones(mesh, source, name, images):
     for index, (u, v, w, h) in enumerate(STONES[name]):
-        patch = source.crop(
-            (int(u - w / 2), int(v - h / 2), int(u + w / 2 + 1), int(v + h / 2 + 1))
-        )
-        pixels = sorted(
-            (p[:3] for p in patch.getdata() if p[3] > 170 and min(p[:3]) > 70), key=sum
-        )
-        finish = mats["stone"]
-        if len(pixels) > 3:
-            finish = f"{name}_stone_{index}"
-            texture = Image.new("RGBA", (12, 12))
-            for y in range(texture.height):
-                for x in range(texture.width):
-                    n = math.sin(x * 0.72 + y * 0.43 + index) * 0.15
-                    sample = pixels[int((0.62 + n) * (len(pixels) - 1))]
-                    texture.putpixel(
-                        (x, y), (*(min(255, round(c * 1.12)) for c in sample), 255)
-                    )
-            images[finish] = texture
-        lobes = ((-0.19, 0.62), (0.20, 0.59)) if w >= 17 else ((0, 1),)
-        for shift, scale in lobes:
-            part_w = w * scale
-            part_u = u + w * shift
-            rx = max(0.011, part_w / 193)
-            ry = max(0.008, part_w / 229)
-            rz = max(0.015, (h - 33 * (rx + ry)) / (1.65 * K))
-            x, y = _world_from_pixel(part_u, v, rz)
-            _ellipsoid(mesh, (x, y, rz), (rx, ry, rz), finish, sides=10, rings=4)
+        x0, y0 = math.floor(u - w / 2), math.floor(v - h / 2)
+        sw, sh = math.ceil(w) + 2, math.ceil(h) + 2
+        samples = []
+        for dx in range(sw):
+            for dy in range(sh):
+                red, green, blue, alpha = source.getpixel((x0 + dx, y0 + dy))
+                brown_stone = name == "robin_light_26" and index == 1
+                if (
+                    alpha >= 140
+                    and min(red, green, blue) > 55
+                    and (red - blue < (85 if brown_stone else 50))
+                    and green - blue < 40
+                ):
+                    samples.append((dx, dy))
+        if not samples:
+            raise ValueError(f"Missing source stone finish for {name} / {index}")
+        key = f"{name}_stone_{index}"
+        patch = Image.new("RGBA", (sw, sh))
+        for dx in range(sw):
+            for dy in range(sh):
+                px, py = min(samples, key=lambda pt: math.dist(pt, (dx, dy)))
+                patch.putpixel(
+                    (dx, dy), (*source.getpixel((px + x0, py + y0))[:3], 255)
+                )
+        images[key] = patch
+        rx, ry = w / 172, w / 190
+        rz = max(0.012, h / 175)
+        x, y = _world_from_pixel(u + 0.5, v + 0.5, rz)
+        start = len(mesh.faces)
+        _ellipsoid(mesh, (x, y, rz), (rx, ry, rz), key, sides=10)
+        for idx in range(start, len(mesh.faces)):
+            points, mat, _ = mesh.faces[idx]
+            uv = [
+                (
+                    (64 + 64 * (a - b) - 0.5 - x0) / (sw - 1),
+                    (224 + 32 * (a + b) - K * z - 0.5 - y0) / (sh - 1),
+                )
+                for a, b, z in points
+            ]
+            mesh.faces[idx] = (
+                points,
+                mat,
+                [(min(1, max(0, xx)), min(1, max(0, yy))) for xx, yy in uv],
+            )
 
 
 def _fit_source_aspect(mesh, cx, cy):
-    """Keep the box narrow and tall as measured in the source projection."""
-    xy_scale, height_scale = 0.88, 1.10
-    mesh.faces = [
-        (
-            [
-                (cx + (x - cx) * xy_scale, cy + (y - cy) * xy_scale, z * height_scale)
-                for x, y, z in points
-            ],
-            material,
-            uv,
-        )
-        for points, material, uv in mesh.faces
-    ]
+    base_x, base_y = _world_from_pixel(62, 223.5, 0)
+    for index, (points, material, uv) in enumerate(mesh.faces):
+        adjusted = []
+        for x, y, z in points:
+            half = 0.20 - 0.03 * min(1, max(0, (z - 0.035) / 0.195))
+            factor = 0.143 / half
+            adjusted.append(
+                (base_x + (x - cx) * factor, base_y + (y - cy) * factor, z * 1.35)
+            )
+        mesh.faces[index] = adjusted, material, uv
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -474,7 +466,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     mesh = Mesh()
     cx, cy = _lantern(mesh, mats)
     _fit_source_aspect(mesh, cx, cy)
-    _stones(mesh, mats, own, name, images)
+    _stones(mesh, own, name, images)
     return (
         mesh,
         "Low square timber light box with a nine-pane top, three lit side courses and separate grounded pale forms",
