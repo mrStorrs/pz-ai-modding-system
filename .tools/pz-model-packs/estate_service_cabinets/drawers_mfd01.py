@@ -157,7 +157,7 @@ def _cabinet(material):
         0.785,
         material["case_light"],
     )
-    for z0, z1 in ((0.055, 0.094), (0.316, 0.350), (0.696, 0.738)):
+    for z0, z1 in ((0.055, 0.094), (0.387, 0.412), (0.696, 0.738)):
         _box(
             mesh,
             x0 + 0.095,
@@ -181,7 +181,7 @@ def _cabinet(material):
             z + 0.008,
             material["case_light"],
         )
-    divider_x = 0.205
+    divider_x = 0.105
     _box(
         mesh,
         divider_x - 0.018,
@@ -194,23 +194,42 @@ def _cabinet(material):
     )
 
     # Lower full-width drawer and upper main drawer are separate finite boxes.
-    lower = (x0 + 0.105, x1 - 0.105, y0 + 0.115, y1 - 0.012, 0.095, 0.314)
-    upper = (x0 + 0.105, divider_x - 0.018, y0 + 0.115, y1 - 0.012, 0.350, 0.694)
+    lower = (x0 + 0.105, x1 - 0.105, y0 + 0.115, y1 - 0.012, 0.095, 0.385)
+    upper = (x0 + 0.105, divider_x - 0.018, y0 + 0.115, y1 - 0.012, 0.414, 0.694)
     _drawer(mesh, lower, material["front"], material["case"])
     _drawer(mesh, upper, material["front"], material["case"])
 
-    # The upper right column has two smaller magenta-faced drawers.
-    for z0, z1, color in ((0.356, 0.510, "pink"), (0.522, 0.688, "pink_light")):
-        small = (divider_x + 0.016, x1 - 0.102, y0 + 0.115, y1 - 0.012, z0, z1)
-        _drawer(mesh, small, material[color], material["case"])
+    left, right = divider_x + 0.016, x1 - 0.102
+    center = (left + right) / 2
+    for low, high, colors in (
+        (0.414, 0.549, ("case", "pink")),
+        (0.549, 0.688, ("pink_light", "case")),
+    ):
+        _drawer(
+            mesh,
+            (left, right, y0 + 0.115, y1 - 0.012, low, high),
+            material["case"],
+            material["case"],
+        )
+        for lo, hi, color in ((left, center, colors[0]), (center, right, colors[1])):
+            _box(
+                mesh,
+                lo,
+                hi,
+                y1 + 0.013,
+                y1 + 0.018,
+                low + 0.001,
+                high - 0.001,
+                material[color],
+            )
 
     # Raised turquoise edging follows the drawer-front perimeters.
     trim_y0, trim_y1 = y1 + 0.011, y1 + 0.024
     for left, right, bottom, top, trim_left, trim_right in (
-        (x0 + 0.105, divider_x - 0.018, 0.350, 0.694, True, False),
-        (x0 + 0.105, x1 - 0.105, 0.095, 0.314, True, False),
-        (divider_x + 0.018, x1 - 0.105, 0.356, 0.510, True, True),
-        (divider_x + 0.018, x1 - 0.105, 0.522, 0.688, True, True),
+        (x0 + 0.105, divider_x - 0.018, 0.414, 0.694, True, False),
+        (x0 + 0.105, x1 - 0.105, 0.095, 0.385, True, False),
+        (divider_x + 0.018, x1 - 0.105, 0.414, 0.549, True, True),
+        (divider_x + 0.018, x1 - 0.105, 0.549, 0.688, True, True),
     ):
         _box(
             mesh,
@@ -246,22 +265,30 @@ def _cabinet(material):
             )
 
     _pull(
-        mesh, (x0 + divider_x - 0.018) / 2, 0.535, y1 + 0.016, material["handle"], 0.238
+        mesh, (x0 + divider_x - 0.018) / 2, 0.556, y1 + 0.016, material["handle"], 0.238
     )
-    _pull(mesh, (x0 + x1) / 2, 0.190, y1 + 0.016, material["handle"], 0.365)
+    _pull(mesh, (x0 + x1) / 2, 0.239, y1 + 0.016, material["handle"], 0.365)
 
-    # Closely spaced painted grooves form the dark top-front band in both facings.
+    _box(
+        mesh,
+        x0 + 0.05,
+        x1 - 0.05,
+        y1 - 0.055,
+        y1 + 0.016,
+        0.695,
+        0.812,
+        material["case"],
+    )
     for z0, z1, color in (
-        (0.724, 0.735, "case"),
-        (0.732, 0.743, "edge"),
-        (0.740, 0.752, "case_light"),
+        (0.713, 0.732, "edge"),
+        (0.758, 0.778, "edge"),
     ):
         _box(
             mesh,
             x0 + 0.055,
             x1 - 0.055,
             y1 + 0.010,
-            y1 + 0.014,
+            y1 + 0.027,
             z0,
             z1,
             material[color],
@@ -271,10 +298,10 @@ def _cabinet(material):
     _box(mesh, x0, x1, y0, y1, 0.805, 0.820, material["case"])
     _box(
         mesh,
-        x0 + 0.028,
-        x1 - 0.028,
-        y0 + 0.028,
-        y1 - 0.028,
+        x0 + 0.083,
+        x1 - 0.083,
+        y0 + 0.008,
+        y1 - 0.006,
         0.818,
         0.830,
         material["top"],
@@ -282,9 +309,9 @@ def _cabinet(material):
     for side in (-1, 1):
         x = x0 - 0.003 if side < 0 else x1 + 0.003
         for i in range(4):
-            y = y0 + 0.15 + i * 0.115
+            y = y0 + 0.022 + i * 0.169
             _box(
-                mesh, x - 0.004, x + 0.004, y, y + 0.060, 0.705, 0.720, material["edge"]
+                mesh, x - 0.004, x + 0.004, y, y + 0.148, 0.682, 0.745, material["edge"]
             )
     return mesh
 
@@ -319,6 +346,10 @@ def make(owner, name, props, values, image, images, source_art=None):
     if hashlib.sha256(source.tobytes()).hexdigest() != HASHES[name]:
         raise ValueError(f"Source artwork hash changed for {name}")
     material = _materials(source, name, images)
+    donor = source_art["robin_furniture01_10"][1]
+    images[material["case"]] = (
+        donor.crop((66, 63, 86, 87)).convert("RGB").convert("RGBA")
+    )
     mesh = _fit_xy(_cabinet(material))
     mesh = orient(mesh, props)
     if mesh.triangles() > 5000:
