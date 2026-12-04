@@ -4,6 +4,7 @@ import math
 
 from PIL import Image
 
+from estate_straight_bookcases import opaque_nearest_fill
 from model_geometry import Mesh
 from mesh_clip import partition
 
@@ -272,6 +273,79 @@ def _leg(mesh, xc, yc, wood):
         mesh.face(points, wood, _face_uv(points, bounds))
 
 
+def _source_sides(mesh, images, source, facing):
+    bounds = (
+        ((FRAME_X0, FRAME_X1), (FRAME_Y0, FRAME_Y1))
+        if facing == "S"
+        else ((FRAME_Y0, FRAME_Y1), (X0 + X1 - FRAME_X1, X0 + X1 - FRAME_X0))
+    )
+    for index, (points, material, _) in enumerate(mesh.faces):
+        heights = [p[2] for p in points]
+        if max(heights) - min(heights) < 0.04:
+            continue
+        fabric = material.endswith("fabric_side")
+        leg = max(heights) < FRAME_Z0 + 0.03
+        region = "fabric" if fabric else "leg" if leg else "rail"
+        axis = min(
+            (0, 1), key=lambda a: max(p[a] for p in points) - min(p[a] for p in points)
+        )
+        along = 1 - axis
+        low, high = bounds[along]
+        inset = 0.026 if fabric else 0.0
+        low += inset
+        high -= inset
+        near = bounds[axis][1] - inset
+        if leg:
+            near -= 0.01
+        bottom, top = (
+            (Z_BOTTOM, Z_FABRIC - 0.024)
+            if fabric
+            else (0, FRAME_Z0 + 0.018)
+            if leg
+            else (FRAME_Z0, FRAME_Z1)
+        )
+        key = PREFIX + f"{facing}_{region}_{axis}"
+        if key not in images:
+            width, height = (
+                (8 if leg else round((high - low) * 72)),
+                max(4, round((top - bottom) * 78)),
+            )
+            tile = Image.new("RGBA", (width, height))
+            for row in range(height):
+                margin = 0.035 if fabric else 0.026
+                z = top - margin - (row + 0.5) / height * (top - bottom - 2 * margin)
+                for col in range(width):
+                    t = (col + 0.5) / width
+                    distance = (
+                        low + t * (high - low) if not leg else high - 0.062 + 0.055 * t
+                    )
+                    x, y = (near, distance) if axis == 0 else (distance, near)
+                    sx = int((128 if facing == "S" else 64) + 64 * (x - y))
+                    sy = int(224 + 32 * (x + y) - K * z)
+                    red, green, blue, alpha = source.getpixel((sx, sy))
+                    matches = (
+                        max(red, green, blue) - min(red, green, blue) < 35
+                        and min(red, green, blue) > 75
+                        if fabric
+                        else red > green + 8 and green > blue + 7
+                    )
+                    if alpha > 180 and matches:
+                        tile.putpixel((col, row), (red, green, blue, 255))
+            if not tile.getbbox():
+                continue
+            images[key] = opaque_nearest_fill(tile)
+        if leg:
+            low, high = min(p[along] for p in points), max(p[along] for p in points)
+        uv = [
+            (
+                min(1, max(0, (p[along] - low) / (high - low))),
+                min(1, max(0, (top - p[2]) / (top - bottom))),
+            )
+            for p in points
+        ]
+        mesh.faces[index] = (points, key, uv)
+
+
 def _whole(images, source_art, facing):
     keys = _textures(images, source_art)
     m = Mesh()
@@ -288,7 +362,34 @@ def _whole(images, source_art, facing):
             _leg(m, xc, yc, keys["wood"])
     if facing == "E":
         m = m.transformed(degrees=-90, dy=X0 + X1)
+    _source_sides(m, images, _whole_source(source_art, facing), facing)
     return m
+
+
+def _close_section(section, facing, cell):
+    axis = 1 if facing == "S" else 0
+    cut = 0.5 - cell
+    edges = {}
+    for points, _, _ in section.faces:
+        for start, end in zip(points, points[1:] + points[:1]):
+            if start[axis] == end[axis] == cut:
+                edges[end] = start
+    while edges:
+        start = next(iter(edges))
+        profile = [start]
+        point = edges.pop(start)
+        while point != start:
+            profile.append(point)
+            point = edges.pop(point)
+        region = "fabric" if max(p[2] for p in profile) > Z_BOTTOM + 0.05 else "rail"
+        along = 1 - axis
+        left, right = min(p[along] for p in profile), max(p[along] for p in profile)
+        bottom, top = min(p[2] for p in profile), max(p[2] for p in profile)
+        uv = [
+            ((p[along] - left) / (right - left), (top - p[2]) / (top - bottom))
+            for p in profile
+        ]
+        section.face(profile, PREFIX + f"{facing}_{region}_{axis}", uv)
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -302,6 +403,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     local = world.transformed(dx=-gx, dy=-gy)
     cells = ((0, 0), (0, 1)) if facing == "S" else ((0, 0), (1, 0))
     section = partition(local, dict(props, _GridCells=cells))
+    _close_section(section, facing, gx + gy)
     return (
         section,
         "Low four-leg wood bed platform with a plain rounded white mattress; no visible headboard or pillow",
