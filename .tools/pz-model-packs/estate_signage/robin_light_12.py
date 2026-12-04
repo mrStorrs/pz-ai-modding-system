@@ -415,11 +415,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     texture_key = PREFIX + name + "_front"
     if texture_key not in images:
         images[texture_key] = _projected_field(canvas, 1.25, (30, 29, 26))
-    dark = _solid(
-        images,
-        PREFIX + name + "_edge",
-        _color(canvas, lambda c: max(c) < 80, (31, 30, 27)),
-    )
+    donor = source_art["robin_light_12"][1] if source_art is not None else canvas
+    dark = _solid(images, PREFIX + "edge", _color(donor, lambda c: max(c) < 80, (31, 30, 27)))
     mask = {
         (x, y)
         for y in range(canvas.height)
