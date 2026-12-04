@@ -6,9 +6,8 @@ from statistics import median
 from PIL import Image
 
 from havenfall_storage01_furniture.paint import paint_observed_faces
-from mesh_clip import partition
 from model_geometry import Mesh
-from . import stone_pillar, lidded_container, full_bin
+from . import stone_pillar, lidded_container, full_bin, yellow_dumpster
 
 OWNER = "42Grapeseed"
 SHEET = "misc_street_details_01_"
@@ -265,31 +264,6 @@ def mailbox(n, values, image, images):
     return m
 
 
-def dumpster():
-    m = Mesh()
-    add(m, (-0.453, 1.367, -0.437, 0.428, 0, 1.088), "yellow")
-    for z in (0.081, 0.455, 0.893, 1.093):
-        add(m, (-0.474, 1.392, -0.461, 0.452, z - 0.034, z + 0.036), "yellow")
-    for x in (-0.459, 1.357):
-        for y in (-0.385, 0.356):
-            add(m, (x - 0.019, x + 0.035, y - 0.061, y + 0.065, 0.061, 1.101), "yellow")
-    for j in range(6):
-        x = -0.452 + j * 0.303
-        sect = [
-            (-0.403, 1.081),
-            (0.403, 1.081),
-            (0.403, 1.144),
-            (0.276, 1.197),
-            (0.130, 1.235),
-            (-0.039, 1.252),
-            (-0.220, 1.229),
-            (-0.349, 1.183),
-            (-0.403, 1.125),
-        ]
-        tube_box(m, x, x + 0.296, sect, "rim", "rim")
-    return m
-
-
 def advert(n):
     m = Mesh()
     for x in (-0.346, 0.346):
@@ -350,24 +324,9 @@ def make(owner, name, props, values, image, images, source_art=None):
     elif n in (40, 41, 42, 43):
         return lidded_container.make(name,values,image,images)
     elif n in (44, 45, 46, 47):
-        m = dumpster()
-        group, west = DUMPSTER[name]
-        if west:
-            reflect(m)
-        cells = ((0, 0), (0, 1)) if west else ((0, 0), (1, 0))
-        gx, gy = cells[group.index(name)]
-        canvas = Image.new("RGBA", (128, 256))
-        for sprite, (x, y) in zip(group, cells):
-            v, im = source_art[sprite]
-            x -= gx
-            y -= gy
-            canvas.alpha_composite(im, (v[4] + 64 * (x - y), v[5] + 32 * (x + y)))
-        values, image = (0, 0, 128, 256, 0, 0, 128, 256), canvas
-        m = partition(
-            m.transformed(dx=-gx, dy=-gy),
-            {**props, "SpriteGridPos": f"{gx},{gy}", "_GridCells": cells},
-        )
-        description = "Joined two-cell yellow dumpster with a continuous shell and separate rounded lid ribs"
+        mesh, materials = yellow_dumpster.make(name, source_art, *DUMPSTER[name])
+        images.update(materials)
+        return mesh, "Two-cell yellow dumpster with chipped steel sides and paired curved lids"
     elif n in (48, 49, 50, 51):
         m = advert(n)
         description = "Physical A-frame advert board with source print and supported front and rear timber legs"
