@@ -2,6 +2,7 @@
 
 import hashlib
 import math
+from statistics import median
 
 from PIL import Image
 
@@ -314,7 +315,9 @@ def _pixel_clusters(image, predicate):
                     (px - 0.5, py + 0.5),
                 )
             ]
-            clusters.append({"center": (cx, cy), "outline": _convex_hull(corners)})
+            clusters.append(
+                {"center": (cx, cy), "outline": _convex_hull(corners), "pixels": points}
+            )
     return clusters
 
 
@@ -331,13 +334,6 @@ def _build(name, values, image, images):
     socket_mat = _material(
         image, PREFIX + name + "_socket", images, lambda p: max(p[:3]) < 45
     )
-    bulb_mat = _material(
-        image,
-        PREFIX + name + "_bulb",
-        images,
-        lambda p: min(p[:3]) >= 90 and max(p[:3]) - min(p[:3]) < 25,
-        1.35,
-    )
     sockets = list(spec["sockets"])
     bulbs = list(spec["bulbs"])
     gray_clusters = _pixel_clusters(
@@ -352,19 +348,48 @@ def _build(name, values, image, images):
         raise ValueError(
             f"socket detail count changed for {name}: {len(socket_clusters)} != {len(sockets)}"
         )
-    endpoints = list(spec["endpoints"])
-
-    path = [endpoints[0], *sockets, endpoints[1]]
-    cleaned = []
-    for point in path:
-        if not cleaned or math.dist(point, cleaned[-1]) > 2.5:
-            cleaned.append(point)
     facing = spec["facing"]
     normal = (0, 1, 0) if facing == "S" else (1, 0, 0)
     wire_plane = -0.492
-    cable = _wire(
-        [_point(name, values, p, wire_plane) for p in cleaned], normal, 0.008, wire
-    )
+    # Alternating tiles meet at the high and low points of the installed garland.
+    joins = {
+        "robin_light_4": ((-0.492, 2.226), (0.432, 1.991)),
+        "robin_light_5": ((-0.568, 1.991), (0.508, 2.226)),
+        "robin_light_6": ((0.508, 2.226), (-0.492, 2.003)),
+        "robin_light_7": ((0.508, 2.003), (-0.492, 2.226)),
+    }
+    axis = 0 if facing == "S" else 1
+    first, last = joins[name]
+
+    def endpoint(tangent, height):
+        return (
+            (tangent, wire_plane, height)
+            if axis == 0
+            else (wire_plane, tangent, height)
+        )
+
+    path = [endpoint(*first)]
+    for x in range(1, image.width - 1, 2):
+        cord = []
+        for y in range(image.height):
+            red, green, blue, alpha = image.getpixel((x, y))
+            if (
+                alpha > 128
+                and 30 <= red <= 100
+                and red > green > blue
+                and red > blue * 1.1
+            ):
+                cord.append(y)
+        if cord:
+            point = _point(name, values, (x, median(cord)), wire_plane)
+            if (
+                min(first[0], last[0]) + 0.014
+                < point[axis]
+                < max(first[0], last[0]) - 0.014
+            ):
+                path.append(point)
+    path.append(endpoint(*last))
+    cable = _wire(path, normal, 0.008, wire)
     mesh.add(cable)
     parts.append(("round wall cable", cable))
 
@@ -378,6 +403,21 @@ def _build(name, values, image, images):
         pad = _wall_prism(
             name, values, cluster["outline"], socket_plane, 0.01, normal, socket_mat
         )
+        nearest = []
+        for start, end in zip(path, path[1:]):
+            delta = tuple(b - a for a, b in zip(start, end))
+            t = sum((p - a) * d for p, a, d in zip((x, y, z), start, delta)) / sum(
+                d * d for d in delta
+            )
+            nearest.append(
+                tuple(a + max(0, min(1, t)) * d for a, d in zip(start, delta))
+            )
+        contact = min(nearest, key=lambda p: math.dist(p, (x, y, z)))
+        if math.dist(contact, (x, y, z)) > 0.009:
+            splice = Mesh()
+            splice.segment(contact, (x, y, z), 0.005, wire, 6)
+            mesh.add(splice)
+            parts.append((f"socket wire {index + 1}", splice))
         mesh.add(pad)
         parts.append((f"wall-contact socket {index + 1}", pad))
 
@@ -401,9 +441,44 @@ def _build(name, values, image, images):
         mesh.add(stem)
         parts.append((f"lamp lead {index + 1}", stem))
 
-        bulb = _wall_prism(
-            name, values, cluster["outline"], bulb_front, 0.024, normal, bulb_mat
-        )
+        bulb = Mesh()
+        outline = cluster["outline"]
+        cx, cy = cluster["center"]
+        rim = [_point(name, values, pt, bulb_front - 0.007) for pt in outline]
+        rear = [tuple(pt[i] - normal[i] * 0.017 for i in range(3)) for pt in rim]
+        crown = [
+            _point(
+                name, values, (cx + 0.62 * (x - cx), cy + 0.62 * (y - cy)), bulb_front
+            )
+            for x, y in outline
+        ]
+        xs, ys = zip(*cluster["pixels"])
+        x0, y0 = min(xs), min(ys)
+        width, height = max(xs) - x0 + 1, max(ys) - y0 + 1
+        finish = PREFIX + name + f"_bulb_{index}"
+        patch = Image.new("RGBA", (width + 2, height + 2))
+        for u in range(width + 2):
+            for v in range(height + 2):
+                sample = min(
+                    cluster["pixels"],
+                    key=lambda pt: math.dist(pt, (x0 + u - 1, y0 + v - 1)),
+                )
+                patch.putpixel((u, v), (*image.getpixel(sample)[:3], 255))
+        images[finish] = patch
+        uv = [
+            ((x - x0 + 1) / (width + 1), (y - y0 + 1) / (height + 1))
+            for x, y in outline
+        ]
+        bulb.face(crown, finish, uv)
+        bulb.face(rear[::-1], finish, uv[::-1])
+        for i in range(len(rim)):
+            j = (i + 1) % len(rim)
+            for front, back in ((crown, rim), (rim, rear)):
+                bulb.face(
+                    [front[i], back[i], back[j], front[j]],
+                    finish,
+                    [uv[i], uv[i], uv[j], uv[j]],
+                )
         mesh.add(bulb)
         parts.append((f"finite lamp head {index + 1}", bulb))
 
