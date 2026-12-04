@@ -34,6 +34,7 @@ import grapeseed_station_fixtures
 import grapeseed_utility_fixtures
 from source_assets import tiledefs
 import grapeseed_store_furniture
+import grapeseed_curb_inlet
 import grapeseed_street_furniture
 from match_semantics import load_art
 from model_geometry import Atlas
@@ -50,6 +51,7 @@ LIVE = (
     / PACK_ID
 )
 FIXED = (
+    *grapeseed_curb_inlet.NAMES,
     *grapeseed_painted_planks.NAMES,
     *grapeseed_low_fences.NAMES,
     *grapeseed_privacy_fences.NAMES,
@@ -68,6 +70,7 @@ FIXED = (
     *grapeseed_utility_fixtures.NAMES,
 )
 STAGES = (
+    ("curb-inlet", grapeseed_curb_inlet),
     ("painted-planks", grapeseed_painted_planks),
     ("low-fences", grapeseed_low_fences),
     ("privacy-fences", grapeseed_privacy_fences),
@@ -203,7 +206,7 @@ def build(output):
                 meshes[name] = mesh
                 entry.update(triangles=mesh.triangles(), authored_shape=description)
             atlas_width = 1024
-            if module in (grapeseed_mascot, grapeseed_station_fixtures, grapeseed_hanging_shoes, grapeseed_utility_fixtures, grapeseed_painted_planks):
+            if module in (grapeseed_curb_inlet, grapeseed_mascot, grapeseed_station_fixtures, grapeseed_hanging_shoes, grapeseed_utility_fixtures, grapeseed_painted_planks):
                 atlas_width = 256
             elif module in (grapeseed_eaves_gutters, grapeseed_downspouts, grapeseed_finial_fences, grapeseed_slatted_fences, grapeseed_picket_fences, grapeseed_privacy_fences, grapeseed_low_fences):
                 atlas_width = 512
