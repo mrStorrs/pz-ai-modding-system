@@ -197,3 +197,188 @@ def traffic_cone(m, x, y, z, height, base, r0, r1, part, role, inner_role, sides
         m.quad([inner[i], inner[j], deep[j], deep[i]], part, inner_role, None,
                (-math.cos(ang[i]), -math.sin(ang[i]), 0))
     m.quad(deep, part, inner_role, None, (0, 0, 1))
+
+
+def _turn(p, c, tilt, axis):
+    """Rotate p about centre c by `tilt` radians around the X (axis 0) or Y axis."""
+    if not tilt:
+        return p
+    d = [p[i] - c[i] for i in range(3)]
+    cs, sn = math.cos(tilt), math.sin(tilt)
+    if axis == 0:
+        d = [d[0], d[1] * cs - d[2] * sn, d[1] * sn + d[2] * cs]
+    else:
+        d = [d[0] * cs + d[2] * sn, d[1], -d[0] * sn + d[2] * cs]
+    return tuple(c[i] + d[i] for i in range(3))
+
+
+def tyre(m, c, outer, inner, width, part, role, sides=14, tilt=0.0, axis=0):
+    """Tyre lying flat (axis up), optionally tilted: tread, sidewalls, bore."""
+    x, y, z = c
+    ang = [math.tau * (i + 0.5) / sides for i in range(sides)]
+    def ring(r, h):
+        return [_turn((x + r * math.cos(a), y + r * math.sin(a), h), c, tilt, axis)
+                for a in ang]
+    lo_o, hi_o = ring(outer, z - width / 2), ring(outer, z + width / 2)
+    lo_i, hi_i = ring(inner, z - width / 2), ring(inner, z + width / 2)
+    up = _turn((x, y, z + 1), c, tilt, axis)
+    up = _sub(up, c)
+    for i in range(sides):
+        j = (i + 1) % sides
+        out = _sub(_turn((x + math.cos(ang[i]), y + math.sin(ang[i]), z), c, tilt, axis), c)
+        m.quad([lo_o[i], lo_o[j], hi_o[j], hi_o[i]], part, role, None, out)
+        m.quad([lo_i[j], lo_i[i], hi_i[i], hi_i[j]], part, role, None, tuple(-v for v in out))
+        m.quad([hi_o[i], hi_o[j], hi_i[j], hi_i[i]], part, role, None, up)
+        m.quad([lo_o[j], lo_o[i], lo_i[i], lo_i[j]], part, role, None, tuple(-v for v in up))
+
+
+def bottle(m, x, y, z, r, h, part, role, cap_role=None, sides=8):
+    """Bottle: body, shoulder taper, neck and cap."""
+    body = h * 0.62
+    m.cylinder((x, y, z), (x, y, z + body), r, part, role, sides=sides)
+    shoulder = h * 0.14
+    ang = [math.tau * (i + 0.5) / sides for i in range(sides)]
+    lo = [(x + r * math.cos(a), y + r * math.sin(a), z + body) for a in ang]
+    hi = [(x + r * 0.38 * math.cos(a), y + r * 0.38 * math.sin(a), z + body + shoulder)
+          for a in ang]
+    for i in range(sides):
+        j = (i + 1) % sides
+        m.quad([lo[i], lo[j], hi[j], hi[i]], part, role, None,
+               (math.cos(ang[i]), math.sin(ang[i]), 0.5))
+    m.cylinder((x, y, z + body + shoulder), (x, y, z + h * 0.94), r * 0.38, part, role,
+               sides=sides)
+    m.cylinder((x, y, z + h * 0.94), (x, y, z + h), r * 0.42, part, cap_role or role,
+               sides=sides)
+
+
+def source_colour(image, values, pts, fallback=(128, 128, 128)):
+    """Median sprite colour inside a face's projected outline."""
+    from PIL import ImageDraw
+
+    from source_fit import project
+
+    canvas = source_canvas(values, image)
+    mask = Image.new("L", (canvas.shape[1], canvas.shape[0]))
+    ImageDraw.Draw(mask).polygon([project(p, values) for p in pts], fill=255)
+    sel = (np.asarray(mask) > 0) & (canvas[..., 3] >= 200)
+    if sel.sum() < 2:
+        return tuple(fallback)
+    return tuple(int(v) for v in np.median(canvas[sel][:, :3], axis=0))
+
+
+def assemble(model, roles, planes, prefix, boxes=None):
+    """Mesh from a Model: planar UVs for rectified roles, box projection for
+    hidden panels and bounds UVs for the rest.
+
+    `boxes` maps a hidden role to (bounds, {axis: key}) where bounds are the
+    part's ((x0, x1), (y0, y1), (z0, z1)) and axis 0/1/2 picks the texture for
+    X-, Y- and Z-facing panels (u runs across, v down the height or along Y).
+    """
+    from model_geometry import Mesh
+
+    boxes = boxes or {}
+    planar = {roles[k]: planes[k] for k in planes if k in roles}
+    mesh = Mesh()
+    for pts, part, role, _ in model.faces:
+        if role in boxes:
+            (bx, by, bz), keys = boxes[role]
+            n = _cross(_sub(pts[1], pts[0]), _sub(pts[2], pts[0]))
+            axis = max(range(3), key=lambda i: abs(n[i]))
+            spans = (bx, by, bz)
+            if axis == 2:
+                ua, va = 0, 1
+            else:
+                ua, va = (1 if axis == 0 else 0), 2
+            def frac(q, i, flip=False):
+                lo, hi = spans[i]
+                f = (q[i] - lo) / (hi - lo) if hi > lo else 0.5
+                f = min(1.0, max(0.0, f))
+                return 1 - f if flip else f
+            uv = [(frac(q, ua), frac(q, va, flip=True)) for q in pts]
+            mesh.face(pts, prefix + keys[axis], uv)
+            continue
+        material = roles[role]
+        if material in planar:
+            uv = [plane_uv(planar[material], q) for q in pts]
+        else:
+            uv = bounds_uv(pts)
+        mesh.face(pts, material, uv)
+    return mesh
+
+
+def make_plane(images, prefix, planes, image, values):
+    """plane(key, corners, region, size, coverage, fill) rectifier bound to a pile."""
+    from source_fit import rectify
+
+    def plane(key, corners, region, size, coverage=0.5, fill=None):
+        if key not in planes:
+            images[prefix + key] = rectify(
+                image, values, corners, region, *size, min_coverage=coverage,
+                nearest=True, fill=fill,
+            )
+            planes[key] = corners
+        return prefix + key
+
+    return plane
+
+
+def flat_fill(colour, size=(32, 32)):
+    return Image.new("RGBA", size, tuple(colour) + (255,))
+
+
+def holed_face(m, at, s_range, z_range, hole, part, role, reveal_role, back_role,
+               normal, depth, plane=None):
+    """A flat face with a rectangular opening set back by `depth`.
+
+    `at(s, z, d)` maps face coordinates to world points, `d` measured inward.
+    `hole` is (s0, s1, z0, z1) in the same coordinates.
+    """
+    s0, s1 = s_range
+    z0, z1 = z_range
+    a, b, za, zb = hole
+    for p0, p1, q0, q1 in ((s0, s1, z0, za), (s0, s1, zb, z1), (s0, a, za, zb),
+                           (b, s1, za, zb)):
+        m.quad([at(p0, q0, 0), at(p1, q0, 0), at(p1, q1, 0), at(p0, q1, 0)], part,
+               role, plane, normal)
+    d = depth
+    m.quad([at(a, za, 0), at(b, za, 0), at(b, za, d), at(a, za, d)], part,
+           reveal_role, None, (0, 0, 1))
+    m.quad([at(a, zb, 0), at(b, zb, 0), at(b, zb, d), at(a, zb, d)], part,
+           reveal_role, None, (0, 0, -1))
+    m.quad([at(a, za, 0), at(a, zb, 0), at(a, zb, d), at(a, za, d)], part,
+           reveal_role, None, _sub(at(b, za, 0), at(a, za, 0)))
+    m.quad([at(b, za, 0), at(b, zb, 0), at(b, zb, d), at(b, za, d)], part,
+           reveal_role, None, _sub(at(a, za, 0), at(b, za, 0)))
+    m.quad([at(a, za, d), at(b, za, d), at(b, zb, d), at(a, zb, d)], part, back_role,
+           plane, normal)
+
+
+def swatch(canvas, mask, width, height, seed, box=None, tolerance=28):
+    """A worn texture for a curved or small part, from its own source pixels.
+
+    Crops the part's pixels (inside `box` = (x0, x1, y0, y1) if given), fills
+    pixels outside the mask with the part's median, and reshuffles strips so
+    no painted feature lands on a face it does not belong to.
+    """
+    from PIL import Image
+
+    m = mask & (canvas[..., 3] >= 200)
+    if box is not None:
+        x0, x1, y0, y1 = box
+        sel = np.zeros_like(m)
+        sel[y0:y1, x0:x1] = True
+        m &= sel
+    # Keep the part's body tones: outlines and highlights belong to edges.
+    lum = canvas[..., :3].astype(int).mean(axis=2)
+    if m.any():
+        mid = np.median(lum[m])
+        m &= np.abs(lum - mid) <= tolerance
+    ys, xs = np.nonzero(m)
+    if len(xs) == 0:
+        raise ValueError("swatch: empty mask")
+    crop = canvas[ys.min():ys.max() + 1, xs.min():xs.max() + 1, :3].copy()
+    inside = m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    med = np.median(canvas[m][:, :3], axis=0).astype(crop.dtype)
+    crop[~inside] = med
+    panel = Image.fromarray(crop.astype(np.uint8)).convert("RGBA")
+    return weathered(panel, width, height, seed)

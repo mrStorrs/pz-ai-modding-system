@@ -428,6 +428,20 @@ def stacked_ovens(s, idx, values):
 
 
 def upholstered_chair(s, idx, values):
+    if idx == 57:
+        # Rebuilt from real parts and fitted in world space; see its module.
+        from community_wicker_chair_pile import make as wicker_chair_pile
+
+        mesh, _ = wicker_chair_pile(s.name, values, s.source, s.images)
+        s.mesh.add(mesh)
+        return
+    if idx == 60:
+        # Rebuilt from real parts and fitted in world space; see its module.
+        from community_office_chair_pile import make as office_chair_pile
+
+        mesh, _ = office_chair_pile(s.name, values, s.source, s.images)
+        s.mesh.add(mesh)
+        return
     from community_junkstacks1 import _cylinder
 
     if idx == 57:
@@ -805,7 +819,11 @@ def pallet_rubbish(s, idx, values):
 
 
 def mailbox_and_toilet(s, idx, values):
-    collection_bin(s, values)
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_mailbox_toilet_pile import make as mailbox_toilet_pile
+
+    mesh, _ = mailbox_toilet_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 SCENES = {
