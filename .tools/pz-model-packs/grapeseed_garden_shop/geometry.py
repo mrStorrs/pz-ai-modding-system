@@ -9,7 +9,7 @@ from grapeseed_garden_bench_plants.geometry import (
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
-from . import bear, bert, dark_planter, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter, soil_barrel
+from . import bear, bert, birdbath, dark_planter, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter, soil_barrel
 from model_geometry import Mesh
 
 OWNER = "42Grapeseed"
@@ -183,23 +183,6 @@ def fixture(m,n,tabletop):
     return roots
 
 
-def birdbath(m,x,y,z,h):
-    m.box(x-.154,x+.154,y-.154,y+.154,z,z+.057,color("bath"))
-    rings=[ring(x,y,z+h*a,r,10) for a,r in ((.048,.132),(.153,.121),
-       (.273,.080),(.546,.071),(.61,.113),(.77,.08),(.853,.19),
-       (.961,.234),(1,.23),(.990,.212),(.943,.168),(.925,.124))]
-    m.face(rings[0][::-1],color("bath"))
-    for i,(a,b) in enumerate(zip(rings,rings[1:])):
-        join(m,a,b,"bath" if i<8 else "basin")
-    m.face(rings[-1],color("basin"))
-
-
-def birdbath_pallet(m):
-    stock_pallet(m)
-    for x,y,h in ((-.19,-.19,1.02),(.22,-.17,.89),(-.18,.23,.89)):
-        birdbath(m,x,y,.113,h)
-
-
 def wood_panels(m,name,props,art):
     group,west=PANELS[name]
     cells=((0,0),(0,1)) if west else ((0,0),(1,0))
@@ -286,8 +269,7 @@ def make(owner,name,props,values,image,materials,art):
     elif n in (20,21,22,23):
         return nursery_pallet.make(name,values,image,art,materials)
     elif n==31:
-        birdbath_pallet(m)
-        description="Slatted stock pallet with individual seated containers and supported contents"
+        return birdbath.make(name,values,image,art,materials)
     elif n in (32,33,34,35,36,37,38,39,40,41):
         roots=fixture(m,n,tabletop)
         description="Physical open shelving with fitted supports, tiered shelves and individually seated stock"
