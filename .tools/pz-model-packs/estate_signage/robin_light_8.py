@@ -10,7 +10,7 @@ from model_geometry import Mesh
 
 
 OWNER = "Estate 39"
-NAMES = {f"robin_light_{i}" for i in (8, 9, 10, 11)}
+NAMES = {f"robin_light_{i}" for i in (0, 1, 2, 3, 8, 9, 10, 11)}
 PREFIX = "estate_robin_light_8_"
 K = 78.383666
 WALL = -0.5
@@ -100,34 +100,25 @@ def _median(pixels, fallback):
     return tuple(sorted(p[i] for p in pixels)[len(pixels) // 2] for i in range(3))
 
 
-def _surface_materials(name, images, values, image):
-    keys = {key: PREFIX + name + "_" + key for key in ("branch", "bulb", "bulb_center")}
-    missing = [key for key, value in keys.items() if value not in images]
-    if not missing:
-        return keys
-
-    canvas = _canvas(values, image)
-    pixels = list(canvas.getdata())
+def _surface_materials(name, shape, images, values, image):
+    keys = {key: PREFIX + name + "_" + key for key in ("branch", "socket")}
+    pixels = list(image.getdata())
     brown = [
         p[:3]
         for p in pixels
         if p[3] > 160 and 12 < p[0] < 100 and p[0] > p[1] * 1.18 and p[1] > p[2] * 1.12
     ]
-    pale = [p[:3] for p in pixels if p[3] > 160 and min(p[:3]) > 90]
-    center_pixels = []
-    for cx, cy in BULBS[name]:
-        for y in range(max(0, int(cy - 1.5)), min(canvas.height, int(cy + 2.5))):
-            for x in range(max(0, int(cx - 1.5)), min(canvas.width, int(cx + 2.5))):
-                r, g, b, a = canvas.getpixel((x, y))
-                if a > 160 and max(r, g, b) < 100:
-                    center_pixels.append((r, g, b))
-    colors = {
-        "branch": _median(brown, (55, 34, 22)),
-        "bulb": _median(pale, (174, 174, 174)),
-        "bulb_center": _median(center_pixels, (70, 70, 70)),
-    }
-    for key in missing:
-        images[keys[key]] = Image.new("RGBA", (8, 8), colors[key] + (255,))
+    canvas = _canvas(values, image)
+    sockets = [
+        canvas.getpixel((round(x), round(y)))[:3]
+        for x, y in filter(None, SOCKETS[shape])
+    ]
+    images[keys["branch"]] = Image.new(
+        "RGBA", (8, 8), (*_median(brown, (55, 34, 22)), 255)
+    )
+    images[keys["socket"]] = Image.new(
+        "RGBA", (8, 8), (*_median(sockets, (14, 12, 12)), 255)
+    )
     return keys
 
 
@@ -220,61 +211,120 @@ def _world(u, v, facing, depth):
     return x, y, z
 
 
-def _lamp(name, facing, mats):
-    outward = (0.0, 1.0, 0.0) if facing == "S" else (1.0, 0.0, 0.0)
-    branch_normal = outward
-    branch_points = [_world(u, v, facing, 0.009) for u, v in BRANCH[name]]
-    bulb_points = [_world(u, v, facing, 0.06) for u, v in BULBS[name]]
-    mesh = Mesh()
+SOCKETS = {
+    "robin_light_8": ((71, 31), (86, 46), (80, 37), (99, 55), (108, 58), (123, 68)),
+    "robin_light_9": ((68.5, 38.3), None, (102.3, 50.6), (113.2, 46.6)),
+    "robin_light_10": ((12.8, 46.6), (23.7, 50.6), None, (57.5, 38.3)),
+    "robin_light_11": (
+        (3.2, 68),
+        (18.1, 58),
+        (27, 55),
+        (45.6, 36.8),
+        (39.7, 45.8),
+        (55, 31),
+    ),
+}
 
-    _tube(mesh, branch_points, 0.009, mats["branch"], branch_normal, sides=8)
-    for center in bulb_points:
-        nearest = min(
-            branch_points, key=lambda p: sum((p[k] - center[k]) ** 2 for k in (0, 2))
+
+def _globe(mesh, center, pixel, canvas, images, key, colored):
+    cx, cy = pixel
+    x0, y0 = round(cx) - 5, round(cy) - 5
+    tint = canvas.getpixel((round(cx), round(cy)))[:3]
+    texels = [
+        (x, y)
+        for x in range(x0, x0 + 11)
+        for y in range(y0, y0 + 11)
+        if canvas.getpixel((x, y))[3] > 128
+        and (
+            math.dist(canvas.getpixel((x, y))[:3], tint) < 100
+            and min(canvas.getpixel((x, y))[:3]) >= 35
+            if colored
+            else min(canvas.getpixel((x, y))[:3]) >= 90
         )
-        _tube(mesh, [nearest, center], 0.007, mats["branch"], branch_normal, sides=6)
-        if facing == "S":
-            mesh.ellipsoid(
-                *center, 0.070, 0.060, 0.057, mats["bulb"], sides=12, rings=6
+    ]
+    patch = Image.new("RGBA", (11, 11))
+    for u in range(11):
+        for v in range(11):
+            pt = min(texels, key=lambda pt: math.dist(pt, (u + x0, v + y0)))
+            patch.putpixel((u, v), (*canvas.getpixel(pt)[:3], 255))
+    images[key] = patch
+    start = len(mesh.faces)
+    mesh.ellipsoid(*center, 0.052, 0.052, 0.052, key, sides=12, rings=6)
+    for idx in range(start, len(mesh.faces)):
+        face, mat, _ = mesh.faces[idx]
+        uv = []
+        for x, y, z in face:
+            dx, dy, dz = x - center[0], y - center[1], z - center[2]
+            uv.append(
+                (
+                    (cx - x0 + 64 * (dx - dy)) / 10,
+                    (cy - y0 + 32 * (dx + dy) - K * dz) / 10,
+                )
             )
-            cap_center = (center[0], center[1] + 0.055, center[2])
-            mesh.ellipsoid(
-                *cap_center, 0.018, 0.006, 0.018, mats["bulb_center"], sides=10, rings=4
+        mesh.faces[idx] = face, mat, uv
+
+
+def _lamp(name, shape, facing, mats, canvas, images):
+    branch_normal = (0, 1, 0) if facing == "S" else (1, 0, 0)
+    axis = int(facing == "E")
+    ends = {
+        "robin_light_8": ((-0.5, 2.220), (0.5, 1.960)),
+        "robin_light_9": ((-0.5, 1.960), (0.5, 2.220)),
+        "robin_light_10": ((0.5, 2.208), (-0.5, 1.985)),
+        "robin_light_11": ((0.5, 1.985), (-0.5, 2.208)),
+    }
+    first, last = ends[shape]
+
+    def joint(t, z):
+        return (t, -0.491, z) if axis == 0 else (-0.491, t, z)
+
+    branch_points = [joint(*first)]
+    branch_points.extend(
+        p
+        for u, v in BRANCH[shape][1:-1]
+        if -0.49 < (p := _world(u, v, facing, 0.009))[axis] < 0.49
+    )
+    branch_points.append(joint(*last))
+    mesh = Mesh()
+    _tube(mesh, branch_points, 0.009, mats["branch"], branch_normal, sides=8)
+    for index, (pixel, socket) in enumerate(zip(BULBS[shape], SOCKETS[shape])):
+        center = _world(*pixel, facing, 0.057)
+        stem = _world(*(socket or pixel), facing, 0.015)
+        candidates = []
+        for a, b in zip(branch_points, branch_points[1:]):
+            d = tuple(bi - ai for ai, bi in zip(a, b))
+            t = max(
+                0,
+                min(1, _dot(tuple(si - ai for si, ai in zip(stem, a)), d) / _dot(d, d)),
             )
-        else:
-            mesh.ellipsoid(
-                *center, 0.060, 0.070, 0.057, mats["bulb"], sides=12, rings=6
-            )
-            cap_center = (center[0] + 0.055, center[1], center[2])
-            mesh.ellipsoid(
-                *cap_center, 0.006, 0.018, 0.018, mats["bulb_center"], sides=10, rings=4
-            )
-    mesh.smooth({mats["branch"], mats["bulb"]})
+            candidates.append(tuple(ai + t * di for ai, di in zip(a, d)))
+        anchor = min(candidates, key=lambda p: math.dist(p, stem))
+        if math.dist(anchor, stem) > 0.006:
+            mesh.segment(anchor, stem, 0.008, mats["branch"], 6)
+        mesh.segment(stem, center, 0.022 if socket else 0.009, mats["socket"], 8)
+        _globe(
+            mesh,
+            center,
+            pixel,
+            canvas,
+            images,
+            PREFIX + name + f"_glass_{index}",
+            name != shape,
+        )
+    mesh.smooth({mats["branch"]})
     for x, y, z in (
         branch_points[0],
         branch_points[len(branch_points) // 2],
         branch_points[-1],
     ):
+        tangent = x if facing == "S" else y
+        low = max(-0.4999, tangent - 0.011)
+        high = min(0.4999, tangent + 0.011)
         if facing == "S":
-            mesh.box(
-                x - 0.011,
-                x + 0.011,
-                WALL,
-                WALL + 0.016,
-                z - 0.009,
-                z + 0.009,
-                mats["branch"],
-            )
+            bounds = (low, high, WALL, WALL + 0.016)
         else:
-            mesh.box(
-                WALL,
-                WALL + 0.016,
-                y - 0.011,
-                y + 0.011,
-                z - 0.009,
-                z + 0.009,
-                mats["branch"],
-            )
+            bounds = (WALL, WALL + 0.016, low, high)
+        mesh.box(*bounds, z - 0.009, z + 0.009, mats["branch"])
 
     return mesh
 
@@ -284,7 +334,31 @@ def make(owner, name, props, values, image, images, source_art=None):
         return None
     if source_art is None or name not in source_art:
         raise ValueError("Exact lamp source art is required")
-    facing = "S" if name in ("robin_light_8", "robin_light_9") else "E"
+    index = int(name.rsplit("_", 1)[1])
+    colored = index < 4
+    shape = f"robin_light_{index + 8}" if colored else name
+    facing = "S" if shape in ("robin_light_8", "robin_light_9") else "E"
+    group = "Org-Dec Light01" if colored else "Org-Dec Light03"
+    if props.get("GroupName") != group or props.get("CustomName") != "Wall Lamp":
+        raise ValueError(f"Unexpected globe string identity: {name}")
+    if colored and (
+        props.get("LightRadius") != "3"
+        or any(
+            key not in props
+            for key in (
+                "IsHigh",
+                "IsMoveAble",
+                "lightswitch",
+                "lightR",
+                "lightG",
+                "lightB",
+            )
+        )
+        or any(f"robin_light_{i}" not in source_art for i in range(4))
+    ):
+        raise ValueError(
+            f"Incomplete original colored lamp properties or artwork: {name}"
+        )
     attachment = "attachedN" if facing == "S" else "attachedW"
     if (
         props.get("Facing") != facing
@@ -294,11 +368,11 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError(f"Placement metadata changed for {name}")
     if (int(values[6]), int(values[7])) != (128, 256):
         raise ValueError(f"Unexpected source canvas size for {name}: {values[6:8]}")
-    mats = _surface_materials(name, images, values, image)
-    mesh = _lamp(name, facing, mats)
+    mats = _surface_materials(name, shape, images, values, image)
+    mesh = _lamp(name, shape, facing, mats, _canvas(values, image), images)
     if mesh.triangles() > 5000:
         raise ValueError(f"{name} exceeds the 5000 triangle limit")
     return (
         mesh,
-        "Org-Dec Light03 wall-mounted branch light with source-counted round bulbs and supported brown branch wiring",
+        f"{group} wall-mounted globe lights with source-sampled glass, dark sockets and continuous brown cable",
     )
