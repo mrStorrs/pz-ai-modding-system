@@ -391,6 +391,9 @@ def make(owner,name,props,values,image,materials,art):
     if n==14:
         from .white_topiary import make as white_topiary
         return white_topiary(name,values,image,materials)
+    if n==15:
+        from .seed_plumes import make as seed_plumes
+        return seed_plumes(name,values,image,materials)
     if n in POTS:
         raised=masonry(m,n) if 32<=n<=35 else 0
         roots=[plant_pot(m,POTS[n],raised)]
