@@ -3,32 +3,38 @@
 from __future__ import annotations
 
 import math
-import random
 
-from PIL import Image
-
+import numpy as np
 from model_geometry import Mesh
-
+from PIL import Image
 
 NAMES = {f"robin_furniture02_{i}" for i in (52, 53, 54, 55)}
 PREFIX = "estate_desk_agm_"
 
 
-def _texture(images, name, rgb, grain=False):
+def _texture(images, source, name, rgb):
     key = PREFIX + name
     if key in images:
         return key
-    rng = random.Random(key)
-    im = Image.new("RGBA", (32, 32))
-    for y in range(32):
-        for x in range(32):
-            delta = rng.randrange(-5, 6) if grain else rng.randrange(-2, 3)
-            accent = -9 if grain and y % 8 == 0 else 0
-            im.putpixel(
-                (x, y),
-                tuple(max(0, min(255, c + delta + accent)) for c in rgb) + (255,),
-            )
-    images[key] = im
+    if name == "honey_wood":
+        crop = source.crop((21, 137, 65, 171))
+    elif name in ("painted_steel", "steel_shadow"):
+        crop = source.crop((23, 186, 55, 219))
+    elif name.startswith("pencil_"):
+        crop = source.crop((27, 163, 59, 190))
+    else:
+        crop = source.crop((20, 142, 165, 226))
+    pixels = np.asarray(crop, dtype=int)
+    distance = ((pixels[:, :, :3] - rgb) ** 2).sum(axis=2)
+    distance[pixels[:, :, 3] < 230] = 1000000
+    y, x = np.unravel_index(distance.argmin(), distance.shape)
+    rows = np.clip(y + np.arange(-4, 4), 0, crop.height - 1)
+    cols = np.clip(x + np.arange(-6, 6), 0, crop.width - 1)
+    patch = pixels[rows[:, None], cols].copy()
+    error = distance[rows[:, None], cols]
+    patch[error > distance[y, x] + 850] = pixels[y, x]
+    patch[:, :, :3] = 0.72 * patch[:, :, :3] + 0.28 * pixels[y, x, :3]
+    images[key] = Image.fromarray(patch.astype("uint8"))
     return key
 
 
@@ -57,6 +63,13 @@ def _unit(a):
 
 def _beam(mesh, a, b, width, depth, material):
     """Closed rectangular member with its end faces embedded at the joints."""
+    if min(a[0], b[0]) < 0.5 < max(a[0], b[0]):
+        if a[1:] != b[1:]:
+            raise ValueError("Expected a longitudinal tie rail at the cell joint")
+        a, b = sorted((a, b))
+        _beam(mesh, a, (0.4999, *a[1:]), width, depth, material)
+        _beam(mesh, (0.5001, *b[1:]), b, width, depth, material)
+        return
     axis = _unit(_vsub(b, a))
     ref = (1.0, 0.0, 0.0) if abs(axis[0]) < 0.8 else (0.0, 1.0, 0.0)
     side = _unit(_cross(axis, ref))
@@ -84,29 +97,27 @@ def _beam(mesh, a, b, width, depth, material):
         mesh.face(face, material)
 
 
-def _project(p, u_shift=0):
-    x, y, z = p
-    return u_shift + 64 + 64 * (x - y), 224 + 32 * (x + y) - 78.383666 * z
-
-
-def _scale_xy(mesh, scale=0.92):
+def _fit_workbench(mesh):
     out = Mesh()
     for points, material, uv in mesh.faces:
-        out.face(
-            [
-                (0.5 + (x - 0.5) * scale, -0.432 + (y * scale + 0.432) * 0.845, z)
-                for x, y, z in points
-            ],
-            material,
-            uv,
-        )
+        fitted = []
+        for x, y, z in points:
+            long = (x - 0.5) * 0.92 + 0.5
+            depth = (-0.432 + (y * 0.92 + 0.432) * 0.845) * 0.865 + 0.07
+            # The feet splay out along the length. The central tie stays joined.
+            long += max(-1, min(1, (long - 0.5) / 0.76)) * 0.12 * max(0, 1 - z / 0.72)
+            height = 31 * 2.4494896 / 96
+            elevation = (
+                z * height / 0.84
+                if z <= 0.84
+                else height + (z - 0.84) * (1.67 - height) / 0.77
+            )
+            fitted.append((long + 0.105, depth, elevation))
+        out.face(fitted, material, uv)
     return out
 
 
-def _board_art(images, artwork, facing):
-    key = PREFIX + "blueprint_" + facing.lower()
-    if key in images:
-        return key
+def _board_art(artwork, facing):
     canvas = Image.new("RGBA", (256, 320), (0, 0, 0, 0))
     if facing == "S":
         placements = (("robin_furniture02_54", 0, 0), ("robin_furniture02_55", 64, 32))
@@ -120,18 +131,22 @@ def _board_art(images, artwork, facing):
         full = Image.new("RGBA", (128, 256), (0, 0, 0, 0))
         full.alpha_composite(image, (ox, oy))
         canvas.alpha_composite(full, (dx, dy))
-    images[key] = canvas
-    return key
+    return canvas
 
 
 def _add_surface_box(mesh, box, material, top_material=None):
+    x0, x1, y0, y1, z0, z1 = box
+    if x0 < 0.5 < x1:
+        _add_surface_box(mesh, (x0, 0.4999, y0, y1, z0, z1), material, top_material)
+        _add_surface_box(mesh, (0.5001, x1, y0, y1, z0, z1), material, top_material)
+        return
     start = len(mesh.faces)
     mesh.box(*box, material)
     if top_material is None:
         return
     x0, x1, y0, y1, z0, z1 = box
     for i in range(start, len(mesh.faces)):
-        points, _, uv = mesh.faces[i]
+        points, _, _uv = mesh.faces[i]
         if all(abs(p[2] - z1) < 1e-9 for p in points):
             mesh.faces[i] = (
                 points,
@@ -142,37 +157,41 @@ def _add_surface_box(mesh, box, material, top_material=None):
 
 def _whole(images, artwork, facing):
     mesh = Mesh()
-    gray = _texture(images, "worktop", (151, 146, 137))
-    gray_dark = _texture(images, "groove", (132, 129, 123))
-    wood = _texture(images, "honey_wood", (141, 107, 63), True)
-    metal = _texture(images, "painted_steel", (179, 184, 183))
-    metal_dark = _texture(images, "steel_shadow", (77, 82, 82))
-    cyan = _texture(images, "teal_fixture", (55, 136, 139))
-    cyan_light = _texture(images, "teal_highlight", (99, 183, 174))
-    black = _texture(images, "charcoal", (45, 44, 42))
-    ivory = _texture(images, "board_frame", (178, 174, 164))
+    source = _board_art(artwork, "S")
+    gray = _texture(images, source, "worktop", (151, 146, 137))
+    wood = _texture(images, source, "honey_wood", (165, 131, 91))
+    metal = _texture(images, source, "painted_steel", (212, 211, 205))
+    metal_dark = _texture(images, source, "steel_shadow", (77, 82, 82))
+    cyan = _texture(images, source, "teal_fixture", (55, 136, 139))
+    cyan_light = _texture(images, source, "teal_highlight", (99, 183, 174))
+    black = _texture(images, source, "charcoal", (45, 44, 42))
+    ivory = _texture(images, source, "board_frame", (178, 174, 164))
     pencil_colors = (
-        _texture(images, "pencil_ivory", (207, 197, 167)),
-        _texture(images, "pencil_violet", (121, 92, 143)),
-        _texture(images, "pencil_green", (67, 126, 96)),
-        _texture(images, "pencil_aqua", (79, 167, 166)),
+        _texture(images, source, "pencil_ivory", (207, 197, 167)),
+        _texture(images, source, "pencil_brown", (165, 110, 71)),
+        _texture(images, source, "pencil_green", (67, 126, 96)),
+        _texture(images, source, "pencil_violet", (131, 97, 155)),
     )
 
-    # The 2x1 work surface and its squared honey-colored ends.
-    _add_surface_box(mesh, (-0.48, 1.48, -0.48, 0.48, 0.72, 0.84), gray, gray)
-    for y in (-0.34, -0.23, -0.12, -0.01, 0.10, 0.21, 0.32):
+    surface_key = PREFIX + "slatted_aluminum"
+    if surface_key not in images:
+        field = Image.new("RGBA", (80, 64))
+        for v in range(64):
+            for u in range(80):
+                x = 71 + u // 3
+                y = round(157 + (x - 86) * 0.5 + v * 35 / 63)
+                field.putpixel((u, v), source.getpixel((x, y)))
+        images[surface_key] = field
+    _add_surface_box(mesh, (-0.48, 1.48, -0.48, 0.48, 0.72, 0.84), gray, surface_key)
+    for x in (-0.36, 1.36):
         _add_surface_box(
-            mesh, (-0.43, 1.43, y - 0.003, y + 0.003, 0.838, 0.843), gray_dark
+            mesh, (x - 0.026, x + 0.026, -0.415, 0.455, 0.842, 0.864), cyan
         )
-    # Teal ruler/track runs along the board-side edge of the drafting surface.
-    _add_surface_box(mesh, (-0.38, 1.38, -0.34, -0.295, 0.82, 0.87), cyan)
-    for i in range(15):
-        x = -0.32 + i * 0.115
-        _add_surface_box(
-            mesh,
-            (x, x + 0.016, -0.335, -0.300, 0.868, 0.879),
-            cyan_light if i % 3 else ivory,
-        )
+        for tick in range(10):
+            y = -0.38 + tick * 0.087
+            _add_surface_box(
+                mesh, (x - 0.019, x + 0.019, y, y + 0.021, 0.861, 0.869), ivory
+            )
     for x0, x1 in ((-0.50, -0.37), (1.37, 1.50)):
         _add_surface_box(mesh, (x0, x1, -0.49, 0.49, 0.72, 0.86), wood)
         _add_surface_box(mesh, (x0 + 0.015, x1 - 0.015, -0.49, 0.49, 0.86, 0.879), wood)
@@ -182,24 +201,28 @@ def _whole(images, artwork, facing):
     _add_surface_box(mesh, (-0.40, 1.40, -0.437, -0.402, 0.84, 1.59), ivory)
     _add_surface_box(mesh, (-0.31, 1.31, -0.408, -0.387, 0.91, 1.51), ivory)
     # The source print is mapped through the fixed isometric pixel projection.
-    art_key = _board_art(images, artwork, facing)
-    shift = 0 if facing == "S" else 64
-    pts = [
-        (-0.25, -0.382, 0.94),
-        (-0.25, -0.382, 1.48),
-        (1.25, -0.382, 1.48),
-        (1.25, -0.382, 0.94),
-    ]
-    uvs = []
-    for p in pts:
-        u, v = _project(p, shift)
-        uvs.append((u / 256, v / 320))
-    mesh.face(pts, art_key, uvs)
-    paper_back = [(x, y - 0.007, z) for x, y, z in pts]
-    mesh.face(paper_back[::-1], ivory)
-    for i in range(len(pts)):
-        j = (i + 1) % len(pts)
-        mesh.face([pts[i], paper_back[i], paper_back[j], pts[j]], ivory)
+    paper_key = PREFIX + "drawing_" + facing
+    if paper_key not in images:
+        if facing == "E":
+            source = _board_art(artwork, facing)
+        paper = Image.new("RGBA", (84, 58))
+        for y in range(58):
+            for x in range(84):
+                column = 76 + x if facing == "S" else 112 - x
+                origin = 51 + column / 2 if facing == "S" else 145 - column / 2
+                paper.putpixel((x, y), source.getpixel((column, round(origin + y))))
+        images[paper_key] = paper
+    for lo, hi in ((-0.285, 0.4999), (0.5001, 1.285)):
+        start = len(mesh.faces)
+        _add_surface_box(mesh, (lo, hi, -0.381, -0.376, 0.887, 1.536), ivory)
+        for i in range(start, len(mesh.faces)):
+            pts, material, uv = mesh.faces[i]
+            if all(abs(y + 0.376) < 1e-7 for x, y, z in pts):
+                mesh.faces[i] = (
+                    pts,
+                    paper_key,
+                    [((x + 0.285) / 1.57, (1.536 - z) / 0.649) for x, y, z in pts],
+                )
     # Narrow rails protect the print; side fasteners are real raised pieces.
     _add_surface_box(mesh, (-0.40, -0.305, -0.416, -0.363, 0.88, 1.56), ivory)
     _add_surface_box(mesh, (1.305, 1.40, -0.416, -0.363, 0.88, 1.56), ivory)
@@ -222,17 +245,18 @@ def _whole(images, artwork, facing):
     for x in (-0.33, 1.33):
         for y in (-0.36, 0.36):
             _add_surface_box(
-                mesh, (x - 0.13, x + 0.13, y - 0.07, y + 0.07, 0.0, 0.095), metal_dark
+                mesh, (x - 0.075, x + 0.075, y - 0.06, y + 0.06, 0.0, 0.036), metal_dark
             )
             _add_surface_box(
-                mesh, (x - 0.105, x + 0.105, y - 0.055, y + 0.055, 0.075, 0.105), metal
+                mesh, (x - 0.068, x + 0.068, y - 0.055, y + 0.055, 0.032, 0.068), metal
             )
-        _beam(mesh, (x, -0.34, 0.08), (x, 0.30, 0.729), 0.075, 0.060, metal)
-        _beam(mesh, (x, 0.34, 0.08), (x, -0.30, 0.729), 0.075, 0.060, metal)
+        _beam(mesh, (x, -0.38, 0.048), (x, 0.38, 0.048), 0.055, 0.055, metal)
+        _beam(mesh, (x, -0.34, 0.06), (x, 0.30, 0.729), 0.077, 0.105, metal)
+        _beam(mesh, (x, 0.34, 0.06), (x, -0.30, 0.729), 0.077, 0.105, metal)
         mesh.ellipsoid(x, 0, 0.40, 0.052, 0.036, 0.052, metal_dark, 10, 4)
         mesh.ellipsoid(x, -0.039, 0.40, 0.025, 0.014, 0.025, metal, 8, 3)
     # Lower tie bar and short end braces join both trestles without a false floor slab.
-    _beam(mesh, (-0.326, 0.272, 0.143), (1.326, 0.272, 0.143), 0.054, 0.051, metal)
+    _beam(mesh, (-0.326, 0.0, 0.195), (1.326, 0.0, 0.195), 0.060, 0.078, metal)
     for x in (-0.33, 1.33):
         for y in (-0.30, 0.30):
             _beam(mesh, (x, y, 0.18), (x, y * 0.70, 0.40), 0.040, 0.040, metal)
@@ -243,22 +267,22 @@ def _whole(images, artwork, facing):
     _add_surface_box(mesh, (-0.39, 0.17, 0.35, 0.385, 0.895, 0.96), cyan)
     _add_surface_box(mesh, (-0.39, 0.17, 0.373, 0.412, 0.898, 0.956), cyan_light)
     for i, x in enumerate((-0.32, -0.21, -0.10, 0.01, 0.12)):
+        mesh.segment((x, 0.385, 0.69), (x, 0.387, 0.951), 0.015, metal, 8)
         color = pencil_colors[i % len(pencil_colors)]
         mesh.segment(
-            (x, 0.387, 0.95),
+            (x, 0.387, 0.938),
             (x - 0.012, 0.385, 1.10 - 0.012 * (i % 2)),
-            0.018,
+            0.023,
             color,
             8,
         )
         mesh.frustum(
             x - 0.012, 0.385, 1.088 - 0.012 * (i % 2), 0.018, 0, 0.025, black, 8
         )
-    pencil_end = len(mesh.faces)
-    for i in range(pencil_start, pencil_end):
+    for i in range(pencil_start, len(mesh.faces)):
         points, material, uv = mesh.faces[i]
         mesh.faces[i] = (
-            [(x, y + 0.055, 0.851 + 0.70 * (z - 0.851)) for x, y, z in points],
+            [(x, y + 0.133, 0.748 + 0.92 * (z - 0.851)) for x, y, z in points],
             material,
             uv,
         )
@@ -276,120 +300,43 @@ def _whole(images, artwork, facing):
     _add_surface_box(mesh, (1.14, 1.26, 0.27, 0.35, 1.035, 1.065), black)
     mesh.frustum(1.20, 0.31, 1.065, 0.045, 0.035, 0.035, metal, 10)
     mesh.ellipsoid(1.20, 0.31, 1.11, 0.022, 0.022, 0.018, cyan_light, 8, 3)
-    # The hanging cyan guide is attached to the carriage and has finite thickness.
-    _beam(mesh, (1.12, 0.18, 0.88), (1.12, 0.18, 0.61), 0.036, 0.045, cyan)
-    _beam(mesh, (1.28, 0.18, 0.88), (1.28, 0.18, 0.61), 0.036, 0.045, cyan)
-    _beam(mesh, (1.12, 0.18, 0.61), (1.28, 0.18, 0.61), 0.036, 0.045, cyan_light)
-    carriage_end = len(mesh.faces)
-    for i in range(carriage_start, carriage_end):
+    _add_surface_box(mesh, (1.068, 1.33, 0.195, 0.233, 0.795, 0.945), cyan)
+    for x in (1.08, 1.135, 1.19, 1.245, 1.30):
+        _add_surface_box(mesh, (x, x + 0.022, 0.183, 0.20, 0.805, 0.94), cyan_light)
+    mesh.segment((1.2, 0.198, 0.609), (1.2, 0.198, 0.838), 0.018, metal, 10)
+    for z in (0.63, 0.67, 0.71, 0.75, 0.79):
+        mesh.frustum(1.2, 0.198, z, 0.023, 0.023, 0.016, cyan, 10)
+    for i in range(carriage_start, len(mesh.faces)):
         points, material, uv = mesh.faces[i]
         mesh.faces[i] = (
             [
-                (x, y, 0.84 + (z - 0.84) * (0.61 if z > 0.84 else 1))
+                (x, 0.50 + (0.32 - y), 0.84 + (z - 0.84) * (0.61 if z > 0.84 else 1))
                 for x, y, z in points
             ],
             material,
             uv,
         )
 
+    mesh = _fit_workbench(mesh)
     if facing == "E":
-        # The alternate facing art places the left-owned pencil rack at the
-        # near end and the right-owned carriage at the far end after rotation.
-        pencil = Mesh()
-        pencil.faces = mesh.faces[pencil_start:pencil_end]
-        carriage = Mesh()
-        carriage.faces = mesh.faces[carriage_start:carriage_end]
-        moved = Mesh()
-        moved.faces = [
-            face
-            for i, face in enumerate(mesh.faces)
-            if not pencil_start <= i < pencil_end
-            and not carriage_start <= i < carriage_end
+        mesh.faces = [
+            ([(y, x, z) for x, y, z in reversed(pts)], mat, list(reversed(uv)))
+            for pts, mat, uv in mesh.faces
         ]
-        moved.add(pencil.transformed(dx=1.00))
-        moved.add(carriage.transformed(dx=-1.40))
-        moved = _scale_xy(moved)
-        # Keep the named grid order on +Y while orienting the board face into
-        # the fixed source camera; the one-cell translation preserves support.
-        mesh = moved.transformed(-90, dy=1)
-    else:
-        mesh = _scale_xy(mesh)
-    shift = 64 if facing == "E" else 0
-    for i, (points, material, _) in enumerate(mesh.faces):
-        if material == art_key:
-            mesh.faces[i] = (
-                points,
-                material,
-                [(u / 256, v / 320) for u, v in (_project(p, shift) for p in points)],
-            )
     return mesh
-
-
-def _clip_axis(vertices, axis, bound, keep_less):
-    if not vertices:
-        return []
-    out = []
-    previous = vertices[-1]
-    prev_inside = (
-        previous[0][axis] <= bound + 1e-9
-        if keep_less
-        else previous[0][axis] >= bound - 1e-9
-    )
-    for current in vertices:
-        inside = (
-            current[0][axis] <= bound + 1e-9
-            if keep_less
-            else current[0][axis] >= bound - 1e-9
-        )
-        if inside != prev_inside:
-            t = (bound - previous[0][axis]) / (current[0][axis] - previous[0][axis])
-            point = tuple(
-                previous[0][k] + t * (current[0][k] - previous[0][k]) for k in range(3)
-            )
-            uv = tuple(
-                previous[1][k] + t * (current[1][k] - previous[1][k]) for k in range(2)
-            )
-            out.append((point, uv))
-        if inside:
-            out.append(current)
-        previous, prev_inside = current, inside
-    clean = []
-    for point, uv in out:
-        point = tuple(round(v, 8) for v in point)
-        if not clean or math.dist(point, clean[-1][0]) > 1e-8:
-            clean.append((point, uv))
-    if len(clean) > 1 and math.dist(clean[0][0], clean[-1][0]) < 1e-8:
-        clean.pop()
-    return clean
 
 
 def _section(mesh, props):
     gx, gy = map(int, props["SpriteGridPos"].split(","))
-    cells = {(0, 0), (1, 0)} if props.get("Facing") == "S" else {(0, 0), (0, 1)}
-    out = Mesh()
-    for points, material, uv in mesh.faces:
-        # Coincident shared grid-plane faces have one owner: the lower index.
-        if (gx - 1, gy) in cells and all(abs(p[0] - (gx - 0.5)) < 1e-8 for p in points):
-            continue
-        if (gx, gy - 1) in cells and all(abs(p[1] - (gy - 0.5)) < 1e-8 for p in points):
-            continue
-        vertices = list(zip(points, uv))
-        for axis, bound, keep_less in (
-            (0, gx + 0.5, True),
-            (0, gx - 0.5, False),
-            (1, gy + 0.5, True),
-            (1, gy - 0.5, False),
-        ):
-            vertices = _clip_axis(vertices, axis, bound, keep_less)
-            if not vertices:
-                break
-        if len(vertices) >= 3:
-            out.face(
-                [(p[0] - gx, p[1] - gy, p[2]) for p, _ in vertices],
-                material,
-                [uvp for _, uvp in vertices],
-            )
-    return out
+    axis = int(props["Facing"] == "E")
+    section = Mesh()
+    for pts, mat, uv in mesh.faces:
+        coords = [p[axis] for p in pts]
+        if min(coords) < 0.60499 and max(coords) > 0.60501:
+            raise ValueError("Part crosses the join without an end cap")
+        if (sum(coords) / len(coords) > 0.605) == bool(gx + gy):
+            section.face([(x - gx, y - gy, z) for x, y, z in pts], mat, uv)
+    return section
 
 
 def make(owner, name, props, values, image, images, source_art=None):
