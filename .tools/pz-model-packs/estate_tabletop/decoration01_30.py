@@ -263,7 +263,7 @@ def _tray(mesh, mats):
     ztop, zbottom = BOARD_TOP, SURFACE
     # This source-shaped rectangle supports the appliance and cups while the
     # source camera mostly sees its near lozenge under the foreground items.
-    x0, x1, y0, y1 = -0.40, 0.16, -0.28, 0.47
+    x0, x1, y0, y1 = -0.128, 0.131, 0.096, 0.508
     top = [(x0, y0, ztop), (x1, y0, ztop), (x1, y1, ztop), (x0, y1, ztop)]
     bottom = [
         (x0, y0, zbottom),
@@ -288,6 +288,7 @@ def _toaster(mesh, mats):
     x0, x1 = min(xs), max(xs)
     y0, y1 = min(ys), max(ys)
     z0, zmid, z1 = BOARD_TOP, BOARD_TOP + 0.15, BOARD_TOP + 0.23
+    x1 = x0 + 0.27
     xlo, xhi = x0 + 0.035, x1 - 0.035
     ylo, yhi = y0 + 0.025, y1 - 0.025
     slot_width = (xhi - xlo) * 0.10
@@ -355,6 +356,17 @@ def _toaster(mesh, mats):
         mesh.face(
             [p for i, p in enumerate(front) if i == 0 or p != front[i - 1]],
             mats["toaster_front"],
+        )
+    _box(
+        mesh,
+        (x0 + 0.035, x1 - 0.035, y1, y1 + 0.006, z0 + 0.022, zmid - 0.006),
+        {"body": mats["slot_dark"]},
+    )
+    for x in (x0 + 0.084, x1 - 0.084):
+        _box(
+            mesh,
+            (x - 0.012, x + 0.012, y1 + 0.006, y1 + 0.011, z0 + 0.048, zmid - 0.013),
+            {"body": mats["toaster_top"]},
         )
     # Top-grid cells omit only the two slot rectangles.
     for xa, xb in zip(xs2, xs2[1:]):
@@ -430,31 +442,35 @@ def _machine(mesh, mats):
                 "machine_back",
                 "trim",
             )
-            key = "trim" if level == 2 else keys[index]
-            mesh.face(
-                [lower[index], lower[following], upper[following], upper[index]],
-                mats[key],
+            key = (
+                ("vent_dark" if index == 2 else "machine_top")
+                if level == 2
+                else keys[index]
             )
+            points = [lower[index], lower[following], upper[following], upper[index]]
+            if index == 4 and level < 2:
+                mesh.face(
+                    points,
+                    mats["printed_side"],
+                    [
+                        ((x - x0) / (x1 - x0), (z1 - z) / (z1 - z0))
+                        for x, y, z in points
+                    ],
+                )
+            else:
+                mesh.face(points, mats[key])
     # Magenta control/trim panel on the camera-facing side, with a narrow raised edge.
-    panel = (x0 + 0.04, x0 + 0.26, y1 - 0.008, y1 + 0.006, z0 + 0.075, z1 - 0.035)
-    _box(mesh, panel, {"body": mats["magenta"]})
-    # Source-visible vent is a real dark side panel with individual raised ribs.
-    _box(
-        mesh,
-        (x1 - 0.007, x1 + 0.008, y0 + 0.045, y1 - 0.035, z0 + 0.095, z1 - 0.088),
-        {"body": mats["vent_dark"]},
-    )
-    for i in range(7):
-        center = y0 + 0.061 + i * (y1 - y0 - 0.13) / 6
+    for i in range(6):
+        y = y0 + 0.075 + (y1 - y0 - 0.15) * i / 5
         _plate(
             mesh,
             [
-                (x1 + 0.008, center - 0.032, z0 + 0.104),
-                (x1 + 0.008, center + 0.023, z1 - 0.098),
-                (x1 + 0.008, center + 0.034, z1 - 0.098),
-                (x1 + 0.008, center - 0.020, z0 + 0.104),
+                (x1 + 0.001, y - 0.006, z1 - 0.085),
+                (x1 + 0.001, y + 0.006, z1 - 0.085),
+                (x1 - 0.069, y + 0.006, z1 + 0.002),
+                (x1 - 0.069, y - 0.006, z1 + 0.002),
             ],
-            0.007,
+            0.003,
             mats["vent_rib"],
         )
     for i in range(3):
@@ -467,24 +483,20 @@ def _machine(mesh, mats):
     # Front status strip and controls are physically mounted to the casing.
     _box(
         mesh,
-        (x0 + 0.04, x1 - 0.035, y1 + 0.004, y1 + 0.016, z0 + 0.025, z0 + 0.09),
+        (x1 - 0.002, x1 + 0.009, y0 + 0.03, y1 - 0.03, z0 + 0.022, z0 + 0.092),
         {"body": mats["control_strip"]},
     )
-    for frac, key in (
-        (0.25, "control_dark"),
-        (0.58, "control_button"),
+    for frac, role in (
+        (0.12, "control_pink"),
+        (0.46, "control_button"),
         (0.84, "control_pink"),
     ):
-        xx = x0 + 0.055 + frac * (x1 - x0 - 0.11)
-        _cylinder(mesh, (xx, y1 + 0.018), 0.018, z0 + 0.045, z0 + 0.076, mats[key], 8)
-    # A diagonal source-magenta stripe crosses the near casing face.
-    band = [
-        (x0 + 0.08, y1 + 0.018, z0 + 0.13),
-        (x0 + 0.26, y1 + 0.018, z0 + 0.21),
-        (x0 + 0.33, y1 + 0.018, z0 + 0.18),
-        (x0 + 0.15, y1 + 0.018, z0 + 0.10),
-    ]
-    _plate(mesh, band, 0.008, mats["magenta_bright"])
+        y = y0 + 0.03 + frac * (y1 - y0 - 0.06)
+        _box(
+            mesh,
+            (x1 + 0.008, x1 + 0.015, y - 0.015, y + 0.015, z0 + 0.044, z0 + 0.077),
+            {"body": mats[role]},
+        )
 
 
 def _reservoir(mesh, mats):
@@ -522,7 +534,7 @@ def _reservoir(mesh, mats):
         base + 0.433,
         mats["cap_ring"],
         20,
-        mats["cap_top"],
+        mats["cap_ring"],
         mats["cap_ring"],
     )
     _cylinder(
@@ -539,65 +551,37 @@ def _reservoir(mesh, mats):
 
 
 def _cups(mesh, mats):
-    # Main white cup with a warm lid/rim, plus the smaller turquoise-banded mug.
-    c1 = _world(35, 163, BOARD_TOP)[:2]
-    c2 = _world(55, 159, BOARD_TOP)[:2]
+    containers = [
+        (20, 71, "tan"),
+        (27, 67, "blue"),
+        (27, 77, "ochre"),
+        (33, 72, "purple"),
+    ]
+    for x, y, finish in containers:
+        center = _world(13 + x, 80 + y, BOARD_TOP + 0.14)[:2]
+        _cylinder(
+            mesh, center, 0.043, BOARD_TOP, BOARD_TOP + 0.133, mats["jar_white"], 12
+        )
+        _cylinder(
+            mesh, center, 0.047, BOARD_TOP + 0.128, BOARD_TOP + 0.146, mats[finish], 12
+        )
+    center = _world(54, 144, BOARD_TOP + 0.18)[:2]
     _cup(
         mesh,
-        c1,
-        0.058,
+        center,
+        0.053,
         BOARD_TOP,
-        0.27,
-        mats["cup_white"],
-        mats["cup_inside"],
-        mats["cup_rim"],
-        12,
-        mats["cup_sleeve"],
-        (0.69, 0.84),
-    )
-    _cylinder(
-        mesh,
-        c1,
-        0.047,
-        BOARD_TOP + 0.265,
-        BOARD_TOP + 0.282,
-        mats["coffee"],
-        12,
-        mats["coffee"],
-        mats["coffee"],
-    )
-    _cup(
-        mesh,
-        c2,
-        0.063,
-        BOARD_TOP,
-        0.24,
+        0.18,
         mats["mug_white"],
         mats["mug_inside"],
         mats["mug_rim"],
-        12,
+        16,
         mats["mug_teal"],
         (0.34, 0.55),
     )
-    # Handle ring penetrates the mug wall at both ends to form an actual joint.
-    hx, hy = c2
-    _handle(mesh, c2, BOARD_TOP, mats["handle_dark"])
-    # Small lidded flavor jar visible behind the cups.
-    c3 = _world(45, 153, BOARD_TOP)[:2]
-    _cup(
-        mesh,
-        c3,
-        0.043,
-        BOARD_TOP,
-        0.14,
-        mats["jar_white"],
-        mats["jar_inside"],
-        mats["jar_rim"],
-        10,
-        mats["jar_band"],
-        (0.42, 0.61),
-    )
-    _cylinder(mesh, c3, 0.034, BOARD_TOP + 0.13, BOARD_TOP + 0.16, mats["jar_lid"], 10)
+    handle = Mesh()
+    _handle(handle, center, BOARD_TOP, mats["handle_dark"])
+    mesh.add(handle.transformed(dx=-0.009, dz=-0.04))
 
 
 def _mirror_south(mesh):
@@ -744,32 +728,124 @@ def make(owner, name, props, values, image, images, source_art=None):
         ("reservoir_top", 155),
     ):
         images[mats[glass]].putalpha(opacity)
-    for part, tint in {
-        "toaster_top": (185, 205, 200),
-        "toaster_trim": (133, 187, 184),
-        "toaster_front": (83, 136, 138),
-        "machine_front": (64, 112, 111),
-        "machine_teal": (61, 110, 113),
-        "machine_back": (56, 95, 96),
-        "machine_side": (47, 100, 101),
-        "trim": (75, 162, 162),
-        "magenta": (125, 42, 88),
-        "vent_rib": (87, 142, 147),
-        "vent_dark": (26, 39, 46),
-        "cap_ring": (26, 89, 97),
-        "cap_top": (56, 125, 133),
+    from nearest_pixels import nearest_pixels
+    from PIL import ImageFilter, ImageStat
+
+    def finish(part, box, accept):
+        patch = sample_image.crop(box)
+        seeds = [
+            (x, y)
+            for y in range(patch.height)
+            for x in range(patch.width)
+            if (pixel := patch.getpixel((x, y)))[3] == 255 and accept(*pixel[:3])
+        ]
+        if not seeds:
+            raise ValueError(f"No opaque {part} finish in {name}")
+        patch.putdata([patch.getpixel(p) for p in nearest_pixels(seeds, *patch.size)])
+        patch = patch.filter(ImageFilter.MedianFilter(3))
+        mean = ImageStat.Stat(patch).median
+        patch.putdata(
+            [
+                tuple(
+                    round(median + 0.40 * (v - median))
+                    for median, v in zip(mean[:3], pixel[:3])
+                )
+                + (255,)
+                for pixel in patch.getdata()
+            ]
+        )
+        images[mats[part]] = patch
+
+    timber = lambda r, g, b: r > g + 17 and g > b + 18
+    nickel = lambda r, g, b: 110 < min(r, g, b) and max(r, g, b) - min(r, g, b) < 40
+    teal = lambda r, g, b: min(g, b) > r + 24
+    charcoal = lambda r, g, b: max(r, g, b) < 68 and max(r, g, b) - min(r, g, b) < 18
+    violet = lambda r, g, b: r > g + 18 and b > g + 10
+    finish("wood_top", (28, 71, 53, 82), timber)
+    finish("wood_edge", (19, 85, 40, 91), timber)
+    for part, box in (
+        ("toaster_top", (5, 46, 26, 56)),
+        ("toaster_side", (14, 52, 32, 66)),
+        ("toaster_front", (3, 56, 13, 72)),
+    ):
+        finish(part, box, nickel)
+    for part in ("toaster_trim", "trim", "machine_teal", "cap_ring", "cap_top"):
+        finish(
+            part, (41, 2, 62, 12) if part.startswith("cap") else (1, 53, 15, 74), teal
+        )
+    for part in (
+        "machine_back",
+        "machine_side",
+        "machine_front",
+        "vent_dark",
+        "vent_rib",
+        "machine_vent_base",
+    ):
+        finish(part, (46, 46, 74, 59), charcoal)
+    for part in ("magenta", "magenta_bright"):
+        finish(part, (37, 49, 53, 61), violet)
+    for role, xy in {
+        "tan": (20, 71),
+        "blue": (27, 67),
+        "ochre": (27, 77),
+        "purple": (33, 72),
     }.items():
-        images[mats[part]] = Image.new("RGBA", (8, 8), (*tint, 255))
+        mats[role] = _mat(
+            images, role, _sample(sample_image, *xy, radius=1), facing_prefix
+        )
+    finish("jar_white", (17, 75, 35, 82), nickel)
+    finish("control_strip", (62, 62, 78, 71), nickel)
+    finish("control_button", (62, 63, 80, 72), charcoal)
+    finish("control_pink", (74, 58, 80, 65), violet)
+    finish("machine_top", (36, 39, 63, 49), nickel)
+    finish(
+        "vent_rib",
+        (48, 46, 71, 59),
+        lambda r, g, b: 35 < g < 80 and max(r, g, b) - min(r, g, b) < 25,
+    )
+    finish("slot_dark", (8, 47, 25, 54), charcoal)
+    finish("slot_wall", (8, 47, 25, 54), charcoal)
+    finish(
+        "cap_ring",
+        (40, 7, 62, 17),
+        lambda r, g, b: r < 46 and 40 < g < 110 and b > r + 14,
+    )
+    finish("cap_top", (46, 2, 57, 7), lambda r, g, b: r < 100 and g > 110 and b > 110)
+    printed = Image.new("RGBA", (48, 32))
+    ink = []
+    for py in range(32):
+        for px in range(48):
+            u, v = px / 47, py / 31
+            sx = round(35 + 25 * u)
+            sy = round(42 + 12.5 * u + 19 * v)
+            red, green, blue, alpha = sample_image.getpixel((sx, sy))
+            if alpha == 255 and (
+                violet(red, green, blue) or charcoal(red, green, blue)
+            ):
+                printed.putpixel((px, py), (red, green, blue, 255))
+                ink.append((px, py))
+    filled = printed.copy()
+    filled.putdata([printed.getpixel(p) for p in nearest_pixels(ink, *printed.size)])
+    mats["printed_side"] = facing_prefix + "printed_side"
+    images[mats["printed_side"]] = filled
     mesh = Mesh()
     _tray(mesh, mats)
-    _toaster(mesh, mats)
-    _machine(mesh, mats)
-    _reservoir(mesh, mats)
+    toaster = Mesh()
+    _toaster(toaster, mats)
+    mesh.add(toaster.transformed(dy=0.074, dz=-0.06))
+    brewer = Mesh()
+    _machine(brewer, mats)
+    _reservoir(brewer, mats)
+    mesh.add(brewer.transformed(dy=-0.081, dz=-0.06))
     _cups(mesh, mats)
     if name.endswith("31"):
         mesh = _mirror_south(mesh)
     _orient_closed_components(mesh)
+    if name.endswith("30"):
+        mesh = mesh.transformed(dx=-0.085, dy=-0.05, dz=64 / CAMERA_K - SURFACE)
+    else:
+        mesh = mesh.transformed(dx=-0.055, dy=-0.044, dz=70 / CAMERA_K - SURFACE)
     return (
         mesh,
-        "Estate Deluxe tabletop appliance set: wood tray, two-slot toaster, vented beverage appliance, capped cyan reservoir, two cups and small lidded jar",
+        "Estate Deluxe tabletop appliance set: wood tray, two-slot toaster, vented beverage appliance, capped cyan reservoir, a handled mug and four individually lidded canisters",
     )
