@@ -5,6 +5,7 @@ import math
 from statistics import median
 
 from PIL import Image
+from estate_cornice import INDICES as CORNICE_INDICES, make as cornice
 from estate_timber_border import INDICES as BORDER_INDICES, make as timber_border
 from estate_awnings import FACINGS as AWNING_FACINGS, make as awning
 from map_door_models import K, profile_mesh, rectify
@@ -21,7 +22,7 @@ GROUPS = {
         83, 84, 91, 92,
     ),
     "robin_decoration01": tuple(AWNING_FACINGS),
-    "robin_wallspecial01": tuple(BORDER_INDICES),
+    "robin_wallspecial01": (*CORNICE_INDICES, *BORDER_INDICES),
     "robin_stair01": (*range(6), *range(8, 14)),
 }
 NAMES = {f"{sheet}_{i}" for sheet, group in GROUPS.items() for i in group}
@@ -227,6 +228,8 @@ def make(owner, name, props, values, image, images, source_art):
     sheet, raw_index = name.rsplit("_", 1)
     index = int(raw_index)
     if sheet == "robin_wallspecial01":
+        if index in CORNICE_INDICES:
+            return cornice(index, source_art, images), "Wall-mounted colored cornice with directional source finish and flush corner returns"
         return timber_border(index, source_art, images), "Low timber landscaping border with ground-set post and directional rail or end"
     if sheet == "robin_decoration01":
         return awning(index, source_art, images, source_uv), "Striped shop awning with a scalloped fabric valance and wall brackets"
