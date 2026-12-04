@@ -3,7 +3,7 @@
 import math
 
 import numpy as np
-from PIL import Image
+from grapeseed_worn_finishes import apply as apply_finishes
 
 from model_geometry import Mesh
 from source_fit import K, project, rectify, source_silhouette
@@ -24,33 +24,15 @@ NAMES = tuple(
 )
 
 
-def finish(images, key, rgb, grain=2):
-    if key not in images:
-        field = Image.new("RGBA", (24, 32))
-        for y in range(field.height):
-            for x in range(field.width):
-                shade = round(
-                    grain
-                    * (
-                        0.45 * math.cos(x * 0.91 + y * 0.21)
-                        + 0.3 * math.sin(x * 0.33 - y * 0.42)
-                        + 0.25 * math.cos(x * 2.7 + y * 0.13)
-                    )
-                )
-                field.putpixel((x, y), tuple(c + shade for c in rgb) + (255,))
-        images[key] = field
-    return key
-
-
 def front_panel(m, x0, x1, y, z0, z1, key):
     corners = [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)]
     m.face(corners[::-1], key, [(0, 0), (1, 0), (1, 1), (0, 1)])
     return corners
 
 
-def pedestal(m, n, images):
-    green = finish(images, "pedestal enamel", (77, 87, 73), 4)
-    rim = finish(images, "pedestal rim", (95, 105, 87))
+def pedestal(m, n):
+    green = "pedestal enamel"
+    rim = "pedestal rim"
     m.box(-0.072, 0.072, -0.072, 0.072, 0.066, 0.816, green)
     m.box(-0.077, 0.077, -0.077, 0.077, 0, 0.067, rim)
     m.box(-0.075, 0.075, -0.075, 0.075, 0.798, 0.816, rim)
@@ -65,11 +47,11 @@ def pedestal(m, n, images):
     return (-90 if n in (38, 54) else 0), decal
 
 
-def transformer(m, n, images):
-    paint = finish(images, "transformer paint", (77, 89, 74), 5)
-    edge = finish(images, "transformer edges", (96, 107, 88), 3)
-    gap = finish(images, "cabinet seams", (51, 58, 48))
-    slab = finish(images, "utility concrete", (115, 109, 103), 7)
+def transformer(m, n):
+    paint = "transformer paint"
+    edge = "transformer edges"
+    gap = "cabinet seams"
+    slab = "utility concrete"
     m.box(-0.46, 0.46, -0.365, 0.365, 0, 0.075, slab)
     m.box(-0.392, 0.392, -0.303, 0.303, 0.075, 0.984, paint)
     m.box(-0.405, 0.405, -0.32, 0.32, 0.982, 1.026, edge)
@@ -83,17 +65,12 @@ def transformer(m, n, images):
     return {56: -90, 57: 0, 58: 90, 59: 180}[n], None
 
 
-def hydrant(m, n, images):
-    paint = finish(images, "hydrant ochre", (160, 123, 43), 8)
-    bonnet = finish(images, "hydrant teal", (90, 143, 124), 8) if n == 3 else paint
-    nut = finish(images, "hydrant bolt", (84, 70, 42), 5)
-    flutes = finish(
-        images,
-        "bonnet teal ridges" if n == 3 else "bonnet brass ridges",
-        (111, 163, 146) if n == 3 else (190, 149, 63),
-        3,
-    )
-    outlet = finish(images, "hydrant outlet lip", (190, 152, 63), 4)
+def hydrant(m, n):
+    paint = "hydrant ochre"
+    bonnet = "hydrant teal" if n == 3 else paint
+    nut = "hydrant bolt"
+    flutes = "bonnet teal ridges" if n == 3 else "bonnet brass ridges"
+    outlet = "hydrant outlet lip"
     for z, r0, r1, h, mat in [
         (0, 0.13, 0.17, 0.027, paint),
         (0.026, 0.17, 0.166, 0.042, paint),
@@ -128,18 +105,17 @@ def hydrant(m, n, images):
     return -45, None
 
 
-def bollard(m, n, images):
-    rgb = {5: (52, 50, 50), 6: (219, 216, 209), 7: (174, 140, 69)}[n]
-    mat = finish(images, f"bollard {n}", rgb, 6)
+def bollard(m, n):
+    mat = f"bollard {n}"
     m.frustum(0, 0, 0, 0.105, 0.112, 0.020, mat, 20)
     m.frustum(0, 0, 0.020, 0.112, 0.112, 0.947, mat, 20)
     m.frustum(0, 0, 0.967, 0.112, 0.106, 0.013, mat, 20)
     return 0, None
 
 
-def air_conditioner(m, n, images):
-    case = finish(images, "air conditioner case", (166, 158, 154), 4)
-    grille = finish(images, "AC grille", (125, 120, 116), 3)
+def air_conditioner(m, n):
+    case = "air conditioner case"
+    grille = "AC grille"
     m.box(-0.24, 0.24, -0.155, 0.155, 0, 0.432, case)
     m.box(-0.203, 0.203, 0.155, 0.16, 0.043, 0.384, "darkmetal")
     for k in range(10):
@@ -159,19 +135,19 @@ def air_conditioner(m, n, images):
     return (-90 if n == 61 else 0), None
 
 
-def stairs(m, n, images):
-    grain = finish(images, "stair timber", (127, 78, 41), 14)
-    edge = finish(images, "stair nosing", (149, 92, 47), 9)
+def stairs(m, n):
+    grain = "stair timber"
+    edge = "stair nosing"
     for y, z in [(-0.128, 0.37), (0.128, 0.185)]:
         m.box(-0.49, 0.49, y - 0.128, y + 0.128, 0, z - 0.025, grain)
         m.box(-0.493, 0.493, y - 0.128, y + 0.136, z - 0.025, z, edge)
     return (-90 if n == 32 else 0), None
 
 
-def direction_arrow(m, n, images):
-    red = finish(images, "restaurant red", (126, 52, 28), 7)
-    gold = finish(images, "arrow gold", (217, 169, 86), 4)
-    stripe = finish(images, "reflective arrow border", (228, 220, 187), 2)
+def direction_arrow(m, n):
+    red = "restaurant red"
+    gold = "arrow gold"
+    stripe = "reflective arrow border"
     offset = {56: -0.009, 57: 0.009, 58: 0.002, 59: -0.002}[n]
     post_y = 0.025 if n in (56, 57) else 0.005
     m.box(offset - 0.050, offset + 0.05, post_y - 0.052, post_y + 0.052, 0, 0.761, red)
@@ -225,9 +201,9 @@ def direction_arrow(m, n, images):
     return (-90 if n in (57, 58) else 0), None
 
 
-def menu_case(m, n, images):
-    case = finish(images, "menu case", (73, 70, 69), 6)
-    bezel = finish(images, "menu bezel", (145, 58, 28), 3)
+def menu_case(m, n):
+    case = "menu case"
+    bezel = "menu bezel"
     m.box(-0.49, 0.49, -0.245, 0.235, 0, 0.625, case)
     m.box(-0.49, 0.49, 0.234, 0.25, 0, 0.624, bezel)
     panel = front_panel(m, -0.484, 0.484, 0.2503, 0.006, 0.62, "print")
@@ -245,7 +221,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     else:
         builder = menu_case if n < 50 else direction_arrow
     m = Mesh()
-    rotation, panel = builder(m, n, images)
+    rotation, panel = builder(m, n)
+    apply_finishes(m, name, images, source_art)
     if builder is transformer:
         height_scale = 0.775 if n in (56, 57) else 0.741
         m.faces = [

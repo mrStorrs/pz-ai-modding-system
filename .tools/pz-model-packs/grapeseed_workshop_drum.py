@@ -3,6 +3,7 @@
 import math
 
 from PIL import Image
+from grapeseed_worn_finishes import patch
 from model_geometry import Mesh
 from source_fit import K, project
 
@@ -20,27 +21,29 @@ def make(name, values, image, images):
         for i in range(tex.width):
             angle = (i + 0.5) * math.tau / tex.width
             # Recover the unseen enamel from the same uninterrupted barrel course.
-            angle = math.pi / 4 + math.asin(0.88 * math.sin(angle - math.pi / 4))
+            angle = math.pi / 4 + math.asin(0.975 * math.sin(angle - math.pi / 4))
             u, v = project(
                 (cx + radius * math.cos(angle), cy + radius * math.sin(angle), z)
             )
             x = max(0, min(image.width - 1, int(u) - ox))
             y = max(0, min(image.height - 1, int(v) - oy))
             r, g, b, alpha = image.getpixel((x, y))
-            if alpha < 200 or z > height * 0.957:
+            if alpha < 200:
                 r, g, b = (75, 92, 94)
             tex.putpixel(
                 (i, j),
                 (
-                    min(255, int(r * 1.10)),
-                    min(255, int(g * 1.10)),
-                    min(255, int(b * 1.10)),
+                    min(255, round(r * 1.03)),
+                    min(255, round(g * 1.03)),
+                    min(255, round(b * 1.03)),
                     255,
                 ),
             )
     images[mat] = tex
-    rim = "drum rolled iron"
-    images[rim] = Image.new("RGBA", (1, 1), (60, 68, 67, 255))
+    rim = "drum rolled iron " + name
+    images[rim] = patch(image, ((25, 33), (37, 33), (25, 34)), (16, 3))
+    foot = "drum foot " + name
+    images[foot] = tex.crop((0, 74, tex.width, 77))
     lid = "drum lid " + name
     images[lid] = Image.new("RGBA", (32, 32))
     for y in range(32):
@@ -55,9 +58,9 @@ def make(name, values, image, images):
                 c = (81, 80, 78, 255)
             images[lid].putpixel((x, y), c[:3] + (255,))
     profile = [
-        (0, 0.97, rim),
-        (0.018, 1.01, rim),
-        (0.04, 0.98, rim),
+        (0, 0.97, foot),
+        (0.018, 1.01, foot),
+        (0.04, 0.98, foot),
         (0.285, 0.98, mat),
         (0.299, 1.026, mat),
         (0.319, 0.98, mat),
@@ -83,7 +86,7 @@ def make(name, values, image, images):
         ]
         for z, r, _ in profile
     ]
-    m.face(rings[0][::-1], rim)
+    m.face(rings[0][::-1], foot)
     for j, (low, high) in enumerate(zip(rings, rings[1:])):
         for k in range(count):
             l = (k + 1) % count

@@ -143,25 +143,34 @@ def table_finish(mesh, name, values, image, images):
         image, values, top, source_silhouette(values, image), 72, 72, nearest=True
     )
 
-    def wood_texture(base):
-        field = Image.new("RGBA", (18, 64))
-        for v in range(64):
-            for u in range(18):
-                grain = round(
-                    4 * math.cos(u * 2 + 0.35 * math.sin(v * 0.09))
-                    + 2 * math.sin(u * 0.7 + v * 0.17)
-                )
-                field.putpixel((u, v), tuple(c + grain for c in base) + (255,))
-        return field
+    from grapeseed_worn_finishes import patch
 
-    for role in ("end", "oak"):
-        images[name + role] = wood_texture(COLORS[role])
+    images[name + "oak"] = patch(image, ((62, 74), (66, 74), (62, 113)), (7, 40))
+    images[name + "end"] = patch(image, ((20, 80), (49, 65), (25, 83)), (34, 6))
+    hem = name + "_linen_hem"
+    images[hem] = patch(image, ((3, 34), (56, 60), (3, 44)), (54, 11))
     faces = []
     for ps, key, uv in mesh.faces:
         if key == PREFIX + "linen":
             if min(z for x, y, z in ps) > 0.83:
                 uv = [((x + 0.46) / 0.95, (y + 0.43) / 0.88) for x, y, z in ps]
                 key = linen
+            else:
+                key = hem
+                axis = int(
+                    max(
+                        range(2),
+                        key=lambda i: max(p[i] for p in ps) - min(p[i] for p in ps),
+                    )
+                )
+                uv = [
+                    (
+                        min(1, max(0, (p[axis] + 0.46) / 0.95)),
+                        min(1, max(0, (0.858 - p[2]) / 0.18)),
+                    )
+                    for p in ps
+                ]
+
         else:
             key = name + key.removeprefix(PREFIX)
             mins = [min(p[i] for p in ps) for i in range(3)]

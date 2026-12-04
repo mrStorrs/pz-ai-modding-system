@@ -174,6 +174,11 @@ with `width-coordinate`; apply the pixel-center conversion exactly once.
   treating an opposite surface as hidden or painting it plain.
   Check proportions and anchors with fixed-scale source-projection overlays;
   independently fitted thumbnails can hide an incorrect pose or placement.
+- Inspect each object's native-size sprite and enlarged export for the location,
+  color and strength of wear. Compare lids, vertical streaks, chipped edges,
+  hems and ground-contact grime separately across all modeled sides. Sample
+  the appropriate material from source facings and keep cleaner variants distinct.
+  Smooth color noise alone cannot reproduce a localized stain or worn edge.
 - A high source fit only proves the outline. A model of textured boxes, or
   one whose hidden faces reuse stretched front art, fails review. Model the
   parts that define the object (drawers, pulls, latches, open crates, legs).

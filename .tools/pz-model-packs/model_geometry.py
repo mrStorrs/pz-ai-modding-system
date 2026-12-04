@@ -47,7 +47,7 @@ COLORS = {
 
 
 class Atlas:
-    def __init__(self, images, width=1024):
+    def __init__(self, images, width=1024, gutter=16):
         self.rects = {}
         self.image = Image.new("RGBA", (width, 2048))
         rng = random.Random(2463499011)
@@ -61,22 +61,23 @@ class Atlas:
                         (x + px, y + py),
                         tuple(max(0, min(255, c + n)) for c in rgb) + (255,),
                     )
-        x, y, row = 8, 72, 0
+        margin = gutter // 2
+        x, y, row = margin, 72, 0
         for key, image in sorted(
             images.items(), key=lambda item: (-item[1].height, -item[1].width, item[0])
         ):
             w, h = image.size
-            if w + 16 > width:
+            if w + gutter > width:
                 raise ValueError("art exceeds the shared atlas width")
-            if x + w + 8 > self.image.width:
-                x, y, row = 8, y + row + 16, 0
-            if y + h + 8 > self.image.height:
+            if x + w + margin > self.image.width:
+                x, y, row = margin, y + row + gutter, 0
+            if y + h + margin > self.image.height:
                 raise ValueError("art exceeds the shared atlas budget")
             self.image.paste(image, (x, y))
             self.rects[key] = x, y, w, h
-            x += w + 16
+            x += w + gutter
             row = max(row, h)
-        used = y + row + 8
+        used = y + row + margin
         height = 1 << (used - 1).bit_length()
         self.image = self.image.crop((0, 0, width, height))
 

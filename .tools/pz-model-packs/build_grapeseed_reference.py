@@ -145,6 +145,7 @@ def build(output):
                 width=256
                 if module in (grapeseed_station_fixtures, grapeseed_utility_fixtures)
                 else 1024,
+                gutter=6 if module is grapeseed_utility_fixtures else 16,
             )
             stem = f"reference-{tag}"
             atlas.image.save(staged / f"{stem}.png")
