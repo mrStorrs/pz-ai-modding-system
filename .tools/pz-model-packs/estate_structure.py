@@ -456,7 +456,98 @@ def folded_bargeboard(index, values, image, key, images):
     )
 
 
+def eave_gutter(index, values, image, key, images):
+    from nearest_pixels import nearest_pixels
+
+    m = Mesh()
+    cross_x = index in (6, 22)
+    direction = 1 if index in (6, 38) else -1
+    w, h = image.size
+    roles = ("roof", "trough", "lip")
+    seeds = {role: [] for role in roles}
+    for y in range(h):
+        for x in range(w):
+            red, green, blue, alpha = image.getpixel((x, y))
+            if alpha != 255:
+                continue
+            if min(green, blue) > red + 16:
+                seeds["roof"].append((x, y))
+            elif max(red, green, blue) - min(red, green, blue) < 30:
+                if min(red, green, blue) >= 110:
+                    seeds["lip"].append((x, y))
+                elif green > 32:
+                    seeds["trough"].append((x, y))
+    for role in roles:
+        tex = Image.new("RGBA", image.size)
+        tex.putdata([image.getpixel(p) for p in nearest_pixels(seeds[role], w, h)])
+        images[key + role] = tex
+
+    def point(t, along, z):
+        cross = direction * (t - 0.5)
+        return (cross, along, z) if cross_x else (along, cross, z)
+
+    def face(points, role):
+        if (cross_x and direction < 0) or (not cross_x and direction > 0):
+            points = points[::-1]
+        m.face(points, key + role, [source_uv(p, values, image.size) for p in points])
+
+    def strip(profile, top_roles, underside, cut, span=(-0.5, 0.5)):
+        rings = [
+            [
+                point(t, a, z)
+                for a, z in (
+                    (span[0], top),
+                    (span[1], top),
+                    (span[1], bottom),
+                    (span[0], bottom),
+                )
+            ]
+            for t, top, bottom in profile
+        ]
+        for i, (left, right) in enumerate(zip(rings, rings[1:])):
+            for j, role in enumerate((top_roles[i], cut, underside, cut)):
+                k = (j + 1) % 4
+                face([left[j], right[j], right[k], left[k]], role)
+        face(rings[0], cut)
+        face(rings[-1][::-1], cut)
+
+    storey = 192 / K
+    edge = storey - 0.25 * 32 / K
+    strip(
+        [(0, storey, storey - 0.032), (0.25, edge, edge - 0.032)],
+        ["roof"],
+        "trough",
+        "roof",
+    )
+    # The gutter has two rolled lips and an open trough beneath the drip edge.
+    gutter = [
+        (0.205, -0.042, -0.055),
+        (0.217, -0.042, -0.071),
+        (0.247, -0.107, -0.124),
+        (0.334, -0.107, -0.124),
+        (0.358, -0.042, -0.071),
+        (0.371, -0.042, -0.055),
+    ]
+    strip(
+        [(t, edge + top, edge + bottom) for t, top, bottom in gutter],
+        ["lip", "trough", "trough", "trough", "lip"],
+        "lip",
+        "lip",
+    )
+    for along in (-0.315, 0.315):
+        hanger = [
+            (t, storey - t * 32 / K - 0.031, edge - 0.047) for t in (0.206, 0.216)
+        ]
+        strip(hanger, ["trough"], "trough", "trough", (along - 0.012, along + 0.012))
+    return (
+        m,
+        "Cyan eave sheet and open metal rain gutter with folded lips, a dark trough and pale exterior",
+    )
+
+
 def roof_trim(index, props, values, image, key, images):
+    if index in (6, 22, 38, 54):
+        return eave_gutter(index, values, image, key, images)
     if index in FULL_BARGEBOARD or index in (65, 73, 83, 84, 91, 92):
         return folded_bargeboard(index, values, image, key, images)
     sign, edge, slope = trim_plane(index, props)
