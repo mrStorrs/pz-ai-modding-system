@@ -9,7 +9,7 @@ from havenfall_storage01_furniture.paint import paint_observed_faces
 from nearest_pixels import nearest_pixels
 from mesh_clip import partition
 from model_geometry import Mesh
-from . import dog_sign
+from . import dog_sign, royale_menu
 
 OWNER = "42Grapeseed"
 PREFIX = "grapeseed_printed_objects_"
@@ -353,6 +353,8 @@ def make(owner, name, props, values, image, images, source_art=None):
         cells = tuple((0, i) if west else (i, 0) for i in range(len(group)))
         gx, gy = map(int, props.get("SpriteGridPos", "0,0").split(","))
         view, left = layer(source_art, group, west, wide=True)
+        if group == (CHEESE+"34", CHEESE+"33", CHEESE+"32"):
+            return royale_menu.make(name, group, props, view, left, images, wall_point)
         kind = "frame" if group in FRAMES else ("flag" if group in FLAGS else "panel")
         m = wall_art(view, left, west, kind)
         if len(group) > 1:
