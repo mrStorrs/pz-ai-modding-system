@@ -1,182 +1,257 @@
-"""Physical tabletop helicopter with a shaped cabin, wheels and slender rotors."""
+"""Two-cell Cathaya helicopter display with a framed cockpit and wheeled undercarriage."""
 
 import math
-
-from PIL import Image
-
-from havenfall_storage01_furniture.paint import paint_observed_faces
+from PIL import Image, ImageDraw
 from mesh_clip import partition
 from model_geometry import Mesh
 
 OWNER = "Cathaya Valley 2.0 B42 version"
-PREFIX = "cathaya_helicopter_full_"
 NAMES = tuple(f"cathaya_furniture_01_{i}" for i in range(50, 54))
-K = 78.383666
-
-
-def loc(u, v, z):
-    d = (u - 64) / 64
-    s = (v - 224 + K * z) / 32
-    return (s + d) / 2, (s - d) / 2, z
-
-
-def hull(m):
-    # Nose, cabin shoulder, cargo body and tapered tail-boom stations.
-    sections = (
-        (-7.8, 246.0, 0.145, 0.020, 0.027),
-        (-5.8, 240.5, 0.160, 0.105, 0.075),
-        (2.1, 233.7, 0.175, 0.146, 0.111),
-        (11.3, 229.4, 0.188, 0.163, 0.128),
-        (22.4, 222.4, 0.196, 0.178, 0.139),
-        (32.6, 216.8, 0.205, 0.159, 0.136),
-        (43.0, 212.9, 0.205, 0.150, 0.130),
-        (52.4, 209.3, 0.210, 0.083, 0.085),
-        (67.2, 207.6, 0.236, 0.044, 0.048),
-        (82.3, 204.7, 0.270, 0.035, 0.037),
-        (94.3, 201.1, 0.305, 0.031, 0.034),
-        (101.2, 192.4, 0.387, 0.025, 0.030),
+P = "cathaya_rotorcraft_"
+PAINT, BELLY, GLASS, FRAME, METAL, TIRE, BLADE, LAMP = [
+    P + role
+    for role in (
+        "olive",
+        "underside",
+        "glazing",
+        "frames",
+        "metal",
+        "rubber",
+        "blade",
+        "lamp",
     )
-    sides = 12
-    rows = []
-    for u, v, z, width, height in sections:
-        x, y, _ = loc(u + 1.35, v + 4.1 + (u + 8) * 0.027, z)
-        rows.append(
+]
+
+
+def finishes(images):
+    for key, color in [
+        (PAINT, (88, 82, 62)),
+        (BELLY, (76, 72, 64)),
+        (FRAME, (57, 56, 49)),
+        (METAL, (104, 103, 97)),
+        (TIRE, (32, 31, 30)),
+        (BLADE, (64, 63, 61)),
+        (LAMP, (201, 194, 151)),
+    ]:
+        images[key] = Image.new("RGB", (8, 8), color).convert("RGBA")
+    skin = Image.new("RGB", (96, 32), (89, 82, 61))
+    draw = ImageDraw.Draw(skin)
+    for x, y in ((8, 5), (36, 20), (68, 4), (90, 26)):
+        draw.polygon(
             [
-                (
-                    x + width * math.cos(a * math.tau / sides),
-                    y,
-                    z + height * math.sin(a * math.tau / sides),
-                )
-                for a in range(sides)
-            ]
+                (x - 12, y - 3),
+                (x + 1, y - 5),
+                (x + 15, y + 3),
+                (x + 9, y + 7),
+                (x - 3, y + 3),
+            ],
+            fill=(74, 71, 54),
         )
-    m.face(rows[0][::-1], PREFIX + "body")
-    for ring_index, (first, second) in enumerate(zip(rows, rows[1:])):
-        for i in range(sides):
-            j = (i + 1) % sides
-            role = (
-                "glass"
-                if ring_index in (1, 2, 3) and i in (0, 1, 2, 3, 4, 5)
-                else "body"
-            )
-            m.face([first[i], first[j], second[j]], PREFIX + role)
-            m.face([first[i], second[j], second[i]], PREFIX + role)
-    m.face(rows[-1], PREFIX + "body")
+    images[PAINT] = skin.convert("RGBA")
+    pane = Image.new("RGB", (16, 24))
+    pane.putdata(
+        [(32 + y // 3, 42 + y // 2, 48 + y // 2) for y in range(24) for x in range(16)]
+    )
+    images[GLASS] = pane.convert("RGBA")
 
 
-def rotor(m, a, b, width, thickness, role):
-    ax, ay, az = a
-    bx, by, bz = b
-    horizontal = math.hypot(bx - ax, by - ay)
-    vx, vy = (-(by - ay) / horizontal * width / 2, (bx - ax) / horizontal * width / 2)
-    corners = [
-        (ax - vx, ay - vy, az),
-        (bx - vx, by - vy, bz),
-        (bx + vx, by + vy, bz),
-        (ax + vx, ay + vy, az),
+def cabin(m):
+    # Cross-sections run from the nose to the tail. The flat sides carry cabin windows.
+    sections = [
+        (1.53, 0.056, 0.138, 0.209),
+        (1.46, 0.141, 0.112, 0.286),
+        (1.30, 0.205, 0.102, 0.402),
+        (1.09, 0.222, 0.098, 0.448),
+        (0.89, 0.228, 0.099, 0.453),
+        (0.61, 0.224, 0.107, 0.438),
+        (0.43, 0.188, 0.147, 0.422),
+        (0.28, 0.107, 0.232, 0.365),
+        (-0.22, 0.046, 0.313, 0.387),
+        (-0.41, 0.029, 0.35, 0.400),
     ]
-    top = [(x, y, z + thickness) for x, y, z in corners]
-    m.face(corners[::-1], PREFIX + role)
-    m.face(top, PREFIX + role)
-    for i in range(4):
-        j = (i + 1) % 4
-        m.face([corners[i], corners[j], top[j], top[i]], PREFIX + role)
-
-
-def wheel(m, x, y, radius, width):
-    edges = []
-    for xx in (x - width / 2, x + width / 2):
-        edges.append(
-            [
-                (
-                    xx,
-                    y + radius * math.cos(a * math.tau / 12 + math.pi / 12),
-                    radius
-                    * (
-                        math.cos(math.pi / 12)
-                        + math.sin(a * math.tau / 12 + math.pi / 12)
-                    ),
+    contour = [
+        (0, 0),
+        (0.74, 0.035),
+        (1, 0.23),
+        (1, 0.60),
+        (0.83, 0.89),
+        (0.54, 1),
+        (-0.54, 1),
+        (-0.83, 0.89),
+        (-1, 0.60),
+        (-1, 0.23),
+        (-0.74, 0.035),
+    ]
+    rings = [
+        [(x * w, y, b + (t - b) * h) for x, h in contour] for y, w, b, t in sections
+    ]
+    # In the x/z plane this order points towards -Y.
+    m.face(rings[0][::-1], PAINT)
+    for k, (a, b) in enumerate(zip(rings, rings[1:])):
+        for i in range(len(a)):
+            j = (i + 1) % len(a)
+            quad = [a[i], a[j], b[j], b[i]]
+            glass = (k in (1, 2) and i in (3, 4, 5, 6, 7)) or (
+                k in (3, 4, 5) and i in (3, 7)
+            )
+            if glass:
+                center = tuple(sum(p[d] for p in quad) / 4 for d in range(3))
+                pane = [
+                    tuple(center[d] + 0.88 * (p[d] - center[d]) for d in range(3))
+                    for p in quad
+                ]
+                for h in range(4):
+                    n = (h + 1) % 4
+                    m.face([quad[h], quad[n], pane[n], pane[h]], FRAME)
+                m.face(pane, GLASS, [(0, 1), (0, 0), (1, 0), (1, 1)])
+            else:
+                m.face(
+                    quad,
+                    BELLY if i in (0, 9, 10) else PAINT,
+                    [((p[1] + 0.42) / 2, (p[2] - 0.09) / 0.40) for p in quad],
                 )
-                for a in range(12)
-            ]
-        )
-    a, b = edges
-    key = PREFIX + "rubber"
-    m.face(a[::-1], key)
-    m.face(b, key)
-    for i in range(12):
-        j = (i + 1) % 12
-        m.face([a[i], a[j], b[j], b[i]], key)
+    m.face(rings[-1], PAINT)
 
 
-def model():
+def plate(m, outline, offset, mat):
+    a, b, c = outline[:3]
+    u = [y - x for x, y in zip(a, b)]
+    v = [y - x for x, y in zip(a, c)]
+    if (
+        sum(offset[k] * (u[k - 2] * v[k - 1] - u[k - 1] * v[k - 2]) for k in range(3))
+        < 0
+    ):
+        outline = outline[::-1]
+    lower = [tuple(a - b / 2 for a, b in zip(p, offset)) for p in outline]
+    upper = [tuple(a + b / 2 for a, b in zip(p, offset)) for p in outline]
+    m.face(lower[::-1], mat)
+    m.face(upper, mat)
+    for i in range(len(lower)):
+        j = (i + 1) % len(lower)
+        m.face([lower[i], lower[j], upper[j], upper[i]], mat)
+
+
+def aircraft():
     m = Mesh()
-    hull(m)
-    center = loc(33, 212, 0.467)
-    x, y, z = center
-    m.segment(loc(34, 222, 0.205), (x, y, z + 0.028), 0.027, PREFIX + "hardware", 9)
-    m.frustum(x, y, z - 0.021, 0.061, 0.045, 0.045, PREFIX + "hardware", 12)
-    for u, v in ((-38, 245), (83, 181), (-22, 188.5), (89, 240)):
-        rotor(m, center, loc(u, v, z), 0.037, 0.011, "rotor")
-    ax = loc(101.4, 201.3, 0.365)
-    top = loc(108.4, 171.3, 0.640)
-    rotor(m, ax, top, 0.057, 0.047, "body")
-    a = loc(82, 198.1, 0.346)
-    b = loc(111, 210.6, 0.335)
-    rotor(m, a, b, 0.081, 0.022, "body")
-    x, y, z = loc(104, 181.6, 0.516)
-    fin_center = tuple((a + b) / 2 for a, b in zip(ax, top))
-    m.segment(fin_center, (x - 0.009, y, z), 0.016, PREFIX + "hardware", 7)
-    m.segment((x - 0.095, y, z), (x + 0.107, y, z), 0.014, PREFIX + "hardware", 8)
-    for a in (0.45, 2.54, 4.64):
-        start = (x - 0.083 + (a - 0.45) * 0.0007, y, z)
-        tip = (x - 0.083, y + 0.131 * math.cos(a), z + 0.131 * math.sin(a))
-        rotor(m, start, tip, 0.023, 0.007, "rotor")
-    x, y, _ = loc(16, 246, 0.052)
+    cabin(m)
     for side in (-1, 1):
-        xx = x + side * 0.096
+        x = side * 0.108
+        m.ellipsoid(x, 0.75, 0.438, 0.092, 0.24, 0.061, PAINT, 12, 5)
+        m.segment((x, 0.59, 0.455), (x, 0.493, 0.473), 0.047, METAL, 12)
+        m.segment((x, 0.492, 0.473), (x, 0.489, 0.474), 0.036, TIRE, 12)
+        # Sliding cargo door lower edge, jamb and recessed latch.
+        x = side * 0.226
+        m.segment((x, 0.63, 0.187), (x, 1.055, 0.174), 0.004, FRAME, 6)
+        m.segment((x, 1.055, 0.174), (x, 1.061, 0.341), 0.004, FRAME, 6)
+        m.box(x - 0.006, x + 0.006, 0.654, 0.701, 0.269, 0.277, METAL)
+        for y in (0.62, 0.65, 0.68, 0.71, 0.74):
+            m.segment(
+                (side * 0.182, y, 0.448),
+                (side * 0.194, y + 0.005, 0.474),
+                0.005,
+                FRAME,
+                6,
+            )
         m.segment(
-            (x + 0.002, y + 0.025, 0.148), (xx, y, 0.052), 0.017, PREFIX + "hardware", 7
+            (side * 0.212, 0.70, 0.182), (side * 0.248, 0.70, 0.152), 0.007, METAL, 7
         )
-        wheel(m, xx, y, 0.052, 0.053)
-    x, y, _ = loc(26, 244, 0.054)
-    m.segment(
-        (x, y, 0.054), (x - 0.019, y - 0.075, 0.206), 0.019, PREFIX + "hardware", 8
+        m.segment(
+            (side * 0.212, 1.04, 0.173), (side * 0.248, 1.04, 0.152), 0.007, METAL, 7
+        )
+        m.segment(
+            (side * 0.248, 0.70, 0.152), (side * 0.248, 1.04, 0.152), 0.009, FRAME, 8
+        )
+        m.ellipsoid(side * 0.142, 1.289, 0.389, 0.020, 0.027, 0.012, METAL, 8, 4)
+    m.ellipsoid(0, 1.507, 0.163, 0.047, 0.038, 0.033, FRAME, 10, 4)
+    m.ellipsoid(0, 1.535, 0.167, 0.027, 0.015, 0.019, LAMP, 10, 4)
+    # Swept vertical fin and two stabilizers at the end of the narrowing boom.
+    plate(
+        m,
+        [(0, -0.29, 0.352), (0, -0.46, 0.349), (0, -0.565, 0.667), (0, -0.506, 0.656)],
+        (0.027, 0, 0),
+        PAINT,
     )
-    wheel(m, x, y, 0.054, 0.046)
+    for side in (-1, 1):
+        pts = [
+            (0, -0.292, 0.374),
+            (side * 0.225, -0.382, 0.384),
+            (side * 0.221, -0.435, 0.382),
+            (0, -0.389, 0.371),
+        ]
+        plate(m, pts if side < 0 else pts[::-1], (0, 0, 0.012), PAINT)
+    for y, spread, r in ((1.215, 0.208, 0.057), (0.326, 0.066, 0.042)):
+        for side in (-1, 1):
+            x = side * spread
+            m.segment(
+                (side * spread * 0.60, y + 0.037, 0.162 if y > 1 else 0.267),
+                (x, y, r),
+                0.014,
+                METAL,
+                8,
+            )
+            m.segment((x - 0.023, y, r), (x + 0.023, y, r), r, TIRE, 16)
+            m.segment((x - 0.024, y, r), (x + 0.024, y, r), r * 0.48, METAL, 12)
+    m.frustum(0, 0.887, 0.440, 0.052, 0.039, 0.078, FRAME, 12)
+    m.frustum(0, 0.887, 0.518, 0.025, 0.025, 0.039, METAL, 12)
+    m.ellipsoid(0, 0.887, 0.558, 0.066, 0.066, 0.022, METAL, 12, 4)
+    for i in range(4):
+        a = 0.19 + i * math.pi / 2
+
+        def blade_point(r, w, z):
+            return (
+                r * math.cos(a) - w * math.sin(a),
+                0.887 + r * math.sin(a) + w * math.cos(a),
+                z,
+            )
+
+        pts = [
+            blade_point(0.027, -0.013, 0.558),
+            blade_point(0.19, -0.026, 0.563),
+            blade_point(1.025, -0.040, 0.550),
+            blade_point(1.047, 0.004, 0.550),
+            blade_point(0.19, 0.025, 0.563),
+            blade_point(0.027, 0.014, 0.558),
+        ]
+        plate(m, pts, (0, 0, 0.009), BLADE)
+    m.segment((-0.047, -0.509, 0.594), (0.052, -0.509, 0.594), 0.016, METAL, 10)
+    for i in range(4):
+        a = 0.38 + i * math.pi / 2
+
+        def tail_point(r, w):
+            return (
+                0.054,
+                -0.509 + r * math.cos(a) - w * math.sin(a),
+                0.594 + r * math.sin(a) + w * math.cos(a),
+            )
+
+        plate(
+            m,
+            [
+                tail_point(0.008, -0.009),
+                tail_point(0.137, -0.016),
+                tail_point(0.142, 0.008),
+                tail_point(0.012, 0.010),
+            ],
+            (0.008, 0, 0),
+            BLADE,
+        )
     return m
 
 
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != OWNER or name not in NAMES:
         return None
+    finishes(images)
+    m = aircraft()
     gx, gy = map(int, props["SpriteGridPos"].split(","))
-    facing = props["Facing"]
-    m = model()
-    if facing == "E":
+    east = props["Facing"] == "E"
+    if east:
         m.faces = [
-            ([(y, x, z) for x, y, z in reversed(ps)], role, uv[::-1])
-            for ps, role, uv in m.faces
+            ([(y, x, z) for x, y, z in reversed(ps)], mat, uv[::-1])
+            for ps, mat, uv in m.faces
         ]
-    for role, rgb in (
-        ("body", (81, 77, 65)),
-        ("glass", (41, 48, 53)),
-        ("rotor", (76, 73, 65)),
-        ("hardware", (98, 94, 83)),
-        ("rubber", (47, 47, 44)),
-    ):
-        images[PREFIX + role] = Image.new("RGBA", (1, 1), (*rgb, 255))
-    cells = ((0, 0), (0, 1)) if facing == "S" else ((0, 0), (1, 0))
-    members = NAMES[2:][::-1] if facing == "S" else NAMES[:2]
-    canvas = Image.new("RGBA", (128, 256))
-    for sprite, (x, y) in zip(members, cells):
-        v, im = source_art[sprite]
-        x -= gx
-        y -= gy
-        canvas.alpha_composite(im, (v[4] + 64 * (x - y), v[5] + 32 * (x + y)))
-    m = partition(m.transformed(dx=-gx, dy=-gy), {**props, "_GridCells": cells})
-    paint_observed_faces(m, name, (0, 0, 128, 256, 0, 0, 128, 256), canvas, images)
+    cells = ((0, 0), (1, 0)) if east else ((0, 0), (0, 1))
     return (
-        m,
-        "Tabletop helicopter with molded cabin and windows, supported tail boom, thin rotors, and landing wheels",
+        partition(m.transformed(dx=-gx, dy=-gy), {**props, "_GridCells": cells}),
+        "Olive helicopter display with framed wraparound glazing, engine pods, wheel struts, swept fin and two rotor hubs.",
     )

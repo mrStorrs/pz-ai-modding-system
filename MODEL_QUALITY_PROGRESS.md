@@ -12,7 +12,7 @@ Shared libraries are reviewed once for every map that uses them.
 
 | Pack | Families reviewed | Sprite variants reviewed | Model status | Installed reviewed commit | In-game |
 |---|---:|---:|---|---|---|
-| cjsCathayaValley3DModels | 88/88 | 256/256 | Model-complete | Yes | pending |
+| cjsCathayaValley3DModels | 88/88 | 256/256 | Model-complete | Yes | Helicopter rebuilt; live first-person confirmation pending |
 | cjsCommunityTilePack3DModels | 57/57 | 528/528 | Model-complete | Yes | Cathaya junk piles, industrial additions and six scrap cars pending in-game confirmation |
 | cjsConstown3DModels | 91/91 | 231/231 | Model-complete | Yes | pending |
 | cjsErikasTiles3DModels | 6/6 | 76/76 | Model-complete | Yes | pending |

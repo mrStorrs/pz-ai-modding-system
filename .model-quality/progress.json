@@ -3,9 +3,9 @@
   "packs": {
     "cjsCathayaValley3DModels": {
       "source": "cjsCathayaValley3DModels",
-      "review_commit": "0fe1c7e58f453c95434100a1df6eebedb147cc79",
-      "installed_commit": "0fe1c7e58f453c95434100a1df6eebedb147cc79",
-      "runtime": "pending",
+      "review_commit": "ffc3894625e3550147a7201321a7652959cb8ec2",
+      "installed_commit": "ffc3894625e3550147a7201321a7652959cb8ec2",
+      "runtime": "Helicopter rebuilt; live first-person confirmation pending",
       "families": {
         "e2b4255578ac": {
           "label": "cathaya_furniture_01 / Car obstruction / device1",
@@ -163,8 +163,11 @@
             "cathaya_furniture_01_53"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/cathaya-fixtures-and-storage-pack-review-v1",
-          "review_commit": "77d5214807b4075aa6402df481f4a0e4edd552e6"
+          "evidence": [
+            ".runtime/heli-direct/helicopter-S.jpg",
+            ".runtime/heli-direct/helicopter-E.jpg"
+          ],
+          "review_commit": "ffc3894625e3550147a7201321a7652959cb8ec2"
         },
         "e815fa7b0cc4": {
           "label": "cathaya_furniture_01 / Kitchenwaste / Bin",
