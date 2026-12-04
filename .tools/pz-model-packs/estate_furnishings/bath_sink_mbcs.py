@@ -84,7 +84,8 @@ def _counter_shell(mesh, wood, edge, dark, basin, drain):
     mesh.face(bowl0, basin)
 
     # Drain is a shallow, dark round fitting centered on the basin floor.
-    mesh.frustum(cx, cy, 0.421, 0.026, 0.026, 0.005, drain, sides=12)
+    mesh.frustum(cx, cy, 0.420, 0.042, 0.038, 0.008, edge, sides=12)
+    mesh.frustum(cx, cy, 0.427, 0.027, 0.025, 0.004, drain, sides=12)
 
 
 def _cyl_z(mesh, x, y, z0, z1, r, mat, sides=10):
@@ -137,13 +138,13 @@ def _rotate(mesh, facing, name, mount):
     dy = (dv - du) / 128
     dx = max(-0.10, min(0.10, dx))
     dy = max(-0.10, min(0.10, dy))
-    rise = {"N": 0.430, "E": 0.505, "S": 0.505, "W": 0.430}[facing]
+    rise = 70.0 / 78.383666 - 0.445
     for points, material, uv in mesh.faces:
         out.face(
             [
                 (
-                    c * (x + 0.69) - s * (y + 0.69) + dx,
-                    s * (x + 0.69) + c * (y + 0.69) + dy,
+                    c * (x + 0.69) * 1.25 - s * (y + 0.69) * 0.75 + dx,
+                    s * (x + 0.69) * 1.25 + c * (y + 0.69) * 0.75 + dy,
                     z + rise,
                 )
                 for x, y, z in points
@@ -198,6 +199,51 @@ def _rotate(mesh, facing, name, mount):
     return out
 
 
+def _surface_art(mesh, images, source_art, materials):
+    values, crop = source_art["robin_furniture02_6"]
+    canvas = Image.new("RGBA", (128, 256))
+    canvas.alpha_composite(crop, tuple(values[4:6]))
+    # Each parallelogram stays within one uninterrupted band of the source artwork.
+    samples = {
+        "granite": ((41, 142), (22, 11), (0, 5)),
+        "ceramic": ((34, 160), (29, 14), (0, 8)),
+        "timber": ((31, 149), (29, 14), (0, 3)),
+        "countertop": ((28, 142), (24, 12), (-2, 1)),
+        "basin": ((63, 136), (9, 4), (-3, 2)),
+    }
+    for material, finish in materials.items():
+        for index, (points, current, _) in enumerate(mesh.faces):
+            if current != material:
+                continue
+            spans = [
+                max(p[i] for p in points) - min(p[i] for p in points) for i in range(3)
+            ]
+            top = spans[2] < 1e-7
+            surface = "countertop" if top and finish == "timber" else finish
+            key = "estate_vanity_surface_" + surface
+            if key not in images:
+                origin, across, down = samples[surface]
+                sample = Image.new("RGBA", (32, 12))
+                for j in range(12):
+                    for i in range(32):
+                        x, y = [
+                            round(origin[k] + across[k] * i / 31 + down[k] * j / 11)
+                            for k in (0, 1)
+                        ]
+                        sample.putpixel((i, j), canvas.getpixel((x, y)))
+                images[key] = sample
+            # Run the long grain along each board and around the stone rim.
+            axes = (0, 1) if top else (int(spans[1] > spans[0]), 2)
+            uv = []
+            for point in points:
+                u, v = [
+                    (point[k] - min(p[k] for p in points)) / max(spans[k], 1e-8)
+                    for k in axes
+                ]
+                uv.append((u, v if top else 1 - v))
+            mesh.faces[index] = (points, key, uv)
+
+
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != OWNER or name not in FACING:
         return None
@@ -224,37 +270,47 @@ def make(owner, name, props, values, image, images, source_art=None):
     drain = _source_material(images, image, name, "drain", (53, 53, 53))
 
     mesh = Mesh()
-    mesh.box(-0.995, -0.385, -0.995, -0.385, 0.075, 0.390, pedestal)
+    mesh.box(-1.083, -0.297, -1.083, -0.297, 0.14, 0.390, pedestal)
     _counter_shell(mesh, counter, edge, rim, basin, drain)
 
     # Rear-deck faucet: two small controls and an arched single spout, each
     # physically seated on the top rather than painted into its surface.
     for x in (-0.79, -0.59):
-        _cyl_z(mesh, x, -0.895, 0.443, 0.479, 0.018, chrome, 10)
-        _cyl_z(mesh, x, -0.895, 0.477, 0.491, 0.024, chrome_hi, 10)
+        _cyl_z(mesh, x, -0.938, 0.549, 0.576, 0.018, chrome, 10)
+        _cyl_z(mesh, x, -0.938, 0.574, 0.594, 0.024, chrome_hi, 10)
         _tube(
             mesh,
-            [(x - 0.027, -0.895, 0.492), (x + 0.027, -0.895, 0.492)],
-            0.006,
+            [(x, -0.938, 0.592), (x + (0.065 if x > -0.69 else -0.065), -0.910, 0.61)],
+            0.010,
             chrome,
             6,
         )
-    _cyl_z(mesh, -0.69, -0.925, 0.443, 0.680, 0.014, chrome, 10)
+    _cyl_z(mesh, -0.69, -1.006, 0.443, 0.680, 0.014, chrome, 10)
     _tube(
         mesh,
         [
-            (-0.69, -0.925, 0.680),
-            (-0.68, -0.925, 0.730),
-            (-0.61, -0.925, 0.760),
-            (-0.55, -0.925, 0.740),
-            (-0.55, -0.925, 0.675),
-            (-0.55, -0.925, 0.650),
+            (-0.69, -1.006, 0.680),
+            (-0.69, -0.996, 0.730),
+            (-0.69, -0.926, 0.760),
+            (-0.69, -0.847, 0.740),
+            (-0.69, -0.847, 0.650),
         ],
         0.013,
         chrome,
         10,
     )
 
+    _surface_art(
+        mesh,
+        images,
+        source_art,
+        {
+            pedestal: "ceramic",
+            counter: "timber",
+            rim: "granite",
+            basin: "basin",
+        },
+    )
     if mesh.triangles() > 5000:
         raise ValueError(f"Triangle budget exceeded for {name}")
     return (
