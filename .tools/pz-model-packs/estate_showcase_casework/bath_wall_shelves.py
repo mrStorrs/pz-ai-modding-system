@@ -103,28 +103,47 @@ def materials_for(name, source_art, images):
         key = PREFIX + name.rsplit("_", 1)[1] + "_" + material
         if key not in images:
             images[key] = Image.new("RGBA", (8, 8), rgb + (255,))
-    centers = (
-        ((68, 99), (42, 108), (33, 114))
-        if facing == "E"
-        else ((56, 99), (79, 108), (90, 114))
-    )
-    for material, (u, v), extent in zip(
-        ("ice_print", "turquoise_print", "plum_print"), centers, (9, 6, 6)
+    # Use the south-facing artwork as the common donor; east shows the mirrored layout.
+    values, crop = source_art[NAMES[1]]
+    donor = Image.new("RGBA", (128, 256))
+    donor.alpha_composite(crop, tuple(values[4:6]))
+    keys = {
+        material: PREFIX + name.rsplit("_", 1)[1] + "_" + material
+        for material in MATNAMES
+    }
+    for material, box in {
+        "ice_print": (61, 96, 66, 104),
+        "turquoise_print": (91, 106, 95, 121),
+        "plum_print": (101, 111, 104, 124),
+        "wood": (114, 126, 118, 128),
+        "wood_lit": (106, 130, 110, 132),
+    }.items():
+        images[keys[material]] = donor.crop(box).convert("RGB").convert("RGBA")
+    for material in ("wood", "wood_lit"):
+        field = images[keys[material]]
+        accepted = [
+            color
+            for color in field.getdata()
+            if color[0] > color[1] + 12 and color[1] > color[2] + 12
+        ]
+        if not accepted:
+            accepted = [donor.getpixel((54, 106)), donor.getpixel((56, 107))]
+        for y in range(field.height):
+            for x in range(field.width):
+                color = field.getpixel((x, y))
+                if color not in accepted:
+                    field.putpixel((x, y), accepted[(x + y) % len(accepted)])
+    for material, quad in (
+        ("cream", (56, 128, 56, 155, 70, 163, 70, 135)),
+        ("towel_blue", (77, 138, 77, 166, 98, 177, 98, 148)),
     ):
-        u0, u1 = u - extent / 2, u + extent / 2
-        top, lower = v - 7, v + 7
-        skew = extent * (0.19 if facing == "S" else -0.19)
-        crop = canvas.transform(
-            (extent, 14),
-            Image.Transform.QUAD,
-            (u0, top - skew, u0, lower - skew, u1, lower + skew, u1, top + skew),
-            Image.Resampling.BILINEAR,
+        images[keys[material]] = (
+            donor.transform(
+                (32, 48), Image.Transform.QUAD, quad, Image.Resampling.BILINEAR
+            )
+            .convert("RGB")
+            .convert("RGBA")
         )
-        field = Image.new("RGBA", crop.size, (*RGB[material], 255))
-        field.alpha_composite(crop)
-        if facing == "E":
-            field = field.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-        images[PREFIX + name.rsplit("_", 1)[1] + "_" + material] = field
     return {
         material: PREFIX + name.rsplit("_", 1)[1] + "_" + material
         for material in MATNAMES
@@ -228,8 +247,8 @@ def bottle(
     else:
         mesh.face(ring_points[-1], body)
     if label:
-        label_h = height * 0.32
-        label_w = width * 0.70
+        label_h = height * (0.33 if label == "ice_print" else 0.56)
+        label_w = width * 0.78
         label_z = zbase + height * 0.39
         front_y = y + depth * 0.50
         panel = [
@@ -320,7 +339,7 @@ def towel(
             wav = 0.014 * fold * (0.27 + 0.73 * t) + 0.004 * math.sin(
                 t * math.pi * 2 + fold_phase
             )
-            opening = min(1, t * 3.3)
+            opening = min(1, t * 7.5)
             front_edge = yback + (yfront - yback) * opening
             lower = z - 0.018 * math.sin(math.pi * u * 1.52) * t
             rowf.append((x, front_edge + wav, lower))
@@ -331,18 +350,17 @@ def towel(
         back.append(rowb)
     for j in range(nz):
         for i in range(nx):
-            material = (
-                shadow
-                if i in (0, nx - 1) or j == nz - 1
-                else (light if i == nx // 2 else base)
-            )
+            u0, u1 = i / nx, (i + 1) / nx
+            v0, v1 = j / nz, (j + 1) / nz
             mesh.face(
                 [front[j][i], front[j][i + 1], front[j + 1][i + 1], front[j + 1][i]],
-                material,
+                base,
+                [(u0, v0), (u1, v0), (u1, v1), (u0, v1)],
             )
             mesh.face(
                 [back[j][i], back[j + 1][i], back[j + 1][i + 1], back[j][i + 1]],
-                shadow if i % 3 == 0 else base,
+                base,
+                [(u0, v0), (u0, v1), (u1, v1), (u1, v0)],
             )
     # Sewn perimeter and a double-thickness hem.
     for i in range(nx):
@@ -516,6 +534,17 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError("Approved atlas values changed: " + name)
     mats = materials_for(name, source_art, images)
     mesh = build_south()
+
+    def height(z):
+        if z > 0.95:
+            return 1.14 + (z - 0.95) * 0.64
+        if z >= 0.85:
+            return 0.952 + (z - 0.85) * 1.88
+        return 0.952 + (z - 0.85) * 1.46
+
+    for index, (points, material, uv) in enumerate(mesh.faces):
+        mesh.faces[index] = ([(x, y, height(z)) for x, y, z in points], material, uv)
+
     if EXPECTED[name][2] == "E":
         mesh = orient_east(mesh)
     mesh = materialize(mesh, mats)
