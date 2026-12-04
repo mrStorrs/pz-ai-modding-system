@@ -2,11 +2,8 @@
 
 from __future__ import annotations
 
-
-import numpy as np
-from PIL import Image
-
 from model_geometry import Mesh
+from PIL import Image
 
 NAMES = {f"robin_light_{index}" for index in range(40, 44)}
 FACING = {
@@ -24,76 +21,40 @@ FOOTPRINT_SCALE = 0.85
 HEIGHT_SCALE = 0.68
 
 
-def projected_uv(point):
-    x, y, z = point
-    u = 64 + 64 * (x - y)
-    v = 224 + 32 * (x + y) - CAMERA_K * z
-    return max(0.0, min(1.0, (u - 0.5) / 127)), max(0.0, min(1.0, (v - 0.5) / 255))
-
-
-def source_projection(images, name, source, fallback):
-    key = PREFIX + name + "_source"
-    if key not in images:
-        texture = Image.new("RGBA", source.size, fallback + (255,))
-        texture.alpha_composite(source.convert("RGBA"))
-        texture.putalpha(255)
-        images[key] = texture
-    return key
-
-
-def sampled_material(images, name, source, label, predicate, fallback):
-    key = PREFIX + name + "_" + label
-    if key not in images:
-        pixels = [
-            p[:3]
-            for p in source.convert("RGBA").getdata()
-            if p[3] >= 128 and predicate(p[:3])
-        ]
-        if pixels:
-            rgb = tuple(
-                sorted(p[c] for p in pixels)[len(pixels) // 2] for c in range(3)
+def lantern_shell(images, artwork):
+    tile = artwork["robin_light_40"][1]
+    fields = {
+        "wood": ((3, 9), (13, 14), (13, 44), (3, 39)),
+        "dark_wood": ((5, 15), (13, 19), (13, 20), (5, 16)),
+        "upper": ((7, 20), (14, 23), (14, 35), (7, 32)),
+        "lower": ((7, 34), (14, 37), (14, 47), (7, 44)),
+        "roof": ((6, 14), (16, 9), (25, 14), (16, 19)),
+    }
+    for label, (tl, tr, br, bl) in fields.items():
+        key = PREFIX + label
+        if key not in images:
+            donor = artwork["robin_light_42"][1] if label == "wood" else tile
+            images[key] = (
+                donor.transform(
+                    (16, 24),
+                    Image.Transform.QUAD,
+                    (*tl, *bl, *br, *tr),
+                    Image.Resampling.BILINEAR,
+                )
+                .convert("RGB")
+                .convert("RGBA")
             )
-        else:
-            rgb = fallback
-        images[key] = Image.new("RGBA", (8, 8), rgb + (255,))
-    return key
-
-
-def lantern_shell(images, name, source):
-    wood = sampled_material(
-        images,
-        name,
-        source,
-        "wood",
-        lambda c: c[0] > c[2] * 1.16 and c[0] < 170 and c[1] < 110,
-        (104, 62, 38),
-    )
-    darkwood = sampled_material(
-        images,
-        name,
-        source,
-        "dark_wood",
-        lambda c: max(c) < 95 and c[0] > c[2] * 1.1,
-        (56, 34, 24),
-    )
-    paper = sampled_material(
-        images,
-        name,
-        source,
-        "paper",
-        lambda c: min(c) > 155 and max(c) - min(c) < 50,
-        (208, 204, 190),
-    )
-    projection = source_projection(images, name, source, (96, 57, 35))
+    wood, darkwood = PREFIX + "wood", PREFIX + "dark_wood"
     mesh = Mesh()
-    mesh.box(-0.12, 0.12, -0.50, -0.457, WALL_Z, TOP_Z - 0.031, wood)
-    mesh.box(-0.078, 0.078, -0.50, -0.450, TOP_Z - 0.039, TOP_Z + 0.01, darkwood)
+    mesh.box(-0.12, 0.12, -0.50, -0.457, WALL_Z, TOP_Z + 0.086, wood)
+    mesh.box(-0.1205, 0.1205, -0.50, -0.456, TOP_Z + 0.074, TOP_Z + 0.095, wood)
     for x in (-0.092, 0.092):
         for y in (-0.454, -0.267):
             mesh.box(x - 0.015, x + 0.015, y - 0.017, y + 0.017, 1.548, 2.136, darkwood)
     for z in (1.55, 1.815, 2.09):
         mesh.box(-0.104, 0.104, -0.468, -0.251, z, z + 0.037, wood)
-    for low, high in ((1.573, 1.829), (1.837, 2.112)):
+    for low, high, label in ((1.573, 1.829, "lower"), (1.837, 2.112, "upper")):
+        paper = PREFIX + label
         for x in (-0.092, 0.092):
             mesh.box(
                 x - 0.008, x + 0.008, -0.452, -0.266, low + 0.002, high - 0.002, paper
@@ -109,10 +70,23 @@ def lantern_shell(images, name, source):
         mesh.box(
             xlo, xhi, ylo, yhi, zlo, zhi, darkwood if zlo in (1.49, 2.188) else wood
         )
-    return mesh, wood, projection
+    vertices, _, uv = mesh.faces[-5]
+    mesh.faces[-5] = vertices, PREFIX + "roof", uv
+    for index, (points, material, _) in enumerate(mesh.faces):
+        axes = [axis for axis in range(3) if len({p[axis] for p in points}) > 1]
+        lo, hi = ([op(p[axis] for p in points) for axis in axes] for op in (min, max))
+        uv = [
+            (
+                (p[axes[0]] - lo[0]) / (hi[0] - lo[0]),
+                (hi[1] - p[axes[1]]) / (hi[1] - lo[1]),
+            )
+            for p in points
+        ]
+        mesh.faces[index] = points, material, uv
+    return mesh
 
 
-def fit_to_source(mesh, source, facing, projection):
+def fit_to_source(mesh, source, facing):
     points = [p for face, _, _ in mesh.faces for p in face]
     projected = [
         (64 + 64 * (x - y), 224 + 32 * (x + y) - CAMERA_K * z) for x, y, z in points
@@ -130,20 +104,7 @@ def fit_to_source(mesh, source, facing, projection):
     else:
         dx, dy = 0.0, -du / 64
     dz = (32 * (dx + dy) - dv) / CAMERA_K
-    out = mesh.transformed(dx=dx, dy=dy, dz=dz)
-    view = np.array((0.6123724357, 0.6123724357, 0.5))
-    for index, (vertices, material, uv) in enumerate(out.faces):
-        normal = np.cross(
-            np.subtract(vertices[1], vertices[0]), np.subtract(vertices[2], vertices[0])
-        )
-        length = float(np.linalg.norm(normal))
-        if length > 1e-12 and float(normal @ view) > 0.04 * length:
-            out.faces[index] = (
-                vertices,
-                projection,
-                [projected_uv(p) for p in vertices],
-            )
-    return out
+    return mesh.transformed(dx=dx, dy=dy, dz=dz)
 
 
 def source_fit_shape(mesh):
@@ -170,12 +131,12 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError(f"Unexpected placement metadata for {name}")
     source = Image.new("RGBA", (values[6], values[7]), (0, 0, 0, 0))
     source.alpha_composite(image.convert("RGBA"), (values[4], values[5]))
-    mesh, _, projection = lantern_shell(images, name, source)
+    mesh = lantern_shell(images, source_art)
     mesh = source_fit_shape(mesh)
     mesh = mesh.transformed(degrees=ROTATION[facing])
 
     # Align along the actual wall tangent; the contact-plane coordinate is fixed.
-    mesh = fit_to_source(mesh, source, facing, projection)
+    mesh = fit_to_source(mesh, source, facing)
     return mesh, (
         "Finite Chinese-style wall lantern with four dark wood uprights, tiered "
         "wood cap and foot, paired opaque paper panes, and a backboard contacting "
