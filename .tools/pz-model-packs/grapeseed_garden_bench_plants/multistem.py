@@ -89,9 +89,10 @@ def make(name,values,image,materials):
             face([pts[k] for k in (order[::-1] if volume>=0 else order)],"leaf")
 
     # Build dense sprays around occupied source patches, with depth on both sides of the stems.
+    visible = leaf & (crop[:,:,3]>120)
     for top in range(0,60,8):
         for left in range(0,w,9):
-            ys,xs = np.where(leaf[top:top+8,left:left+9])
+            ys,xs = np.where(visible[top:top+8,left:left+9])
             if len(xs)<15:
                 continue
             u,v = left+xs.mean(),top+ys.mean()
@@ -99,9 +100,12 @@ def make(name,values,image,materials):
             z = root[2]+(project(root)[1]-oy-v)/K
             z += .039*sin(left*.6+top*.41)
             radius = .020+.006*cos(left+top)
-            ring = [point(u+dx,v+dy,z-dy/K) for dx,dy in
-                    ((xs.min()-xs.mean()-1,0),(0,ys.min()-ys.mean()-1),
-                     (xs.max()-xs.mean()+1,0),(0,ys.max()-ys.mean()+1))]
+            coords = np.column_stack((xs-xs.mean(),ys-ys.mean()))
+            angle = .31+.5*sin(left*.43+top*.51)
+            indices = [np.argmax(coords @ (cos(angle+j*tau/4),sin(angle+j*tau/4))) for j in range(4)]
+            if len(set(indices))<4:
+                continue
+            ring = [point(u+dx,v+dy,z-dy/K) for dx,dy in coords[indices]]
             center = point(u,v,z)
             outward = 1 if root[2]-center[2] < (project(center)[1]-project(root)[1])/K else -1
             for peak in (root,point(u,v,z+outward*radius)):
