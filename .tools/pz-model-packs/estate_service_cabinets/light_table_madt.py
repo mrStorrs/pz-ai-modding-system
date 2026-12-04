@@ -1,15 +1,13 @@
 """Source-shaped, two-cell Estate 39 medical light table."""
 
-import math
+import itertools
 import random
-from statistics import median
+from collections import defaultdict
 
-from PIL import Image
-
-from mesh_clip import partition
+from mesh_clip import clip_polygon
 from model_geometry import Mesh
+from PIL import Image
 from raccoon_reception_room_sundries import tube
-
 
 NAMES = {
     "robin_furniture_light01_48": ("E", (0, 0)),
@@ -36,7 +34,7 @@ PALETTE = {
     "light_table_red": (173, 47, 39),
     "light_table_white_panel": (249, 247, 242),
     "light_table_cable": (52, 146, 139),
-    "light_table_glass": (158, 185, 181),
+    "light_table_tray": (210, 204, 197),
 }
 
 
@@ -89,29 +87,29 @@ def _source_deck_texture(facing, source_art, images):
         values, crop = source_art[name]
         source.alpha_composite(crop, (values[4] + dx - left, values[5] + dy - top))
 
-    # Keep only the measured neutral deck paint. Sampling the whole projected
-    # top also captures foreground rails and grille pixels as false texture.
-    pixels = [
-        rgb
-        for rgb in source.getdata()
-        if rgb[3] >= 128
-        and min(rgb[:3]) > 112
-        and max(rgb[:3]) - min(rgb[:3]) < 18
-        and sum(rgb[:3]) < 640
-    ]
-    if not pixels:
-        raise ValueError("No neutral source deck pixels found")
-    color = tuple(int(median(rgb[c] for rgb in pixels)) for c in range(3))
-    result = Image.new("RGBA", (64, 32))
-    rng = random.Random(key)
-    for y in range(32):
-        for x in range(64):
-            scuffs = 9 * math.exp(-(((x - 10) / 8) ** 2) - ((y - 13) / 10) ** 2)
-            scuffs += 12 * math.exp(-(((x - 31) / 11) ** 2) - ((y - 18) / 5) ** 2)
-            noise = rng.choice((-2, -1, 0, 0, 0, 1, 2)) - round(scuffs)
-            result.putpixel(
-                (x, y), tuple(max(0, min(255, c + noise)) for c in color) + (255,)
-            )
+    # Rectify the stained enamel, using an adjacent clean patch behind the removable tray.
+    result = Image.new("RGBA", (128, 64))
+    for y in range(64):
+        v = (y + 0.5) / 64
+        for x in range(128):
+            u = (x + 0.5) / 128
+            tu = 0.34 + (u - 0.61) * 0.25 if u > 0.61 else u
+            if u < 0.21 and 0.20 < v < 0.83:
+                tu = 0.25 + 0.25 * u
+            sx = round(69 + 120 * tu - 54 * v)
+            sy = round(137 + 60 * tu + 27 * v)
+            px = source.getpixel((sx if facing == "E" else 191 - sx, sy))
+            if (
+                px[3] < 210
+                or not 119 < min(px[:3])
+                or max(px[:3]) > 205
+                or max(px[:3]) - min(px[:3]) > 25
+            ):
+                cx = 73 + (x % 13)
+                px = source.getpixel(
+                    (cx if facing == "E" else 191 - cx, 161 + (x % 13) // 2 + (y % 7))
+                )
+            result.putpixel((x, y), (*px[:3], 255))
     images[key] = result
     return key
 
@@ -159,15 +157,15 @@ def _deck(mesh, facing, deck_material):
     ui0, ui1 = u0 + inset, u1 - inset
     vi0, vi1 = v0 + inset, v1 - inset
     bottom, top = TOP_Z - 0.105, TOP_Z
-    hole_u0, hole_u1 = -0.18, 0.10
-    hole_v0, hole_v1 = -0.105, 0.105
+    hole_u0, hole_u1 = -0.24, -0.11
+    hole_v0, hole_v1 = -0.16, 0.16
     us = (u0, ui0, hole_u0, hole_u1, ui1, u1)
     vs = (v0, vi0, hole_v0, hole_v1, vi1, v1)
     lip_top = top + 0.026
 
     # Conforming grid edges keep the enamel rim, deck field and well manifold.
-    for ua, ub in zip(us, us[1:]):
-        for va, vb in zip(vs, vs[1:]):
+    for ua, ub in itertools.pairwise(us):
+        for va, vb in itertools.pairwise(vs):
             if ua == hole_u0 and ub == hole_u1 and va == hole_v0 and vb == hole_v1:
                 continue
             points = tuple(
@@ -182,8 +180,8 @@ def _deck(mesh, facing, deck_material):
             _face(mesh, points, material, facing, uv)
 
     # The underside follows the same subdivisions as the perimeter walls.
-    for ua, ub in zip(us, us[1:]):
-        for va, vb in zip(vs, vs[1:]):
+    for ua, ub in itertools.pairwise(us):
+        for va, vb in itertools.pairwise(vs):
             _face(
                 mesh,
                 (
@@ -264,7 +262,7 @@ def _deck(mesh, facing, deck_material):
         (band2, band3, "light_table_teal"),
         (band3, lip_top, "light_table_white_enamel"),
     )
-    for ua, ub in zip(us, us[1:]):
+    for ua, ub in itertools.pairwise(us):
         for zlo, zhi, mat in bands:
             _face(
                 mesh,
@@ -278,7 +276,7 @@ def _deck(mesh, facing, deck_material):
                 mat,
                 facing,
             )
-    for va, vb in zip(vs, vs[1:]):
+    for va, vb in itertools.pairwise(vs):
         for zlo, zhi, mat in bands:
             _face(
                 mesh,
@@ -300,7 +298,7 @@ def _cylinder(mesh, u, v, z0, z1, radius, material, facing, sides=8):
 
 def _rounded_tray(mesh, facing):
     # Low white instrument panel nested on the far half of the deck.
-    u0, u1, v0, v1 = 0.70, 1.36, -0.24, 0.23
+    u0, u1, v0, v1 = 0.78, 1.32, -0.36, 0.35
     _box(mesh, u0, u1, v0, v1, TOP_Z, TOP_Z + 0.025, "light_table_teal_dark", facing)
     _box(
         mesh,
@@ -322,61 +320,79 @@ def _rounded_tray(mesh, facing):
         v1 - 0.045,
         TOP_Z + 0.060,
         TOP_Z + 0.068,
-        "light_table_white_panel",
+        "light_table_tray",
         facing,
     )
-    for v in (-0.115, 0.105):
+    for edge in (v0 + 0.032, v1 - 0.05):
         _box(
             mesh,
-            u0 + 0.12,
-            u1 - 0.12,
-            v - 0.012,
-            v + 0.012,
-            TOP_Z + 0.068,
-            TOP_Z + 0.084,
+            u0 + 0.025,
+            u1 - 0.025,
+            edge,
+            edge + 0.018,
+            TOP_Z + 0.059,
+            TOP_Z + 0.078,
             "light_table_steel",
             facing,
-            "light_table_mid_gray",
         )
-    for u in (1.16, 1.24, 1.30):
-        _cylinder(
+    for edge in (u0 + 0.025, u1 - 0.043):
+        _box(
             mesh,
-            u,
-            0.0,
-            TOP_Z + 0.068,
-            TOP_Z + 0.077,
-            0.018,
-            "light_table_red" if u > 1.25 else "light_table_gold",
+            edge,
+            edge + 0.018,
+            v0 + 0.032,
+            v1 - 0.032,
+            TOP_Z + 0.059,
+            TOP_Z + 0.078,
+            "light_table_steel",
             facing,
+        )
+    z = TOP_Z + 0.074
+    for offset in (-0.085, 0.085):
+        u = 1.04 + offset
+        mesh.segment(
+            _p(u, -0.189, z, facing),
+            _p(u + 0.008, 0.102, z + 0.012, facing),
+            0.014,
+            "light_table_steel",
             8,
         )
-    # A small luminous lens and its physical bezel.
-    _box(
-        mesh,
-        0.79,
-        0.91,
-        -0.035,
-        0.035,
-        TOP_Z + 0.068,
-        TOP_Z + 0.073,
-        "light_table_glass",
-        facing,
-    )
+        mesh.segment(
+            _p(u + 0.008, 0.102, z + 0.012, facing),
+            _p(u + 0.023, 0.17, z + 0.024, facing),
+            0.009,
+            "light_table_mid_gray",
+            8,
+        )
+        mesh.segment(
+            _p(u + 0.024, -0.188, z, facing),
+            _p(u + 0.008, 0.082, z + 0.012, facing),
+            0.008,
+            "light_table_steel",
+            8,
+        )
+        mesh.segment(
+            _p(u + 0.020, 0.156, z + 0.022, facing),
+            _p(u + 0.023, 0.176, z + 0.025, facing),
+            0.011,
+            "light_table_red",
+            8,
+        )
 
 
 def _grille(mesh, facing):
     # Eight bars sit above the dark, recessed floor; the gaps remain open.
     for i in range(8):
-        u = -0.15 + i * 0.034
+        v = -0.149 + i * 0.039
         _box(
             mesh,
-            u,
-            u + 0.012,
-            -0.080,
-            0.080,
+            -0.239,
+            -0.111,
+            v,
+            v + 0.015,
             RECESS_Z,
-            TOP_Z - 0.006,
-            "light_table_dark_gray",
+            TOP_Z - 0.003,
+            "light_table_side_gray",
             facing,
         )
 
@@ -391,6 +407,17 @@ def _controls(mesh, facing):
         TOP_Z,
         TOP_Z + 0.012,
         "light_table_dark_gray",
+        facing,
+    )
+    _box(
+        mesh,
+        -0.115,
+        -0.025,
+        0.342,
+        0.39,
+        TOP_Z,
+        TOP_Z + 0.018,
+        "light_table_teal_dark",
         facing,
     )
     for i in range(4):
@@ -411,15 +438,15 @@ def _controls(mesh, facing):
 def _pedestal(mesh, facing):
     # Single central pedestal and broad floor plate, with the source teal trim.
     z0, z1 = 0.055, TOP_Z - 0.105
-    base = (0.22, 0.78, -0.22, 0.22)
-    shaft = (0.34, 0.66, -0.18, 0.18)
+    base = (0.08, 0.86, -0.35, 0.15)
+    shaft = (0.20, 0.66, -0.21, 0.135)
 
     def top_ring(outer, inner, z, material):
         a, b, c, d = outer
         e, f, g, h = inner
         us, vs = tuple(sorted({a, e, f, b})), tuple(sorted({c, g, h, d}))
-        for ua, ub in zip(us, us[1:]):
-            for va, vb in zip(vs, vs[1:]):
+        for ua, ub in itertools.pairwise(us):
+            for va, vb in itertools.pairwise(vs):
                 if ua >= e and ub <= f and va >= g and vb <= h:
                     continue
                 _face(
@@ -431,7 +458,7 @@ def _pedestal(mesh, facing):
 
     def walls(shape, low, high, material, ucuts, vcuts):
         a, b, c, d = shape
-        for ua, ub in zip(ucuts, ucuts[1:]):
+        for ua, ub in itertools.pairwise(ucuts):
             _face(
                 mesh,
                 ((ua, c, low), (ub, c, low), (ub, c, high), (ua, c, high)),
@@ -444,7 +471,7 @@ def _pedestal(mesh, facing):
                 material,
                 facing,
             )
-        for va, vb in zip(vcuts, vcuts[1:]):
+        for va, vb in itertools.pairwise(vcuts):
             _face(
                 mesh,
                 ((a, vb, low), (a, va, low), (a, va, high), (a, vb, high)),
@@ -461,8 +488,8 @@ def _pedestal(mesh, facing):
     a, b, c, d = base
     base_ucuts = (base[0], shaft[0], shaft[1], base[1])
     base_vcuts = (base[2], shaft[2], shaft[3], base[3])
-    for ua, ub in zip(base_ucuts, base_ucuts[1:]):
-        for va, vb in zip(base_vcuts, base_vcuts[1:]):
+    for ua, ub in itertools.pairwise(base_ucuts):
+        for va, vb in itertools.pairwise(base_vcuts):
             _face(
                 mesh,
                 ((ua, va, 0), (ua, vb, 0), (ub, vb, 0), (ub, va, 0)),
@@ -502,8 +529,8 @@ def _pedestal(mesh, facing):
             mesh,
             u,
             u + 0.012,
-            0.176,
-            0.184,
+            0.13,
+            0.14,
             z0 + 0.04,
             z1 - 0.015,
             "light_table_teal",
@@ -514,8 +541,8 @@ def _pedestal(mesh, facing):
         mesh,
         0.424,
         0.619,
-        0.173,
-        0.192,
+        0.13,
+        0.152,
         0.22,
         0.43,
         "light_table_black",
@@ -523,11 +550,11 @@ def _pedestal(mesh, facing):
         "light_table_dark_gray",
     )
     _box(
-        mesh, 0.332, 0.668, -0.187, 0.187, 0.110, 0.131, "light_table_teal_dark", facing
+        mesh, 0.194, 0.668, -0.216, 0.141, 0.110, 0.131, "light_table_teal_dark", facing
     )
     for u in (0.46, 0.53, 0.60):
         _cylinder(
-            mesh, u, 0.194, 0.31, 0.325, 0.009, "light_table_white_enamel", facing, 6
+            mesh, u, 0.153, 0.31, 0.325, 0.009, "light_table_white_enamel", facing, 6
         )
 
 
@@ -671,32 +698,49 @@ def _side_console(mesh, facing, images):
 def _cables(mesh, facing):
     for offset in (0, 0.041):
         path = (
-            (0.222 + offset, 0.416, 0.824),
-            (0.222 + offset, 0.452, 0.714),
-            (0.216 + offset, 0.463, 0.420),
-            (0.233 + offset, 0.445, 0.217),
-            (0.304 + offset, 0.392, 0.182),
-            (0.396 + offset, 0.307, 0.208),
+            (0.321 + offset, 0.413, 0.824),
+            (0.323 + offset, 0.452, 0.714),
+            (0.318 + offset, 0.463, 0.420),
+            (0.334 + offset, 0.445, 0.241),
+            (0.378 + offset, 0.392, 0.208),
+            (0.424 + offset, 0.307, 0.230),
             (0.465 + offset, 0.232, 0.277),
-            (0.469 + offset, 0.189, 0.326),
+            (0.478 + offset, 0.146, 0.326),
+        )
+        mesh.segment(
+            _p(0.478 + offset, 0.143, 0.326, facing),
+            _p(0.478 + offset, 0.166, 0.322, facing),
+            0.023,
+            "light_table_dark_gray",
+            10,
         )
         tube(mesh, [_p(*point, facing) for point in path], 0.012, "light_table_cable")
 
 
 def _handles(mesh, facing):
-    # The original shows two short pale fittings at one end, not raised perimeter rails.
-    for u in (-0.29, -0.20):
+    for v in (-0.19, -0.03):
+        # Separate enamel grips project past the end of the steel deck.
         _box(
             mesh,
-            u,
-            u + 0.035,
-            -0.035,
-            0.035,
-            TOP_Z,
-            TOP_Z + 0.045,
+            -0.381,
+            -0.346,
+            v - 0.020,
+            v + 0.020,
+            TOP_Z - 0.045,
+            TOP_Z + 0.052,
+            "light_table_teal_dark",
+            facing,
+        )
+        _box(
+            mesh,
+            -0.464,
+            -0.327,
+            v - 0.017,
+            v + 0.017,
+            TOP_Z + 0.047,
+            TOP_Z + 0.081,
             "light_table_steel",
             facing,
-            "light_table_mid_gray",
         )
 
 
@@ -707,13 +751,103 @@ def _whole(facing, images, source_art):
     deck_material = _source_deck_texture(facing, source_art, images)
     _deck(mesh, facing, deck_material)
     _pedestal(mesh, facing)
+    start = len(mesh.faces)
     _rounded_tray(mesh, facing)
+    for i in range(start, len(mesh.faces)):
+        points, mat, uv = mesh.faces[i]
+        mesh.faces[i] = (
+            [(x, y, TOP_Z + (z - TOP_Z) * 1.58) for x, y, z in points],
+            mat,
+            uv,
+        )
     _grille(mesh, facing)
     _controls(mesh, facing)
+    start = len(mesh.faces)
     _side_console(mesh, facing, images)
+    for i in range(start, len(mesh.faces)):
+        ps, key, uv = mesh.faces[i]
+        pts = []
+        for x, y, z in ps:
+            u, v = (x, y) if facing == "E" else (y, x)
+            pts.append(
+                _p(
+                    u * 1.34 + 0.112,
+                    v - 0.014,
+                    z + 0.07 * max(0, (TOP_Z - z) / (TOP_Z - 0.30)),
+                    facing,
+                )
+            )
+        mesh.faces[i] = (pts, key, uv)
     _cables(mesh, facing)
     _handles(mesh, facing)
     return mesh
+
+
+def _cap(mesh, ring, axis, direction):
+    # A triangular fan overlaps the raised lip where the enamel turns inward.
+    def turn(a, b, c):
+        k = 1 - axis
+        return (
+            direction
+            * (1 - 2 * axis)
+            * ((b[k] - a[k]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[k] - a[k]))
+        )
+
+    while len(ring) > 3:
+        for i, b in enumerate(ring):
+            a, c = ring[i - 1], ring[(i + 1) % len(ring)]
+            if turn(a, b, c) <= 1e-10:
+                continue
+            if any(
+                min(turn(a, b, q), turn(b, c, q), turn(c, a, q)) >= -1e-10
+                for q in ring
+                if q not in (a, b, c)
+            ):
+                continue
+            mesh.face([a, b, c], "light_table_side_gray")
+            del ring[i]
+            break
+        else:
+            raise ValueError("Invalid light-table cut outline")
+    mesh.face(ring, "light_table_side_gray")
+
+
+def _cut_section(mesh, facing, index):
+    axis = int(facing == "S")
+    direction = 1 if index == 0 else -1
+    cut = 0.68 - direction * 0.0001
+    out = Mesh()
+    border = defaultdict(list)
+    for points, mat, uv in mesh.faces:
+        vertices = clip_polygon(
+            list(zip(points, uv)),
+            direction * (axis == 0),
+            direction * (axis == 1),
+            direction * cut,
+        )
+        if len(vertices) < 3:
+            continue
+        polygon = [tuple(round(v, 7) for v in pt) for pt, _ in vertices]
+        if len(set(polygon)) < 3:
+            continue
+        out.face(polygon, mat, [tex for _, tex in vertices])
+        for a, b in zip(polygon, polygon[1:] + polygon[:1]):
+            if a != b and abs(a[axis] - cut) < 1e-6 and abs(b[axis] - cut) < 1e-6:
+                border[b].append(a)
+    while border:
+        first = next(iter(border))
+        ring = [first]
+        end = first
+        while True:
+            edges = border[end]
+            end = edges.pop()
+            if not edges:
+                del border[ring[-1]]
+            if end == first:
+                break
+            ring.append(end)
+        _cap(out, ring, axis, direction)
+    return out
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -731,11 +865,19 @@ def make(owner, name, props, values, image, images, source_art=None):
         or image.size != (values[2], values[3])
     ):
         raise ValueError(f"Source or support metadata drifted for {name}")
-    cells = ((0, 0), (1, 0)) if facing == "E" else ((0, 0), (0, 1))
     gx, gy = grid
     full = _whole(facing, images, source_art)
-    local = full.transformed(dx=-gx, dy=-gy)
-    part = partition(local, dict(props, _GridCells=cells))
+    part = _cut_section(full, facing, gx + gy)
+    for i, (points, mat, uv) in enumerate(part.faces):
+        fitted = []
+        for x, y, z in points:
+            u, v = (x, y) if facing == "E" else (y, x)
+            u = u * 1.10 + 0.115
+            v = v * 1.02 + 0.08
+            z *= 34 * 2.4494896 / 96 / TOP_Z
+            wx, wy, _ = _p(u, v, z, facing)
+            fitted.append((wx - gx, wy - gy, z))
+        part.faces[i] = (fitted, mat, uv)
     descriptions = {
         "E": "source-finished two-cell east-facing medical light table with recessed vent, instrument pad, side console, pedestal and floor cables",
         "S": "source-finished two-cell south-facing medical light table with recessed vent, instrument pad, side console, pedestal and floor cables",
