@@ -1,11 +1,11 @@
 """Fitted store displays, garden containers, garden sculpture and timber stock."""
 
-from math import cos, sin, tau
+from math import cos, sin
 
 from PIL import Image
 
 from grapeseed_garden_bench_plants.geometry import (
-    K, PALETTE, canvas_canopy, color, crown_root, join, paint_materials, position, pot_finish, ring, screen
+    PALETTE, color, join, position, pot_finish
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
@@ -71,50 +71,6 @@ def bag_stock(m,n):
                 bag(m,x+offset,y-offset,.108+layer*.095+x*.005+y*.007,.236,.222)
 
 
-def rose_fixture(m,tabletop):
-    z=tabletop
-    rx,ry=.180,.362
-    dx,dy,_=position(54,174-(rx+ry)*32-1,z)
-    upper=.416
-    levels=(.072,upper)
-    for x in (-rx,rx):
-        for y in (-ry,ry):
-            box(m,x-.012,x+.012,y-.012,y+.012,z,z+upper+.091,"frame")
-    for side in (-1,1):
-        lo,hi=-rx,rx
-        along=side*ry
-        top=z+upper+.132
-        to_point = lambda t,h:(t,along,h)
-        m.segment(to_point(lo,top-.055),to_point(lo+.035,top),.011,color("steel"),5)
-        m.segment(to_point(lo+.031,top),to_point(hi-.031,top),.011,color("steel"),5)
-        m.segment(to_point(hi-.035,top),to_point(hi,top-.055),.011,color("steel"),5)
-    for height in levels:
-        h=z+height
-        for x in (-rx,rx):
-            box(m,x-.011,x+.011,-ry,ry,h,h+.022,"steel")
-        for i in range(9):
-            t=i/8
-            x=-rx+2*rx*t
-            box(m,x-.007,x+.007,-ry,ry,h+.003,h+.017,"frame")
-        for y in (-ry,ry):
-            box(m,-rx,rx,y-.011,y+.011,h-.001,h+.022,"steel")
-    m.faces=[([(x+dx,y+dy,z) for x,y,z in ps],k,uv) for ps,k,uv in m.faces]
-    roots=[]
-    height=z+upper+.013
-    center=(65,122)
-    x,y,_=position(*center,height+.107)
-    rx2,ry2=(.128,.193)
-    box(m,x-rx2,x+rx2,y-ry2,y+ry2,height,height+.054,"wood_grain")
-    for side in (-1,1):
-        box(m,x-rx2,x+rx2,y+side*ry2-.017,y+side*ry2+.017,height+.044,height+.108,"wood_grain")
-        box(m,x+side*rx2-.017,x+side*rx2+.017,y-ry2,y+ry2,height+.044,height+.108,"wood_grain")
-    box(m,x-rx2+.015,x+rx2-.015,y-ry2+.015,y+ry2-.015,height+.044,height+.079,"earth")
-    for off in (-.082,.082):
-        a,b=x,y+off
-        roots.append((a,b,height+.079,.115,*screen((a,b,height+.106))))
-    return roots
-
-
 def wood_panels(m,name,props,art):
     group,west=PANELS[name]
     cells=((0,0),(0,1)) if west else ((0,0),(1,0))
@@ -152,19 +108,6 @@ def hedge(m):
     m.frustum(x,y,0,.31,.36,.25,color("leaf_dark"),9)
 
 
-def plant_pixel(n,u,v,rgba,roots):
-    r,g,b,a=rgba
-    if a<125:
-        return False
-    x,y,z,rad,cu,cv=crown_root(roots,u,v)
-    leaf=g>r*1.045 and g>b*1.14
-    flower=(r>g*1.19 and b>g*.79) or r>g*.91 and g>b*1.58 and r>113
-    pale=min(r,g,b)>152 and max(r,g,b)-min(r,g,b)<22
-    if n in (13,14,15,*range(24,30)):
-        return v<cv-7 or v<cv+9 and leaf
-    return v<cv+3 and (leaf or flower or pale and v<cv-13)
-
-
 FITS = {
     5:(1.230,1.221,1.032,0,0,-.052,0), 6:(1.206,1.242,1.051,0,.021,.015,-.014),
     8:(1.165,1.180,.870,0,0,.052,0), 9:(1.288,1.042,.901,0,0,-.022,.052),
@@ -180,8 +123,6 @@ def make(owner,name,props,values,image,materials,art):
         return None
     n=int(name.rsplit("_",1)[1])
     m=Mesh()
-    roots=[]
-    tabletop=.87 if "IsTableTop" in props else 0
     if name==BEAR:
         return bear.make(values, image, materials)
     elif n in (8,9):
@@ -208,9 +149,6 @@ def make(owner,name,props,values,image,materials,art):
         return wood_shelves.make(name,values,image,art,materials)
     elif n in wire_racks.FRAMES:
         return wire_racks.make(n,props,values,image,art,materials)
-    elif n==37:
-        roots=rose_fixture(m,tabletop)
-        description="Physical open shelving with fitted supports, tiered shelves and individually seated stock"
     elif n in (42,43,44,45):
         bag_stock(m,n)
         description="Individual soil sacks stacked on a supported slatted wooden shipping pallet"
@@ -225,18 +163,10 @@ def make(owner,name,props,values,image,materials,art):
         def fitted(x,y,z):
             return x*sx+dx+z*tx,y*sy+dy+z*ty,z*sz
         m.faces=[([fitted(*p) for p in points],k,uv) for points,k,uv in m.faces]
-        roots=[(*fitted(x,y,z),r,*screen(fitted(x,y,z+.092))[:2])
-               for x,y,z,r,u,v in roots]
     for key,rgb in FINISHES.items():
         if color(key) not in materials:
             materials[color(key)] = pot_finish(key,rgb) if key in (
                 "plastic","ceramic","ochre","terra","grey"
             ) else Image.new("RGBA",(1,1),(*rgb,255))
-    if n==37:
-        paint_materials(m,name,values,image,materials,
-                       {"ceramic","ochre","terra","grey","plastic","wood_grain","pale_wood"})
-    else:
-        paint_observed_faces(m,name,values,image,materials,{color(k) for k in FINISHES})
-    if roots:
-        canvas_canopy(m,name,values,image,materials,n,roots,accept=plant_pixel)
+    paint_observed_faces(m,name,values,image,materials,{color(k) for k in FINISHES})
     return m,description
