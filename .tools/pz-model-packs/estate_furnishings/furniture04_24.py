@@ -25,166 +25,164 @@ EXPECTED = {
 }
 
 
-def _uv(p, turn=0):
-    x, y, z = p
-    a = {0: 0, 90: 1, 180: 2, 270: 3}[turn]
-    if a == 1:
-        x, y = -y, x
-    elif a == 2:
-        x, y = -x, -y
-    elif a == 3:
-        x, y = y, -x
-    return (
-        (64.0 + 64.0 * (x - y)) / 127.0,
-        (224.0 + 32.0 * (x + y) - 78.383666 * z) / 255.0,
-    )
+HEIGHT = 34 / 78.383666
+FACINGS = ("E", "S", "W", "N")
+X_STOPS = (0, 0.07, 0.13, 0.29, 0.36, 0.64, 0.71, 0.77, 0.84, 1)
+Y_STOPS = (0, 0.15, 0.18, 0.29, 0.32, 0.35, 0.46, 0.54, 0.68, 0.71, 0.82, 0.85, 1)
 
 
-def _ring(x0, x1, y0, y1, chamfer, z):
-    return [
-        (x0 + chamfer, y0, z),
-        (x1 - chamfer, y0, z),
-        (x1, y0 + chamfer, z),
-        (x1, y1 - chamfer, z),
-        (x1 - chamfer, y1, z),
-        (x0 + chamfer, y1, z),
-        (x0, y1 - chamfer, z),
-        (x0, y0 + chamfer, z),
-    ]
+def _donor_xy(x, y, facing):
+    if facing in ("W", "N"):
+        x = 1 - x
+    if facing in ("S", "W"):
+        y = 1 - y
+    return x, y
 
 
-def _shell(facing):
+def _uv(x, y, z, facing):
+    x, y = _donor_xy(x, y, facing)
+    # Corresponding lid and foot corners, measured in the trimmed source art.
+    corners = ((52, 1, 39), (93, 19, 57), (36.5, 44, 81), (1.5, 26, 64))
+    w = ((1 - x) * (1 - y), x * (1 - y), x * y, (1 - x) * y)
+    u = sum(t * pt[0] for t, pt in zip(w, corners))
+    v = sum(t * (pt[1] * z + pt[2] * (1 - z)) for t, pt in zip(w, corners))
+    if facing in ("S", "N"):
+        u = 97 - u
+    return u / 97, v / 82
+
+
+def _shell(facing, textures, bottom):
     mesh = Mesh()
-    # Dimensions and anchor preserve the source-proven native projection bounds.
-    x0, x1 = -0.4245, 0.1631
-    y0, y1 = -0.4322, 0.4354
-    c = 0.022
-    rings = [
-        _ring(x0 + 0.006, x1 - 0.006, y0 + 0.006, y1 - 0.006, c, 0.000),
-        _ring(x0 + 0.006, x1 - 0.006, y0 + 0.006, y1 - 0.006, c, 0.045),
-        _ring(x0 + 0.024, x1 - 0.024, y0 + 0.024, y1 - 0.024, c, 0.045),
-        _ring(x0 + 0.024, x1 - 0.024, y0 + 0.024, y1 - 0.024, c, 0.082),
-        _ring(x0, x1, y0, y1, c, 0.102),
-        _ring(x0, x1, y0, y1, c, 0.420),
-        _ring(x0 - 0.004, x1 + 0.004, y0 - 0.004, y1 + 0.004, c, 0.420),
-        _ring(x0 - 0.004, x1 + 0.004, y0 - 0.004, y1 + 0.004, c, 0.493),
-        _ring(x0, x1, y0, y1, c, 0.5141),
-    ]
-    angle = {"E": 0, "S": 90, "W": 180, "N": 270}[facing]
 
-    def rotate(p):
-        x, y, z = p
-        if angle == 90:
-            return (-y, x, z)
-        if angle == 180:
-            return (-x, -y, z)
-        if angle == 270:
-            return (y, -x, z)
-        return p
+    def point(x, y, z):
+        x, y = -0.4245 + 0.5876 * x, -0.4322 + 0.8676 * y
+        for _ in range(FACINGS.index(facing)):
+            x, y = -y, x
+        return x, y, z * HEIGHT
 
-    rings = [[rotate(p) for p in ring] for ring in rings]
-    # Bottom outward face (the rings are counter-clockwise from above).
-    mesh.face(list(reversed(rings[0])), "finish", [_uv(p) for p in reversed(rings[0])])
-    for lower, upper in zip(rings, rings[1:]):
-        same_z = abs(lower[0][2] - upper[0][2]) < 1e-8
-        if same_z:
-            for i in range(8):
-                j = (i + 1) % 8
-                points = [lower[i], lower[j], upper[j], upper[i]]
-                mesh.face(points, "finish", [_uv(p) for p in points])
+    def face(vertices, donor, lid=False):
+        mesh.face(
+            [point(*p) for p in vertices],
+            textures[donor],
+            [_uv(x, y, 1 if lid else z, donor) for x, y, z in vertices],
+        )
+
+    def foot(x):
+        return 0.096 if 0.36 <= x <= 0.64 else 0
+
+    def top(x, y):
+        if x <= 0.07 or x >= 0.84 or y <= 0.15 or y >= 0.85:
+            return 1
+        if 0.07 <= x <= 0.84 and 0.32 <= y <= 0.54:
+            if 0.13 <= x <= 0.77 and 0.35 <= y <= 0.46:
+                return 0.995
+            return 0.969
+        return 0.992
+
+    turns = FACINGS[FACINGS.index(facing) :] + FACINGS[: FACINGS.index(facing)]
+    for xs, ys, nx, ny in (
+        (X_STOPS, (0,), 0, -1),
+        ((1,), Y_STOPS, 1, 0),
+        (X_STOPS[::-1], (1,), 0, 1),
+        ((0,), Y_STOPS[::-1], -1, 0),
+    ):
+        outline = [(x, y) for x in xs for y in ys]
+        donor = next(
+            f
+            for f in turns
+            if (nx and _donor_xy(0.5 + 0.5 * nx, 0.5, f)[0] == 1)
+            or (ny and _donor_xy(0.5, 0.5 + 0.5 * ny, f)[1] == 1)
+        )
+        for (x, y), (xx, yy) in zip(outline, outline[1:]):
+
+            def levels(px, py):
+                def at(z, offset):
+                    # At a corner both adjoining walls share the same stepped edge.
+                    clasp = (
+                        0.017
+                        if px == 1
+                        and (0.18 <= py <= 0.29 or 0.71 <= py <= 0.82)
+                        and 0.37 <= z <= 0.94
+                        else 0
+                    )
+                    return (
+                        px + (1 if px == 0 else -1 if px == 1 else 0) * offset + clasp,
+                        py + (1 if py == 0 else -1 if py == 1 else 0) * offset,
+                        z,
+                    )
+
+                return [
+                    at(foot(px), 0.010),
+                    at(0.13, 0.010),
+                    at(0.16, 0.023),
+                    at(0.22, 0.010),
+                    at(0.37, 0.010),
+                    at(0.70, 0.010),
+                    at(0.72, 0),
+                    at(0.94, 0),
+                    at(1, 0),
+                ]
+
+            a, b = levels(x, y), levels(xx, yy)
+            for i in range(len(a) - 1):
+                face([a[i], b[i], b[i + 1], a[i + 1]], donor)
+
+    for x, xx in zip(X_STOPS, X_STOPS[1:]):
+        for y, yy in zip(Y_STOPS, Y_STOPS[1:]):
+            xy = ((x, y), (xx, y), (xx, yy), (x, yy))
+            face([(a, b, top(a, b)) for a, b in xy], facing, lid=True)
+        # Only the two end strips share intermediate vertices with the sidewalls.
+        left = Y_STOPS if x == 0 else (0, 1)
+        right = Y_STOPS[::-1] if xx == 1 else (1, 0)
+        outline = [(x, y) for y in left] + [(xx, y) for y in right]
+
+        def underside(a, b):
+            u = 0.010 if a == 0 else 0.990 if a == 1 else a
+            v = 0.010 if b == 0 else 0.990 if b == 1 else b
+            return point(u, v, foot(a))
+
+        if len(outline) == 4:
+            mesh.face([underside(a, b) for a, b in outline], bottom, outline)
         else:
-            for i in range(8):
-                j = (i + 1) % 8
-                points = [lower[i], lower[j], upper[j], upper[i]]
-                mesh.face(points, "finish", [_uv(p) for p in points])
-    mesh.face(rings[-1], "finish", [_uv(p) for p in rings[-1]])
+            center = ((x + xx) / 2, 0.5)
+            for a, b in zip(outline, outline[1:] + outline[:1]):
+                mesh.face(
+                    [underside(*p) for p in (center, a, b)], bottom, [center, a, b]
+                )
     return mesh
 
 
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != "Estate 39" or name not in NAMES:
         return None
-    facing, expected_hash = EXPECTED[name]
-    if props.get("Facing") != facing or tuple(values[-2:]) != (128, 256):
-        raise ValueError(f"Unexpected source metadata for {name}")
-    restored = Image.new("RGBA", (int(values[6]), int(values[7])))
-    restored.alpha_composite(image.convert("RGBA"), (int(values[4]), int(values[5])))
-    if hashlib.sha256(restored.tobytes()).hexdigest() != expected_hash:
-        raise ValueError(f"Source canvas changed for {name}")
-    if (props.get("GroupName"), props.get("CustomName"), props.get("Surface")) != (
-        "Ro-MG AC-04",
-        "Chest",
-        "17",
-    ):
-        raise ValueError(f"Unexpected source properties for {name}")
-    degree = {"E": 0, "S": 90, "W": 180, "N": 270}
-    facing_angle = degree[facing]
-    variants = {
-        v: f"robin_furniture04_{i}" for i, v in zip((24, 25, 26, 27), (0, 90, 180, 270))
-    }
-    if source_art is None:
-        raise ValueError(
-            "All four original views are required for physical face finishes"
-        )
-    texture_keys = {}
-    for turn, source_name in variants.items():
-        key = f"estate_ac04_{source_name}_opaque_source"
-        texture_keys[turn] = key
-        if key in images:
-            continue
-        source_values, source_image = source_art[source_name]
-        if tuple(source_values[-2:]) != (128, 256):
-            raise ValueError(f"Unexpected source canvas for {source_name}")
-        restored = Image.new("RGBA", (int(source_values[6]), int(source_values[7])))
-        restored.alpha_composite(
-            source_image.convert("RGBA"), (int(source_values[4]), int(source_values[5]))
-        )
-        if hashlib.sha256(restored.tobytes()).hexdigest() != EXPECTED[source_name][1]:
-            raise ValueError(f"Source canvas changed for {source_name}")
-        tex = Image.new(
-            "RGBA", (int(source_values[6]), int(source_values[7])), (75, 84, 84, 255)
-        )
-        crop = source_image.convert("RGBA")
-        tex.alpha_composite(crop, (int(source_values[4]), int(source_values[5])))
-        # Sprite alpha composites the source; every mapped steel surface stays opaque.
-        tex.putalpha(255)
-        images[key] = tex
-    mesh = _shell(facing)
-    camera = (0.6123724357, 0.6123724357, 0.5)
-    for i, (points, _material, _uvs) in enumerate(mesh.faces):
-        a, b, c = points[:3]
-        normal = (
-            (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]),
-            (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]),
-            (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]),
-        )
-        turns = (0, 90, 270, 180)
-
-        def rotated_normal(turn):
-            x, y, z = normal
-            if turn == 90:
-                return -y, x, z
-            if turn == 180:
-                return -x, -y, z
-            if turn == 270:
-                return y, -x, z
-            return x, y, z
-
-        turn = next(
-            (
-                t
-                for t in turns
-                if sum(rotated_normal(t)[k] * camera[k] for k in range(3)) > 1e-8
-            ),
-            0,
-        )
-        source_turn = (facing_angle + turn) % 360
-        mesh.faces[i] = (
-            points,
-            texture_keys[source_turn],
-            [_uv(p, turn) for p in points],
-        )
+    facing = EXPECTED[name][0]
+    if (
+        props.get("GroupName"),
+        props.get("CustomName"),
+        props.get("Facing"),
+        props.get("Surface"),
+    ) != ("Ro-MG AC-04", "Chest", facing, "17"):
+        raise ValueError(f"Unexpected chest metadata for {name}")
+    if not source_art or NAMES - set(source_art):
+        raise ValueError("All four chest views are required")
+    textures = {}
+    for n, (view, digest) in EXPECTED.items():
+        packing, art = source_art[n]
+        canvas = Image.new("RGBA", (128, 256))
+        canvas.alpha_composite(art, (packing[4], packing[5]))
+        if hashlib.sha256(canvas.tobytes()).hexdigest() != digest:
+            raise ValueError(f"Chest source changed for {n}")
+        key = f"estate_ac04_{n}_steel"
+        images[key] = art.convert("RGB").convert("RGBA")
+        textures[view] = key
+    bottom = "estate_ac04_dark_steel_base"
+    images[bottom] = images[textures["E"]].transform(
+        (32, 20),
+        Image.Transform.QUAD,
+        (6, 40, 6, 57, 29, 68, 29, 51),
+        Image.Resampling.NEAREST,
+    )
     return (
-        mesh,
-        f"Estate 39 AC-04 closed stepped octagonal shell, facing {facing}; four-facing opaque source-projected physical finishes",
+        _shell(facing, textures, bottom),
+        "Closed steel chest with source-mapped lid hardware, notched feet and a stack-bearing rim.",
     )
