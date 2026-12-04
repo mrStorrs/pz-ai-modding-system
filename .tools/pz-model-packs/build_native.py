@@ -731,6 +731,17 @@ def family(name, props):
     )
 
 
+def write_atlas_page(owner, assets, stem, image):
+    path = assets / f"{stem}.png"
+    image.save(path)
+    if owner == "Estate 39":
+        # A running Viewpoint session can still request the previous atlas.
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()[:20]
+        stem = f"{stem}-{digest}"
+        path.rename(assets / f"{stem}.png")
+    return stem
+
+
 def build(owner, update=False, output=None):
     report = json.loads((AUDIT / "audit.json").read_text())
     for entry in report["tilefiles"]:
@@ -2020,22 +2031,22 @@ def build(owner, update=False, output=None):
                 options,
                 key=lambda a: (a.image.width * a.image.height, max(a.image.size)),
             )
-            atlas.image.save(assets / f"page-{page}.png")
+            stem = write_atlas_page(owner, assets, f"page-{page}", atlas.image)
             atlas_bytes += sum(
                 max(1, atlas.image.width >> level)
                 * max(1, atlas.image.height >> level)
                 * 4
                 for level in range(4)
             )
-            (assets / f"page-{page}.mtl").write_text(
-                f"newmtl atlas\nKd 1 1 1\nmap_Kd page-{page}.png\n"
+            (assets / f"{stem}.mtl").write_text(
+                f"newmtl atlas\nKd 1 1 1\nmap_Kd {stem}.png\n"
             )
             for name, mesh in group:
                 path = assets / (name + ".obj")
                 mesh.write(path, atlas)
                 path.write_text(
                     path.read_text().replace(
-                        "mtllib placeables.mtl", f"mtllib page-{page}.mtl"
+                        "mtllib placeables.mtl", f"mtllib {stem}.mtl"
                     )
                 )
                 manifest.extend(
@@ -2044,7 +2055,7 @@ def build(owner, update=False, output=None):
             start += count
             page += 1
         for stem, atlas, group in named:
-            atlas.image.save(assets / f"{stem}.png")
+            stem = write_atlas_page(owner, assets, stem, atlas.image)
             atlas_bytes += sum(
                 max(1, atlas.image.width >> level)
                 * max(1, atlas.image.height >> level)
