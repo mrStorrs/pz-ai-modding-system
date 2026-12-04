@@ -1,4 +1,11 @@
-"""Freestanding printed warning board with finite metal A-frame supports."""
+"""A-frame warning barricade: two plank trestles, printed front sign, rear board and lamps.
+
+The canonical model faces south (+Y). Its dimensions are fitted to the
+cathaya_furniture_01_48 sprite under the fixed 2x tile projection
+`screenX=64*(X-Y)+64`, `screenY=224+32*(X+Y)-K*Z`. The east sprite (49) uses the
+same assembly turned a quarter turn, with its own sign print rectified from
+its own art.
+"""
 
 import math
 from PIL import Image
@@ -8,18 +15,45 @@ OWNER = "Cathaya Valley 2.0 B42 version"
 NAMES = {"cathaya_furniture_01_48", "cathaya_furniture_01_49"}
 PREFIX = "cathaya_warning_block1_"
 K = 78.383666
-PANEL_CORNERS = {
-    "cathaya_furniture_01_48": ((8, 20), (76, 38), (68, 83), (0, 66)),
-    "cathaya_furniture_01_49": ((24, 35), (95, 15), (100, 70), (31, 91)),
+PACKING = {
+    "cathaya_furniture_01_48": [101, 111, 18, 136, 128, 256],
+    "cathaya_furniture_01_49": [101, 120, 10, 136, 128, 256],
 }
-CAPS = {
-    "cathaya_furniture_01_48": ((18, 6), (80, 29)),
-    "cathaya_furniture_01_49": ((83, 5), (27, 31)),
+
+# Canonical south-facing dimensions in tile units (origin at tile centre, Z up).
+P = {
+    "tx": 0.438,  # trestle plank centre |X|
+    "pw": 0.13,  # plank width along X
+    "pt": 0.035,  # plank thickness
+    "yf": 0.23,  # front leg front face Y at the floor
+    "ya": -0.01,  # front leg front face Y at the apex
+    "za": 0.77,  # apex height (top of legs)
+    "yr": -0.323,  # rear leg rear face Y at the floor
+    "sx0": -0.525,  # sign X extent
+    "sx1": 0.54,
+    "sz0": 0.23,  # sign Z extent
+    "sz1": 0.77,
+    "st": 0.03,  # sign / rear board thickness
+    "bz0": 0.3,  # rear board Z extent
+    "bz1": 0.64,
+    "lr": 0.048,  # lamp radius
 }
-FEET = {
-    "cathaya_furniture_01_48": ((7, 80), (30, 86), (69, 108), (98, 92)),
-    "cathaya_furniture_01_49": ((98, 88), (73, 91), (41, 110), (3, 92)),
-}
+
+
+def project(p):
+    """World point to continuous 128x256 source-canvas coordinates."""
+    x, y, z = p
+    return 64 * (x - y) + 64, 224 + 32 * (x + y) - K * z
+
+
+def turn(p, facing):
+    """Canonical south model point to the sprite's world facing."""
+    x, y, z = p
+    if facing == "S":
+        return (x, y, z)
+    if facing == "E":
+        return (y, -x, z)
+    raise ValueError("Unexpected warning-block facing")
 
 
 def _sub(a, b):
@@ -38,209 +72,271 @@ def _dot(a, b):
     return sum(a[i] * b[i] for i in range(3))
 
 
-def _face(mesh, points, expected, material, uv=None):
-    n = _cross(_sub(points[1], points[0]), _sub(points[2], points[0]))
-    if _dot(n, expected) < 0:
-        points = list(reversed(points))
-        if uv is not None:
-            uv = list(reversed(uv))
-    mesh.face(points, material, uv)
+class Parts:
+    """Convex solids, each closed and wound outward from its own centroid."""
+
+    def __init__(self):
+        self.faces = []  # (points, material, uv, part)
+
+    def solid(self, vertices, loops, material, part, uvs=None):
+        centre = tuple(sum(v[i] for v in vertices) / len(vertices) for i in range(3))
+        for index, loop in enumerate(loops):
+            points = [vertices[i] for i in loop]
+            uv = None if uvs is None else uvs.get(index)
+            mid = tuple(sum(p[i] for p in points) / len(points) for i in range(3))
+            n = _cross(_sub(points[1], points[0]), _sub(points[2], points[0]))
+            if _dot(n, _sub(mid, centre)) < 0:
+                points = points[::-1]
+                uv = None if uv is None else uv[::-1]
+            mat = material[index] if isinstance(material, dict) else material
+            self.faces.append((points, mat, uv, part))
+
+    def prism(self, bottom, top, material, part, uvs=None):
+        """Quadrilateral bottom and top loops in matching order."""
+        v = list(bottom) + list(top)
+        loops = [(0, 1, 2, 3), (4, 5, 6, 7)] + [
+            (i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i) for i in range(4)
+        ]
+        self.solid(v, loops, material, part, uvs)
+
+    def cylinder_y(self, x, y0, y1, z, r, material, part, sides=12):
+        ring0 = [
+            (x + r * math.cos(a), y0, z + r * math.sin(a))
+            for a in (i * math.tau / sides for i in range(sides))
+        ]
+        ring1 = [(p[0], y1, p[2]) for p in ring0]
+        v = ring0 + ring1
+        loops = [tuple(range(sides)), tuple(range(sides, 2 * sides))] + [
+            (i, (i + 1) % sides, sides + (i + 1) % sides, sides + i)
+            for i in range(sides)
+        ]
+        self.solid(v, loops, material, part)
 
 
-def _box(mesh, bounds, material):
-    x0, y0, z0, x1, y1, z1 = bounds
-    p = [
-        (x0, y0, z0),
-        (x1, y0, z0),
-        (x1, y1, z0),
-        (x0, y1, z0),
-        (x0, y0, z1),
-        (x1, y0, z1),
-        (x1, y1, z1),
-        (x0, y1, z1),
+def _front_y(z):
+    """Front leg front face Y at height z."""
+    return P["yf"] + (P["ya"] - P["yf"]) * z / P["za"]
+
+
+def _rear_y(z):
+    """Rear leg rear face Y at height z; its top meets the front leg's back face."""
+    top = P["ya"] - 2 * P["pt"]
+    return P["yr"] + (top - P["yr"]) * z / P["za"]
+
+
+def assembly(sign_material="sign", materials=None):
+    """Return Parts for the canonical south-facing barricade.
+
+    The sign front carries `sign_material` with UVs that later receive the
+    rectified print; every other surface uses a flat sampled finish.
+    """
+    m = {
+        "leg": "leg",
+        "cap": "cap",
+        "board": "board",
+        "edge": "edge",
+        "housing": "housing",
+        "lens": "lens",
+    }
+    if materials:
+        m.update(materials)
+    parts = Parts()
+    pt, pw, za = P["pt"], P["pw"], P["za"]
+    for side in (-1, 1):
+        x0, x1 = side * P["tx"] - pw / 2, side * P["tx"] + pw / 2
+        # Front leg: the sign rests on its sloped front face.
+        bottom = [(x0, _front_y(0) - pt, 0), (x1, _front_y(0) - pt, 0)]
+        bottom += [(x1, _front_y(0), 0), (x0, _front_y(0), 0)]
+        top = [(x0, _front_y(za) - pt, za), (x1, _front_y(za) - pt, za)]
+        top += [(x1, _front_y(za), za), (x0, _front_y(za), za)]
+        parts.prism(bottom, top, m["leg"], f"front_leg_{side}")
+        # Rear leg: leans back and closes against the front leg's back face.
+        bottom = [(x0, _rear_y(0), 0), (x1, _rear_y(0), 0)]
+        bottom += [(x1, _rear_y(0) + pt, 0), (x0, _rear_y(0) + pt, 0)]
+        top = [(x0, _rear_y(za), za), (x1, _rear_y(za), za)]
+        top += [(x1, _rear_y(za) + pt, za), (x0, _rear_y(za) + pt, za)]
+        parts.prism(bottom, top, m["leg"], f"rear_leg_{side}")
+        # Hinge cap over both leg tops (overlaps them slightly so it is supported).
+        cy0, cy1 = _rear_y(za) - 0.008, _front_y(za) + 0.008
+        cz0, cz1 = za - 0.05, za + 0.025
+        cx0, cx1 = x0 - 0.006, x1 + 0.006
+        parts.prism(
+            [(cx0, cy0, cz0), (cx1, cy0, cz0), (cx1, cy1, cz0), (cx0, cy1, cz0)],
+            [(cx0, cy0, cz1), (cx1, cy0, cz1), (cx1, cy1, cz1), (cx0, cy1, cz1)],
+            m["cap"],
+            f"cap_{side}",
+        )
+        # Lamp: short stem, black housing on a Y axis, orange lens facing out.
+        lx, ly = side * P["tx"], (cy0 + cy1) / 2
+        r = P["lr"]
+        sz0, sz1 = cz1 - 0.005, cz1 + 0.03
+        parts.prism(
+            [(lx - 0.018, ly - 0.018, sz0), (lx + 0.018, ly - 0.018, sz0)]
+            + [(lx + 0.018, ly + 0.018, sz0), (lx - 0.018, ly + 0.018, sz0)],
+            [(lx - 0.018, ly - 0.018, sz1), (lx + 0.018, ly - 0.018, sz1)]
+            + [(lx + 0.018, ly + 0.018, sz1), (lx - 0.018, ly + 0.018, sz1)],
+            m["housing"],
+            f"lamp_stem_{side}",
+        )
+        lz = sz1 + r - 0.01
+        parts.cylinder_y(lx, ly - 0.03, ly + 0.03, lz, r, m["housing"], f"lamp_{side}")
+        parts.cylinder_y(
+            lx, ly + 0.028, ly + 0.042, lz, r * 0.9, m["lens"], f"lens_{side}"
+        )
+    # Printed sign on the front legs' sloped faces.
+    sx0, sx1, sz0, sz1, st = P["sx0"], P["sx1"], P["sz0"], P["sz1"], P["st"]
+    back = [
+        (sx0, _front_y(sz0), sz0),
+        (sx1, _front_y(sz0), sz0),
+        (sx1, _front_y(sz1), sz1),
+        (sx0, _front_y(sz1), sz1),
     ]
-    for ids, n in (
-        ((3, 2, 1, 0), (0, 0, -1)),
-        ((4, 5, 6, 7), (0, 0, 1)),
-        ((0, 1, 5, 4), (0, -1, 0)),
-        ((1, 2, 6, 5), (1, 0, 0)),
-        ((2, 3, 7, 6), (0, 1, 0)),
-        ((3, 0, 4, 7), (-1, 0, 0)),
+    normal = (0, 1, (P["yf"] - P["ya"]) / za)
+    length = math.sqrt(_dot(normal, normal))
+    normal = tuple(v / length for v in normal)
+    front = [tuple(p[i] + normal[i] * st for i in range(3)) for p in back]
+    # Prism loops: 0 back, 1 front, 2 bottom, 3 right, 4 top, 5 left.
+    sign_uv = {1: [(0, 1), (1, 1), (1, 0), (0, 0)]}
+    parts.prism(
+        back,
+        front,
+        {0: m["board"], 1: sign_material, 2: m["edge"], 3: m["edge"]}
+        | {4: m["edge"], 5: m["edge"]},
+        "sign",
+        sign_uv,
+    )
+    # Plain rear board on the rear legs' outer faces.
+    bz0, bz1 = P["bz0"], P["bz1"]
+    bx = P["tx"] + pw / 2
+    inner = [
+        (-bx, _rear_y(bz0), bz0),
+        (bx, _rear_y(bz0), bz0),
+        (bx, _rear_y(bz1), bz1),
+        (-bx, _rear_y(bz1), bz1),
+    ]
+    rn = (0, -1, (P["yr"] - (P["ya"] - 2 * P["pt"])) / -za)
+    length = math.sqrt(_dot(rn, rn))
+    rn = tuple(v / length for v in rn)
+    outer = [tuple(p[i] + rn[i] * st for i in range(3)) for p in inner]
+    parts.prism(inner, outer, m["board"], "rear_board")
+    return parts
+
+
+def sign_front_corners():
+    """Canonical sign front-face corners: bottom-left, bottom-right, top-right, top-left."""
+    for points, material, uv, part in assembly().faces:
+        if material == "sign":
+            by_uv = {tuple(t): p for p, t in zip(points, uv)}
+            return [by_uv[(0, 1)], by_uv[(1, 1)], by_uv[(1, 0)], by_uv[(0, 0)]], uv
+    raise ValueError("Sign face missing")
+
+
+def _sample(image, x, y):
+    """Bilinear RGBA sample at continuous image coordinates (pixel i spans [i,i+1])."""
+    px = image.load()
+    x, y = x - 0.5, y - 0.5
+    x0, y0 = math.floor(x), math.floor(y)
+    fx, fy = x - x0, y - y0
+    total = [0.0] * 4
+    weight = 0.0
+    for dx, dy, w in (
+        (0, 0, (1 - fx) * (1 - fy)),
+        (1, 0, fx * (1 - fy)),
+        (0, 1, (1 - fx) * fy),
+        (1, 1, fx * fy),
     ):
-        _face(mesh, [p[i] for i in ids], n, material)
+        xi, yi = x0 + dx, y0 + dy
+        if 0 <= xi < image.width and 0 <= yi < image.height and w > 0:
+            c = px[xi, yi]
+            for i in range(4):
+                total[i] += c[i] * w
+            weight += w
+    if weight == 0:
+        return (0, 0, 0, 0)
+    return tuple(t / weight for t in total)
 
 
-def _beam(mesh, a, b, width, depth, material, facing):
-    axis = _sub(b, a)
-    length = math.sqrt(_dot(axis, axis))
-    axis = tuple(v / length for v in axis)
-    normal = (0, 1, 0) if facing == "S" else (1, 0, 0)
-    across = _cross(axis, normal)
-    mag = math.sqrt(_dot(across, across))
-    if mag < 1e-6:
-        normal = (1, 0, 0) if facing == "S" else (0, 1, 0)
-        across = _cross(axis, normal)
-        mag = math.sqrt(_dot(across, across))
-    across = tuple(v / mag for v in across)
-    thick = _cross(axis, across)
-    thick = tuple(v / math.sqrt(_dot(thick, thick)) for v in thick)
-    points = []
-    for endpoint in (a, b):
-        for sa, sb in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-            points.append(
-                tuple(
-                    endpoint[j] + sa * width / 2 * across[j] + sb * depth / 2 * thick[j]
-                    for j in range(3)
-                )
-            )
-    lo, hi = points[:4], points[4:]
-    _face(mesh, list(reversed(lo)), tuple(-v for v in axis), material)
-    _face(mesh, hi, axis, material)
-    for i in range(4):
-        j = (i + 1) % 4
-        side = _cross(_sub(points[j], points[i]), axis)
-        _face(
-            mesh, [points[i], points[j], points[j + 4], points[i + 4]], side, material
-        )
+def _rectified_print(image, values, facing, width=144, height=64):
+    """Rectify the visible sign front from the sprite onto its modeled plane."""
+    corners, _ = sign_front_corners()
+    bl, br, tr, tl = (turn(p, facing) for p in corners)
+    out = Image.new("RGBA", (width, height))
+    px = out.load()
+    # The source sign is the span between the outermost yellow pixels of each
+    # row; samples outside it belong to the board, legs or background behind.
+    src = image.load()
+    spans = {}
+    for y in range(image.height):
+        row = [
+            x
+            for x in range(image.width)
+            if src[x, y][3] >= 200
+            and src[x, y][0] > 170
+            and src[x, y][1] > 140
+            and src[x, y][2] < 110
+        ]
+        # Lamp highlights share some rows: keep the largest run (print gaps < 26 px; lamps sit 37+ px away).
+        runs = []
+        for x in row:
+            if runs and x - runs[-1][-1] < 26:
+                runs[-1].append(x)
+            else:
+                runs.append([x])
+        run = max(runs, key=len, default=[])
+        if len(run) >= 4:
+            spans[y] = (run[0], run[-1])
+    valid = []
+    for j in range(height):
+        v = (j + 0.5) / height
+        for i in range(width):
+            u = (i + 0.5) / width
+            top = tuple(tl[k] + (tr[k] - tl[k]) * u for k in range(3))
+            bottom = tuple(bl[k] + (br[k] - bl[k]) * u for k in range(3))
+            p = tuple(top[k] + (bottom[k] - top[k]) * v for k in range(3))
+            sx, sy = project(p)
+            ix, iy = sx - values[4], sy - values[5]
+            span = spans.get(math.floor(iy))
+            inside = span is not None and span[0] + 0.5 <= ix <= span[1] + 0.5
+            c = _sample(image, ix, iy)
+            if inside and c[3] >= 200:
+                px[i, j] = tuple(round(q) for q in c[:3]) + (255,)
+                valid.append((i, j))
+            else:
+                px[i, j] = (0, 0, 0, 0)
+    if len(valid) < width * height * 0.75:
+        raise ValueError("Sign print rectification lost too much source art")
+    # Rounded corners and a slightly shallower source top edge leave a thin
+    # margin without print: paint it with the median colour of the print ring
+    # bordering it, so the rim reads as one clean sign edge instead of streaks.
+    empty = {(i, j) for j in range(height) for i in range(width) if px[i, j][3] == 0}
+    ring = [
+        px[i, j]
+        for i, j in valid
+        if any((i + di, j + dj) in empty for di in (-3, 0, 3) for dj in (-3, 0, 3))
+    ]
+    if empty:
+        if not ring:
+            raise ValueError("Sign print margin has no bordering print")
+        rim = tuple(sorted(c[k] for c in ring)[len(ring) // 2] for k in range(3))
+        for i, j in empty:
+            px[i, j] = rim + (255,)
+    return out
 
 
-def _ellipsoid(mesh, center, radii, material, sides=12, rings=6):
-    x, y, z = center
-    rx, ry, rz = radii
-    rows = []
-    for k in range(1, rings):
-        phi = -math.pi / 2 + math.pi * k / rings
-        rows.append(
-            [
-                (
-                    x + rx * math.cos(phi) * math.cos(i * math.tau / sides),
-                    y + ry * math.cos(phi) * math.sin(i * math.tau / sides),
-                    z + rz * math.sin(phi),
-                )
-                for i in range(sides)
-            ]
-        )
-    bottom = (x, y, z - rz)
-    top = (x, y, z + rz)
-    for i in range(sides):
-        j = (i + 1) % sides
-        _face(
-            mesh,
-            [bottom, rows[0][j], rows[0][i]],
-            (rows[0][i][0] - x, rows[0][i][1] - y, rows[0][i][2] - z),
-            material,
-        )
-        _face(
-            mesh,
-            [rows[-1][i], rows[-1][j], top],
-            (rows[-1][i][0] - x, rows[-1][i][1] - y, rows[-1][i][2] - z),
-            material,
-        )
-    for lo, hi in zip(rows, rows[1:]):
-        for i in range(sides):
-            j = (i + 1) % sides
-            c = tuple(
-                sum(p[q] for p in (lo[i], lo[j], hi[j], hi[i])) / 4 for q in range(3)
-            )
-            _face(
-                mesh,
-                [lo[i], lo[j], hi[j], hi[i]],
-                (c[0] - x, c[1] - y, c[2] - z),
-                material,
-            )
-
-
-def _from_source_pixel(px, py, values, facing, z=None):
-    u = values[4] + px
-    v = values[5] + py
-    a = (u - 64) / 64
-    if z is None:
-        plane = 0.65
-        if facing == "S":
-            y = plane
-            x = y + a
-        else:
-            x = plane
-            y = x - a
-        z = (224 + 32 * (x + y) - v) / K
-    else:
-        b = (v + K * z - 224) / 32
-        if facing == "S":
-            x = (a + b) / 2
-            y = (b - a) / 2
-        else:
-            x = (a + b) / 2
-            y = (b - a) / 2
-    return (x, y, z)
-
-
-def _ground_point(px, py, values, facing, depth):
-    a = (values[4] + px - 64) / 64
-    if facing == "S":
-        return (depth + a, depth, 0)
-    return (depth, depth - a, 0)
-
-
-def _at_depth(px, py, values, facing, depth, z):
-    a = (values[4] + px - 64) / 64
-    v = values[5] + py
-    if facing == "S":
-        x = depth + a
-        y = depth
-    else:
-        x = depth
-        y = depth - a
-    z = (224 + 32 * (x + y) - v) / K if z is None else z
-    return (x, y, z)
-
-
-def _texture(images, key, image):
-    if key not in images:
-        images[key] = image.convert("RGBA").copy()
-    return key
-
-
-def _sampled(images, key, image, predicate, default):
+def _flat(images, key, image, predicate, default):
     if key not in images:
         px = [
             p[:3]
             for p in image.convert("RGBA").getdata()
-            if p[3] >= 128 and predicate(p[:3])
+            if p[3] >= 200 and predicate(p[:3])
         ]
         color = (
             tuple(round(sum(p[i] for p in px) / len(px)) for i in range(3))
-            if px
+            if len(px) >= 4
             else default
         )
         images[key] = Image.new("RGBA", (8, 8), color + (255,))
     return key
-
-
-def _panel(mesh, values, image, name, images, facing):
-    corners = PANEL_CORNERS[name]
-    front = [_from_source_pixel(x, y, values, facing) for x, y in corners]
-    depth = 0.035
-    normal = (0, -1, 0) if facing == "S" else (-1, 0, 0)
-    back = [tuple(p[j] + normal[j] * depth for j in range(3)) for p in front]
-    face_key = _texture(images, PREFIX + "print_" + name, image)
-    backing = _sampled(
-        images,
-        PREFIX + "backing_" + name,
-        image,
-        lambda c: max(c) - min(c) < 28 and 65 < sum(c) / 3 < 205,
-        (92, 88, 78),
-    )
-    uvs = [((x + 0.5) / image.width, (y + 0.5) / image.height) for x, y in corners]
-    _face(mesh, front, (0, 1, 0) if facing == "S" else (1, 0, 0), face_key, uvs)
-    _face(
-        mesh, list(reversed(back)), (0, -1, 0) if facing == "S" else (-1, 0, 0), backing
-    )
-    front_normal = (0, 1, 0) if facing == "S" else (1, 0, 0)
-    for i in range(4):
-        j = (i + 1) % 4
-        side_normal = _cross(_sub(front[j], front[i]), front_normal)
-        _face(mesh, [front[i], front[j], back[j], back[i]], side_normal, backing)
-    return front, back
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -251,78 +347,62 @@ def make(owner, name, props, values, image, images, source_art=None):
     facing = props.get("Facing")
     if facing not in ("S", "E"):
         raise ValueError("Unexpected warning-block facing")
-    if values[2:] != (
-        [101, 111, 18, 136, 128, 256]
-        if name.endswith("48")
-        else [101, 120, 10, 136, 128, 256]
-    ):
+    if list(values[2:]) != PACKING[name]:
         raise ValueError("Unexpected source packing or canvas scale")
+    image = image.convert("RGBA")
+    sign_key = PREFIX + "print_" + name
+    if sign_key not in images:
+        images[sign_key] = _rectified_print(image, values, facing)
+    keys = {
+        # Galvanised plank faces: the light front faces of the source legs.
+        "leg": _flat(
+            images,
+            PREFIX + "leg",
+            image,
+            lambda c: max(c) - min(c) < 22 and 165 < sum(c) / 3 < 235,
+            (196, 196, 192),
+        ),
+        "cap": _flat(
+            images,
+            PREFIX + "cap",
+            image,
+            lambda c: max(c) - min(c) < 22 and 120 < sum(c) / 3 < 165,
+            (142, 140, 136),
+        ),
+        "board": _flat(
+            images,
+            PREFIX + "board",
+            image,
+            lambda c: max(c) - min(c) < 22 and 95 < sum(c) / 3 < 150,
+            (124, 122, 118),
+        ),
+        "edge": _flat(
+            images,
+            PREFIX + "edge",
+            image,
+            lambda c: c[0] > 170 and 120 < c[1] < 200 and c[2] < 70 and c[0] > c[1] + 15,
+            (205, 160, 30),
+        ),
+        "housing": _flat(
+            images,
+            PREFIX + "housing",
+            image,
+            lambda c: max(c) < 55,
+            (30, 28, 26),
+        ),
+        "lens": _flat(
+            images,
+            PREFIX + "lens",
+            image,
+            lambda c: c[0] > 150 and c[0] > c[1] * 1.35 and c[1] > c[2] * 1.2,
+            (215, 120, 40),
+        ),
+    }
     mesh = Mesh()
-    front, back = _panel(mesh, values, image, name, images, facing)
-    # Exact composited endpoints recover the floor footprint; cap height is inferred from the source's two orange joints.
-    cap_pixels = CAPS[name]
-    foot_pixels = FEET[name]
-    caps = [_at_depth(x, y, values, facing, 0.35, None) for x, y in cap_pixels]
-    feet = [_from_source_pixel(x, y, values, facing, z=0) for x, y in foot_pixels]
-    metal = _sampled(
-        images,
-        PREFIX + "support_" + name,
-        image,
-        lambda c: max(c) - min(c) < 45 and 55 < sum(c) / 3 < 190,
-        (107, 103, 93),
-    )
-    orange = _sampled(
-        images,
-        PREFIX + "cap_" + name,
-        image,
-        lambda c: c[0] > c[1] * 1.12
-        and c[1] > c[2] * 1.3
-        and c[0] > 100
-        and c[1] < 180,
-        (186, 112, 43),
-    )
-    for i, cap in enumerate(caps):
-        if facing == "S":
-            attach_x = 0.08 if i == 0 else 0.90
-            t = (attach_x - front[0][0]) / (front[1][0] - front[0][0])
-            attach = (
-                attach_x,
-                back[0][1],
-                front[0][2] + t * (front[1][2] - front[0][2]) - 0.04,
-            )
-        else:
-            t = (cap[1] - front[0][1]) / (front[1][1] - front[0][1])
-            attach = (
-                back[0][0],
-                cap[1],
-                front[0][2] + t * (front[1][2] - front[0][2]) - 0.04,
-            )
-        _beam(mesh, cap, attach, 0.05, 0.04, metal, facing)
-    for i, cap in enumerate(caps):
-        pair = feet[2 * i : 2 * i + 2]
-        for j, foot in enumerate(pair):
-            sx = cap_pixels[i][0] * 0.28 + foot_pixels[2 * i + j][0] * 0.72
-            sy = cap_pixels[i][1] * 0.28 + foot_pixels[2 * i + j][1] * 0.72
-            mid = _at_depth(sx, sy, values, facing, 0.35, None)
-            _beam(mesh, cap, mid, 0.075, 0.052, metal, facing)
-            foot_top = (foot[0], foot[1], 0.07)
-            _beam(mesh, mid, foot_top, 0.075, 0.052, metal, facing)
-            # A broad metal shoe finishes the sawhorse leg and gives a stable ground contact.
-            _box(
-                mesh,
-                (
-                    foot[0] - 0.045,
-                    foot[1] - 0.045,
-                    0,
-                    foot[0] + 0.045,
-                    foot[1] + 0.045,
-                    0.075,
-                ),
-                metal,
-            )
-        _ellipsoid(mesh, cap, (0.055, 0.055, 0.045), orange)
-        # The paired legs make the A-frame side without a low crossbar in the reference.
+    for points, material, uv, part in assembly(sign_key, keys).faces:
+        mesh.face([turn(p, facing) for p in points], material, uv)
     return (
         mesh,
-        "freestanding printed warning board on four metal legs with capped joints and floor shoes",
+        "A-frame warning barricade: two plank trestles with hinge caps and amber "
+        "lamps, rectified STOP/KEEP OUT sign on the front legs, plain rear board",
     )

@@ -279,8 +279,8 @@
             "cathaya_furniture_01_49"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/cathaya-fixtures-and-storage-pack-review-v1",
-          "review_commit": "77d5214807b4075aa6402df481f4a0e4edd552e6"
+          "evidence": ".runtime/model-quality/warning-block1-after",
+          "review_commit": "f7ec1108e7d6245a18620e9c05a3d0bcfd90ff15"
         },
         "ed8d8bd685cc": {
           "label": "cathaya_furniture_01 / Well / 1",
