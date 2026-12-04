@@ -301,19 +301,61 @@ def trim_plane(index, props):
     return sign, edge, slope
 
 
-def gable_ridge_trim(index, values, image, key, images):
+FULL_BARGEBOARD = {
+    2: 2,
+    3: 3,
+    4: 4,
+    5: 5,
+    10: 2,
+    11: 3,
+    12: 4,
+    13: 5,
+    16: 8,
+    17: 9,
+    18: 10,
+    19: 11,
+    24: 8,
+    25: 9,
+    26: 10,
+    27: 11,
+    32: 16,
+    33: 17,
+    34: 18,
+    35: 19,
+    40: 16,
+    41: 17,
+    42: 18,
+    43: 19,
+    50: 26,
+    51: 27,
+    52: 28,
+    53: 29,
+    58: 26,
+    59: 27,
+    60: 28,
+    61: 29,
+}
+
+
+def folded_bargeboard(index, values, image, key, images):
     from nearest_pixels import nearest_pixels
 
     w, h = image.size
     m = Mesh()
-    cross_x = index in (65, 73)
-    low_end = index in (65, 83, 84)
+    ridge = index >= 64
+    cross_x = index in (65, 73) if ridge else index < 32
+    low_end = index in (65, 83, 84) if ridge else index // 8 % 2 == 0
     along0, along1 = (-0.5, -0.25) if low_end else (0.25, 0.5)
-    base = (192 - (96 if index in (83, 91) else 64)) / K
+    if ridge:
+        base = (192 - (96 if index in (83, 91) else 64)) / K
+    else:
+        base = (192 - values[5] + (0 if low_end else 24)) / K
+        grade = (1 if FULL_BARGEBOARD[index] // 8 % 2 else -1) * 32 / K
 
     def point(cross, along, rise):
         x, y = (cross, along) if cross_x else (along, cross)
-        return x, y, base + (0.5 - abs(cross)) * 32 / K + rise
+        pitch = (0.5 - abs(cross)) * 32 / K if ridge else (cross + 0.5) * grade
+        return x, y, base + pitch + rise
 
     for role in ("roof", "board"):
         seeds = []
@@ -340,15 +382,29 @@ def gable_ridge_trim(index, values, image, key, images):
         m.face(points, key + role, [source_uv(p, values, image.size) for p in points])
 
     rings = []
-    for cross, rise in (
-        (-0.5, 0),
-        (-0.036, 0),
-        (-0.032, 0.009),
-        (0, 0.009),
-        (0.032, 0.009),
-        (0.036, 0),
-        (0.5, 0),
-    ):
+    if ridge:
+        profile = [
+            (-0.5, 0),
+            (-0.036, 0),
+            (-0.032, 0.009),
+            (0, 0.009),
+            (0.032, 0.009),
+            (0.036, 0),
+            (0.5, 0),
+        ]
+    else:
+        profile = [(-0.5, 0)]
+        for joint in (-0.25, 0, 0.25):
+            profile.extend(
+                [
+                    (joint - 0.024, 0),
+                    (joint - 0.008, 0.012),
+                    (joint + 0.008, 0.012),
+                    (joint + 0.024, 0),
+                ]
+            )
+        profile.append((0.5, 0))
+    for cross, rise in profile:
         rings.append(
             [
                 point(cross, along, z)
@@ -371,7 +427,7 @@ def gable_ridge_trim(index, values, image, key, images):
     lip = back - 0.053 if low_end else back + 0.053
     start, end = sorted((back, lip))
     sections = []
-    for cross in (-0.5, 0, 0.5):
+    for cross in (-0.5, 0, 0.5) if ridge else (-0.5, 0.5):
         sections.append(
             [
                 point(cross, along, z)
@@ -389,6 +445,11 @@ def gable_ridge_trim(index, values, image, key, images):
             face([left[j], right[j], right[k], left[k]], "board")
     face(sections[0], "board")
     face(sections[-1][::-1], "board")
+    if not ridge:
+        return (
+            m,
+            "Cyan sloping gable trim with four folded metal courses and a recessed pale bargeboard",
+        )
     return (
         m,
         "Cyan gable ridge end with a folded metal cap and recessed pale bargeboard joined to the roof crest",
@@ -396,8 +457,8 @@ def gable_ridge_trim(index, values, image, key, images):
 
 
 def roof_trim(index, props, values, image, key, images):
-    if index in (65, 73, 83, 84, 91, 92):
-        return gable_ridge_trim(index, values, image, key, images)
+    if index in FULL_BARGEBOARD or index in (65, 73, 83, 84, 91, 92):
+        return folded_bargeboard(index, values, image, key, images)
     sign, edge, slope = trim_plane(index, props)
     u0, v0 = values[4:6]
     texture, occupied, row0 = rectify(image, u0, v0, slope, 150)
