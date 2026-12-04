@@ -296,15 +296,11 @@ def flagged_fridge(s, idx, values):
 
 
 def chair_and_radio(s, idx, values):
-    from community_junkstacks1 import _chair, _toilet
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_chair_radio_pile import make as chair_radio_pile
 
-    h = s.box(61, 151, 57, 57, 11, 0, top="wood", leftmat="wood", rightmat="wood")
-    h = s.box(59, 118, 34, 52, 32, h, top="darkwood")
-    x, y, _ = s.point(76, 91, h)
-    _chair(s.mesh, x, y, h, 0.58, 0.56, 1.05, values, "metal", "metal")
-    s.box(50, 74, 12, 13, 25, h, top="metal")
-    x, y, _ = s.point(24, 117, 0.18)
-    _toilet(s.mesh, x, y, 0.14, 0.38, 0.53, 0.69, values, "white", "white")
+    mesh, _ = chair_radio_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def filing_cabinet(s, idx, values):
@@ -316,6 +312,13 @@ def filing_cabinet(s, idx, values):
 
 
 def salvage_shelf(s, idx, values):
+    if idx == 58:
+        # Rebuilt from real parts and fitted in world space; see its module.
+        from community_rack_door_pile import make as rack_door_pile
+
+        mesh, _ = rack_door_pile(s.name, values, s.source, s.images)
+        s.mesh.add(mesh)
+        return
     from community_junkstacks1 import _cylinder, _ellipsoid, _tapered_cone
 
     if idx == 47:
@@ -625,24 +628,11 @@ def tv_cabinet(s, idx, values):
 
 
 def medical_cart(s, idx, values):
-    for u, v in ((4, 92), (49, 114), (81, 97), (105, 90)):
-        s.box(u, v, 1.6, 2, 20, 0, top="metal", leftmat="darkmetal", rightmat="metal")
-    h = s.box(
-        48,
-        111,
-        46,
-        32,
-        3,
-        20 / RISE,
-        top="lightwood",
-        leftmat="metal",
-        rightmat="metal",
-    )
-    h = s.box(46, 74, 39, 27, 30, h, top="black", leftmat="metal")
-    s.box(53, 37, 43, 23, 30, h)
-    for u in (81, 101):
-        s.box(u, 60, 2, 2, 55, 0, top="metal", leftmat="metal", rightmat="metal")
-    s.box(82, 59, 16, 23, 3, 55 / RISE, top="metal", leftmat="metal", rightmat="metal")
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_medical_cart_pile import make as medical_cart_pile
+
+    mesh, _ = medical_cart_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def blue_door(s, idx, values):
