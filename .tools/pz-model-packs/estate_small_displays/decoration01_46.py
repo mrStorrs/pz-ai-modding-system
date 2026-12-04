@@ -185,10 +185,21 @@ def _palette(image, facing):
     }
 
 
-def _flat(images, key, color):
-    if key not in images:
-        images[key] = Image.new("RGBA", (8, 8), tuple(color) + (255,))
-    return key
+def _source_swatch(image, color):
+    # Select a contiguous patch of the matching finish to retain its wear on hidden faces.
+    best = None
+    for y in range(image.height - 3):
+        for x in range(image.width - 3):
+            patch = image.crop((x, y, x + 4, y + 4))
+            pixels = list(patch.getdata())
+            if any(pixel[3] < 200 for pixel in pixels):
+                continue
+            distance = sum(
+                sum(abs(pixel[i] - color[i]) for i in range(3)) for pixel in pixels
+            )
+            if best is None or distance < best[0]:
+                best = distance, patch
+    return best[1].convert("RGB").convert("RGBA")
 
 
 def _tagged_part(mesh, output, source_key, rear_key):
@@ -315,7 +326,7 @@ def _mirror_mesh(mesh):
         reflected = [(y - 1 / 64, x + 1 / 64, z) for x, y, z in points]
         normals = mesh.face_normals.get(index)
         if normals:
-            normals = [(-n[1], -n[0], -n[2]) for n in normals]
+            normals = [(n[1], n[0], n[2]) for n in normals]
         out.face(
             reflected[::-1], material, uv[::-1], normals[::-1] if normals else None
         )
@@ -360,22 +371,23 @@ def _scene(name, image, images, source_art):
     prefix = PREFIX + name + "_"
     source_key = prefix + "observed_surface"
     images.setdefault(source_key, Image.new("RGBA", (8, 8), (120, 120, 120, 255)))
-    mats = {
-        part: _flat(images, prefix + "rear_" + part, palette[color])
-        for part, color in (
-            ("pedestal", "device"),
-            ("pages", "paper"),
-            ("book", "teal"),
-            ("vase", "vase"),
-            ("band", "band"),
-            ("pot_inner", "dark"),
-            ("flowers", "flower"),
-            ("flower_dark", "flower_dark"),
-            ("leaves", "leaf"),
-            ("gold", "gold"),
-            ("dark", "dark"),
-        )
-    }
+    mats = {}
+    for part, color in (
+        ("pedestal", "device"),
+        ("pages", "paper"),
+        ("book", "teal"),
+        ("vase", "vase"),
+        ("band", "band"),
+        ("pot_inner", "dark"),
+        ("flowers", "flower"),
+        ("flower_dark", "flower_dark"),
+        ("leaves", "leaf"),
+        ("gold", "gold"),
+        ("dark", "dark"),
+    ):
+        key = prefix + "rear_" + part
+        mats[part] = key
+        images[key] = _source_swatch(image, palette[color])
     parts = []
 
     def add(label, part):
@@ -656,8 +668,24 @@ def make(owner, name, props, values, image, images, source_art=None):
     )
     if mesh.triangles() > 5000:
         raise ValueError(f"triangle budget exceeded for {name}: {mesh.triangles()}")
+    # Fit the pencil and the vase assembly within the actual narrow MF-MCT countertop.
+    offset = 0
+    for label, part in parts:
+        shift = (
+            0 if label in ("pages", "book") else -0.25 if label == "gold" else -0.115
+        )
+        for index in range(offset, offset + len(part.faces)):
+            points, material, uv = mesh.faces[index]
+            dx, dy = (shift, 0) if spec["facing"] == "E" else (0, shift)
+            mesh.faces[index] = (
+                [(x + dx, y + dy, z) for x, y, z in points],
+                material,
+                uv,
+            )
+        offset += len(part.faces)
+    mesh = mesh.transformed(dz=32 * math.sqrt(6) / 96 - SURFACE_Z)
     return mesh, (
-        "Surface34 tabletop vignette: closed gray slotted device, supported banded cup with a real inner floor, "
+        "Counter-supported tabletop vignette: closed gray slotted device, supported banded cup with a real inner floor, "
         "six individually finite yellow flower heads and rooted stems/leaves, fitted paper stack, closed teal hardback and supported pencil; "
         f"source-facing own-surface finish key {source_key}"
     )
