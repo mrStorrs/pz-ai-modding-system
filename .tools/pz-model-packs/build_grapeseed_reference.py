@@ -15,6 +15,7 @@ import grapeseed_letter_signs
 import grapeseed_prints_and_fabric
 import grapeseed_road_signs
 import grapeseed_station_fixtures
+import grapeseed_utility_fixtures
 from source_assets import tiledefs
 import grapeseed_store_furniture
 import grapeseed_street_furniture
@@ -32,7 +33,9 @@ LIVE = (
     / "user-data/Zomboid/mods"
     / PACK_ID
 )
+FIXED = (*grapeseed_station_fixtures.NAMES, *grapeseed_utility_fixtures.NAMES)
 STAGES = (
+    ("utility-fixtures", grapeseed_utility_fixtures),
     ("station-fixtures", grapeseed_station_fixtures),
     ("floor-placeables", grapeseed_floor_placeables),
     ("store-furniture", grapeseed_store_furniture),
@@ -58,9 +61,7 @@ def legacy_catalog(report, output):
         if row["owner"] == OWNER
     }
     if {
-        name: row["properties"]
-        for name, row in sprites.items()
-        if name not in grapeseed_station_fixtures.NAMES
+        name: row["properties"] for name, row in sprites.items() if name not in FIXED
     } != audited:
         raise ValueError("Grapeseed moveable catalogue or source properties changed")
     roots = [Path(root) / "media" for root in report["active_mods"][OWNER]["roots"]]
@@ -80,7 +81,7 @@ def legacy_catalog(report, output):
             if (root / "grapeseedtiles.tiles").exists()
         )
     )
-    for name in grapeseed_station_fixtures.NAMES:
+    for name in FIXED:
         sprites[name] = {
             "properties": definitions[name],
             "model": name,
@@ -101,7 +102,7 @@ def build(output):
     manifest_path = assets / "package.properties"
     lines = manifest_path.read_text().splitlines()
     manifest = set(lines)
-    for name in grapeseed_station_fixtures.NAMES:
+    for name in FIXED:
         for line in (f"model.{name}={name}.obj", f"bind.{name}={name},0,0,0,0,1"):
             if line not in manifest:
                 lines.append(line)
@@ -139,7 +140,12 @@ def build(output):
                     )
                 meshes[name] = mesh
                 entry.update(triangles=mesh.triangles(), authored_shape=description)
-            atlas = Atlas(textures, width=256 if module is grapeseed_station_fixtures else 1024)
+            atlas = Atlas(
+                textures,
+                width=256
+                if module in (grapeseed_station_fixtures, grapeseed_utility_fixtures)
+                else 1024,
+            )
             stem = f"reference-{tag}"
             atlas.image.save(staged / f"{stem}.png")
             (staged / f"{stem}.mtl").write_text(

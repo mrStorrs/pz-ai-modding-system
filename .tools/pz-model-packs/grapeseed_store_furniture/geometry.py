@@ -11,7 +11,7 @@ from projected_solid_finish import finish_source_surfaces
 OWNER = "42Grapeseed"
 PREFIX = "grapeseed_store_furniture_"
 FIT = {
-    10: (1.073, 0.910, 0.992, 0.018, 0.009),
+    10: (1, 1, 1, 0, 0),
     38: (0.687, 1.345, 0.983, 0.121, 0.023),
     39: (1.115, 1.065, 0.984, -0.031, -0.013),
     40: (1.247, 1.390, 0.967, 0.047, 0.047),
@@ -85,50 +85,97 @@ def rounded(m, x, y, rows, key, power=4, count=12):
 
 def table():
     m = Mesh()
-    for x in (-0.359, 0.359):
-        for y in (-0.365, 0.351):
-            add(m, x - 0.049, x + 0.048, y - 0.044, y + 0.044, 0, 0.841, "oak")
-    for y in (-0.362, 0.351):
-        add(m, -0.404, 0.400, y - 0.030, y + 0.036, 0.087, 0.176, "oak")
-        add(m, -0.406, 0.403, y - 0.041, y + 0.035, 0.748, 0.825, "oak")
+    for x in (-0.382, 0.409):
+        for y in (-0.353, 0.313):
+            add(m, x - 0.049, x + 0.049, y - 0.048, y + 0.048, 0, 0.845, "oak")
+    for y in (-0.354, 0.315):
+        for z in (0.125, 0.761):
+            add(m, -0.421, 0.448, y - 0.033, y + 0.033, z, z + 0.066, "oak")
     for i in range(5):
-        x = -0.369 + i * 0.143
-        add(m, x, x + 0.137, -0.383, 0.380, 0.137, 0.178, "end")
-    add(m, -0.450, 0.449, -0.446, 0.447, 0.792, 0.855, "oak")
-    # The cloth is supported by the top and hangs a little deeper at the corners.
-    outline = [
-        (-0.434, -0.449),
-        (-0.182, -0.463),
-        (0.145, -0.458),
-        (0.426, -0.447),
-        (0.457, -0.410),
-        (0.467, -0.142),
-        (0.462, 0.153),
-        (0.454, 0.414),
-        (0.419, 0.459),
-        (0.145, 0.469),
-        (-0.137, 0.469),
-        (-0.433, 0.455),
-        (-0.463, 0.409),
-        (-0.473, 0.143),
-        (-0.466, -0.136),
-        (-0.465, -0.416),
-    ]
-    low = [
-        (x, y, 0.730 + (i % 4 in (1, 2)) * 0.038 + 0.007 * math.sin(i * 1.92))
-        for i, (x, y) in enumerate(outline)
-    ]
+        x = -0.421 + i * 0.174
+        add(m, x, x + 0.163, -0.383, 0.34, 0.181, 0.222, "end")
+    add(m, -0.428, 0.472, -0.417, 0.432, 0.795, 0.85, "oak")
+    # A supported centre and a folded corner pleat on each hem keep the cloth solid.
     top = [
-        (x * 0.991, y * 0.985, 0.857 + 0.002 * math.sin(i * 1.2))
-        for i, (x, y) in enumerate(outline)
+        (-0.439, -0.417),
+        (0.003, -0.424),
+        (0.455, -0.421),
+        (0.477, -0.397),
+        (0.481, 0.003),
+        (0.477, 0.415),
+        (0.453, 0.442),
+        (0.004, 0.439),
+        (-0.418, 0.439),
+        (-0.445, 0.420),
+        (-0.451, 0.008),
+        (-0.449, -0.397),
     ]
-    for i in range(len(outline)):
-        j = (i + 1) % len(outline)
-        m.face([(0, 0, 0.751), low[j], low[i]], PREFIX + "linen")
-        m.face([(0, 0, 0.858), top[i], top[j]], PREFIX + "linen")
-        m.face([low[i], low[j], top[j]], PREFIX + "linen")
-        m.face([low[i], top[j], top[i]], PREFIX + "linen")
+    low = []
+    high = []
+    for i, (x, y) in enumerate(top):
+        corner = i % 3 != 1
+        low.append(
+            (
+                x * (1.012 if corner else 1.006),
+                y * (1.016 if corner else 1.006),
+                0.719 if corner else 0.750,
+            )
+        )
+        high.append((x, y, 0.855 if corner else 0.86))
+    for i in range(len(top)):
+        j = (i + 1) % len(top)
+        m.face([(0, 0, 0.802), low[j], low[i]], PREFIX + "linen")
+        m.face([(0, 0, 0.864), high[i], high[j]], PREFIX + "linen")
+        m.face([low[i], low[j], high[j]], PREFIX + "linen")
+        m.face([low[i], high[j], high[i]], PREFIX + "linen")
     return m
+
+
+def table_finish(mesh, name, values, image, images):
+    from source_fit import rectify, source_silhouette
+
+    linen = name + "_woven_linen"
+    top = [
+        (x, y, 0.858)
+        for x, y in ((-0.414, 0.409), (0.442, 0.409), (0.442, -0.388), (-0.414, -0.388))
+    ]
+    images[linen] = rectify(
+        image, values, top, source_silhouette(values, image), 72, 72, nearest=True
+    )
+
+    def wood_texture(base):
+        field = Image.new("RGBA", (18, 64))
+        for v in range(64):
+            for u in range(18):
+                grain = round(
+                    4 * math.cos(u * 2 + 0.35 * math.sin(v * 0.09))
+                    + 2 * math.sin(u * 0.7 + v * 0.17)
+                )
+                field.putpixel((u, v), tuple(c + grain for c in base) + (255,))
+        return field
+
+    for role in ("end", "oak"):
+        images[name + role] = wood_texture(COLORS[role])
+    faces = []
+    for ps, key, uv in mesh.faces:
+        if key == PREFIX + "linen":
+            if min(z for x, y, z in ps) > 0.83:
+                uv = [((x + 0.46) / 0.95, (y + 0.43) / 0.88) for x, y, z in ps]
+                key = linen
+        else:
+            key = name + key.removeprefix(PREFIX)
+            mins = [min(p[i] for p in ps) for i in range(3)]
+            sizes = [max(p[i] for p in ps) - mins[i] for i in range(3)]
+            short, long = sorted(range(3), key=lambda i: sizes[i])[1:]
+            uv = [
+                (
+                    (p[short] - mins[short]) / sizes[short],
+                    (p[long] - mins[long]) / sizes[long],
+                )
+                for p in ps
+            ]
+        faces.append((ps, key, uv))
+    mesh.faces = faces
 
 
 def chair():
@@ -489,7 +536,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         images[PREFIX + key] = Image.new("RGBA", (1, 1), (*rgb, 255))
     if n == 10:
         m = table()
-        label = "Four-legged wood table with a fitted linen cover and open slatted lower shelf"
+        label = "Timber worktable with a raised five-plank shelf, joined rails and folded linen corners"
     elif n in (38, 39):
         m = chair()
         if n == 38:
@@ -545,7 +592,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         )
         for ps, key, uv in m.faces
     ]
-    if n in (10, 56, 57, 59, 60):
+    if n == 10:
+        table_finish(m, name, values, image, images)
+    elif n in (56, 57, 59, 60):
         fitted_finish(m, name, values, image, images)
     else:
         paint_observed_faces(m, name, values, image, images)

@@ -6,6 +6,7 @@ from PIL import Image
 
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from model_geometry import Mesh
+from grapeseed_workshop_drum import make as workshop_drum
 
 OWNER = "42Grapeseed"
 PREFIX = "grapeseed_floor_placeables_"
@@ -108,35 +109,6 @@ def ring(m, x, y, sections, sides, closed):
         m.face(rows[-1], PREFIX + sections[-1][-1])
 
 
-def drum(n, values):
-    m = Mesh()
-    _, _, w, h, ox, oy, *_ = values
-    radius = w / (128 * math.sqrt(2))
-    height = (h - 2 * radius * 32 * math.sqrt(2)) / 78.383666
-    x, y, _ = point(ox + w / 2, oy + h - radius * 32 * math.sqrt(2))
-    profile = (
-        (0, 0.950, "steel_rim"),
-        (0.030, 1.015, "steel_rim"),
-        (0.052, 0.971, "steel"),
-        (0.306, 0.974, "steel"),
-        (0.331, 1.010, "steel_rim"),
-        (0.355, 0.975, "steel"),
-        (0.604, 0.975, "steel"),
-        (0.633, 1.013, "steel_rim"),
-        (0.655, 0.975, "steel"),
-        (0.963, 0.979, "steel"),
-        (0.980, 1.016, "steel_rim"),
-        (1, 0.977, "steel_rim"),
-        (0.985, 0.873, "steel_lid"),
-    )
-    ring(m, x, y, [(height * z, radius * r, key) for z, r, key in profile], 20, False)
-    phi = (n - 11) * 2 + 1.18
-    a = x + 0.39 * radius * math.cos(phi)
-    b = y + 0.39 * radius * math.sin(phi)
-    m.frustum(a, b, 0.982 * height, 0.033, 0.031, 0.017, PREFIX + "bung", 10)
-    return m
-
-
 def tires(n, values):
     m = Mesh()
     _, _, w, h, ox, oy, *_ = values
@@ -171,27 +143,6 @@ def tires(n, values):
     return m
 
 
-def barrel_finish(n):
-    image = Image.new("RGBA", (48, 64))
-    for y in range(64):
-        for x in range(48):
-            angle = math.tau * x / 47
-            wear = 2.9 * math.cos(13 * angle + y * 0.17) + 2.6 * math.cos(
-                3 * angle - y * 0.36
-            )
-            stain = (3 if n == 11 else 19) * max(0, (y / 63 - 0.55) * 2) ** 1.38
-            image.putpixel(
-                (x, y),
-                (
-                    round(82 + wear - stain * 0.45),
-                    round(105 + wear - stain),
-                    round(109 + wear - stain * 1.1),
-                    255,
-                ),
-            )
-    return image
-
-
 def tread_image():
     tex = Image.new("RGBA", (24, 24))
     for y in range(24):
@@ -211,13 +162,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         mesh = pallets(n, values)
         label = "Stacked timber pallets with separated deck boards, runner blocks and open channels"
     elif n in (11, 12):
-        mesh = drum(n, values)
-        images[PREFIX + f"steel_wear_{n}"] = barrel_finish(n)
-        mesh.faces = [
-            (ps, PREFIX + f"steel_wear_{n}" if key == PREFIX + "steel" else key, uv)
-            for ps, key, uv in mesh.faces
-        ]
-        label = "Grounded blue steel barrel with measured hoops, recessed lid, bung and original wear"
+        return workshop_drum(name, values, image, images)
     else:
         mesh = tires(n, values)
         images[PREFIX + "rubber"] = tread_image()
