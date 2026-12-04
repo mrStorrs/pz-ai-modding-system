@@ -9,6 +9,7 @@ from havenfall_storage01_furniture.paint import paint_observed_faces
 from model_geometry import Mesh
 from nearest_pixels import nearest_pixels
 from .ball_finish import ball_texture
+from .hose import coiled_hose
 
 OWNER = "42Grapeseed"
 YARD = "location_garden_goods_01_"
@@ -36,18 +37,6 @@ FITS = {
         0.1035,
     ),
     "location_garden_goods_01_63": (1.115, 1.0, 1.0, 0.0, 0.0, -0.02925, 0.0),
-    "location_garden_goods_02_40": (
-        1.115,
-        1.099,
-        1.198,
-        0.033,
-        0.0,
-        -0.05895,
-        -0.05895,
-    ),
-    "location_garden_goods_02_41": (0.82, 0.982, 1.229, -0.016, 0.065, -0.0297, 0.0144),
-    "location_garden_goods_02_42": (1.074, 1.115, 1.378, 0.033, 0.017, -0.0891, -0.081),
-    "location_garden_goods_02_43": (0.82, 0.976, 1.288, 0.0, 0.083, 0.063, -0.13275),
     "location_garden_goods_02_48": (0.983, 0.935, 1.0, 0.0, 0.0, 0.0, 0.0),
     "location_garden_goods_02_49": (0.968, 0.902, 1.0, 0.0, 0.0, 0.0, 0.0),
     "location_garden_goods_02_51": (1.198, 1.115, 1.378, 0.0, 0.0, -0.0369, -0.1035),
@@ -133,46 +122,6 @@ def stone(n, box):
         m.face([a[i], a[j], b[j]], PREFIX + "stone")
         m.face([a[i], b[j], b[i]], PREFIX + "stone")
         m.face([b[i], b[j], peak], PREFIX + "stone")
-    return m
-
-
-def coiled_hose(n, box):
-    u0, v0, u1, v1 = box
-    radius = (u1 - u0) / 196
-    x, y, _ = position((u0 + u1) / 2, (v0 + v1) / 2 + 0.8)
-    size = radius / 0.19
-    steps = 42
-    m = Mesh()
-    rows = []
-    for i in range(steps + 1):
-        t = i / steps
-        angle = t * math.tau * 2.75 + (n % 2) * 1.9
-        r = radius * (0.60 + 0.44 * t)
-        z = 0.013 * size + 0.004 * math.sin(t * math.tau)
-        row = []
-        for j in range(6):
-            theta = j * math.tau / 6
-            width = 0.016 * size
-            radial = r + width * math.sin(theta)
-            row.append(
-                (
-                    x + radial * math.cos(angle),
-                    y + radial * math.sin(angle),
-                    max(0, z + width * math.cos(theta) - 0.010 * size),
-                )
-            )
-        rows.append(row)
-    key = "green" if n < 42 else "black"
-    ring_shell(m, rows, (key,) * steps)
-    end = rows[-1]
-    x, y, z = (sum(p[i] for p in end) / len(end) for i in range(3))
-    m.segment(
-        (x, y, z),
-        (x + 0.027 * size, y + 0.019 * size, z + 0.004),
-        0.017 * size,
-        PREFIX + "steel",
-        6,
-    )
     return m
 
 
@@ -361,8 +310,10 @@ def make(owner, name, props, values, image, images, source_art=None):
         m = ball(name, box, values, image, images)
         label = "Grounded round garden ball with a patterned curved surface and original colors"
     elif n < 44:
-        m = coiled_hose(n, box)
-        label = "Continuous round garden hose wound into open coils with a separate end fitting"
+        return (
+            coiled_hose(name, n % 2 == 1, box, image, images, position),
+            "Continuous round hose with source-sampled worn rubber along every coil",
+        )
     elif n < 48:
         return (
             corrugated(name, n, values, image, images),
