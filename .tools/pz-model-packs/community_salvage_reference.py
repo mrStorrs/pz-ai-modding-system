@@ -308,25 +308,11 @@ def chair_and_radio(s, idx, values):
 
 
 def filing_cabinet(s, idx, values):
-    from community_junkstacks1 import _cylinder
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_filing_cabinet_pile import make as filing_cabinet_pile
 
-    h = s.box(46, 151, 43, 31, 90, 0, top="metal")
-    h = s.box(51, 114, 31, 20, 21, h, top="darkmetal")
-    for u, v, z in ((43, 98, h), (47, 88, h + 0.12)):
-        s.box(u, v, 8, 8, 10, z, top="tan", leftmat="wood", rightmat="tan")
-    x, y, _ = s.point(89, 211, 0)
-    for dx, dy in ((-0.21, -0.14), (0.26, -0.11), (0, 0.26)):
-        _cylinder(
-            s.mesh,
-            (x + dx, y + dy, 0.02),
-            (x, y, 0.16),
-            0.021,
-            8,
-            values,
-            "yellow",
-            "yellow",
-        )
-    _cylinder(s.mesh, (x, y, 0.13), (x, y, 1.09), 0.023, 10, values, "yellow", "yellow")
+    mesh, _ = filing_cabinet_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def salvage_shelf(s, idx, values):
