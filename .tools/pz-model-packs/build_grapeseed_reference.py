@@ -176,7 +176,7 @@ def build(output):
                 atlas_width = 256
             elif module in (grapeseed_picket_fences, grapeseed_privacy_fences, grapeseed_low_fences):
                 atlas_width = 512
-            gutter = 12 if module is grapeseed_garden_shop else 16
+            gutter = {grapeseed_garden_shop:12,grapeseed_garden_bench_plants:14}.get(module,16)
             atlas = Atlas(
                 textures,
                 width=atlas_width,
@@ -195,6 +195,8 @@ def build(output):
                 )
                 else gutter,
             )
+            if module is grapeseed_garden_bench_plants and atlas.image.height>1024:
+                raise ValueError("Garden bench textures exceed their 1024-square atlas")
             stem = f"reference-{tag}"
             atlas.image.save(staged / f"{stem}.png")
             (staged / f"{stem}.mtl").write_text(
