@@ -71,7 +71,80 @@ def slab(mesh, corners, material, uv):
                   material, (uv[j], uv[i], uv[i], uv[j]))
 
 
+def ridge_panel(index, values, image, key, images):
+    from nearest_pixels import nearest_pixels
+
+    w, h = image.size
+    opaque = [
+        (x, y) for y in range(h) for x in range(w) if image.getpixel((x, y))[3] == 255
+    ]
+    nearest = nearest_pixels(opaque, w, h)
+    coating = Image.new("RGBA", (w, h))
+    coating.putdata([image.getpixel(p) for p in nearest])
+    images[key] = coating
+    lining = key + "_folded_return"
+    swatch = Image.new("RGBA", (16, 8))
+    for y in range(8):
+        for x in range(16):
+            # A continuous weathered patch from the painted slope supplies the return finish.
+            sx = w // 2 - 5 + x // 2
+            sy = h // 4 + 1 + y // 2
+            rgb = coating.getpixel((sx, sy))
+            swatch.putpixel((x, y), tuple(round(c * 0.71) for c in rgb[:3]) + (255,))
+    images[lining] = swatch
+    mesh = Mesh()
+    base = (192 - values[5]) / K
+
+    def point(cross, along, offset):
+        x, y = (cross, along) if index == 33 else (-along, cross)
+        return (x, y, base + (0.5 - abs(cross)) * 32 / K + offset)
+
+    def uv(p):
+        return source_uv(p, values, image.size)
+
+    profile = [
+        (-0.5, 0),
+        (-0.036, 0),
+        (-0.032, 0.009),
+        (0, 0.009),
+        (0.032, 0.009),
+        (0.036, 0),
+        (0.5, 0),
+    ]
+    rings = []
+    for cross, rise in profile:
+        rings.append(
+            [
+                point(cross, along, offset)
+                for along, offset in (
+                    (-0.5, rise),
+                    (0.5, rise),
+                    (0.5, -0.035),
+                    (-0.5, -0.035),
+                )
+            ]
+        )
+
+    def folded(points):
+        mesh.face(points, lining, [(0, 0), (1, 0), (1, 1), (0, 1)])
+
+    for a, b in zip(rings, rings[1:]):
+        top = [a[0], b[0], b[1], a[1]]
+        mesh.face(top, key, [uv(p) for p in top])
+        for j in (1, 2, 3):
+            k = (j + 1) % 4
+            folded([a[j], b[j], b[k], a[k]])
+    folded(rings[0])
+    folded(rings[-1][::-1])
+    return (
+        mesh,
+        "Folded cyan roof ridge with a raised crest, source-painted metal slopes and continuous closed underside",
+    )
+
+
 def roof_panel(index, values, image, key, images):
+    if index in (33, 43, 44):
+        return ridge_panel(index, values, image, key, images)
     top = SKYLIGHTS.get(index, values[5])
     base = (192 - top) / K
 
