@@ -35,7 +35,7 @@ def native(name):
     return np.asarray(image).astype(int)
 
 
-def pot(kind,origin,materials):
+def pot(kind,origin,materials,sides=14):
     stamp = native(f"vegetation_indoor_01_{kind}")
     y,x = np.where(stamp[:,:,3]>170)
     source = stamp[y.min():y.max()+1,x.min():x.max()+1]
@@ -66,7 +66,6 @@ def pot(kind,origin,materials):
     dirt = filled_field(source,earth)
     mesh = Mesh()
     rings = []
-    sides = 14
     angles = np.arange(sides)*tau/sides
     for radius,rise in levels:
         z = height*rise/K

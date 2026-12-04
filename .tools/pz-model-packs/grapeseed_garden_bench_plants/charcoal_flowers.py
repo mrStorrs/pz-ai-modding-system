@@ -11,8 +11,8 @@ from .cream_sprays import FLOWERS, SPRAY_LEAVES, stamp
 from .nursery_pots import position, pot
 
 
-def make(name,values,image,materials):
-    mesh,cu,cv,soil = pot(36,(41,134),materials)
+def make(name,values,image,materials,compact=False):
+    mesh,cu,cv,soil = pot(36,(41,134),materials,sides=8 if compact else 14)
     source = stamp(11)
     h,w = source.shape[:2]
     ox,oy = 41,169
@@ -80,6 +80,8 @@ def make(name,values,image,materials):
         if len(tips)==48:
             break
     for i,(u,v) in enumerate(tips):
+        if compact and i%3:
+            continue
         for rear in ((False,True) if i%2==0 else (False,)):
             rise = max(soil+7.1,cv-oy-v+3.8*cos(i*2.4))
             tip = point(u,v,rise)

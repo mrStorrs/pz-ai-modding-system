@@ -14,14 +14,13 @@ PROFILE = ((5,198), (11,193), (22,189), (18,187), (22,181), (18,175),
            (22,166), (16,161), (16,155), (12,149), (6,146), (1,144))
 
 
-def make(name, values, image, materials):
-    mesh, cu, cv, soil = pot(36, (41,138), materials)
+def make(name, values, image, materials, count=22, compact=False):
+    mesh, cu, cv, soil = pot(36, (41,138), materials, sides=8 if compact else 14)
     canvas = source_canvas(values,image)[142:208,37:89]
     red,green,blue,alpha = canvas.astype(float).transpose(2,0,1)
     foliage = (alpha>120)&(red>green*1.08)&(green>blue*1.38)
     key = name+"_foliage"
     materials[key] = finish(filled_field(canvas,foliage))
-    count = 22
     rings = []
     for level,(radius,v) in enumerate(PROFILE):
         ring = []

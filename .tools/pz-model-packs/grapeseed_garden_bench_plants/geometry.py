@@ -42,7 +42,6 @@ POTS = {
 GROUPS = {
     24: ((61,184,20,218,"ceramic"), (26,209,15,239,"grey"),(99,206,19,238,"ochre")),
     25: ((62,182,17,218,"ochre"), (24,201,18,227,"grey"),(62,216,22,246,"ceramic")),
-    27: ((31,197,19,227,"grey"), (60,169,13,193,"grey")),
     28: ((53,184,19,220,"ceramic"), (91,206,21,242,"plastic"), (64,225,12,243,"terra")),
     29: ((48,177,16,209,"ceramic"), (94,194,22,234,"plastic")),
 }
@@ -85,14 +84,6 @@ def ring(x,y,z,r,n=12):
     return [(x+r*cos(i*tau/n+pi/12),y+r*sin(i*tau/n+pi/12),z) for i in range(n)]
 
 
-def tapered_foot(m,x,y,dx,dy,z,r,key):
-    low=[(x-r,y-r,0),(x+r,y-r,0),(x+r,y+r,0),(x-r,y+r,0)]
-    top=[(a+dx,b+dy,z) for a,b,_ in low]
-    m.face(low[::-1],color(key))
-    join(m,low,top,key)
-    m.face(top,color(key))
-
-
 def plant_pot(m,spec,raised=0):
     u,v,w,bottom,finish=spec
     r=w/89
@@ -122,28 +113,6 @@ def plant_pot(m,spec,raised=0):
     return x,y,top-.092,r,u,v
 
 
-def bench(m, righthand, dx=0,dy=0):
-    a,b=(.231,.451) if righthand else (.451,.231)
-    x,y=position(61,225,.0)[:2]
-    x+=dx
-    y+=dy
-    top=.258
-    m.box(x-a,x+a,y-b,y+b,.141,top-.044,color("tray_side"))
-    m.box(x-a+.039,x+a-.039,y-b+.039,y+b-.039,top-.055,top-.017,color("earth"))
-    for j in (-1,1):
-        m.box(x-a-.008,x+a+.008,y+j*b-.027,y+j*b+.027,top-.063,top+.014,color("tray_edge"))
-        m.box(x+j*a-.025,x+j*a+.025,y-b+.034,y+b-.034,top-.063,top+.014,color("tray_edge"))
-    roots=[]
-    for i in (-1,1):
-        for j in (-1,1):
-            tapered_foot(m,x+i*(a+.012),y+j*(b+.015),-i*.047,-j*.047,
-                         top-.074,.027,"stave")
-            sx,sy=x+i*a*.52,y+j*b*.41
-            u,v=screen((sx,sy,top))
-            roots.append((sx,sy,top-.021,.13,u,v))
-    return roots
-
-
 def crown_root(roots,u,v):
     return min(roots,key=lambda p: ((u-p[4])/max(12,p[3]*131))**2+
                .35*((min(0,p[5]-v))/13)**2+.09*((p[5]-v)/40)**2)
@@ -156,12 +125,8 @@ def eligible(number,u,v,rgb, roots):
     if number<8:
         x,y,z,radius,cu,cv=crown_root(roots,u,v)
         return v<cv+12 and (g>=r*.93 or b>r*1.06 or r>g*1.37 or min(r,g,b)>113)
-    if number==26:
-        return v<211 and (b>=r*1.04 or g>r*1.23) and not (39<u<77 and (v<203 or u<66))
     if number in GROUPS:
         x,y,z,radius,cu,cv=crown_root(roots,u,v)
-        if number==27 and 35<u<74 and v>164:
-            return False
         if number in (28,29) and u<65 and v>156:
             return False
         return v<cv+6 and (g>r*1.08 or r>g*1.26 and b>g*.81 or b>r*1.15 or g>b*1.4 and r>g*.7)
@@ -385,6 +350,9 @@ def make(owner,name,props,values,image,materials,art):
     if n==19:
         from .golden_shrub import make as golden_shrub
         return golden_shrub(name,values,image,materials)
+    if n in (26,27):
+        from .garden_arrangements import make as arrangement
+        return arrangement(name,art,materials)
     if n==32:
         from .oval_shrubs import make as oval_shrub
         from .fieldstone import bed
@@ -431,16 +399,12 @@ def make(owner,name,props,values,image,materials,art):
             description="irregular three-course stone bed with a recessed centre, planted pot and separate leaf crown"
     elif n in GROUPS:
         roots=[plant_pot(m,spec) for spec in GROUPS[n]]
-        if n>=27:
-            sculpture(m,{27:56,28:38,29:54}[n],{27:233,28:237,29:233}[n],1.01)
-        if n in (24,25,27):
-            for i,(u,v,r) in enumerate({24:((42,242,.094),(67,238,.13)),25:((88,232,.106),),27:((78,227,.088),)}[n]):
+        if n in (28,29):
+            sculpture(m,{28:38,29:54}[n],{28:237,29:233}[n],1.01)
+        if n in (24,25):
+            for i,(u,v,r) in enumerate({24:((42,242,.094),(67,238,.13)),25:((88,232,.106),)}[n]):
                 loose_stone(m,u,v,r,r*1.06,i)
         description="individual planted pots, modeled foliage and the source arrangement of ornaments"
-    elif n==26:
-        roots=bench(m,True,-.190,-.048)
-        sculpture(m,61,246,1.08)
-        description="wooden flower bench beside a shaped garden gnome with distinct hat, beard and boots"
     elif n==30:
         from .covered_basin import make as covered_basin
         return covered_basin(name,values,image,materials)
