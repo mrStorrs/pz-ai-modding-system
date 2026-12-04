@@ -45,13 +45,37 @@ def _rounded_ring(cx, cy, rx, ry, cut, z):
 
 
 def _closed_basin(mesh, cx, cy, metal, inner, rim):
-    outer_bottom = _rounded_ring(cx, cy, 0.175, 0.139, 0.047, 0.84)
-    outer_top = _rounded_ring(cx, cy, 0.226, 0.190, 0.062, 1.01)
-    inner_top = _rounded_ring(cx, cy, 0.195, 0.157, 0.053, 1.01)
-    inner_floor = _rounded_ring(cx, cy, 0.145, 0.105, 0.040, 0.935)
-    mesh.face(list(reversed(outer_bottom)), metal)
-    for i in range(8):
-        j = (i + 1) % 8
+    # A rounded rectangle outside surrounds an elliptical pressed-steel bowl.
+    ring = _rounded_ring(cx, cy, 0.247, 0.182, 0.030, 1.046)
+    angles = [math.atan2((y - cy) / 0.182, (x - cx) / 0.247) for x, y, z in ring]
+    outer_top, inner_top, outer_bottom, inner_floor = [], [], [], []
+    for i, (x, y, z) in enumerate(ring):
+        nx, ny, _ = ring[(i + 1) % len(ring)]
+        a = angles[i]
+        turn = (angles[(i + 1) % len(ring)] - a) % math.tau
+        for j in range(4):
+            fraction = j / 4
+            ox, oy = x + (nx - x) * fraction, y + (ny - y) * fraction
+            angle = a + turn * fraction
+            outer_top.append((ox, oy, 1.046))
+            outer_bottom.append((cx + (ox - cx) * 0.95, cy + (oy - cy) * 0.95, 0.86))
+            inner_top.append(
+                (
+                    cx + 0.216 * math.cos(angle),
+                    cy + 0.022 + 0.137 * math.sin(angle),
+                    1.046,
+                )
+            )
+            inner_floor.append(
+                (
+                    cx + 0.153 * math.cos(angle),
+                    cy + 0.022 + 0.086 * math.sin(angle),
+                    0.938,
+                )
+            )
+    for i in range(len(outer_top)):
+        j = (i + 1) % len(outer_top)
+        mesh.face([(cx, cy, 0.86), outer_bottom[j], outer_bottom[i]], metal)
         mesh.face([outer_bottom[i], outer_bottom[j], outer_top[j], outer_top[i]], metal)
         mesh.face([outer_top[i], outer_top[j], inner_top[j], inner_top[i]], rim)
         mesh.face([inner_top[i], inner_top[j], inner_floor[j], inner_floor[i]], inner)
@@ -96,9 +120,7 @@ def _convex_hull(points):
     return lower[:-1] + upper[:-1]
 
 
-def _source_floor_plate(
-    mesh, images, image, values, name, facing, lower, steel, chrome, dark, lower_rgb
-):
+def _source_floor_plate(mesh, images, image, values, name, facing, steel, chrome, dark):
     ox, oy = values[4], values[5]
     source = Image.new("RGBA", (128, 256), (0, 0, 0, 0))
     source.alpha_composite(image.convert("RGBA"), (ox, oy))
@@ -121,14 +143,15 @@ def _source_floor_plate(
                 boundary.add((x, y + 1))
                 boundary.add((x + 1, y + 1))
     hull = _convex_hull(boundary)
-    texture = Image.new("RGBA", (128, 76), tuple(lower_rgb) + (255,))
-    texture.alpha_composite(source.crop((0, 180, 128, 256)))
+    texture = source.crop((0, 180, 128, 256))
+    texture.putalpha(
+        texture.getchannel("A").point(lambda a: max(0, round((a - 51) * 255 / 204)))
+    )
     centers = (
         ((58.5, 91.5), (18.5, 112.5))
         if facing == "E"
         else ((18.5, 91.5), (58.5, 112.5))
     )
-    texture.putalpha(255)
     texture_key = "estate_lab_sink_" + name + "_floor_finish"
     images[texture_key] = texture
 
@@ -149,59 +172,32 @@ def _source_floor_plate(
         x, y = c * xf + s * yf, -s * xf + c * yf
         top.append((x, y, z))
         bottom.append((x, y, 0.0))
-        uvs.append((px / 128, (py - 180) / 76))
+        uvs.append(((px - 0.5) / 127, (py - 180.5) / 75))
     for i in range(1, len(top) - 1):
         mesh.face(
             [top[0], top[i], top[i + 1]], texture_key, [uvs[0], uvs[i], uvs[i + 1]]
         )
-        mesh.face([bottom[0], bottom[i + 1], bottom[i]], lower)
+        mesh.face(
+            [bottom[0], bottom[i + 1], bottom[i]],
+            texture_key,
+            [uvs[0], uvs[i + 1], uvs[i]],
+        )
     for i in range(len(top)):
         j = (i + 1) % len(top)
-        mesh.face([bottom[i], bottom[j], top[j], top[i]], lower)
+        mesh.face(
+            [bottom[i], bottom[j], top[j], top[i]],
+            texture_key,
+            [uvs[i], uvs[j], uvs[j], uvs[i]],
+        )
 
     for px, py in centers:
-        u, v, z = px + ox, py + oy, 0.018
+        u, v, z = px + ox, py + 118, 0.018
         xf = (u - 64) / 128 + (v - 224 + 78.383666 * z) / 64 - tx
         yf = -(u - 64) / 128 + (v - 224 + 78.383666 * z) / 64 - ty
         x, y = c * xf + s * yf, -s * xf + c * yf
         _cylinder_z(mesh, x, y, 0.018, 0.024, 0.006, chrome, 12)
         _cylinder_z(mesh, x, y, 0.024, 0.015, 0.002, steel, 12)
         _cylinder_z(mesh, x, y, 0.026, 0.004, 0.001, dark, 8)
-
-
-def _upper_source_finish(images, image, values, name, steel_rgb):
-    key = "estate_lab_sink_" + name + "_upper_source_finish"
-    if key not in images:
-        ox, oy = values[4], values[5]
-        source = Image.new("RGBA", (128, 256), (0, 0, 0, 0))
-        source.alpha_composite(image.convert("RGBA"), (ox, oy))
-        tex = Image.new("RGBA", (128, 256), tuple(steel_rgb) + (255,))
-        tex.alpha_composite(source.crop((0, 0, 128, 180)), (0, 0))
-        tex.putalpha(255)
-        images[key] = tex
-    return key
-
-
-def _apply_source_finish(mesh, first_face, material):
-    camera = (0.519615, 0.69282, 0.5)
-    for index in range(first_face, len(mesh.faces)):
-        points, old_material, uv = mesh.faces[index]
-        a, b, c = points[:3]
-        ab = tuple(b[i] - a[i] for i in range(3))
-        ac = tuple(c[i] - a[i] for i in range(3))
-        normal = (
-            ab[1] * ac[2] - ab[2] * ac[1],
-            ab[2] * ac[0] - ab[0] * ac[2],
-            ab[0] * ac[1] - ab[1] * ac[0],
-        )
-        if sum(normal[i] * camera[i] for i in range(3)) <= 1e-9:
-            continue
-        mapped = []
-        for x, y, z in points:
-            px = 64 + 64 * (x - y)
-            py = 224 + 32 * (x + y) - 78.383666 * z
-            mapped.append((max(0.0, min(1.0, px / 128)), max(0.0, min(1.0, py / 256))))
-        mesh.faces[index] = (points, material, mapped)
 
 
 def _rod(mesh, a, b, radius, material, sides=8):
@@ -225,6 +221,13 @@ def _orient(mesh, facing):
     return mesh
 
 
+def plumbing_floor_plate(images, image, values, name, facing, steel, chrome, dark):
+    """Return the shared two-fitting Estate plumbing plate at its native world pivot."""
+    plate = Mesh()
+    _source_floor_plate(plate, images, image, values, name, facing, steel, chrome, dark)
+    return _orient(plate, facing)
+
+
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != "Estate 39" or name not in ("robin_cooking01_54", "robin_cooking01_55"):
         return None
@@ -244,14 +247,10 @@ def make(owner, name, props, values, image, images, source_art=None):
     dark = _sampled_material(
         images, image, name + "_drain", (36, 26, 48, 37), (79, 87, 93), "dark"
     )
-    lower = _sampled_material(
-        images, image, name + "_lower_plate", (10, 75, 70, 115), (71, 80, 83), "median"
-    )
     m = Mesh()
 
     # Build the detached lower artwork as a thin source-shaped floor plate
     # with two physical end recesses; its exact function remains uncertain.
-    lower_rgb = images[lower].getpixel((0, 0))[:3]
     _source_floor_plate(
         m,
         images,
@@ -259,11 +258,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         values,
         name,
         props.get("Facing", "S"),
-        lower,
         steel,
         chrome,
         dark,
-        lower_rgb,
     )
     upper_start = len(m.faces)
 
@@ -275,37 +272,54 @@ def make(owner, name, props, values, image, images, source_art=None):
     wall_offset = tx if facing == "E" else ty
     wall_back = -0.5 - wall_offset
     m.box(-0.12, -0.07, wall_back, -0.238, 0.68, 0.90, steel)
-    m.box(-0.12, -0.07, -0.252, -0.12, 0.80, 0.858, steel)
+    m.box(-0.12, -0.07, -0.252, -0.12, 0.80, 0.868, steel)
 
     # Wall-side backsplash and real basin cavity.
-    m.box(-0.24, 0.24, -0.245, -0.215, 0.78, 1.16, steel)
+    m.box(-0.24, 0.24, -0.245, -0.215, 0.78, 1.24, steel)
+    m.box(-0.241, 0.241, -0.246, -0.214, 1.229, 1.241, chrome)
     m.box(-0.245, 0.245, -0.254, -0.224, 0.76, 0.80, dark)
 
     # Closed shell with an open top and a real inset basin floor.
     _closed_basin(m, 0.0, 0.015, steel, cavity, chrome)
     # Drain is a recessed dark metal ring on the actual basin floor.
-    _cylinder_z(m, 0.0, 0.010, 0.933, 0.026, 0.007, chrome, 12)
-    _cylinder_z(m, 0.0, 0.010, 0.938, 0.014, 0.005, dark, 12)
+    _cylinder_z(m, 0.0, 0.010, 0.936, 0.033, 0.007, chrome, 12)
+    _cylinder_z(m, 0.0, 0.010, 0.942, 0.021, 0.005, dark, 12)
 
-    # Two valve stems and cross grips plus a forward-reaching curved spout.
-    for x in (-0.115, 0.115):
-        _cylinder_z(m, x, -0.115, 0.991, 0.022, 0.074, chrome, 10)
-        _cylinder_z(m, x, -0.115, 1.061, 0.032, 0.022, steel, 10)
+    # The two low levers and short delivery spout sit on the back deck.
+    for x in (-0.122, 0.122):
+        _cylinder_z(m, x, -0.128, 1.040, 0.019, 0.045, steel, 10)
         _rod(
-            m, (x - 0.036, -0.115, 1.075), (x + 0.036, -0.115, 1.075), 0.008, chrome, 6
+            m,
+            (x, -0.128, 1.080),
+            (x + (0.042 if x > 0 else -0.042), -0.126, 1.102),
+            0.012,
+            chrome,
         )
-    _cylinder_z(m, 0.0, -0.145, 0.990, 0.018, 0.17, chrome, 10)
-    _rod(m, (0.0, -0.145, 1.16), (0.0, -0.095, 1.20), 0.014, chrome, 10)
-    _rod(m, (0.0, -0.095, 1.20), (0.0, -0.010, 1.20), 0.014, chrome, 10)
-    _rod(m, (0.0, -0.010, 1.20), (0.0, 0.020, 1.165), 0.012, chrome, 10)
-    for y, z in ((-0.145, 1.16), (-0.095, 1.20), (-0.010, 1.20)):
-        m.ellipsoid(0, y, z, 0.014, 0.014, 0.014, chrome, sides=8, rings=4)
-
+    _cylinder_z(m, 0, -0.135, 1.040, 0.021, 0.093, steel, 10)
+    _rod(m, (0, -0.135, 1.125), (0, -0.025, 1.125), 0.023, chrome)
+    _rod(m, (0, -0.032, 1.127), (0, -0.006, 1.098), 0.018, chrome)
+    source = source_art["robin_cooking01_55"][1]
+    # Keep the pressed bowl's wear continuous across the floor and curved sides.
+    bowl_art = source.crop((11, 14, 57, 39))
+    for y in range(14, 39):
+        for x in range(11, 57):
+            if ((x - 33) / 5) ** 2 + ((y - 31) / 3) ** 2 < 1:
+                bowl_art.putpixel((x - 11, y - 14), source.getpixel((x + 7, y - 2)))
+    bowl_art.putalpha(255)
+    bowl_key = "estate_lab_sink_bowl_source"
+    images[bowl_key] = bowl_art
+    for index in range(upper_start, len(m.faces)):
+        points, material, uv = m.faces[index]
+        if material == cavity:
+            uv = []
+            for x, y, z in points:
+                px = 33 + 64 * (x - y + 0.037)
+                py = 31 + 32 * (x + y - 0.037) - 70 * (z - 0.938)
+                uv.append(
+                    (min(1, max(0, (px - 11) / 45)), min(1, max(0, (py - 14) / 24)))
+                )
+            m.faces[index] = (points, bowl_key, uv)
     m = _orient(m, props.get("Facing", "S"))
-    source_finish = _upper_source_finish(
-        images, image, values, name, images[steel].getpixel((0, 0))[:3]
-    )
-    _apply_source_finish(m, upper_start, source_finish)
     return (
         m,
         "Estate 39 steel sink with basin cavity, paired controls, wall-contacting backsplash, concealed wall rail and separate source-shaped floor plate",
