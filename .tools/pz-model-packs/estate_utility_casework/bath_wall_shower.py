@@ -6,6 +6,7 @@ import math
 from PIL import Image
 
 from model_geometry import Mesh
+from estate_counters.lab_sink import plumbing_floor_plate
 
 
 OWNER = "Estate 39"
@@ -46,7 +47,7 @@ def _shade(rgb, delta):
 
 
 def _materials(source, name, images):
-    metal_box = (18, 38, 68, 178)
+    metal_box = (18, 38, 68, 178) if name.endswith("_12") else (60, 38, 110, 178)
     tray_box = (10, 192, 88, 238)
     neutral = lambda r, g, b: max(r, g, b) - min(r, g, b) < 38
     metal = _median(
@@ -67,24 +68,6 @@ def _materials(source, name, images):
         lambda r, g, b: neutral(r, g, b) and max(r, g, b) < 145,
         (78, 87, 94),
     )
-    pan = _median(
-        source,
-        tray_box,
-        lambda r, g, b: neutral(r, g, b) and 25 < r < 130,
-        (68, 76, 82),
-    )
-    pan_hi = _median(
-        source,
-        tray_box,
-        lambda r, g, b: neutral(r, g, b) and 75 < r < 180,
-        _shade(pan, 18),
-    )
-    pan_dark = _median(
-        source,
-        tray_box,
-        lambda r, g, b: neutral(r, g, b) and max(r, g, b) < 70,
-        _shade(pan, -24),
-    )
     drain_dark = _median(
         source, tray_box, lambda r, g, b: max(r, g, b) < 50, (35, 40, 44)
     )
@@ -92,9 +75,6 @@ def _materials(source, name, images):
         "chrome": _shade(metal, 23),
         "chrome_high": _shade(metal_hi, 18),
         "chrome_dark": metal_lo,
-        "pan": pan,
-        "pan_high": pan_hi,
-        "pan_dark": pan_dark,
         "drain_dark": drain_dark,
     }
     keys = {}
@@ -102,31 +82,6 @@ def _materials(source, name, images):
         key = PREFIX + name + "_" + label
         images[key] = Image.new("RGBA", (8, 8), color + (255,))
         keys[label] = key
-    cx, cy, half = -0.22, 0.035, 0.28
-    stripe_h = half * 2 / 5
-    for index in range(5):
-        y = cy - half + (index + 0.5) * stripe_h
-        if name.endswith("_13"):
-            x_s, y_s = y - 2 / 64, cx
-        else:
-            x_s, y_s = cx, y
-        u = round(64 + 64 * (x_s - y_s))
-        v = round(224 + 32 * (x_s + y_s))
-        samples = [
-            source.getpixel((x, y))[:3]
-            for y in range(max(0, v - 1), min(256, v + 2))
-            for x in range(max(0, u - 1), min(128, u + 2))
-            if source.getpixel((x, y))[3] >= 160
-        ]
-        if samples:
-            color = tuple(
-                sorted(channel)[len(channel) // 2] for channel in zip(*samples)
-            )
-        else:
-            color = pan
-        key = PREFIX + name + f"_pan_strip_{index}"
-        images[key] = Image.new("RGBA", (8, 8), color + (255,))
-        keys[f"pan_strip_{index}"] = key
     return keys
 
 
@@ -296,53 +251,6 @@ def _torus(mesh, center, major, minor, material, axis=(0, 0, 1), sides=12, rings
             _face(mesh, p, material, outward)
 
 
-def _pan(mesh, mat):
-    cx, cy = -0.297, -0.016
-    x0, x1 = cx - 0.125, cx + 0.125
-    y0, y1 = cy - 0.443, cy + 0.443
-    # Thin closed floor tray, with source-matched divided tile cap pieces.
-    _box(mesh, x0, x1, y0, y1, 0, 0.025, mat["pan_dark"])
-    ny = 5
-    gap = 0.008
-    z0 = 0.021
-    z1 = 0.043
-    dy = (y1 - y0) / ny
-    drains = ((cx, y1 - 0.091), (cx, y0 + 0.106))
-    dr = 0.047
-    for iy in range(ny):
-        ay0 = y0 + iy * dy + gap / 2
-        ay1 = y0 + (iy + 1) * dy - gap / 2
-        intervals = [(x0 + gap / 2, x1 - gap / 2)]
-        for px, py in drains:
-            if ay0 - dr <= py <= ay1 + dr:
-                cut = dr + 0.010
-                updated = []
-                for left, right in intervals:
-                    if left < px - cut:
-                        updated.append((left, px - cut))
-                    if px + cut < right:
-                        updated.append((px + cut, right))
-                intervals = updated
-        tile = mat[f"pan_strip_{iy}"]
-        for left, right in intervals:
-            _box(mesh, left, right, ay0, ay1, z0, z1, tile)
-    for x, y in drains:
-        _cylinder(
-            mesh,
-            (x, y, 0.008),
-            (x, y, 0.041),
-            dr * 0.81,
-            mat["drain_dark"],
-            sides=10,
-            cap0=True,
-            cap1=True,
-        )
-        _torus(mesh, (x, y, 0.039), dr * 0.86, 0.009, mat["chrome"], sides=10, rings=4)
-        _torus(
-            mesh, (x, y, 0.043), dr * 0.48, 0.004, mat["chrome_dark"], sides=8, rings=3
-        )
-
-
 def _wall_disc(mesh, y, z, radius, thickness, mat):
     _cylinder(
         mesh, (-0.5, y, z), (-0.5 + thickness, y, z), radius, mat["chrome"], sides=12
@@ -358,7 +266,6 @@ def _wall_disc(mesh, y, z, radius, thickness, mat):
 
 
 def _build_e(mesh, mat):
-    _pan(mesh, mat)
     rail_y = -0.061
     # Wall-backed riser and three substantial wall anchors.
     _wall_disc(mesh, rail_y, 2.098, 0.089, 0.029, mat)
@@ -366,8 +273,8 @@ def _build_e(mesh, mat):
     _wall_disc(mesh, rail_y, 0.79, 0.058, 0.024, mat)
     _tube(
         mesh,
-        [(-0.478, rail_y, 0.78), (-0.478, rail_y, 1.38), (-0.478, rail_y, 1.92)],
-        0.014,
+        [(-0.465, rail_y, 0.718), (-0.478, rail_y, 1.38), (-0.478, rail_y, 1.92)],
+        0.021,
         mat["chrome"],
         sides=10,
     )
@@ -388,9 +295,17 @@ def _build_e(mesh, mat):
             (-0.387, rail_y + 0.018, 2.122),
             (-0.314, -0.011, 2.082),
         ],
-        0.014,
+        0.021,
         mat["chrome"],
         sides=8,
+    )
+    _cylinder(
+        mesh,
+        (-0.476, rail_y, 2.098),
+        (-0.398, rail_y + 0.015, 2.108),
+        0.022,
+        mat["chrome"],
+        sides=10,
     )
     normal = (0.72, 0.48, -0.50)
     head_center = (-0.298, -0.006, 2.071)
@@ -523,6 +438,34 @@ def make(owner, name, props, values, image, images, source_art=None):
     _build_e(mesh, mat)
     if name == "robin_furniture02_13":
         mesh = _mirror_s(mesh)
+    for index, (points, material, uv) in enumerate(mesh.faces):
+        if material != mat["chrome"]:
+            continue
+        a, b, c = points[:3]
+        ab, ac = [[v[i] - a[i] for i in range(3)] for v in (b, c)]
+        nx, ny, nz = (
+            ab[1] * ac[2] - ab[2] * ac[1],
+            ab[2] * ac[0] - ab[0] * ac[2],
+            ab[0] * ac[1] - ab[1] * ac[0],
+        )
+        length = math.sqrt(nx * nx + ny * ny + nz * nz)
+        if length:
+            light = (-0.45 * nx + 0.40 * ny + 0.72 * nz) / length
+            if light > 0.35 or light < -0.42:
+                key = "chrome_high" if light > 0.35 else "chrome_dark"
+                mesh.faces[index] = (points, mat[key], uv)
+    mesh.add(
+        plumbing_floor_plate(
+            images,
+            image,
+            values,
+            name,
+            NAMES[name],
+            mat["chrome_dark"],
+            mat["chrome_high"],
+            mat["drain_dark"],
+        )
+    )
     triangles = mesh.triangles()
     if triangles > 5000:
         raise ValueError(f"Shower exceeds triangle budget: {name} {triangles}")
