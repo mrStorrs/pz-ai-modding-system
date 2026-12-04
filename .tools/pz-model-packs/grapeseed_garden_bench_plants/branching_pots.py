@@ -91,12 +91,12 @@ def crown(mesh,idx,u,upper,radius,key):
         pale_shrub.paint(mesh,(bands[-1][j],bands[-1][k],pale_shrub.point(u,upper-2.7,0)),key)
 
 
-def make(name,values,image,materials):
+def make(name,values,image,materials,compact=False):
     if name.endswith("_10"):
         kind,origin,(ox,oy) = 35,(38,97),(34,156)
     else:
         kind,origin,(ox,oy) = 33,(41,156),(36,159)
-    mesh,cu,cv,soil = pot(kind,origin,materials)
+    mesh,cu,cv,soil = pot(kind,origin,materials,sides=7 if compact else 14)
     native = stamp(9)
     h,w = native.shape[:2]
     crop = source_canvas(values,image)[oy:oy+h,ox:ox+w]
@@ -111,7 +111,7 @@ def make(name,values,image,materials):
     soil_z = soil/K
     dz = (soil-.3-20.6)/K
     dx,dy = position(64+ox-36,224+oy-166,dz)
-    for rear in (False,True):
+    for rear in ((False,) if compact else (False,True)):
         def place(point):
             px,py,pz = point
             x,y,z = px+dx-.067,py+dy-.067,pz+dz
@@ -129,7 +129,7 @@ def make(name,values,image,materials):
         plant = Mesh()
         paths = [pale_shrub.PATHS[i] for i in (0,2,5)] if rear else pale_shrub.PATHS
         segments = pale_shrub.branches(plant,wood_key,paths)
-        blades(mesh,segments,tips[::4] if rear else tips,leaf,leaf_key,place)
+        blades(mesh,segments,tips[::4] if rear or compact else tips,leaf,leaf_key,place)
         for specs in ((0,12,18,7.4),(2,25,9,8.6),(5,36,17,7.4)):
             if not rear or specs[0]!=0:
                 crown(plant,*specs,crown_key)

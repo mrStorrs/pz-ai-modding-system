@@ -48,10 +48,10 @@ def ray_hits(u,v,triangles,screen):
     return p+s[hit,None]*(q-p)+t[hit,None]*(r-p)
 
 
-def make(name,values,image,materials):
+def make(name,values,image,materials,compact=False):
     orange = name.endswith("_13")
     kind,origin = (33,(42,154)) if orange else (35,(40,100))
-    mesh,cu,cv,soil = pot(kind,origin,materials)
+    mesh,cu,cv,soil = pot(kind,origin,materials,sides=7 if compact else 14)
     soil /= K
     canvas = source_canvas(values,image)
     red,green,blue,alpha = canvas.transpose(2,0,1)
@@ -145,6 +145,8 @@ def make(name,values,image,materials):
                 landmarks.append(uv)
 
     for index,target in enumerate(landmarks):
+        if compact and index%6:
+            continue
         root = verts[np.argmin(np.sum((corners-target)**2,axis=1))]
         hits = ray_hits(*(target+[2.4*(-1 if index%2 else 1),2.7]),tris,screen)
         if len(hits):
@@ -193,8 +195,9 @@ def make(name,values,image,materials):
             side /= np.linalg.norm(side)
             along = np.cross(normal,side)
             radius = np.clip((area/pi)**.5,2.2,5.1)/76
-            low,high = [[center+radius*(scale*(side*cos(j*tau/4)+along*sin(j*tau/4))+rise*normal)
-                        for j in range(4)] for scale,rise in ((.70,-.54),(1,.29))]
+            sides=3 if compact else 4
+            low,high = [[center+radius*(scale*(side*cos(j*tau/sides)+along*sin(j*tau/sides))+rise*normal)
+                        for j in range(sides)] for scale,rise in ((.70,-.54),(1,.29))]
             # The adjoining source blossoms overlap in projection. Separate their cups at the twig tips.
             offsets = ORANGE_OFFSETS if orange else PINK_OFFSETS
             if not rear and index in offsets:
@@ -202,9 +205,12 @@ def make(name,values,image,materials):
                 shift = np.array(((row+depth)/64,(row+depth)/64,depth/K))
                 low = [p+shift for p in low]
                 high = [p+shift for p in high]
-            for j in range(4):
-                q = (j+1)%4
-                emit((root,low[q],low[j]),"leaves")
-                emit((low[j],low[q],high[q],high[j]),"flowers")
+            for j in range(sides):
+                q = (j+1)%sides
+                if compact:
+                    emit((root,high[q],high[j]),"flowers")
+                else:
+                    emit((root,low[q],low[j]),"leaves")
+                    emit((low[j],low[q],high[q],high[j]),"flowers")
             emit(high,"flowers")
     return mesh,"Three flowering shrubs in a fluted nursery pot, with rooted trunks and individually traced blossoms"

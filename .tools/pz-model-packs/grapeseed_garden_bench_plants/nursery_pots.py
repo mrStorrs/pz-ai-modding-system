@@ -88,9 +88,14 @@ def pot(kind,origin,materials,sides=14):
                 row.append(wall[v,u])
             pixels.append(row)
         v0,v1 = (i*9+.5)/(9*(len(levels)-1)),(i*9+8.5)/(9*(len(levels)-1))
+        if sides<8 and i in (0,len(levels)-4):
+            continue
+        start=i-1 if sides<8 and i in (1,len(levels)-3) else i
+        if start<i:
+            v0=(start*9+.5)/(9*(len(levels)-1))
         for j in range(sides):
             k = (j+1)%sides
-            mesh.face((rings[i][j],rings[i][k],rings[i+1][k],rings[i+1][j]),key,
+            mesh.face((rings[start][j],rings[start][k],rings[i+1][k],rings[i+1][j]),key,
                       ((j/sides,v0),((j+1)/sides,v0),((j+1)/sides,v1),(j/sides,v1)))
     materials[key] = finish(np.array(pixels))
     mesh.face(rings[0][::-1],key,[(.5,.01)]*sides)

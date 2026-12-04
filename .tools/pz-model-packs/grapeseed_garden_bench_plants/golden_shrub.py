@@ -15,7 +15,7 @@ PROFILE = ((5,198), (11,193), (22,189), (18,187), (22,181), (18,175),
 
 
 def make(name, values, image, materials, count=22, compact=False):
-    mesh, cu, cv, soil = pot(36, (41,138), materials, sides=8 if compact else 14)
+    mesh, cu, cv, soil = pot(36, (41,138), materials, sides=7 if count<12 else (8 if compact else 14))
     canvas = source_canvas(values,image)[142:208,37:89]
     red,green,blue,alpha = canvas.astype(float).transpose(2,0,1)
     foliage = (alpha>120)&(red>green*1.08)&(green>blue*1.38)
