@@ -207,7 +207,7 @@ def build(output):
                 atlas_width = 256
             elif module in (grapeseed_eaves_gutters, grapeseed_downspouts, grapeseed_finial_fences, grapeseed_slatted_fences, grapeseed_picket_fences, grapeseed_privacy_fences, grapeseed_low_fences):
                 atlas_width = 512
-            gutter = {grapeseed_store_furniture:12,grapeseed_garden_shop:12,grapeseed_garden_bench_plants:14}.get(module,16)
+            gutter = {grapeseed_store_furniture:10,grapeseed_garden_shop:12,grapeseed_garden_bench_plants:14}.get(module,16)
             atlas = Atlas(
                 textures,
                 width=atlas_width,

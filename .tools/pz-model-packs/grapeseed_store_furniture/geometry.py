@@ -5,7 +5,7 @@ import math
 from PIL import Image
 
 from havenfall_storage01_furniture.paint import paint_observed_faces
-from . import flower_crates, speaker_crate, cash_machine, games_console, toppled_appliance, toppled_chair, torn_chair
+from . import record_crates, flower_crates, speaker_crate, cash_machine, games_console, toppled_appliance, toppled_chair, torn_chair
 from model_geometry import Mesh
 from projected_solid_finish import finish_source_surfaces
 
@@ -13,7 +13,6 @@ OWNER = "42Grapeseed"
 PREFIX = "grapeseed_store_furniture_"
 FIT = {
     10: (1, 1, 1, 0, 0),
-    58: (1.025, 1.271, 1.196, -0.136, -0.014),
     59: (1.165, 1.345, 1.378, -0.063, 0.051),
     60: (1, 1, 1, 0, 0),
 }
@@ -299,32 +298,9 @@ def open_crate(m, x, y, z, rx, ry, height, color):
         )
 
 
-def books(m, x, y, z, count):
-    for j in range(count):
-        o = 0.022 * math.sin(j * 2.26)
-        add(
-            m,
-            x - 0.126 + o,
-            x + 0.127 + o,
-            y - 0.077,
-            y + 0.078,
-            z + j * 0.049,
-            z + j * 0.049 + 0.047,
-            ("red", "paper", "wood")[j % 3],
-        )
-
-
 def clutter(n):
     m = Mesh()
-    if n == 58:
-        open_crate(m, -0.143, 0.071, TOP, 0.206, 0.167, 0.208, "wood")
-        open_crate(m, 0.057, -0.154, TOP, 0.219, 0.160, 0.224, "blue")
-        books(m, -0.135, 0.065, TOP + 0.055, 3)
-        books(m, 0.088, -0.121, TOP + 0.051, 3)
-        add(m, 0.200, 0.416, 0.160, 0.291, TOP, TOP + 0.069, "paper")
-        add(m, 0.214, 0.410, 0.159, 0.286, TOP + 0.063, TOP + 0.095, "green")
-        add(m, 0.091, 0.167, 0.262, 0.318, TOP, TOP + 0.143, "red")
-    elif n == 59:
+    if n == 59:
         open_crate(m, 0.221, -0.163, TOP, 0.197, 0.173, 0.217, "wood")
         open_crate(m, 0.222, -0.162, TOP + 0.207, 0.194, 0.169, 0.208, "green")
         add(m, -0.298, -0.064, -0.038, 0.226, TOP, TOP + 0.254, "tan")
@@ -385,6 +361,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     if n == 10:
         m = table()
         label = "Timber worktable with a raised five-plank shelf, joined rails and folded linen corners"
+    elif n == 58:
+        return record_crates.make(name, values, image, images, LONG_WHITE_TABLE_TOP)
     elif n == 57:
         return flower_crates.make(name, values, image, images, LONG_WHITE_TABLE_TOP)
     elif n == 56:
