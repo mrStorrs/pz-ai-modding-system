@@ -5,6 +5,8 @@ from PIL import Image
 
 from model_geometry import Mesh
 
+from .mural_cap import cap_section
+
 
 OWNER = "Estate 39"
 PREFIX = "estate_robin_singer_painting_"
@@ -167,6 +169,7 @@ def _section_mesh(name, values, image, images, outline, source_art):
     _face(mesh, back[::-1], back_key, tuple(-x for x in normal))
     omit_left, omit_right = _seam_edges(name)
     center = np.mean(np.asarray(front + back), axis=0)
+    cuts = []
     for edge in range(4):
         nxt = (edge + 1) % 4
         side = (front[edge], front[nxt], back[nxt], back[edge])
@@ -175,17 +178,13 @@ def _section_mesh(name, values, image, images, outline, source_art):
         expected = np.asarray(expected)
         expected[0 if facing == "E" else 1] = 0
         if edge in omit_left or edge in omit_right:
-            # Recess only the middle of paired end caps to keep separate sections closed.
-            inward = expected / np.linalg.norm(expected) * 0.001
-            mid_a = (np.asarray(front[edge]) + back[edge]) * 0.5 - inward
-            mid_b = (np.asarray(front[nxt]) + back[nxt]) * 0.5 - inward
-            _face(mesh, (front[edge], front[nxt], mid_b, mid_a), edge_key, expected)
-            _face(mesh, (mid_a, mid_b, back[nxt], back[edge]), edge_key, expected)
-            for idx, mid in ((edge, mid_a), (nxt, mid_b)):
-                outward = np.asarray(front[idx]) - center
-                _face(mesh, (front[idx], back[idx], mid), edge_key, outward)
+            outward = np.zeros(3)
+            outward[1-axis] = np.sign(expected[1-axis])
+            cuts.append((front[edge], front[nxt], back[edge], back[nxt], outward))
         else:
             _face(mesh, side, edge_key, expected)
+    for cut in cuts:
+        cap_section(mesh, *cut, edge_key)
     # Source projection is local to each native sprite. The runtime applies
     # SpriteGridPos once; whole-assembly QA applies the same translation.
     return mesh

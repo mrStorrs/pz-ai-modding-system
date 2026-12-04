@@ -3,6 +3,7 @@
 import hashlib
 import math
 from PIL import Image
+from .mural_cap import cap_section
 from model_geometry import Mesh
 
 OWNER = "Estate 39"
@@ -105,6 +106,7 @@ def _faces(poly_uv, image, values, grid, print_key, back_key, edge_key):
         raise ValueError("empty source-owned painting section")
     front = [_world_point(p, grid) for p in poly_uv]
     back = [(WALL_X, p[1], p[2]) for p in front]
+    left_section = all(p[0] <= SEAM_U + 1e-8 for p in poly_uv)
     uv = [_front_uv(_source_pixel(p, values, grid), image) for p in poly_uv]
     mesh = Mesh()
     for i in range(1, len(poly_uv) - 1):
@@ -112,16 +114,21 @@ def _faces(poly_uv, image, values, grid, print_key, back_key, edge_key):
             [front[0], front[i], front[i + 1]], print_key, [uv[0], uv[i], uv[i + 1]]
         )
         mesh.face([back[i + 1], back[i], back[0]], back_key, [(0, 1), (1, 1), (1, 0)])
+    cut = None
     for i, a in enumerate(poly_uv):
         j = (i + 1) % len(poly_uv)
         b = poly_uv[j]
         if abs(a[0] - SEAM_U) < 1e-8 and abs(b[0] - SEAM_U) < 1e-8:
+            cut = (front[i], front[j], back[i], back[j])
             continue
         mesh.face(
             [front[j], front[i], back[i], back[j]],
             edge_key,
             [(0, 0), (1, 0), (1, 1), (0, 1)],
         )
+    if cut is None:
+        raise ValueError("Missing shared Dancer panel edge")
+    cap_section(mesh, *cut, (0, -1 if left_section else 1, 0), edge_key)
     return mesh
 
 

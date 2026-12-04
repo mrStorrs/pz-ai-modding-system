@@ -5,6 +5,7 @@ import json
 from PIL import Image
 
 from mesh_clip import clean_polygon, clip_polygon
+from .mural_cap import cap_section
 from model_geometry import Mesh
 
 OWNER = "Estate 39"
@@ -179,6 +180,24 @@ def _section(mesh, facing, grid):
         clipped = clean_polygon(clipped)
         if len(clipped) >= 3:
             result.face([p for p, _ in clipped], material, [t for _, t in clipped])
+    cut = {
+        p
+        for pts, _, _ in result.faces
+        for p in pts
+        if abs(p[axis] - (seam - axis_offset)) < 1e-7
+    }
+    wall_axis = 1 - axis
+    face_side = sorted(
+        (p for p in cut if abs(p[wall_axis] - FRONT) < 1e-7), key=lambda p: p[2]
+    )
+    back_side = sorted(
+        (p for p in cut if abs(p[wall_axis] - WALL) < 1e-7), key=lambda p: p[2]
+    )
+    if len(face_side) != 2 or len(back_side) != 2:
+        raise ValueError(f"Unexpected panel cut: {cut}")
+    cap_section(
+        result, *face_side, *back_side, normal, PREFIX + "frame_" + facing.lower()
+    )
     return result
 
 
