@@ -4,13 +4,14 @@ import math
 
 from PIL import Image
 
+import grapeseed_paperco_panel
 from mesh_clip import partition
 from model_geometry import Mesh
 from source_fit import rectify, source_silhouette
 
 PUMPS = ("location_gas_paperco_01_8", "location_gas_paperco_01_9")
 COVER = "misc_street_details_01_2"
-NAMES = (*PUMPS, COVER)
+NAMES = (*PUMPS, COVER, *grapeseed_paperco_panel.NAMES)
 
 
 def shell(mesh, bottom, top, material):
@@ -216,6 +217,8 @@ def access_cover(name, values, image, images):
 
 
 def make(owner, name, props, values, image, images, source_art=None):
+    if name in grapeseed_paperco_panel.NAMES:
+        return grapeseed_paperco_panel.make(owner,name,props,values,image,images,source_art)
     if name == COVER:
         return access_cover(
             name, values, image, images
