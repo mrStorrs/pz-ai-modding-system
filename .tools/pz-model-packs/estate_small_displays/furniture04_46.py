@@ -1,12 +1,11 @@
 """Source-fitted finite Ro-Miku record-box still life."""
 
+import itertools
 import math
 
 import numpy as np
-from PIL import Image
-
 from model_geometry import Mesh
-
+from PIL import Image
 
 PREFIX = "estate_record_box_"
 K = 78.383666
@@ -141,7 +140,7 @@ def _ellipsoid(mesh, center, radii, material, sides=8, rings=4):
         j = (i + 1) % sides
         _face(mesh, (bottom, rows[0][j], rows[0][i]), material)
         _face(mesh, (rows[-1][i], rows[-1][j], top), material)
-    for low, high in zip(rows, rows[1:]):
+    for low, high in itertools.pairwise(rows):
         for i in range(sides):
             j = (i + 1) % sides
             _face(mesh, (low[i], low[j], high[j], high[i]), material)
@@ -170,7 +169,7 @@ def _vase(mesh):
         ]
         for z, r in profile
     ]
-    for low, high in zip(outer, outer[1:]):
+    for low, high in itertools.pairwise(outer):
         for i in range(sides):
             j = (i + 1) % sides
             center = (np.asarray(low[i]) + low[j] + high[j] + high[i]) / 4
@@ -225,143 +224,157 @@ def _vase(mesh):
     _face(mesh, inner_low, MATERIALS["wood"], (0, 0, 1))
 
 
-def _record_stack(mesh, images):
-    cx, cy = 0.0625, -0.1575
+def _record_stack(mesh, image, values, images):
+    field = np.asarray(image.convert("RGBA")).copy()
+    yy, xx = np.indices(field.shape[:2])
+    valid = (xx >= 35) & (yy >= 36) & (field[:, :, 3] >= 180)
+    valid &= field[:, :, :3].max(axis=2) > 70
+    valid &= ~((xx < 51) & (yy < 47))
+    ys, xs = np.nonzero(valid)
+    for y, x in zip(*np.nonzero(~valid)):
+        nearest = np.argmin((xs - x) ** 2 + (ys - y) ** 2)
+        field[y, x] = field[ys[nearest], xs[nearest]]
+    field[:, :, 3] = 255
+    material = MATERIALS["stack"]
+    images[material] = Image.fromarray(field)
+    cx, cy = 0.059, -0.141
+
+    def face(points, mirror_x=False, mirror_y=False):
+        uv = []
+        for x, y, z in points:
+            u, v = _project(
+                (2 * cx - x if mirror_x else x, 2 * cy - y if mirror_y else y, z)
+            )
+            uv.append(
+                (
+                    (u - values[4] - 0.5) / (image.width - 1),
+                    (v - values[5] - 0.5) / (image.height - 1),
+                )
+            )
+        mesh.face(points, material, uv)
+
     z = SURFACE_Z
-    for index, (color, height) in enumerate(
-        (
-            ((223, 217, 199), 0.048),
-            ((122, 158, 177), 0.053),
-            ((231, 224, 207), 0.047),
-            ((183, 147, 111), 0.051),
-            ((230, 218, 195), 0.060),
-        )
-    ):
-        key = f"{MATERIALS['stack']}_fold_{index}"
-        images[key] = Image.new("RGBA", (4, 4), (*color, 255))
-        width = 0.47 + 0.010 * (index % 2)
-        depth = 0.30 - 0.007 * (index % 2)
-        shift = (index % 2) * 0.006
-        mesh.box(
-            cx - width / 2 + shift,
-            cx + width / 2 + shift,
-            cy - depth / 2,
-            cy + depth / 2,
-            z,
-            z + height,
-            key,
-        )
-        z += height - 0.004
-        if index < 4:
-            hem = key + "_hem"
-            images[hem] = Image.new(
-                "RGBA", (4, 4), (*[round(c * 0.85) for c in color], 255)
+    for i, height in enumerate((0.039, 0.055, 0.047, 0.048, 0.062)):
+        half_x, half_y = 0.222 + 0.003 * (i % 2), 0.210 - 0.003 * (i % 2)
+        rings = []
+        for inset, h in ((0.012, 0), (0, 0.009), (0, height - 0.012), (0.013, height)):
+            a, b = half_x - inset, half_y - inset
+            rings.append(
+                [
+                    (cx + x, cy + y, z + h)
+                    for x, y in (
+                        (-a + 0.013, -b),
+                        (a - 0.013, -b),
+                        (a, -b + 0.013),
+                        (a, b - 0.013),
+                        (a - 0.013, b),
+                        (-a + 0.013, b),
+                        (-a, b - 0.013),
+                        (-a, -b + 0.013),
+                    )
+                ]
             )
-            mesh.box(
-                cx - width / 2 + 0.007 + shift,
-                cx + width / 2 - 0.007 + shift,
-                cy - depth / 2 + 0.006,
-                cy + depth / 2 - 0.006,
-                z - 0.011,
-                z + 0.004,
-                hem,
-            )
+        face(rings[0][::-1])
+        for lower, upper in itertools.pairwise(rings):
+            for j in range(8):
+                k = (j + 1) % 8
+                face(
+                    [lower[j], lower[k], upper[k], upper[j]],
+                    j in (5, 6, 7),
+                    j in (7, 0, 1),
+                )
+        face(rings[-1])
+        z += height
 
-    # The top sleeve is open around a recessed insert visible in the original.
-    outer_x0, outer_x1 = cx - 0.182, cx + 0.186
-    outer_y0, outer_y1 = cy - 0.095, cy + 0.110
-    rim = 0.028
-    base = MATERIALS["stack"] + "_insert"
-    edge = MATERIALS["stack"] + "_edge"
-    images[base] = Image.new("RGBA", (4, 4), (174, 178, 177, 255))
-    images[edge] = Image.new("RGBA", (4, 4), (234, 228, 212, 255))
-    mesh.box(outer_x0, outer_x1, outer_y0, outer_y1, z, z + 0.021, base)
-    for x in (outer_x0, outer_x1 - rim):
-        mesh.box(x, x + rim, outer_y0, outer_y1, z + 0.010, z + 0.061, edge)
-    for y in (outer_y0, outer_y1 - rim):
-        mesh.box(
-            outer_x0 + rim - 0.002,
-            outer_x1 - rim + 0.002,
-            y,
-            y + rim,
-            z + 0.011,
-            z + 0.059,
-            edge,
-        )
-    fold = Mesh()
-    fold.box(-0.103, 0.103, -0.062, 0.062, z + 0.019, z + 0.045, edge)
-    fold.box(-0.066, 0.066, -0.037, 0.037, z + 0.044, z + 0.053, base)
-    mesh.add(fold.transformed(-18, dx=cx, dy=cy))
-    red = MATERIALS["stack"] + "_petal"
-    images[red] = Image.new("RGBA", (4, 4), (154, 53, 57, 255))
-    for dx, dy, height in (
-        (-0.052, 0.020, 0.052),
-        (0.101, -0.078, 0.058),
-        (-0.141, 0.091, 0.057),
-    ):
-        mesh.ellipsoid(cx + dx, cy + dy, z + height, 0.016, 0.010, 0.004, red, 6, 2)
+    # The folded collar rises at the back and closes into a V at the front.
+    for direction in (-1, 1):
+        local = [
+            (-0.13, direction * 0.093, 0.008),
+            (-0.12, direction * 0.050, 0.065),
+            (0.135, 0, 0.012),
+            (0.11, direction * 0.048, 0.005),
+        ]
+        corners = [(cx + x, cy + y, z + h) for x, y, h in local]
+        if direction < 0:
+            corners.reverse()
+        upper = corners
+        lower = [(x, y, zz - 0.008) for x, y, zz in upper]
+        if (
+            np.cross(np.subtract(upper[1], upper[0]), np.subtract(upper[2], upper[0]))[
+                2
+            ]
+            < 0
+        ):
+            upper = upper[::-1]
+            lower = lower[::-1]
+        for tri in ((0, 1, 2), (0, 2, 3)):
+            face([upper[k] for k in tri])
+            face([lower[k] for k in reversed(tri)])
+        for j in range(4):
+            k = (j + 1) % 4
+            face([lower[j], lower[k], upper[k], upper[j]])
 
 
-def _plant(mesh):
-    # Branch control points are measured in the source projection, then solved at
-    # explicit elevations so every stem remains a true, joined 3-D tube.
+def _plant(mesh, image, values):
     paths = [
-        [(34, 131, 1.252), (35, 117, 1.40), (36, 102, 1.55), (35, 84, 1.76)],
-        [(35, 119, 1.39), (31, 112, 1.47), (26, 101, 1.55), (22, 94, 1.63)],
-        [(35, 113, 1.49), (46, 106, 1.54), (58, 103, 1.60), (65, 101, 1.62)],
-        [(35, 108, 1.52), (45, 99, 1.62), (52, 93, 1.68)],
-        [(35, 106, 1.55), (30, 97, 1.62), (27, 91, 1.68)],
-        [(36, 95, 1.66), (45, 94, 1.69), (52, 94, 1.69)],
-        [(26, 101, 1.54), (22, 100, 1.57), (21, 97, 1.60)],
-        [
-            (35, 117, 1.40),
-            (42, 117, 1.40),
-            (50, 118, 1.39),
-            (58, 118, 1.385),
-            (66, 119, 1.375),
-        ],
-        [(36, 102, 1.55), (41, 105, 1.512), (45, 104, 1.522), (51, 104, 1.527)],
+        [(19, 51), (21, 43), (21, 39), (19, 30), (19, 22), (20, 17), (19, 8), (19, 3)],
+        [(20, 19), (23, 16), (26, 13)],
+        [(19, 31), (19, 18), (21, 10)],
+        [(21, 43), (17, 38), (14, 35), (11, 31)],
+        [(21, 47), (24, 37), (27, 31), (29, 25), (31, 19)],
+        [(27, 31), (30, 29), (35, 27), (39, 24)],
+        [(21, 46), (27, 43), (31, 39), (34, 34)],
+        [(30, 40), (35, 36), (40, 33)],
+        [(20, 48), (26, 45), (33, 43), (40, 41), (46, 40), (52, 40)],
     ]
+
+    def point(x, y, depth):
+        sx, sy = x + values[4] + 0.5, y + values[5] + 0.5
+        return _source_point(sx, sy, (224 + 32 * depth - sy) / K)
+
     supported = []
-    root = (-0.1605, 0.3165, SURFACE_Z + 0.082)
+    root = (-0.1605, 0.3165, SURFACE_Z + 0.34)
     for index, path in enumerate(paths):
-        points = [_source_point(x, y, z) for x, y, z in path]
-        anchor = root if not supported else _nearest_path_point(points[0], supported)
-        if math.dist(anchor, points[0]) > 0.002:
-            points.insert(0, anchor)
-        _tube_path(mesh, points, 0.0074 if index == 0 else 0.0055, MATERIALS["wood"], 5)
-        supported.extend(zip(points, points[1:]))
-    leaves = [
-        (41.5, 117.1, 15),
-        (58.6, 118.3, 10),
-        (29.5, 118.0, 10),
-        (39.1, 121.1, 9),
-        (48.1, 112.8, 8),
-        (44.5, 98.5, 8),
-        (25.5, 110.5, 8),
-        (33.4, 82.9, 7),
-        (29.6, 113.3, 7),
-        (64.8, 119.2, 6),
-        (51.5, 104.0, 6),
-        (46.2, 125.2, 6),
-        (44.7, 103.7, 6),
-        (41.3, 105.5, 6),
-        (34.5, 89.5, 6),
-        (54.0, 122.0, 5),
-        (53.2, 113.2, 5),
-        (46.8, 108.4, 5),
-        (40.2, 91.6, 5),
-        (31.6, 95.8, 5),
-        (39.0, 110.5, 4),
-    ]
-    for index, (sx, sy, area) in enumerate(leaves):
-        z = 1.252 + (131 - sy) * 0.0102 + 0.072 * math.sin(index * 2.399963)
-        center = _source_point(sx, sy, z)
-        nearest = _nearest_path_point(center, supported)
-        if math.dist(nearest, center) > 0.002:
-            _tube(mesh, nearest, center, 0.0045, MATERIALS["wood"], 4)
-        radius = 0.019 + 0.0014 * math.sqrt(area)
-        _ellipsoid(mesh, center, (radius, radius * 0.63, 0.010), MATERIALS["red"], 5, 2)
+        guess = point(*path[0], sum(root[:2]))
+        anchor = _nearest_path_point(guess, supported) if supported else root
+        points = [anchor]
+        for j, (x, y) in enumerate(path):
+            depth = sum(anchor[:2]) + 0.13 * math.sin(1.8 * index + 0.5) * j / (
+                len(path) - 1
+            )
+            q = point(x, y, depth)
+            if math.dist(q, points[-1]) > 0.001:
+                points.append(q)
+        _tube_path(mesh, points, 0.012 if index == 0 else 0.008, MATERIALS["wood"], 6)
+        supported.extend(itertools.pairwise(points))
+
+    buds = set()
+    for y in range(48):
+        for x in range(54):
+            red, green, blue, alpha = image.getpixel((x, y))
+            if alpha >= 128 and red > green * 1.5 and blue > green * 1.02:
+                buds.add((x, y))
+    while buds:
+        component = {min(buds)}
+        pending = list(component)
+        buds -= component
+        while pending:
+            x, y = pending.pop()
+            adjacent = {
+                (x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+            } & buds
+            buds -= adjacent
+            component.update(adjacent)
+            pending.extend(adjacent)
+        xs, ys = zip(*component)
+        x, y = sum(xs) / len(xs), sum(ys) / len(ys)
+        nearest = _nearest_path_point(point(x, y, sum(root[:2])), supported)
+        tip = point(x, y, sum(nearest[:2]) + 0.015)
+        if math.dist(nearest, tip) > 0.002:
+            _tube(mesh, nearest, tip, 0.004, MATERIALS["wood"], 5)
+        radius = max(0.012, (max(xs) - min(xs) + 1) / 175)
+        height = max(0.014, (max(ys) - min(ys) + 1) / 152)
+        _ellipsoid(mesh, tip, (radius, radius * 0.78, height), MATERIALS["red"], 8, 3)
 
 
 def _nearest_path_point(target, segments):
@@ -383,24 +396,33 @@ def _nearest_path_point(target, segments):
 
 
 def _petals(mesh):
-    for sx, sy, radius in (
-        (20.3, 159.4, 0.006),
-        (16.8, 156.4, 0.005),
-        (50.0, 157.0, 0.005),
-        (58.8, 160.8, 0.005),
-        (54.2, 162.4, 0.005),
-        (44.5, 148.0, 0.004),
+    for sx, sy, angle in (
+        (20.8, 159.9, 0.84),
+        (17.2, 156.9, -0.35),
+        (50.6, 157.1, -0.92),
+        (59.2, 161.2, 0.60),
+        (54.5, 163.0, -0.18),
+        (44.9, 148.5, 1.15),
     ):
-        x, y, _ = _source_point(sx, sy, SURFACE_Z)
-        mesh.box(
-            x - radius * 1.35,
-            x + radius * 1.30,
-            y - radius * 0.72,
-            y + radius * 0.68,
-            SURFACE_Z,
-            SURFACE_Z + radius * 0.53,
-            MATERIALS["red"],
-        )
+        footprint = []
+        for i in range(6):
+            u = 2.0 * math.cos(i * math.tau / 6)
+            v = 1.1 * math.sin(i * math.tau / 6)
+            footprint.append(
+                _source_point(
+                    sx + u * math.cos(angle) - v * math.sin(angle),
+                    sy + u * math.sin(angle) + v * math.cos(angle),
+                    SURFACE_Z,
+                )
+            )
+        upper = [(x, y, z + 0.006) for x, y, z in footprint]
+        _face(mesh, footprint, MATERIALS["red"], (0, 0, -1))
+        _face(mesh, upper, MATERIALS["red"], (0, 0, 1))
+        for i in range(6):
+            j = (i + 1) % 6
+            _face(
+                mesh, [footprint[i], footprint[j], upper[j], upper[i]], MATERIALS["red"]
+            )
 
 
 def _finish_images(image, values):
@@ -471,11 +493,11 @@ def make(owner, name, props, values, image, images, source_art=None):
     for key, texture in _finish_images(image, values).items():
         images.setdefault(key, texture)
     mesh = Mesh()
-    _record_stack(mesh, images)
+    _record_stack(mesh, image, values, images)
     _vase(mesh)
-    _plant(mesh)
+    _plant(mesh, image, values)
     _petals(mesh)
     return (
         mesh,
-        "Estate Ro-Miku record-box still life: layered open sleeves, hollow supported vase, joined branching stems, finite red blossoms and floor-resting petals",
+        "Estate Ro-Miku record-box still life: layered folded linens with raised collar, hollow supported vase, joined branching stems, finite red blossoms and floor-resting petals",
     )
