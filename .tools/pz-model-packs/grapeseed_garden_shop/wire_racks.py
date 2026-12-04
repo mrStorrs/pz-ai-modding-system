@@ -5,13 +5,13 @@ from PIL import Image
 
 from model_geometry import Mesh
 from source_fit import K, source_canvas
-from . import flower_display
+from . import flower_display, patterned_vases
 from .nursery_pallet import position
 from .pale_planter import filled_field, finish
 
 
 # Near foot is the common origin of the long and short edges.
-FRAMES = {32: ((63.5,183.5), False), 33: ((42.5,173.5), True)}
+FRAMES = {32: ((63.5,183.5), False), 33: ((42.5,173.5), True), 36: ((62.5,183.5), False)}
 # Distances along and across the deck from the near foot.
 FLOWERS = {
     32: (((.565,.120),(.331,.118),(.099,.132)), ((.568,.125),(.334,.125),(.099,.151))),
@@ -86,8 +86,15 @@ def make(idx,props,values,image,art,materials):
     z=int(props["Surface"])*2.4494896/96
     near,_=FRAMES[idx]
     key=f"garden_wire_{idx}"
-    materials[key]=wire_material(source_canvas(values,image),int(near[0]),int(near[1]))
+    canvas=source_canvas(values,image)
+    materials[key]=wire_material(canvas,int(near[0]),int(near[1]))
     mesh,point,slat_rise=frame(idx,z,key)
+    if idx==36:
+        unit=patterned_vases.make(canvas,materials)
+        for along,across in ((.5532,.1673),(.1463,.1510)):
+            x,y,h=point(along,across,27+slat_rise*K)
+            mesh.add(unit.transformed(dx=x,dy=y,dz=h))
+        return mesh,"Painted wire rack with two blue-banded ceramic vases of orange flowers"
     unit=rack_flowers(art,materials)
     # Shorter stems on the lower tier leave room under the upper deck.
     unit.faces=[([(x*.93,y*.93,h) for x,y,h in vertices],mat,uv)

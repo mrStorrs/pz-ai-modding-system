@@ -76,9 +76,9 @@ def fixture(m,n,tabletop):
     west=n in (35,37)
     rx,ry=(.180,.362) if west else (.362,.180)
     u,v={34:(73,173),35:(73,183),
-         36:(50,184),37:(54,174)}[n]
+         37:(54,174)}[n]
     dx,dy,_=position(u,v-(rx+ry)*32-1,z)
-    upper={34:.407,35:.405,36:.393,37:.416}[n]
+    upper={34:.407,35:.405,37:.416}[n]
     levels=(.072,upper)
     for x in (-rx,rx):
         for y in (-ry,ry):
@@ -109,7 +109,6 @@ def fixture(m,n,tabletop):
     pots = {
         34: ((60,108,8,.149,1),),
         35: ((55,125,7,.14,1),(65,132,8,.15,1),(80,123,8,.15,1),(94,117,8,.15,1)),
-        36: ((38,113,11,.233,1),(64,126,11,.232,1)),
         37: (),
     }
     roots=[]
@@ -233,7 +232,7 @@ def make(owner,name,props,values,image,materials,art):
         return wood_shelves.make(name,values,image,art,materials)
     elif n in wire_racks.FRAMES:
         return wire_racks.make(n,props,values,image,art,materials)
-    elif n in (34,35,36,37):
+    elif n in (34,35,37):
         roots=fixture(m,n,tabletop)
         description="Physical open shelving with fitted supports, tiered shelves and individually seated stock"
     elif n in (42,43,44,45):
