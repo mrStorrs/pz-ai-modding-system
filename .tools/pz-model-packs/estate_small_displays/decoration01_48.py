@@ -2,9 +2,8 @@
 
 import hashlib
 import math
-from collections import deque
 
-from PIL import Image, ImageDraw
+from PIL import Image
 from model_geometry import Mesh
 
 OWNER = "Estate 39"
@@ -29,8 +28,8 @@ TRAY_T = 0.038
 RIM_H = 0.024
 RIM_T = 0.027
 CHAMFER = 0.026
-POT_X, POT_Y = 0.0, -0.15
-CUP_CENTERS = ((-0.31, 0.10), (0.0, 0.10), (0.31, 0.10))
+POT_X, POT_Y = -0.045, -0.018
+CUP_CENTERS = ((-0.283, 0.104), (0.180, 0.106), (0.282, -0.084))
 POT_BODY_H = 0.26
 POT_BODY_PROFILE = (
     (0.000, 0.085),
@@ -46,18 +45,6 @@ WOOD_FALLBACK = (139, 94, 52)
 BLUE_FALLBACK = (45, 88, 164)
 PREFIX = "estate_md_wtp_"
 _SOURCE_CACHE = {}
-
-
-def _project(point):
-    x, y, z = point
-    return 64 + 64 * (x - y), 224 + 32 * (x + y) - 78.383666 * z
-
-
-def _rotate(point, degrees):
-    x, y, z = point
-    angle = math.radians(degrees)
-    c, s = round(math.cos(angle)), round(math.sin(angle))
-    return x * c - y * s, x * s + y * c, z
 
 
 def _canvas(values, crop):
@@ -91,140 +78,6 @@ def _sources(source_art):
         }
     _SOURCE_CACHE[key] = result
     return result
-
-
-def _source_anchor(mesh, source):
-    points = [point for face, _, _ in mesh.faces for point in face]
-    turn = TURNS[source["facing"]]
-    projected = [_project(_rotate(point, turn)) for point in points]
-    bounds = (
-        source["canvas"]
-        .getchannel("A")
-        .point(lambda a: 255 if a >= 128 else 0)
-        .getbbox()
-    )
-    du = (
-        bounds[0]
-        + bounds[2]
-        - min(p[0] for p in projected)
-        - max(p[0] for p in projected)
-    ) / 2
-    dv = (
-        bounds[1]
-        + bounds[3]
-        - min(p[1] for p in projected)
-        - max(p[1] for p in projected)
-    ) / 2
-    a, b = du / 64, dv / 32
-    source["anchor"] = ((a + b) / 2, (b - a) / 2)
-
-
-def _source_sample(source, point, turn=None):
-    facing = source["facing"]
-    turn = TURNS[facing] if turn is None else turn
-    dx, dy = source["anchor"]
-    p = _rotate(point, turn)
-    u, v = _project((p[0] + dx, p[1] + dy, p[2]))
-    x, y = int(math.floor(u)), int(math.floor(v))
-    canvas = source["canvas"]
-    if 0 <= x < canvas.width and 0 <= y < canvas.height:
-        sample = canvas.getpixel((x, y))
-        if sample[3] >= 64:
-            return sample
-    return None
-
-
-def _is_wood(sample):
-    r, g, b = sample[:3]
-    return r > g * 1.08 and g > b * 1.03 and r - b > 30
-
-
-def _is_tea(sample):
-    r, g, b = sample[:3]
-    return g > b * 1.02 and r > b * 1.05 and min(r, g, b) > 110 and r - b < 90
-
-
-def _face_normal_ok(normal, facing, turn=None):
-    q = _rotate(normal, TURNS[facing] if turn is None else turn)
-    return q[2] > 0.08 or q[0] * 0.6123724357 + q[1] * 0.6123724357 > 0.005
-
-
-def _nearest_fill(image, valid, fallback):
-    width, height = image.size
-    pixels = image.load()
-    todo = deque()
-    seen = bytearray(width * height)
-    for y in range(height):
-        for x in range(width):
-            if valid(x, y):
-                todo.append((x, y))
-                seen[y * width + x] = 1
-    if not todo:
-        return Image.new("RGBA", image.size, fallback + (255,))
-    while todo:
-        x, y = todo.popleft()
-        color = pixels[x, y]
-        for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
-            if 0 <= nx < width and 0 <= ny < height:
-                index = ny * width + nx
-                if not seen[index]:
-                    pixels[nx, ny] = color
-                    seen[index] = 1
-                    todo.append((nx, ny))
-    return image
-
-
-def _projected_texture(
-    images,
-    key,
-    size,
-    point_at_uv,
-    normal_at_uv,
-    sources,
-    preferred_name,
-    category,
-    fallback,
-    source_turns=None,
-    fill_missing=True,
-):
-    if key in images:
-        return key
-    texture = Image.new("RGBA", size, fallback + (255,))
-    pixels = texture.load()
-    valid = bytearray(size[0] * size[1])
-    for py in range(size[1]):
-        for px in range(size[0]):
-            u, v = (px + 0.5) / size[0], (py + 0.5) / size[1]
-            point = point_at_uv(u, v)
-            normal = normal_at_uv(u, v)
-            candidates = []
-            for candidate_name, source in sources.items():
-                turn = (source_turns or {}).get(candidate_name)
-                if normal is not None and not _face_normal_ok(
-                    normal, source["facing"], turn
-                ):
-                    continue
-                sample = _source_sample(source, point, turn)
-                if sample is not None and category(sample):
-                    candidates.append(
-                        (
-                            candidate_name == preferred_name,
-                            sample[3],
-                            candidate_name,
-                            sample,
-                        )
-                    )
-            if candidates:
-                _, _, _, sample = max(
-                    candidates,
-                    key=lambda item: (item[0], item[1], item[2]),
-                )
-                pixels[px, py] = sample[:3] + (255,)
-                valid[py * size[0] + px] = 1
-    if fill_missing:
-        _nearest_fill(texture, lambda x, y: bool(valid[y * size[0] + x]), fallback)
-    images[key] = texture
-    return key
 
 
 def _uniform(images, key, rgb, size=(8, 8)):
@@ -372,7 +225,7 @@ def _teapot_body(mesh, keys):
         profile,
         14,
         keys["pot_body"],
-        lambda zz: (zz - z) / body_h,
+        lambda zz: 1 - (zz - z) / body_h,
         keys["pot_cap"],
     )
 
@@ -419,7 +272,7 @@ def _cup(mesh, keys, x, y, ordinal):
                 for i in range(10)
             ]
         )
-    low_uv = lambda zz: max(0.0, min(1.0, (zz - z) / h))
+    low_uv = lambda zz: 1 - max(0.0, min(1.0, (zz - z) / h))
     mesh.face(
         list(reversed(rows[0])),
         cup_floor,
@@ -461,7 +314,7 @@ def _cup(mesh, keys, x, y, ordinal):
         ],
     )
     # Pale tea is a finite, closed shallow volume seated on the cup's interior floor.
-    tea_z0, tea_z1, tea_r = z + 0.036, z + 0.097, 0.045
+    tea_z0, tea_z1, tea_r = z + 0.037, z + 0.104, 0.058
     _lathe(
         mesh,
         x,
@@ -753,119 +606,63 @@ def _make_keys(name):
     }
 
 
-def _porcelain_pattern(images, key, pot):
-    width, height = 128, 80
-    enamel = Image.new("RGBA", (width, height), (*PORCELAIN_FALLBACK, 255))
-    paint = ImageDraw.Draw(enamel)
-    blue = (*BLUE_FALLBACK, 255)
-    navy = (34, 66, 122, 255)
-    paint.rectangle((0, 8, width - 1, 13 if pot else 24), fill=blue)
-    paint.rectangle((0, 72, width - 1, 74), fill=(169, 144, 108, 255))
-    for center in (32, 96):
-        for angle in (0.57, 2.48, 3.88, 5.64):
-            ux, uy = math.cos(angle), math.sin(angle)
-            cx, cy = center + ux * 13, 44 + uy * 13
-            points = []
-            for k in range(20):
-                sweep = math.tau * k / 20
-                major = (11 if pot else 8) * math.cos(sweep)
-                minor = (5 if pot else 4) * math.sin(sweep)
-                points.append((cx + ux * major - uy * minor, cy + uy * major + ux * minor))
-            paint.polygon(points, fill=blue)
-        paint.ellipse((center - 3, 41, center + 3, 47), fill=navy)
-    images[key] = enamel.resize((64, 40), Image.Resampling.LANCZOS)
-
-
 def _paint_textures(images, name, keys, sources):
-    zfloor = BASE_Z + TRAY_T
-    zrim = zfloor + RIM_H
-
-    def tray_point(u, v):
-        return (
-            (u - 0.5) * (TRAY_W - 2 * RIM_T),
-            (v - 0.5) * (TRAY_D - 2 * RIM_T),
-            zfloor,
-        )
-
-    _projected_texture(
-        images,
-        keys["tray_top"],
-        (128, 64),
-        tray_point,
-        lambda u, v: (0, 0, 1),
-        sources,
-        name,
-        _is_wood,
-        WOOD_FALLBACK,
-    )
-
-    def tray_rim_point(u, v):
-        return ((u - 0.5) * TRAY_W, (v - 0.5) * TRAY_D, zrim)
-
-    _projected_texture(
-        images,
-        keys["tray_rim"],
-        (96, 48),
-        tray_rim_point,
-        lambda u, v: (0, 0, 1),
-        sources,
-        name,
-        _is_wood,
-        WOOD_FALLBACK,
-    )
-
-    def tray_side_point(u, v):
-        return ((u - 0.5) * TRAY_W, -TRAY_D / 2, zfloor + v * RIM_H)
-
-    _projected_texture(
-        images,
-        keys["tray_side"],
-        (96, 16),
-        tray_side_point,
-        lambda u, v: (0, -1, 0),
-        sources,
-        name,
-        _is_wood,
-        (92, 57, 31),
-    )
-    _uniform(images, keys["tray_inner"], (105, 68, 37))
-    _uniform(images, keys["tray_bottom"], (68, 46, 27))
-    _uniform(images, keys["pot_cap"], PORCELAIN_FALLBACK)
-    _uniform(images, keys["handle"], PORCELAIN_FALLBACK)
-    _uniform(images, keys["spout"], PORCELAIN_FALLBACK)
-    _uniform(images, keys["spout_inner"], (38, 37, 35))
-    _uniform(images, keys["spout_rim"], PORCELAIN_FALLBACK)
-    _uniform(images, keys["spout_root"], PORCELAIN_FALLBACK)
-    _uniform(images, keys["lid_white"], PORCELAIN_FALLBACK)
-    _uniform(images, keys["lid_blue"], BLUE_FALLBACK)
-    _uniform(images, keys["knob"], (136, 102, 70))
-    _porcelain_pattern(images, keys["pot_body"], pot=True)
-    for ordinal, (cx, cy) in enumerate(CUP_CENTERS):
-        body_key, inner_key, liquid_key = (
-            keys[f"cup_body{ordinal}"],
-            keys[f"cup_inner{ordinal}"],
-            keys[f"tea{ordinal}"],
-        )
-        _uniform(images, keys[f"cup_rim{ordinal}"], PORCELAIN_FALLBACK)
-        _uniform(images, keys[f"cup_inner_floor{ordinal}"], (190, 188, 159))
-
-        _porcelain_pattern(images, body_key, pot=False)
-        _uniform(images, inner_key, (210, 205, 182))
-        _projected_texture(
-            images,
-            liquid_key,
-            (24, 24),
-            lambda u, v, cx=cx, cy=cy: (
-                cx + 0.045 * (u * 2 - 1),
-                cy + 0.045 * (v * 2 - 1),
-                zfloor + 0.097,
-            ),
-            lambda u, v: (0, 0, 1),
-            sources,
-            name,
-            _is_tea,
-            (190, 187, 156),
-        )
+    # The source-facing glaze and timber strips are free of neighbouring cups or shadows.
+    donor = sources["robin_decoration01_49"]["canvas"].crop((33, 113, 111, 172))
+    fields = {
+        "tray_top": ((29, 36), (4, 2), (-1, 2)),
+        "tray_rim": ((8, 30), (6, 3), (-1, 1)),
+        "tray_side": ((6, 35), (8, 4), (0, 1)),
+        "tray_bottom": ((6, 35), (8, 4), (0, 1)),
+        "tray_inner": ((8, 30), (6, 3), (-1, 1)),
+    }
+    for dest, (origin, across, down) in fields.items():
+        field = Image.new("RGBA", (24, 12))
+        for y in range(12):
+            for x in range(24):
+                pt = tuple(
+                    round(origin[k] + across[k] * x / 23 + down[k] * y / 11)
+                    for k in (0, 1)
+                )
+                pixel = donor.getpixel(pt)
+                assert pixel[3] == 255 and pixel[0] >= pixel[2], (dest, pt, pixel)
+                field.putpixel((x, y), pixel)
+        images[keys[dest]] = field
+    for dest, pt in {
+        "pot_cap": (42, 15),
+        "handle": (18, 7),
+        "spout": (48, 14),
+        "spout_inner": (56, 13),
+        "spout_rim": (54, 12),
+        "spout_root": (44, 16),
+        "lid_white": (36, 7),
+        "lid_blue": (38, 9),
+        "knob": (37, 4),
+    }.items():
+        _uniform(images, keys[dest], donor.getpixel(pt)[:3])
+    for pot in (True, False):
+        patch = donor.crop((26, 16, 40, 30) if pot else (41, 39, 50, 46))
+        mark = Image.new("RGBA", patch.size)
+        for y in range(patch.height):
+            for x in range(patch.width):
+                red, green, blue, alpha = patch.getpixel((x, y))
+                if blue > red + 15 and blue > green + 4:
+                    mark.putpixel((x, y), (red, green, blue, 255))
+        glaze = Image.new("RGBA", (144, 44), donor.getpixel((42, 16))[:3] + (255,))
+        pigment = mark.resize((34, 26) if pot else (28, 22), Image.Resampling.NEAREST)
+        for x in (6, 54, 102):
+            glaze.alpha_composite(pigment, (x, 11))
+        if pot:
+            images[keys["pot_body"]] = glaze
+        else:
+            for i in range(3):
+                images[keys[f"cup_body{i}"]] = glaze
+                _uniform(images, keys[f"cup_rim{i}"], donor.getpixel((42, 16))[:3])
+                _uniform(images, keys[f"cup_inner{i}"], (212, 209, 181))
+                _uniform(images, keys[f"cup_inner_floor{i}"], (179, 179, 139))
+                images[keys[f"tea{i}"]] = (
+                    donor.crop((22, 26, 26, 28)).convert("RGB").convert("RGBA")
+                )
 
 
 def _pivot_turn(mesh, degrees):
@@ -899,14 +696,16 @@ def make(owner, name, props, values, image, images, source_art=None):
     sources = _sources(source_art)
     keys = _make_keys(name)
     mesh = build_geometry(keys, TEA_TURNS[NAMES[name]])
-    for source in sources.values():
-        source_mesh = build_geometry(keys, TEA_TURNS[source["facing"]])
-        _source_anchor(source_mesh, source)
     _paint_textures(images, name, keys, sources)
     facing = NAMES[name]
-    source = sources[name]
-    dx, dy = source["anchor"]
-    mesh = mesh.transformed(TURNS[facing], dx=dx, dy=dy)
+    # Both occupied tea service tiles sit on the matching Surface=24 MB-LT counter.
+    dx, dy = {
+        "E": (-0.1953125, -0.0234375),
+        "S": (-0.0390625, -0.1796875),
+        "W": (0.1171875, -0.0234375),
+        "N": (-0.0390625, 0.1328125),
+    }[facing]
+    mesh = mesh.transformed(TURNS[facing], dx=dx, dy=dy, dz=48 / 78.383666 - BASE_Z)
     return (
         mesh,
         "Source-reconstructed wooden serving tray with one lidded blue-and-white porcelain teapot, a hollow spout and loop handle, and three tea-filled porcelain cups",
