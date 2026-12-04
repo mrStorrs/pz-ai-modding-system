@@ -49,6 +49,11 @@ Follow these steps for every new or rebuilt family. The rules below and
    trestles of front and rear plank legs, hinge caps, lamps, front sign, rear
    board". Count legs, shelves and rails before designing geometry. A plausible
    outline with the wrong structure is a failed model.
+   For paint, trim or attachments on another object, identify the host sprite
+   from the placed tile stack. Resolve its binding across the active Viewpoint
+   packs, including third-party packs enabled in the live profile. Render the
+   finish on that host from both sides with depth testing. Use the native
+   fallback for comparisons only when the host has no active replacement.
 2. **Build one assembly in world space.** Write a parametric canonical model
    (named dimensions in tile units, origin at the tile centre, Z up) made of
    closed, supported solids. Derive the other facings by turning that assembly;
