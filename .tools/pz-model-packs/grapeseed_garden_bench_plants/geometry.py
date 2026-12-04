@@ -358,6 +358,9 @@ def make(owner,name,props,values,image,materials,art):
     if name==STRANGE:
         root=plant_pot(m,(58,194,20,235,"terra"))
         return finish_plant(m,root,values,image,materials)
+    if n==0:
+        from .violet_shoots import make as violet_trough
+        return violet_trough(name,values,image,materials)
     if n<8:
         roots=bench(m,n in (0,2,4,6))
         description="four-legged wooden garden bench with raised planting tray and individual supported leaves"
