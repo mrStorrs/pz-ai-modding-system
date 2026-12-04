@@ -7,7 +7,6 @@ from model_geometry import Mesh
 
 PREFIX = "estate_longyue_record_box_"
 PAGE = (128, 256)
-SCREEN_CAMERA = (0.519615, 0.69282, 0.5)
 TABLETOP_Z = 34 / 96 * 2.4494896
 FACING_TURNS = {"S": 0, "E": 270, "N": 180, "W": 90}
 
@@ -18,7 +17,9 @@ def record_cover_art(canvas, facing):
         if facing == "E"
         else (61, 121, 61, 140, 85, 128, 85, 109)
     )
-    return canvas.transform((25, 22), Image.Transform.QUAD, quad, Image.Resampling.BILINEAR)
+    return canvas.transform(
+        (25, 22), Image.Transform.QUAD, quad, Image.Resampling.BILINEAR
+    )
 
 
 def crop_projected_art(mesh, images, material):
@@ -36,21 +37,17 @@ def crop_projected_art(mesh, images, material):
     images[material] = image.crop((left, top, right, bottom))
     for i in faces:
         points, key, uv = mesh.faces[i]
-        mesh.faces[i] = (points, key, [
-            ((s * width - left) / (right - left - 1), (t * height - top) / (bottom - top - 1))
-            for s, t in uv
-        ])
-
-
-def _solid(images, image, values, name, role, color):
-    key = PREFIX + name + "_" + role
-    canvas = Image.new("RGBA", PAGE, tuple(color) + (255,))
-    source = Image.new("RGBA", PAGE, (0, 0, 0, 0))
-    source.alpha_composite(image.convert("RGBA"), (values[4], values[5]))
-    canvas.alpha_composite(source)
-    canvas.putalpha(255)
-    images[key] = canvas
-    return key
+        mesh.faces[i] = (
+            points,
+            key,
+            [
+                (
+                    (s * width - left) / (right - left - 1),
+                    (t * height - top) / (bottom - top - 1),
+                )
+                for s, t in uv
+            ],
+        )
 
 
 def _flat(images, name, role, rgb):
@@ -115,7 +112,7 @@ def _flower(mesh, x, y, stem_base, z, purple, pale, stem, leaf, seed):
     _tube(mesh, (x, y, stem_base), tip, 0.008, stem, 6)
     for i in range(3):
         angle = math.tau * (i / 3 + seed * 0.11)
-        height = z - 0.09 + i * 0.025
+        height = z - 0.105 + i * 0.025
         t = (height - stem_base) / (z - stem_base)
         a = (x + direction[0] * t, y + direction[1] * t, height)
         b = (
@@ -123,7 +120,8 @@ def _flower(mesh, x, y, stem_base, z, purple, pale, stem, leaf, seed):
             a[1] + math.sin(angle) * 0.065,
             a[2] + 0.02,
         )
-        _tube(mesh, a, b, 0.014, leaf, 6)
+        mesh.segment(a, b, 0.005, stem, sides=5)
+        mesh.ellipsoid(*b, 0.038, 0.028, 0.02, leaf, sides=6, rings=2)
     for i in range(5):
         angle = math.tau * i / 5
         petal_center = (
@@ -148,30 +146,6 @@ def _orient(mesh, facing):
     return out
 
 
-def _center_on_source(mesh, image, values):
-    alpha = image.getchannel("A")
-    bbox = alpha.getbbox()
-    target_u = values[4] + (bbox[0] + bbox[2]) / 2
-    target_v = (
-        values[5] + (bbox[1] + bbox[3]) / 2 - 1
-    )  # Correct the visible-mask centroid against vertex-bounds centering.
-    projected = [
-        (
-            64 + 64 * (x - y),
-            224 + 32 * (x + y) - 78.383666 * z,
-        )
-        for face, _, _ in mesh.faces
-        for x, y, z in face
-    ]
-    lo_u, hi_u = min(p[0] for p in projected), max(p[0] for p in projected)
-    lo_v, hi_v = min(p[1] for p in projected), max(p[1] for p in projected)
-    du, dv = target_u - (lo_u + hi_u) / 2, target_v - (lo_v + hi_v) / 2
-    dx, dy = (du / 64 + dv / 32) / 2, (dv / 32 - du / 64) / 2
-    for i, (face, material, uv) in enumerate(mesh.faces):
-        mesh.faces[i] = ([(x + dx, y + dy, z) for x, y, z in face], material, uv)
-    return dx, dy
-
-
 def _fit_source_proportions(mesh):
     xy_scale, height_scale = 1.08, 1.28
     for i, (face, material, uv) in enumerate(mesh.faces):
@@ -189,34 +163,22 @@ def _fit_source_proportions(mesh):
         )
 
 
-def _projected_finish(mesh, role_keys, album, album_art, facing):
-    for index, (points, material, _uv) in enumerate(mesh.faces):
-        if material not in role_keys:
-            continue
-        a, b, c = points[:3]
-        ab = tuple(b[i] - a[i] for i in range(3))
-        ac = tuple(c[i] - a[i] for i in range(3))
-        normal = (
-            ab[1] * ac[2] - ab[2] * ac[1],
-            ab[2] * ac[0] - ab[0] * ac[2],
-            ab[0] * ac[1] - ab[1] * ac[0],
-        )
-        if sum(normal[i] * SCREEN_CAMERA[i] for i in range(3)) <= 1e-9:
-            continue
-        if material == album:
-            if normal[0 if facing == "E" else 1] > 1e-9:
-                mesh.faces[index] = (points, album_art, ((0, 1), (0, 0), (1, 0), (1, 1)))
-            continue
-        page_uv = []
-        for x, y, z in points:
-            u = 64 + 64 * (x - y)
-            v = 224 + 32 * (x + y) - 78.383666 * z
-            if not (0.5 <= u <= 127.5 and 0.5 <= v <= 255.5):
-                page_uv = []
-                break
-            page_uv.append(((u - 0.5) / 127, (v - 0.5) / 255))
-        if page_uv:
-            mesh.faces[index] = (points, role_keys[material], page_uv)
+def _album_finish(mesh, cover, album_art, facing):
+    axis = 0 if facing == "E" else 1
+    for index, (points, material, _) in enumerate(mesh.faces):
+        if material == cover and all(
+            abs(p[axis] - points[0][axis]) < 1e-8 for p in points
+        ):
+            a, b, c = points[:3]
+            ab = tuple(q - p for p, q in zip(a, b))
+            ac = tuple(q - p for p, q in zip(a, c))
+            i, j = (axis + 1) % 3, (axis + 2) % 3
+            if ab[i] * ac[j] - ab[j] * ac[i] > 0:
+                mesh.faces[index] = (
+                    points,
+                    album_art,
+                    ((0, 1), (0, 0), (1, 0), (1, 1)),
+                )
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -236,31 +198,76 @@ def make(owner, name, props, values, image, images, source_art=None):
     leaf = _flat(images, name, "leaf", (66, 87, 44))
     flower = _flat(images, name, "flower", (173, 97, 162))
     flower_center = _flat(images, name, "flower_center", (237, 207, 146))
-    can = _flat(images, name, "can", (225, 207, 160))
     can_top = _flat(images, name, "can_top", (194, 194, 183))
+
+    canvas = Image.new("RGBA", PAGE)
+    canvas.alpha_composite(image.convert("RGBA"), (values[4], values[5]))
+    canonical = (
+        canvas if facing == "E" else canvas.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    )
+    for key, quad in (
+        (body, (63, 143, 63, 154, 89, 142, 89, 131)),
+        (planter, (16, 147, 16, 157, 29, 164, 29, 154)),
+    ):
+        images[key] = (
+            canonical.transform(
+                (24, 10), Image.Transform.QUAD, quad, Image.Resampling.NEAREST
+            )
+            .convert("RGB")
+            .convert("RGBA")
+        )
+    edges = []
+    for index, (u, v) in enumerate(
+        ((64, 99), (59, 102), (53, 105), (48, 107), (42, 110))
+    ):
+        key = PREFIX + name + f"_printed_edge_{index}"
+        images[key] = (
+            canonical.transform(
+                (28, 3),
+                Image.Transform.QUAD,
+                (u, v, u - 2, v + 1, u + 19, v + 12, u + 21, v + 11),
+                Image.Resampling.NEAREST,
+            )
+            .convert("RGB")
+            .convert("RGBA")
+        )
+        edges.append(key)
 
     mesh = Mesh()
     base_z = TABLETOP_Z
     # A hollow, open-top teal storage box provides a real floor and continuous walls.
-    _hollow_box(mesh, 0, 0, 0.58, 0.36, base_z, base_z + 0.245, 0.035, 0.035, body)
+    _hollow_box(mesh, 0, 0, 0.52, 0.36, base_z, base_z + 0.245, 0.035, 0.035, body)
 
     # Five finite upright record sleeves rest on the crate floor; the row exposes
     # the decorated leading cover and the thin colored jacket edges.
     floor_z = base_z + 0.035
     row_y = (-0.105, -0.052, 0.001, 0.054, 0.107)
     for i, cy in enumerate(row_y):
-        center_x = -0.025 + (i - 2) * 0.018
+        center_x = (i - 2) * 0.006
         h = (0.395, 0.425, 0.41, 0.44, 0.40)[i]
         z1 = floor_z + h
+        first = len(mesh.faces)
         mesh.box(
-            center_x - 0.155,
-            center_x + 0.155,
-            cy - 0.014,
-            cy + 0.014,
+            center_x - 0.21,
+            center_x + 0.21,
+            cy - 0.019,
+            cy + 0.019,
             floor_z,
             z1,
             cover if i == len(row_y) - 1 else (record if i % 2 else paper),
         )
+
+        for side in (1, 4, 5):
+            points, _, _ = mesh.faces[first + side]
+            mesh.faces[first + side] = (
+                points,
+                edges[i],
+                [(0, 0), (0, 1), (1, 1), (1, 0)]
+                if side != 1
+                else [(0, 0), (1, 0), (1, 1), (0, 1)],
+            )
+
+    crate_end = len(mesh.faces)
 
     # Open timber planter and real soil sit on the front-left top edge.
     px, py = -0.38, 0.01
@@ -279,6 +286,15 @@ def make(owner, name, props, values, image, images, source_art=None):
         planter,
         inner_floor=soil,
     )
+    mesh.box(
+        px - pw / 2 + 0.026,
+        px + pw / 2 - 0.026,
+        py - pd / 2 + 0.026,
+        py + pd / 2 - 0.026,
+        planter_z + 0.025,
+        planter_z + 0.125,
+        soil,
+    )
     for i, (dx, dy, dz) in enumerate(
         (
             (-0.08, -0.04, 0.35),
@@ -294,7 +310,7 @@ def make(owner, name, props, values, image, images, source_art=None):
             px + dx,
             py + dy,
             planter_z + 0.025,
-            planter_z + dz,
+            planter_z + dz - 0.045,
             flower,
             flower_center,
             leaf,
@@ -302,19 +318,58 @@ def make(owner, name, props, values, image, images, source_art=None):
             i,
         )
 
-    # Two closed drink tins with metal ends and source-owned printed sides.
-    _cylinder(mesh, 0.08, -0.235, base_z, 0.055, 0.205, can, 12, can_top)
-    _cylinder(mesh, 0.215, -0.235, base_z, 0.048, 0.155, can, 12, can_top)
-
+    groups = [
+        (0, crate_end, (0, 0), (72, 155)),
+        (crate_end, len(mesh.faces), (px, py), (30, 161)),
+    ]
+    for index, (x, radius, height, pixel, box) in enumerate(
+        (
+            (0.08, 0.055, 0.205, (43, 168), (38, 155, 47, 167)),
+            (0.215, 0.048, 0.155, (51, 160), (48, 147, 55, 157)),
+        )
+    ):
+        start = len(mesh.faces)
+        key = PREFIX + name + f"_tin_{index}"
+        stripe = canonical.crop(box).convert("RGB").convert("RGBA")
+        images[key] = stripe
+        _cylinder(mesh, x, -0.235, base_z, radius, height, key, 12, can_top)
+        for i in range(12):
+            face, material, _ = mesh.faces[start + 2 + i]
+            u = (1 - math.cos(i * math.tau / 12)) / 2
+            v = (1 - math.cos((i + 1) * math.tau / 12)) / 2
+            mesh.faces[start + 2 + i] = (
+                face,
+                material,
+                [(u, 1), (v, 1), (v, 0), (u, 0)],
+            )
+        groups.append((start, len(mesh.faces), (x, -0.235), pixel))
     mesh = _orient(mesh, facing)
     _fit_source_proportions(mesh)
-    dx, dy = _center_on_source(mesh, image, values)
-    source_finish = _solid(images, image, values, name, "source_finish", (37, 86, 79))
+    for start, end, (x, y), (u, v) in groups:
+        if facing == "S":
+            u = 128 - u
+        else:
+            x, y = y, -x
+        delta = (u - 64) / 64
+        total = (v - 224 + 78.383666 * base_z) / 32
+        dx, dy = (delta + total) / 2 - x * 1.08, (total - delta) / 2 - y * 1.08
+        if start == 0:
+            if facing == "S":
+                dx -= 0.105
+            else:
+                dy -= 0.105
+        for i in range(start, end):
+            points, material, uv = mesh.faces[i]
+            mesh.faces[i] = ([(a + dx, b + dy, c) for a, b, c in points], material, uv)
     album_art = PREFIX + name + "_album"
-    images[album_art] = record_cover_art(images[source_finish], facing)
-    _projected_finish(mesh, {cover: album_art, can: source_finish}, cover, album_art, facing)
-    crop_projected_art(mesh, images, source_finish)
+    images[album_art] = record_cover_art(canvas.convert("RGB").convert("RGBA"), facing)
+    _album_finish(mesh, cover, album_art, facing)
+    mesh = mesh.transformed(
+        dx=-0.125 if facing == "E" else 0,
+        dy=-0.125 if facing == "S" else 0,
+        dz=math.sqrt(6) / 96,
+    )
     return mesh, (
         "Estate 39 open-top teal record crate with five supported jackets, open planter and flowers, two closed labeled tins; "
-        f"tabletop base z={base_z:.6f}, source-anchor translation=({dx:.5f},{dy:.5f})"
+        f"tabletop base z={base_z + math.sqrt(6) / 96:.6f}"
     )
