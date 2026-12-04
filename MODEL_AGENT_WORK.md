@@ -30,16 +30,17 @@ generators, worst built fit first, three per batch. Method: "Junk piles" in
 `.codex/skills/zomboid-model/references/family-lessons.md`.
 
 Done: 01_45, 01_56, 02_11, 01_60, 01_44, 01_57, 01_34, 01_58, 01_61, 01_63,
-02_50, 01_9.
+02_50, 01_9, 01_47, 01_27, 02_21.
 
 Queue (sprite `DylansJunkstacks<ID>`, current built fit, scene function):
 
-| ID | Fit | Scene | ID | Fit | Scene |
-|---|---|---|---|---|---|
-| 01_47 | 0.937 | salvage_shelf | 02_7 | ≥0.95 | shipping_crates |
-| 01_27 | 0.944 | tool_dresser | 02_5 | ≥0.95 | blue_door |
-| 02_21 | 0.947 | fenced_salvage | 01_42 | ≥0.95 | flagged_fridge |
-| 01_50 | 0.949 | generator_table | 01_52 | ≥0.95 | tire_dresser |
+| ID | Fit | Scene |
+|---|---|---|
+| 01_50 | 0.949 | generator_table |
+| 02_7 | ≥0.95 | shipping_crates |
+| 02_5 | ≥0.95 | blue_door |
+| 01_42 | ≥0.95 | flagged_fridge |
+| 01_52 | ≥0.95 | tire_dresser |
 
 Then, all ≥0.95 but still textured boxes: 01_24 pallet_rubbish, 01_32
 salvaged_door, 01_26 green_cabinet, 01_54 tv_cabinet, 01_28 pipe_carton,

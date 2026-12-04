@@ -312,102 +312,14 @@ def filing_cabinet(s, idx, values):
 
 
 def salvage_shelf(s, idx, values):
+    # Both shelf sprites are rebuilt from real parts; see their modules.
     if idx == 58:
-        # Rebuilt from real parts and fitted in world space; see its module.
-        from community_rack_door_pile import make as rack_door_pile
-
-        mesh, _ = rack_door_pile(s.name, values, s.source, s.images)
-        s.mesh.add(mesh)
-        return
-    from community_junkstacks1 import _cylinder, _ellipsoid, _tapered_cone
-
-    if idx == 47:
-        u, v, left, right, height = 83, 50, 54, 29, 150
+        from community_rack_door_pile import make as pile
     else:
-        u, v, left, right, height = 49, 93, 43, 40, 124
-    for du, dv in (
-        (0, 0),
-        (-left, -left / 2),
-        (right, -right / 2),
-        (right - left, -(left + right) / 2),
-    ):
-        s.box(
-            u + du,
-            v + dv,
-            2,
-            2,
-            height,
-            0,
-            top="metal",
-            leftmat="darkmetal",
-            rightmat="metal",
-        )
-    if idx == 47:
-        for offset in (0, -left + 2):
-            s.box(
-                u + offset,
-                v + offset / 2,
-                2,
-                right,
-                height,
-                0,
-                top="metal",
-                leftmat="metal",
-                rightmat="metal",
-            )
-        for j in range(4):
-            u1, v1 = 53 + j * 7, 127 + j * 3
-            x, y, z = s.point(u1, v1, height * 0.36 / RISE + 0.03)
-            _ellipsoid(
-                s.mesh, x, y, z, 0.060, 0.055, 0.05, values, "paper", "paper", 8, 4
-            )
-    for fraction in (0, 0.36, 0.7, 1):
-        z = height / RISE * fraction
-        s.box(
-            u,
-            v + height * (1 - fraction),
-            left,
-            right,
-            3,
-            z,
-            top="metal",
-            leftmat="metal",
-            rightmat="metal",
-        )
-    if idx == 47:
-        for u, v, j in ((84, 36, 0), (89, 32, 0), (86, 28, 1)):
-            x, y, z = s.point(u, v, height / RISE + 0.04 + j * 0.075)
-            _cylinder(
-                s.mesh,
-                (x - 0.46, y, z),
-                (x, y, z),
-                0.048,
-                10,
-                values,
-                "metal",
-                "metal",
-                inner_radius=0.033,
-            )
-        h = s.box(38, 145, 36, 26, 54, 0, top="green")
-        s.box(38, 140, 37, 28, 5, h, top=None, leftmat="green", rightmat="green")
-        for j, mat in enumerate(("red", "blue", "orange")):
-            s.box(
-                53 + 11 * j,
-                66 + j * 4,
-                7,
-                5,
-                8,
-                height * 0.70 / RISE,
-                top=mat,
-                leftmat=mat,
-                rightmat=mat,
-            )
-    else:
-        s.panel([(54, 68), (103, 39), (108, 194), (61, 221)], 0, 0.045, "maroon")
-        x, y, _ = s.point(68, 52, height / RISE)
-        _tapered_cone(
-            s.mesh, x, y, height / RISE + 0.04, 0.56, 0.31, values, "orange", "orange"
-        )
+        from community_shelf_bin_pile import make as pile
+
+    mesh, _ = pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def stacked_ovens(s, idx, values):
@@ -495,33 +407,14 @@ def upholstered_chair(s, idx, values):
 
 
 def fenced_salvage(s, idx, values):
-    from community_junkstacks1 import _cylinder
-
+    # Both fenced sprites are rebuilt from real parts; see their modules.
     if idx == 63:
-        from community_arcade_fence_pile import make as arcade_fence_pile
-
-        mesh, _ = arcade_fence_pile(s.name, values, s.source, s.images)
-        s.mesh.add(mesh)
+        from community_arcade_fence_pile import make as pile
     else:
-        h = s.box(
-            36, 42, 34, 51, 115, 0, top="white", leftmat="white", rightmat="white"
-        )
-        x, y, _ = s.point(35, 180, 0)
-        cushion_chair(s, x, y, 0, "blue", "darkmetal", values)
-        # The wire cart side is open between its horizontal and vertical rods.
-        lo = s.point(47, 185, 0)
-        hi = s.point(97, 159, 0)
-        for j in range(11):
-            t = j / 10
-            x, y = (lo[k] + (hi[k] - lo[k]) * t for k in (0, 1))
-            _cylinder(
-                s.mesh, (x, y, 0.02), (x, y, 1.82), 0.008, 5, values, "metal", "metal"
-            )
-        for j in range(16):
-            z = 0.02 + j * 0.12
-            _cylinder(
-                s.mesh, (*lo[:2], z), (*hi[:2], z), 0.008, 5, values, "metal", "metal"
-            )
+        from community_fridge_cage_pile import make as pile
+
+    mesh, _ = pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def crt_table(s, idx, values):
@@ -698,27 +591,11 @@ def green_cabinet(s, idx, values):
 
 
 def tool_dresser(s, idx, values):
-    from community_junkstacks1 import _cone
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_tool_dresser_pile import make as tool_dresser_pile
 
-    h = s.box(74, 100, 70, 51, 61, 0, top="lightwood")
-    for i in range(3):
-        s.box(
-            74,
-            100 + i * 20,
-            2.5,
-            47,
-            17,
-            (2 - i) * 20 / RISE,
-            top="lightwood",
-            leftmat="wood",
-        )
-    s.box(
-        61, 93, 60, 62, 4, h - 0.015, top="wood", leftmat="wood", rightmat="lightwood"
-    )
-    s.box(78, 48, 15, 24, 25, h + 0.035, top="black")
-    s.box(43, 37, 30, 21, 32, h + 0.035, top="green")
-    x, y, z = s.point(52, 71, h + 0.035)
-    _cone(s.mesh, x, y, z, 0.09, 0.09, 0.22, values, "orange", "orange")
+    mesh, _ = tool_dresser_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def brick_pedestal(s, idx, values):
