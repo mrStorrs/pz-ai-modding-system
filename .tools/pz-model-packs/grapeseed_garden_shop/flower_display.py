@@ -205,8 +205,7 @@ def leaf(mesh, name, soil_rise, u, v, depth):
         face(mesh, (ring[k], ring[n], end), name + "_shoot", depth/2)
 
 
-def make(name, props, values, image, materials):
-    idx = int(name.rsplit("_", 1)[1])
+def flower_unit(idx, name, values, image, materials):
     stamp = single_stamp(source_canvas(values, image), POSITIONS[idx])
     finishes(name, idx, stamp, materials)
     ceramic_wrap(name, idx, materials)
@@ -218,6 +217,12 @@ def make(name, props, values, image, materials):
         for u,v,d in ((2.6,29.0,-3),(6.8,42.5,3),(30.8,40.3,4)):
             leaf(unit, name, rise, u, v, d)
     unit.smooth({name + "_glaze"})
+    return unit
+
+
+def make(name, props, values, image, materials):
+    idx = int(name.rsplit("_", 1)[1])
+    unit = flower_unit(idx,name,values,image,materials)
     mesh = Mesh()
     z = int(props["Surface"]) * 2.4494896 / 96
     for col, row in POSITIONS[idx]:
