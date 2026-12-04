@@ -5,6 +5,7 @@ import math
 from PIL import Image
 
 from model_geometry import Mesh
+from nearest_pixels import nearest_pixels
 
 
 P = "mdsks_"
@@ -95,17 +96,19 @@ def _rgba(rgb):
     return tuple(max(0, min(255, round(x))) for x in rgb) + (255,)
 
 
-def _material_field(source, pixels, seed):
-    if not pixels:
-        pixels = [(128, 92, 58)]
-    pixels = sorted(pixels, key=lambda c: (c[0] + c[1] + c[2], c[0], c[1], c[2]))
-    center = len(pixels) // 2
-    palette = pixels[max(0, center - 8) : center + 9]
-    out = Image.new("RGBA", (48, 16))
-    for y in range(out.height):
-        for x in range(out.width):
-            index = (x // 8 + y // 5 + seed) % len(palette)
-            out.putpixel((x, y), _rgba(palette[index]))
+def _material_field(source, pixels):
+    left = min(x for x, y in pixels)
+    top = min(y for x, y in pixels)
+    width = max(x for x, y in pixels) - left + 1
+    height = max(y for x, y in pixels) - top + 1
+    points = [(x - left, y - top) for x, y in pixels]
+    out = Image.new("RGBA", (width, height))
+    out.putdata(
+        [
+            source.getpixel((x + left, y + top))[:3] + (255,)
+            for x, y in nearest_pixels(points, width, height)
+        ]
+    )
     return out
 
 
@@ -298,7 +301,7 @@ def _make(name, props, values, image, images):
                     and r > g * 1.08
                     and g > b * 1.08
                 ):
-                    base_pixels.append((r, g, b))
+                    base_pixels.append((x, y))
                 if (
                     abs(x + 0.5 - spec["post_u"]) <= 3
                     and spec["post_top_v"] + 8 < y < sum(p[1] for p in polygon) / 4 + 3
@@ -308,9 +311,9 @@ def _make(name, props, values, image, images):
                     and r > g * 1.1
                     and g > b * 1.02
                 ):
-                    timber_pixels.append((r, g, b))
-        images[wood_key] = _material_field(source, base_pixels, 3)
-        images[timber_key] = _material_field(source, timber_pixels, 5)
+                    timber_pixels.append((x, y))
+        images[wood_key] = _material_field(source, base_pixels)
+        images[timber_key] = _material_field(source, timber_pixels)
     sword_keys = []
     for index, line in enumerate((spec["upper"], spec["lower"])):
         key = P + name + f"_sword{index}"
@@ -319,7 +322,20 @@ def _make(name, props, values, image, images):
         sword_keys.append(key)
     gold_key = P + name + "_gold_fittings"
     if gold_key not in images:
-        images[gold_key] = Image.new("RGBA", (8, 8), (183, 137, 48, 255))
+        a, b, fraction = spec["upper"]
+        center = tuple(start + (end - start) * fraction for start, end in zip(a, b))
+        brass = []
+        for y in range(round(center[1]) - 9, round(center[1]) + 10):
+            for x in range(round(center[0]) - 9, round(center[0]) + 10):
+                red, green, blue, alpha = source.getpixel((x, y))
+                if (
+                    alpha > 180
+                    and red > 100
+                    and red > green > 1.55 * blue
+                    and red < green * 1.8
+                ):
+                    brass.append((x, y))
+        images[gold_key] = _material_field(source, brass)
 
     mesh = Mesh()
     _add_slab(
@@ -445,12 +461,20 @@ def _make(name, props, values, image, images):
         ferrule_b = (start[0] + u * 0.045, start[1] + v * 0.045, start[2])
         _add_tube(mesh, ferrule_a, ferrule_b, 0.039, 0.043, gold_key, sides=8)
 
+    # Both installed stands share the MF-MCT counter; center the feet on its slats.
+    dx, dy = {
+        NAMES[0]: (-0.025, 0.045),
+        NAMES[1]: (-0.065, 0),
+        NAMES[2]: (0.045, -0.025),
+        NAMES[3]: (0, -0.065),
+    }[name]
+    mesh = mesh.transformed(dx=dx, dy=dy, dz=32 * math.sqrt(6) / 96 - SURFACE_RISE)
     tris = mesh.triangles()
     if tris > 5000:
         raise ValueError(f"{name}: {tris} triangles exceeds budget")
     return (
         mesh,
-        f"Two source-textured swords on a finite {('back-railed' if spec['backrail'] else 'compact')} wood stand; support base local z={SURFACE_RISE:.9f}.",
+        f"Two source-textured swords on a finite {('back-railed' if spec['backrail'] else 'compact')} wood stand; support base local z={32 * math.sqrt(6) / 96:.9f}.",
     )
 
 
