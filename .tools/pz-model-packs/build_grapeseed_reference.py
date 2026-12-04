@@ -17,6 +17,7 @@ import grapeseed_road_signs
 import grapeseed_facade_letters
 import grapeseed_shop_boards
 import grapeseed_mascot
+import grapeseed_paperco_machines
 import grapeseed_station_fixtures
 import grapeseed_utility_fixtures
 from source_assets import tiledefs
@@ -37,6 +38,7 @@ LIVE = (
     / PACK_ID
 )
 FIXED = (
+    *grapeseed_paperco_machines.NAMES,
     *grapeseed_facade_letters.NAMES,
     *grapeseed_shop_boards.NAMES,
     *grapeseed_letter_signs.FIXED,
@@ -45,6 +47,7 @@ FIXED = (
     *grapeseed_utility_fixtures.NAMES,
 )
 STAGES = (
+    ("paperco-machines", grapeseed_paperco_machines),
     ("facade-letters", grapeseed_facade_letters),
     ("shop-boards", grapeseed_shop_boards),
     ("mascot", grapeseed_mascot),
@@ -169,6 +172,7 @@ def build(output):
                     grapeseed_mascot,
                     grapeseed_utility_fixtures,
                     grapeseed_floor_placeables,
+                    grapeseed_paperco_machines,
                 )
                 else 16,
             )
