@@ -7,7 +7,9 @@ from nearest_pixels import nearest_pixels
 from source_fit import project, render
 
 
-def paint(mesh, shell_ranges, values, canvas, materials, swatches, pigment):
+def paint(
+    mesh, shell_ranges, values, canvas, materials, swatches, pigment, prefix="bear"
+):
     faces = list(mesh.faces)
     for i, (points, _, uv) in enumerate(faces):
         mesh.faces[i] = points, str(i), uv
@@ -34,7 +36,7 @@ def paint(mesh, shell_ranges, values, canvas, materials, swatches, pigment):
                 [theta * width, (1 - (pos[:, 2] - low[2]) / span[2]) * (height - 1)],
                 axis=1,
             )
-            key = f"bear_{shell}_{material}"
+            key = f"{prefix}_{shell}_{material}"
             field = fields.setdefault(key, (material, {}))[1]
             uvs = [
                 ((u + 1) / (width + width // 2 + 3), (v + 0.5) / height) for u, v in uv

@@ -9,7 +9,7 @@ from grapeseed_garden_bench_plants.geometry import (
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
-from . import bear
+from . import bear, bert
 from model_geometry import Mesh
 
 OWNER = "42Grapeseed"
@@ -296,11 +296,6 @@ def gnome(m,n,values,image):
         _,v_floor=screen((x,y,0))
         sculpture(statue,u,v_floor+4,.885)
         m.add(statue.transformed(dz=.601))
-    elif n in (8,9):
-        ox,oy=values[4:6]
-        x0,y0,x1,y1=image.getchannel("A").getbbox()
-        u=ox+(x0+x1)/2
-        sculpture(m,u if n==8 else 128-u,oy+y1-2,1.11,True)
     else:
         stock_pallet(m)
         for x,y,h in ((-.228,-.192,1.14),(.212,-.19,1.07),(-.244,.205,1.04),(.188,.202,1.02)):
@@ -385,7 +380,9 @@ def make(owner,name,props,values,image,materials,art):
     tabletop=.87 if "IsTableTop" in props else 0
     if name==BEAR:
         return bear.make(values, image, materials)
-    elif n in (5,6,8,9,16,17,18,19):
+    elif n in (8,9):
+        return bert.make(name,values,image,materials)
+    elif n in (5,6,16,17,18,19):
         gnome(m,n,values,image)
         description="Fitted gnome figures with modeled hats, faces, beards and shoes"
     elif n in (10,11,12):
