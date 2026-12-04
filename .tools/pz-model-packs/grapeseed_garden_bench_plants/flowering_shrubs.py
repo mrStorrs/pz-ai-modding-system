@@ -73,6 +73,8 @@ def make(name,values,image,materials):
             k = (j+1)%len(low)
             emit((low[j],low[k],high[k],high[j]),key)
 
+    patches = np.array([(x,y) for x in range(43,82,3) for y in range(149,180,3)])
+    patch_weight = np.array([95*np.mean(leaves[y-4:y+5,x-5:x+6]) for x,y in patches])
     crowns,tops = [],[]
     cx,cy = position(cu,cv,0)
     for index,(u,depth,row) in enumerate(((49,-3,159),(61,4,152),(75,-2,157))):
@@ -103,8 +105,23 @@ def make(name,values,image,materials):
                 v = row+14-rise*(29 if orange else 23)+.5*forward
                 ring.append(vertex(u+dx,v,(cv+depth+forward*.88-v)/K))
             rings.append(ring)
-        for low,high in zip(rings,rings[1:]):
-            join(low,high,"leaves")
+        for level,(low,high) in enumerate(zip(rings,rings[1:])):
+            for j in range(len(low)):
+                q = (j+1)%len(low)
+                points = (low[j],low[q],high[q],high[j])
+                screen_uv = np.array([project(p) for p in points])
+                if sin((j+.5)*tau/len(low))>.44 and abs(screen_uv[1,0]-screen_uv[0,0])>5:
+                    emit(points,"leaves")
+                    continue
+                # A tangent or hidden face needs a full patch of the original leaf grain.
+                x,y = np.mean(screen_uv,axis=0)
+                distance = (x-patches[:,0])**2*.06+(y-patches[:,1])**2*.09
+                px,py = patches[np.argmin(distance-patch_weight)]
+                span = np.clip(np.linalg.norm(low[q]-low[j])*45,3.5,7.)
+                rise = np.clip((np.mean(screen_uv[:2,1])-np.mean(screen_uv[2:,1]))*.5,2.,6.)
+                uv = [((px+du-28)/71,(py+dv-122)/80) for du,dv in
+                      ((-span,rise),(span,rise),(span,-rise),(-span,-rise))]
+                mesh.face(points,name+"leaves",uv)
         emit(rings[0][::-1],"leaves")
         emit(rings[-1],"leaves")
         crowns.extend(mesh.faces[start:])
