@@ -195,7 +195,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError(f"Restored source canvas hash changed for {name}")
 
     front_key, edge_key, back_key = (
-        PREFIX + name + suffix for suffix in ("_print", "_frame_edge", "_frame_back")
+        PREFIX + suffix for suffix in (name + "_print", "frame_edge", "frame_back")
     )
     if front_key not in images:
         light = 0.65 + 0.35 * (0.30 if facing == "E" else 0.40)
@@ -206,21 +206,20 @@ def make(owner, name, props, values, image, images, source_art=None):
         images[front_key] = Image.merge(
             "RGBA", (*channels, Image.new("L", canvas.size, 255))
         )
-        edge, back = _frame_colors(canvas)
+        finishes = [_frame_colors(source_art[n][1]) for n in sorted(SPRITES)]
+        edge, back = [
+            tuple(round(statistics.median(c)) for c in zip(*samples))
+            for samples in zip(*finishes)
+        ]
         images[edge_key] = Image.new("RGBA", (1, 1), (*edge, 255))
         images[back_key] = Image.new("RGBA", (1, 1), (*back, 255))
 
     outline = _outline(canvas)
     front = [_point(u, v, facing, FRONT) for u, v in outline]
-    center = (
-        statistics.mean(p[0] for p in outline),
-        statistics.mean(p[1] for p in outline),
-    )
-    inset = [
-        (center[0] + (u - center[0]) * 0.98, center[1] + (v - center[1]) * 0.98)
-        for u, v in outline
+    axis = 0 if facing == "E" else 1
+    back = [
+        tuple(WALL if i == axis else value for i, value in enumerate(p)) for p in front
     ]
-    back = [_point(u, v, facing, WALL) for u, v in inset]
     normal = (1, 0, 0) if facing == "E" else (0, 1, 0)
     total = tuple(
         sum(

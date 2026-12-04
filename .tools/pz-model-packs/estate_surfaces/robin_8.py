@@ -119,17 +119,20 @@ def _opaque_print(name, values, image, facing):
     return key, Image.fromarray(full, "RGBA")
 
 
-def _edge_image(images, name, image):
-    key = PREFIX + name + "_edge"
-    if key in images:
-        return key
-    rgba = np.asarray(image.convert("RGBA"))
-    border = np.concatenate((rgba[0], rgba[-1], rgba[:, 0], rgba[:, -1]))
-    samples = border[border[:, 3] >= 200, :3]
-    if not len(samples):
-        samples = rgba[rgba[:, :, 3] >= 200, :3]
-    color = tuple(np.median(samples, axis=0).astype(np.uint8))
-    images[key] = Image.new("RGBA", (1, 1), color + (255,))
+def _edge_image(images, source_art):
+    key = PREFIX + "edge"
+    if key not in images:
+        border = []
+        for name in sorted(NAMES):
+            pixels = np.asarray(source_art[name][1])
+            for column in pixels.transpose(1, 0, 2):
+                visible = column[column[:, 3] >= 200, :3]
+                if len(visible):
+                    border.extend((visible[0], visible[-1]))
+        # The common outer rim is dark; sampling each tile individually picks up artwork at cuts.
+        dark = sorted(border, key=lambda rgb: sum(map(int, rgb)))[: len(border) // 3]
+        rgb = tuple(np.median(dark, axis=0).astype(int))
+        images[key] = Image.new("RGBA", (1, 1), (*rgb, 255))
     return key
 
 
@@ -148,14 +151,15 @@ def _seam_edges(name):
     return {3} if gx > 0 else set(), {1} if gx < 2 else set()
 
 
-def _section_mesh(name, values, image, images, outline):
+def _section_mesh(name, values, image, images, outline, source_art):
     facing, grid, _ = EXPECTED[name]
     front_key, texture = _opaque_print(name, values, image, facing)
     images.setdefault(front_key, texture)
-    edge_key = _edge_image(images, name, image)
+    edge_key = _edge_image(images, source_art)
     back_key = _back_image(images)
     front = [_point(p, facing, FRONT) for p in outline]
-    back = [_point(p, facing, BACK) for p in outline]
+    axis = 0 if facing == "E" else 1
+    back = [tuple(BACK if i == axis else q for i, q in enumerate(p)) for p in front]
     art_uv = [_uv(p) for p in outline]
     normal = (1, 0, 0) if facing == "E" else (0, 1, 0)
     mesh = Mesh()
@@ -164,15 +168,24 @@ def _section_mesh(name, values, image, images, outline):
     omit_left, omit_right = _seam_edges(name)
     center = np.mean(np.asarray(front + back), axis=0)
     for edge in range(4):
-        if edge in omit_left or edge in omit_right:
-            continue
         nxt = (edge + 1) % 4
         side = (front[edge], front[nxt], back[nxt], back[edge])
         plane_center = (np.asarray(front[edge]) + front[nxt]) / 2
         expected = plane_center - center
         expected = np.asarray(expected)
         expected[0 if facing == "E" else 1] = 0
-        _face(mesh, side, edge_key, expected)
+        if edge in omit_left or edge in omit_right:
+            # Recess only the middle of paired end caps to keep separate sections closed.
+            inward = expected / np.linalg.norm(expected) * 0.001
+            mid_a = (np.asarray(front[edge]) + back[edge]) * 0.5 - inward
+            mid_b = (np.asarray(front[nxt]) + back[nxt]) * 0.5 - inward
+            _face(mesh, (front[edge], front[nxt], mid_b, mid_a), edge_key, expected)
+            _face(mesh, (mid_a, mid_b, back[nxt], back[edge]), edge_key, expected)
+            for idx, mid in ((edge, mid_a), (nxt, mid_b)):
+                outward = np.asarray(front[idx]) - center
+                _face(mesh, (front[idx], back[idx], mid), edge_key, outward)
+        else:
+            _face(mesh, side, edge_key, expected)
     # Source projection is local to each native sprite. The runtime applies
     # SpriteGridPos once; whole-assembly QA applies the same translation.
     return mesh
@@ -191,7 +204,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     if source_art is None or not set(NAMES).issubset(source_art):
         raise ValueError("All six verified source sections are required")
     outlines = _aligned_outlines(source_art)
-    mesh = _section_mesh(name, values, image, images, outlines[name])
+    mesh = _section_mesh(name, values, image, images, outlines[name], source_art)
     return (
         mesh,
         f"Opaque backed source-print section for {facing} wall; exclusive source grid cell {grid}",

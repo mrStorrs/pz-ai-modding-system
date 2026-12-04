@@ -23,32 +23,30 @@ def opaque_image(images, name, source):
     if key not in images:
         canvas = Image.new("RGBA", (source.width, source.height), (0, 0, 0, 255))
         canvas.paste(source.convert("RGBA"))
-        canvas.putalpha(255)
+        channels = [
+            canvas.getchannel(i).point(lambda c: round(c + 0.36 * c * (255 - c) / 255))
+            for i in range(3)
+        ]
+        canvas = Image.merge("RGBA", (*channels, Image.new("L", canvas.size, 255)))
         images[key] = canvas
     return key
 
 
-def sampled_backing(images, name, source, box):
-    key = PREFIX + name + "_backing"
-    if key in images:
-        return key
-    x0, y0, x1, y1 = box
-    crop = source.convert("RGBA").crop((x0, y0, x1 + 1, y1 + 1))
-    pixels = [
-        pixel[:3]
-        for x in range(crop.width)
-        for y in range(crop.height)
-        if (x < 2 or y < 2 or x >= crop.width - 2 or y >= crop.height - 2)
-        and (pixel := crop.getpixel((x, y)))[3] >= 128
-    ]
-    if pixels:
-        rgb = tuple(
-            sorted(pixel[channel] for pixel in pixels)[len(pixels) // 2]
-            for channel in range(3)
-        )
-    else:
-        rgb = (76, 79, 77)
-    images[key] = Image.new("RGBA", (8, 8), rgb + (255,))
+def sampled_backing(images, source_art):
+    key = PREFIX + "backing"
+    if key not in images:
+        border = []
+        for name in sorted(NAMES):
+            sprite = source_art[name][1].convert("RGBA")
+            for x in range(sprite.width):
+                column = [sprite.getpixel((x, y)) for y in range(sprite.height)]
+                opaque = [p for p in column if p[3] >= 200]
+                if opaque:
+                    border.extend((opaque[0], opaque[-1]))
+        dark = sorted(border, key=lambda rgb: sum(rgb[:3]))[: max(1, len(border) // 4)]
+        field = Image.new("RGBA", (8, 8))
+        field.putdata([dark[i * (len(dark) - 1) // 63][:3] + (255,) for i in range(64)])
+        images[key] = field
     return key
 
 
@@ -113,19 +111,28 @@ def make(owner, name, props, values, image, images, source_art=None):
     front = {
         key: world_point(facing, pixel, front_plane) for key, pixel in corners.items()
     }
+    pair = ("robin_48", "robin_49") if facing == "E" else ("robin_50", "robin_51")
+    heights = {"top": [], "bottom": []}
+    for sibling in pair:
+        dims, sprite = source_art[sibling]
+        sprite = sprite.copy()
+        sprite.info["facing"] = facing
+        for corner, (u, v) in source_corners(sprite).items():
+            point = world_point(facing, (u + dims[4], v + dims[5]), front_plane)
+            heights[corner.split("_")[0]].append(point[2])
+    front = {
+        key: (x, y, sum(heights[key.split("_")[0]]) / 4)
+        for key, (x, y, _) in front.items()
+    }
+    axis = 0 if facing == "E" else 1
     back = {
-        key: world_point(facing, pixel, back_plane) for key, pixel in corners.items()
+        key: tuple(back_plane if i == axis else q for i, q in enumerate(point))
+        for key, point in front.items()
     }
 
-    if facing == "E":
-        perimeter = ["top_right", "bottom_right", "bottom_left", "top_left"]
-    else:
-        perimeter = ["top_left", "top_right", "bottom_right", "bottom_left"]
+    perimeter = ["top_left", "top_right", "bottom_right", "bottom_left"]
     print_key = opaque_image(images, name, canvas)
-    bbox = (
-        canvas.getchannel("A").point(lambda value: 255 if value >= 128 else 0).getbbox()
-    )
-    backing_key = sampled_backing(images, name, canvas, bbox)
+    backing_key = sampled_backing(images, source_art)
 
     def uv(corner):
         u, v = texture_corners[corner]
