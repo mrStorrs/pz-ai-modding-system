@@ -287,6 +287,7 @@ from raccoon_vending_machine4 import make as raccoon_vending_machine4_model
 from raccoon_industrial_searchlight import make as raccoon_industrial_searchlight_model
 from estate_structure import catalogue_entries as estate_structure_entries
 from estate_structure import make as estate_structure_model
+from named_pages import named_pages
 from map_door_models import (
     add_blank_slot_art,
     catalogue_entries as map_door_entries,
@@ -1857,7 +1858,17 @@ def build(owner, update=False, output=None):
         (staged / "common").mkdir(exist_ok=True)
         (staged / "common/.gitkeep").touch()
         manifest = ["id=" + modid, "name=CJS " + display + " 3D Models", "format=1"]
-        items = list(meshes.items())
+        # Groups with their own finishes and page; see named_pages.py.
+        named = named_pages(
+            owner,
+            set(map_door_entries(report, owner)),
+            lambda n: with_grid(n, visual_properties[n]),
+            art,
+            meshes,
+        )
+        named_models = {n for _, _, group in named for n, _ in group}
+        numbered = {n: m for n, m in meshes.items() if n not in named_models}
+        items = list(numbered.items())
         separate_details = (
             {
                 "DylansGardenStuff01_43",
@@ -1866,7 +1877,7 @@ def build(owner, update=False, output=None):
                 "DylansRandomFurniture02_20",
                 "DylansRandomFurniture02_21",
             }
-            & meshes.keys()
+            & numbered.keys()
             if owner == "UnofficialMappersCommunityTilePack"
             else set()
         )
@@ -1889,7 +1900,7 @@ def build(owner, update=False, output=None):
                 "industry_tk_02_2",
                 "industry_tk_02_3",
             }
-            & meshes.keys()
+            & numbered.keys()
             if owner == "UnofficialMappersCommunityTilePack"
             else set()
         )
@@ -1947,14 +1958,12 @@ def build(owner, update=False, output=None):
                 count = min(count, regular_end - start)
             elif start < detail_end:
                 count = min(count, detail_end - start)
-            if owner == "UnofficialMappersCommunityTilePack" and start < regular_end:
-                # Measured partitions limit atlas memory for source-painted furniture.
-                stops = (12, 58, 111, 179, 263, 351, regular_end)
-                count = min(count, next(stop - start for stop in stops if stop > start))
             if owner == "HavenFall" and start < structural_start:
                 # Measured partitions keep full-resolution finishes within thirteen pages.
                 stops = (49, 102, 146, 220, 247, 286, 378, 467, 543, 639, 707, 778, structural_start)
                 count = min(count, next(stop - start for stop in stops if stop > start))
+            community = owner == "UnofficialMappersCommunityTilePack"
+            fits, misses = 0, count + 1
             while True:
                 group = items[start : start + count]
                 materials = {key for n, m in group for ps, key, uv in m.faces}
@@ -1962,14 +1971,17 @@ def build(owner, update=False, output=None):
                 textures.update(
                     {key: solid_images[key] for key in materials if key in solid_images}
                 )
-                for name, mesh in group:
+                # Size each sprite's art by its own sprite's policy, whichever
+                # model on whichever page uses it, so a texture's resolution
+                # never depends on how models are grouped into pages.
+                for name in [k for k in textures if k in meshes and k in records]:
                     size_source_textures(
                         textures,
                         name,
                         art[name][0],
                         visual_properties[name],
                         records[name].get("authored_shape", ""),
-                        mesh.triangles(),
+                        meshes[name].triangles(),
                     )
                 options = []
                 for width in (256, 512, 1024):
@@ -1978,6 +1990,25 @@ def build(owner, update=False, output=None):
                     except ValueError as error:
                         if not str(error).startswith("art exceeds the shared atlas"):
                             raise
+                if community:
+                    # Fill each page with the largest run that fits, found by
+                    # bisection, instead of index partitions that shift
+                    # whenever a model moves to a named page.
+                    if options:
+                        fits, best = count, options
+                    else:
+                        misses = count
+                    if misses - fits <= 1:
+                        if not fits:
+                            raise ValueError(
+                                "One model exceeds the shared atlas budget: "
+                                + group[0][0]
+                            )
+                        count, options = fits, best
+                        group = items[start : start + count]
+                        break
+                    count = (fits + misses) // 2
+                    continue
                 if options:
                     break
                 if count == 1:
@@ -2012,6 +2043,29 @@ def build(owner, update=False, output=None):
                 )
             start += count
             page += 1
+        for stem, atlas, group in named:
+            atlas.image.save(assets / f"{stem}.png")
+            atlas_bytes += sum(
+                max(1, atlas.image.width >> level)
+                * max(1, atlas.image.height >> level)
+                * 4
+                for level in range(4)
+            )
+            (assets / f"{stem}.mtl").write_text(
+                f"newmtl atlas\nKd 1 1 1\nd 1\nmap_Kd {stem}.png\n"
+            )
+            for name, mesh in group:
+                path = assets / (name + ".obj")
+                mesh.write(path, atlas)
+                path.write_text(
+                    path.read_text().replace(
+                        "mtllib placeables.mtl", f"mtllib {stem}.mtl", 1
+                    )
+                )
+                manifest.extend(
+                    [f"model.{name}={name}.obj", f"bind.{name}={name},0,0,0,0,1"]
+                )
+        page += len(named)
         (assets / "package.properties").write_text("\n".join(manifest) + "\n")
         definitions = [
             {"path": e["path"], "sha256": e["sha256"]}

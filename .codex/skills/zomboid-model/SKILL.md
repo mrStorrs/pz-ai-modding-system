@@ -29,6 +29,15 @@ terrain, loot, or collision rules.
   configuration, replace each asset atomically, and publish the manifest after
   its dependencies. Keep the user's game running. Verify disk installation
   separately from Viewpoint reloading the pack. Follow CJ's save-backup preference.
+- Ship only what the pack's build produces. Never copy generated OBJs or atlas
+  pages into a pack from a one-off installer: that is how the Community pack
+  drifted from its build. A group that needs its own finishes and page belongs
+  in `named_pages.py`. Before installing, run
+  `python3 .tools/pz-model-packs/check_reproducible.py OWNER PACK_WORKTREE`; it
+  must report that the build reproduces HEAD exactly. `pack_equivalence.py`
+  compares two packs model by model when a layout change is intended.
+  Generators share one texture dictionary and the first writer of a key wins:
+  give per-sprite finishes per-sprite keys.
 
 ## Required workflow
 
