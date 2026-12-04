@@ -495,18 +495,13 @@ def upholstered_chair(s, idx, values):
 
 
 def fenced_salvage(s, idx, values):
-    from community_junkstacks1 import _cylinder, _torus
+    from community_junkstacks1 import _cylinder
 
     if idx == 63:
-        h = s.box(
-            53, 131, 44, 56, 78, 0, top="darkwood", leftmat="darkwood", rightmat="wood"
-        )
-        h = s.box(50, 87, 34, 46, 44, h, top="wood", leftmat="wood", rightmat="wood")
-        s.panel([(4, 56), (40, 70), (43, 217), (10, 199)], 0, 0.03)
-        s.panel([(50, 116), (111, 90), (114, 200), (53, 235)], 0, 0.05)
-        s.box(36, 35, 17, 16, 24, h)
-        x, y, _ = s.point(81, 52, h)
-        _torus(s.mesh, x, y, h + 0.2, 0.17, 0.065, values, "black", "black", axis="y")
+        from community_arcade_fence_pile import make as arcade_fence_pile
+
+        mesh, _ = arcade_fence_pile(s.name, values, s.source, s.images)
+        s.mesh.add(mesh)
     else:
         h = s.box(
             36, 42, 34, 51, 115, 0, top="white", leftmat="white", rightmat="white"
@@ -530,38 +525,17 @@ def fenced_salvage(s, idx, values):
 
 
 def crt_table(s, idx, values):
+    from community_crt_table_pile import make as crt_table_pile
 
-    # Two deep CRT housings face away from the observer on the timber table.
-    h = 0.80
-    for u, v in ((11, 97), (62, 123), (109, 101), (59, 76)):
-        s.box(u, v, 3.4, 3.4, 62, 0, top="wood", leftmat="wood", rightmat="darkwood")
-    h = s.box(63, 120, 59, 54, 6, h, top="wood", leftmat="wood", rightmat="wood")
-    for u, v in ((64, 67), (87, 48)):
-        s.box(u, v, 51, 22, 30, h, top="metal")
-        # A sloping back cover bridges the high bezel and short rear casing.
-        xy = [(u, v), (u - 51, v - 25.5), (u - 29, v - 36.5), (u + 22, v - 11)]
-        ps = [
-            (*s.point(x, y, h + 30 / RISE)[:2], h + (30 if j < 2 else 47) / RISE)
-            for j, (x, y) in enumerate(xy)
-        ]
-        s.mesh.face(ps, "metal")
-        lo = [(x, y, h + 30 / RISE - 0.001) for x, y, _ in ps]
-        for j in (1, 2, 3):
-            k = (j + 1) % 4
-            wall = [ps[k], ps[j], lo[j], lo[k]]
-            s.mesh.face(wall, "metal")
+    mesh, _ = crt_table_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def oven_and_tv(s, idx, values):
-    from community_junkstacks1 import _cylinder
+    from community_oven_tv_pile import make as oven_tv_pile
 
-    h = s.box(69, 114, 59, 36, 47, 0, top="green")
-    h = s.box(70, 98, 62, 36, 16, h, top="green")
-    s.box(52, 44, 34, 30, 37, h, top="darkmetal")
-    s.panel([(39, 133), (63, 145), (58, 171), (33, 157)], 0, 0.03, "paper")
-    for u, v, r, mat in ((80, 85, 5, "blue"), (69, 89, 4, "rust")):
-        x, y, _ = s.point(u, v, h)
-        _cylinder(s.mesh, (x, y, h), (x, y, h + 0.17), r / 64, 10, values, mat, mat)
+    mesh, _ = oven_tv_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def boxed_tires(s, idx, values):
