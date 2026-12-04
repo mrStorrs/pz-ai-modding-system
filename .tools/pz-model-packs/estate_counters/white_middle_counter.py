@@ -50,7 +50,7 @@ SOURCE_HASHES = {
     "robin_cooking01_45": "0ce38cd0edc57f988fc025bf3f6f49b2dd8d854a8013f1baa30ded526aa6798a",
     "robin_cooking01_47": "39334345dc8597fccc733d1abdf0e63aa5d2594566fdcb6a055b3dcf270223c9",
 }
-TOP_Z = 0.77
+TOP_Z = 35 * 2.4494896 / 96
 SLAB = 0.075
 BODY_TOP = TOP_Z - SLAB
 TOE_TOP = 0.055
@@ -193,7 +193,15 @@ def _face(mesh, points, material, uv=None):
 
 def _body(mesh, spec, materials):
     source_top = list(spec["top"])
-    top = [_source_world(pixel, TOP_Z) for pixel in source_top]
+    outer = 0.4999
+    inner = 0.12
+    x0,x1,y0,y1 = {
+        "S": (-outer,outer,-outer,inner),
+        "E": (-outer,inner,-outer,outer),
+        "N": (-outer,outer,-inner,outer),
+        "W": (-inner,outer,-outer,outer),
+    }[spec["facing"]]
+    top = [(x0,y0,TOP_Z),(x1,y0,TOP_Z),(x1,y1,TOP_Z),(x0,y1,TOP_Z)]
     slab = [_vertical(point, BODY_TOP) for point in top]
     toe = [_vertical(point, TOE_TOP) for point in top]
     floor = [_vertical(point, 0.0) for point in top]

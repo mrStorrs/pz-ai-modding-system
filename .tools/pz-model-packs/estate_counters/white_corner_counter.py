@@ -35,10 +35,10 @@ EXPECTED = {
 }
 PREFIX = "estate_white_corner_counter_"
 CAMERA_K = 78.383666
-FLOOR, BODY_TOP, TOP = 0.0, 0.78, 0.90
+FLOOR, TOP = 0.0, 0.90
+WORKTOP_HEIGHT = 35 * 2.4494896 / 96
+BODY_TOP = TOP * (WORKTOP_HEIGHT - 0.075) / WORKTOP_HEIGHT
 NOTCH = 0.12
-SOURCE_FIT = {"N": (-0.5, 1.5), "E": (0.0, 1.5), "S": (-1.0, 1.5), "W": (-2.0, 1.5)}
-SOURCE_SCALE_XY, SOURCE_SCALE_Z = 0.96, 0.99
 
 
 def profile(scale=1.0):
@@ -217,15 +217,13 @@ def counter_mesh(key, dark, interior, trim, panel):
 def orient_projected(mesh, degrees, material, dark, stone, facing):
     out = Mesh()
     c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
-    du, dv = SOURCE_FIT[facing]
-    dx = du / 128 + dv / 64
-    dy = -du / 128 + dv / 64
+
     for points, old_material, uv in mesh.faces:
         world = [
             (
-                SOURCE_SCALE_XY * (x * c - y * s) + dx,
-                SOURCE_SCALE_XY * (x * s + y * c) + dy,
-                SOURCE_SCALE_Z * z,
+                0.9998 * (x * c - y * s),
+                0.9998 * (x * s + y * c),
+                WORKTOP_HEIGHT * z / TOP,
             )
             for x, y, z in points
         ]
