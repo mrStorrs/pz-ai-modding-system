@@ -32,18 +32,21 @@ def _screen_uv(point):
     return (min(1, max(0, (sx - 0.5) / 127)), min(1, max(0, (sy - 0.5) / 255)))
 
 
-def _solid(images, label, color):
-    key = PREFIX + label
+def _solid(images, source, name, label, color):
+    key = PREFIX + name + "_" + label
     if key not in images:
-        image = Image.new("RGBA", (8, 8))
-        pixels = image.load()
-        for y in range(8):
-            for x in range(8):
-                delta = ((x * 5 + y * 3) % 5) - 2
-                pixels[x, y] = tuple(max(0, min(255, c + delta)) for c in color) + (
-                    255,
-                )
-        images[key] = image
+        pixels = np.asarray(source.convert("RGBA")).astype(float)
+        patches = np.lib.stride_tricks.sliding_window_view(pixels, (4, 4), axis=(0, 1))
+        score = np.abs(patches[:, :, :3] - np.asarray(color)[:, None, None]).mean(
+            axis=(2, 3, 4)
+        )
+        score += (255 - patches[:, :, 3].min(axis=(2, 3))) * 4
+        y, x = np.unravel_index(score.argmin(), score.shape)
+        patch = pixels[y : y + 4, x : x + 4, :3]
+        rgb = np.asarray(color) + np.clip(patch - patch.mean(axis=(0, 1)), -12, 12)
+        images[key] = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).convert(
+            "RGBA"
+        )
     return key
 
 
@@ -133,18 +136,7 @@ def _split_t_junctions(faces):
 
 def _box(mesh, bounds, images, source, solid, prefix="dark"):
     x0, x1, y0, y1, z0, z1 = bounds
-    a, b, c, d = (x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)
-    e, f, g, h = (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)
-    faces = [
-        ((a, d, c, b), (0, 0, -1), solid[prefix], False),
-        ((e, f, g, h), (0, 0, 1), source["z"], True),
-        ((a, b, f, e), (0, -1, 0), solid[prefix], False),
-        ((d, h, g, c), (0, 1, 0), source["y"], True),
-        ((a, e, h, d), (-1, 0, 0), solid[prefix], False),
-        ((b, c, g, f), (1, 0, 0), source["x"], True),
-    ]
-    for points, normal, material, projected in faces:
-        _face(mesh, points, material, normal, projected)
+    mesh.box(x0, x1, y0, y1, z0, z1, solid[prefix])
 
 
 def _shell(mesh, source, solid):
@@ -381,30 +373,46 @@ def _machine(name, image, values, images):
         for face in ("x", "y", "z")
     }
     solid = {
-        "dark": _solid(images, "dark", (34, 33, 34)),
-        "black": _solid(images, "black", (27, 25, 22)),
-        "metal": _solid(images, "metal", (122, 122, 122)),
-        "grate_cross": _solid(images, "grate_cross", (92, 92, 93)),
-        "bright_metal": _solid(images, "bright_metal", (180, 180, 180)),
-        "white": _solid(images, "white", (216, 216, 216)),
-        "teal": _solid(images, "teal", (58, 155, 150)),
-        "pink": _solid(images, "pink", (146, 75, 125)),
-        "tan": _solid(images, "tan", (126, 112, 78)),
+        "dark": _solid(images, image, name, "dark", (34, 33, 34)),
+        "black": _solid(images, image, name, "black", (27, 25, 22)),
+        "metal": _solid(images, image, name, "metal", (122, 122, 122)),
+        "grate_cross": _solid(images, image, name, "grate_cross", (92, 92, 93)),
+        "bright_metal": _solid(images, image, name, "bright_metal", (180, 180, 180)),
+        "white": _solid(images, image, name, "white", (216, 216, 216)),
+        "teal": _solid(images, image, name, "teal", (58, 155, 150)),
+        "pink": _solid(images, image, name, "pink", (146, 75, 125)),
+        "tan": _solid(images, image, name, "tan", (126, 112, 78)),
     }
     mesh = Mesh()
     _shell(mesh, source, solid)
+    for i, (points, material, uv) in enumerate(mesh.faces):
+        if (
+            material == source["x"]
+            and max(p[2] for p in points) <= FASCIA_BOTTOM + 1e-8
+        ):
+            mesh.faces[i] = (points, solid["dark"], uv)
 
     x0, x1, y0, y1 = BOUNDS
     z_body = 1.395
 
     tx0, tx1, ty0, ty1 = -0.20, 0.145, -0.145, 0.37
     grate_z, grate_rise = 1.093, 0.006
+    # The lower plinth carries the projecting drip tray down to the counter.
+    mesh.box(
+        BASE_FRONT + 0.0002,
+        x1 - 0.038,
+        ty0 + 0.015,
+        ty1 - 0.015,
+        BASE,
+        0.946,
+        solid["black"],
+    )
     rail = 0.012
     mesh.box(
         BODY_FRONT - 0.025,
         x1 - 0.010,
-        ty0,
-        ty1,
+        ty0 + rail,
+        ty1 - rail,
         0.94,
         grate_z - 0.032,
         solid["black"],
@@ -458,7 +466,7 @@ def _machine(name, image, values, images):
 
     # The wide front lip encloses the tray and carries the source lettering.
     face_x = x1 + 0.005
-    lip_y0, lip_y1 = -0.16, 0.41
+    lip_y0, lip_y1 = ty0, ty1
     _box(
         mesh,
         (x1 - 0.012, face_x, lip_y0, lip_y1, 0.925, grate_z - 0.003),
@@ -467,6 +475,21 @@ def _machine(name, image, values, images):
         solid,
         "dark",
     )
+    points, _, _ = mesh.faces[-1]
+    crop = (
+        image if name == NAMES[0] else image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    )
+    lettering = crop.transform(
+        (42, 7),
+        Image.Transform.QUAD,
+        (30, 77, 30, 84, 67, 65, 67, 58),
+        Image.Resampling.NEAREST,
+    )
+    key = PREFIX + name + "_tray_lettering"
+    fascia = images[solid["dark"]].resize((42, 13), Image.Resampling.NEAREST)
+    fascia.paste(lettering.convert("RGB"), (0, 3))
+    images[key] = fascia
+    mesh.faces[-1] = (points, key, [(1, 1), (0, 1), (0, 0), (1, 0)])
     for yy in (lip_y0, lip_y1 - 0.008):
         _box(
             mesh,
@@ -637,7 +660,9 @@ def make(owner, name, props, values, image, images, source_art=None):
     mesh = _machine(name, image, values, images)
     if expected_facing == "S":
         mesh = _mirror_s(mesh)
+    support = 0.909 if expected_facing == "E" else 35 * math.sqrt(6) / 96
+    mesh = mesh.transformed(dz=support - BASE)
     return (
         mesh,
-        f"Finite espresso machine with open brew bay, low-profile grate, rear service panel, source-matched surfaces and Surface 34 base at {BASE:.9f}",
+        f"Finite espresso machine with open brew bay, low-profile grate, rear service panel, source-matched surfaces and counter contact at {support:.9f}",
     )
