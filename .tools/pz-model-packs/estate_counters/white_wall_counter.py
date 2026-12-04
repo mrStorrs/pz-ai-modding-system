@@ -157,50 +157,20 @@ def _patch(image, box, classify):
     return Image.new("RGBA", (8, 8), rgb)
 
 
-def _panel_source_bounds(row):
-    lo, hi = row["door_range"]
-    split = row["door_split"]
-    z0, z1 = row["door_z"]
-    rail = FRAME_RAIL
-    intervals = ((lo, split - DOOR_GAP / 2), (split + DOOR_GAP / 2, hi))
-    bounds = []
-    for a, b in intervals:
-        if row["facing"] == "S":
-            x0, x1 = a + rail, b - rail
-            y = row["body"][3] + DOOR_FRONT_OFFSET - PANEL_FRONT_RECESS
-            points = (
-                _project((x0, y, z0 + rail)),
-                _project((x0, y, z1 - rail)),
-                _project((x1, y, z0 + rail)),
-                _project((x1, y, z1 - rail)),
-            )
-        else:
-            y0, y1 = a + rail, b - rail
-            x = row["body"][1] + DOOR_FRONT_OFFSET - PANEL_FRONT_RECESS
-            points = (
-                _project((x, y0, z0 + rail)),
-                _project((x, y0, z1 - rail)),
-                _project((x, y1, z0 + rail)),
-                _project((x, y1, z1 - rail)),
-            )
-        us = [p[0] for p in points]
-        vs = [p[1] for p in points]
-        bounds.append(
-            (
-                max(0, int(min(us))),
-                max(0, int(min(vs))),
-                min(127, int(max(us) + 1)),
-                min(255, int(max(vs) + 1)),
-            )
-        )
-    return bounds
-
-
 def _face(mesh, points, material, size, source=False, reverse=False):
     points = list(points)
     if reverse:
         points.reverse()
-    uv = [_source_uv(*_project(p), size) for p in points] if source else None
+    if source:
+        uv = [_source_uv(*_project(p), size) for p in points]
+    elif material.endswith(("_charcoal", "_stone_edge")):
+        axes = [axis for axis in range(3) if len({p[axis] for p in points}) > 1]
+        u_axis, v_axis = axes
+        u0, u1 = min(p[u_axis] for p in points), max(p[u_axis] for p in points)
+        v0, v1 = min(p[v_axis] for p in points), max(p[v_axis] for p in points)
+        uv = [((p[u_axis] - u0) / (u1 - u0), (v1 - p[v_axis]) / (v1 - v0)) for p in points]
+    else:
+        uv = None
     mesh.face(points, material, uv)
 
 
@@ -267,14 +237,25 @@ def _material_images(name, art, values, images):
     images[source_key] = canvas
     row = SOURCE[name]
     if row["facing"] == "S":
-        gray_box, pale_box = (102, 56, 122, 77), (36, 39, 51, 56)
+        pale_box = (36, 39, 51, 56)
     else:
-        gray_box, pale_box = (4, 45, 25, 68), (47, 41, 64, 60)
-    images[PREFIX + name + "_charcoal"] = _patch(
-        canvas,
-        gray_box,
-        lambda r, g, b: abs(r - g) < 5 and abs(g - b) < 5 and 20 <= r <= 80,
-    )
+        pale_box = (47, 41, 64, 60)
+    # Unproject the visible end panel and stone lip for the opposite sides.
+    if row["facing"] == "S":
+        side = (91, 57, 91, 94, 123, 78, 123, 41)
+        lip = (29, 21, 29, 24, 80, 49, 80, 46)
+    else:
+        side = (2, 40, 2, 78, 34, 94, 34, 56)
+        lip = (42, 50, 42, 53, 94, 27, 94, 24)
+    for material, quad, dimensions in (
+        ("_charcoal", side, (32, 38)),
+        ("_stone_edge", lip, (52, 3)),
+    ):
+        images[PREFIX + name + material] = art.transform(
+            dimensions, Image.Transform.QUAD,
+            tuple(value - values[4 + i % 2] for i, value in enumerate(quad)),
+            Image.Resampling.NEAREST,
+        )
     images[PREFIX + name + "_pale"] = _patch(
         canvas,
         pale_box,
@@ -286,31 +267,19 @@ def _material_images(name, art, values, images):
         lambda r, g, b: g - r > 60 and b - r > 45 and g > 100,
     )
     images[PREFIX + name + "_handle"] = images[PREFIX + name + "_teal"].copy()
-    door_surface = canvas.copy()
-    for x0, y0, x1, y1 in _panel_source_bounds(row):
-        samples = []
-        for y in range(max(0, y0 - 4), min(256, y1 + 4)):
-            for x in range(max(0, x0 - 4), min(128, x1 + 4)):
-                if x0 <= x < x1 and y0 <= y < y1:
-                    continue
-                r, g, b, a = canvas.getpixel((x + PAD, y + PAD))
-                if a >= 128 and r >= 160 and g >= 150 and b >= 140:
-                    samples.append((r, g, b))
-        if not samples:
-            raise ValueError(f"Could not inpaint source pull for {name}")
-        fill = tuple(
-            int(statistics.median(p[i] for p in samples)) for i in range(3)
-        ) + (255,)
-        for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1):
-                r, g, b, a = door_surface.getpixel((x + PAD, y + PAD))
-                if g - r > 25 and b - r > 20 and g > 70:
-                    door_surface.putpixel((x + PAD, y + PAD), fill)
-    images[PREFIX + name + "_door_surface"] = door_surface
+    # Borrow the same vertical grain above the baked pulls and their shadows.
+    footprints = (
+        ((48, 60, 53, 70), (57, 64, 62, 74))
+        if row["facing"] == "S"
+        else ((63, 64, 68, 74), (72, 60, 78, 70))
+    )
+    for x0, y0, x1, y1 in footprints:
+        patch = canvas.crop((x0 + PAD, y0 + PAD - 11, x1 + PAD, y1 + PAD - 11))
+        canvas.paste(patch, (x0 + PAD, y0 + PAD))
     return source_key, canvas.size
 
 
-def _front_door(mesh, row, source_key, door_key, pale_key, teal_key, size, left, right):
+def _front_door(mesh, row, source_key, pale_key, teal_key, size, left, right):
     facing = row["facing"]
     z0, z1 = row["door_z"]
     rail = FRAME_RAIL
@@ -378,7 +347,7 @@ def _front_door(mesh, row, source_key, door_key, pale_key, teal_key, size, left,
         )
     for bounds in frame_bounds:
         _box(mesh, bounds, teal_key, source_key, size, (src_face,))
-    _box(mesh, panel, pale_key, door_key, size, (src_face,))
+    _box(mesh, panel, pale_key, source_key, size, (src_face,))
 
 
 def _make_one(name, props, values, image, images, source_art):
@@ -404,7 +373,6 @@ def _make_one(name, props, values, image, images, source_art):
     pale_key = PREFIX + name + "_pale"
     teal_key = PREFIX + name + "_teal"
     handle_key = PREFIX + name + "_handle"
-    door_key = PREFIX + name + "_door_surface"
     mesh = Mesh()
     x0, x1, y0, y1, z0, body_top = row["body"]
     _box(
@@ -413,11 +381,11 @@ def _make_one(name, props, values, image, images, source_art):
         charcoal_key,
         source_key,
         size,
-        (1, 3, 5) if row["facing"] == "S" else (1, 3, 5),
+        (1, 3, 5),
     )
     top = list(row["top"])
     top[4] -= 0.008
-    _box(mesh, top, charcoal_key, source_key, size, (1, 3, 5))
+    _box(mesh, top, PREFIX + name + "_stone_edge", source_key, size, (1, 3, 5))
     door_lo, door_hi = row["door_range"]
     center_gap = DOOR_GAP
     mid = row["door_split"]
@@ -425,7 +393,6 @@ def _make_one(name, props, values, image, images, source_art):
         mesh,
         row,
         source_key,
-        door_key,
         pale_key,
         teal_key,
         size,
@@ -436,7 +403,6 @@ def _make_one(name, props, values, image, images, source_art):
         mesh,
         row,
         source_key,
-        door_key,
         pale_key,
         teal_key,
         size,
