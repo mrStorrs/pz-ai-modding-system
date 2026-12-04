@@ -1,268 +1,118 @@
-"""Finite stacked Ro-MG AC-02 military crate sections."""
+"""Stackable AC-02 steel crates with six latch pockets and a recessed mesh lid."""
 
 from PIL import Image
 from model_geometry import Mesh
+from estate_utility_casework.furniture04_00 import HEIGHT, _materials, _panel
 
-
-NAMES = {"robin_furniture04_8", "robin_furniture04_9", "robin_furniture04_10"}
-X0, X1 = -0.4468, 0.4160
-Y0, Y1 = -0.4439, 0.4131
-SECTION_H = 0.8769
-STACK_STEP = 0.78885
-CENTRAL_HOLE = (-0.115, 0.115, -0.285, 0.285)
-SLOT_HOLES = [
-    (-0.310, -0.240, -0.300, -0.230),
-    (-0.310, -0.240, 0.230, 0.300),
-    (0.240, 0.310, -0.300, -0.230),
-    (0.240, 0.310, 0.230, 0.300),
+NAMES = tuple(f"robin_furniture04_{i}" for i in range(8, 11))
+POCKETS = [
+    (u - 0.045, u + 0.045, v - 0.08, v + 0.08, 0.020)
+    for u in (0.12, 0.47, 0.83)
+    for v in (0.163, 0.87)
 ]
-TOP_HOLES = [CENTRAL_HOLE, *SLOT_HOLES]
-TOP_XS = sorted({X0, X1, *(v for hole in TOP_HOLES for v in hole[:2])})
-TOP_YS = sorted({Y0, Y1, *(v for hole in TOP_HOLES for v in hole[2:])})
-
-
-def _restore(values, image):
-    canvas = Image.new("RGBA", (int(values[6]), int(values[7])))
-    canvas.alpha_composite(image.convert("RGBA"), (int(values[4]), int(values[5])))
-    return canvas
-
-
-def _art_material(images, name, values, image):
-    key = "estate_furniture04_08_art_" + name
-    if key not in images:
-        canvas = _restore(values, image)
-        canvas.putalpha(Image.new("L", canvas.size, 255))
-        images[key] = canvas
-    return key
-
-
-def _swatch(images, name, image, predicate):
-    key = "estate_furniture04_08_" + name
-    if key not in images:
-        pixels = [p[:3] for p in image.getdata() if p[3] > 200 and predicate(p[:3])]
-        if not pixels:
-            pixels = [p[:3] for p in image.getdata() if p[3] > 200]
-        rgb = tuple(round(sum(p[i] for p in pixels) / len(pixels)) for i in range(3))
-        images[key] = Image.new("RGBA", (16, 16), rgb + (255,))
-    return key
-
-
-def _uv(point):
-    x, y, z = point
-    return ((64 + 64 * (x - y)) / 128, (224 + 32 * (x + y) - 78.383666 * z) / 256)
-
-
-def _face(mesh, points, material, uv=None):
-    mesh.face(points, material, [_uv(p) for p in points] if uv is None else uv)
-
-
-def _box(mesh, x0, x1, y0, y1, z0, z1, materials):
-    a, b, c, d = (x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)
-    e, f, g, h = (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)
-    faces = (
-        (a, d, c, b),
-        (e, f, g, h),
-        (a, b, f, e),
-        (d, h, g, c),
-        (a, e, h, d),
-        (b, c, g, f),
-    )
-    if isinstance(materials, str):
-        materials = (materials,) * 6
-    for points, material in zip(faces, materials):
-        _face(mesh, points, material)
-
-
-def _open_box(mesh, x0, x1, y0, y1, z0, z1, materials):
-    bottom, yminus, yplus, xminus, xplus = materials
-    for xa, xb in zip(TOP_XS, TOP_XS[1:]):
-        for ya, yb in zip(TOP_YS, TOP_YS[1:]):
-            _face(
-                mesh, [(xa, ya, z0), (xa, yb, z0), (xb, yb, z0), (xb, ya, z0)], bottom
-            )
-    for xa, xb in zip(TOP_XS, TOP_XS[1:]):
-        _face(mesh, [(xa, y0, z0), (xb, y0, z0), (xb, y0, z1), (xa, y0, z1)], yminus)
-        _face(mesh, [(xb, y1, z0), (xa, y1, z0), (xa, y1, z1), (xb, y1, z1)], yplus)
-    for ya, yb in zip(TOP_YS, TOP_YS[1:]):
-        _face(mesh, [(x0, yb, z0), (x0, ya, z0), (x0, ya, z1), (x0, yb, z1)], xminus)
-        _face(mesh, [(x1, ya, z0), (x1, yb, z0), (x1, yb, z1), (x1, ya, z1)], xplus)
-
-
-def _frame(mesh, base, steel, teal, dark):
-    top = base + SECTION_H
-    panel_low, panel_high = base + 0.135, base + 0.746
-    # Four corner guards stay inside the measured silhouette and meet the base and cap.
-    for x in (X0, X1 - 0.028):
-        for y in (Y0, Y1 - 0.028):
-            _box(mesh, x, x + 0.028, y, y + 0.028, base + 0.025, top - 0.025, steel)
-
-    # The painted inset panels have a narrow, continuous cyan perimeter on both visible sides.
-    inset = 0.337
-    t = 0.009
-    for x in (X1 - 0.012,):
-        for y in (-inset, inset - t):
-            _box(mesh, x, X1, y, y + t, panel_low, panel_high, teal)
-        for z in (panel_low, panel_high - t):
-            _box(
-                mesh,
-                x + 0.001,
-                X1 + 0.002,
-                -inset + 0.002,
-                inset - 0.002,
-                z,
-                z + t,
-                teal,
-            )
-    for y in (Y1 - 0.012,):
-        for x in (-inset, inset - t):
-            _box(mesh, x, x + t, y, Y1, panel_low, panel_high, teal)
-        for z in (panel_low, panel_high - t):
-            _box(
-                mesh,
-                -inset + 0.002,
-                inset - 0.002,
-                y + 0.001,
-                Y1 + 0.002,
-                z,
-                z + t,
-                teal,
-            )
-
-    # Rear panels share the recessed ribbed finish on the painted faces.
-    _box(mesh, X0 - 0.004, X0 + 0.010, -0.332, 0.332, panel_low, panel_high, dark)
-    _box(mesh, -0.332, 0.332, Y0 - 0.004, Y0 + 0.010, panel_low, panel_high, dark)
-
-    # A small top latch on the rifle-marked side is visible in the source facing.
-    _box(mesh, X1 - 0.004, X1, -0.12, 0.12, top - 0.155, top - 0.135, steel)
-
-
-def _recess(
-    mesh, x0, x1, y0, y1, top, floor, wall_material, floor_material, floor_uv_z=None
-):
-    xcuts = sorted({x0, x1, *(x for x in TOP_XS if x0 < x < x1)})
-    ycuts = sorted({y0, y1, *(y for y in TOP_YS if y0 < y < y1)})
-    uvz = floor if floor_uv_z is None else floor_uv_z
-    for xa, xb in zip(xcuts, xcuts[1:]):
-        for ya, yb in zip(ycuts, ycuts[1:]):
-            points = [
-                (xa, ya, floor),
-                (xb, ya, floor),
-                (xb, yb, floor),
-                (xa, yb, floor),
-            ]
-            _face(
-                mesh, points, floor_material, [_uv((x, y, uvz)) for x, y, z in points]
-            )
-    for ya, yb in zip(ycuts, ycuts[1:]):
-        _face(
-            mesh,
-            [(x0, ya, floor), (x0, yb, floor), (x0, yb, top), (x0, ya, top)],
-            wall_material,
-        )
-        _face(
-            mesh,
-            [(x1, yb, floor), (x1, ya, floor), (x1, ya, top), (x1, yb, top)],
-            wall_material,
-        )
-    for xa, xb in zip(xcuts, xcuts[1:]):
-        _face(
-            mesh,
-            [(xb, y0, floor), (xa, y0, floor), (xa, y0, top), (xb, y0, top)],
-            wall_material,
-        )
-        _face(
-            mesh,
-            [(xa, y1, floor), (xb, y1, floor), (xb, y1, top), (xa, y1, top)],
-            wall_material,
-        )
-
-
-def _top_deck(mesh, base, art, steel, dark, grille=True):
-    top = base + SECTION_H
-    central = CENTRAL_HOLE
-    slots = SLOT_HOLES
-    holes = TOP_HOLES
-    xs, ys = TOP_XS, TOP_YS
-    floor = top - 0.035
-
-    # Subdivide the opaque deck around actual recessed apertures; no texture alpha makes holes.
-    for xa, xb in zip(xs, xs[1:]):
-        for ya, yb in zip(ys, ys[1:]):
-            cx, cy = (xa + xb) / 2, (ya + yb) / 2
-            if any(h[0] <= cx <= h[1] and h[2] <= cy <= h[3] for h in holes):
-                continue
-            points = [(xa, ya, top), (xb, ya, top), (xb, yb, top), (xa, yb, top)]
-            _face(mesh, points, art)
-
-    _recess(mesh, *central, top, floor, steel, dark, floor_uv_z=top)
-    for hole in slots:
-        _recess(mesh, *hole, top, top - 0.023, steel, dark, floor_uv_z=top)
-
-    if not grille:
-        return
-
-    gx0, gx1, gy0, gy1 = central
-    grate_z = top - 0.014
-    for i in range(1, 11):
-        x = gx0 + (gx1 - gx0) * i / 11
-        y = gy0 + (gy1 - gy0) * i / 11
-        _box(
-            mesh,
-            x,
-            x + 0.003,
-            gy0 - 0.002,
-            gy1 + 0.002,
-            grate_z,
-            grate_z + 0.004,
-            steel,
-        )
-        _box(
-            mesh,
-            gx0 - 0.002,
-            gx1 + 0.002,
-            y,
-            y + 0.003,
-            grate_z - 0.002,
-            grate_z + 0.002,
-            steel,
-        )
+GRILLE = (0.115, 0.860, 0.395, 0.665, 0.032)
 
 
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != "Estate 39" or name not in NAMES:
         return None
-    art = _art_material(images, name, values, image)
-    palette = _restore(values, image)
-    if source_art and "robin_furniture04_8" in source_art:
-        donor_values, donor_crop = source_art["robin_furniture04_8"]
-        palette = _restore(donor_values, donor_crop)
-    steel = _swatch(
-        images, "steel", palette, lambda p: 75 < min(p) and max(p) - min(p) < 42
-    )
-    dark = _swatch(
-        images, "dark_grille", palette, lambda p: max(p) < 65 and max(p) - min(p) < 35
-    )
-    teal = _swatch(
-        images,
-        "cyan_trim",
-        palette,
-        lambda p: p[1] > 50 and p[2] > 50 and p[0] < 100 and p[1] > p[0] * 1.35,
-    )
-    if "_art_" not in art:
-        raise ValueError("Expected source-specific art material")
-
-    offset = int(props.get("StackReplaceTileOffset", "0") or 0)
-    base = -offset * STACK_STEP
-    top = base + SECTION_H
+    level = NAMES.index(name)
+    if (props.get("GroupName"), props.get("CustomName"), props.get("Surface")) != (
+        "Ro-MG AC-02",
+        "Crate",
+        str(32 * (level + 1)),
+    ):
+        raise ValueError(f"AC-02 crate metadata changed for {name}")
+    if (
+        not source_art
+        or name not in source_art
+        or tuple(values[2:]) != (110, 120, 8, 129 - level * 62, 128, 256)
+    ):
+        raise ValueError(f"AC-02 source art changed for {name}")
+    keys = _materials(name, image, images)
     mesh = Mesh()
+    zbase = level * HEIGHT
 
-    # Closed steel body; only the two source-visible graphic faces and cap use source paint.
-    _open_box(mesh, X0, X1, Y0, Y1, base, top, (dark, steel, art, steel, art))
-    _frame(mesh, base, steel, teal, dark)
-    _top_deck(mesh, base, art, steel, dark)
+    def point(u, v, depth=0):
+        return -0.461 + 0.86 * v, 0.415 - 0.86 * u, zbase + HEIGHT - depth
 
-    return mesh, (
-        f"Opaque finite steel crate section, footprint {X1 - X0:.3f}x{Y1 - Y0:.3f}, "
-        f"Z={base:.5f}..{top:.5f}; source-painted skull/rifle faces, raised cyan/steel "
-        "panel guards, and recessed top grille/latch wells. StackReplaceTileOffset is retained."
+    screen_key = f"estate_ac02_{name}_grille"
+    backing_key = f"estate_ac02_{name}_backing"
+    screen = images[keys["lid"]].copy()
+    for u in range(8, 55):
+        for v in range(26, 42):
+            pixel = screen.getpixel((u, v))
+            if sum(pixel[:3]) < 162:
+                screen.putpixel((u, v), (*pixel[:3], 0))
+    images[screen_key] = screen
+    images[backing_key] = Image.new("RGBA", (4, 4), (40, 39, 39, 255))
+    holes = [*POCKETS, GRILLE]
+    us = sorted({0, 1, *(v for hole in holes for v in hole[:2])})
+    vs = sorted({0, 1, *(v for hole in holes for v in hole[2:4])})
+
+    def depth(u, v):
+        return next((dep for a, b, c, d, dep in holes if a < u < b and c < v < d), 0)
+
+    def face(vertices, material=None):
+        mesh.face(
+            [point(*p) for p in vertices],
+            material or keys["lid"],
+            [p[:2] for p in vertices],
+        )
+
+    for a, b in zip(us, us[1:]):
+        for c, d in zip(vs, vs[1:]):
+            u, v = (a + b) / 2, (c + d) / 2
+            h = depth(u, v)
+            face(
+                [(a, c, h), (b, c, h), (b, d, h), (a, d, h)],
+                backing_key if h == GRILLE[4] else None,
+            )
+            for l, r, near in (
+                ((a, c), (b, c), depth(u, c - 0.00001)),
+                ((b, c), (b, d), depth(b + 0.00001, v)),
+                ((b, d), (a, d), depth(u, d + 0.00001)),
+                ((a, d), (a, c), depth(a - 0.00001, v)),
+            ):
+                if near < h:
+                    face([(*r, h), (*l, h), (*l, near), (*r, near)])
+
+    a, b, c, d, _ = GRILLE
+    aperture = [
+        (a - 0.001, c - 0.001),
+        (b + 0.001, c - 0.001),
+        (b + 0.001, d + 0.001),
+        (a - 0.001, d + 0.001),
+    ]
+    upper = [(*uv, 0.009) for uv in aperture]
+    lower = [(*uv, 0.011) for uv in aperture]
+    face(upper, screen_key)
+    face(lower[::-1], screen_key)
+    for i in range(4):
+        j = (i + 1) % 4
+        face([upper[i], lower[i], lower[j], upper[j]])
+    for edge, stops, normal, key in (
+        (lambda t: (0, t), vs, (0, 1, 0), "skull"),
+        (lambda t: (t, 1), us, (1, 0, 0), "emblem"),
+        (lambda t: (1, 1 - t), [1 - v for v in reversed(vs)], (0, -1, 0), "reverse"),
+        (lambda t: (1 - t, 0), [1 - u for u in reversed(us)], (-1, 0, 0), "reverse"),
+    ):
+        tl, tr = point(*edge(0)), point(*edge(1))
+        corners = (tl, tr, (*tr[:2], zbase), (*tl[:2], zbase))
+        start = len(mesh.faces)
+        _panel(mesh, corners, normal, keys[key], 0.014)
+        # Subdivide the outside lip to share every vertex with the perforated lid.
+        pts, mat, uv = mesh.faces.pop(start)
+        outline = [point(*edge(t)) for t in stops] + pts[-2:]
+        coords = [(t, 0) for t in stops] + uv[-2:]
+        center = tuple(sum(p[k] for p in pts) / 4 for k in range(3))
+        mid = (0.5, 0.0275)
+        for k, p in enumerate(outline):
+            q = (k + 1) % len(outline)
+            mesh.face([center, p, outline[q]], mat, [mid, coords[k], coords[q]])
+    bottom = [(0, 0), (0, 1), (1, 1), (1, 0)]
+    mesh.face([(*point(u, v)[:2], zbase) for u, v in bottom], keys["bottom"], bottom)
+    return (
+        mesh,
+        "Stackable steel crate with six sunken latch pockets, a central mesh grille and source-marked graphite panels.",
     )
