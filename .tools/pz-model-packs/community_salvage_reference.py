@@ -864,11 +864,7 @@ NAMES = frozenset(SCENES)
 def make(name, values, source, images):
     s = Assembly(name, values, source, images)
     SCENES[name](s, int(name.rsplit("_", 1)[1]), values)
-    # Viewpoint's right vector at the reference camera looks along +Y and -X.
-    oriented = Mesh()
-    for polygon, material, uv in s.mesh.faces:
-        oriented.face([(y, x, z) for x, y, z in reversed(polygon)], material, uv[::-1])
     return (
-        oriented,
+        s.mesh,
         "Individually measured salvage components reconstructed from tile artwork.",
     )
