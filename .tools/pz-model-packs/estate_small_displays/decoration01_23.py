@@ -9,7 +9,7 @@ from model_geometry import Mesh
 
 
 PREFIX = "estate_mk2"
-TABLE_Z = 34 * math.sqrt(6) / 96
+TABLE_Z = 32 * math.sqrt(6) / 96
 POSITION_ADJUSTMENT = (TABLE_Z - 34 / 32) * 78.383666 / 64
 SOURCE_YAW = math.radians(-12)
 AXIS_LONG = (math.cos(SOURCE_YAW), math.sin(SOURCE_YAW))
@@ -17,12 +17,14 @@ AXIS_WIDE = (-math.sin(SOURCE_YAW), math.cos(SOURCE_YAW))
 CENTER = (0.15 + POSITION_ADJUSTMENT, 0.30 + POSITION_ADJUSTMENT)
 
 
-def _flat(image, key, region):
+def _surface(image, region):
     x0, y0, x1, y1 = region
     pixels = np.asarray(image.convert("RGBA"))[y0:y1, x0:x1]
     opaque = pixels[pixels[:, :, 3] >= 128, :3]
     color = np.median(opaque, axis=0).astype(np.uint8)
-    return Image.new("RGBA", (8, 8), (*map(int, color), 255))
+    rgb = pixels[:, :, :3].copy()
+    rgb[pixels[:, :, 3] < 128] = color
+    return Image.fromarray(rgb).convert("RGBA")
 
 
 def _point(longitudinal, lateral, z):
@@ -184,10 +186,10 @@ def make(owner, name, props, values, image, images, source_art=None):
         "lens": (24, 8, 27, 11),
     }
     for key, region in regions.items():
-        images.setdefault(mats[key], _flat(image, mats[key], region))
+        images.setdefault(mats[key], _surface(image, region))
     rim = PREFIX + "_oxidized_wheel_rim"
-    images.setdefault(rim, Image.new("RGBA", (8, 8), (98, 109, 84, 255)))
-    images.setdefault(mats["tire"], Image.new("RGBA", (8, 8), (47, 56, 55, 255)))
+    images.setdefault(rim, _surface(image, (6, 64, 13, 70)))
+    images.setdefault(mats["tire"], _surface(image, (2, 65, 6, 71)))
     source_key = PREFIX + "_source_projected_paint"
     fill_rgb = np.asarray(images[mats["top"]])[0, 0, :3]
     images.setdefault(source_key, _source_projection(values, image, fill_rgb))
@@ -206,11 +208,16 @@ def make(owner, name, props, values, image, images, source_art=None):
         mats["dark"],
     )
 
-    # Three source-visible wheel assemblies and their paired hubs meet Surface=34.
+    # Rear wheel modules share the axle spacing of the source-visible front pair.
     wheel_radius = 0.055
-    wheel_z = TABLE_Z + wheel_radius
-    wheel_positions = ((-0.108, 0.126), (-0.273, -0.115), (-0.012, -0.253))
+    wheel_positions = tuple(
+        (longitudinal, lateral)
+        for longitudinal in (-0.18, 0.18)
+        for lateral in (-0.155, 0.155)
+    )
     for longitudinal, lateral in wheel_positions:
+        # The forward axle rests on the crate lid’s recessed grille.
+        wheel_z = TABLE_Z + wheel_radius - (0.009 if longitudinal > 0 else 0)
         x, y, _ = _point(longitudinal, lateral, wheel_z)
         axis = AXIS_WIDE
         _segment(
@@ -321,5 +328,5 @@ def make(owner, name, props, values, image, images, source_art=None):
 
     return (
         mesh,
-        "MK2 rover with three source-visible wheel modules, flared armor, linked suspension and optical head",
+        "MK2 rover with four supported wheel modules, flared armor, linked suspension and optical head",
     )
