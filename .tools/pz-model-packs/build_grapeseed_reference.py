@@ -21,6 +21,7 @@ import grapeseed_painted_planks
 import grapeseed_low_fences
 import grapeseed_privacy_fences
 import grapeseed_eaves_gutters
+import grapeseed_tool_chest
 import grapeseed_downspouts
 import grapeseed_finial_fences
 import grapeseed_slatted_fences
@@ -133,6 +134,22 @@ def legacy_catalog(report, output):
     return coverage
 
 
+def write_models(staged, tag, meshes, atlas):
+    stem = f"reference-{tag}"
+    atlas.image.save(staged / f"{stem}.png")
+    (staged / f"{stem}.mtl").write_text(
+        f"newmtl atlas\nKd 1 1 1\nd 1\nmap_Kd {stem}.png\n"
+    )
+    for name, mesh in meshes.items():
+        asset = staged / f"{name}.obj"
+        mesh.write(asset, atlas)
+        asset.write_text(
+            asset.read_text().replace(
+                "mtllib placeables.mtl", f"mtllib {stem}.mtl"
+            )
+        )
+
+
 def build(output):
     output = output.resolve(strict=True)
     if output in (LIVE.resolve(), (ROOT / PACK_ID).resolve()):
@@ -140,7 +157,7 @@ def build(output):
     report = json.loads(AUDIT_PATH.read_text())
     coverage = legacy_catalog(report, output)
     selected = {name for _, module in STAGES for name in module.NAMES}
-    source_art = load_art(report, OWNER, selected)
+    source_art = load_art(report, OWNER, selected | set(grapeseed_tool_chest.NAMES))
     assets = output / "42.22/media/grapeseed-viewpoint"
     manifest_path = assets / "package.properties"
     lines = manifest_path.read_text().splitlines()
@@ -213,24 +230,21 @@ def build(output):
             )
             if module is grapeseed_garden_bench_plants and atlas.image.height>1024:
                 raise ValueError("Garden bench textures exceed their 1024-square atlas")
-            stem = f"reference-{tag}"
-            atlas.image.save(staged / f"{stem}.png")
-            (staged / f"{stem}.mtl").write_text(
-                f"newmtl atlas\nKd 1 1 1\nd 1\nmap_Kd {stem}.png\n"
-            )
-            for name, mesh in meshes.items():
-                asset = staged / f"{name}.obj"
-                mesh.write(asset, atlas)
-                asset.write_text(
-                    asset.read_text().replace(
-                        "mtllib placeables.mtl", f"mtllib {stem}.mtl"
-                    )
-                )
+            write_models(staged, tag, meshes, atlas)
+        textures = {}
+        chest = grapeseed_tool_chest.make(source_art,textures)
+        validate_local_uv(chest,"toolbox")
+        for name,angle in zip(grapeseed_tool_chest.NAMES,grapeseed_tool_chest.ANGLES):
+            if f"bind.{name}=toolbox,{angle},0,0,0,1" not in manifest:
+                raise ValueError(f"Tool chest facing changed: {name}")
+            coverage["sprites"][name].update(triangles=chest.triangles(),
+                authored_shape="Blue rolling chest with three silver pulls, framed panels and four casters")
+        write_models(staged,"tool-chest",{"toolbox":chest},Atlas(textures,width=256,gutter=4))
         for asset in sorted(staged.iterdir()):
             asset.replace(assets / asset.name)
         manifest_path.write_text("\n".join(lines) + "\n")
         (output / "coverage.json").write_text(json.dumps(coverage, indent=2) + "\n")
-    print(f"Rebuilt {len(selected)} authored models in the original Grapeseed package")
+    print(f"Rebuilt {len(selected)+1} authored models in the original Grapeseed package")
 
 
 if __name__ == "__main__":
