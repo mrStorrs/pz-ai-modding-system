@@ -82,7 +82,31 @@ def railing(face):
                 continue
             k = (side+1)%4
             pts = [lo[side],lo[k],hi[k],hi[side]]
-            face(pts,"rail",[(s,.90 if h==heights[j] else .10) for s,t,h in pts])
+            face(pts,"rail",[(s if side%2==0 else .48+t,.90 if h==heights[j] else .10) for s,t,h in pts])
+
+
+def close_cut(mesh, axis, direction, prefix):
+    # Match each clipped board bevel and steel crossbar to its own boundary.
+    cuts = {}
+    across = 1-axis
+    for points, material, _ in mesh.faces:
+        for a,b in zip(points, points[1:]+points[:1]):
+            if a[axis] == b[axis] == direction*.5 and a[2] != b[2]:
+                lo,hi = sorted((a,b),key=lambda p:p[2])
+                cuts.setdefault((material,lo[2],hi[2]),[]).append((lo,hi))
+    for (material,_,_),edges in cuts.items():
+        (a,d),(b,c) = sorted(edges,key=lambda edge:edge[0][across])
+        points = [a,b,c,d]
+        rail = material == prefix+"rail"
+        if rail:
+            uv = [(.45,.9),(.50,.9),(.50,.1),(.45,.1)]
+        else:
+            uv = [(min(.999,max(.001,(p[across]-a[across])/(61/64))),
+                   min(.999,max(.001,1-p[2]*K/54))) for p in points]
+        if (axis == 1) == (direction > 0):
+            points.reverse()
+            uv.reverse()
+        mesh.face(points,prefix+("rail" if rail else "end"),uv)
 
 
 def make(name, props, art, materials):
@@ -107,4 +131,6 @@ def make(name, props, art, materials):
         mesh.face(vertices,prefix+material,np.clip(uv,.001,.999))
     sheets(face)
     railing(face)
-    return partition(mesh,{**props,"_GridCells":cells}), "Eighteen timber sheets with projecting edges and a four-post steel back rail"
+    part = partition(mesh,{**props,"_GridCells":cells})
+    close_cut(part,int(east),1 if name==names[0] else -1,prefix)
+    return part, "Eighteen timber sheets with projecting edges and a four-post steel back rail"
