@@ -49,7 +49,7 @@ def ring(left,right,back,front,rise):
     return [(left,back,rise),(right,back,rise),(right,front,rise),(left,front,rise)]
 
 
-def frame(name, source, materials, mirrored=False, olive_soil=False):
+def frame(name, source, materials, mirrored=False, olive_soil=False, placement=world):
     mesh = Mesh()
     wood = "nursery_trough_15_wood" if mirrored else "nursery_trough_14_wood"
     earth = name+"_soil"
@@ -69,8 +69,8 @@ def frame(name, source, materials, mirrored=False, olive_soil=False):
     def face(vertices, key, side=None):
         if not mirrored:
             vertices = vertices[::-1]
-        coords = [uv(world(1-s if side==3 else s,1-t if side==0 else t,h,mirrored)) for s,t,h in vertices]
-        mesh.face([world(*p,mirrored) for p in vertices],key,coords)
+        coords = [uv(placement(1-s if side==3 else s,1-t if side==0 else t,h,mirrored)) for s,t,h in vertices]
+        mesh.face([placement(*p,mirrored) for p in vertices],key,coords)
 
     def join(low, high, inside=False):
         for i in range(4):

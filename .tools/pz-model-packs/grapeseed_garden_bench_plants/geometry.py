@@ -371,9 +371,9 @@ def make(owner,name,props,values,image,materials,art):
         from .double_roses import make as rose_trough
         return rose_trough(name,values,image,materials)
     if n<8:
-        roots=bench(m,n in (0,2,4,6))
-        description="four-legged wooden garden bench with raised planting tray and individual supported leaves"
-    elif n in POTS:
+        from .bedding import make as bedding_trough
+        return bedding_trough(name,values,image,materials)
+    if n in POTS:
         raised=masonry(m,n) if 32<=n<=35 else 0
         roots=[plant_pot(m,POTS[n],raised)]
         description="rimmed source-shaped planter with a recessed soil bed and supported source-leaf crown"
@@ -406,9 +406,7 @@ def make(owner,name,props,values,image,materials,art):
         dense_topiary(m,roots[0],n)
     timber={"tray_edge","tray_side","stave"}
     ceramic={"ceramic","ochre","terra","grey","plastic"}
-    if n<8:
-        paint_materials(m,name,values,image,materials,timber)
-    elif 24<=n<=29:
+    if 24<=n<=29:
         paint_materials(m,name,values,image,materials,
                         timber | ceramic | {"hat_red","coat","trousers","beard","skin","boot"})
     else:
