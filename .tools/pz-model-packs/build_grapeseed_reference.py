@@ -17,6 +17,7 @@ import grapeseed_road_signs
 import grapeseed_facade_letters
 import grapeseed_shop_boards
 import grapeseed_mascot
+import grapeseed_picket_fences
 import grapeseed_hanging_shoes
 import grapeseed_paperco_machines
 import grapeseed_station_fixtures
@@ -39,6 +40,7 @@ LIVE = (
     / PACK_ID
 )
 FIXED = (
+    *grapeseed_picket_fences.NAMES,
     *grapeseed_hanging_shoes.NAMES,
     *grapeseed_paperco_machines.NAMES,
     *grapeseed_facade_letters.NAMES,
@@ -49,6 +51,7 @@ FIXED = (
     *grapeseed_utility_fixtures.NAMES,
 )
 STAGES = (
+    ("picket-fences", grapeseed_picket_fences),
     ("hanging-shoes", grapeseed_hanging_shoes),
     ("paperco-machines", grapeseed_paperco_machines),
     ("facade-letters", grapeseed_facade_letters),
@@ -159,23 +162,21 @@ def build(output):
                     )
                 meshes[name] = mesh
                 entry.update(triangles=mesh.triangles(), authored_shape=description)
+            atlas_width = 1024
+            if module in (grapeseed_mascot, grapeseed_station_fixtures, grapeseed_hanging_shoes, grapeseed_utility_fixtures):
+                atlas_width = 256
+            elif module is grapeseed_picket_fences:
+                atlas_width = 512
             atlas = Atlas(
                 textures,
-                width=256
-                if module
-                in (
-                    grapeseed_mascot,
-                    grapeseed_station_fixtures,
-                    grapeseed_hanging_shoes,
-                    grapeseed_utility_fixtures,
-                )
-                else 1024,
+                width=atlas_width,
                 gutter=6
                 if module
                 in (
                     grapeseed_mascot,
                     grapeseed_utility_fixtures,
                     grapeseed_floor_placeables,
+                    grapeseed_picket_fences,
                     grapeseed_paperco_machines,
                     grapeseed_hanging_shoes,
                 )
