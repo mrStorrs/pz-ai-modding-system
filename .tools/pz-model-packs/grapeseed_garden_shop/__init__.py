@@ -4,6 +4,7 @@ import json
 from hashlib import sha256
 
 from .geometry import OWNER, make as make_geometry
+from .panel_stacks import GROUPS as PANEL_GROUPS
 from .source import SOURCE, verify_crop
 
 NAMES = tuple(SOURCE)
@@ -17,14 +18,7 @@ SOURCE_MEMBERS = {
     "location_garden_goods_01_38": tuple(f"location_garden_goods_01_{i}" for i in (38,39,40)),
     "location_garden_goods_01_39": tuple(f"location_garden_goods_01_{i}" for i in (38,39,23)),
     "location_garden_goods_01_15": ("location_garden_goods_01_13", "location_garden_goods_01_15"),
-    'location_garden_goods_01_48': ('location_garden_goods_01_49', 'location_garden_goods_01_48'),
-    'location_garden_goods_01_49': ('location_garden_goods_01_49', 'location_garden_goods_01_48'),
-    'location_garden_goods_01_50': ('location_garden_goods_01_50', 'location_garden_goods_01_51'),
-    'location_garden_goods_01_51': ('location_garden_goods_01_50', 'location_garden_goods_01_51'),
-    'location_garden_goods_01_52': ('location_garden_goods_01_53', 'location_garden_goods_01_52'),
-    'location_garden_goods_01_53': ('location_garden_goods_01_53', 'location_garden_goods_01_52'),
-    'location_garden_goods_01_54': ('location_garden_goods_01_54', 'location_garden_goods_01_55'),
-    'location_garden_goods_01_55': ('location_garden_goods_01_54', 'location_garden_goods_01_55'),
+    **PANEL_GROUPS,
 }
 
 

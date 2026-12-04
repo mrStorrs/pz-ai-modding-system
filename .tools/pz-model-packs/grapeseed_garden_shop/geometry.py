@@ -1,86 +1,15 @@
 """Fitted store displays, garden containers, garden sculpture and timber stock."""
 
-from math import sin
-
-from PIL import Image
-
-from grapeseed_garden_bench_plants.geometry import (
-    PALETTE, color, pot_finish
-)
-from havenfall_storage01_furniture.paint import paint_observed_faces
-from mesh_clip import partition
-from . import bear, bert, birdbath, dark_planter, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter, pallet_pots, soil_barrel, soil_stacks, trimmed_hedge, wire_racks, wood_shelves
-from model_geometry import Mesh
+from . import bear, bert, birdbath, dark_planter, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter, pallet_pots, panel_stacks, soil_barrel, soil_stacks, trimmed_hedge, wire_racks, wood_shelves
 
 OWNER = "42Grapeseed"
 PREFIX = "location_garden_goods_01_"
 BEAR = "grapeseed_wall_art_01_38"
 NAMES = (*(PREFIX+str(i) for i in (5,6,*range(8,47),*range(48,56))), BEAR)
-PANELS = {}
-for start in (48,50,52,54):
-    west=start in (48,52)
-    group=tuple(PREFIX+str(n) for n in (
-        (start+1,start) if west else (start,start+1)
-    ))
-    for sprite in group:
-        PANELS[sprite]=(group,west)
-
-FINISHES={
-    **PALETTE, "pale_wood":(159,126,86), "wood_grain":(103,70,46),
-    "soil_bag":(146,152,147), "bag_green":(96,132,93), "frame":(63,64,57),
-    "steel":(94,92,78), "bath":(139,145,142), "basin":(106,130,135),
-    "flamingo":(139,63,109), "pink_dark":(104,50,76), "beak":(178,155,91),
-    "dark_wood":(78,57,42), "dirt":(78,60,39), "rim":(76,80,64),
-    "gold":(153,100,57), "blue":(64,92,112), "charcoal":(55,54,47),
-    "ear":(109,77,54), "muzzle":(123,86,58), "stone_base":(77,74,62),
-    "bert_coat":(77,101,87), "succulent":(67,103,40),
-}
-
-
-def box(m,x0,x1,y0,y1,z0,z1,key):
-    m.box(x0,x1,y0,y1,z0,z1,color(key))
-
-
-def stock_pallet(m, sx=.47,sy=.44, z=0):
-    for x in (-sx+.067,0,sx-.067):
-        box(m,x-.060,x+.060,-sy,sy,z,z+.076,"wood_grain")
-    for j in range(6):
-        y=-sy+(2*sy/6)*j
-        box(m,-sx-.008,sx+.008,y+.003,y+(2*sy/6)-.004,z+.069,z+.119,"pale_wood")
-
-
-def wood_panels(m,name,props,art):
-    group,west=PANELS[name]
-    cells=((0,0),(0,1)) if west else ((0,0),(1,0))
-    gx,gy=cells[group.index(name)]
-    h=.79
-    pallet=Mesh()
-    stock_pallet(pallet,.934,.47)
-    m.add(pallet.transformed(dx=.5))
-    for i in range(11):
-        z=.103+i*.063
-        drift=.002*sin(i*1.9)
-        box(m,-.465+drift,1.465+drift,-.465,.465,z,z+.065,"pale_wood")
-    for x in (-.445,.466,1.445):
-        box(m,x-.012,x+.012,-.466,-.436,h-.042,h+.220,"steel")
-    for z in (h+.045,h+.198):
-        box(m,-.454,1.454,-.465,-.439,z,z+.024,"steel")
-    if west:
-        m.faces=[([(y,x,z) for x,y,z in ps[::-1]],k,uv[::-1]) for ps,k,uv in m.faces]
-    canvas=Image.new("RGBA",(128,256))
-    for sprite,(x,y) in zip(group,cells):
-        values,image=art[sprite]
-        dx,dy=x-gx,y-gy
-        canvas.alpha_composite(image,(values[4]+64*(dx-dy),values[5]+32*(dx+dy)))
-    m=partition(m.transformed(dx=-gx,dy=-gy),{**props,"_GridCells":cells})
-    return m,(0,0,128,256,0,0,128,256),canvas
-
-
 def make(owner,name,props,values,image,materials,art):
     if owner!=OWNER or name not in NAMES:
         return None
     n=int(name.rsplit("_",1)[1])
-    m=Mesh()
     if name==BEAR:
         return bear.make(values, image, materials)
     elif n in (8,9):
@@ -111,12 +40,4 @@ def make(owner,name,props,values,image,materials,art):
         return soil_stacks.make(name,values,image,materials)
     elif n==46:
         return trimmed_hedge.make(values,image,materials)
-    m,values,image=wood_panels(m,name,props,art)
-    description="Joined two-cell layered timber stock with finite safety rail and slatted base"
-    for key,rgb in FINISHES.items():
-        if color(key) not in materials:
-            materials[color(key)] = pot_finish(key,rgb) if key in (
-                "plastic","ceramic","ochre","terra","grey"
-            ) else Image.new("RGBA",(1,1),(*rgb,255))
-    paint_observed_faces(m,name,values,image,materials,{color(k) for k in FINISHES})
-    return m,description
+    return panel_stacks.make(name,props,art,materials)
