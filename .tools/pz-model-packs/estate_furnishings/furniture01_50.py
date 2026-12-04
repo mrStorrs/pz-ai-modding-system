@@ -5,6 +5,7 @@ import hashlib
 from PIL import Image
 
 from model_geometry import Mesh
+from estate_furnishings.furniture01_48 import opaque_nearest_fill
 
 
 OWNER = "Estate 39"
@@ -83,19 +84,38 @@ def _box(mesh, bounds, source_key, wood_key, back_key, edge_key):
 
 
 def _sample_fields(source):
-    # These crops stay inside source-owned shelf and backing surfaces.
+    # A soft cast shadow in the sprite lies outside the solid toe kick.
+    cut = source.copy()
+    cut.putalpha(source.getchannel("A").point(lambda a: 255 if a >= 210 else 0))
+    solid = opaque_nearest_fill(cut)
+    wood = solid.transform(
+        (64, 26),
+        Image.Transform.QUAD,
+        (8, 212, 28, 222, 86, 193, 66, 183),
+        Image.Resampling.NEAREST,
+    )
+    panel = solid.transform(
+        (64, 49),
+        Image.Transform.QUAD,
+        (8, 192, 8, 204, 63, 176, 63, 164),
+        Image.Resampling.NEAREST,
+    )
+    back = Image.new("RGBA", (70, 158))
+    back.paste(solid.crop((3, 101, 6, 130)).resize(back.size), (0, 0))
+    back.paste(panel.resize((64, 150), Image.Resampling.NEAREST), (3, 4))
     return {
-        PREFIX + "source": source,
-        PREFIX + "wood": source.crop((70, 80, 86, 90)).copy(),
-        PREFIX + "back": source.crop((17, 74, 30, 84)).copy(),
-        PREFIX + "edge": source.crop((2, 90, 7, 120)).copy(),
+        PREFIX + "source": solid,
+        PREFIX + "wood": wood,
+        PREFIX + "back": back,
+        PREFIX + "edge": solid.crop((3, 101, 6, 130)),
+        PREFIX + "toe": solid.crop((34, 229, 37, 230)),
     }
 
 
 def _validate_components(mesh):
-    if len(mesh.components) != 4:
+    if len(mesh.components) != 5:
         raise ValueError(
-            f"Expected four closed shelf solids, got {len(mesh.components)}"
+            f"Expected five closed shelf solids, got {len(mesh.components)}"
         )
     for component, (start, end, _bounds) in enumerate(mesh.components):
         directed = {}
@@ -135,17 +155,26 @@ def _shelves(source_key, wood_key, back_key, edge_key):
         back_key,
         edge_key,
     )
-    for z0, z1 in ((0.0, 0.1379), (0.8111, 0.8877), (1.5239, 1.6005)):
+    for z0, z1 in ((0.055, 0.1379), (0.8111, 0.8877), (1.5239, 1.6005)):
         _box(
             mesh,
-            (x_back_front - 0.004, x_front, y0, y1, z0, z1),
+            (x_back_front, x_front, y0, y1, z0, z1),
             source_key,
             wood_key,
             back_key,
             edge_key,
         )
+    toe = PREFIX + "toe"
+    _box(
+        mesh,
+        (x_back_front, x_front - 0.027, y0 + 0.020, y1 - 0.020, 0, 0.055),
+        toe,
+        toe,
+        toe,
+        toe,
+    )
     _validate_components(mesh)
-    if mesh.triangles() != 48 or mesh.triangles() > 5000:
+    if mesh.triangles() != 60 or mesh.triangles() > 5000:
         raise ValueError(f"Unexpected shelf triangle count: {mesh.triangles()}")
     return mesh
 
