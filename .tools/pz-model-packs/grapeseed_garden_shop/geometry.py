@@ -5,7 +5,7 @@ from math import cos, sin, tau
 from PIL import Image
 
 from grapeseed_garden_bench_plants.geometry import (
-    K, PALETTE, canvas_canopy, color, crown_root, join, paint_materials, plant_pot, position, pot_finish, ring, screen
+    K, PALETTE, canvas_canopy, color, crown_root, join, paint_materials, position, pot_finish, ring, screen
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
@@ -71,23 +71,20 @@ def bag_stock(m,n):
                 bag(m,x+offset,y-offset,.108+layer*.095+x*.005+y*.007,.236,.222)
 
 
-def fixture(m,n,tabletop):
+def rose_fixture(m,tabletop):
     z=tabletop
-    west=n==37
-    rx,ry=(.180,.362) if west else (.362,.180)
-    u,v={34:(73,173),
-         37:(54,174)}[n]
-    dx,dy,_=position(u,v-(rx+ry)*32-1,z)
-    upper={34:.407,37:.416}[n]
+    rx,ry=.180,.362
+    dx,dy,_=position(54,174-(rx+ry)*32-1,z)
+    upper=.416
     levels=(.072,upper)
     for x in (-rx,rx):
         for y in (-ry,ry):
             box(m,x-.012,x+.012,y-.012,y+.012,z,z+upper+.091,"frame")
     for side in (-1,1):
-        lo,hi=(-rx,rx) if west else (-ry,ry)
-        along=side*(ry if west else rx)
+        lo,hi=-rx,rx
+        along=side*ry
         top=z+upper+.132
-        to_point = lambda t,h:(t,along,h) if west else (along,t,h)
+        to_point = lambda t,h:(t,along,h)
         m.segment(to_point(lo,top-.055),to_point(lo+.035,top),.011,color("steel"),5)
         m.segment(to_point(lo+.031,top),to_point(hi-.031,top),.011,color("steel"),5)
         m.segment(to_point(hi-.035,top),to_point(hi,top-.055),.011,color("steel"),5)
@@ -97,36 +94,24 @@ def fixture(m,n,tabletop):
             box(m,x-.011,x+.011,-ry,ry,h,h+.022,"steel")
         for i in range(9):
             t=i/8
-            if west:
-                x=-rx+2*rx*t
-                box(m,x-.007,x+.007,-ry,ry,h+.003,h+.017,"frame")
-            else:
-                y=-ry+2*ry*t
-                box(m,-rx,rx,y-.007,y+.007,h+.003,h+.017,"frame")
+            x=-rx+2*rx*t
+            box(m,x-.007,x+.007,-ry,ry,h+.003,h+.017,"frame")
         for y in (-ry,ry):
             box(m,-rx,rx,y-.011,y+.011,h-.001,h+.022,"steel")
     m.faces=[([(x+dx,y+dy,z) for x,y,z in ps],k,uv) for ps,k,uv in m.faces]
-    pots = {
-        34: ((60,108,8,.149,1),),
-        37: (),
-    }
     roots=[]
-    for u,v,r,h,level in pots[n]:
-        seat=z+levels[level]+.014
-        roots.append(plant_pot(m,(u,v,r,v+K*h+.32*r,"ceramic"),seat))
-    if n in (34,37):
-        height=z+upper+.013
-        center=(83,120) if n==34 else (65,122)
-        x,y,_=position(*center,height+.107)
-        rx2,ry2=(.181,.126) if n==34 else (.128,.193)
-        box(m,x-rx2,x+rx2,y-ry2,y+ry2,height,height+.054,"wood_grain")
-        for side in (-1,1):
-            box(m,x-rx2,x+rx2,y+side*ry2-.017,y+side*ry2+.017,height+.044,height+.108,"wood_grain")
-            box(m,x+side*rx2-.017,x+side*rx2+.017,y-ry2,y+ry2,height+.044,height+.108,"wood_grain")
-        box(m,x-rx2+.015,x+rx2-.015,y-ry2+.015,y+ry2-.015,height+.044,height+.079,"earth")
-        for off in (-.082,.082):
-            a,b=(x+off,y) if n==34 else (x,y+off)
-            roots.append((a,b,height+.079,.115,*screen((a,b,height+.106))))
+    height=z+upper+.013
+    center=(65,122)
+    x,y,_=position(*center,height+.107)
+    rx2,ry2=(.128,.193)
+    box(m,x-rx2,x+rx2,y-ry2,y+ry2,height,height+.054,"wood_grain")
+    for side in (-1,1):
+        box(m,x-rx2,x+rx2,y+side*ry2-.017,y+side*ry2+.017,height+.044,height+.108,"wood_grain")
+        box(m,x+side*rx2-.017,x+side*rx2+.017,y-ry2,y+ry2,height+.044,height+.108,"wood_grain")
+    box(m,x-rx2+.015,x+rx2-.015,y-ry2+.015,y+ry2-.015,height+.044,height+.079,"earth")
+    for off in (-.082,.082):
+        a,b=x,y+off
+        roots.append((a,b,height+.079,.115,*screen((a,b,height+.106))))
     return roots
 
 
@@ -223,8 +208,8 @@ def make(owner,name,props,values,image,materials,art):
         return wood_shelves.make(name,values,image,art,materials)
     elif n in wire_racks.FRAMES:
         return wire_racks.make(n,props,values,image,art,materials)
-    elif n in (34,37):
-        roots=fixture(m,n,tabletop)
+    elif n==37:
+        roots=rose_fixture(m,tabletop)
         description="Physical open shelving with fitted supports, tiered shelves and individually seated stock"
     elif n in (42,43,44,45):
         bag_stock(m,n)
@@ -247,7 +232,7 @@ def make(owner,name,props,values,image,materials,art):
             materials[color(key)] = pot_finish(key,rgb) if key in (
                 "plastic","ceramic","ochre","terra","grey"
             ) else Image.new("RGBA",(1,1),(*rgb,255))
-    if n in (10,11,12,32,33,34,35,36,37,41):
+    if n==37:
         paint_materials(m,name,values,image,materials,
                        {"ceramic","ochre","terra","grey","plastic","wood_grain","pale_wood"})
     else:
