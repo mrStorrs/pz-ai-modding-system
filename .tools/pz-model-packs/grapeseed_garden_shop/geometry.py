@@ -9,7 +9,7 @@ from grapeseed_garden_bench_plants.geometry import (
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
-from . import bear, bert, dark_planter, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter
+from . import bear, bert, dark_planter, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter, soil_barrel
 from model_geometry import Mesh
 
 OWNER = "42Grapeseed"
@@ -47,32 +47,6 @@ def stock_pallet(m, sx=.47,sy=.44, z=0):
     for j in range(6):
         y=-sy+(2*sy/6)*j
         box(m,-sx-.008,sx+.008,y+.003,y+(2*sy/6)-.004,z+.069,z+.119,"pale_wood")
-
-
-def barrel(m):
-    x,y,_=position(63,223,0)
-    base,lower,mid,shoulder,lip,inner,floor=(
-        ring(x,y,z,r,16) for z,r in (
-            (0,.269),(.11,.32),(.365,.355),(.65,.319),(.773,.31),
-            (.762,.259),(.625,.253)
-        )
-    )
-    m.face(base[::-1],color("stave"))
-    for a,b in zip((base,lower,mid,shoulder,lip,inner),(lower,mid,shoulder,lip,inner,floor)):
-        join(m,a,b,"stave" if a not in (lip,inner) else "rim")
-    m.face(floor,color("dirt"))
-    for z,r in ((.154,.327),(.367,.349),(.566,.328)):
-        lo=ring(x,y,z-.028,r+.014,16)
-        hi=ring(x,y,z+.028,r+.013,16)
-        lower_inner=ring(x,y,z-.027,r-.027,16)
-        upper_inner=ring(x,y,z+.024,r-.027,16)
-        for a,b in ((lo,hi),(hi,upper_inner),(upper_inner,lower_inner),(lower_inner,lo)):
-            join(m,a,b,"steel")
-    for i in range(10):
-        angle=i*tau/10
-        a=(x+.285*cos(angle),y+.285*sin(angle),.743)
-        b=(x+.32*cos(angle+.1),y+.32*sin(angle+.1),.623+.055*sin(i))
-        m.segment(a,b,.036,color("rim"),5)
 
 
 def topped_pot(m,x,y,z,r,h,key):
@@ -308,8 +282,7 @@ def make(owner,name,props,values,image,materials,art):
     elif n in range(24,30):
         return dark_planter.make(name,values,image,art,materials)
     elif n==30:
-        barrel(m)
-        description="Seated timber barrel with rolled liner, three metal hoops and recessed dirt"
+        return soil_barrel.make(values,image,materials)
     elif n in (20,21,22,23):
         return nursery_pallet.make(name,values,image,art,materials)
     elif n==31:
