@@ -9,7 +9,7 @@ from grapeseed_garden_bench_plants.geometry import (
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
-from . import bear, bert, gnome_stock, mounted
+from . import bear, bert, flower_display, gnome_stock, mounted
 from model_geometry import Mesh
 
 OWNER = "42Grapeseed"
@@ -266,18 +266,6 @@ def garden_stock(m,n):
     return roots if n!=23 else []
 
 
-def tabletop_flowers(m,n,z):
-    roots=[]
-    p=((-1,-1),(0,-1),(1,-1),(-1,0),(0,0),(1,0),(-.73,1),(.43,1))
-    for i,(a,b) in enumerate(p):
-        x=a*.299
-        y=b*.281-.041
-        r=.119 if n!=12 else .133
-        h=.164 if n!=12 else .21
-        roots.append(topped_pot(m,x,y,z,r,h,"terra" if n==11 else "ceramic"))
-    return roots
-
-
 def wood_panels(m,name,props,art):
     group,west=PANELS[name]
     cells=((0,0),(0,1)) if west else ((0,0),(1,0))
@@ -354,8 +342,7 @@ def make(owner,name,props,values,image,materials,art):
     elif n in (5,6):
         return mounted.make(name,values,image,art,materials)
     elif n in (10,11,12):
-        roots=tabletop_flowers(m,n,tabletop)
-        description="Individual pots with recessed soil and original flowers arranged on the tabletop"
+        return flower_display.make(name,props,values,image,materials)
     elif n in (13,14,15,*range(24,30)):
         roots=wood_planter(m,n)
         description="Timber planter with recessed soil, a supported plant and separate board trim"
