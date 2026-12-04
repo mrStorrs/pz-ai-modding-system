@@ -14,6 +14,9 @@ NAMES = {"robin_furniture_light01_38", "robin_furniture_light01_39"}
 BOUNDS = (-0.4079819, 0.4313819, -0.3670449, 0.1078448, 0.0, 1.8698)
 
 
+SIDE_RECESSES = ((-0.323, 0.042, 1.55, 1.79), (-0.323, 0.042, 0.70, 0.94))
+
+
 def _mat(images, key, color):
     name = PREFIX + key
     if name not in images:
@@ -102,7 +105,7 @@ def _side_with_recesses(
     mesh, x, sign, y0, y1, z0, z1, material, dark, rotation, center, size
 ):
     # Two inset rectangular recesses match the upper and lower side panels.
-    recesses = [(-0.323, 0.042, 1.435, 1.695), (-0.323, 0.042, 0.245, 0.495)]
+    recesses = SIDE_RECESSES
     ys = sorted({y0, y1, *[v for r in recesses for v in r[:2]]})
     zs = sorted({z0, z1, *[v for r in recesses for v in r[2:]]})
     eps = 1e-7
@@ -142,10 +145,10 @@ def _side_with_recesses(
         wall([(x, yb, za), (x, yb, zb), (inset, yb, zb), (inset, yb, za)], (0, -1, 0))
         wall([(x, ya, za), (x, yb, za), (inset, yb, za), (inset, ya, za)], (0, 0, 1))
         wall([(x, ya, zb), (inset, ya, zb), (inset, yb, zb), (x, yb, zb)], (0, 0, -1))
-        wall(
-            [(inset, ya, za), (inset, yb, za), (inset, yb, zb), (inset, ya, zb)],
-            (sign, 0, 0),
-        )
+        points = [(inset, ya, za), (inset, yb, za), (inset, yb, zb), (inset, ya, zb)]
+        if sign < 0:
+            points.reverse()
+        mesh.face(points, material, [_uv((x, y, z), rotation, center, size) for _, y, z in points])
 
 
 def _normal_face(mesh, points, material, target, rotation, center, size):
@@ -163,10 +166,10 @@ def _normal_face(mesh, points, material, target, rotation, center, size):
 
 
 def _cabinet_shell(
-    mesh, bounds, source, dark, recess, source_side, side_sign, rotation, center, size
+    mesh, bounds, source, dark, recess, side_sources, rotation, center, size
 ):
     x0, x1, y0, y1, z0, z1 = bounds
-    openings = [(-0.323, 0.042, 1.435, 1.695), (-0.323, 0.042, 0.245, 0.495)]
+    openings = SIDE_RECESSES
     ys = sorted({y0, y1, *[value for opening in openings for value in opening[:2]]})
     zs = sorted({z0, z1, *[value for opening in openings for value in opening[2:]]})
     for ya, yb in zip(ys, ys[1:]):
@@ -207,37 +210,9 @@ def _cabinet_shell(
             center,
             size,
         )
-    other_x, other_sign = (x0, -1) if side_sign > 0 else (x1, 1)
-    for ya, yb in zip(ys, ys[1:]):
-        for za, zb in zip(zs, zs[1:]):
-            _normal_face(
-                mesh,
-                [
-                    (other_x, ya, za),
-                    (other_x, yb, za),
-                    (other_x, yb, zb),
-                    (other_x, ya, zb),
-                ],
-                dark,
-                (other_sign, 0, 0),
-                rotation,
-                center,
-                size,
-            )
-    _side_with_recesses(
-        mesh,
-        x1 if side_sign > 0 else x0,
-        side_sign,
-        y0,
-        y1,
-        z0,
-        z1,
-        source_side,
-        recess,
-        rotation,
-        center,
-        size,
-    )
+    for x, sign, donor_rotation in ((x0, -1, -90), (x1, 1, 0)):
+        _side_with_recesses(mesh, x, sign, y0, y1, z0, z1, side_sources[sign],
+                            recess, donor_rotation, center, size)
 
 
 def _ellipsoid_y(
@@ -325,32 +300,50 @@ def make(owner, name, props, values, image, images, source_art=None):
     center = ((x0 + x1) * 0.5, (y0 + y1) * 0.5)
     size = tuple(values[6:8])
     m = Mesh()
-    side_sign = -1 if rotation else 1
-    _cabinet_shell(
-        m, BOUNDS, source, dark, recess, source, side_sign, rotation, center, size
-    )
+    side_sources = {}
+    for side, sprite in ((-1, "robin_furniture_light01_38"), (1, "robin_furniture_light01_39")):
+        donor_values, donor_image = source_art[sprite]
+        side_sources[side] = _canvas(sprite, donor_values, donor_image, images)
+    _cabinet_shell(m, BOUNDS, source, dark, recess, side_sources, rotation, center, size)
+    # The unprinted casing below the right grille is the finish donor for the rear.
+    rear = PREFIX + "rear_casing"
+    if rear not in images:
+        donor = images[side_sources[1]]
+        sample = Image.new("RGBA", (24, 38))
+        for j in range(sample.height):
+            for i in range(sample.width):
+                y = -0.32 + 0.35 * (i + 0.5) / sample.width
+                z = 0.61 - 0.49 * (j + 0.5) / sample.height
+                u, v = _uv((x1, y, z), 0, center, size)
+                sample.putpixel((i, j), donor.getpixel((round(u * (size[0]-1)), round(v * (size[1]-1)))))
+        finish = Image.new("RGBA", (3 * sample.width, 4 * sample.height))
+        for row in range(4):
+            for column in range(3):
+                patch = sample if column % 2 == 0 else sample.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+                if row % 2:
+                    patch = patch.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+                finish.paste(patch, (column * sample.width, row * sample.height))
+        images[rear] = finish
+    for i, (points, material, uv) in enumerate(m.faces):
+        if material == dark and all(y == y0 for _, y, _ in points):
+            m.faces[i] = (points, rear, [((x-x0)/(x1-x0), 1-z/z1) for x, _, z in points])
     tan = _mat(images, "side_panel_trim", (103, 84, 61))
-    side_x = x0 if side_sign < 0 else x1
-    for ya, yb, za, _ in ((-0.323, 0.042, 1.435, 1.695), (-0.323, 0.042, 0.245, 0.495)):
-        if side_sign > 0:
-            _box(m, side_x - 0.004, side_x + 0.006, ya, yb, za - 0.008, za + 0.008, tan)
-        else:
-            _box(m, side_x - 0.006, side_x + 0.004, ya, yb, za - 0.008, za + 0.008, tan)
+    for xa, xb in ((x0 - 0.006, x0 + 0.004), (x1 - 0.004, x1 + 0.006)):
+        for ya, yb, z, _ in SIDE_RECESSES:
+            _box(m, xa, xb, ya, yb, z - 0.008, z + 0.008, tan)
     _speaker_front(m, source, rotation, center, size, black)
-    if rotation:
-        out = Mesh()
-        for points, material, uv in m.faces:
-            transformed = [
-                (
-                    center[0] + (y - center[1]) - 0.1484375,
-                    center[1] - (x - center[0]) + 0.1484375,
-                    z,
-                )
-                for x, y, z in points
-            ]
-            out.face(transformed, material, uv)
-        m = out
+    support = int(props["Surface"]) * 2.4494896 / 96
+    fitted = Mesh()
+    for points, material, uv in m.faces:
+        placed = []
+        for x, y, z in points:
+            if rotation:
+                x, y = (center[0] + y - center[1] - 0.1484375,
+                        center[1] - x + center[0] + 0.1484375)
+            placed.append((x, y, z * support / z1))
+        fitted.face(placed, material, uv)
+    m = fitted
     return (
         m,
-        "Floor-standing Ro-Miku AMX cabinet with source-mapped front, top and visible side, two inset side panels, and paired shallow closed drivers.",
+        "Floor-standing Ro-Miku AMX cabinet with source-mapped front, top and both sides, four inset side panels, and paired shallow closed drivers.",
     )
