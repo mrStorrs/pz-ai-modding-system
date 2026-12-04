@@ -298,6 +298,8 @@ def rectify(
     height,
     min_coverage=0.75,
     ring=3,
+    nearest=False,
+    fill=None,
 ):
     """Rectify a visible planar print onto its modeled face.
 
@@ -307,6 +309,9 @@ def rectify(
     samples outside it belong to whatever is behind and are rejected. The thin
     unprinted margin left by rounded corners or edge disagreement is painted
     with the median colour of the bordering print ring, never with streaks.
+    `nearest` keeps the sprite's pixel grain (grime, dither) that bilinear
+    sampling averages away; `fill` is an image painted into texels the sprite
+    does not show, for faces that are only partly visible.
     """
     bl, br, tr, tl = corners
     ox, oy = values[4], values[5]
@@ -326,7 +331,11 @@ def rectify(
             cx, cy = math.floor(sx), math.floor(sy)
             inside = 0 <= cy < region.shape[0] and 0 <= cx < region.shape[1]
             if inside and region[cy, cx]:
-                c = _sample(spx, src.width, src.height, sx - ox, sy - oy)
+                if nearest:
+                    qx, qy = math.floor(sx - ox), math.floor(sy - oy)
+                    c = spx[qx, qy] if 0 <= qx < src.width and 0 <= qy < src.height else (0, 0, 0, 0)
+                else:
+                    c = _sample(spx, src.width, src.height, sx - ox, sy - oy)
                 if c[3] >= 200:
                     px[i, j] = tuple(round(q) for q in c[:3]) + (255,)
                     valid.append((i, j))
@@ -338,6 +347,11 @@ def rectify(
             f" of the face (< {min_coverage}); check the face fit"
         )
     empty = {(i, j) for j in range(height) for i in range(width) if px[i, j][3] == 0}
+    if empty and fill is not None:
+        fpx = fill.convert("RGBA").resize((width, height)).load()
+        for i, j in empty:
+            px[i, j] = fpx[i, j][:3] + (255,)
+        empty = set()
     if empty:
         steps = (-ring, 0, ring)
         border = [

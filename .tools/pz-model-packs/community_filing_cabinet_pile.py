@@ -286,6 +286,49 @@ def _plain_from(images, key, visible_key, scale=1.0):
     return key
 
 
+def _weathered(panel, width, height, seed, rows=None):
+    """Grime for unseen panels, rebuilt from the same part's visible panel.
+
+    The visible side carries no painted features, only wear: drips, stains and
+    the dirty lower band. Full-height vertical strips of it are reshuffled and
+    randomly mirrored, so each hidden panel keeps the sprite's dinginess and
+    vertical streaking without duplicating the visible face. `rows` takes a
+    band of the panel (top fraction, bottom fraction) for panels that are not
+    full height.
+    """
+    rng = np.random.default_rng(seed)
+    src = np.asarray(panel.convert("RGB"), float)
+    if rows is not None:
+        h0 = src.shape[0]
+        src = src[int(rows[0] * h0): max(int(rows[0] * h0) + 2, int(rows[1] * h0))]
+    src = np.asarray(
+        Image.fromarray(src.astype(np.uint8)).resize(
+            (src.shape[1], height), Image.Resampling.NEAREST
+        ),
+        float,
+    )
+    out = np.zeros((height, width, 3))
+    weight = np.zeros((height, width, 1))
+    x = 0
+    while x < width:
+        w = int(rng.integers(7, 15))
+        s0 = int(rng.integers(0, max(1, src.shape[1] - w)))
+        strip = src[:, s0: s0 + w]
+        if rng.random() < 0.5:
+            strip = strip[:, ::-1]
+        # Two-texel feathered seams hide the strip edges.
+        ramp = np.ones(strip.shape[1])
+        ramp[:2] = (0.5, 0.75)
+        ramp[-2:] = (0.75, 0.5)
+        span = min(strip.shape[1], width - x)
+        out[:, x: x + span] += strip[:, :span] * ramp[:span, None]
+        weight[:, x: x + span, 0] += ramp[:span]
+        x += span - 2 if span > 4 else span
+    return Image.fromarray(
+        np.clip(out / np.maximum(weight, 1e-6), 0, 255).astype(np.uint8)
+    ).convert("RGBA")
+
+
 def make(name, values, source, images):
     """Return (Mesh, description) for the salvage builder."""
     from model_geometry import Mesh
@@ -304,10 +347,11 @@ def make(name, values, source, images):
     p = P
     planes = {}
 
-    def plane(key, corners, region, size, coverage=0.5):
+    def plane(key, corners, region, size, coverage=0.5, fill=None):
         if key not in planes:
             images[prefix + key] = rectify(
-                image, values, corners, region, *size, min_coverage=coverage
+                image, values, corners, region, *size, min_coverage=coverage,
+                nearest=True, fill=fill,
             )
             planes[key] = corners
         return prefix + key
@@ -325,6 +369,29 @@ def make(name, values, source, images):
         [(x1, y1, 0), (x1, y0, 0), (x1, y0, h), (x1, y1, h)],
         cab,
         (64, 160),
+    )
+    # Hidden cabinet panels, at the visible side's texel density. Their UVs are
+    # box-projected over the cabinet bounds, so plinth and cap strips pick up
+    # the matching band (the dirty lower edge, the worn top edge).
+    side_img = images[side]
+    density = side_img.width / (x1 - x0)
+    tall = side_img.height
+    images[prefix + "cab_far"] = _weathered(side_img, side_img.width, tall, 11)
+    images[prefix + "cab_back"] = _weathered(
+        side_img, max(16, round((y1 - y0) * density)), tall, 12
+    )
+    # The top shows only as a lit rim around the case: rectify that rim and
+    # fill the covered middle with grime from the panel's upper band.
+    top_fill = _weathered(side_img, side_img.width, 64, 13, rows=(0.05, 0.45))
+    lift = np.asarray(top_fill.convert("RGB"), float) * 1.12
+    top_fill = Image.fromarray(np.clip(lift, 0, 255).astype(np.uint8))
+    plane(
+        "cab_top",
+        [(x0, y0, h), (x1, y0, h), (x1, y1, h), (x0, y1, h)],
+        cab,
+        (side_img.width, 64),
+        coverage=0.05,
+        fill=top_fill,
     )
     k0, k1, l0, l1, kh = p["kx0"], p["kx1"], p["ky0"], p["ky1"], p["kh"]
     case = lab == 2
@@ -375,8 +442,8 @@ def make(name, values, source, images):
         "cab_side": side,
         "cab_drawer": drawer,
         "cab_frame": drawer,
-        "cab_plain": _plain_from(images, prefix + "cab_plain", side),
-        "cab_top": _plain_from(images, prefix + "cab_top", side, 1.12),
+        "cab_plain": prefix + "cab_far",
+        "cab_top": prefix + "cab_top",
         "cab_dark": _flat(images, prefix + "cab_dark",
                           tuple(int(c * 0.55) for c in cab_color)),
         "cab_edge": _flat(images, prefix + "cab_edge",
@@ -400,8 +467,29 @@ def make(name, values, source, images):
     planar = {roles[k]: planes[k] for k in planes}
 
     mesh = Mesh()
+    bounds = ((x0, x1), (y0, y1), (0.0, h))
     for pts, part, role, normal in model.faces:
         material = roles[role]
+        if role == "cab_plain":
+            # Box projection over the cabinet: X-facing panels take the back
+            # texture across Y, Y-facing the far-side texture across X.
+            n = _cross(_sub(pts[1], pts[0]), _sub(pts[2], pts[0]))
+            axis = max(range(3), key=lambda i: abs(n[i]))
+            material = prefix + ("cab_back" if axis == 0 else "cab_far")
+            across = 1 if axis == 0 else 0
+            if axis == 2:
+                material, across = prefix + "cab_top", 0
+            uv = []
+            for q in pts:
+                lo, hi = bounds[across]
+                u = min(1.0, max(0.0, (q[across] - lo) / (hi - lo)))
+                if axis == 2:
+                    v = min(1.0, max(0.0, (y1 - q[1]) / (y1 - y0)))
+                else:
+                    v = min(1.0, max(0.0, 1 - q[2] / h))
+                uv.append((u, v))
+            mesh.face(pts, material, uv)
+            continue
         if material in planar:
             uv = [_plane_uv(planar[material], q) for q in pts]
         else:

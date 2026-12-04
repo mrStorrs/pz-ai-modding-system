@@ -168,8 +168,11 @@ with `width-coordinate`; apply the pixel-center conversion exactly once.
 - A high source fit only proves the outline. A model of textured boxes, or
   one whose hidden faces reuse stretched front art, fails review. Model the
   parts that define the object (drawers, pulls, latches, open crates, legs).
-  Give hidden faces the plain finish of the same part, such as a heavily
-  blurred copy of its visible face. Do not mirror painted features onto them.
+  Hidden faces keep the same part's finish and wear, never a clean blur:
+  rebuild them from reshuffled strips of a visible panel without painted
+  features (`_weathered` in the reference). Do not mirror painted features
+  onto them. Rectify worn finishes with `nearest=True`; bilinear sampling
+  averages away the sprite's grime.
   Judge a large close-up render as well as the 220 px sheets.
   `community_filing_cabinet_pile.py` is the reference junk-pile rebuild.
 - Native parsing and low polygon counts do not establish good visuals or
