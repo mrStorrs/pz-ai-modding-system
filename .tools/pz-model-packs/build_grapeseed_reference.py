@@ -20,6 +20,7 @@ import grapeseed_mascot
 import grapeseed_painted_planks
 import grapeseed_low_fences
 import grapeseed_privacy_fences
+import grapeseed_eaves_gutters
 import grapeseed_downspouts
 import grapeseed_finial_fences
 import grapeseed_slatted_fences
@@ -49,6 +50,7 @@ FIXED = (
     *grapeseed_painted_planks.NAMES,
     *grapeseed_low_fences.NAMES,
     *grapeseed_privacy_fences.NAMES,
+    *grapeseed_eaves_gutters.NAMES,
     *grapeseed_downspouts.NAMES,
     *grapeseed_finial_fences.NAMES,
     *grapeseed_slatted_fences.NAMES,
@@ -66,6 +68,7 @@ STAGES = (
     ("painted-planks", grapeseed_painted_planks),
     ("low-fences", grapeseed_low_fences),
     ("privacy-fences", grapeseed_privacy_fences),
+    ("eaves-gutters", grapeseed_eaves_gutters),
     ("downspouts", grapeseed_downspouts),
     ("finial-fences", grapeseed_finial_fences),
     ("slatted-fences", grapeseed_slatted_fences),
@@ -183,7 +186,7 @@ def build(output):
             atlas_width = 1024
             if module in (grapeseed_mascot, grapeseed_station_fixtures, grapeseed_hanging_shoes, grapeseed_utility_fixtures, grapeseed_painted_planks):
                 atlas_width = 256
-            elif module in (grapeseed_downspouts, grapeseed_finial_fences, grapeseed_slatted_fences, grapeseed_picket_fences, grapeseed_privacy_fences, grapeseed_low_fences):
+            elif module in (grapeseed_eaves_gutters, grapeseed_downspouts, grapeseed_finial_fences, grapeseed_slatted_fences, grapeseed_picket_fences, grapeseed_privacy_fences, grapeseed_low_fences):
                 atlas_width = 512
             gutter = {grapeseed_garden_shop:12,grapeseed_garden_bench_plants:14}.get(module,16)
             atlas = Atlas(
@@ -195,6 +198,7 @@ def build(output):
                     grapeseed_mascot,
                     grapeseed_utility_fixtures,
                     grapeseed_floor_placeables,
+                    grapeseed_eaves_gutters,
                     grapeseed_downspouts,
                     grapeseed_finial_fences,
                     grapeseed_slatted_fences,
