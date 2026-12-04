@@ -8,7 +8,7 @@ from PIL import Image
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
 from model_geometry import Mesh
-from . import stone_pillar
+from . import stone_pillar, lidded_container
 
 OWNER = "42Grapeseed"
 SHEET = "misc_street_details_01_"
@@ -31,10 +31,6 @@ FITS = {
     29: (1.082, 1.033, 1.033, 0.0, 0.0),
     30: (1.016, 0.959, 1.033, 0.0, 0.0),
     31: (1.132, 1.065, 1.016, 0.0, 0.0),
-    40: (1.402, 1.214, 1.378, -0.065, -0.065),
-    41: (1.272, 1.328, 1.378, -0.065, -0.065),
-    42: (1.41, 1.199, 1.378, -0.049, -0.066),
-    43: (1.182, 1.393, 1.378, 0.0, 0.0),
     48: (0.9, 1.049, 0.952, -0.066, 0.0),
     49: (1.082, 0.903, 1.041, 0.033, 0.065),
     50: (0.876, 1.082, 0.999, 0.048, 0.13),
@@ -271,30 +267,6 @@ def mailbox(n, values, image, images):
     return m
 
 
-def container(color):
-    m = Mesh()
-    add(m, (-0.398, 0.408, -0.328, 0.326, 0, 0.838), color)
-    add(m, (-0.443, 0.441, -0.349, 0.354, 0.062, 0.157), color)
-    for z in (0.328, 0.674, 0.851):
-        add(m, (-0.438, 0.437, -0.355, 0.357, z - 0.028, z + 0.035), color)
-    add(m, (-0.419, 0.423, -0.334, 0.337, 0.848, 0.915), color)
-    for j in range(3):
-        x = -0.389 + j * 0.256
-        add(m, (x, x + 0.250, -0.307, 0.302, 0.907, 0.972), "rim")
-        add(m, (x + 0.037, x + 0.214, -0.273, 0.271, 0.958, 0.982), "rim")
-    for x in (-0.211, 0.214):
-        m.segment(
-            (x - 0.041, 0.264, 1.003),
-            (x + 0.041, 0.264, 1.003),
-            0.018,
-            PREFIX + "rim",
-            7,
-        )
-        for y in (x - 0.039, x + 0.038):
-            m.segment((y, 0.261, 0.968), (y, 0.264, 1.010), 0.014, PREFIX + "rim", 7)
-    return m
-
-
 def dumpster():
     m = Mesh()
     add(m, (-0.453, 1.367, -0.437, 0.428, 0, 1.088), "yellow")
@@ -433,10 +405,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     elif n == 33:
         return stone_pillar.make(name,values,image,images)
     elif n in (40, 41, 42, 43):
-        m = container("olive" if n < 42 else "green")
-        if n % 2 == 0:
-            reflect(m)
-        description = "Solid outdoor trash receptacle with fitted ribbed lid, raised handles and original exterior finish"
+        return lidded_container.make(name,values,image,images)
     elif n in (44, 45, 46, 47):
         m = dumpster()
         group, west = DUMPSTER[name]
