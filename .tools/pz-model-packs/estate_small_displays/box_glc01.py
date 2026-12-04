@@ -84,6 +84,13 @@ SAMPLES = {
     "blue": ((27, 187, 54, 199), (57, 104, 192)),
     "bow_red": ((42, 168, 52, 180), (211, 171, 171)),
 }
+WRAPPING_SAMPLES = {
+    "main": ((61.25, 23.0), (67.5, 20.25), (67.5, 29.0), (61.25, 32.5)),
+    "brown": ((79.25, 38.75), (84.75, 36.0), (84.75, 45.5), (79.25, 48.5)),
+    "cyan": ((45.5, 49.0), (52.0, 51.75), (52.0, 60.0), (45.5, 57.0)),
+    "pink": ((1.25, 50.5), (5.0, 52.25), (5.0, 60.0), (1.25, 58.0)),
+}
+
 EXPOSURE = {
     "cream": (1.06, 1.03, 1.08),
     "ivory": (1.04, 1.04, 1.02),
@@ -190,15 +197,30 @@ def _ellipsoid(mesh, x, y, z, rx, ry, rz, material):
 
 
 def _bow_lobe(mesh, x, y, z, rx, ry, rz, angle, material):
-    temp = Mesh()
-    temp.torus(0, 0, 0, 1.0, 0.21, material, 12, 4)
+    rings = []
     c, s = math.cos(angle), math.sin(angle)
-    for points, key, uv in temp.faces:
-        mapped = [
-            (x + c * px * rx + s * pz * ry, y + s * px * rx - c * pz * ry, z + py * rz)
-            for px, py, pz in points
-        ]
-        mesh.face(mapped, key, uv)
+    for i in range(16):
+        t = i * math.tau / 16
+        rings.append(
+            [
+                (
+                    x + c * ((rx + thick) * math.cos(t)) - s * width,
+                    y + s * ((rx + thick) * math.cos(t)) + c * width,
+                    z + (rz + thick) * math.sin(t) + 0.38 * rx * math.cos(t),
+                )
+                for thick, width in (
+                    (-0.004, -ry),
+                    (0.004, -ry),
+                    (0.004, ry),
+                    (-0.004, ry),
+                )
+            ]
+        )
+    for i, ring in enumerate(rings):
+        nxt = rings[(i + 1) % len(rings)]
+        for j in range(4):
+            k = (j + 1) % 4
+            mesh.face((ring[j], ring[k], nxt[k], nxt[j]), material)
 
 
 def _bow(mesh, spec, material):
@@ -206,32 +228,32 @@ def _bow(mesh, spec, material):
     height = spec["height"]
     cx = (x0 + x1) / 2
     cy = (y0 + y1) / 2
-    radius = spec["loop"]
+    radius = spec["loop"] * (1.24 if spec.get("key") == "main" else 1.10)
     rise = spec["bow_rise"]
     lobe_rz = max(0.030, min(0.060, rise * 0.50))
-    lobe_z = height + rise * 0.32
+    lobe_z = height + lobe_rz * 1.10
     lobe_rx = radius * 0.69
-    lobe_ry = radius * 0.31
+    lobe_ry = radius * 0.38
     _bow_lobe(
         mesh,
-        cx - radius * 0.55,
+        cx - radius * 0.47,
         cy,
         lobe_z,
         lobe_rx,
         lobe_ry,
         lobe_rz,
-        math.radians(-27),
+        math.radians(158),
         material,
     )
     _bow_lobe(
         mesh,
-        cx + radius * 0.55,
+        cx + radius * 0.47,
         cy,
         lobe_z,
         lobe_rx,
         lobe_ry,
         lobe_rz,
-        math.radians(27),
+        math.radians(-15),
         material,
     )
     _ellipsoid(
@@ -294,7 +316,7 @@ def _flower_bundle(mesh, gift, colors):
                 else colors["ivory"]
             )
             mesh.face([a[i], a[j], b[j], b[i]], mat)
-    for i in range(10):
+    for i in range(13):
         angle = i * 2.399963
         radius = (0.27 + (i % 4) * 0.18) * 0.156
         pos = (
@@ -310,8 +332,8 @@ def _flower_bundle(mesh, gift, colors):
                 pos[0] + 0.026 * math.cos(phase),
                 pos[1] + 0.026 * math.sin(phase),
                 pos[2] + (j % 2) * 0.012,
-                0.027,
-                0.025,
+                0.031,
+                0.028,
                 0.023,
                 colors["blue"],
             )
@@ -325,11 +347,15 @@ def _flower_bundle(mesh, gift, colors):
             0.019,
             colors["pale_blue"],
         )
+    band = Mesh()
+    band.frustum(0, 0, 0.055, 0.055, 0.064, 0.033, colors["rose"], 8)
+    for points, key, uv in band.faces:
+        mesh.face([(cx + x, cy + y * 0.87, z) for x, y, z in points], key, uv)
     _bow(
         mesh,
         {
-            "bounds": (cx - 0.044, cx + 0.044, cy - 0.032, cy + 0.032),
-            "height": 0.033,
+            "bounds": (cx - 0.006, cx + 0.082, cy + 0.002, cy + 0.066),
+            "height": 0.061,
             "loop": 0.041,
             "bow_rise": 0.064,
         },
@@ -349,6 +375,40 @@ def _make(owner, facing, source_art, images):
         bounds = gift["bounds"]
         height = gift["height"]
         _box(mesh, bounds, 0, height, _material(images, gift["body"], full))
+        tl, tr, br, bl = WRAPPING_SAMPLES[gift["key"]]
+        tile = source_art["robin_furniture02_48"][1]
+        key = PREFIX + gift["key"] + "_wrapping"
+        swatch = tile.transform(
+            (7, 10),
+            Image.Transform.QUAD,
+            (*tl, *bl, *br, *tr),
+            Image.Resampling.BILINEAR,
+        )
+        paper = images[colors[gift["body"]]].resize((24, 32), Image.Resampling.BILINEAR)
+        mask = Image.new("L", swatch.size)
+        for y in range(swatch.height):
+            for x in range(swatch.width):
+                red, green, blue, alpha = swatch.getpixel((x, y))
+                fade = min(x, y, swatch.width - 1 - x, swatch.height - 1 - y, 2) / 2
+                strength = (
+                    min(1, max(0, (red - green - 18) / 38))
+                    if gift["key"] == "main"
+                    else 1
+                )
+                mask.putpixel((x, y), round(alpha * fade * strength))
+        for offset in ((2, 5), (15, 19)):
+            paper.paste(swatch, offset, mask)
+        images[key] = paper
+        for j in range(-4, 0):
+            pts, _, _ = mesh.faces[j]
+            axis = 0 if max(p[0] for p in pts) > min(p[0] for p in pts) else 1
+            lo = min(p[axis] for p in pts)
+            hi = max(p[axis] for p in pts)
+            mesh.faces[j] = (
+                pts,
+                key,
+                [((p[axis] - lo) / (hi - lo), 1 - p[2] / height) for p in pts],
+            )
         _belt(
             mesh,
             bounds,
