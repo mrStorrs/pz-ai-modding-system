@@ -1,4 +1,4 @@
-"""Tabletop accessories on the MF-D01 drawer unit."""
+"""Tabletop accessories for both handed layouts of the teal dresser."""
 
 import math
 from PIL import Image
@@ -9,14 +9,33 @@ K = 78.383666
 
 
 def make(index, values, image, images):
-    if index not in (9, 11):
+    if index not in (9, 11, 13, 15):
         raise ValueError(index)
     src = Image.new("RGBA", (128, 256))
     src.alpha_composite(image, tuple(values[4:6]))
+    mirror = index in (13, 15)
+    if mirror:
+        src = src.transpose(Image.Transpose.FLIP_LEFT_RIGHT).transform(
+            src.size,
+            Image.Transform.AFFINE,
+            (1, 0, 2, 0, 1, 0),
+            Image.Resampling.NEAREST,
+        )
     mesh = Mesh()
 
     def finish(name, bounds):
         key = f"estate_mfd_{index}_{name}"
+        if index == 15:
+            offsets = {
+                "planter": (19, -9),
+                "flowers": (19, -9),
+                "mug": (-17, 12),
+                "inside": (-17, 12),
+                "holder": (-18, 12),
+                "wood": (-18, 12),
+            }
+            dx, dy = offsets[name]
+            bounds = (bounds[0] + dx, bounds[1] + dy, bounds[2] + dx, bounds[3] + dy)
         crop = src.crop(bounds)
         valid = [
             (x, y)
@@ -75,7 +94,7 @@ def make(index, values, image, images):
                 ([lip[j], lip[k], inner[k], inner[j]], wall),
                 ([inner[j], inner[k], floor[k], floor[j]], inside),
             ]:
-                if wall == cup and key == wall and j in (1, 2, 3):
+                if index == 9 and wall == cup and key == wall and j in (1, 2, 3):
                     # The violet mark follows the curved outside of the pen holder.
                     key = f"estate_mfd_9_holder_mark_{j}"
                     area = (50 + (3 - j), 135, 53 + (3 - j), 146)
@@ -87,14 +106,17 @@ def make(index, values, image, images):
             mesh.face([floor[0], floor[j], floor[j + 1]], inside)
             mesh.face([bottom[0], bottom[j + 1], bottom[j]], wall)
 
-    if index == 9:
+    if index in (9, 15):
         wood = finish("planter", (32, 153, 39, 158))
         bloom = finish("flowers", (33, 139, 41, 144))
         ceramic = finish("mug", (65, 144, 71, 151))
         shadow = finish("inside", (65, 139, 70, 141))
         cup = finish("holder", (55, 138, 59, 143))
         pencil = finish("wood", (49, 117, 52, 121))
-        block(41, 160, 0.215, 0.218, 0.155, wood)
+        ps, pt = (60, 151) if index == 15 else (41, 160)
+        hs, ht = (37, 163) if index == 15 else (55, 151)
+        ms, mt = (51, 166) if index == 15 else (68, 154)
+        block(ps, pt, 0.215, 0.218, 0.155, wood)
         for j, (a, b, h) in enumerate(
             [
                 (-0.055, -0.054, 0.075),
@@ -104,7 +126,7 @@ def make(index, values, image, images):
                 (0, 0, 0.11),
             ]
         ):
-            x, y = center(41, 160)
+            x, y = center(ps, pt)
             x, y = x + a, y + b
             tip = (x, y, TOP + 0.155 + h)
             root = (x, y, TOP + 0.154)
@@ -123,16 +145,27 @@ def make(index, values, image, images):
                 nxt = petals[(k + 1) % len(petals)]
                 mesh.face([point, nxt, tip], bloom)
                 mesh.face([nxt, point, root], bloom)
-        vessel(55, 151, 0.077, 0.215, cup, shadow)
-        block(55, 151, 0.040, 0.034, 0.40, pencil, base=0.065, lean=-0.29)
-        block(56, 151, 0.015, 0.015, 0.279, shadow, base=0.064, lean=0.30)
-        vessel(68, 154, 0.076, 0.178, ceramic, shadow)
-        x, y = center(68, 154)
+        vessel(hs, ht, 0.077, 0.215, cup, shadow)
+        block(hs, ht, 0.040, 0.034, 0.40, pencil, base=0.065, lean=-0.29)
+        block(hs + 1, ht, 0.015, 0.015, 0.279, shadow, base=0.064, lean=0.30)
+        vessel(ms, mt, 0.076, 0.178, ceramic, shadow)
+        x, y = center(ms, mt)
         for lo, hi, z0, z1 in [
             (0, 0.070, 0.040, 0.062),
             (0.052, 0.070, 0.055, 0.127),
             (0, 0.070, 0.121, 0.144),
         ]:
+            if index == 15:
+                mesh.box(
+                    x - 0.011,
+                    x + 0.011,
+                    y + 0.062 + lo,
+                    y + 0.062 + hi,
+                    TOP + z0,
+                    TOP + z1,
+                    ceramic,
+                )
+                continue
             mesh.box(
                 x + 0.062 + lo,
                 x + 0.062 + hi,
@@ -259,4 +292,16 @@ def make(index, values, image, images):
                     mesh.face([base[lo], base[hi], quad[hi], quad[lo]], ink)
             block(s + 3, t - 1.5, 0.014, 0.104, 0.013, ink)
         block(74.5, 165, 0.062, 0.016, 0.013, ink)
-    return mesh, "MF-D01 tabletop objects selected by the container overlay."
+    if mirror:
+        reflected = Mesh()
+        for points, key, uv in mesh.faces:
+            reflected.face(
+                [(y - 1.5 / 64, x + 1.5 / 64, z) for x, y, z in reversed(points)],
+                key,
+                uv[::-1],
+            )
+        mesh = reflected
+    return (
+        mesh,
+        "Source-fitted dresser tabletop objects selected by the container overlay.",
+    )

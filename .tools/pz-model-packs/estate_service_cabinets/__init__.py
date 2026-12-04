@@ -26,7 +26,7 @@ ROUTES = {
     ),
     **dict.fromkeys(
         ("robin_furniture01_12", "robin_furniture01_14"),
-        (drawers_mfd02.make, ("robin_furniture01_12", "robin_furniture01_14")),
+        (drawers_mfd02.make, ("robin_furniture01_8", "robin_furniture01_10", "robin_furniture01_12", "robin_furniture01_14")),
     ),
     **dict.fromkeys(
         (
