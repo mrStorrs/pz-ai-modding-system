@@ -28,28 +28,6 @@ def _material(images, key, color):
     return full
 
 
-def _palette(source_art):
-    samples = []
-    for name in sorted(NAMES):
-        _, image = source_art[name]
-        rgba = np.asarray(image.convert("RGBA"))
-        samples.extend(rgba[(rgba[:, :, 3] >= 200), :3].tolist())
-    pixels = np.asarray(samples, dtype=np.uint8)
-    if not len(pixels):
-        raise ValueError("No opaque source finish samples")
-    dark = pixels[pixels.max(axis=1) < 48]
-    teal = pixels[
-        (pixels[:, 1].astype(int) >= pixels[:, 0].astype(int) + 12)
-        & (pixels[:, 2].astype(int) >= pixels[:, 0].astype(int) + 10)
-        & (pixels[:, 1] < 160)
-    ]
-    if not len(dark) or not len(teal):
-        raise ValueError("Source palette lacks dark/teal material samples")
-    return tuple(np.median(dark, axis=0).round().astype(int)), tuple(
-        np.median(teal, axis=0).round().astype(int)
-    )
-
-
 def _facing_point(point, facing):
     x, y, z = point
     if facing == "E":
@@ -117,7 +95,6 @@ def _pad_ring(
 def _tube_path(mesh, path, half_width, half_height, source_key, shell_key):
     count = TUBE_SEGMENTS
     rings = []
-    tangents = []
     centers = [np.asarray(point, dtype=float) for point in path]
     sampled = []
     for i in range(len(centers) - 1):
@@ -146,7 +123,6 @@ def _tube_path(mesh, path, half_width, half_height, source_key, shell_key):
         if length < 1e-8:
             raise ValueError("Headband path has a zero-length tangent")
         tangent /= length
-        tangents.append(tangent)
         if previous_u is None:
             reference = np.array((0.0, 0.0, 1.0))
             if abs(float(np.dot(tangent, reference))) > 0.9:
@@ -182,38 +158,73 @@ def _tube_path(mesh, path, half_width, half_height, source_key, shell_key):
             mesh.face(quad, source_key if normal_z > 0.00001 else shell_key)
 
 
-def _canonical_mesh(highlight, shell, pads):
+def _canonical_mesh(highlight, shell, pads, badge):
     mesh = Mesh()
     # Ear cups rest on the table and carry the raised headband.
-    for x, y, radius in ((-0.036, 0.110, 0.105), (0.117, -0.052, 0.092)):
+    for x, y, radius, turn in (
+        (-0.036, 0.110, 0.105, -23),
+        (0.117, -0.052, 0.092, 146),
+    ):
         cup = Mesh()
-        _pad_ring(cup, 0, 0, radius, radius * 0.53, 0, 0.039, 0.057, highlight, shell, pads)
+        _pad_ring(
+            cup, 0, 0, radius, radius * 0.53, 0, 0.039, 0.057, highlight, shell, pads
+        )
+        # A rounded cushion closes the ear-facing back of each folded cup.
+        rim = _circle(0, 0, radius * 0.88, 0)
+        rounded = _circle(0, 0, radius * 0.76, -0.019)
+        inner = _circle(0, 0, radius * 0.49, -0.022)
+        _ring_wall(cup, rounded, rim, pads)
+        _ring_surface(cup, inner, rounded, pads)
+        lining = _circle(0, 0, radius * 0.44, -0.006)
+        _ring_wall(cup, inner, lining, pads, inner=True)
+        cup.face(list(reversed(lining)), pads)
+        del cup.faces[0]
+        cup.ellipsoid(
+            0, 0, 0.043, radius * 0.30, radius * 0.32, 0.020, shell, sides=12, rings=4
+        )
+        cup.ellipsoid(
+            0, 0, 0.061, radius * 0.12, radius * 0.16, 0.005, badge, sides=8, rings=3
+        )
+        unit = Mesh()
         for points, material, uv in cup.faces:
-            mesh.face([(x + u, y + w, radius - v) for u, v, w in points], material, uv)
-        mesh.ellipsoid(x, y + 0.052, radius + 0.005,
-                       radius * 0.30, 0.009, radius * 0.32, pads, sides=8, rings=3)
+            unit.face([(u, w, radius - v) for u, v, w in points], material, uv)
+        mesh.add(unit.transformed(turn, dx=x, dy=y))
 
     band = [
-        (-0.118, 0.109, 0.094), (-0.174, 0.067, 0.174),
-        (-0.105, 0.016, 0.249), (-0.010, -0.019, 0.266),
-        (0.105, -0.063, 0.230), (0.165, -0.058, 0.154),
+        (-0.118, 0.109, 0.094),
+        (-0.174, 0.067, 0.174),
+        (-0.105, 0.016, 0.249),
+        (-0.010, -0.019, 0.266),
+        (0.105, -0.063, 0.230),
+        (0.165, -0.058, 0.154),
         (0.144, -0.037, 0.086),
     ]
     _tube_path(mesh, band, 0.022, 0.014, highlight, shell)
     cable = [
-        (-0.051, 0.100, 0.059), (0.066, 0.103, 0.009),
-        (0.207, 0.064, 0.009), (0.305, -0.064, 0.010),
-        (0.356, -0.133, 0.010), (0.438, -0.171, 0.011),
-        (0.473, -0.115, 0.015), (0.402, -0.072, 0.012),
-        (0.355, -0.093, 0.010), (0.305, -0.052, 0.022),
+        (-0.051, 0.100, 0.059),
+        (0.066, 0.103, 0.009),
+        (0.207, 0.064, 0.009),
+        (0.305, -0.064, 0.010),
+        (0.356, -0.133, 0.010),
+        (0.438, -0.171, 0.011),
+        (0.473, -0.115, 0.015),
+        (0.402, -0.072, 0.012),
+        (0.355, -0.093, 0.010),
+        (0.305, -0.052, 0.022),
     ]
     _tube_path(mesh, cable, 0.009, 0.008, highlight, pads)
     mesh.segment(cable[-2], cable[-1], 0.013, highlight, 8)
-    axis = 2 ** -0.5
+    axis = 2**-0.5
     result = Mesh()
     for points, material, uv in mesh.faces:
-        result.face([(0.0235 + axis * (x + y), 0.3515 + axis * (y - x), SURFACE_LIFT + z)
-                     for x, y, z in points], material, uv)
+        result.face(
+            [
+                (0.0235 + axis * (x + y), 0.3515 + axis * (y - x), SURFACE_LIFT + z)
+                for x, y, z in points
+            ],
+            material,
+            uv,
+        )
     return result
 
 
@@ -235,13 +246,26 @@ def make(owner, name, props, values, image, images, source_art=None):
     if tuple(values[6:8]) != (128, 256):
         raise ValueError(f"Unexpected original canvas dimensions for {name}: {values}")
 
-    side_key = name + "_side"
-    dark_rgb, teal_rgb = _palette(source_art)
-    inset_rgb = tuple(min(255, round(c * 1.67 + 12)) for c in teal_rgb)
-    source_key = _material(images, "highlight", inset_rgb)
-    shell_key = _material(images, side_key, teal_rgb)
-    dark_key = _material(images, PREFIX + name + "_dark", dark_rgb)
-    mesh = _canonical_mesh(source_key, shell_key, dark_key).transformed(
+    source_key = PREFIX + name + "_highlight"
+    shell_key = PREFIX + name + "_side"
+    dark_key = PREFIX + name + "_dark"
+    source = (
+        image if facing == "E" else image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    )
+
+    def swatch(material, points):
+        field = Image.new("RGBA", (len(points), 1))
+        for i, point in enumerate(points):
+            pixel = source.getpixel(point)
+            assert pixel[3] == 255, (point, pixel)
+            field.putpixel((i, 0), pixel[:3] + (255,))
+        images[material] = field
+
+    swatch(source_key, [(8, 4), (10, 4), (11, 3), (10, 4), (13, 3)])
+    swatch(shell_key, [(4, 9), (5, 8), (6, 9), (6, 10), (5, 14)])
+    swatch(dark_key, [(14, 4), (16, 4), (18, 4), (20, 4)])
+    badge_key = _material(images, name + "_badge", (192, 211, 209))
+    mesh = _canonical_mesh(source_key, shell_key, dark_key, badge_key).transformed(
         dx=-0.003, dy=-0.003
     )
     if facing == "S":
@@ -250,10 +274,15 @@ def make(owner, name, props, values, image, images, source_art=None):
             mapped = [_facing_point(point, facing) for point in points]
             transformed.face(list(reversed(mapped)), material, list(reversed(uv)))
         mesh = transformed
+    min_z = min(z for points, _, _ in mesh.faces for _, _, z in points)
+    if facing == "E":
+        mesh = mesh.transformed(dx=-0.22, dy=-0.16, dz=94 / 78.383666 - min_z)
+    else:
+        mesh = mesh.transformed(dx=-0.015, dy=-0.10, dz=SURFACE_LIFT - min_z)
     if mesh.triangles() > 5000:
         raise ValueError(f"Triangle budget exceeded for {name}: {mesh.triangles()}")
     return mesh, (
         f"{facing}-facing folded teal over-ear headset: two grounded ear cups, "
-        f"raised cushioned headband and looped cable; authored support at "
-        f"Surface34 height {SURFACE_LIFT:.9f}; {mesh.triangles()} triangles"
+        f"raised cushioned headband and looped cable, resting on "
+        f"the placed counter or electronics desk; {mesh.triangles()} triangles"
     )
