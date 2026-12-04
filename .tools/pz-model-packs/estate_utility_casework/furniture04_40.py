@@ -3,19 +3,14 @@
 from __future__ import annotations
 
 import math
-from pathlib import Path
-import sys
 
-from PIL import Image
-
-ROOT = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(ROOT / ".tools/pz-model-packs"))
+from PIL import Image, ImageDraw
 
 from model_geometry import Mesh
 
 NAMES = {"robin_furniture04_40", "robin_furniture04_41"}
 PREFIX = "spa_mbt_dec_"
-SURFACE_Z = 25 / 96 * math.sqrt(6)
+from estate_furnishings.furniture04_42 import Z_FABRIC
 
 
 def sampled(images, key, image, box, fallback, variant):
@@ -74,32 +69,6 @@ def sampled(images, key, image, box, fallback, variant):
     return key
 
 
-def source_patch(images, name, part, source, box, fallback):
-    key = PREFIX + name + "_" + part
-    if key in images:
-        return key
-    crop = source.crop(box).convert("RGBA")
-    visible = [
-        (x, y, p[:3])
-        for y in range(crop.height)
-        for x in range(crop.width)
-        if (p := crop.getpixel((x, y)))[3] >= 96
-    ]
-    if not visible:
-        images[key] = Image.new("RGBA", (16, 16), fallback + (255,))
-        return key
-    for y in range(crop.height):
-        for x in range(crop.width):
-            p = crop.getpixel((x, y))
-            if p[3] < 255:
-                nearest = min(visible, key=lambda q: (q[0] - x) ** 2 + (q[1] - y) ** 2)
-                crop.putpixel((x, y), nearest[2] + (255,))
-            else:
-                crop.putpixel((x, y), p[:3] + (255,))
-    images[key] = crop.resize((16, 16), Image.Resampling.NEAREST)
-    return key
-
-
 def bottle(mesh, x, y, z, radius, height, body, cap, sides=6):
     rows = [
         (0.00, 0.90, body),
@@ -129,7 +98,7 @@ def bottle(mesh, x, y, z, radius, height, body, cap, sides=6):
     mesh.face(rings[-1], cap)
 
 
-def flat_roll(mesh, x0, x1, y, z0, radius, material, sides=12):
+def flat_roll(mesh, x0, x1, y, z0, radius, material, end_material, sides=20):
     half_flat = radius * 0.56
     z_offset = math.sqrt(radius * radius - half_flat * half_flat)
     z_center = z0 + z_offset
@@ -150,8 +119,12 @@ def flat_roll(mesh, x0, x1, y, z0, radius, material, sides=12):
     profile = [(y - half_flat, z0), (y + half_flat, z0), *arc[1:-1]]
     left = [(x0, py, pz) for py, pz in profile]
     right = [(x1, py, pz) for py, pz in profile]
-    mesh.face(list(reversed(left)), material)
-    mesh.face(right, material)
+    end_uv = [
+        (0.5 + (py - y) / (2 * radius), 0.5 - (pz - z_center) / (2 * radius))
+        for py, pz in profile
+    ]
+    mesh.face(list(reversed(left)), end_material, end_uv[::-1])
+    mesh.face(right, end_material, end_uv)
     for i in range(len(profile)):
         j = (i + 1) % len(profile)
         mesh.face([left[i], left[j], right[j], right[i]], material)
@@ -215,29 +188,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     canvas = Image.new("RGBA", (values[6], values[7]), (0, 0, 0, 0))
     canvas.alpha_composite(image.convert("RGBA"), (values[4], values[5]))
     material_source = canvas
-    patches = {
-        "robin_furniture04_40": {
-            "flower": (42, 113, 56, 127),
-            "vase": (55, 150, 69, 165),
-            "wood": (12, 171, 31, 185),
-            "towel": (63, 162, 79, 178),
-            "cyan": (28, 148, 36, 166),
-            "pink": (37, 150, 45, 168),
-            "dark": (17, 158, 27, 176),
-        },
-        "robin_furniture04_41": {
-            "flower": (60, 113, 74, 127),
-            "vase": (68, 150, 82, 165),
-            "wood": (97, 170, 116, 185),
-            "towel": (43, 162, 59, 178),
-            "cyan": (86, 148, 94, 166),
-            "pink": (76, 150, 85, 168),
-            "dark": (100, 158, 110, 176),
-        },
-    }[name]
-    flower = source_patch(
-        images, name, "flower", material_source, patches["flower"], (88, 114, 178)
-    )
+    flower = PREFIX + name + "_flower"
     flower_light = sampled(
         images,
         "flower_light",
@@ -249,33 +200,18 @@ def make(owner, name, props, values, image, images, source_art=None):
     petal_mat = sampled(
         images, "petal", material_source, (41, 106, 92, 145), (173, 115, 150), name
     )
-    wood = source_patch(
-        images, name, "wood", material_source, patches["wood"], (132, 91, 49)
-    )
-    towel = source_patch(
-        images, name, "towel", material_source, patches["towel"], (224, 218, 193)
-    )
-    towel_fold = sampled(
-        images, "towel_fold", material_source, (23, 149, 98, 198), (172, 168, 157), name
-    )
-    wicker = source_patch(
-        images, name, "vase", material_source, patches["vase"], (187, 139, 82)
-    )
+    wood = PREFIX + name + "_wood"
+    towel = PREFIX + name + "_towel"
+    wicker = PREFIX + name + "_vase"
     stem = sampled(
         images, "stem", material_source, (42, 137, 94, 166), (86, 115, 69), name
     )
-    bottle_a = source_patch(
-        images, name, "bottle_a", material_source, patches["cyan"], (139, 190, 177)
-    )
-    bottle_b = source_patch(
-        images, name, "bottle_b", material_source, patches["pink"], (169, 116, 161)
-    )
+    bottle_a = PREFIX + name + "_bottle_a"
+    bottle_b = PREFIX + name + "_bottle_b"
     bottle_c = sampled(
         images, "bottle_c", material_source, (65, 145, 121, 188), (101, 133, 154), name
     )
-    dark = source_patch(
-        images, name, "dark", material_source, patches["dark"], (54, 58, 59)
-    )
+    dark = PREFIX + name + "_dark"
     inner = sampled(
         images, "vase_inner", material_source, (49, 142, 86, 169), (74, 58, 42), name
     )
@@ -283,109 +219,98 @@ def make(owner, name, props, values, image, images, source_art=None):
         images, "vase_rim", material_source, (49, 142, 86, 169), (173, 126, 70), name
     )
 
+    # Keep each finish inside its own source object, away from adjacent products.
+    donor = Image.new("RGBA", (128, 256))
+    source_values, source_crop = source_art["robin_furniture04_41"]
+    donor.alpha_composite(source_crop, tuple(source_values[4:6]))
+    for material, box in (
+        (wicker, (63, 147, 69, 156)),
+        (wood, (103, 173, 108, 176)),
+        (towel, (41, 158, 47, 165)),
+        (flower, (64, 114, 69, 119)),
+        (bottle_a, (92, 150, 97, 161)),
+        (bottle_b, (83, 153, 87, 165)),
+        (dark, (91, 168, 95, 172)),
+    ):
+        images[material] = donor.crop(box).convert("RGB").convert("RGBA")
+
     m = Mesh()
-    z0 = SURFACE_Z
+    z0 = Z_FABRIC
     tray_top = z0 + 0.05
     # Shallow rectangular wooden holder supports the upright toiletries and vase.
     m.box(-0.30, 0.30, -0.51, -0.062, z0, tray_top, wood)
 
-    vase_x, vase_y = -0.003, -0.143
+    vase_x, vase_y = -0.125, -0.218
     vase(m, vase_x, vase_y, tray_top, wicker, inner, rim)
     # Stems enter the open vase mouth and support distinct clustered blue blooms.
     heads = [
-        (-0.12, -0.09, 0.43),
-        (-0.055, -0.15, 0.50),
-        (0.07, -0.12, 0.47),
-        (0.14, -0.025, 0.40),
-        (0.06, 0.08, 0.44),
-        (-0.065, 0.055, 0.40),
-        (0.00, -0.035, 0.49),
-        (-0.14, 0.015, 0.45),
-        (0.12, 0.055, 0.47),
-        (0.00, -0.18, 0.55),
-        (0.095, -0.18, 0.49),
-        (-0.13, -0.18, 0.49),
-        (0.10, -0.22, 0.56),
-        (-0.06, 0.10, 0.47),
-        (0.05, 0.085, 0.50),
-        (0.12, 0.11, 0.43),
+        (-0.10, -0.065, 0.49),
+        (0.018, -0.095, 0.535),
+        (0.115, -0.045, 0.492),
+        (-0.14, 0.035, 0.421),
+        (-0.035, 0.045, 0.46),
+        (0.079, 0.074, 0.437),
+        (-0.045, -0.144, 0.412),
+        (0.092, -0.128, 0.415),
+        (0.012, 0.14, 0.398),
     ]
     for i, (dx, dy, rise) in enumerate(heads):
-        bx, by = vase_x + dx * 1.14, vase_y + dy * 1.12
-        top = tray_top + rise + 0.073
+        bx, by, top = vase_x + dx, vase_y + dy, tray_top + rise
         m.segment(
-            (vase_x + dx * 0.09, vase_y + dy * 0.09, tray_top + 0.27),
-            (bx, by, top - 0.017),
-            0.008,
-            stem,
-            5,
+            (vase_x, vase_y, tray_top + 0.28), (bx, by, top - 0.018), 0.007, stem, 5
         )
-        m.ellipsoid(
-            bx, by, top, 0.065, 0.059, 0.035, flower if i % 2 else flower_light, 6, 2
-        )
-        for petal_index in range(3):
-            a = petal_index * math.tau / 3 + (i % 3) * 0.17
-            px, py = bx + 0.037 * math.cos(a), by + 0.037 * math.sin(a)
+        m.ellipsoid(bx, by, top, 0.088, 0.084, 0.075, flower, 8, 3)
+        for j in range(3):
+            a = (j + i * 0.27) * math.tau / 3
             m.ellipsoid(
-                px,
-                py,
-                top + 0.003,
-                0.034,
-                0.028,
-                0.020,
-                (
-                    petal_mat
-                    if i % 3 == 0 and petal_index == 2
-                    else (flower_light if i % 2 else flower)
-                ),
-                4,
+                bx + 0.053 * math.cos(a),
+                by + 0.053 * math.sin(a),
+                top + 0.024,
+                0.044,
+                0.039,
+                0.043,
+                flower_light if j == 1 else flower,
+                6,
                 2,
             )
-
-    # The wrapped linen roll lies across the front edge, with its rolled end visible.
-    roll = Mesh()
-    roll_y = 0.010
-    flat_roll(roll, -0.46, 0.39, roll_y, z0, 0.142, towel)
-    m.add(roll)
-    # Concentric folded layers are finite surface rings on the visible end of the roll.
-    endz = z0 + math.sqrt(0.142 * 0.142 - (0.142 * 0.56) ** 2)
-    for endx, direction in ((-0.467, -1), (0.397, 1)):
-        m.ellipsoid(endx, roll_y, endz, 0.009, 0.107, 0.107, towel, 10, 2)
+        a = i * 2.4
         m.ellipsoid(
-            endx + direction * 0.006, roll_y, endz, 0.011, 0.072, 0.072, towel, 10, 2
-        )
-        m.ellipsoid(
-            endx + direction * 0.013,
-            roll_y,
-            endz,
-            0.010,
-            0.040,
-            0.040,
-            towel_fold,
-            8,
+            bx + 0.078 * math.cos(a),
+            by + 0.078 * math.sin(a),
+            top - 0.022,
+            0.039,
+            0.027,
+            0.049,
+            petal_mat,
+            5,
             2,
         )
 
-    # Five differently sized bottles remain separately modeled and supported by the board.
-    bottles = [
-        (-0.20, -0.36, 0.30, 0.039, bottle_a, dark),
-        (0.00, -0.33, 0.38, 0.037, bottle_b, rim),
-        (-0.02, -0.35, 0.34, 0.035, bottle_c, dark),
-        (0.10, -0.34, 0.34, 0.036, bottle_a, dark),
-        (0.19, -0.33, 0.27, 0.032, bottle_c, rim),
-    ]
-    for x, y, h, r, body, cap in bottles:
-        bottle(m, x, y, tray_top, r, h, body, cap)
-    # The visible dark containers at the front are supported in the same holder.
-    bottle(m, -0.17, -0.40, tray_top, 0.029, 0.25, dark, dark, 8)
-    bottle(m, -0.11, -0.39, tray_top, 0.027, 0.23, dark, rim, 8)
+    # The wrapped linen roll lies across the front edge, with its rolled end visible.
+    roll_y = 0.126
+    end_material = PREFIX + "roll_end"
+    cloth = Image.new("RGBA", (48, 48), (230, 225, 209, 255))
+    draw = ImageDraw.Draw(cloth)
+    spiral = []
+    for step in range(100):
+        t = step / 99
+        a = t * math.tau * 1.65
+        spiral.append((24 + 19 * t * math.cos(a), 24 + 19 * t * math.sin(a)))
+    draw.line(spiral, fill=(190, 184, 164, 255), width=3)
+    images[end_material] = cloth
+    flat_roll(m, -0.326, 0.494, roll_y, z0, 0.142, towel, end_material)
 
+    for x, y, h, r, body, cap in (
+        (0.002, -0.36, 0.325, 0.046, bottle_b, dark),
+        (0.106, -0.40, 0.378, 0.047, bottle_a, bottle_a),
+        (0.164, -0.303, 0.21, 0.033, dark, rim),
+        (0.226, -0.33, 0.237, 0.033, bottle_c, rim),
+        (0.098, -0.215, 0.203, 0.039, dark, dark),
+    ):
+        bottle(m, x, y, tray_top, r, h, body, cap, 8)
     rotation = {"S": 0, "E": 270, "N": 180, "W": 90}.get(props.get("Facing"), 0)
-    m = m.transformed(rotation)
-    # The original S/E tile anchors place the same decoration at different screen offsets.
-    anchor_px = 0
-    m = m.transformed(dx=anchor_px / 128, dy=-anchor_px / 128)
+    m = m.transformed(rotation, dy=0.176 if props.get("Facing") == "E" else 0.0)
     return (
         m,
-        "Shallow wooden toiletry holder with open-neck vase, eleven supported blue flower heads, seven finite toiletries, and a horizontal rolled towel. Surface-height base follows the audited table-offset flags; hidden bottle backs and stem layout are inferred.",
+        "Shallow wooden toiletry holder with open-neck vase, a compact blue bouquet, five labeled toiletries, and a horizontal rolled towel. Surface-height base follows the audited table-offset flags; hidden bottle backs and stem layout are inferred.",
     )
