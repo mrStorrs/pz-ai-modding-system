@@ -652,13 +652,11 @@ def shipping_crates(s, idx, values):
 
 
 def vent_cabinet(s, idx, values):
-    from community_junkstacks1 import _tapered_cone
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_vent_cabinet_pile import make as vent_cabinet_pile
 
-    h = s.box(28, 81, 26, 60, 84, 0, top="metal")
-    s.box(33, 51, 23, 26, 22, h, top="darkwood")
-    x, y, _ = s.point(61, 36, h)
-    _tapered_cone(s.mesh, x, y, h, 0.45, 0.23, values, "orange", "orange")
-    s.panel([(42, 64), (64, 54), (71, 155), (43, 170)], 0, 0.04)
+    mesh, _ = vent_cabinet_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def stacked_cartons(s, idx, values):
@@ -746,13 +744,11 @@ def tool_dresser(s, idx, values):
 
 
 def brick_pedestal(s, idx, values):
-    from community_junkstacks1 import _tapered_cone
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_brick_pillar_pile import make as brick_pillar_pile
 
-    h = s.box(43, 69, 40, 40, 93, 0, top="paper")
-    h = s.box(28, 53, 23, 17, 3, h, top="orange", leftmat="rust", rightmat="rust")
-    x, y, z = s.point(28, 43, h)
-    _tapered_cone(s.mesh, x, y, z, 0.54, 0.30, values, "orange", "orange")
-    s.box(65, 47, 12, 10, 8, 93 / RISE)
+    mesh, _ = brick_pillar_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def pallet_rubbish(s, idx, values):

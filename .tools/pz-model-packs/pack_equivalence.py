@@ -76,8 +76,10 @@ class Model:
             cv = sum(p[1] for p in uv) / len(uv)
             samples = []
             for u, t in [*((0.8 * p[0] + 0.2 * cu, 0.8 * p[1] + 0.2 * cv) for p in uv), (cu, cv)]:
-                x = min(w - 1, max(0, int(u * w)))
-                y = min(h - 1, max(0, int((1 - t) * h)))
+                # Sample points can fall exactly on a texel edge; the small
+                # bias keeps float rounding in the UVs from flipping texels.
+                x = min(w - 1, max(0, int(u * w + 1e-3)))
+                y = min(h - 1, max(0, int((1 - t) * h + 1e-3)))
                 samples.append(image.getpixel((x, y)))
             out.append(tuple(samples))
         return out
