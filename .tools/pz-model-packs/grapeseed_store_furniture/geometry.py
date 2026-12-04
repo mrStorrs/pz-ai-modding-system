@@ -5,7 +5,7 @@ import math
 from PIL import Image
 
 from havenfall_storage01_furniture.paint import paint_observed_faces
-from . import cash_machine, games_console, toppled_appliance
+from . import cash_machine, games_console, toppled_appliance, toppled_chair, torn_chair
 from model_geometry import Mesh
 from projected_solid_finish import finish_source_surfaces
 
@@ -13,8 +13,6 @@ OWNER = "42Grapeseed"
 PREFIX = "grapeseed_store_furniture_"
 FIT = {
     10: (1, 1, 1, 0, 0),
-    38: (0.687, 1.345, 0.983, 0.121, 0.023),
-    39: (1.115, 1.065, 0.984, -0.031, -0.013),
     56: (1.026, 1.410, 1.345, 0, -0.115),
     57: (0.812, 1.000, 1.328, -0.151, 0.044),
     58: (1.025, 1.271, 1.196, -0.136, -0.014),
@@ -410,39 +408,10 @@ def make(owner, name, props, values, image, images, source_art=None):
     if n == 10:
         m = table()
         label = "Timber worktable with a raised five-plank shelf, joined rails and folded linen corners"
-    elif n in (38, 39):
-        m = chair()
-        if n == 38:
-            floor = min(y for ps, _, _ in m.faces for _, y, _ in ps)
-            m.faces = [
-                ([(x + 0.05, -z + 0.388, y - floor) for x, y, z in ps], key, uv)
-                for ps, key, uv in m.faces
-            ]
-            add(m, -0.211, 0.318, -0.363, 0.076, 0, 0.038, "shadow")
-        else:
-            m.segment(
-                (-0.014, -0.286, 0.850),
-                (0.127, -0.289, 0.850),
-                0.034,
-                PREFIX + "green",
-                9,
-            )
-            m.segment(
-                (0.097, -0.289, 0.849),
-                (0.176, -0.289, 0.849),
-                0.020,
-                PREFIX + "green",
-                8,
-            )
-            m.segment(
-                (0.166, -0.289, 0.849),
-                (0.183, -0.289, 0.849),
-                0.021,
-                PREFIX + "steel",
-                8,
-            )
-            add(m, 0.003, 0.088, 0.370, 0.449, 0, 0.047, "tan")
-        label = "Orange armchair with independently rounded cushions, visible feet and source wear"
+    elif n == 38:
+        return toppled_chair.make(name, values, image, images)
+    elif n == 39:
+        return torn_chair.make(name, values, image, images, chair())
     elif n in (40, 41):
         return cash_machine.make(name, values, image, images)
     elif n == 46:
