@@ -19,10 +19,10 @@ SOURCE_HASHES = {
     "robin_furniture01_28": "d58ce9b740d39c104703d1507cdfd4e57f2423eddc5dac668447b2edd36d699b",
     "robin_furniture01_30": "7349d81138410bb72e066b9c3bfd3a130d7a715631d55a613e0a9fb24246e7fc",
 }
-WIDTH, DEPTH, HEIGHT = 0.70, 0.63, 1.575
-WALL = 0.042
+WIDTH, DEPTH, HEIGHT = 0.890, 0.500, 124 / 78.383666
+WALL = 0.025
 CAMERA_SLOPE = 78.383666
-TRANSLATION = {"E": (-0.1289, 0.0039), "S": (-0.0155, -0.1095)}
+TRANSLATION = {"E": (-0.14, -0.005), "S": (-0.0284375, -0.1165625)}
 
 
 def _volume(mesh):
@@ -134,6 +134,16 @@ class Builder:
         self.keys = {}
         for label, color in self.colors.items():
             self._texture(images, label, Image.new("RGBA", (16, 16), color + (255,)))
+        # Weathered exterior steel below the insignia gives the reverse its original finish.
+        quad = (11, 176, 11, 214, 36, 227, 36, 189)
+        if self.facing == "S":
+            quad = tuple(
+                127 - value if i % 2 == 0 else value for i, value in enumerate(quad)
+            )
+        swatch = self.source.transform(
+            (32, 48), Image.Transform.QUAD, quad, Image.Resampling.NEAREST
+        )
+        images[self.keys["metal"]] = swatch.convert("RGB").convert("RGBA")
         self._texture(
             images,
             "sideart",
@@ -212,17 +222,17 @@ def _body(b):
     t = WALL
     # Each panel is a closed sheet; small overlaps make the wall/cap joints physical.
     b.box(
-        (x0 - t, x0, y0 - t + 0.002, y1 + t - 0.002, z0 + 0.003, z1 - 0.003),
+        (x0 - t, x0, y0 - t + 0.002, y1 + t - 0.002, z0 + t, z1 - t),
         "metal",
         {5: ("interior", None)},
     )
     b.box(
-        (x1, x1 + t, y0 - t + 0.002, y1 + t - 0.002, z0 + 0.003, z1 - 0.003),
+        (x1, x1 + t, y0 - t + 0.002, y1 + t - 0.002, z0 + t, z1 - t),
         "metal",
         {4: ("interior", None), 5: ("sideart", None)},
     )
     b.box(
-        (x0 - t + 0.005, x1 + t - 0.005, y0 - t, y0, z0 + 0.005, z1 - 0.005),
+        (x0 - t + 0.005, x1 + t - 0.005, y0 - t, y0, z0 + t, z1 - t),
         "metal",
         {3: ("interior", None)},
     )
@@ -235,8 +245,14 @@ def _body(b):
         {0: ("interior", None), 1: ("topart", ((0, 1), (1, 1), (1, 0), (0, 0)))},
     )
     # Narrow front returns reinforce the genuine open face without closing it.
-    b.box((x0 - t, x0 + t * 0.2, y1 - t * 0.8, y1 + t * 0.12, z0 + t, z1 - t), "edge")
-    b.box((x1 - t * 0.2, x1 + t, y1 - t * 0.8, y1 + t * 0.12, z0 + t, z1 - t), "edge")
+    b.box(
+        (x0 - t + 0.002, x0 + t * 0.2, y1 - t * 0.8, y1 + t * 0.12, z0 + t, z1 - t),
+        "edge",
+    )
+    b.box(
+        (x1 - t * 0.2, x1 + t - 0.002, y1 - t * 0.8, y1 + t * 0.12, z0 + t, z1 - t),
+        "edge",
+    )
     b.box(
         (
             x0 + t * 0.2,
@@ -261,28 +277,8 @@ def _body(b):
     )
 
 
-def _shelf(b, z, width=WIDTH, depth=DEPTH - 2 * WALL):
-    x0, x1 = -width / 2, width / 2
-    y0, y1 = -DEPTH / 2 + WALL * 0.25, DEPTH / 2 - WALL * 0.75
-    thick = 0.038
-    b.box(
-        (x0 - 0.006, x1 + 0.006, y0, y1, z - thick / 2, z + thick / 2),
-        "shelf",
-        {1: ("edge", None)},
-    )
-    # Short brackets are fixed into both side walls and meet the shelf underside.
-    for x in (-width / 2 + 0.01, width / 2 - 0.01):
-        b.box(
-            (
-                x - 0.012,
-                x + 0.012,
-                y0 + 0.021,
-                y1 - 0.015,
-                z - thick - 0.014,
-                z - thick * 0.42,
-            ),
-            "hardware",
-        )
+def _shelf(b, z, x0, x1):
+    b.box((x0, x1, -DEPTH / 2, DEPTH / 2 - 0.004, z - 0.018, z), "shelf")
 
 
 def _loop_handle(b, x, y, z):
@@ -299,17 +295,18 @@ def _loop_handle(b, x, y, z):
 
 
 def _shelves(b):
-    for z in (0.42, 0.86, 1.30):
-        _shelf(b, z)
-        _loop_handle(b, 0, DEPTH / 2 - WALL * 0.8, z - 0.012)
+    lo, hi = -WIDTH / 2, WIDTH / 2
+    b.box((-0.012, 0.012, -DEPTH / 2, DEPTH / 2, 0.175, HEIGHT - WALL), "interior")
+    for z in (0.19, 0.535, 0.865):
+        _shelf(b, z, lo, 0.001)
+        _loop_handle(b, (lo + 0.001) / 2, DEPTH / 2 - 0.008, z - 0.025)
 
 
 def _small_cabinet(b):
-    for z in (0.997, 1.285):
-        _shelf(b, z)
-    x0, x1 = -0.235, 0.235
-    y0, y1 = -0.245, 0.215
-    z0, z1 = 0.025, 0.989
+    _shelf(b, 1.244, -WIDTH / 2, WIDTH / 2)
+    x0, x1 = -0.408, -0.045
+    y0, y1 = -0.150, 0.241
+    z0, z1 = 0.172, 0.768
     b.box((x0, x1, y0, y1, z0, z1), "metal")
     # Inset door leaves a real frame and has finite hinges and a projecting pull.
     b.box(
@@ -327,16 +324,19 @@ def _small_cabinet(b):
             )
     # Rounded knob and angled metal lever are anchored into the door face.
     b.segment(
-        (0.105, y1 + 0.009, 0.50), (0.105, y1 + 0.052, 0.511), 0.016, "hardware", 10
+        (-0.24, y1 + 0.009, 0.50), (-0.24, y1 + 0.052, 0.511), 0.016, "hardware", 10
     )
     b.segment(
-        (0.105, y1 + 0.046, 0.507), (0.145, y1 + 0.050, 0.545), 0.010, "hardware", 8
+        (-0.24, y1 + 0.046, 0.507), (-0.20, y1 + 0.050, 0.545), 0.010, "hardware", 8
     )
 
 
 def build(name, props, values, source, images):
     b = Builder(name, props, values, source, images)
     _body(b)
+    b.box(
+        (-WIDTH / 2, WIDTH / 2, -DEPTH / 2, DEPTH / 2 + 0.003, 0.018, 0.172), "interior"
+    )
     if b.style == "shelves":
         _shelves(b)
     else:
