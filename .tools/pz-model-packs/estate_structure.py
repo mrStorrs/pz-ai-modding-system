@@ -337,16 +337,27 @@ FULL_BARGEBOARD = {
 }
 
 
+BARGEBOARD_RETURNS = {14, 15, 30, 31, 46, 47, 62, 63}
+
+
 def folded_bargeboard(index, values, image, key, images):
     from nearest_pixels import nearest_pixels
 
     w, h = image.size
     m = Mesh()
+    short = index in BARGEBOARD_RETURNS
     ridge = index >= 64
     cross_x = index in (65, 73) if ridge else index < 32
     low_end = index in (65, 83, 84) if ridge else index // 8 % 2 == 0
+    if short:
+        low_end = index % 2 == 0
     along0, along1 = (-0.5, -0.25) if low_end else (0.25, 0.5)
-    if ridge:
+    if short:
+        toward_positive = index in (14, 15, 46, 47)
+        limits = (-0.5, -0.25) if toward_positive else (0.25, 0.5)
+        grade = (-1 if toward_positive else 1) * 32 / K
+        base = (192 if toward_positive else 160) / K
+    elif ridge:
         base = (192 - (96 if index in (83, 91) else 64)) / K
     else:
         base = (192 - values[5] + (0 if low_end else 24)) / K
@@ -382,7 +393,9 @@ def folded_bargeboard(index, values, image, key, images):
         m.face(points, key + role, [source_uv(p, values, image.size) for p in points])
 
     rings = []
-    if ridge:
+    if short:
+        profile = [(c, 0) for c in limits]
+    elif ridge:
         profile = [
             (-0.5, 0),
             (-0.036, 0),
@@ -427,7 +440,7 @@ def folded_bargeboard(index, values, image, key, images):
     lip = back - 0.053 if low_end else back + 0.053
     start, end = sorted((back, lip))
     sections = []
-    for cross in (-0.5, 0, 0.5) if ridge else (-0.5, 0.5):
+    for cross in limits if short else ((-0.5, 0, 0.5) if ridge else (-0.5, 0.5)):
         sections.append(
             [
                 point(cross, along, z)
@@ -445,6 +458,11 @@ def folded_bargeboard(index, values, image, key, images):
             face([left[j], right[j], right[k], left[k]], "board")
     face(sections[0], "board")
     face(sections[-1][::-1], "board")
+    if short:
+        return (
+            m,
+            "Short cyan bargeboard return at the eave corner, meeting the upper roof trim and gutter",
+        )
     if not ridge:
         return (
             m,
@@ -548,7 +566,7 @@ def eave_gutter(index, values, image, key, images):
 def roof_trim(index, props, values, image, key, images):
     if index in (6, 22, 38, 54):
         return eave_gutter(index, values, image, key, images)
-    if index in FULL_BARGEBOARD or index in (65, 73, 83, 84, 91, 92):
+    if index in BARGEBOARD_RETURNS or index in FULL_BARGEBOARD or index in (65, 73, 83, 84, 91, 92):
         return folded_bargeboard(index, values, image, key, images)
     sign, edge, slope = trim_plane(index, props)
     u0, v0 = values[4:6]
