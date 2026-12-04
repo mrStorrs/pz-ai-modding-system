@@ -180,6 +180,8 @@ if __name__ == "__main__":
         "--revision", help="Pre-edit Git revision in the before repository"
     )
     parser.add_argument("--art", type=Path, help="Source texture pack for the batch")
+    parser.add_argument("--native-geometry", type=Path,
+                        help="MeshBuilder JSON for sprites listed in the batch native_fallbacks mapping")
     args = parser.parse_args()
     if args.batch:
         if not args.revision or not args.art:
