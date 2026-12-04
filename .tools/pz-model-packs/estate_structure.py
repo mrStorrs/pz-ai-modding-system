@@ -5,6 +5,7 @@ import math
 from statistics import median
 
 from PIL import Image
+from estate_dresser_contents import make as dresser_contents
 from estate_locker_contents import INDICES as LOCKER_CONTENT_INDICES, make as locker_contents
 from estate_skirting import INDICES as SKIRTING_INDICES, make as skirting
 from estate_cornice import INDICES as CORNICE_INDICES, make as cornice
@@ -16,7 +17,7 @@ from source_assets import tiledefs
 
 OWNER = "Estate 39"
 GROUPS = {
-    "robin_furniture01": LOCKER_CONTENT_INDICES,
+    "robin_furniture01": (9, 11, *LOCKER_CONTENT_INDICES),
     "robin_roof01": (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 17, 18, 19, 22, 23, 26, 27, 28, 29, 33, 43, 44),
     "robin_roof_01a": (
         2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22,
@@ -231,6 +232,8 @@ def make(owner, name, props, values, image, images, source_art):
     sheet, raw_index = name.rsplit("_", 1)
     index = int(raw_index)
     if sheet == "robin_furniture01":
+        if index in (9, 11):
+            return dresser_contents(index, values, image, images)
         return locker_contents(index, values, image, images)
     if sheet == "robin_wallspecial01":
         if index in SKIRTING_INDICES:
