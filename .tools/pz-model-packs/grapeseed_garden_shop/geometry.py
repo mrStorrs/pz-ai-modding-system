@@ -73,12 +73,12 @@ def bag_stock(m,n):
 
 def fixture(m,n,tabletop):
     z=tabletop
-    west=n in (35,37)
+    west=n==37
     rx,ry=(.180,.362) if west else (.362,.180)
-    u,v={34:(73,173),35:(73,183),
+    u,v={34:(73,173),
          37:(54,174)}[n]
     dx,dy,_=position(u,v-(rx+ry)*32-1,z)
-    upper={34:.407,35:.405,37:.416}[n]
+    upper={34:.407,37:.416}[n]
     levels=(.072,upper)
     for x in (-rx,rx):
         for y in (-ry,ry):
@@ -108,21 +108,12 @@ def fixture(m,n,tabletop):
     m.faces=[([(x+dx,y+dy,z) for x,y,z in ps],k,uv) for ps,k,uv in m.faces]
     pots = {
         34: ((60,108,8,.149,1),),
-        35: ((55,125,7,.14,1),(65,132,8,.15,1),(80,123,8,.15,1),(94,117,8,.15,1)),
         37: (),
     }
     roots=[]
     for u,v,r,h,level in pots[n]:
         seat=z+levels[level]+.014
         roots.append(plant_pot(m,(u,v,r,v+K*h+.32*r,"ceramic"),seat))
-    if n==35:
-        for i,(x,y,soil,r,u,v) in enumerate(roots):
-            for blade in range(3):
-                a=(blade*tau/3+i*.4)
-                length=.29+.102*((blade+i)%3)
-                start=(x+.014*cos(a),y+.014*sin(a),soil-.008)
-                tip=(x+.064*cos(a),y+.064*sin(a),soil+length)
-                m.segment(start,tip,.017,color("succulent"),5)
     if n in (34,37):
         height=z+upper+.013
         center=(83,120) if n==34 else (65,122)
@@ -232,7 +223,7 @@ def make(owner,name,props,values,image,materials,art):
         return wood_shelves.make(name,values,image,art,materials)
     elif n in wire_racks.FRAMES:
         return wire_racks.make(n,props,values,image,art,materials)
-    elif n in (34,35,37):
+    elif n in (34,37):
         roots=fixture(m,n,tabletop)
         description="Physical open shelving with fitted supports, tiered shelves and individually seated stock"
     elif n in (42,43,44,45):

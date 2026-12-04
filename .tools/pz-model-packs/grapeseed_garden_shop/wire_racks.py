@@ -5,13 +5,13 @@ from PIL import Image
 
 from model_geometry import Mesh
 from source_fit import K, source_canvas
-from . import flower_display, patterned_vases
+from . import cactus_rack, flower_display, patterned_vases
 from .nursery_pallet import position
 from .pale_planter import filled_field, finish
 
 
 # Near foot is the common origin of the long and short edges.
-FRAMES = {32: ((63.5,183.5), False), 33: ((42.5,173.5), True), 36: ((62.5,183.5), False)}
+FRAMES = {32: ((63.5,183.5), False), 33: ((42.5,173.5), True), 35: ((60.5,182.5), True), 36: ((62.5,183.5), False)}
 # Distances along and across the deck from the near foot.
 FLOWERS = {
     32: (((.565,.120),(.331,.118),(.099,.132)), ((.568,.125),(.334,.125),(.099,.151))),
@@ -42,7 +42,7 @@ def frame(idx,z,material):
         x,y=position(col,row,z)
         return x,y,z+h/K
     def wire(start,end,radius):
-        mesh.segment(point(*start),point(*end),radius,material,5)
+        mesh.segment(point(*start),point(*end),radius,material,4 if idx==35 else 5)
     length,width=46/64,21/64
     for end in (0,length):
         for side in (0,width):
@@ -89,6 +89,9 @@ def make(idx,props,values,image,art,materials):
     canvas=source_canvas(values,image)
     materials[key]=wire_material(canvas,int(near[0]),int(near[1]))
     mesh,point,slat_rise=frame(idx,z,key)
+    if idx==35:
+        cactus_rack.stock(mesh,canvas,materials,point,slat_rise)
+        return mesh,"Six cream nursery pots with individual branching cacti on a two-tier wire rack"
     if idx==36:
         unit=patterned_vases.make(canvas,materials)
         for along,across in ((.5532,.1673),(.1463,.1510)):
