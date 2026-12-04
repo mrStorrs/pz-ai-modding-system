@@ -7,6 +7,7 @@ from PIL import Image
 from community_waterbeach_paintings import convex_hull, simplify_closed
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from model_geometry import Mesh
+from nearest_pixels import nearest_pixels
 from .ball_finish import ball_texture
 
 OWNER = "42Grapeseed"
@@ -47,18 +48,6 @@ FITS = {
     "location_garden_goods_02_41": (0.82, 0.982, 1.229, -0.016, 0.065, -0.0297, 0.0144),
     "location_garden_goods_02_42": (1.074, 1.115, 1.378, 0.033, 0.017, -0.0891, -0.081),
     "location_garden_goods_02_43": (0.82, 0.976, 1.288, 0.0, 0.083, 0.063, -0.13275),
-    "location_garden_goods_02_44": (0.852, 0.933, 1.123, 0.0, 0.0, 0.03285, 0.0),
-    "location_garden_goods_02_45": (0.664, 0.925, 1.1, 0.033, 0.0, -0.04725, 0.081),
-    "location_garden_goods_02_46": (0.885, 0.974, 1.082, -0.016, 0.0, 0.0513, -0.02565),
-    "location_garden_goods_02_47": (
-        0.699,
-        0.934,
-        1.017,
-        0.024,
-        -0.008,
-        -0.0846,
-        0.1035,
-    ),
     "location_garden_goods_02_48": (0.983, 0.935, 1.0, 0.0, 0.0, 0.0, 0.0),
     "location_garden_goods_02_49": (0.968, 0.902, 1.0, 0.0, 0.0, 0.0, 0.0),
     "location_garden_goods_02_51": (1.198, 1.115, 1.378, 0.0, 0.0, -0.0369, -0.1035),
@@ -223,42 +212,72 @@ def ball(name, box, values, image, images):
     return mesh
 
 
-def corrugated(n, box):
-    u0, v0, u1, v1 = box
-    west = n % 2 == 1
-    color = "steel" if n < 46 else "rust"
-    width = (u1 - u0) / 67
-    x, y, _ = position((u0 + u1) / 2, v1 - width * 15)
-    height = max(0.20, (v1 - v0 - width * 28) / K)
-    m = Mesh()
-    a, b = [], []
-    for i in range(25):
-        t = i / 24
-        along = width * (t - 0.5)
-        y_off = 0.020 * math.cos(i * math.pi * 0.5)
-        ztop = height * (1 + 0.054 * math.sin(t * 5.2 + n * 0.66)) + 0.037 * t
-        for axis, z in ((a, 0), (b, ztop)):
-            u, v = (x + along, y + y_off + z * 0.115)
-            axis.append((u, v, z))
-    for i in range(len(a) - 1):
-        j = i + 1
-        front = [a[i], a[j], b[j], b[i]]
-        rear = [(x, y - 0.013, z) for x, y, z in front]
-        m.face(front[::-1], PREFIX + color)
-        m.face(rear, PREFIX + color)
-        edges = [(0, 1), (2, 3)]
-        if i == 0:
-            edges.append((3, 0))
-        if j == len(a) - 1:
-            edges.append((1, 2))
-        for ii, jj in edges:
-            m.face([front[ii], front[jj], rear[jj], rear[ii]], PREFIX + color)
-    if west:
-        m.faces = [
-            ([(x + v - y, y + u - x, z) for u, v, z in ps[::-1]], key, uv[::-1])
-            for ps, key, uv in m.faces
-        ]
-    return m
+def corrugated(name, n, values, image, images):
+    west = n % 2 == 0
+    bottom_span, top_span = ((11, 51), (0, 47)) if west else ((1, 50), (10, 52))
+    opaque = [
+        (x, y)
+        for x in range(image.width)
+        for y in range(image.height)
+        if image.getpixel((x, y))[3] >= 128
+    ]
+    columns = {}
+    for x, y in opaque:
+        columns.setdefault(x, []).append(y)
+    field = image.copy()
+    field.putdata(
+        [image.getpixel(p)[:3] + (255,) for p in nearest_pixels(opaque, *image.size)]
+    )
+    images[name] = field
+
+    def edge(span, fraction, extreme):
+        x = round(span[0] + (span[1] - span[0]) * fraction)
+        return x + 0.5, extreme(columns[x]) + 0.5
+
+    sections = []
+    segments = 20
+    for index in range(segments + 1):
+        fraction = index / segments
+        xb, yb = edge(bottom_span, fraction, max)
+        xt, yt = edge(top_span, fraction, min)
+        if index == 0:
+            yt = 17.5 if west else 1.5
+        elif not west and index == segments:
+            yt = 24.5
+        section = []
+        for level in (0, 0.55, 1):
+            bend = (-2 if west else 3) * math.sin(level * math.pi) * fraction**3
+            u = xb + (xt - xb) * level + bend
+            v = yb + (yt - yb) * level
+            relief = 0.022 * math.sin(9 * math.pi * fraction)
+            depth_sum = (values[5] + yb - 224) / 32 + level * 0.075 + relief
+            difference = (u + values[4] - 64) / 64
+            z = (224 + 32 * depth_sum - v - values[5]) / K if level else 0
+            point = ((depth_sum + difference) / 2, (depth_sum - difference) / 2, z)
+            tex = ((u - 0.5) / (image.width - 1), (v - 0.5) / (image.height - 1))
+            section.append((point, tex))
+        sections.append(section)
+
+    mesh = Mesh()
+    for i, (left, right) in enumerate(zip(sections, sections[1:])):
+        for row in range(2):
+            corners = (left[row], right[row], right[row + 1], left[row + 1])
+            front, uv = zip(*corners)
+            back = [(x - 0.009, y - 0.009, z) for x, y, z in front]
+            mesh.face(front[::-1], name, uv[::-1])
+            mesh.face(back, name, uv)
+            edges = [(0, 1)] if row == 0 else [(2, 3)]
+            if i == 0:
+                edges.append((3, 0))
+            if i + 1 == segments:
+                edges.append((1, 2))
+            for a, b in edges:
+                mesh.face(
+                    [front[a], front[b], back[b], back[a]],
+                    name,
+                    [uv[a], uv[b], uv[b], uv[a]],
+                )
+    return mesh
 
 
 def prism(m, loop, z0, z1, key):
@@ -345,8 +364,10 @@ def make(owner, name, props, values, image, images, source_art=None):
         m = coiled_hose(n, box)
         label = "Continuous round garden hose wound into open coils with a separate end fitting"
     elif n < 48:
-        m = corrugated(n, box)
-        label = "Finite corrugated sheet with supported base, visible ridges and its original metal finish"
+        return (
+            corrugated(name, n, values, image, images),
+            "Leaning corrugated sheet with bent corners and continuous worn metal on both sides",
+        )
     else:
         m = scrap(n, box, values, image)
         label = "Individual floor debris pieces with finite profiles and open brick cavities where visible"

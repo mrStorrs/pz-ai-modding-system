@@ -196,7 +196,7 @@ def triangulate(outer, holes):
     return poly, result
 
 
-def contours(mask):
+def contours(mask, tolerance=1.1):
     edges = {}
     for x, y in sorted(mask):
         for neighbour, p, q in (
@@ -233,8 +233,8 @@ def contours(mask):
                 break
         far = max(range(len(ring)), key=lambda i: math.dist(ring[0], ring[i]))
         simple = (
-            simplify(ring[: far + 1], 1.1)[:-1]
-            + simplify(ring[far:] + [ring[0]], 1.1)[:-1]
+            simplify(ring[: far + 1], tolerance)[:-1]
+            + simplify(ring[far:] + [ring[0]], tolerance)[:-1]
         )
         if len(simple) >= 3:
             loops.append(simple)

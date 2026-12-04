@@ -35,6 +35,7 @@ LIVE = (
     / PACK_ID
 )
 FIXED = (
+    *grapeseed_letter_signs.FIXED,
     *grapeseed_mascot.NAMES,
     *grapeseed_station_fixtures.NAMES,
     *grapeseed_utility_fixtures.NAMES,

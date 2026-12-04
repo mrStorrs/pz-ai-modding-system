@@ -3,13 +3,15 @@
 import json
 from hashlib import sha256
 
-from .geometry import OWNER, make as make_geometry
+from .geometry import FIXED, OWNER, make as make_geometry
 from .source import SOURCE, verify_crop
 
-NAMES = tuple(SOURCE)
+NAMES = (*SOURCE, *FIXED)
 
 
 def make(owner, name, props, values, image, images, source_art=None):
+    if owner == OWNER and name in FIXED:
+        return make_geometry(owner, name, props, values, image, images, source_art)
     if owner != OWNER or name not in SOURCE:
         return None
     encoded = json.dumps(props, sort_keys=True, separators=(",", ":")).encode()
