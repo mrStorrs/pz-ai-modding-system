@@ -5,6 +5,7 @@ import math
 from PIL import Image
 
 from havenfall_storage01_furniture.paint import paint_observed_faces
+from . import cash_machine
 from model_geometry import Mesh
 from projected_solid_finish import finish_source_surfaces
 
@@ -14,8 +15,6 @@ FIT = {
     10: (1, 1, 1, 0, 0),
     38: (0.687, 1.345, 0.983, 0.121, 0.023),
     39: (1.115, 1.065, 0.984, -0.031, -0.013),
-    40: (1.247, 1.390, 0.967, 0.047, 0.047),
-    41: (1.285, 1.156, 0.853, -0.094, 0.073),
     46: (1.115, 0.968, 0.844, 0, 0),
     47: (1.151, 1.000, 0.885, 0.021, -0.031),
     56: (1.026, 1.410, 1.345, 0, -0.115),
@@ -253,86 +252,6 @@ def chair():
         "shadow",
         5,
     )
-    return m
-
-
-def display_face(m, x0, x1, z0, z1, offset, thickness, key):
-    heights = (z0, z1)
-    front = [
-        (x, 0.302 - 0.250 * (z - 1.02) + offset, z)
-        for x, z in (
-            (x0, heights[0]),
-            (x1, heights[0]),
-            (x1, heights[1]),
-            (x0, heights[1]),
-        )
-    ]
-    back = [(x, y - thickness, z) for x, y, z in front]
-    material = PREFIX + key
-    m.face(front[::-1], material)
-    m.face(back, material)
-    for i in range(4):
-        j = (i + 1) % 4
-        m.face([front[i], front[j], back[j], back[i]], material)
-
-
-def atm(east):
-    m = Mesh()
-    rounded(
-        m,
-        0,
-        -0.018,
-        ((0, 0.245, 0.272), (0.083, 0.252, 0.276), (1.067, 0.254, 0.273)),
-        "blue",
-        6,
-    )
-    for x in (-0.239, 0.238):
-        # End cheeks meet the sloping terminal shroud and leave the screen inset.
-        points = [
-            (x - 0.037, -0.288, 1.001),
-            (x + 0.036, -0.288, 1.001),
-            (x + 0.036, 0.303, 1.001),
-            (x - 0.037, 0.303, 1.001),
-        ]
-        top = [
-            (u, y if y < 0 else -0.024, 2.179 - (0.022 if y < 0 else 0))
-            for u, y, _ in points
-        ]
-        m.face(points[::-1], PREFIX + "dark_blue")
-        m.face(top, PREFIX + "dark_blue")
-        for i in range(4):
-            j = (i + 1) % 4
-            m.face([points[i], points[j], top[j], top[i]], PREFIX + "dark_blue")
-    add(m, -0.250, 0.249, -0.292, -0.222, 1.002, 2.132, "dark_blue")
-    add(m, -0.250, 0.247, -0.285, -0.019, 2.110, 2.147, "dark_blue")
-    for x0, x1, z0, z1, key in (
-        (-0.239, 0.239, 1.113, 1.345, "steel"),
-        (-0.231, 0.231, 1.795, 2.103, "blue"),
-        (-0.233, -0.157, 1.300, 1.834, "blue"),
-        (0.147, 0.235, 1.300, 1.832, "blue"),
-        (-0.228, 0.228, 1.610, 1.812, "dark_blue"),
-    ):
-        display_face(m, x0, x1, z0, z1, -0.005, 0.155, key)
-    display_face(m, -0.157, 0.148, 1.332, 1.627, -0.042, 0.144, "display")
-    display_face(m, -0.253, 0.250, 2.074, 2.164, 0.012, 0.238, "dark_blue")
-    add(m, -0.200, 0.202, 0.232, 0.276, 0.312, 0.782, "dark_blue")
-    add(m, -0.143, 0.144, 0.260, 0.290, 0.529, 0.578, "seam")
-    add(m, -0.154, 0.151, 0.260, 0.296, 1.083, 1.137, "steel")
-    dx, dy = (0.090, -0.137)
-    if east:
-        m.faces = [
-            (
-                [
-                    (y * 0.889 - 0.128, x * 0.889 - 0.031, z * 0.871)
-                    for x, y, z in ps[::-1]
-                ],
-                key,
-                uv[::-1],
-            )
-            for ps, key, uv in m.faces
-        ]
-    else:
-        m = m.transformed(dx=dx, dy=dy)
     return m
 
 
@@ -580,8 +499,7 @@ def make(owner, name, props, values, image, images, source_art=None):
             add(m, 0.003, 0.088, 0.370, 0.449, 0, 0.047, "tan")
         label = "Orange armchair with independently rounded cushions, visible feet and source wear"
     elif n in (40, 41):
-        m = atm(n == 40)
-        label = "Tapered ATM shell with recessed screen, standing bezel, buttons, access panel and actual source labels"
+        return cash_machine.make(name, values, image, images)
     elif n == 46:
         m = console()
         label = "Layered tabletop game console with a separate faceplate, controller slots and ventilation"
