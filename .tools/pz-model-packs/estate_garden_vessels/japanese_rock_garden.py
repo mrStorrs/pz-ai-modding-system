@@ -347,9 +347,13 @@ def _rounded_pebble(mesh, comp, image, values, front_key, images, name, index):
 
     foot = tuple(sum(p[axis] for p in rings[0]) / count for axis in range(3))
     cover = tuple(sum(p[axis] for p in rings[-1]) / count for axis in range(3))
+    rounded = name in ROUNDED_NAMES
+    if rounded:
+        facet(rings[0][::-1], False)
     for i in range(count):
         j = (i + 1) % count
-        facet([rings[0][j], rings[0][i], foot], False)
+        if not rounded:
+            facet([rings[0][j], rings[0][i], foot], False)
         facet([rings[-1][i], rings[-1][j], cover])
         for lower, upper in zip(rings, rings[1:]):
             facet([lower[i], lower[j], upper[j]])
@@ -526,5 +530,6 @@ def make(owner, name, props, values, image, images, source_art=None):
     _outward_normals(mesh, front_key)
     mesh.component_ranges = component_ranges
     # All shell pieces use outward geometric faces; color-mapped front normals remain geometric.
-    description = f"{len(components)} individually grounded stone volumes with fitted source-facing colors and rounded, mottled backs"
+    kind = "pebble" if name in ROUNDED_NAMES else "stone"
+    description = f"{len(components)} individually grounded {kind} volumes with fitted source-facing colors and rounded, mottled backs"
     return mesh, description

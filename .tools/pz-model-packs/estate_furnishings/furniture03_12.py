@@ -82,13 +82,6 @@ class Builder:
                 lambda color: max(color) - min(color) < 28 and color[0] >= 160,
                 (193, 192, 185),
             ),
-            "outside": _median(
-                self.source,
-                lambda c: (
-                    100 < c[1] < 174 and c[1] > c[0] * 1.18 and c[2] > c[0] * 1.14
-                ),
-                (58, 127, 124),
-            ),
             "inside": _median(
                 self.source,
                 lambda color: (
@@ -185,7 +178,7 @@ class Builder:
         for x0, x1 in ((-outer, -inner), (inner, outer)):
             self.box((x0, x1, -inner - overlap, inner + overlap, z0, z1), material)
 
-    def shell(self):
+    def shell(self, opposite):
         profiles = [
             (0.19, 0.205, 0.205, 0.005),
             (0.26, 0.202, 0.202, 0.018),
@@ -238,12 +231,8 @@ class Builder:
                 a, b, c = world[:3]
                 nx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1])
                 ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])
-                if nx + ny > 0:
-                    part.face(
-                        world, self.keys["plastic"], [self.source_uv(p) for p in points]
-                    )
-                else:
-                    part.face(world, self.keys["outside"])
+                source = self if nx + ny > 0 else opposite
+                part.face(world, source.keys["plastic"], [source.source_uv(p) for p in points])
         for low, high in zip(inner, inner[1:]):
             for index in range(len(low)):
                 nxt = (index + 1) % len(low)
@@ -281,11 +270,11 @@ class Builder:
             raise ValueError(
                 f"invalid open-top container shell: volume={_volume(part)} edges={_topology(part)}"
             )
-        part.smooth((self.keys["plastic"],))
+        part.smooth((self.keys["plastic"], opposite.keys["plastic"]))
         self.mesh.add(part)
 
-    def build(self):
-        self.shell()
+    def build(self, opposite):
+        self.shell(opposite)
         self.ring(0.25, 0.20, 0.17, 0.21, "metal")
         self.ring(0.247, 0.222, 0.081, 0.112, "metal")
         self.ring(0.25, 0.19, 0.74, 0.82, "metal")
@@ -316,7 +305,10 @@ def make(owner, name, props, values, image, images, source_art=None):
     if hashlib.sha256(canvas.tobytes()).hexdigest() != SOURCE_HASHES[name]:
         raise ValueError("source image changed: " + name)
     builder = Builder(name, values, image, images)
-    mesh = builder.build()
+    opposite_facing = {"N": "S", "S": "N", "E": "W", "W": "E"}[builder.facing]
+    opposite_name = next(n for n, facing in NAMES.items() if facing == opposite_facing)
+    opposite = Builder(opposite_name, *source_art[opposite_name], images)
+    mesh = builder.build(opposite)
     return (
         mesh,
         "Open-top aqua recycling bin with source-projected finite plastic walls, four steel corner posts, upper rim, inner lip and supported lower frame",

@@ -19,6 +19,23 @@ COMMUNITY = "UnofficialMappersCommunityTilePack"
 
 
 def _groups(owner, door_names):
+    if owner == "Estate 39":
+        import estate_structure as structure
+        from estate_furnishings import desk_m3t2
+        from estate_utility_casework import furniture04_16 as chest
+        desks = {f"robin_furniture02_{i}" for i in range(16, 22)}
+        chests = {f"robin_furniture04_{i}" for i in range(16, 20)}
+        def installed_chest(owner, name, props, values, image, images, art):
+            # The installed chest/headset batch sampled its shared metal palette from these six crops.
+            palette = chests | {"robin_decoration01_28", "robin_decoration01_29"}
+            return chest.make(owner, name, props, values, image, images,
+                              {sprite: art[sprite] for sprite in sorted(palette)})
+
+        return [
+            ("estate-structure-", structure.NAMES, structure.NAMES, lambda _: structure.make),
+            ("estate-ro-miku-desks", desks, desks, lambda _: desk_m3t2.make),
+            ("estate-chests", chests, chests, lambda _: installed_chest),
+        ]
     if owner != COMMUNITY:
         return []
     import community_cathaya_industrial as industrial
