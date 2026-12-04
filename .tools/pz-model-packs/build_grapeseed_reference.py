@@ -14,6 +14,7 @@ import grapeseed_garden_shop
 import grapeseed_letter_signs
 import grapeseed_prints_and_fabric
 import grapeseed_road_signs
+import grapeseed_mascot
 import grapeseed_station_fixtures
 import grapeseed_utility_fixtures
 from source_assets import tiledefs
@@ -33,8 +34,13 @@ LIVE = (
     / "user-data/Zomboid/mods"
     / PACK_ID
 )
-FIXED = (*grapeseed_station_fixtures.NAMES, *grapeseed_utility_fixtures.NAMES)
+FIXED = (
+    *grapeseed_mascot.NAMES,
+    *grapeseed_station_fixtures.NAMES,
+    *grapeseed_utility_fixtures.NAMES,
+)
 STAGES = (
+    ("mascot", grapeseed_mascot),
     ("utility-fixtures", grapeseed_utility_fixtures),
     ("station-fixtures", grapeseed_station_fixtures),
     ("floor-placeables", grapeseed_floor_placeables),
@@ -143,10 +149,20 @@ def build(output):
             atlas = Atlas(
                 textures,
                 width=256
-                if module in (grapeseed_station_fixtures, grapeseed_utility_fixtures)
+                if module
+                in (
+                    grapeseed_mascot,
+                    grapeseed_station_fixtures,
+                    grapeseed_utility_fixtures,
+                )
                 else 1024,
                 gutter=6
-                if module in (grapeseed_utility_fixtures, grapeseed_floor_placeables)
+                if module
+                in (
+                    grapeseed_mascot,
+                    grapeseed_utility_fixtures,
+                    grapeseed_floor_placeables,
+                )
                 else 16,
             )
             stem = f"reference-{tag}"
