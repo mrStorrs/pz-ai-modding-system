@@ -76,31 +76,25 @@ def build_counter(images, reverse_stock=False):
     x0, x1 = -0.36, 0.36
     y0, y1 = -0.34, 0.34
     zbase, zfascia, zbay, zroof = 0.0, 0.16, 0.22, 0.62
-    join = 0.002
+    join = 0.0
     inner_x0, inner_x1 = x0 + 0.06 - join, x1 - 0.06 + join
-    mesh.box(-0.39, 0.39, -0.37, 0.37, zbase, 0.09, black)
-    mesh.box(x0, x0 + 0.06, y0, y1, 0.09, zroof, black)
-    mesh.box(x1 - 0.06, x1, y0, y1, 0.09, zroof, black)
-    mesh.box(inner_x0, inner_x1, y0, y0 + 0.045 + join, 0.09, zroof, black)
-    mesh.box(inner_x0, inner_x1, y1 - 0.045 - join, y1, 0.09, zfascia, black)
+    for x in (x0, x1 - 0.038):
+        mesh.box(x, x + 0.038, y0, y1, 0, 0.075, black)
+    mesh.box(x0, x1, y0, y1, 0.075, 0.095, black)
+    mesh.box(x0, x0 + 0.06, y0, y1, 0.095, zroof - 0.044, black)
+    mesh.box(x1 - 0.06, x1, y0, y1, 0.095, zroof - 0.044, black)
+    mesh.box(inner_x0, inner_x1, y0, y0 + 0.045 + join, 0.095, zroof - 0.044, black)
+    mesh.box(inner_x0, inner_x1, y1 - 0.045 - join, y1, 0.095, zfascia, black)
     mesh.box(
         inner_x0,
         inner_x1,
         y0 + 0.045 - join,
         y1 - 0.045 + join,
-        zbase + 0.09,
+        zbase + 0.095,
         zbay,
         black,
     )
-    mesh.box(
-        inner_x0,
-        inner_x1,
-        y0 + 0.045 - join,
-        y1 - 0.045 + join,
-        zroof - 0.045,
-        zroof,
-        roof_black,
-    )
+    mesh.box(x0, x1, y0, y1, zroof - 0.044, zroof, roof_black)
 
     # The lower white drawer/fascia and its long black recessed pull.
     mesh.box(x0 + 0.055, x1 - 0.055, y1, y1 + 0.018, zbase + 0.09, zfascia, fascia)
@@ -146,16 +140,6 @@ def build_counter(images, reverse_stock=False):
     stock.box(0.030, 0.245, 0.302, 0.308, 0.307, 0.326, paper)
     stock.box(0.030, 0.245, 0.302, 0.308, 0.265, 0.284, pale)
     stock.box(0.030, 0.245, 0.170, 0.180, 0.245, 0.260, maroon)
-    stock.box(-0.198, -0.188, 0.312, 0.318, 0.245, 0.515, pale)
-    stock.box(-0.139, -0.130, 0.307, 0.313, 0.245, 0.500, pale)
-    for x0, x1, z0, z1 in (
-        (-0.240, -0.203, 0.291, 0.478),
-        (-0.187, -0.143, 0.281, 0.463),
-    ):
-        stock.box(x0, x1, 0.315, 0.321, z0, z0 + 0.016, pale)
-        stock.box(x0, x1, 0.315, 0.321, z1, z1 + 0.012, paper)
-    stock.box(-0.104, 0.011, 0.288, 0.297, 0.269, 0.282, pale)
-    stock.box(-0.101, 0.020, 0.288, 0.297, 0.465, 0.479, pale)
     if reverse_stock:
         for points, key, uv in stock.faces:
             mesh.face(
@@ -185,31 +169,37 @@ def build_counter(images, reverse_stock=False):
             x0,
             y - 0.008,
             y + 0.008,
-            0.12,
-            zroof - 0.025,
-            rib_side_light if i % 2 == 0 else rib_side_dark,
+            0.13,
+            0.38,
+            rib_side_light,
         )
         mesh.box(
             x1,
             x1 + 0.011,
             y - 0.008,
             y + 0.008,
-            0.12,
-            zroof - 0.025,
-            rib_side_light if i % 2 == 0 else rib_side_dark,
+            0.13,
+            0.38,
+            rib_side_light,
         )
 
+    for x in (x0 - 0.011, x1 - 0.001):
+        for z in (0.41, 0.476, 0.542, 0.601):
+            mesh.box(
+                x, x + 0.012, y0 + 0.01, y1 - 0.01, z - 0.005, z + 0.005, rib_side_light
+            )
+
     # Repeated shallow ridges follow the long direction across the top panel.
-    for i in range(13):
-        y = -0.30 + i * 0.05
+    for i in range(12):
+        x = -0.325 + i * 0.059
         mesh.box(
-            -0.345,
-            0.345,
-            y - 0.006,
-            y + 0.006,
+            x - 0.007,
+            x + 0.007,
+            -0.327,
+            0.327,
             zroof,
             zroof + 0.012,
-            rib_top_light if i % 2 == 0 else rib_top_dark,
+            rib_top_light,
         )
 
     # Opposite face is the source's pale inset service panel with a teal frame
@@ -275,9 +265,28 @@ def make(owner, name, props, values, image, images, source_art=None):
     }:
         return None
     base = build_counter(images, reverse_stock=(name == "robin_furniture03_32"))
+    reference = source_art["robin_furniture03_33"][1]
+    for key, box in {
+        "paint_black": (56, 83, 60, 88),
+        "fascia": (39, 66, 42, 68),
+        "binder_red": (11, 32, 14, 40),
+        "book_tan": (24, 38, 28, 41),
+        "pages": (42, 46, 47, 49),
+        "book_teal": (31, 45, 34, 47),
+        "display_shelf": (40, 57, 44, 59),
+        "rib_side_highlight": (75, 58, 76, 63),
+        "rib_top_highlight": (36, 15, 37, 16),
+    }.items():
+        patch = reference.crop(box)
+        if patch.getchannel("A").getextrema()[0] == 255:
+            images[PREFIX + key] = patch
     mesh = Mesh()
     for points, key, uv in base.faces:
-        mesh.face([(x * 1.15, y * 0.697, z * 1.03) for x, y, z in points], key, uv)
+        mesh.face(
+            [(x * 1.15, y * 0.697, z * (48 / 78.383666) / 0.632) for x, y, z in points],
+            key,
+            uv,
+        )
     rotation = {"S": 0, "E": 270, "N": 180, "W": 90}.get(props.get("Facing"), 0)
     mesh = mesh.transformed(rotation)
     # Pixel-center fit from the opaque source bounds. The four authored views
