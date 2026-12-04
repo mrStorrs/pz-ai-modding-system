@@ -27,11 +27,12 @@ GENERATORS = {
 }
 NAMES = tuple(f"cathaya_furniture_01_{i}" for i in GENERATORS)
 FITS = {
-    48: (0.917, 1.017, 0.984, -0.032, 0, 0.03645, -0.0144),
-    49: (0.992, 0.951, 0.992, 0, -0.008, 0.0108, 0.05175),
     72: (1.149, 0.893, 1, 0.032, 0, -0.018, -0.04095),
     73: (1.016, 0.985, 1, -0.065, 0, 0.02925, 0),
 }
+# Prints already rectified at source exposure; the 1.21-1.27 lift clips their
+# red channel and turns the warm source yellow lemon.
+SOURCE_EXPOSURE = {48, 49}
 
 
 def recolor(texture, factor):
@@ -73,7 +74,7 @@ def make(owner, name, props, values, image, images, source_art=None):
                 moved.append((x / length, y / length, z / length))
             m.face_normals[index] = moved
         paint_observed_faces(m, name, values, image, materials)
-    else:
+    elif number not in SOURCE_EXPOSURE:
         for key, texture in materials.items():
             if "source_" in key or "print" in key or key.endswith("_face"):
                 materials[key] = recolor(

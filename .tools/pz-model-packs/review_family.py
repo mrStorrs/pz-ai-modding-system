@@ -14,6 +14,7 @@ from match_semantics import load_art
 from compare_furniture import main as compare
 from inspected_labels import apply as inspected_properties
 from raccoon_security_gate import catalogue_entries as security_gate_entries
+from source_fit import MIN_FIT, evaluate as source_fit
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -28,7 +29,7 @@ def validate_local_uv(mesh, name):
             raise ValueError(f"Local material UV outside [0,1]: {name} / {material}")
 
 
-def review(module_path, names, output, approved, before):
+def review(module_path, names, output, approved, before, fit_exception=None):
     output = output.resolve()
     if not output.is_relative_to(ROOT / ".runtime"):
         raise ValueError("Family review exports must stay under workspace .runtime")
@@ -71,6 +72,12 @@ def review(module_path, names, output, approved, before):
             "authored_shape": description,
             "triangles": mesh.triangles(),
         }
+    # Fixed-projection gate: the model must cover the sprite it replaces.
+    fit_scores, fit_failures = source_fit(meshes, artwork, output / "source_fit")
+    for name, scores in fit_scores.items():
+        coverage["sprites"][name]["source_fit"] = scores
+    if fit_exception:
+        coverage["source_fit_exception"] = fit_exception
     models = output / "42.22/media/models"
     models.mkdir(parents=True, exist_ok=True)
     for source in getattr(module, "ATTRIBUTION_FILES", ()):
@@ -146,6 +153,20 @@ def review(module_path, names, output, approved, before):
     if module_path.read_bytes() != source_bytes:
         raise ValueError("Generator changed during its review export")
     (output / "generator.py").write_bytes(source_bytes)
+    for name, scores in fit_scores.items():
+        print(f"{name} fit {scores['fit']} (IoU {scores['silhouette_iou']})")
+    if fit_failures and not fit_exception:
+        raise SystemExit(
+            f"Source fit below {MIN_FIT}: {', '.join(fit_failures)}. "
+            f"Inspect {output / 'source_fit'}; fix the model, or pass "
+            "--fit-exception REASON when the sprite cannot be matched (e.g. "
+            "art drawn outside its own tile)."
+        )
+    print(
+        "Generator scores only: after the integration build, rerun "
+        "`source_fit.py built SPRITES --pack WORKTREE` and require the same "
+        "scores (pack wrappers can still transform or repaint the mesh)."
+    )
 
 
 if __name__ == "__main__":
@@ -160,6 +181,10 @@ if __name__ == "__main__":
         / ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
     )
     parser.add_argument(
+        "--fit-exception",
+        help="Recorded reason to accept a silhouette IoU below the gate",
+    )
+    parser.add_argument(
         "--before",
         type=Path,
         help="Baseline pack; defaults to the primary copy of --approved when available",
@@ -169,4 +194,11 @@ if __name__ == "__main__":
     if baseline is None:
         primary = ROOT / args.approved.name
         baseline = primary if (primary / "coverage.json").is_file() else args.approved
-    review(args.module.resolve(), args.sprites, args.output, args.approved, baseline)
+    review(
+        args.module.resolve(),
+        args.sprites,
+        args.output,
+        args.approved,
+        baseline,
+        args.fit_exception,
+    )

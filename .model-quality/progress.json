@@ -279,8 +279,8 @@
             "cathaya_furniture_01_49"
           ],
           "status": "reviewed",
-          "evidence": ".runtime/model-quality/warning-block1-after",
-          "review_commit": "f7ec1108e7d6245a18620e9c05a3d0bcfd90ff15"
+          "evidence": ".runtime/model-quality/warning-block1-gate",
+          "review_commit": "41e24c4b5707219e68c7882f70eef0c13a0b6bba"
         },
         "ed8d8bd685cc": {
           "label": "cathaya_furniture_01 / Well / 1",

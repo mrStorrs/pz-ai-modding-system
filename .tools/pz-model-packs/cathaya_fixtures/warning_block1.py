@@ -1,20 +1,19 @@
 """A-frame warning barricade: two plank trestles, printed front sign, rear board and lamps.
 
-The canonical model faces south (+Y). Its dimensions are fitted to the
-cathaya_furniture_01_48 sprite under the fixed 2x tile projection
-`screenX=64*(X-Y)+64`, `screenY=224+32*(X+Y)-K*Z`. The east sprite (49) uses the
-same assembly turned a quarter turn, with its own sign print rectified from
-its own art.
+The canonical model faces south (+Y). Its dimensions were fitted with
+source_fit to both the south (48) and east (49) sprites under the fixed tile
+projection; 49 uses the same assembly turned a quarter turn. Each sprite's own
+sign print is rectified onto the sign front.
 """
 
 import math
 from PIL import Image
 from model_geometry import Mesh
+from source_fit import rectify, row_span_mask
 
 OWNER = "Cathaya Valley 2.0 B42 version"
 NAMES = {"cathaya_furniture_01_48", "cathaya_furniture_01_49"}
 PREFIX = "cathaya_warning_block1_"
-K = 78.383666
 PACKING = {
     "cathaya_furniture_01_48": [101, 111, 18, 136, 128, 256],
     "cathaya_furniture_01_49": [101, 120, 10, 136, 128, 256],
@@ -38,12 +37,6 @@ P = {
     "bz1": 0.64,
     "lr": 0.048,  # lamp radius
 }
-
-
-def project(p):
-    """World point to continuous 128x256 source-canvas coordinates."""
-    x, y, z = p
-    return 64 * (x - y) + 64, 224 + 32 * (x + y) - K * z
 
 
 def turn(p, facing):
@@ -231,96 +224,17 @@ def sign_front_corners():
     raise ValueError("Sign face missing")
 
 
-def _sample(image, x, y):
-    """Bilinear RGBA sample at continuous image coordinates (pixel i spans [i,i+1])."""
-    px = image.load()
-    x, y = x - 0.5, y - 0.5
-    x0, y0 = math.floor(x), math.floor(y)
-    fx, fy = x - x0, y - y0
-    total = [0.0] * 4
-    weight = 0.0
-    for dx, dy, w in (
-        (0, 0, (1 - fx) * (1 - fy)),
-        (1, 0, fx * (1 - fy)),
-        (0, 1, (1 - fx) * fy),
-        (1, 1, fx * fy),
-    ):
-        xi, yi = x0 + dx, y0 + dy
-        if 0 <= xi < image.width and 0 <= yi < image.height and w > 0:
-            c = px[xi, yi]
-            for i in range(4):
-                total[i] += c[i] * w
-            weight += w
-    if weight == 0:
-        return (0, 0, 0, 0)
-    return tuple(t / weight for t in total)
+def _sign_region(r, g, b):
+    return r > 170 and g > 140 and b < 110
 
 
-def _rectified_print(image, values, facing, width=144, height=64):
-    """Rectify the visible sign front from the sprite onto its modeled plane."""
+def _rectified_print(image, values, facing):
+    """Rectify this sprite's visible sign print onto the modeled sign front."""
     corners, _ = sign_front_corners()
-    bl, br, tr, tl = (turn(p, facing) for p in corners)
-    out = Image.new("RGBA", (width, height))
-    px = out.load()
-    # The source sign is the span between the outermost yellow pixels of each
-    # row; samples outside it belong to the board, legs or background behind.
-    src = image.load()
-    spans = {}
-    for y in range(image.height):
-        row = [
-            x
-            for x in range(image.width)
-            if src[x, y][3] >= 200
-            and src[x, y][0] > 170
-            and src[x, y][1] > 140
-            and src[x, y][2] < 110
-        ]
-        # Lamp highlights share some rows: keep the largest run (print gaps < 26 px; lamps sit 37+ px away).
-        runs = []
-        for x in row:
-            if runs and x - runs[-1][-1] < 26:
-                runs[-1].append(x)
-            else:
-                runs.append([x])
-        run = max(runs, key=len, default=[])
-        if len(run) >= 4:
-            spans[y] = (run[0], run[-1])
-    valid = []
-    for j in range(height):
-        v = (j + 0.5) / height
-        for i in range(width):
-            u = (i + 0.5) / width
-            top = tuple(tl[k] + (tr[k] - tl[k]) * u for k in range(3))
-            bottom = tuple(bl[k] + (br[k] - bl[k]) * u for k in range(3))
-            p = tuple(top[k] + (bottom[k] - top[k]) * v for k in range(3))
-            sx, sy = project(p)
-            ix, iy = sx - values[4], sy - values[5]
-            span = spans.get(math.floor(iy))
-            inside = span is not None and span[0] + 0.5 <= ix <= span[1] + 0.5
-            c = _sample(image, ix, iy)
-            if inside and c[3] >= 200:
-                px[i, j] = tuple(round(q) for q in c[:3]) + (255,)
-                valid.append((i, j))
-            else:
-                px[i, j] = (0, 0, 0, 0)
-    if len(valid) < width * height * 0.75:
-        raise ValueError("Sign print rectification lost too much source art")
-    # Rounded corners and a slightly shallower source top edge leave a thin
-    # margin without print: paint it with the median colour of the print ring
-    # bordering it, so the rim reads as one clean sign edge instead of streaks.
-    empty = {(i, j) for j in range(height) for i in range(width) if px[i, j][3] == 0}
-    ring = [
-        px[i, j]
-        for i, j in valid
-        if any((i + di, j + dj) in empty for di in (-3, 0, 3) for dj in (-3, 0, 3))
-    ]
-    if empty:
-        if not ring:
-            raise ValueError("Sign print margin has no bordering print")
-        rim = tuple(sorted(c[k] for c in ring)[len(ring) // 2] for k in range(3))
-        for i, j in empty:
-            px[i, j] = rim + (255,)
-    return out
+    region = row_span_mask(values, image, _sign_region)
+    return rectify(
+        image, values, [turn(p, facing) for p in corners], region, 144, 64
+    )
 
 
 def _flat(images, key, image, predicate, default):
