@@ -49,7 +49,7 @@ def ring(left,right,back,front,rise):
     return [(left,back,rise),(right,back,rise),(right,front,rise),(left,front,rise)]
 
 
-def frame(name, source, materials, mirrored=False):
+def frame(name, source, materials, mirrored=False, olive_soil=False):
     mesh = Mesh()
     wood = "nursery_trough_15_wood" if mirrored else "nursery_trough_14_wood"
     earth = name+"_soil"
@@ -62,7 +62,7 @@ def frame(name, source, materials, mirrored=False):
     width = (2*(y-181.5)+(x-76.3))/56
     soil = ((length>.055)&(length<.945)&(width>.12)&(width<.88)&
             (red>green*1.08)&(green>blue*1.12)&(alpha>180))
-    if mirrored:
+    if mirrored or olive_soil:
         soil &= green<blue*2
     materials[earth] = pigment(source,soil)
 

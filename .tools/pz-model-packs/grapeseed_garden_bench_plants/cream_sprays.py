@@ -18,7 +18,8 @@ DARK_LEAVES = ((5,4,-7),(12,1,-6),(22,1,-5),(28,4,-5),(32,2,-5),(41,8,-3),(45,9,
                (48,15,-1),(37,15,1),(31,12,0),(24,14,0),(16,13,0),(8,13,-1),(2,20,0),
                (10,21,2),(19,20,3),(27,21,4),(35,23,4),(43,24,5),(17,30,7),(24,32,8))
 SPRAY_LEAVES = ((6,3,-4),(20,0,-3),(25,3,-2),(35,11,0),(40,20,2),(9,21,3))
-DIGESTS = {11:"8a16e8d06515b18dd0954081644aa5b038fc59c1349f2392cfba60a1a18d57bc",
+DIGESTS = {9:"6fe4ff4b4b917348c93811ebaf775f35323ba7ced1b9a0cc2f3f5c467a6e93ac",
+           11:"8a16e8d06515b18dd0954081644aa5b038fc59c1349f2392cfba60a1a18d57bc",
            12:"2e0fd92c4e7576f42b478f9aca446840e99fb5cfaf768018be048127d546d042"}
 
 
@@ -32,7 +33,7 @@ def stamp(number):
     return np.asarray(image)[::2,::2].astype(int)
 
 
-def plant(mesh, materials, number, offset, mirrored):
+def plant(mesh, materials, number, offset, mirrored, core_sides=None):
     source = stamp(number)
     red,green,blue,alpha = source.transpose(2,0,1)
     rows,cols = red.shape
@@ -65,7 +66,7 @@ def plant(mesh, materials, number, offset, mirrored):
             coords.append(np.clip((u/cols,v/rows),.001,.999))
         mesh.face(points,key,coords)
 
-    sides = 9 if flowering else 12
+    sides = core_sides or (9 if flowering else 12)
     rings = []
     for scale,h in ((.48,20.7),(1.,24.5),(.40,21+height*.92)):
         ring = []
