@@ -6,6 +6,7 @@ from PIL import Image
 
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from model_geometry import Mesh
+from .strange_grow import finish_plant
 from source_foliage import leaf_patches
 from projected_solid_finish import finish_source_surfaces
 
@@ -36,7 +37,7 @@ POTS = {
     22:(66,196,21,235,"ceramic"), 23:(65,194,23,234,"ochre"),
     32:(62,205,22,218,"plastic"), 33:(61,197,22,218,"ceramic"),
     34:(62,207,23,222,"plastic"), 35:(62,209,24,225,"plastic"),
-    39:(62,201,23,236,"terra"),
+
 }
 GROUPS = {
     24: ((61,184,20,218,"ceramic"), (26,209,15,239,"grey"),(99,206,19,238,"ochre")),
@@ -354,6 +355,9 @@ def make(owner,name,props,values,image,materials,art):
         return None
     n=int(name.rsplit("_",1)[1])
     m=Mesh()
+    if name==STRANGE:
+        root=plant_pot(m,(58,194,20,235,"terra"))
+        return finish_plant(m,root,values,image,materials)
     if n<8:
         roots=bench(m,n in (0,2,4,6))
         description="four-legged wooden garden bench with raised planting tray and individual supported leaves"
