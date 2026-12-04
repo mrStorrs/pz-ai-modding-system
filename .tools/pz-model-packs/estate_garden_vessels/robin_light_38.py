@@ -103,40 +103,64 @@ def cylinder(mesh, center, rings, side_keys, top_key, bottom_key, sides=SIDES):
         lower, upper = ring_points[ring_index], ring_points[ring_index + 1]
         for i in range(sides):
             j = (i + 1) % sides
-            mesh.face([lower[i], lower[j], upper[j], upper[i]], key)
+            # Wrap the sampled barrel grain continuously around the lens housing.
+            left = (1 + math.cos(i * math.tau / sides)) / 2
+            right = (1 + math.cos(j * math.tau / sides)) / 2
+            mesh.face([lower[i], lower[j], upper[j], upper[i]], key,
+                      [(left, 1), (right, 1), (right, 0), (left, 0)])
 
 
-def build(images, name):
-    p = "estate_robin_light_38_"
+def build(images, name, source):
+    p = "estate_" + name + "_"
     wood = material(images, p + "wood", (127, 91, 45))
     rail_top = material(images, p + "rail_highlight", (188, 146, 96))
     rail_dark = material(images, p + "rail_shadow", (113, 82, 38))
-    amber = material(images, p + "lamp_body", (161, 122, 75))
-    metal = material(images, p + "mount_metal", (103, 103, 102))
+    amber = p + "lamp_body"
+    metal = p + "mount_metal"
     dark_metal = material(images, p + "mount_shadow", (85, 85, 85))
-    silver = material(images, p + "mount_edge", (183, 183, 183))
-    lens = material(images, p + "lens_band", (229, 226, 222))
-    black = material(images, p + "lamp_rim", (87, 87, 87))
+    silver = p + "mount_edge"
+    lens = p + "lens_band"
+    black = p + "lamp_rim"
+
+    donor = source if name == NAMES[0] else source.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    for key, bounds in (
+        (amber, (16, 28, 25, 35)),
+        (black, (18, 37, 23, 38)),
+        (lens, (16, 35, 25, 37)),
+        (metal, (18, 25, 24, 27)),
+        (silver, (19, 24, 23, 25)),
+    ):
+        patch = donor.crop(bounds).convert("RGBA")
+        if patch.getchannel("A").getextrema()[0] < 240:
+            raise ValueError(f"Track lamp material samples cross the sprite edge: {key}")
+        images[key] = patch.convert("RGB").convert("RGBA")
 
     mesh = Mesh()
     if name == "robin_light_38":
         # E-facing fixture lies on X=-0.5 and runs down the source's Y axis.
-        track = (-0.50, -0.445, -0.40, 0.39, 2.285, 2.33)
+        track = (-0.498, -0.445, -0.40, 0.39, 2.285, 2.33)
         stations = ((-0.50, 0.228), (-0.50, -0.053), (-0.50, -0.334))
         body_offset = (0.155, 0.0)
         plate_axis = "y"
-        plate_half = 0.052
+        plate_half = 0.033
         facing_z = 0.0
     else:
         # S-facing fixture lies on Y=-0.5 and runs down the source's X axis.
-        track = (-0.54, 0.34, -0.50, -0.445, 2.285, 2.33)
+        track = (-0.54, 0.34, -0.498, -0.445, 2.285, 2.33)
         stations = ((-0.381, -0.50), (-0.100, -0.50), (0.181, -0.50))
         body_offset = (0.0, 0.155)
         plate_axis = "x"
         plate_half = 0.032
         facing_z = -0.015
 
-    box(mesh, track, rail_top, wood, rail_dark)
+    box(mesh, track, wood, rail_top, rail_dark)
+    x0, x1, y0, y1, _, _ = track
+    if plate_axis == "y":
+        trim = (x1 - 0.004, x1 + 0.002, y0 + 0.002, y1 - 0.002)
+    else:
+        trim = (x0 + 0.002, x1 - 0.002, y1 - 0.004, y1 + 0.002)
+    inlay = material(images, p + "rail_inlay", donor.getpixel((12, 25))[:3])
+    box(mesh, (*trim, 2.293, 2.305), inlay, inlay, rail_dark)
     for wall_x, wall_y in stations:
         bx = wall_x + body_offset[0]
         by = wall_y + body_offset[1]
@@ -144,8 +168,8 @@ def build(images, name):
             box(
                 mesh,
                 (
-                    wall_x - 0.018,
-                    wall_x + 0.025,
+                    wall_x,
+                    wall_x + 0.066,
                     wall_y - plate_half,
                     wall_y + plate_half,
                     2.25,
@@ -159,11 +183,11 @@ def build(images, name):
                 mesh,
                 (
                     wall_x + 0.012,
-                    bx + 0.055,
+                    bx + 0.010,
                     wall_y - 0.022,
                     wall_y + 0.022,
                     2.285,
-                    TOP_Z,
+                    TOP_Z - .012,
                 ),
                 silver,
                 metal,
@@ -172,8 +196,8 @@ def build(images, name):
             box(
                 mesh,
                 (
-                    wall_x + 0.026,
-                    wall_x + 0.032,
+                    wall_x + 0.065,
+                    wall_x + 0.070,
                     wall_y - 0.009,
                     wall_y + 0.009,
                     2.265,
@@ -189,8 +213,8 @@ def build(images, name):
                 (
                     wall_x - plate_half,
                     wall_x + plate_half,
-                    wall_y - 0.018,
-                    wall_y + 0.025,
+                    wall_y,
+                    wall_y + 0.066,
                     2.25,
                     2.345,
                 ),
@@ -204,9 +228,9 @@ def build(images, name):
                     wall_x - 0.022,
                     wall_x + 0.022,
                     wall_y + 0.012,
-                    by + 0.055,
+                    by + 0.010,
                     2.285,
-                    TOP_Z,
+                    TOP_Z - .012,
                 ),
                 silver,
                 metal,
@@ -217,8 +241,8 @@ def build(images, name):
                 (
                     wall_x - 0.009,
                     wall_x + 0.009,
-                    wall_y + 0.026,
-                    wall_y + 0.032,
+                    wall_y + 0.065,
+                    wall_y + 0.070,
                     2.265,
                     2.335,
                 ),
@@ -230,8 +254,7 @@ def build(images, name):
         rings = (
             (2.20, 0.044),
             (2.22, 0.048),
-            (2.24, 0.05),
-            (2.28, 0.05),
+            (2.236, 0.05),
             (2.295, 0.055),
             (TOP_Z, 0.052),
         )
@@ -239,7 +262,7 @@ def build(images, name):
             mesh,
             (bx, by),
             rings,
-            (black, lens, amber, amber, metal),
+            (black, lens, amber, metal),
             metal,
             black,
         )
@@ -267,7 +290,7 @@ def make(owner, name, props, values, image, images, source_art=None):
             raise ValueError("Approved Track Light W source image changed: " + sprite)
     if source_hash(values, image) != HASHES[name]:
         raise ValueError("Approved Track Light W source image changed: " + name)
-    mesh = build(images, name)
+    mesh = build(images, name, image)
     if mesh.triangles() > 5000:
         raise ValueError("Triangle budget exceeded")
     return (
