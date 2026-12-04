@@ -9,7 +9,7 @@ from grapeseed_garden_bench_plants.geometry import (
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
-from . import bear, bert, birdbath, dark_planter, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter, soil_barrel
+from . import bear, bert, birdbath, dark_planter, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter, pallet_pots, soil_barrel
 from model_geometry import Mesh
 
 OWNER = "42Grapeseed"
@@ -79,24 +79,22 @@ def bag_stock(m,n):
 
 def fixture(m,n,tabletop):
     z=tabletop
-    if n in (38,39,40,41):
-        tall=n>=40
-        ht=1.45 if tall else .91
-        finish="ochre" if n==38 else "plastic"
+    if n in (40,41):
+        ht=1.45
         roots=[]
         for shelf in (0,1,2):
             level=z+shelf*(ht/2)
             for k in range(5):
                 y=-.445+k*.179
-                box(m,-.474,.474,y,y+.177,level,level+.083,"wood_grain" if tall else "pale_wood")
+                box(m,-.474,.474,y,y+.177,level,level+.083,"wood_grain")
             for x in (-.412,.407):
                 box(m,x-.027,x+.027,-.438,.437,level+.014,level+.061,"stave")
             if shelf==2:
                 continue
             if n!=41:
                 for x,y in ((-.25,-.23),(-.24,.23),(.24,-.23),(.23,.22)):
-                    roots.append(topped_pot(m,x,y,level+.067,.184,(ht/2-.050 if not tall else .31),
-                                            finish if not tall else ("ochre" if x>0 else "plastic")))
+                    roots.append(topped_pot(m,x,y,level+.067,.184,.31,
+                                            "ochre" if x>0 else "plastic"))
             else:
                 if shelf==1:
                     box(m,.07,.43,-.39,.35,level+.073,level+.407,"wood_grain")
@@ -106,10 +104,9 @@ def fixture(m,n,tabletop):
                     offsets=((-0.27,-0.21),(.22,.22))
                 for x,y in offsets:
                     roots.append(topped_pot(m,x,y,level+.078,.142,.235,"ceramic"))
-        if tall:
-            for x in (-.441,.441):
-                for y in (-.415,.415):
-                    box(m,x-.035,x+.035,y-.038,y+.038,z,z+ht+.038,"stave")
+        for x in (-.441,.441):
+            for y in (-.415,.415):
+                box(m,x-.035,x+.035,y-.038,y+.038,z,z+ht+.038,"stave")
         return roots if n==41 else []
 
     west=n in (33,35,37)
@@ -270,7 +267,9 @@ def make(owner,name,props,values,image,materials,art):
         return nursery_pallet.make(name,values,image,art,materials)
     elif n==31:
         return birdbath.make(name,values,image,art,materials)
-    elif n in (32,33,34,35,36,37,38,39,40,41):
+    elif n in (38,39):
+        return pallet_pots.make(name,values,image,art,materials)
+    elif n in (32,33,34,35,36,37,40,41):
         roots=fixture(m,n,tabletop)
         description="Physical open shelving with fitted supports, tiered shelves and individually seated stock"
     elif n in (42,43,44,45):
