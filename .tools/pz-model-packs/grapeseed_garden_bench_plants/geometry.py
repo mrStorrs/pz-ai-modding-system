@@ -385,6 +385,23 @@ def make(owner,name,props,values,image,materials,art):
     if n==19:
         from .golden_shrub import make as golden_shrub
         return golden_shrub(name,values,image,materials)
+    if n==32:
+        from .oval_shrubs import make as oval_shrub
+        from .fieldstone import bed
+        dx,dy,_=position(67,222,0)
+        m=bed(*art[PREFIX+"33"],materials).transformed(dx=dx,dy=dy)
+        donor=PREFIX+"8"
+        plant,_=oval_shrub(donor,*art[donor],materials)
+        dx,dy,_=position(65,227,0)
+        m.add(plant.transformed(dx=dx,dy=dy))
+        return m,"Olive broadleaf shrub with clustered golden tips in a fluted green pot and fieldstone bed"
+    if n==34:
+        from . import tall_cypress
+        from .fieldstone import bed
+        dx,dy,_=position(66,223,0)
+        m=bed(*art[PREFIX+"33"],materials).transformed(dx=dx,dy=dy)
+        m.add(tall_cypress.make(values,image,materials))
+        return m,"Narrow cypress with raised needle sprays and a deep green skirt in a fieldstone bed"
     if n==35:
         from grapeseed_garden_shop.conifer import make as evergreen
         from source_fit import source_canvas
