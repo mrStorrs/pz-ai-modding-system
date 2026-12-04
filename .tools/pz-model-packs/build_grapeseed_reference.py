@@ -14,6 +14,8 @@ import grapeseed_garden_shop
 import grapeseed_letter_signs
 import grapeseed_prints_and_fabric
 import grapeseed_road_signs
+import grapeseed_station_fixtures
+from source_assets import tiledefs
 import grapeseed_store_furniture
 import grapeseed_street_furniture
 from match_semantics import load_art
@@ -31,6 +33,7 @@ LIVE = (
     / PACK_ID
 )
 STAGES = (
+    ("station-fixtures", grapeseed_station_fixtures),
     ("floor-placeables", grapeseed_floor_placeables),
     ("store-furniture", grapeseed_store_furniture),
     ("prints-and-fabric", grapeseed_prints_and_fabric),
@@ -54,7 +57,11 @@ def legacy_catalog(report, output):
         for name, row in report["custom_moveables"].items()
         if row["owner"] == OWNER
     }
-    if {name: row["properties"] for name, row in sprites.items()} != audited:
+    if {
+        name: row["properties"]
+        for name, row in sprites.items()
+        if name not in grapeseed_station_fixtures.NAMES
+    } != audited:
         raise ValueError("Grapeseed moveable catalogue or source properties changed")
     roots = [Path(root) / "media" for root in report["active_mods"][OWNER]["roots"]]
     for rel, digest in (
@@ -66,6 +73,19 @@ def legacy_catalog(report, output):
         )
         if len(files) != 1 or sha256(files[0].read_bytes()).hexdigest() != digest:
             raise ValueError(f"Grapeseed source asset changed: {rel}")
+    definitions = tiledefs(
+        next(
+            root / "grapeseedtiles.tiles"
+            for root in roots
+            if (root / "grapeseedtiles.tiles").exists()
+        )
+    )
+    for name in grapeseed_station_fixtures.NAMES:
+        sprites[name] = {
+            "properties": definitions[name],
+            "model": name,
+            "kind": "fixed-street-fixture",
+        }
     return coverage
 
 
@@ -78,7 +98,14 @@ def build(output):
     selected = {name for _, module in STAGES for name in module.NAMES}
     source_art = load_art(report, OWNER, selected)
     assets = output / "42.22/media/grapeseed-viewpoint"
-    manifest = set((assets / "package.properties").read_text().splitlines())
+    manifest_path = assets / "package.properties"
+    lines = manifest_path.read_text().splitlines()
+    manifest = set(lines)
+    for name in grapeseed_station_fixtures.NAMES:
+        for line in (f"model.{name}={name}.obj", f"bind.{name}={name},0,0,0,0,1"):
+            if line not in manifest:
+                lines.append(line)
+                manifest.add(line)
     for name in selected:
         if (
             coverage["sprites"][name]["kind"] == "confirmed-storage"
@@ -112,7 +139,7 @@ def build(output):
                     )
                 meshes[name] = mesh
                 entry.update(triangles=mesh.triangles(), authored_shape=description)
-            atlas = Atlas(textures)
+            atlas = Atlas(textures, width=256 if module is grapeseed_station_fixtures else 1024)
             stem = f"reference-{tag}"
             atlas.image.save(staged / f"{stem}.png")
             (staged / f"{stem}.mtl").write_text(
@@ -128,6 +155,7 @@ def build(output):
                 )
         for asset in sorted(staged.iterdir()):
             asset.replace(assets / asset.name)
+        manifest_path.write_text("\n".join(lines) + "\n")
         (output / "coverage.json").write_text(json.dumps(coverage, indent=2) + "\n")
     print(f"Rebuilt {len(selected)} authored models in the original Grapeseed package")
 

@@ -21,9 +21,9 @@ PLACES = 5
 COLOUR_TOLERANCE = 2
 
 
-def manifest(root):
+def manifest(root, models_dir=MODELS):
     entries = {}
-    for line in (root / MODELS / "package.properties").read_text().splitlines():
+    for line in (root / models_dir / "package.properties").read_text().splitlines():
         if line.startswith(("model.", "bind.")) and "=" in line:
             key, value = line.split("=", 1)
             entries[key] = value
@@ -103,10 +103,10 @@ def _close(a, b):
     )
 
 
-def compare(left, right):
+def compare(left, right, models_dir=MODELS):
     left, right = Path(left), Path(right)
     problems = []
-    ml, mr = manifest(left), manifest(right)
+    ml, mr = manifest(left, models_dir), manifest(right, models_dir)
     for key in sorted(ml.keys() | mr.keys()):
         if ml.get(key) != mr.get(key):
             problems.append(f"manifest {key}: {ml.get(key)!r} != {mr.get(key)!r}")
@@ -117,7 +117,7 @@ def compare(left, right):
     )
     lp, rp = {}, {}
     for obj in models:
-        a, b = left / MODELS / obj, right / MODELS / obj
+        a, b = left / models_dir / obj, right / models_dir / obj
         if not b.is_file():
             problems.append(f"{obj}: missing from rebuilt pack")
             continue
@@ -146,7 +146,7 @@ def compare(left, right):
 
 
 if __name__ == "__main__":
-    found = compare(sys.argv[1], sys.argv[2])
+    found = compare(*sys.argv[1:])
     for line in found:
         print(line)
     print(f"{len(found)} differences")

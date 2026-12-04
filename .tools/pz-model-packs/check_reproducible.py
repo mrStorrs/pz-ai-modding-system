@@ -27,9 +27,10 @@ def main(owner, pack):
         check=True,
     )
     try:
+        builder = (["build_grapeseed_reference.py"] if owner == "42Grapeseed" else
+                   ["build_native.py", "--owner", owner, "--update-unlinked"])
         subprocess.run(
-            [sys.executable, str(TOOLS / "build_native.py"), "--owner", owner,
-             "--update-unlinked", "--output", str(tree)],
+            [sys.executable, str(TOOLS / builder[0]), *builder[1:], "--output", str(tree)],
             check=True, cwd=WORKSPACE, stdout=subprocess.DEVNULL,
         )
         changed = subprocess.check_output(
@@ -42,7 +43,8 @@ def main(owner, pack):
         for line in changed[:20]:
             print("  " + line)
         subprocess.run(
-            [sys.executable, str(TOOLS / "pack_equivalence.py"), str(pack), str(tree)]
+            [sys.executable, str(TOOLS / "pack_equivalence.py"), str(pack), str(tree),
+             *(["42.22/media/grapeseed-viewpoint"] if owner == "42Grapeseed" else [])]
         )
         return 1
     finally:

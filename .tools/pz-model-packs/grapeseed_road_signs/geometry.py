@@ -5,8 +5,8 @@ from statistics import median
 
 from PIL import Image
 
-from community_waterbeach_paintings import convex_hull, simplify_closed
 from havenfall_storage01_furniture.paint import paint_observed_faces
+from grapeseed_street_signs import make_sign
 from mesh_clip import partition
 from model_geometry import Mesh
 
@@ -65,7 +65,7 @@ def source_pixels(values, image, du=0, dv=0):
     }
 
 
-def sign_fields(media, west, diamond, advert):
+def sign_fields(media, west):
     points = set()
     posts = []
     for i, (values, image) in enumerate(media):
@@ -82,30 +82,8 @@ def sign_fields(media, west, diamond, advert):
             ),
         )
         posts.append((median_u, lowest + 1, radius))
-        if advert:
-            bounds = sorted({u for u, v in pixels})
-            posts = []
-            for nearest in (bounds[0], bounds[-1]):
-                cluster = [(u, v) for u, v in pixels if abs(u - nearest) < 9]
-                lower = max(v for u, v in cluster)
-                near = [u for u, v in cluster if v >= lower - 4]
-                posts.append((median(near) + 0.5, lower + 1, 0.032))
-        if diamond:
-            foot_columns = {u for u, v in foot}
-            wide = [v for u, v in pixels if min(abs(u - p) for p in foot_columns) > 2]
-            bottom = max(wide) + 1
-            pixels = {(u, v) for u, v in pixels if v <= bottom}
         points.update(pixels)
     return points, posts
-
-
-def plate_outline(points):
-    corners = [
-        (u + du, v + dv)
-        for u, v in points
-        for du, dv in ((0, 0), (1, 0), (1, 1), (0, 1))
-    ]
-    return simplify_closed(convex_hull(corners), 0.48)
 
 
 def sign_plate(m, loop, west, plane, key):
@@ -169,9 +147,9 @@ def post(m, x, y, tx, ty, height, r, role):
         m.face([a[i], a[j], b[j], b[i]], key)
 
 
-def solid_sign(media, west, post_material, split=False, diamond=False, advert=False):
+def solid_sign(media, west, post_material, split=False):
     m = Mesh()
-    points, feet = sign_fields(media, west, diamond, advert)
+    points, feet = sign_fields(media, west)
     foot_points = [position(u, v) for u, v, r in feet]
     depth_axis = 0 if west else 1
     plane = sum(p[depth_axis] for p in foot_points) / len(foot_points)
@@ -187,23 +165,17 @@ def solid_sign(media, west, post_material, split=False, diamond=False, advert=Fa
             )
         ]
     else:
-        plates = (
-            [plate_outline(points)]
-            if diamond
-            else rectangular_plates(points, west, split)
-        )
+        plates = rectangular_plates(points, west, split)
     for loop in plates:
         sign_plate(m, loop, west, plane, post_material)
     for (u, v, r), (x, y, z) in zip(feet, foot_points):
         panel = min(
             plates, key=lambda loop: abs(u - sum(p[0] for p in loop) / len(loop))
         )
-        divide = sum(point[1] for point in panel) / len(panel)
-        if not diamond:
-            slope = -0.5 if west else 0.5
-            high = min(v - slope * u for u, v in panel)
-            low = max(v - slope * u for u, v in panel)
-            divide = high + (low - high) * 0.43 + slope * u
+        slope = -0.5 if west else 0.5
+        high = min(v - slope * u for u, v in panel)
+        low = max(v - slope * u for u, v in panel)
+        divide = high + (low - high) * 0.43 + slope * u
         if post_material == "wood":
             divide = min(v for a0, v in points if abs(a0 - u) < 4) + 0.5
         tx, ty, up = wall_point(u, divide, west, plane - 0.009)
@@ -213,9 +185,6 @@ def solid_sign(media, west, post_material, split=False, diamond=False, advert=Fa
             m.segment((x, y, 0.052), (tx, ty, up), radius, PREFIX + "wood", 12)
         else:
             post(m, x, y, tx, ty, max(0.11, up), r * 0.82, post_material)
-    if advert:
-        a, b = foot_points
-        m.segment((a[0], a[1], 0.193), (b[0], b[1], 0.193), 0.021, PREFIX + "steel", 5)
     return m
 
 
@@ -235,18 +204,15 @@ def make(owner, name, props, values, image, images, source_art=None):
     if owner != OWNER or name not in NAMES:
         return None
     n = int(name.rsplit("_", 1)[1])
-    if name in PAIRS:
-        group, west, post = PAIRS[name]
-    else:
-        group, west, post = (name,), STREET_CONFIG[n], "steel"
+    if name.startswith(STREET):
+        return make_sign(name, values, image, images, STREET_CONFIG[n])
+    group, west, post = PAIRS[name]
     media = [source_art[sprite] for sprite in group]
     m = solid_sign(
         media,
         west,
         post,
         split=group[0] in (DECO + "17", PAPER + "62"),
-        diamond=name.startswith(STREET) and n in (32, 34, 35, 39),
-        advert=name == STREET + "38",
     )
     if len(group) > 1:
         cells = tuple((0, i) if west else (i, 0) for i in range(len(group)))
