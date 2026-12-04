@@ -83,9 +83,11 @@ SWATCHES["face"] = SWATCHES["skin"]
 SWATCHES["head"] = SWATCHES["skin"]
 
 
-def geometry():
+def geometry(stock=False):
     parts = []
     for sides, finish, levels in PARTS:
+        if stock and sides >= 6:
+            sides -= 1
         mesh = Mesh()
         rows = []
         for x, y, z, rx, ry in levels:
@@ -113,6 +115,8 @@ def geometry():
                         if math.sin((i + 0.5) * math.tau / sides) > 0.1
                         else "skin"
                     )
+                if stock and coating == "head" and material == "skin":
+                    material = "beard"
                 mesh.face(
                     tuple(dict.fromkeys((lower[i], lower[j], upper[j], upper[i]))),
                     material,
@@ -144,11 +148,10 @@ def pigment(k, p):
     return g > b * 1.19
 
 
-def make(name, values, image, materials):
-    mirrored = name.endswith("_9")
+def cast(name, mirrored, values, canvas, materials, stock=False, pigment_test=pigment):
     mesh = Mesh()
     ranges = []
-    for part in geometry():
+    for part in geometry(stock):
         if mirrored:
             # The second original is reflected exactly about canvas column 56.5.
             part.faces = [
@@ -176,13 +179,17 @@ def make(name, values, image, materials):
         mesh,
         ranges,
         values,
-        source_canvas(values, image),
+        canvas,
         materials,
         swatches,
-        pigment,
+        pigment_test,
         prefix=name,
     )
+    return mesh
+
+
+def make(name, values, image, materials):
     return (
-        mesh,
+        cast(name, name.endswith("_9"), values, source_canvas(values, image), materials),
         "Waving Mr Bert garden gnome with weathered green cap, white beard, belted coat and ochre boots",
     )

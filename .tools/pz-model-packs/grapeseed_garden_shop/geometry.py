@@ -9,7 +9,7 @@ from grapeseed_garden_bench_plants.geometry import (
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
-from . import bear, bert
+from . import bear, bert, gnome_stock
 from model_geometry import Mesh
 
 OWNER = "42Grapeseed"
@@ -296,17 +296,7 @@ def gnome(m,n,values,image):
         _,v_floor=screen((x,y,0))
         sculpture(statue,u,v_floor+4,.885)
         m.add(statue.transformed(dz=.601))
-    else:
-        stock_pallet(m)
-        for x,y,h in ((-.228,-.192,1.14),(.212,-.19,1.07),(-.244,.205,1.04),(.188,.202,1.02)):
-            u,v=screen((x,y,0))
-            figure=Mesh()
-            sculpture(figure,u,v+4,h,n<18)
-            m.add(figure.transformed(dz=.102))
-    if n in (8,9,16,17):
-        m.faces=[(points,color("bert_coat") if key==color("coat") else key,uv)
-                 for points,key,uv in m.faces]
-    if n in (6,9,17,19):
+    if n == 6:
         cx=position(64,220,0)[0]-position(64,220,0)[1]
         m.faces=[([(y+cx,x-cx,z) for x,y,z in ps[::-1]],k,uv[::-1]) for ps,k,uv in m.faces]
 
@@ -382,7 +372,9 @@ def make(owner,name,props,values,image,materials,art):
         return bear.make(values, image, materials)
     elif n in (8,9):
         return bert.make(name,values,image,materials)
-    elif n in (5,6,16,17,18,19):
+    elif n in gnome_stock.STAMPS:
+        return gnome_stock.make(name,values,image,art,materials)
+    elif n in (5,6):
         gnome(m,n,values,image)
         description="Fitted gnome figures with modeled hats, faces, beards and shoes"
     elif n in (10,11,12):
