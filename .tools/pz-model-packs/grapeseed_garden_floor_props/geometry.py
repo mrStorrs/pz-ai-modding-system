@@ -5,12 +5,13 @@ import math
 import numpy as np
 from PIL import Image
 
-from community_waterbeach_paintings import convex_hull, simplify_closed
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from model_geometry import Mesh
 from nearest_pixels import nearest_pixels
 from .ball_finish import ball_texture
 from .hose import coiled_hose
+from .brick_piles import brick_pile
+from .offcuts import offcuts
 
 OWNER = "42Grapeseed"
 YARD = "location_garden_goods_01_"
@@ -38,18 +39,7 @@ FITS = {
         0.1035,
     ),
     "location_garden_goods_01_63": (1.115, 1.0, 1.0, 0.0, 0.0, -0.02925, 0.0),
-    "location_garden_goods_02_48": (0.983, 0.935, 1.0, 0.0, 0.0, 0.0, 0.0),
-    "location_garden_goods_02_49": (0.968, 0.902, 1.0, 0.0, 0.0, 0.0, 0.0),
-    "location_garden_goods_02_51": (1.198, 1.115, 1.378, 0.0, 0.0, -0.0369, -0.1035),
-    "location_garden_goods_02_52": (
-        1.115,
-        1.41,
-        0.935,
-        -0.115,
-        -0.115,
-        0.13275,
-        -0.1035,
-    ),
+
 }
 COLORS = {
     "stone": (146, 136, 118),
@@ -264,73 +254,6 @@ def corrugated(name, n, values, image, images):
     return mesh
 
 
-def prism(m, loop, z0, z1, key):
-    a = [(x, y, z0) for x, y in loop]
-    b = [(x, y, z1) for x, y in loop]
-    ring_shell(m, (a, b), (key, key))
-
-
-def brick(m, loc, z, turn, width=1):
-    block = Mesh()
-    l, w, h = 0.135 * width, 0.086 * width, 0.111 * width
-    for x0, x1, y0, y1 in (
-        (-l, l, -w, -0.048 * width),
-        (-l, l, 0.048 * width, w),
-        (-l, -l + 0.037 * width, -w + 0.001, w - 0.001),
-        (l - 0.038 * width, l, -w + 0.002, w - 0.002),
-        (-0.014 * width, 0.021 * width, -w + 0.003, w - 0.003),
-    ):
-        block.box(x0, x1, y0, y1, 0, h, PREFIX + "brick")
-    m.add(block.transformed(degrees=turn, dx=loc[0], dy=loc[1], dz=z))
-
-
-def scrap(n, box, values, image):
-    m = Mesh()
-    u0, v0, u1, v1 = box
-    if n < 51:
-        pixels = [
-            (i + values[4], j + values[5])
-            for j in range(image.height)
-            for i in range(image.width)
-            if image.getpixel((i, j))[3] >= 128
-        ]
-        loop = simplify_closed(convex_hull(pixels), 0.56)
-        xy = [position(u, v, 0.019)[:2] for u, v in loop]
-        if n < 50:
-            prism(m, xy, 0, 0.025, "steel" if n == 48 else "wood")
-        else:
-            for corners in (
-                ((61, 197), (68, 195), (87.7, 220), (80, 223)),
-                ((82, 208), (89, 207), (101, 233), (93.6, 236)),
-            ):
-                outline = [position(u, v, 0.043)[:2] for u, v in corners]
-                prism(m, outline, 0, 0.043, "wood")
-    else:
-        for i, (x, y, angle) in enumerate(
-            (
-                (-0.31, -0.19, 16),
-                (-0.11, -0.27, -12),
-                (0.16, -0.22, 14),
-                (0.29, -0.033, -28),
-                (-0.27, 0.037, 25),
-                (-0.073, 0.131, -19),
-                (0.153, 0.167, 11),
-                (0.36, 0.164, -27),
-                (-0.25, 0.26, -12),
-                (0.059, 0.306, 19),
-            )
-        ):
-            brick(m, (x, y), 0, angle, 0.83 + 0.15 * math.sin(i + n))
-        for x, y, angle, z in (
-            (-0.14, -0.216, 16, 0.084),
-            (0.107, -0.142, 26, 0.076),
-            (-0.021, 0.129, -27, 0.078),
-            (-0.148, -0.194, -11, 0.168),
-        ):
-            brick(m, (x, y), z, angle, 0.84)
-    return m
-
-
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != OWNER or name not in NAMES:
         return None
@@ -354,9 +277,10 @@ def make(owner, name, props, values, image, images, source_art=None):
             corrugated(name, n, values, image, images),
             "Leaning corrugated sheet with bent corners and continuous worn metal on both sides",
         )
+    elif n < 51:
+        return offcuts(name, n, values, image, images, position), "Measured offcut with original wear on the broad faces and exposed edges"
     else:
-        m = scrap(n, box, values, image)
-        label = "Individual floor debris pieces with finite profiles and open brick cavities where visible"
+        return brick_pile(name, n, values, image, images, position), "Individually placed perforated bricks with kiln-dark bores and worn clay on every side"
     if name in FITS:
         sx, sy, sz, dx, dy, lean_x, lean_y = FITS[name]
         m.faces = [
