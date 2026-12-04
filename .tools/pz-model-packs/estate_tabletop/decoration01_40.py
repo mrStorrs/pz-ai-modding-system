@@ -3,6 +3,7 @@
 import hashlib
 import json
 import math
+import numpy as np
 from PIL import Image
 
 from model_geometry import Mesh
@@ -94,13 +95,31 @@ def _roi_image(image, box, key, images):
     return key
 
 
+def _finish_swatch(image, color, size=4):
+    pixels = np.asarray(image.convert("RGBA")).astype(float)
+    size = min(size, image.width, image.height)
+    patches = np.lib.stride_tricks.sliding_window_view(
+        pixels, (size, size), axis=(0, 1)
+    )
+    error = np.abs(patches[:, :, :3] - np.asarray(color)[:, None, None]).mean(
+        axis=(2, 3, 4)
+    )
+    error += (255 - patches[:, :, 3].min(axis=(2, 3))) * 4
+    y, x = np.unravel_index(error.argmin(), error.shape)
+    patch = pixels[y : y + size, x : x + size, :3]
+    rgb = np.clip(
+        np.asarray(color) + np.clip(patch - patch.mean(axis=(0, 1)), -24, 24), 0, 255
+    )
+    return Image.fromarray(rgb.astype(np.uint8)).convert("RGBA")
+
+
 def _sample(image, box, key, images):
     crop = image.crop(box).convert("RGBA")
     rows = [p[:3] for p in crop.getdata() if p[3] >= 128]
     if not rows:
         raise ValueError(f"no opaque source finish for {key}")
     rgb = tuple(sorted(row[c] for row in rows)[len(rows) // 2] for c in range(3))
-    images.setdefault(key, Image.new("RGBA", (8, 8), rgb + (255,)))
+    images.setdefault(key, _finish_swatch(image.crop(box), rgb))
     return key
 
 
@@ -112,7 +131,7 @@ def _wood(image, box, key, images, dark=False):
     if not brown:
         return _sample(image, box, key, images)
     rgb = tuple(sorted(row[c] for row in brown)[len(brown) // 2] for c in range(3))
-    images.setdefault(key, Image.new("RGBA", (8, 8), rgb + (255,)))
+    images.setdefault(key, _finish_swatch(image.crop(box), rgb))
     return key
 
 
@@ -255,7 +274,8 @@ def _citrus_disc(mesh, image, values, box, sum_hint, images, name):
         K * inv_sqrt_two / projection_scale,
         32 * math.sqrt(2) / projection_scale,
     )
-    center = (cx, cy, z)
+    # Rest the slice against the near side of the fruit pile.
+    center = tuple(value + 0.12 * axis for value, axis in zip((cx, cy, z), cam))
     count = 16
 
     def point(angle, side):
@@ -284,7 +304,9 @@ def _citrus_disc(mesh, image, values, box, sum_hint, images, name):
         front_face = [front_center, front[nxt], front[i]]
         mesh.face(front_face, crop, [uv(p) for p in front_face], [cam] * 3)
         back_face = [back_center, rear[i], rear[nxt]]
-        mesh.face(back_face, edge, [(0.5, 0.5)] * 3, [tuple(-x for x in cam)] * 3)
+        mesh.face(
+            back_face, crop, [uv(p) for p in back_face], [tuple(-x for x in cam)] * 3
+        )
         side = [front[i], front[nxt], rear[nxt], rear[i]]
         expected = tuple(
             horizontal[k] * math.cos((i + 0.5) * math.tau / count)
@@ -505,6 +527,22 @@ def _build(name, props, values, image, images):
         ]
         vessel = Mesh()
         _closed_vessel(vessel, bcx, bcy, BASE, profile, glass, sides=10)
+        front = _roi_image(
+            crop, box, PREFIX + name + "_" + shade + "_bottle_front", images
+        )
+        for i, (points, _, _) in enumerate(vessel.faces):
+            if len(points) != 4 or sum(x - bcx + y - bcy for x, y, z in points) <= 0:
+                continue
+            uv = []
+            for point in points:
+                u, v = _project(point)
+                uv.append(
+                    (
+                        max(0, min(1, (u - values[4] - box[0]) / (box[2] - box[0]))),
+                        max(0, min(1, (v - values[5] - box[1]) / (box[3] - box[1]))),
+                    )
+                )
+            vessel.faces[i] = (points, front, uv)
         mesh.add(vessel)
         parts.append((label, vessel))
 
@@ -543,7 +581,8 @@ def _build(name, props, values, image, images):
         sum_hint=bowl_sum - 0.08,
         key_prefix=PREFIX + name + "_",
     )
-    mesh.add(bowl_leaf.transformed(dz=-0.034))
+    bowl_leaf = bowl_leaf.transformed(dz=-0.046)
+    mesh.add(bowl_leaf)
     parts.append(("fruit leaves", bowl_leaf))
 
     # Small pink serving bowl and its pink topping remain a separate supported set.
@@ -664,13 +703,15 @@ def _build(name, props, values, image, images):
         mat = PREFIX + name + f"_lower_fruit_{i}"
         images[mat] = Image.new("RGBA", (2, 2), (*color, 255))
         fruit = Mesh()
+        # Extend each fruit to the sloping bowl floor while supporting the layer above.
+        depth = radius * 0.91 * (0.238, 0.203, 0.365, 0.374)[i]
         fruit.ellipsoid(
             bowl_xy[0] + dx,
             bowl_xy[1] + dy,
-            BASE + 0.189,
+            BASE + 0.189 - depth,
             radius,
             radius * 0.91,
-            radius * 0.91,
+            radius * 0.91 + depth,
             mat,
             9,
             4,
@@ -701,6 +742,8 @@ def _build(name, props, values, image, images):
             rear_color=color,
             key_prefix=PREFIX + name + "_",
         )
+        if label == "red fruit":
+            fruit = fruit.transformed(dz=-0.006)
         mesh.add(fruit)
         parts.append((label, fruit))
 
@@ -728,8 +771,6 @@ def _build(name, props, values, image, images):
         (51, 32),
     ]
     for index, (u, v) in enumerate(grape_centers):
-        if index in {3, 7, 9, 11, 12, 13}:
-            continue
         if mirror:
             u = 62.5 - u
         rbox = (max(0, u - 4), max(0, v - 4), min(63, u + 5), min(59, v + 5))
@@ -771,9 +812,18 @@ def make(owner, name, props, values, image, images, source_art=None):
     if _digest(values, image) != spec["hash"]:
         raise ValueError("source pixels changed for " + name)
     mesh = _build(name, props, values, image, images)
+    for key in {key for _, key, _ in mesh.faces}:
+        if key.endswith("_back") or "_lower_fruit_" in key:
+            color = images[key].getpixel((0, 0))[:3]
+            images[key] = _finish_swatch(image, color)
+    # The mapped service sits on the raised 47-unit kitchen counter.
+    rise = (47 - 34) * math.sqrt(6) / 96
+    parts = mesh.components
+    mesh = mesh.transformed(dz=rise)
+    mesh.components = [(label, part.transformed(dz=rise)) for label, part in parts]
     if mesh.triangles() > 5000:
         raise ValueError(f"triangle budget exceeded for {name}: {mesh.triangles()}")
     return (
         mesh,
-        "Finite source-finished tabletop fruit-and-dessert service with open bowls, cups, bottles and individually modeled fruit; local support Z follows Surface=34",
+        "Finite source-finished tabletop fruit-and-dessert service with open bowls, cups, bottles and individually modeled fruit; rests on the 47-unit kitchen counter",
     )
