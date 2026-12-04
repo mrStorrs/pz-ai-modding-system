@@ -1,4 +1,4 @@
-"""Build source-fitted three-head track lights for the Estate 39 facings."""
+"""Build source-fitted continuous lab light channels for the Estate 39 facings."""
 
 import math
 
@@ -13,42 +13,54 @@ NAMES = {"robin_light_28", "robin_light_29"}
 PREFIX = "estate_robin_light_28_"
 WALL = -0.5
 K = 78.383666
-HEIGHT_SCALE = 1.0
-DEPTH_SCALE = 1.16
+HEIGHT_SCALE = 0.85
+DEPTH_SCALE = 0.986
 SPECS = {
-    "robin_light_28": ("E", "attachedW", 32.5, 30.0),
-    "robin_light_29": ("S", "attachedN", 93.5, 31.0),
+    "robin_light_28": ("E", "attachedW", 32.5, 24.1),
+    "robin_light_29": ("S", "attachedN", 93.5, 25.1),
 }
 
 
-def _median_color(pixels, fallback):
-    if not pixels:
-        return fallback
-    return tuple(sorted(channel)[len(pixels) // 2] for channel in zip(*pixels))
+def _materials(image, images, facing):
+    rgba = image.convert("RGBA")
+    columns = [[] for _ in range(rgba.width)]
+    for x in range(rgba.width):
+        for y in range(rgba.height):
+            r, g, b, alpha = rgba.getpixel((x, y))
+            if alpha >= 128:
+                columns[x].append((r, g, b))
 
+    def neutral(rgb):
+        return max(rgb) - min(rgb) <= 12
 
-def _palette(image):
-    pixels = [p[:3] for p in image.convert("RGBA").getdata() if p[3] >= 128]
-    neutral = [p for p in pixels if max(p) - min(p) <= 12]
-    cyan = [p for p in pixels if p[1] > p[0] + 28 and p[2] > p[0] + 20]
-    dark_neutral = [p for p in neutral if 55 <= sum(p) / 3 < 115]
-    light_neutral = [p for p in neutral if sum(p) / 3 >= 185]
-    dark_cyan = [p for p in cyan if sum(p) / 3 < 125]
-    return {
-        "teal": _median_color(cyan, (58, 154, 149)),
-        "teal_shadow": _median_color(dark_cyan, (26, 97, 93)),
-        "channel": _median_color(dark_neutral, (89, 89, 89)),
-        "metal": _median_color(neutral, (138, 142, 140)),
-        "bright": _median_color(light_neutral, (201, 201, 201)),
-        "lens": (218, 220, 218),
+    def teal(rgb):
+        return rgb[1] > rgb[0] + 28 and rgb[2] > rgb[0] + 20
+
+    filters = {
+        "teal": teal,
+        "teal_shadow": lambda rgb: teal(rgb) and sum(rgb) < 375,
+        "channel": lambda rgb: neutral(rgb) and 165 <= sum(rgb) < 345,
+        "metal": neutral,
+        "bright": lambda rgb: neutral(rgb) and sum(rgb) >= 555,
     }
-
-
-def _mat(images, name, color):
-    key = PREFIX + name
-    if key not in images:
-        images[key] = Image.new("RGBA", (8, 8), tuple(map(int, color)) + (255,))
-    return key
+    materials = {}
+    for part, accepts in filters.items():
+        strips = {x: [rgb for rgb in column if accepts(rgb)]
+                  for x, column in enumerate(columns)}
+        strips = {x: strip for x, strip in strips.items() if strip}
+        if not strips:
+            raise ValueError(f"Missing {part} source pixels for lab rail {facing}")
+        start, end = min(strips), max(strips)
+        field = Image.new("RGBA", (end - start + 1, 4))
+        for u in range(field.width):
+            source_x = min(strips, key=lambda x: abs(x - start - u))
+            strip = strips[source_x]
+            for v in range(field.height):
+                field.putpixel((u, v), (*strip[round(v * (len(strip) - 1) / 3)], 255))
+        key = PREFIX + part + "_" + facing
+        images[key] = field
+        materials[part] = key
+    return materials
 
 
 def _world_root(facing, u, v):
@@ -63,7 +75,7 @@ def _world_root(facing, u, v):
 
 
 def _world(root, axes, local):
-    scaled = (local[0], local[1] * DEPTH_SCALE, local[2] * HEIGHT_SCALE)
+    scaled = (local[0] * 0.985, local[1] * DEPTH_SCALE, local[2] * HEIGHT_SCALE)
     return tuple(
         root[i] + sum(axes[j][i] * scaled[j] for j in range(3)) for i in range(3)
     )
@@ -132,86 +144,27 @@ def _beam(mesh, root, axes, start, end, width, thickness, material):
         mesh.face([first[i], first[j], last[j], last[i]], material)
 
 
-def _spot_head(mesh, root, axes, base, material, lens):
-    # The head points into the room and slightly down, like the source housings.
-    direction = (0.0, 0.84, -0.543)
-    length = math.sqrt(direction[1] ** 2 + direction[2] ** 2)
-    direction = (0.0, direction[1] / length, direction[2] / length)
-    wide = (1.0, 0.0, 0.0)
-    radial = (0.0, direction[2], -direction[1])
-
-    def ring(center, width, depth):
-        return [
-            _world(
-                root,
-                axes,
-                tuple(
-                    center[i] + wide[i] * math.cos(angle) * width / 2
-                    + radial[i] * math.sin(angle) * depth / 2
-                    for i in range(3)
-                ),
-            )
-            for angle in (i * math.tau / 8 for i in range(8))
-        ]
-
-    start = base
-    end = tuple(base[i] + direction[i] * 0.125 for i in range(3))
-    rear = ring(start, 0.058, 0.054)
-    front = ring(end, 0.089, 0.077)
-    mesh.face(list(reversed(rear)), material)
-    mesh.face(front, lens)
-    for i in range(8):
-        j = (i + 1) % 8
-        mesh.face([rear[i], rear[j], front[j], front[i]], material)
-
-
 def _build(name, facing, u0, v0, image, images):
-    if facing == "E":
-        axes = ((0.0, -1.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0))
-    else:
-        axes = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+    axes = ((0., -1., 0.), (1., 0., 0.), (0., 0., 1.)) if facing == "E" else (
+        (1., 0., 0.), (0., 1., 0.), (0., 0., 1.))
     root = _world_root(facing, u0, v0)
-    k = {
-        key: _mat(images, key + "_" + facing, value)
-        for key, value in _palette(image).items()
-    }
+    materials = _materials(image, images, facing)
     mesh = Mesh()
 
-    # Teal track extrusion with a recessed dark channel and metal edge strips.
-    _box(mesh, root, axes, -0.42, 0.42, 0.0, 0.125, -0.034, 0.028, k["teal"])
-    _box(mesh, root, axes, -0.405, 0.405, 0.029, 0.115, 0.028, 0.034, k["channel"])
-    _box(mesh, root, axes, -0.405, 0.405, 0.008, 0.028, 0.028, 0.040, k["metal"])
-    _box(mesh, root, axes, -0.405, 0.405, 0.118, 0.125, 0.012, 0.029, k["bright"])
+    def box(s0,s1,n0,n1,h0,h1,part):
+        _box(mesh,root,axes,s0,s1,n0,n1,h0,h1,materials[part])
 
-    # Three separately mounted, pivoted spot heads with closed tapered housings.
-    for index, s in enumerate((-0.33, 0.0, 0.33)):
-        bracket_base = (s, 0.052, 0.026)
-        pivot = (s, 0.105, 0.158)
-        _beam(
-            mesh,
-            root,
-            axes,
-            (s, *bracket_base[1:]),
-            (s, *pivot[1:]),
-            0.030,
-            0.010,
-            k["metal"],
-        )
-        _box(
-            mesh,
-            root,
-            axes,
-            s - 0.014,
-            s + 0.014,
-            pivot[1] - 0.013,
-            pivot[1] + 0.013,
-            pivot[2] - 0.009,
-            pivot[2] + 0.009,
-            k["bright"],
-        )
-        head_base = (s, 0.119, 0.167)
-        _spot_head(mesh, root, axes, head_base, k["metal"], k["lens"])
-
+    box(-.415,.415,0,.045,-.020,.035,"metal")
+    box(-.415,.415,.042,.052,-.008,.008,"bright")
+    box(-.410,.410,.113,.202,-.078,-.047,"teal_shadow")
+    box(-.410,.410,.190,.205,-.060,-.019,"teal")
+    box(-.410,-.390,.113,.199,-.058,-.019,"teal")
+    box(.390,.410,.113,.199,-.058,-.019,"teal")
+    box(-.390,.390,.113,.190,-.047,-.040,"channel")
+    for station in (-.285,0,.285):
+        box(station-.028,station+.028,.010,.064,-.042,.050,"bright")
+        _beam(mesh,root,axes,(station,.046,.008),(station,.165,-.048),
+              .024,.020,materials["metal"])
     wall_axis = 0 if facing == "E" else 1
     minimum_wall = min(
         point[wall_axis] for points, _, _ in mesh.faces for point in points
@@ -232,6 +185,6 @@ def make(owner, name, props, values, image, images, source_art=None):
             f"Unexpected source dimensions for {name}: {values}, {image.size}"
         )
     mesh = _build(name, facing, u0, v0, image, images)
-    description = f"{facing}-facing teal wall track with three supported silver spot heads and closed housings"
+    description = f"{facing}-facing teal wall track with three silver brackets supporting a continuous teal channel"
     orient_components(mesh)
     return mesh, description

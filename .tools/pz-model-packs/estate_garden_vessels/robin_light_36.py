@@ -1,5 +1,6 @@
 """Source-fitted geometry for the two Track Light M wall fixtures."""
 
+from math import cos, sin, pi
 import hashlib
 import random
 from collections import Counter
@@ -39,74 +40,6 @@ def sampled_material(images, image, name, fallback, region=None):
             field.putpixel((x, y), (*rgb, 255))
     images[key] = field
     return key
-
-
-def add_ellipsoid(mesh, center, radii, material, smooth=False):
-    part = Mesh()
-    part.ellipsoid(*center, *radii, material, sides=12, rings=5)
-    if smooth:
-        part.smooth({material})
-    mesh.add(part)
-
-
-def rounded_prism_x(
-    mesh, x0, x1, yc, zc, hy, hz, cut, material, front_material=None, patch=None
-):
-    z0, z1 = zc - hz, zc + hz
-    y0, y1 = yc - hy, yc + hy
-    ring = [
-        (y0 + cut, z0),
-        (y1 - cut, z0),
-        (y1, z0 + cut),
-        (y1, z1 - cut),
-        (y1 - cut, z1),
-        (y0 + cut, z1),
-        (y0, z1 - cut),
-        (y0, z0 + cut),
-    ]
-    mesh.face([(x0, y, z) for y, z in reversed(ring)], material)
-    uv = (
-        None
-        if patch is None
-        else [
-            ((y - (yc - hy)) / (2 * hy), 1 - (z - (zc - hz)) / (2 * hz))
-            for y, z in ring
-        ]
-    )
-    mesh.face([(x1, y, z) for y, z in ring], front_material or material, uv)
-    for i, (y, z) in enumerate(ring):
-        yy, zz = ring[(i + 1) % len(ring)]
-        mesh.face([(x0, y, z), (x0, yy, zz), (x1, yy, zz), (x1, y, z)], material)
-
-
-def rounded_prism_y(
-    mesh, y0, y1, xc, zc, hx, hz, cut, material, front_material=None, patch=None
-):
-    z0, z1 = zc - hz, zc + hz
-    x0, x1 = xc - hx, xc + hx
-    ring = [
-        (x0, z0 + cut),
-        (x0, z1 - cut),
-        (x0 + cut, z1),
-        (x1 - cut, z1),
-        (x1, z1 - cut),
-        (x1, z0 + cut),
-        (x1 - cut, z0),
-        (x0 + cut, z0),
-    ]
-    mesh.face([(x, y0, z) for x, z in reversed(ring)], material)
-    uv = (
-        None
-        if patch is None
-        else [
-            ((x - (xc - hx)) / (2 * hx), 1 - (z - (zc - hz)) / (2 * hz))
-            for x, z in ring
-        ]
-    )
-    mesh.face([(x, y1, z) for x, z in ring], front_material or material, uv)
-    for i, (x, z) in enumerate(ring):
-        xx, zz = ring[(i + 1) % len(ring)]
-        mesh.face([(x, y0, z), (xx, y0, zz), (xx, y1, zz), (x, y1, z)], material)
 
 
 def add_track(mesh, facing, material, highlight, dark):
@@ -198,152 +131,50 @@ def mount_centers(name):
     return [(73.5, 17.5), (91.5, 26.5), (109.5, 35.5)]
 
 
-def lens_patch(images, image, name, index, pixel_center):
-    key = PREFIX + "lens_art_" + name + "_" + str(index)
-    if key in images:
-        return key, images[key]
-    px, py = pixel_center
-    left, top = int(round(px - 2)), int(round(py - 4))
-    patch = image.convert("RGBA").crop((left, top, left + 4, top + 8))
-    base = (190, 190, 184, 255)
-    opaque = Image.new("RGBA", patch.size, base)
-    opaque.putdata([
-        (min(255, round(r * 1.17)), min(255, round(g * 1.17)), min(255, round(b * 1.17)), 255)
-        if a >= 128 and min(r, g, b) >= 128 else base
-        for r, g, b, a in patch.getdata()
-    ])
-    images[key] = opaque
-    return key, opaque
+def lamp_head(mesh, cx, cy, cz, edge, lens, metal, dark):
+    # A single closed shell carries the cap, metal rim and luminous cylindrical body.
+    profile = ((-0.090, .030, edge), (-.083, .045, edge), (-.068, .049, metal),
+               (-.062, .045, lens), (.038, .045, lens), (.047, .050, dark),
+               (.071, .048, metal), (.083, .028, metal))
+    rings = [[(cx + radius*cos(i*pi/6), cy + radius*sin(i*pi/6), cz + z)
+              for i in range(12)] for z, radius, _ in profile]
+    mesh.face(rings[0][::-1], edge)
+    for i, (lower, upper) in enumerate(zip(rings, rings[1:])):
+        for j in range(12):
+            k = (j+1)%12
+            material = profile[i+1][2]
+            mesh.face([lower[j], lower[k], upper[k], upper[j]], material,
+                      [(j/12, 1), ((j+1)/12, 1), ((j+1)/12, 0), (j/12, 0)])
+    mesh.face(rings[-1], metal)
 
 
-def add_lamps(mesh, name, facing, image, images, metal, edge, dark, lens, lens_glint):
-    trimx, trimy = (7, 9) if name.endswith("36") else (56, 9)
-    mounts = mount_centers(name)
-    for index, ((px, py), (mx, my)) in enumerate(zip(lamp_centers(name), mounts)):
-        patch_key, patch = lens_patch(
-            images, image, name, index, (px - trimx, py - trimy)
-        )
+def add_lamps(mesh, name, facing, metal, edge, dark, image, images, values):
+    for i, ((u, v), (mount_u, mount_v)) in enumerate(zip(lamp_centers(name), mount_centers(name))):
+        lens = PREFIX + name + "_diffuser_" + str(i)
+        # Wrap the photographed light field around the frosted cylinder.
+        patch = Image.new("RGBA", (24, 8))
+        for col in range(24):
+            sx = round(u - values[4] + 2.1*cos(2*pi*col/24))
+            for row in range(8):
+                sy = round(v - values[5] + row - 4)
+                rgb = image.getpixel((sx, sy))
+                patch.putpixel((col,row), rgb[:3]+(255,) if rgb[3] >= 180 and min(rgb[:3]) >= 125 else (164,163,159,255))
+        images[lens] = patch
+        direction = 1 if facing == "E" else -1
+
+        def anchor(across, px, py):
+            along = across + direction * (64-px)/64
+            x,y = (across,along) if facing == "E" else (along,across)
+            return x,y,(224+32*(x+y)-py)/78.383666
+
+        x,y,z = anchor(-0.34,u,v)
+        mx,my,mz = anchor(-0.466,mount_u,mount_v)
         if facing == "E":
-            # The forward rectangular lens is the measured pixel-center anchor.
-            lens_x = -0.422
-            y = 1.0 + lens_x - px / 64.0
-            zcenter = (224.0 + 32.0 * (lens_x + y) - py) / 78.383666
-            mount_x = -0.472
-            mount_y = 1.0 + mount_x - mx / 64.0
-            mount_z = (224.0 + 32.0 * (mount_x + mount_y) - my) / 78.383666
-            mount = Mesh()
-            mount.box(
-                -0.492,
-                -0.452,
-                mount_y - 0.020,
-                mount_y + 0.020,
-                mount_z - 0.020,
-                mount_z + 0.020,
-                edge,
-            )
-            mesh.add(mount)
-            mesh.segment(
-                (mount_x, mount_y, mount_z),
-                (-0.478, y, zcenter + 0.072),
-                0.010,
-                metal,
-                sides=6,
-            )
-            rounded_prism_x(
-                mesh, -0.495, -0.433, y, zcenter, 0.036, 0.080, 0.010, metal
-            )
-            rounded_prism_x(mesh, -0.437, -0.420, y, zcenter, 0.030, 0.056, 0.008, edge)
-            rounded_prism_x(
-                mesh,
-                -0.426,
-                -0.418,
-                y,
-                zcenter,
-                0.025,
-                0.052,
-                0.006,
-                lens,
-                patch_key,
-                patch,
-            )
-            mesh.box(
-                -0.420,
-                -0.414,
-                y - 0.011,
-                y + 0.002,
-                zcenter + 0.013,
-                zcenter + 0.031,
-                lens_glint,
-            )
-            mesh.box(
-                -0.439,
-                -0.419,
-                y - 0.022,
-                y + 0.022,
-                zcenter + 0.054,
-                zcenter + 0.067,
-                dark,
-            )
+            mesh.box(-.5,-.431,my-.016,my+.016,mz-.044,mz+.040,edge)
         else:
-            lens_y = -0.422
-            x = px / 64.0 - 1.0 + lens_y
-            zcenter = (224.0 + 32.0 * (x + lens_y) - py) / 78.383666
-            mount_y = -0.472
-            mount_x = mx / 64.0 - 1.0 + mount_y
-            mount_z = (224.0 + 32.0 * (mount_x + mount_y) - my) / 78.383666
-            mount = Mesh()
-            mount.box(
-                mount_x - 0.020,
-                mount_x + 0.020,
-                -0.492,
-                -0.452,
-                mount_z - 0.020,
-                mount_z + 0.020,
-                edge,
-            )
-            mesh.add(mount)
-            mesh.segment(
-                (mount_x, mount_y, mount_z),
-                (x, -0.478, zcenter + 0.072),
-                0.010,
-                metal,
-                sides=6,
-            )
-            rounded_prism_y(
-                mesh, -0.495, -0.433, x, zcenter, 0.036, 0.080, 0.010, metal
-            )
-            rounded_prism_y(mesh, -0.437, -0.420, x, zcenter, 0.030, 0.056, 0.008, edge)
-            rounded_prism_y(
-                mesh,
-                -0.426,
-                -0.418,
-                x,
-                zcenter,
-                0.025,
-                0.052,
-                0.006,
-                lens,
-                patch_key,
-                patch,
-            )
-            mesh.box(
-                x - 0.011,
-                x + 0.002,
-                -0.420,
-                -0.414,
-                zcenter + 0.013,
-                zcenter + 0.031,
-                lens_glint,
-            )
-            mesh.box(
-                x - 0.022,
-                x + 0.022,
-                -0.439,
-                -0.419,
-                zcenter + 0.054,
-                zcenter + 0.067,
-                dark,
-            )
+            mesh.box(mx-.016,mx+.016,-.5,-.431,mz-.044,mz+.040,edge)
+        mesh.segment((mx,my,mz+.012),(x,y,z+.070),.015,metal,sides=8)
+        lamp_head(mesh,x,y,z,edge,lens,metal,dark)
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -372,11 +203,9 @@ def make(owner, name, props, values, image, images, source_art=None):
     rail = sampled_material(images, image, "rail", (103, 103, 103))
     edge = sampled_material(images, image, "silver_edge", (202, 202, 202))
     dark = sampled_material(images, image, "recess", (86, 86, 86))
-    lens = sampled_material(images, image, "diffuser", (236, 236, 236))
-    lens_glint = sampled_material(images, image, "lens_highlight", (248, 248, 248))
     mesh = Mesh()
     add_track(mesh, facing, rail, edge, dark)
-    add_lamps(mesh, name, facing, image, images, rail, edge, dark, lens, lens_glint)
+    add_lamps(mesh, name, facing, rail, edge, dark, image, images, values)
     return (
         mesh,
         "Wall-supported 1 m metal track with three closed adjustable spot heads, source-matched lens centers and sampled gray/silver finish",
