@@ -71,7 +71,7 @@ def slab(mesh, corners, material, uv):
                   material, (uv[j], uv[i], uv[i], uv[j]))
 
 
-def ridge_panel(index, values, image, key, images):
+def folded_roof(index, values, image, key, images):
     from nearest_pixels import nearest_pixels
 
     w, h = image.size
@@ -94,23 +94,41 @@ def ridge_panel(index, values, image, key, images):
     images[lining] = swatch
     mesh = Mesh()
     base = (192 - values[5]) / K
+    ridge = index >= 32
+    cross_x = index == 33 or index < 16
+    grade = (1 if index in range(8, 16) or index in range(24, 32) else -1) * 32 / K
 
     def point(cross, along, offset):
-        x, y = (cross, along) if index == 33 else (-along, cross)
-        return (x, y, base + (0.5 - abs(cross)) * 32 / K + offset)
+        x, y = (cross, along) if cross_x else (-along, cross)
+        pitch = (0.5 - abs(cross)) * 32 / K if ridge else (cross + 0.5) * grade
+        return (x, y, base + pitch + offset)
 
     def uv(p):
         return source_uv(p, values, image.size)
 
-    profile = [
-        (-0.5, 0),
-        (-0.036, 0),
-        (-0.032, 0.009),
-        (0, 0.009),
-        (0.032, 0.009),
-        (0.036, 0),
-        (0.5, 0),
-    ]
+    if ridge:
+        profile = [
+            (-0.5, 0),
+            (-0.036, 0),
+            (-0.032, 0.009),
+            (0, 0.009),
+            (0.032, 0.009),
+            (0.036, 0),
+            (0.5, 0),
+        ]
+    else:
+        # Each of the four source courses has a dark overlap at its downhill edge.
+        profile = [(-0.5, 0)]
+        for joint in (-0.25, 0, 0.25):
+            profile.extend(
+                [
+                    (joint - 0.024, 0),
+                    (joint - 0.008, 0.012),
+                    (joint + 0.008, 0.012),
+                    (joint + 0.024, 0),
+                ]
+            )
+        profile.append((0.5, 0))
     rings = []
     for cross, rise in profile:
         rings.append(
@@ -136,6 +154,11 @@ def ridge_panel(index, values, image, key, images):
             folded([a[j], b[j], b[k], a[k]])
     folded(rings[0])
     folded(rings[-1][::-1])
+    if not ridge:
+        return (
+            mesh,
+            "Four overlapping cyan roof courses with original weathering, sealed edges and a continuous metal underside",
+        )
     return (
         mesh,
         "Folded cyan roof ridge with a raised crest, source-painted metal slopes and continuous closed underside",
@@ -143,8 +166,8 @@ def ridge_panel(index, values, image, key, images):
 
 
 def roof_panel(index, values, image, key, images):
-    if index in (33, 43, 44):
-        return ridge_panel(index, values, image, key, images)
+    if index not in SKYLIGHTS:
+        return folded_roof(index, values, image, key, images)
     top = SKYLIGHTS.get(index, values[5])
     base = (192 - top) / K
 
@@ -219,14 +242,6 @@ def roof_panel(index, values, image, key, images):
             mesh.face((bottom[j], bottom[i], inner[i], inner[j]), trim)
             mesh.face((foot[j], foot[i], bottom[i], bottom[j]), sides)
         slab(mesh, pane, glass, [(0.5, 0.5)] * 4)
-    elif index < 32:
-        surface(-0.5, 0.5, -0.5, 0.5)
-    elif index < 40:
-        surface(-0.5, 0, -0.5, 0.5)
-        surface(0, 0.5, -0.5, 0.5)
-    else:
-        surface(-0.5, 0.5, -0.5, 0)
-        surface(-0.5, 0.5, 0, 0.5)
     return mesh, "Source-painted pitched roof panel with finite thickness and matching tile seams"
 
 
