@@ -61,6 +61,26 @@ def sampled_color(images, name, source, role, predicate, fallback):
     return key
 
 
+def casing_field(images, name, source, facing, role):
+    field = Image.new("RGBA", (40, 12))
+    for y in range(12):
+        for x in range(40):
+            if role == "grille":
+                sx = 33 + x
+                sy = round(60.6 - sx / 2 + y * 0.18)
+            else:
+                sx = 10 + (x % 11 if x // 11 % 2 == 0 else 10 - x % 11) // 2
+                sy = round(29 + sx / 2 + y * 0.51)
+            if facing == "S":
+                sx = source.width - 1 - sx
+            pixel = source.getpixel((sx, sy))
+            assert pixel[3] == 255
+            field.putpixel((x, y), pixel)
+    key = PREFIX + name + "_" + role
+    images[key] = field
+    return key
+
+
 def palette(images, name, source):
     return {
         "teal": sampled_color(
@@ -112,28 +132,57 @@ def make(owner, name, props, values, image, images, source_art=None):
     facing = props["Facing"]
     # The long axis is X when viewed from S and Y when viewed from E.
     if facing == "S":
-        center = (-0.00575, -0.107375)
+        center = (0.08, -0.015)
     else:
-        center = (-0.11915625, 0.00603125)
+        center = (-0.015, 0.08)
 
     colors = palette(images, name, source)
+    colors["teal"] = casing_field(images, name, source, facing, "shell")
+    grille_finish = casing_field(images, name, source, facing, "grille")
     mesh = Mesh()
     floor = SURFACE_Z
     top = floor + BODY_HEIGHT
     half_l, half_d = BODY_LENGTH / 2, BODY_DEPTH / 2
 
-    # The closed teal casing is the actual table-supported core.
-    box(
-        mesh,
-        bounds_from_local(facing, center, -half_l, half_l, -half_d, half_d, floor, top),
-        colors["teal"],
+    # The source has a recessed charcoal grille between two teal rails.
+    corners = bounds_from_local(
+        facing, center, -half_l, half_l, -half_d, half_d, floor, top
     )
+    x0, x1, y0, y1, z0, z1 = corners
+    ring = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    mesh.face([(x, y, z0) for x, y in reversed(ring)], colors["teal"])
+    mesh.face([(x, y, z1) for x, y in ring], colors["teal"])
+    for i, (x, y) in enumerate(ring):
+        nx, ny = ring[(i + 1) % 4]
+        grille = i == (2 if facing == "S" else 1)
+        levels = (
+            [
+                (z0, colors["teal"]),
+                (z0 + 0.028, grille_finish),
+                (z1 - 0.023, colors["teal"]),
+                (z1, None),
+            ]
+            if grille
+            else [(z0, colors["teal"]), (z1, None)]
+        )
+        for (low, material), (high, _) in zip(levels, levels[1:]):
+            mesh.face(
+                [(x, y, low), (nx, ny, low), (nx, ny, high), (x, y, high)],
+                material,
+                [(0, 1), (1, 1), (1, 0), (0, 0)],
+            )
 
     # The source has a dark control deck at the rear and a separate keybed at front.
     panel_depth = BODY_DEPTH * 0.50
     deck = bounds_from_local(
-        facing, center, -half_l + 0.035, half_l - 0.035,
-        -half_d + 0.012, -half_d + panel_depth, top, top + 0.006,
+        facing,
+        center,
+        -half_l + 0.035,
+        half_l - 0.035,
+        -half_d + 0.012,
+        -half_d + panel_depth,
+        top,
+        top + 0.006,
     )
     box(mesh, deck, colors["dark"], deck_texture(images, name, source, facing))
     keybed_depth0 = -half_d + panel_depth + 0.012
@@ -227,20 +276,45 @@ def make(owner, name, props, values, image, images, source_art=None):
         box(
             mesh,
             bounds_from_local(
-                facing, center, *port_ends, -0.062, 0.062,
-                floor + 0.045, floor + 0.117,
+                facing,
+                center,
+                *port_ends,
+                -0.155,
+                -0.052,
+                floor + 0.045,
+                floor + 0.117,
             ),
             colors["black"],
         )
         contact_ends = sorted((end + u * 0.003, end + u * 0.006))
-        for depth in (-0.027, 0.028):
+        for depth in (-0.128, -0.085):
             box(
                 mesh,
                 bounds_from_local(
-                    facing, center, *contact_ends, depth - 0.007, depth + 0.007,
-                    floor + 0.059, floor + 0.102,
+                    facing,
+                    center,
+                    *contact_ends,
+                    depth - 0.007,
+                    depth + 0.007,
+                    floor + 0.059,
+                    floor + 0.102,
                 ),
                 colors["ivory"],
+            )
+
+        for depth in (0.075, 0.142):
+            box(
+                mesh,
+                bounds_from_local(
+                    facing,
+                    center,
+                    *port_ends,
+                    depth - 0.012,
+                    depth + 0.012,
+                    floor + 0.035,
+                    floor + 0.061,
+                ),
+                colors["dark"],
             )
 
     return (
