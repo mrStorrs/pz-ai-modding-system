@@ -35,7 +35,7 @@ PREFIX = "estate_pub_chair_"
 PROJECTION_K = 78.383666
 ART_PAD = 8
 SEAT_TOP = 41 / 96 * 2.4494896
-CHAIR_TOP = 1.35
+CHAIR_TOP = 1.319
 
 
 def sampled_material(images, source_art, label, predicate, fallback):
@@ -135,7 +135,7 @@ def seat_shell(mesh, wood, fabric, source_key):
 def back_panel(mesh, wood):
     x0, x1 = -0.211, 0.211
     y0, y1 = -0.248, -0.208
-    z0, z1 = 1.172, 1.305
+    z0, z1 = 1.167, 1.295
     # Front is the +Y face; both broad faces retain source-owned wood finish.
     front = [(x0, y1, z0), (x0, y1, z1), (x1, y1, z1), (x1, y1, z0)]
     rear = [(x1, y0, z0), (x1, y0, z1), (x0, y0, z1), (x0, y0, z0)]
@@ -153,7 +153,14 @@ def back_panel(mesh, wood):
 
 def orient(mesh, facing):
     degrees = {"S": 0, "E": 270, "N": 180, "W": 90}[facing]
-    return mesh.transformed(degrees)
+    # Keep the seat at the tile-defined support height while fitting the narrower footprint.
+    projected_offset = {"E": 0, "S": 1, "W": 0, "N": 3}[facing] / 128
+    rotated = mesh.transformed(degrees)
+    fitted = Mesh()
+    for points, material, uv in rotated.faces:
+        fitted.face([(0.935*x + projected_offset, 0.935*y - projected_offset, z)
+                     for x, y, z in points], material, uv)
+    return fitted
 
 
 def apply_projected_finishes(mesh, key, values, size):
@@ -161,7 +168,7 @@ def apply_projected_finishes(mesh, key, values, size):
     width, height = size
     left, top = values[4] - ART_PAD, values[5] - ART_PAD
     for points, material, local_uv in mesh.faces:
-        if material in ("cushion_top", "back_source"):
+        if material == "back_source":
             uv = []
             for x, y, z in points:
                 px = 64 + 64 * (x - y)
@@ -227,13 +234,13 @@ def make(owner, name, props, values, image, images, source_art=None):
         post(mesh, x, front_y, 0.95, wood)
     seat_shell(mesh, wood, fabric, "cushion_top")
     # The four apron rails and solid seat core support the upholstered shell.
-    mesh.box(-0.215, 0.215, -0.243, -0.205, 0.84, 0.91, "wood")
-    mesh.box(-0.215, 0.215, 0.205, 0.243, 0.84, 0.91, "wood")
-    mesh.box(-0.243, -0.205, -0.215, 0.215, 0.841, 0.909, "wood")
-    mesh.box(0.205, 0.243, -0.215, 0.215, 0.841, 0.909, "wood")
+    mesh.box(-0.215, 0.215, -0.243, -0.205, 0.892, 0.923, "wood")
+    mesh.box(-0.215, 0.215, 0.205, 0.243, 0.892, 0.923, "wood")
+    mesh.box(-0.243, -0.205, -0.215, 0.215, 0.893, 0.922, "wood")
+    mesh.box(0.205, 0.243, -0.215, 0.215, 0.893, 0.922, "wood")
     mesh.box(-0.205, 0.205, -0.205, 0.205, 0.91, 0.955, "wood")
     # A low rectangular foot ring ties all four legs together.
-    foot_bottom, foot_top = 0.134, 0.170
+    foot_bottom, foot_top = 0.099, 0.135
     mesh.box(-0.214, 0.214, -0.245, -0.207, foot_bottom, foot_top, "wood")
     mesh.box(-0.214, 0.214, 0.207, 0.245, foot_bottom, foot_top, "wood")
     mesh.box(
@@ -241,6 +248,20 @@ def make(owner, name, props, values, image, images, source_art=None):
     )
     mesh.box(0.204, 0.244, -0.213, 0.213, foot_bottom + 0.001, foot_top - 0.001, "wood")
     back_panel(mesh, wood)
+    # The ladder back obscures the seat in the north and west sprites.
+    # Carry UVs from the unobstructed south-facing cushion through the physical rotation.
+    south_values, south_art = source_art[FACING_NAMES["S"]]
+    seat_key = PREFIX + "source_S"
+    projected_texture(south_art, seat_key, images, backdrop)
+    sw, sh = images[seat_key].size
+    for index, (points, material, uv) in enumerate(mesh.faces):
+        if material == "cushion_top":
+            aligned = orient(mesh, "S").faces[index][0]
+            mapped = [((64 + 64*(x-y) - south_values[4] + ART_PAD - .5)/(sw-1),
+                       (224 + 32*(x+y) - PROJECTION_K*z - south_values[5] + ART_PAD - .5)/(sh-1))
+                      for x,y,z in aligned]
+            mesh.faces[index] = (points, seat_key, mapped)
+            break
     oriented = orient(mesh, facing)
     final = apply_projected_finishes(oriented, projection_key, values, images[projection_key].size)
     if final.triangles() > 5000:
