@@ -8,6 +8,7 @@ from PIL import Image
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
 from model_geometry import Mesh
+from . import stone_pillar
 
 OWNER = "42Grapeseed"
 SHEET = "misc_street_details_01_"
@@ -30,7 +31,6 @@ FITS = {
     29: (1.082, 1.033, 1.033, 0.0, 0.0),
     30: (1.016, 0.959, 1.033, 0.0, 0.0),
     31: (1.132, 1.065, 1.016, 0.0, 0.0),
-    33: (0.622, 0.622, 0.82, 0.008, 0.033),
     40: (1.402, 1.214, 1.378, -0.065, -0.065),
     41: (1.272, 1.328, 1.378, -0.065, -0.065),
     42: (1.41, 1.199, 1.378, -0.049, -0.066),
@@ -402,18 +402,6 @@ def advert(n):
     return m
 
 
-def pillar():
-    m = Mesh()
-    add(m, (-0.284, 0.284, -0.279, 0.273, 0, 0.903), "brick")
-    for k in range(7):
-        z = 0.040 + k * 0.119
-        add(m, (-0.285, 0.285, -0.280, 0.277, z, z + 0.025), "mortar")
-    add(m, (-0.310, 0.309, -0.302, 0.300, 0.862, 0.954), "brick")
-    m.frustum(0, 0, 0.946, 0.165, 0.153, 0.038, PREFIX + "brick", 12)
-    m.ellipsoid(0, 0, 1.148, 0.202, 0.194, 0.207, PREFIX + "brick", 16, 5)
-    return m
-
-
 def old_tire():
     from grapeseed_floor_placeables.geometry import ring
 
@@ -443,10 +431,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         m = mailbox(n, values, image, images)
         description = "Rounded metal mailbox with source color, closed door, grounded timber post and its matching flag"
     elif n == 33:
-        m = pillar()
-        description = (
-            "Fitted timber-colored masonry pillar with distinct courses and round cap"
-        )
+        return stone_pillar.make(name,values,image,images)
     elif n in (40, 41, 42, 43):
         m = container("olive" if n < 42 else "green")
         if n % 2 == 0:

@@ -9,6 +9,7 @@ from havenfall_storage01_furniture.paint import paint_observed_faces
 from nearest_pixels import nearest_pixels
 from mesh_clip import partition
 from model_geometry import Mesh
+from . import dog_sign
 
 OWNER = "42Grapeseed"
 PREFIX = "grapeseed_printed_objects_"
@@ -290,6 +291,8 @@ def make(owner, name, props, values, image, images, source_art=None):
         return None
     for role, rgb in PALETTE.items():
         images[PREFIX + role] = Image.new("RGBA", (1, 1), (*rgb, 255))
+    if name in (GARDEN + "62", GARDEN + "63"):
+        return dog_sign.make(name, values, image, images, wall_point)
     if name in (GARDEN + "60", GARDEN + "61"):
         west = "attachedW" in props
         slope = -0.5 if west else 0.5
