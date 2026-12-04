@@ -29,15 +29,43 @@ def rug_pose(point, values, z):
     return ((along + across) / 2, (along - across) / 2, z)
 
 
-def rug(mesh, values, image, display, base):
+def join_rug_edges(name, vertices):
+    index = int(name.rsplit("_", 1)[1])
+    if index in range(8, 24) or index in range(48, 52):
+        # Each two-tile rug has two authored orientations, with a slightly skewed cut in the weave.
+        axis = int(index % 4 >= 2)
+        across = 1 - axis
+        sign = (1, -1, -1, 1)[index % 4]
+        edges = zip(vertices, vertices[1:] + vertices[:1])
+        candidates = [(a, b) for a, b in edges if min(sign * a[axis], sign * b[axis]) > 0.44]
+        a, b = max(candidates, key=lambda pair: abs(pair[0][across] - pair[1][across]))
+        slope = (b[axis] - a[axis]) / (b[across] - a[across])
+        points = [list(p) for p in vertices]
+        for p in points:
+            p[axis] += sign * 0.5 - (a[axis] + slope * (p[across] - a[across]))
+        return points
+    if index in range(6) or index in range(32, 38) or index in range(40, 46):
+        # The six-piece cuts stop half a projected texel short of a shared edge.
+        lift = CAMERA_HEIGHT * RUG_TOP / 64
+        points = [list(p) for p in vertices]
+        for p in points:
+            for axis, center in enumerate((lift - 1 / 128, lift + 1 / 128)):
+                offset = p[axis] - center
+                if abs(abs(offset) - (0.5 - 1 / 256)) < 1e-7:
+                    p[axis] = center + (0.5 if offset > 0 else -0.5)
+        return points
+    return vertices
+
+
+def rug(mesh, name, values, image, display, base):
     corners = hull(
         (x + 0.5, y + 0.5)
         for y in range(image.height)
         for x in range(image.width)
         if image.getpixel((x, y))[3] >= 128
     )
-    top = [rug_pose(point, values, RUG_TOP) for point in corners]
-    bottom = [rug_pose(point, values, 0.0) for point in corners]
+    top = join_rug_edges(name, [rug_pose(point, values, RUG_TOP) for point in corners])
+    bottom = [(x, y, 0.0) for x, y, _ in top]
     texels = [
         ((u - 0.5) / (image.width - 1), (v - 0.5) / (image.height - 1))
         for u, v in corners
@@ -54,7 +82,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     base = backing(image, images)
     if props.get("MoveType") == "FloorRug":
         display = store(images, "estate_weave", image)
-        rug(mesh, values, image, display, base)
+        rug(mesh, name, values, image, display, base)
         return (
             mesh,
             "Source-contoured floor rug with original weave, closed backing, and full-area floor contact",
