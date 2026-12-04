@@ -17,6 +17,7 @@ import grapeseed_road_signs
 import grapeseed_facade_letters
 import grapeseed_shop_boards
 import grapeseed_mascot
+import grapeseed_painted_planks
 import grapeseed_low_fences
 import grapeseed_privacy_fences
 import grapeseed_picket_fences
@@ -42,6 +43,7 @@ LIVE = (
     / PACK_ID
 )
 FIXED = (
+    *grapeseed_painted_planks.NAMES,
     *grapeseed_low_fences.NAMES,
     *grapeseed_privacy_fences.NAMES,
     *grapeseed_picket_fences.NAMES,
@@ -55,6 +57,7 @@ FIXED = (
     *grapeseed_utility_fixtures.NAMES,
 )
 STAGES = (
+    ("painted-planks", grapeseed_painted_planks),
     ("low-fences", grapeseed_low_fences),
     ("privacy-fences", grapeseed_privacy_fences),
     ("picket-fences", grapeseed_picket_fences),
@@ -169,7 +172,7 @@ def build(output):
                 meshes[name] = mesh
                 entry.update(triangles=mesh.triangles(), authored_shape=description)
             atlas_width = 1024
-            if module in (grapeseed_mascot, grapeseed_station_fixtures, grapeseed_hanging_shoes, grapeseed_utility_fixtures):
+            if module in (grapeseed_mascot, grapeseed_station_fixtures, grapeseed_hanging_shoes, grapeseed_utility_fixtures, grapeseed_painted_planks):
                 atlas_width = 256
             elif module in (grapeseed_picket_fences, grapeseed_privacy_fences, grapeseed_low_fences):
                 atlas_width = 512
@@ -185,6 +188,7 @@ def build(output):
                     grapeseed_picket_fences,
                     grapeseed_privacy_fences,
                     grapeseed_low_fences,
+                    grapeseed_painted_planks,
                     grapeseed_paperco_machines,
                     grapeseed_hanging_shoes,
                 )
