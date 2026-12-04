@@ -1,15 +1,15 @@
 """Fitted store displays, garden containers, garden sculpture and timber stock."""
 
-from math import cos, sin
+from math import sin
 
 from PIL import Image
 
 from grapeseed_garden_bench_plants.geometry import (
-    PALETTE, color, position, pot_finish
+    PALETTE, color, pot_finish
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
-from . import bear, bert, birdbath, dark_planter, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter, pallet_pots, soil_barrel, soil_stacks, wire_racks, wood_shelves
+from . import bear, bert, birdbath, dark_planter, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter, pallet_pots, soil_barrel, soil_stacks, trimmed_hedge, wire_racks, wood_shelves
 from model_geometry import Mesh
 
 OWNER = "42Grapeseed"
@@ -76,26 +76,6 @@ def wood_panels(m,name,props,art):
     return m,(0,0,128,256,0,0,128,256),canvas
 
 
-def hedge(m):
-    x,y,_=position(63,224,0)
-    for i in range(22):
-        a=i*2.399963
-        z=.14+(i//5)*.164
-        r=(.236 if z<.70 else .143)*(.8+.21*cos(i))
-        m.ellipsoid(x+r*cos(a),y+r*sin(a),z,.24,.221,.19,color("leaf_dark"),7,2)
-    m.frustum(x,y,0,.31,.36,.25,color("leaf_dark"),9)
-
-
-FITS = {
-    5:(1.230,1.221,1.032,0,0,-.052,0), 6:(1.206,1.242,1.051,0,.021,.015,-.014),
-    8:(1.165,1.180,.870,0,0,.052,0), 9:(1.288,1.042,.901,0,0,-.022,.052),
-    38:(1.106,1.164,1.115,-.115,-.115,-.004,-.007),
-    39:(1.082,1.163,1.115,-.115,-.115,-.015,-.004),
-    40:(1.091,1.024,1.163,-.016,-.016,0,0),
-    46:(1.132,1.132,1.107,0,-.033,-.118,-.037),
-}
-
-
 def make(owner,name,props,values,image,materials,art):
     if owner!=OWNER or name not in NAMES:
         return None
@@ -130,16 +110,9 @@ def make(owner,name,props,values,image,materials,art):
     elif n in soil_stacks.STACKS:
         return soil_stacks.make(name,values,image,materials)
     elif n==46:
-        hedge(m)
-        description="Rounded multi-volume box hedge with planted base and source foliage"
-    else:
-        m,values,image=wood_panels(m,name,props,art)
-        description="Joined two-cell layered timber stock with finite safety rail and slatted base"
-    if name!=BEAR and n in FITS:
-        sx,sy,sz,dx,dy,tx,ty=FITS[n]
-        def fitted(x,y,z):
-            return x*sx+dx+z*tx,y*sy+dy+z*ty,z*sz
-        m.faces=[([fitted(*p) for p in points],k,uv) for points,k,uv in m.faces]
+        return trimmed_hedge.make(values,image,materials)
+    m,values,image=wood_panels(m,name,props,art)
+    description="Joined two-cell layered timber stock with finite safety rail and slatted base"
     for key,rgb in FINISHES.items():
         if color(key) not in materials:
             materials[color(key)] = pot_finish(key,rgb) if key in (
