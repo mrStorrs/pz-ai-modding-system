@@ -9,7 +9,7 @@ from grapeseed_garden_bench_plants.geometry import (
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
-from . import bear, bert, flower_display, gnome_stock, mounted
+from . import bear, bert, flower_display, gnome_stock, mounted, pale_planter
 from model_geometry import Mesh
 
 OWNER = "42Grapeseed"
@@ -343,7 +343,9 @@ def make(owner,name,props,values,image,materials,art):
         return mounted.make(name,values,image,art,materials)
     elif n in (10,11,12):
         return flower_display.make(name,props,values,image,materials)
-    elif n in (13,14,15,*range(24,30)):
+    elif n in pale_planter.OFFSETS:
+        return pale_planter.make(name,values,image,art,materials)
+    elif n in range(24,30):
         roots=wood_planter(m,n)
         description="Timber planter with recessed soil, a supported plant and separate board trim"
     elif n==30:

@@ -9,6 +9,7 @@ from .source import SOURCE, verify_crop
 NAMES = tuple(SOURCE)
 
 SOURCE_MEMBERS = {
+    "location_garden_goods_01_15": ("location_garden_goods_01_13", "location_garden_goods_01_15"),
     'location_garden_goods_01_48': ('location_garden_goods_01_49', 'location_garden_goods_01_48'),
     'location_garden_goods_01_49': ('location_garden_goods_01_49', 'location_garden_goods_01_48'),
     'location_garden_goods_01_50': ('location_garden_goods_01_50', 'location_garden_goods_01_51'),
