@@ -33,7 +33,40 @@ GROUPS = {
     "robin_wallspecial01": (*CORNICE_INDICES, *BORDER_INDICES, *SKIRTING_INDICES),
     "robin_stair01": (*range(6), *range(8, 14)),
 }
-NAMES = {f"{sheet}_{i}" for sheet, group in GROUPS.items() for i in group}
+# These roof pieces use the same metalwork at different packed elevations.
+ROOF_ELEVATIONS = {
+    "robin_roof01": {
+        2: (0, 1),
+        11: (12, 13),
+        19: (20, 21),
+        26: (24, 25),
+        33: (32, 34, 35, 36, 37),
+        43: (40, 41, 42, 45),
+    },
+    "robin_roof_01a": {
+        2: (0, 1),
+        10: (8, 9),
+        19: (20, 21),
+        27: (28, 29),
+        35: (36, 37),
+        43: (44, 45),
+        50: (48, 49),
+        58: (56, 57),
+        65: (64, 66, 67, 68, 69),
+        73: (72, 74, 75, 76, 77),
+        83: (80, 81, 82, 85),
+        92: (88, 89, 90, 93),
+    },
+}
+ROOF_DONORS = {
+    f"{sheet}_{variant}": f"{sheet}_{donor}"
+    for sheet, groups in ROOF_ELEVATIONS.items()
+    for donor, variants in groups.items()
+    for variant in variants
+}
+NAMES = {
+    f"{sheet}_{i}" for sheet, group in GROUPS.items() for i in group
+} | ROOF_DONORS.keys()
 SKYLIGHTS = {6: 96, 7: 128, 22: 128, 23: 96}
 
 
@@ -625,6 +658,25 @@ def make(owner, name, props, values, image, images, source_art):
         return None
     sheet, raw_index = name.rsplit("_", 1)
     index = int(raw_index)
+    if name in ROOF_DONORS:
+        donor = ROOF_DONORS[name]
+        donor_values, donor_image = source_art[donor]
+        # Two sprites end at the canvas boundary, clipping the matching bargeboard.
+        if (
+            values[4] != donor_values[4]
+            or image.tobytes() != donor_image.crop((0, 0, *image.size)).tobytes()
+        ):
+            raise ValueError(f"Roof artwork differs from elevation donor for {name}")
+        donor_index = int(donor.rsplit("_", 1)[1])
+        if sheet == "robin_roof01":
+            mesh, description = roof_panel(
+                donor_index, donor_values, donor_image, donor, images
+            )
+        else:
+            mesh, description = roof_trim(
+                donor_index, props, donor_values, donor_image, donor, images
+            )
+        return mesh.transformed(dz=(donor_values[5] - values[5]) / K), description
     if sheet == "robin_furniture01":
         if index in (9, 11, 13, 15):
             return dresser_contents(index, values, image, images)
