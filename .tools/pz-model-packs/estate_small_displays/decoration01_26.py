@@ -143,7 +143,7 @@ def _box(bounds, material):
 
 def _case_shell(bounds, materials):
     x0, x1, y0, y1, z0, z1 = bounds
-    cavity_y0, cavity_y1 = y0 + 0.037, y1 - 0.035
+    cavity_y0, cavity_y1 = y0 + 0.037, y0 + (y1 - y0) * 0.48
     cavity_z0, cavity_z1 = z0 + 0.020, z1 - 0.037
     cavity_x = x1 - 0.040
     mesh = Mesh()
@@ -491,8 +491,91 @@ def _scene(name, image, images):
         pieces = [(label, _mirror_mesh(part)) for label, part in pieces]
     from projected_solid_finish import finish_source_surfaces
 
-    finish_source_surfaces(mesh, canvas, images, PREFIX + name + "_finish_")
-    return mesh, pieces, palette
+    def accept(key, pixel):
+        red, green, blue, alpha = pixel
+        if alpha != 255:
+            return False
+        if key.endswith(mats["body"]):
+            return green > red * 1.45 and blue > red * 1.25
+        if key.endswith(mats["black"]):
+            return max(red, green, blue) < 54
+        if key.endswith(mats["label"]):
+            return min(red, green, blue) > 130
+        if key.endswith(mats["accent"]) or key.endswith(mats["button"]):
+            return red > green * 1.15 and blue > green * 1.15
+        return True
+
+    finish_source_surfaces(
+        mesh, canvas, images, prefix + "finish_", accept_source_pixel=accept
+    )
+    # Rectify the painted stripe from an unobstructed strip across the deck.
+    ref = image if facing == "E" else image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    key = prefix + "striped_deck"
+    field = Image.new("RGBA", (48, 24))
+    for i in range(48):
+        for j in range(24):
+            x = 10 + j % 3
+            offset = (i + 0.5) / 48
+            sy = (
+                round(19.5 - (x - 12) * 0.5 + (offset - 0.19) * 27)
+                if 0.11 < offset < 0.30
+                else round(17 - (x - 12) * 0.5)
+            )
+            sample = ref.getpixel((x, sy))
+            assert sample[3] == 255
+            field.putpixel((i, j), sample)
+    images[key] = field
+    for i, (points, mat, uv) in enumerate(mesh.faces):
+        if mat.endswith("observed_" + mats["body"]):
+            coords = [
+                (x, y) if facing == "E" else (y - 1 / 64, x + 1 / 64)
+                for x, y, z in points
+            ]
+            mesh.faces[i] = (
+                points,
+                key,
+                [((x - x0) / (x1 - x0), (y - y0) / (y1 - y0)) for x, y in coords],
+            )
+    side_key = prefix + "teal_shell_return"
+    side = Image.new("RGBA", (32, 10))
+    for i in range(side.width):
+        x = 9 + (i % 5) * 2
+        for j in range(side.height):
+            y = round(19.8 + x * 0.5 + j * 0.78)
+            pixel = ref.getpixel((x, y))
+            if pixel[3] < 255 or not pixel[1] > pixel[0] * 1.35:
+                pixel = ref.getpixel((11, 33))
+            assert pixel[3] == 255
+            side.putpixel((i, j), pixel)
+    images[side_key] = side
+    for i, (points, mat, uv) in enumerate(mesh.faces):
+        if mat not in {
+            prefix + "finish_inferred_" + mats[k] for k in ("side", "dark_body")
+        }:
+            continue
+        if max(z for _, _, z in points) == min(z for _, _, z in points):
+            continue
+        coords = [
+            (x, y, z) if facing == "E" else (y - 1 / 64, x + 1 / 64, z)
+            for x, y, z in points
+        ]
+        axis = (
+            1
+            if max(x for x, _, _ in coords) - min(x for x, _, _ in coords) < 1e-7
+            else 0
+        )
+        low, high = (y0, y1) if axis else (x0, x1)
+        mesh.faces[i] = (
+            points,
+            side_key,
+            [
+                ((q[axis] - low) / (high - low), (CASE_TOP - q[2]) / CASE_HEIGHT)
+                for q in coords
+            ],
+        )
+    # Clear the desk backboard and the cable leading to its control pad.
+    dx, dy = (-0.045, 0.11) if facing == "S" else (0.11, -0.045)
+    return mesh.transformed(0, dx=dx, dy=dy), pieces, palette
 
 
 def make(owner, name, props, values, image, images, source_art=None):
