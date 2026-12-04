@@ -971,9 +971,9 @@
     },
     "cjsCommunityTilePack3DModels": {
       "source": "cjsCommunityTilePack3DModels",
-      "review_commit": "419309ca04b7afba2a3e66e3db0b0f8ef93eaba3",
-      "installed_commit": "419309ca04b7afba2a3e66e3db0b0f8ef93eaba3",
-      "runtime": "30 Cathaya junkyard reconstructions and industrial additions pending in-game confirmation",
+      "review_commit": "778ae368fde97c9f8a6f848f52c663c351679318",
+      "installed_commit": "778ae368fde97c9f8a6f848f52c663c351679318",
+      "runtime": "Cathaya junk piles, industrial additions and six scrap cars pending in-game confirmation",
       "families": {
         "96afe2a80cc2": {
           "label": "DylansClutter01 / Desk Lamp",
@@ -1927,6 +1927,56 @@
             ".runtime/cathaya-live-render/support-final.log"
           ],
           "review_commit": "851e46c6dd5cb569339659715a63c4b1689d14a7"
+        },
+        "0ba24c7e60be": {
+          "label": "junkyard_singles_ddd_tk_01",
+          "sprites": [
+            "junkyard_singles_ddd_tk_01_0",
+            "junkyard_singles_ddd_tk_01_1",
+            "junkyard_singles_ddd_tk_01_2",
+            "junkyard_singles_ddd_tk_01_24",
+            "junkyard_singles_ddd_tk_01_25",
+            "junkyard_singles_ddd_tk_01_26",
+            "junkyard_singles_ddd_tk_01_27",
+            "junkyard_singles_ddd_tk_01_28",
+            "junkyard_singles_ddd_tk_01_3",
+            "junkyard_singles_ddd_tk_01_32",
+            "junkyard_singles_ddd_tk_01_33",
+            "junkyard_singles_ddd_tk_01_34",
+            "junkyard_singles_ddd_tk_01_35",
+            "junkyard_singles_ddd_tk_01_36",
+            "junkyard_singles_ddd_tk_01_4"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/cathaya-wrecks/assembled.jpg"
+          ],
+          "review_commit": "778ae368fde97c9f8a6f848f52c663c351679318"
+        },
+        "ab737be3588b": {
+          "label": "junkyard_singles_ddd_tk_02",
+          "sprites": [
+            "junkyard_singles_ddd_tk_02_16",
+            "junkyard_singles_ddd_tk_02_17",
+            "junkyard_singles_ddd_tk_02_18",
+            "junkyard_singles_ddd_tk_02_19",
+            "junkyard_singles_ddd_tk_02_20",
+            "junkyard_singles_ddd_tk_02_32",
+            "junkyard_singles_ddd_tk_02_33",
+            "junkyard_singles_ddd_tk_02_34",
+            "junkyard_singles_ddd_tk_02_35",
+            "junkyard_singles_ddd_tk_02_36",
+            "junkyard_singles_ddd_tk_02_40",
+            "junkyard_singles_ddd_tk_02_41",
+            "junkyard_singles_ddd_tk_02_42",
+            "junkyard_singles_ddd_tk_02_43",
+            "junkyard_singles_ddd_tk_02_44"
+          ],
+          "status": "reviewed",
+          "evidence": [
+            ".runtime/cathaya-wrecks/assembled.jpg"
+          ],
+          "review_commit": "778ae368fde97c9f8a6f848f52c663c351679318"
         }
       },
       "companion_mods": [
