@@ -9,7 +9,7 @@ from grapeseed_garden_bench_plants.geometry import (
 )
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from mesh_clip import partition
-from . import bear, bert, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter
+from . import bear, bert, dark_planter, flower_display, gnome_stock, mounted, nursery_pallet, pale_planter
 from model_geometry import Mesh
 
 OWNER = "42Grapeseed"
@@ -47,27 +47,6 @@ def stock_pallet(m, sx=.47,sy=.44, z=0):
     for j in range(6):
         y=-sy+(2*sy/6)*j
         box(m,-sx-.008,sx+.008,y+.003,y+(2*sy/6)-.004,z+.069,z+.119,"pale_wood")
-
-
-def wood_planter(m,n):
-    h=.674 if n<16 else .585
-    center=position(64,219,0)
-    x,y=center[:2]
-    a=.428 if n!=24 else .451
-    b=.425
-    key="pale_wood" if n<16 else "wood_grain"
-    box(m,x-a,x+a,y-b,y+b,0,.084,key)
-    for p in (-1,1):
-        box(m,x-a-.013,x+a+.013,y+p*b-.037,y+p*b+.037,.073,h-.018,key)
-        box(m,x+p*a-.036,x+p*a+.036,y-b+.024,y+b-.024,.076,h-.019,key)
-        box(m,x-a-.018,x+a+.018,y+p*b-.051,y+p*b+.051,h-.069,h+.013,key)
-        box(m,x+p*a-.050,x+p*a+.050,y-b+.039,y+b-.039,h-.071,h+.012,key)
-        if n>=24:
-            for q in (-1,1):
-                box(m,x+p*a-.039,x+p*a+.039,y+q*b-.041,y+q*b+.041,0,h+.018,"stave")
-    box(m,x-a+.041,x+a-.041,y-b+.041,y+b-.041,.064,h-.090,"earth")
-    u,v=screen((x,y,h-.09))
-    return [(x,y,h-.09,.34,u,v)]
 
 
 def barrel(m):
@@ -327,8 +306,7 @@ def make(owner,name,props,values,image,materials,art):
     elif n in pale_planter.OFFSETS:
         return pale_planter.make(name,values,image,art,materials)
     elif n in range(24,30):
-        roots=wood_planter(m,n)
-        description="Timber planter with recessed soil, a supported plant and separate board trim"
+        return dark_planter.make(name,values,image,art,materials)
     elif n==30:
         barrel(m)
         description="Seated timber barrel with rolled liner, three metal hoops and recessed dirt"
