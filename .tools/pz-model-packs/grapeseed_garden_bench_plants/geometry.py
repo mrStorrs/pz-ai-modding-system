@@ -397,6 +397,9 @@ def make(owner,name,props,values,image,materials,art):
     if n==16:
         from .broadleaf import make as broadleaf
         return broadleaf(name,values,image,materials)
+    if n in (17,18):
+        from .multistem import make as multistem
+        return multistem(name,values,image,materials)
     if n in POTS:
         raised=masonry(m,n) if 32<=n<=35 else 0
         roots=[plant_pot(m,POTS[n],raised)]

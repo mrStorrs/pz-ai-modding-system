@@ -15,6 +15,7 @@ from source_fit import K
 
 
 DIGESTS = {
+    "d_plants_1_64":"ae7b25fbd13bf44c0c6a69b3d1a90afca509216bb86d4f10f2744e848ba087e0",
     "vegetation_indoor_01_33":"1cb43fefbec5a70fb11d00ad9fda7358dce0e3abf917fd4da5e7c881f49c9011",
     "vegetation_indoor_01_34":"6e12a52ddac643d3227d27d005a8849f15d16ef0ff9d4691f60d9664f0060e82",
     "vegetation_indoor_01_35":"0b04c8813b0848b2f418a7ffcb5624df9ee5f9e30cb5f47cd216bafa5281fdfd",
