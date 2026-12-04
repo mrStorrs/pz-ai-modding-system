@@ -178,7 +178,15 @@ with `width-coordinate`; apply the pixel-center conversion exactly once.
   color and strength of wear. Compare lids, vertical streaks, chipped edges,
   hems and ground-contact grime separately across all modeled sides. Sample
   the appropriate material from source facings and keep cleaner variants distinct.
-  Smooth color noise alone cannot reproduce a localized stain or worn edge.
+  Follow a recognizable source mark onto the same physical part in each available
+  facing. Inspect plain panels and curved surfaces for copied vents, bolts or
+  repeating streaks. Smooth color noise alone cannot reproduce a localized stain.
+- For individual-sprite batch sheets run `compare_furniture.py BEFORE_REPO
+  AFTER_PACK OUTPUT --batch RECIPE --revision PRE_EDIT_COMMIT --art SOURCE_PACK`.
+  The JSON recipe contains a title and a designs object mapping each label to its
+  ordered sprite IDs. Its first sprite goes on the design sheet and additional
+  facings go on the variant sheet. Keep the recipe and baseline SHA with the
+  evidence. Verify multi-piece furniture as a complete assembly as well.
 - A high source fit only proves the outline. A model of textured boxes, or
   one whose hidden faces reuse stretched front art, fails review. Model the
   parts that define the object (drawers, pulls, latches, open crates, legs).

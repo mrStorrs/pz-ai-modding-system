@@ -69,7 +69,7 @@ def main(
             for i, name in enumerate(
                 sorted(names, key=lambda n: int(n.rsplit("_", 1)[1]))
             ):
-                variants[key[:-1] + (f"variant {i+1}", key[-1])] = [name]
+                variants[key[:-1] + (f"variant {i + 1}", key[-1])] = [name]
     chosen = {}
     for key, names in sorted(
         variants.items(),
@@ -126,7 +126,9 @@ def main(
                     (before / "42.22/media/models" / (name + ".obj")).is_file()
                     for name in names
                 ):
-                    draw.text((col * 220 + 56, y + 104), "No baseline model", fill="white")
+                    draw.text(
+                        (col * 220 + 56, y + 104), "No baseline model", fill="white"
+                    )
                     continue
                 mesh, atlas = assemble(root, names)
                 sheet.paste(render(mesh.transformed(deg), atlas, rear), (col * 220, y))
@@ -145,7 +147,7 @@ def main(
                 " / ".join(key) + " / " + ", ".join(n.rsplit("_", 1)[1] for n in names),
                 fill="white",
             )
-        sheet.save(output / f"{start//5:02d}.png")
+        sheet.save(output / f"{start // 5:02d}.png")
     (output / "comparisons.json").write_text(
         json.dumps(
             [{"label": list(key), "sprites": names} for key, names in entries], indent=2
@@ -169,7 +171,23 @@ if __name__ == "__main__":
     parser.add_argument("--sheet-prefix", action="append", default=[])
     parser.add_argument("--every-facing", action="store_true")
     parser.add_argument("--sprite", action="append", default=[])
+    parser.add_argument(
+        "--batch",
+        type=Path,
+        help="JSON with title and designs mapping labels to ordered sprite IDs; first sprite represents the design",
+    )
+    parser.add_argument(
+        "--revision", help="Pre-edit Git revision in the before repository"
+    )
+    parser.add_argument("--art", type=Path, help="Source texture pack for the batch")
     args = parser.parse_args()
+    if args.batch:
+        if not args.revision or not args.art:
+            parser.error("--batch requires --revision and --art")
+        from batch_views import batch
+
+        batch(args)
+        raise SystemExit(0)
     main(
         args.before,
         args.after,
