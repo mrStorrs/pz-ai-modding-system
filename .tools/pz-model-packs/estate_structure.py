@@ -5,6 +5,7 @@ import math
 from statistics import median
 
 from PIL import Image
+from estate_awnings import FACINGS as AWNING_FACINGS, make as awning
 from map_door_models import K, profile_mesh, rectify
 from model_geometry import Mesh
 from source_assets import tiledefs
@@ -18,6 +19,7 @@ GROUPS = {
         46, 47, 50, 51, 52, 53, 54, 58, 59, 60, 61, 62, 63, 65, 73,
         83, 84, 91, 92,
     ),
+    "robin_decoration01": tuple(AWNING_FACINGS),
     "robin_stair01": (*range(6), *range(8, 14)),
 }
 NAMES = {f"{sheet}_{i}" for sheet, group in GROUPS.items() for i in group}
@@ -222,6 +224,8 @@ def make(owner, name, props, values, image, images, source_art):
         return None
     sheet, raw_index = name.rsplit("_", 1)
     index = int(raw_index)
+    if sheet == "robin_decoration01":
+        return awning(index, source_art, images, source_uv), "Striped shop awning with a scalloped fabric valance and wall brackets"
     if sheet == "robin_roof01":
         return roof_panel(index, values, image, name, images)
     if sheet == "robin_roof_01a":
