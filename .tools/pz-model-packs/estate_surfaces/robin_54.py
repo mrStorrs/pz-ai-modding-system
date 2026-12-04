@@ -121,7 +121,7 @@ def _tangent(facing):
 def _board(mesh, facing, spec, source_key, wood_key):
     n0 = WALL_BACK
     n1 = BOARD_FRONT
-    tc, zc = _anchor(facing, n1, spec["center_u"], spec["center_v"])
+    tc, zc = _anchor(facing, FRAME_FRONT, spec["inner_u"], spec["inner_v"])
     width, height = spec["inner_width"] + 0.01, spec["inner_height"] + 0.01
     t0, t1 = tc - width / 2, tc + width / 2
     z0, z1 = zc - height / 2, zc + height / 2
