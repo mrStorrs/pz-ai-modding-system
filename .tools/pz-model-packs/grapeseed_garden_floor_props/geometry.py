@@ -2,6 +2,7 @@
 
 import math
 
+import numpy as np
 from PIL import Image
 
 from community_waterbeach_paintings import convex_hull, simplify_closed
@@ -123,6 +124,40 @@ def stone(n, box):
         m.face([a[i], b[j], b[i]], PREFIX + "stone")
         m.face([b[i], b[j], peak], PREFIX + "stone")
     return m
+
+
+def finish_stone_reverse(mesh, name, values, image, images):
+    box = image.getchannel("A").point(lambda alpha: 255 * (alpha >= 200)).getbbox()
+    crop = image.crop(box)
+    samples = [
+        (x, y) for y in range(crop.height) for x in range(crop.width)
+        if crop.getpixel((x, y))[3] >= 200
+    ]
+    field = Image.new("RGBA", crop.size)
+    field.putdata([
+        (*crop.getpixel(point)[:3], 255)
+        for point in nearest_pixels(samples, *crop.size)
+    ])
+    key = name + "_mineral"
+    images[key] = field
+    depths = [x + y for points, _, _ in mesh.faces for x, y, _ in points]
+    middle = (min(depths) + max(depths)) / 2
+    for i, (points, material, _) in enumerate(mesh.faces):
+        if material not in (PREFIX + "stone", PREFIX + "stone_dark"):
+            if name != YARD + "63":
+                continue
+            # The back bevel stretches one cream pixel into bars across the pink rock.
+            a, b, c = np.asarray(points[:3])
+            normal = np.cross(b - a, c - a)
+            if normal[0] + normal[1] >= 0 or normal @ (0.6124, 0.6124, 0.5) > 0.43 * np.linalg.norm(normal):
+                continue
+        uv = []
+        for x, y, z in points:
+            u = 64 + 64 * (x - y) - values[4] - box[0]
+            v = 224 + 32 * (middle + abs(x + y - middle)) - K * z - values[5] - box[1]
+            uv.append((min(1, max(0, (u - 0.5) / (crop.width - 1))),
+                       min(1, max(0, (v - 0.5) / (crop.height - 1)))))
+        mesh.faces[i] = points, key, uv
 
 
 def ball(name, box, values, image, images):
@@ -337,4 +372,6 @@ def make(owner, name, props, values, image, images, source_art=None):
         ]
     if name not in (GARDEN + "36", GARDEN + "37"):
         paint_observed_faces(m, name, values, image, images)
+    if name.startswith(YARD):
+        finish_stone_reverse(m, name, values, image, images)
     return m, label
