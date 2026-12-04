@@ -17,6 +17,7 @@ import grapeseed_road_signs
 import grapeseed_facade_letters
 import grapeseed_shop_boards
 import grapeseed_mascot
+import grapeseed_hanging_shoes
 import grapeseed_paperco_machines
 import grapeseed_station_fixtures
 import grapeseed_utility_fixtures
@@ -38,6 +39,7 @@ LIVE = (
     / PACK_ID
 )
 FIXED = (
+    *grapeseed_hanging_shoes.NAMES,
     *grapeseed_paperco_machines.NAMES,
     *grapeseed_facade_letters.NAMES,
     *grapeseed_shop_boards.NAMES,
@@ -47,6 +49,7 @@ FIXED = (
     *grapeseed_utility_fixtures.NAMES,
 )
 STAGES = (
+    ("hanging-shoes", grapeseed_hanging_shoes),
     ("paperco-machines", grapeseed_paperco_machines),
     ("facade-letters", grapeseed_facade_letters),
     ("shop-boards", grapeseed_shop_boards),
@@ -163,6 +166,7 @@ def build(output):
                 in (
                     grapeseed_mascot,
                     grapeseed_station_fixtures,
+                    grapeseed_hanging_shoes,
                     grapeseed_utility_fixtures,
                 )
                 else 1024,
@@ -173,6 +177,7 @@ def build(output):
                     grapeseed_utility_fixtures,
                     grapeseed_floor_placeables,
                     grapeseed_paperco_machines,
+                    grapeseed_hanging_shoes,
                 )
                 else 16,
             )
