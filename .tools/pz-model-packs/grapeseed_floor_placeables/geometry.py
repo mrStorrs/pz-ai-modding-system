@@ -4,7 +4,7 @@ import math
 
 from PIL import Image
 
-from havenfall_storage01_furniture.paint import paint_observed_faces
+from . import pallet_stack
 from model_geometry import Mesh
 from grapeseed_workshop_drum import make as workshop_drum
 
@@ -21,7 +21,7 @@ PALETTES = {
     "rubber_side": (72, 71, 66),
     "rubber_inner": (45, 45, 45),
 }
-PALLETS = {5: 6, 6: 4, 7: 9, 13: 3, 14: 5, 15: 11}
+PALLETS = pallet_stack.COURSES
 NAMES = tuple(
     f"location_gas_paperco_01_{i}" for i in (*PALLETS, 11, 12, 32, 33, 34, 35, 36, 37)
 )
@@ -35,42 +35,6 @@ def point(u, v, z=0):
 
 def box(m, x0, x1, y0, y1, z0, z1, key):
     m.box(x0, x1, y0, y1, z0, z1, PREFIX + key)
-
-
-def pallets(n, values):
-    m = Mesh()
-    oy = values[5]
-    x0, x1 = -0.476, 0.475
-    y0, y1 = -0.477, 0.476
-    z_top = (224 + 32 * (x0 + y0) - oy) / 78.383666
-    step = z_top / PALLETS[n]
-    for index in range(PALLETS[n]):
-        z = index * step
-        for y in (-0.410, 0.407):
-            box(
-                m,
-                x0 + 0.014,
-                x1 - 0.016,
-                y - 0.057,
-                y + 0.057,
-                z,
-                z + step * 0.23,
-                "deck",
-            )
-        for x in (-0.411, 0, 0.411):
-            box(
-                m,
-                x - 0.057,
-                x + 0.057,
-                y0 + 0.020,
-                y1 - 0.024,
-                z + step * 0.207,
-                z + step * 0.84,
-                "blocks",
-            )
-        for y in (-0.380, -0.189, 0.003, 0.193, 0.380):
-            box(m, x0, x1, y - 0.083, y + 0.088, z + step * 0.79, z + step, "deck")
-    return m
 
 
 def ring(m, x, y, sections, sides, closed):
@@ -204,8 +168,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     for key, rgb in PALETTES.items():
         images[PREFIX + key] = Image.new("RGBA", (1, 1), (*rgb, 255))
     if n in PALLETS:
-        mesh = pallets(n, values)
-        label = "Stacked timber pallets with separated deck boards, runner blocks and open channels"
+        return pallet_stack.make(name,values,image,images)
     elif n in (11, 12):
         return workshop_drum(name, values, image, images)
     else:
@@ -215,5 +178,3 @@ def make(owner, name, props, values, image, images, source_art=None):
             mesh,
             "Stacked rubber tires with hollow centers, thick sidewalls and circumferential tread wear",
         )
-    paint_observed_faces(mesh, name, values, image, images)
-    return mesh, label
