@@ -1,0 +1,90 @@
+"""Rimmed nursery vessels with the fluting, glaze and soil of the original empty pots."""
+
+from functools import cache
+from hashlib import sha256
+from math import cos, sin, tau
+from pathlib import Path
+
+import numpy as np
+
+from grapeseed_garden_shop.nursery_pallet import position
+from grapeseed_garden_shop.pale_planter import finish, filled_field
+from model_geometry import Mesh
+from source_assets import texturepack
+from source_fit import K
+
+
+DIGESTS = {
+    "vegetation_indoor_01_33":"1cb43fefbec5a70fb11d00ad9fda7358dce0e3abf917fd4da5e7c881f49c9011",
+    "vegetation_indoor_01_34":"6e12a52ddac643d3227d27d005a8849f15d16ef0ff9d4691f60d9664f0060e82",
+    "vegetation_foliage_01_1":"300ee9ac8319c212b33803dc20c389840b35da480f8c068eea8b3c9c991082ec",
+}
+
+
+@cache
+def native(name):
+    path = Path("/home/cjstorrs/games/Project Zomboid Linux 42.20.0/game/projectzomboid/media/texturepacks/Tiles2x.pack")
+    _,image = texturepack(path,{name})[name]
+    if sha256(image.tobytes()).hexdigest()!=DIGESTS[name]:
+        raise ValueError(f"Nursery source artwork changed: {name}")
+    return np.asarray(image).astype(int)
+
+
+def pot(kind,origin,materials):
+    stamp = native(f"vegetation_indoor_01_{kind}")
+    y,x = np.where(stamp[:,:,3]>170)
+    source = stamp[y.min():y.max()+1,x.min():x.max()+1]
+    h,w = source.shape[:2]
+    cx = (w-1)/2
+    if kind==33:
+        width,depth,du,dv,height = 1.,1.08,.64,-.45,1.084
+        cv = 43.9
+        levels = ((13.9,0),(15.4,2.3),(18.6,25.8),(19.8,28.1),(19.8,30.1),(17.3,30.1),(16.5,25.7))
+    else:
+        width,depth,du,dv,height = 1.045,1.075,.72,1.44,1.147
+        cv = 40.6
+        levels = ((14.6,0),(15.7,2.0),(18.7,26.5),(18.7,28.0),(16.6,28.0),(16.1,23.6))
+    uc,vc = origin[0]+x.min()+cx+du,origin[1]+y.min()+cv+dv
+    red,green,blue,alpha = source.transpose(2,0,1)
+    earth = (red>green*1.06)&(green>blue*1.08)&(alpha>165)
+    pigment = (alpha>175)&(~earth)
+    wall = filled_field(source,pigment)
+    dirt = filled_field(source,earth)
+    mesh = Mesh()
+    rings = []
+    sides = 14
+    angles = np.arange(sides)*tau/sides
+    for radius,rise in levels:
+        z = height*rise/K
+        rings.append([(*position(uc+width*radius*cos(a),vc-height*rise+.50*depth*radius*sin(a),z),z) for a in angles])
+    key = f"nursery_{kind}_shell"
+    pixels = []
+    for i,((r0,z0),(r1,z1)) in enumerate(zip(levels,levels[1:])):
+        for t in np.linspace(0,1,9):
+            radius = (1-t)*r0+t*r1
+            rise = (1-t)*z0+t*z1
+            row = []
+            for a in np.linspace(0,tau,97):
+                depth = sin(a)
+                if i<len(levels)-3:
+                    depth = abs(depth)
+                elif i==len(levels)-2:
+                    depth = -abs(depth)
+                u = int(np.clip(round(cx+radius*cos(a)),0,w-1))
+                v = int(np.clip(round(cv-rise+.69*radius*depth),0,h-1))
+                row.append(wall[v,u])
+            pixels.append(row)
+        v0,v1 = (i*9+.5)/(9*(len(levels)-1)),(i*9+8.5)/(9*(len(levels)-1))
+        for j in range(sides):
+            k = (j+1)%sides
+            mesh.face((rings[i][j],rings[i][k],rings[i+1][k],rings[i+1][j]),key,
+                      ((j/sides,v0),((j+1)/sides,v0),((j+1)/sides,v1),(j/sides,v1)))
+    materials[key] = finish(np.array(pixels))
+    mesh.face(rings[0][::-1],key,[(.5,.01)]*sides)
+    rad,rise = levels[-1]
+    a,b = np.meshgrid(np.linspace(-1,1,35),np.linspace(-1,1,27))
+    soil = dirt[np.clip(np.rint(cv-rise+.69*rad*b).astype(int),0,h-1),
+                np.clip(np.rint(cx+rad*a).astype(int),0,w-1)]
+    materials[key+"_soil"] = finish(soil)
+    mesh.face(rings[-1],key+"_soil",[(.5+.49*cos(a),.5+.49*sin(a)) for a in angles])
+    return mesh,uc,vc,height*rise
