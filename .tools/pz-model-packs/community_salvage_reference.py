@@ -459,17 +459,11 @@ def boxed_tires(s, idx, values):
 
 
 def generator_table(s, idx, values):
-    from community_junkstacks1 import _cylinder
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_generator_table_pile import make as generator_table_pile
 
-    h = s.box(64, 143, 26, 40, 31, 0, top="metal")
-    for u in (19, 85):
-        x, y, _ = s.point(u, 151, 0)
-        _cylinder(s.mesh, (x, y, 0), (x, y, h), 0.040, 10, values, "yellow", "yellow")
-    h = s.box(58, 139, 53, 51, 3, h, top="lightwood", leftmat="wood", rightmat="wood")
-    h = s.box(56, 83, 40, 40, 45, h)
-    h = s.box(60, 48, 33, 37, 30, h)
-    for u, v in ((45, 27), (64, 23), (57, 32)):
-        s.box(u, v, 8, 9, 8, h, top="tan", leftmat="wood", rightmat="tan")
+    mesh, _ = generator_table_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def tire_dresser(s, idx, values):
@@ -503,23 +497,19 @@ def medical_cart(s, idx, values):
 
 
 def blue_door(s, idx, values):
-    h = s.box(41, 125, 40, 41, 47, 0, top="black")
-    s.box(49, 67, 21, 28, 44, h, top="white", leftmat="white", rightmat="white")
-    s.panel([(48, 31), (97, 3), (104, 154), (55, 183)], 0, 0.038, "blue")
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_blue_door_pile import make as blue_door_pile
+
+    mesh, _ = blue_door_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def shipping_crates(s, idx, values):
-    h = s.box(54, 123, 49, 56, 50, 0, top="wood")
-    h = s.box(54, 78, 48, 55, 45, h, top="wood")
-    h = s.box(46, 49, 28, 25, 29, h, top="tan")
-    for u, v, w, mat in (
-        (46, 29, 9, "maroon"),
-        (61, 23, 8, "tan"),
-        (35, 17, 6, "lightblue"),
-    ):
-        s.box(u, v, w, w, 9, h, top=mat, leftmat=mat, rightmat=mat)
-    for u in (29, 39):
-        s.panel([(u, 63), (u + 5, 65), (u + 3, 174), (u - 2, 172)], 0, 0.04)
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_shipping_crates_pile import make as shipping_crates_pile
+
+    mesh, _ = shipping_crates_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def vent_cabinet(s, idx, values):

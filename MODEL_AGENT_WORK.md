@@ -30,15 +30,12 @@ generators, worst built fit first, three per batch. Method: "Junk piles" in
 `.codex/skills/zomboid-model/references/family-lessons.md`.
 
 Done: 01_45, 01_56, 02_11, 01_60, 01_44, 01_57, 01_34, 01_58, 01_61, 01_63,
-02_50, 01_9, 01_47, 01_27, 02_21.
+02_50, 01_9, 01_47, 01_27, 02_21, 01_50, 02_7, 02_5.
 
 Queue (sprite `DylansJunkstacks<ID>`, current built fit, scene function):
 
 | ID | Fit | Scene |
 |---|---|---|
-| 01_50 | 0.949 | generator_table |
-| 02_7 | ≥0.95 | shipping_crates |
-| 02_5 | ≥0.95 | blue_door |
 | 01_42 | ≥0.95 | flagged_fridge |
 | 01_52 | ≥0.95 | tire_dresser |
 
