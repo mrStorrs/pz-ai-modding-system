@@ -385,6 +385,27 @@ def make(owner,name,props,values,image,materials,art):
     if n==19:
         from .golden_shrub import make as golden_shrub
         return golden_shrub(name,values,image,materials)
+    if n==35:
+        from grapeseed_garden_shop.conifer import make as evergreen
+        from source_fit import source_canvas
+        from .fieldstone import bed
+        m=bed(*art[PREFIX+"33"],materials)
+        dx,dy,_=position(67,222,0)
+        m=m.transformed(dx=dx,dy=dy)
+        donor="location_garden_goods_01_15"
+        crown=evergreen(donor,source_canvas(*art[donor]),materials)
+        m.add(crown.transformed(dz=-27/K))
+        return m,"Clipped evergreen with a dark skirt and stippled shoots in two courses of fieldstone"
+    if n==33:
+        from .multistem import make as multistem
+        from .fieldstone import bed
+        donor=PREFIX+"17"
+        plant,_=multistem(donor,*art[donor],materials)
+        # Original art places this shrub four pixels left and three down.
+        dx,dy,_=position(60,227,0)
+        m=bed(values,image,materials)
+        m.add(plant.transformed(dx=dx,dy=dy))
+        return m,"White nursery pot with four flowering stems in two courses of rough fieldstone"
     if n in POTS:
         raised=masonry(m,n) if 32<=n<=35 else 0
         roots=[plant_pot(m,POTS[n],raised)]
