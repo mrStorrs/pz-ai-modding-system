@@ -7,6 +7,7 @@ from PIL import Image
 from community_waterbeach_paintings import convex_hull, simplify_closed
 from havenfall_storage01_furniture.paint import paint_observed_faces
 from model_geometry import Mesh
+from .ball_finish import ball_texture
 
 OWNER = "42Grapeseed"
 YARD = "location_garden_goods_01_"
@@ -186,68 +187,40 @@ def coiled_hose(n, box):
     return m
 
 
-def ball(n, box):
+def ball(name, box, values, image, images):
     u0, v0, u1, v1 = box
-    radius = (u1 - u0) / 182
-    x, y, _ = position(
-        (u0 + u1) / 2, v1 - radius * (math.hypot(32 * math.sqrt(2), K) - K)
-    )
-    r = radius
-    m = Mesh()
-    key = "white" if n == 36 else "copper"
-    rows = []
-    for j in range(8):
-        theta = math.pi * (j + 0.55) / 8
-        z = r - r * math.cos(theta)
-        rz = r * math.sin(theta)
-        rows.append(
-            [
-                (
-                    x + rz * math.cos(i * math.tau / 16),
-                    y + rz * math.sin(i * math.tau / 16),
-                    z if j else 0,
-                )
-                for i in range(16)
-            ]
+    radius = (u1 - u0) / (128 * math.sqrt(2))
+    x, y, _ = position((u0 + u1) / 2, (v0 + v1) / 2, radius)
+    # Use the painted leather inside the rim, excluding the floor shadow.
+    crop = image.crop((u0 - values[4], v0 - values[5], u1 - values[4], v1 - values[5]))
+    images[name] = ball_texture(crop, name == GARDEN + "36")
+    mesh = Mesh()
+    segments, bands = 16, 8
+
+    def vertex(i, j):
+        latitude = math.pi * (j / bands - 0.5)
+        angle = i * math.tau / segments
+        nx, ny, nz = (
+            math.cos(latitude) * math.cos(angle),
+            math.cos(latitude) * math.sin(angle),
+            math.sin(latitude),
         )
-    ring_shell(m, rows, (key,) * 7)
-    if n == 36:
-        m.faces = [
-            (
-                ps,
-                PREFIX + "charcoal"
-                if len(ps) == 3
-                and (
-                    int(
-                        sum(math.atan2(v - y, u - x) for u, v, _ in ps) * 1.7
-                        + sum(z for _, _, z in ps) * 63
-                    )
-                    % 8
-                    in (2, 3)
-                )
-                else role,
-                uv,
-            )
-            for ps, role, uv in m.faces
-        ]
-    else:
-        for angle in (0, math.pi / 3):
-            seam = Mesh()
-            seam.torus(0, 0, 0, r * 0.991, 0.009, PREFIX + "seam", 16, 4)
-            for ps, key, uv in seam.faces:
-                m.face(
-                    [
-                        (
-                            x + u * math.cos(angle) - z * math.sin(angle),
-                            y + u * math.sin(angle) + z * math.cos(angle),
-                            max(0.010, r - v),
-                        )
-                        for u, v, z in ps
-                    ],
-                    key,
-                    uv,
-                )
-    return m
+        return (
+            (x + radius * nx, y + radius * ny, radius * (1 + nz)),
+            (i / segments, j / bands),
+            (nx, ny, nz),
+        )
+
+    for j in range(bands):
+        for i in range(segments):
+            corners = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
+            if j == 0:
+                corners.pop(1)
+            elif j == bands - 1:
+                corners.pop(2)
+            pts, uv, normals = zip(*(vertex(k, t) for k, t in corners))
+            mesh.face(pts, name, uv, normals)
+    return mesh
 
 
 def corrugated(n, box):
@@ -366,7 +339,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         m = stone(n, box)
         label = "Individually fitted solid rock with original dashes and varied exposed facets"
     elif n in (36, 37):
-        m = ball(n, box)
+        m = ball(name, box, values, image, images)
         label = "Grounded round garden ball with a patterned curved surface and original colors"
     elif n < 44:
         m = coiled_hose(n, box)
@@ -390,5 +363,6 @@ def make(owner, name, props, values, image, images, source_art=None):
             )
             for ps, key, uv in m.faces
         ]
-    paint_observed_faces(m, name, values, image, images)
+    if name not in (GARDEN + "36", GARDEN + "37"):
+        paint_observed_faces(m, name, values, image, images)
     return m, label

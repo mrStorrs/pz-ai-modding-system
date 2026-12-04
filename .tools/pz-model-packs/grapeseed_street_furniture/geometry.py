@@ -106,7 +106,7 @@ def tube_box(m, lo, hi, section, body, endcap):
         m.face([a[i], a[j], b[j], b[i]], PREFIX + body)
 
 
-def mailbox_seat(m, xyz, size, west, flag):
+def mailbox_seat(m, xyz, size, facing, materials):
     x, y, z = xyz
     l = 0.302 * size
     w = 0.161 * size
@@ -150,34 +150,83 @@ def mailbox_seat(m, xyz, size, west, flag):
         ),
         "post",
     )
-    if flag:
-        add(
-            shell,
-            (
-                l * 0.17,
-                l * 0.26,
-                w - 0.010 * size,
-                w + 0.018 * size,
-                0.043 * size,
-                0.237 * size,
-            ),
-            "flag",
-        )
-        add(
-            shell,
-            (
-                -l * 0.047,
-                l * 0.257,
-                w - 0.009 * size,
-                w + 0.016 * size,
-                0.198 * size,
-                0.247 * size,
-            ),
-            "flag",
-        )
-    if west:
-        reflect(shell)
-    m.add(shell.transformed(dx=x, dy=y, dz=z))
+    # The pivot and the tab both sit toward the hinged door at the -X end.
+    add(
+        shell,
+        (
+            -l * 0.79,
+            -l * 0.69,
+            w - 0.009 * size,
+            w + 0.028 * size,
+            0.041 * size,
+            0.278 * size,
+        ),
+        "flag",
+    )
+    add(
+        shell,
+        (
+            -l * 0.77,
+            -l * 0.32,
+            w - 0.008 * size,
+            w + 0.026 * size,
+            0.224 * size,
+            0.277 * size,
+        ),
+        "flag",
+    )
+    textured = Mesh()
+    for points, key, uv in shell.faces:
+        role = key.removeprefix(PREFIX)
+        if role in ("metal", "mold"):
+            if len({p[0] for p in points}) == 1:
+                role = "door" if points[0][0] < 0 else "end"
+                uv = [
+                    (0.5 + py / (2 * w), 1 - pz / (0.264 * size))
+                    for px, py, pz in points
+                ]
+            else:
+                role = "shell"
+                uv = [
+                    (max(0, min(1, 0.5 + px / (2 * l))), 1 - pz / (0.264 * size))
+                    for px, py, pz in points
+                ]
+        textured.face(points, materials.get(role, key), uv)
+    m.add(textured.transformed(degrees=(180, -90, 0, 90)[facing], dx=x, dy=y, dz=z))
+
+
+def mailbox_materials(n, image, images):
+    # Each sprite has one of four camera facings, including an offset trimmed sprite.
+    art = image.crop(
+        image.getchannel("A").point(lambda a: 255 if a >= 128 else 0).getbbox()
+    )
+    facing = n % 4
+    if facing % 2:
+        art = art.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+
+    def swatch(box):
+        return art.crop(box).convert("RGB").convert("RGBA")
+
+    start = 10
+    end = 17 if facing == 1 else 26
+    field = Image.new("RGBA", (end - start, 19))
+    for u in range(field.width):
+        x = start + u
+        y = round((x - 8) * 0.5) + 1 + (3 if facing == 3 else 0)
+        for v in range(field.height):
+            field.putpixel((u, v), art.getpixel((x, y + v))[:3] + (255,))
+    flag_x, flag_y = ((36, 9), (22, 18), (3, 11), (14, 1))[facing]
+    post_x = 13 if facing < 2 else 15
+    samples = {
+        "shell": field,
+        "end": field.crop((1, 6, 5, 10)) if facing < 2 else swatch((32, 23, 36, 26)),
+        "door": swatch((32, 23, 36, 26)) if facing < 2 else field.crop((1, 6, 5, 10)),
+        "post": swatch((post_x, 35, post_x + 3, art.height - 4)),
+        "flag": swatch((flag_x, flag_y, flag_x + 1, flag_y + 2)),
+    }
+    keys = {role: f"{SHEET}{n}_{role}" for role in samples}
+    images.update({keys[role]: patch for role, patch in samples.items()})
+    return keys
 
 
 def mailbox(n, values, image, images):
@@ -209,19 +258,16 @@ def mailbox(n, values, image, images):
         ),
         "post",
     )
-    west = n in (19, 21, 23, 25, 27, 29, 31)
-    red = [(u, v) for u, v, r, g, b in head if r > g + 35 and g < b + 35 and r > b + 31]
-    flag = bool(red and len(red) < len(head) * 0.34)
-    mailbox_seat(m, (head_x, head_y, h), size, west, flag)
-    # Hidden sides inherit the cabinet hue from its visible door and roof.
-    rgb = [(r, g, b) for u, v, r, g, b in head if top + 3 <= v <= head_v - 4]
-    color = tuple(int(median(values)) for values in zip(*rgb))
-    finish = f"{PREFIX}mailbox_{n}"
-    images[finish] = Image.new("RGBA", (1, 1), (*color, 255))
-    m.faces = [
-        (points, finish if key in {PREFIX + "metal", PREFIX + "mold"} else key, uv)
-        for points, key, uv in m.faces
-    ]
+    materials = mailbox_materials(n, image, images)
+    for i, (points, _, uv) in enumerate(m.faces):
+        across = 0 if len({p[0] for p in points}) > 1 else 1
+        center = (foot_x, foot_y)[across]
+        uv = [
+            (0.5 + (p[across] - center) / (2 * radius), 1 - p[2] / (h + 0.012))
+            for p in points
+        ]
+        m.faces[i] = points, materials["post"], [(max(0, min(1, u)), v) for u, v in uv]
+    mailbox_seat(m, (head_x, head_y, h), size, n % 4, materials)
     return m
 
 
@@ -446,6 +492,6 @@ def make(owner, name, props, values, image, images, source_art=None):
         from grapeseed_floor_placeables.geometry import tire_finish
 
         tire_finish(m, name, image, images)
-    else:
+    elif n >= 32:
         paint_observed_faces(m, name, values, image, images)
     return m, description

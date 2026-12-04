@@ -143,7 +143,9 @@ def render_group(label, name, art, old, new):
     scale = min(
         min((w - 20) / (hi - lo)[0], (h - 20) / (hi - lo)[1]) for lo, hi in bounds
     )
-    src = ref.crop(ref.getbbox())
+    # Low-alpha atlas bleed can be a full tile away from the object.
+    visible = ref.getchannel("A").point(lambda a: 255 if a >= 24 else 0).getbbox()
+    src = ref.crop(visible or ref.getbbox())
     factor = art[name][0][-2] / 128
     scale = min(scale, (w - 20) * factor / src.width, (h - 20) * factor / src.height)
     src = src.resize(
