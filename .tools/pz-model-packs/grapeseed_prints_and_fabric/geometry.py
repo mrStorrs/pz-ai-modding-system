@@ -6,6 +6,7 @@ from PIL import Image
 
 from community_waterbeach_paintings import convex_hull, simplify_closed
 from havenfall_storage01_furniture.paint import paint_observed_faces
+from nearest_pixels import nearest_pixels
 from mesh_clip import partition
 from model_geometry import Mesh
 
@@ -164,8 +165,8 @@ def flag(m, canvas, left, west):
         for j in range(2):
             a = [back[i][j], back[i + 1][j], back[i + 1][j + 1], back[i][j + 1]]
             b = [front[i][j], front[i + 1][j], front[i + 1][j + 1], front[i][j + 1]]
-            m.face(a[::-1][:3], PREFIX + "cloth")
-            m.face([a[3], a[1], a[0]], PREFIX + "cloth")
+            m.face(a[::-1][:3], PREFIX + "cloth_reverse")
+            m.face([a[3], a[1], a[0]], PREFIX + "cloth_reverse")
             m.face(b[:3], PREFIX + "cloth")
             m.face([b[0], b[2], b[3]], PREFIX + "cloth")
     ix = (
@@ -195,6 +196,65 @@ def layer(source_art, group, west, gx=0, gy=0, wide=False):
             original, (offset + values[4] + 64 * (x - y), values[5] + 32 * (x + y))
         )
     return image, offset
+
+
+def bound_book(name, values, image, images):
+    thick = name == WALL + "15"
+    height_px = 7 if thick else 2
+    left = (0, 9)
+    far = (18, 0)
+    near = (26, 22)
+    right = (44, 13)
+    z = 0.87 + height_px / K
+    top = [
+        floor_point(u + values[4], v + values[5], z)
+        for u, v in (left, near, right, far)
+    ]
+    bottom = [(x, y, 0.87) for x, y, _ in top]
+    key = PREFIX + name
+    # Keep the cover lettering on its native pixel grid, including the 2 px paperback edge.
+    pixels = image.load()
+    w, h = image.size
+    seeds = [(x, y) for y in range(h) for x in range(w) if pixels[x, y][3] >= 128]
+    field = Image.new("RGBA", (w, h))
+    field.putdata([pixels[x, y][:3] + (255,) for x, y in nearest_pixels(seeds, w, h)])
+    images[key] = field
+
+    def uv(points):
+        return [
+            (max(0, min(1, (u - 0.5) / (w - 1))), max(0, min(1, (v - 0.5) / (h - 1))))
+            for u, v in points
+        ]
+
+    mesh = Mesh()
+    loop = [left, near, right, far]
+    mesh.face(top[::-1], key, uv(loop[::-1]))
+    mesh.face(bottom, key, uv([(1, 10), (3, 11), (3, 12), (1, 11)]))
+    mesh.face(
+        [top[0], top[1], bottom[1], bottom[0]],
+        key,
+        uv(
+            [left, near, (near[0], near[1] + height_px), (left[0], left[1] + height_px)]
+        ),
+    )
+    # The sloping source edge alternates paper and binding within one pixel.
+    # Sample vertically inside it to keep the cover lips parallel to the pages.
+    page_rows = (
+        [pixels[1, 10]] + [pixels[27, y] for y in range(22, 28)] + [pixels[1, 16]]
+        if thick
+        else [pixels[26, 21], pixels[27, 22], pixels[27, 22], pixels[26, 23]]
+    )
+    pages = Image.new("RGBA", (1, len(page_rows)))
+    pages.putdata([color[:3] + (255,) for color in page_rows])
+    images[key + "_pages"] = pages
+    for i in range(1, 4):
+        j = (i + 1) % 4
+        mesh.face(
+            [top[i], top[j], bottom[j], bottom[i]],
+            key + "_pages",
+            [(0, 0), (1, 0), (1, 1), (0, 1)],
+        )
+    return mesh, "Hardback with source cover, printed spine, and exposed paper edges"
 
 
 def flat_object(name, values, image, role):
@@ -230,6 +290,8 @@ def make(owner, name, props, values, image, images, source_art=None):
         return None
     for role, rgb in PALETTE.items():
         images[PREFIX + role] = Image.new("RGBA", (1, 1), (*rgb, 255))
+    if name in (WALL + "14", WALL + "15"):
+        return bound_book(name, values, image, images)
     if name in BOOKS or name in RUGS:
         role = "rug" if name in RUGS else "cover"
         m = flat_object(name, values, image, role)
@@ -255,5 +317,16 @@ def make(owner, name, props, values, image, images, source_art=None):
             "flag": "Thin supported cloth flag with folded depth and original printed panels",
             "panel": "Thin supported plaque with original lettering and physical backing",
         }[kind]
+    # Both sides of dyed cloth share the print. Bake them from its printed side,
+    # then restore each rear triangle's outward winding and matching UV order.
+    cloth_reverse = [
+        i for i, (_, role, _) in enumerate(m.faces) if role == PREFIX + "cloth_reverse"
+    ]
+    for i in cloth_reverse:
+        points, _, uv = m.faces[i]
+        m.faces[i] = points[::-1], PREFIX + "cloth", uv[::-1]
     paint_observed_faces(m, name, values, image, images)
+    for i in cloth_reverse:
+        points, material, uv = m.faces[i]
+        m.faces[i] = points[::-1], material, uv[::-1]
     return m, label
