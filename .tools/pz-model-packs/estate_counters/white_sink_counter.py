@@ -97,8 +97,8 @@ def _prism(mesh, cx, cy, rx, ry, corner, z0, z1, mat):
 
 def _counter_shell(mesh, counter, back_y, metal, inside, floor, rim):
     cx, cy = 0, 0.018
-    bottom = _ring(cx, 0, 0.485, 0.325, 0.018, 0.760)
-    deck = _ring(cx, 0, 0.485, 0.325, 0.018, 0.893)
+    bottom = _ring(cx, 0, 0.4999, 0.3099, 0.001, 0.760)
+    deck = _ring(cx, 0, 0.4999, 0.3099, 0.001, 0.893)
     for ring in (bottom, deck):
         for i in (0, 1, 2, 7):
             x, y, z = ring[i]
@@ -199,25 +199,15 @@ def _plate(mesh, images, source, name, ring_mat):
                 points.extend(((x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)))
     hull = _hull(points)
 
-    plate_rgb = _color(source, (0, 185, 128, 256), "rim")
-    texture = Image.new("RGBA", (128, 71), plate_rgb + (255,))
-    raw = source.crop((0, 185, 128, 256)).convert("RGBA")
-    output = texture.load()
-    original = raw.load()
-    for y in range(71):
-        for x in range(128):
-            color = original[x, y]
-            if (x, y + 185) in component:
-                output[x, y] = color[:3] + (255,)
-            elif color[3] and any(
-                (x + dx, y + 185 + dy) in component
-                for dx in range(-3, 4)
-                for dy in range(-3, 4)
-            ):
-                a = color[3] / 255
-                output[x, y] = tuple(
-                    round(color[i] * a + plate_rgb[i] * (1 - a)) for i in range(3)
-                ) + (255,)
+    texture = Image.new("RGBA",(128,71))
+    for sx in range(128):
+        for sy in range(185,256):
+            r,g,b,alpha=source.getpixel((sx,sy))
+            if alpha<=51 or not any((sx+dx,sy+dy) in component for dx,dy in ((0,0),(1,0),(-1,0),(0,1),(0,-1))):
+                continue
+            coverage=(alpha-51)/204
+            if not coverage:continue
+            texture.putpixel((sx,sy-185),(r,g,b,round(255*coverage)))
     texture_key = PREFIX + name + "_plate_photo"
     images[texture_key] = texture
 
@@ -229,43 +219,19 @@ def _plate(mesh, images, source, name, ring_mat):
         y = -(sx - 64) / 128 + (sy - 224 + K * z) / 64
         top.append((x, y, z))
         bottom.append((x, y, 0.0))
-        uv.append((sx / 128, (sy - 185) / 71))
+        uv.append(((sx-.5)/127, (sy-185-.5)/70))
 
     for i in range(1, len(top) - 1):
         mesh.face([top[0], top[i], top[i + 1]], texture_key, [uv[0], uv[i], uv[i + 1]])
-        mesh.face([bottom[0], bottom[i + 1], bottom[i]], PREFIX + "plate_edge")
+        mesh.face([bottom[0], bottom[i + 1], bottom[i]], texture_key, [uv[0], uv[i+1], uv[i]])
     for i in range(len(top)):
         j = (i + 1) % len(top)
-        mesh.face([bottom[i], bottom[j], top[j], top[i]], PREFIX + "plate_edge")
+        mesh.face([bottom[i], bottom[j], top[j], top[i]], texture_key, [uv[i], uv[j], uv[j], uv[i]])
     for sx, sy in PLATE_RINGS[name]:
         z = 0.019
         x = (sx - 64) / 128 + (sy - 224 + K * z) / 64
         y = -(sx - 64) / 128 + (sy - 224 + K * z) / 64
         mesh.torus(x, y, z, 0.046, 0.009, ring_mat, sides=12, rings=4)
-
-
-ORIENTATION_SHIFTS = {
-    "N": (-11.5, 14.5),
-    "E": (-11.0, -10.8),
-    "S": (9.2, -10.8),
-    "W": (9.5, 14.5),
-}
-
-
-def _orient(mesh, facing):
-    angle = math.radians(TURNS[facing])
-    c, s = math.cos(angle), math.sin(angle)
-    # Measured whole-object art anchors differ by orientation in the source sheet.
-    shift_u, shift_v = ORIENTATION_SHIFTS[facing]
-    tx = shift_u / 128 + shift_v / 64
-    ty = -shift_u / 128 + shift_v / 64
-    for i, (points, mat, uv) in enumerate(mesh.faces):
-        mesh.faces[i] = (
-            [(c * x - s * y + tx, s * x + c * y + ty, z) for x, y, z in points],
-            mat,
-            uv,
-        )
-    return mesh
 
 
 def _source_color_canvas(source, whole, kind):
@@ -309,25 +275,21 @@ def make(owner, name, props, values, image, images, source_art=None):
     rim = _material(images, name + "_rim", rim_rgb)
     drain = _material(images, name + "_drain", tuple(max(0, c - 38) for c in basin_rgb))
     chrome = _material(images, name + "_chrome", chrome_rgb)
-    _material(images, "plate_edge", (57, 64, 65))
     plate_fitting = _material(images, name + "_plate_fitting", chrome_rgb)
 
     plate = Mesh()
     _plate(plate, images, source, name, plate_fitting)
     mesh = Mesh()
 
-    # The visible lower casing ends at different source heights by Facing.
-    # Its rear plane meets the corresponding wall edge in rendered tile space.
-    lower_z = {"N": 0.577, "E": 0.334, "S": 0.334, "W": 0.577}[facing]
-    back_y = {"N": -0.183, "E": -0.245, "S": -0.259, "W": -0.199}[facing]
-    front_y = 0.105
+    lower_z = 0.55
+    back_y, front_y = -.3099, .306
     _prism(
         mesh,
         0.0,
         (back_y + front_y) / 2,
-        0.360,
+        0.495,
         (front_y - back_y) / 2,
-        0.030,
+        0.003,
         lower_z,
         0.770,
         cabinet,
@@ -337,37 +299,31 @@ def make(owner, name, props, values, image, images, source_art=None):
     _counter_shell(mesh, counter, min(back_y, -0.225), rim, basin_wall, basin_floor, rim)
     mesh.box(-0.052, 0.052, -0.024, 0.006, 0.853, 0.861, chrome)
     mesh.box(-0.040, 0.040, -0.019, 0.001, 0.860, 0.863, drain)
-    shift_u, shift_v = ORIENTATION_SHIFTS[facing]
-    if facing in {"S", "N"}:
-        support_y = (
-            -0.5 - (-shift_u / 128 + shift_v / 64)
-            if facing == "S"
-            else -0.5 + (-shift_u / 128 + shift_v / 64)
-        )
-    else:
-        support_y = (
-            -0.5 - (shift_u / 128 + shift_v / 64)
-            if facing == "E"
-            else -0.5 + (shift_u / 128 + shift_v / 64)
-        )
-    mesh.box(-0.29, 0.29, support_y, back_y + 0.014, lower_z + 0.04, 0.745, cabinet)
-
     # Source-visible raised silver mixer and short dark control at the central rim.
-    _cylinder(mesh, 0.0, 0.245, 0.888, 0.024, 0.060, chrome, 10)
-    _rod(mesh, (0.0, 0.245, 0.943), (0.0, 0.245, 1.160), 0.015, chrome, 10)
-    _rod(mesh, (0.0, 0.245, 1.160), (0.0, 0.190, 1.200), 0.015, chrome, 10)
-    _rod(mesh, (0.0, 0.190, 1.200), (0.0, 0.045, 1.200), 0.015, chrome, 10)
-    _rod(mesh, (0.0, 0.045, 1.200), (0.0, 0.015, 1.174), 0.013, chrome, 10)
-    for point in (
-        (0.0, 0.245, 1.160),
-        (0.0, 0.190, 1.200),
-        (0.0, 0.045, 1.200),
-        (0.0, 0.015, 1.174),
-    ):
-        mesh.ellipsoid(*point, 0.015, 0.015, 0.015, chrome, sides=8, rings=4)
-    _rod(mesh, (0.0, -0.190, 0.898), (0.0, -0.130, 0.898), 0.011, drain, 8)
-
-    mesh = _orient(mesh, facing)
+    x = -.088
+    faucet_y = -.1755
+    _cylinder(mesh,x,faucet_y,1.003,.019,.026,chrome)
+    path=[(x,faucet_y,1.018),(x,faucet_y,1.204),(x,faucet_y+.027,1.235),
+          (x,faucet_y+.145,1.235),(x,faucet_y+.171,1.213)]
+    for a,b in zip(path,path[1:]):
+        _rod(mesh,a,b,.015,chrome,8)
+    for point in path[1:-1]:
+        mesh.ellipsoid(*point,.015,.015,.015,chrome,sides=8,rings=3)
+    for side in (-1,1):
+        arm_x=x+side*.112
+        _cylinder(mesh,arm_x,faucet_y,1.002,.017,.040,chrome)
+        _rod(mesh,(arm_x,faucet_y,1.037),(arm_x+side*.044,faucet_y,1.055),.011,chrome,8)
+    donor=_canvas(source_art["robin_cooking01_50"][1],source_art["robin_cooking01_50"][0])
+    samples={
+        counter: ((30,146),(52,157),(49,159),(27,148)),
+        rim: ((38,139),(65,152),(65,159),(38,146)),
+        basin_wall: ((59,128),(68,132),(68,137),(59,133)),
+        basin_floor: ((58,141),(69,146),(65,148),(54,143)),
+        cabinet: ((31,159),(51,169),(51,178),(31,168)),
+    }
+    for key,(tl,tr,br,bl) in samples.items():
+        images[key]=donor.transform((24,16),Image.Transform.QUAD,(*tl,*bl,*br,*tr),Image.Resampling.NEAREST).convert("RGB").convert("RGBA")
+    mesh=mesh.transformed(dy=-.19).transformed(TURNS[facing])
     mesh.faces = plate.faces + mesh.faces
     return (
         mesh,
