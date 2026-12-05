@@ -141,6 +141,14 @@ class Builder:
         self.keys = {}
         for key, color in self.colors.items():
             self._image(images, key, Image.new("RGBA", (16, 16), color + (255,)))
+        # Keep the dark powder coat on end panels and the back, including its mottling.
+        sample_x = values[4] + (8 if self.facing == "N" else image.width - 20)
+        dark_patch = src.crop((sample_x, values[5]+52, sample_x+12, values[5]+64))
+        pixels = [p for p in dark_patch.getdata() if p[3] == 255 and max(p[:3]) < 85]
+        if len(pixels) >= 16:
+            finish = Image.new("RGBA", (12,12))
+            finish.putdata([pixels[i % len(pixels)] for i in range(144)])
+            images[self.keys["side"]] = finish
         self._image(
             images,
             "sideart",
@@ -370,9 +378,10 @@ def _counter(b):
     # Closed carcass sits on the floor; the original stone cap is a separate slab.
     grille_z0, grille_z1 = 0.040, 0.280
     aperture = (y0 + 0.075, y1 - 0.075, grille_z0 + 0.018, grille_z1 - 0.018, 0.14)
-    b.box((x0, x1, y0, y1, 0, BODY_TOP), "side", None, aperture, "teal")
+    b.box((x0+0.010, x1-0.008, y0+0.008, y1-0.008, 0, 0.035), "side")
+    b.box((x0, x1, y0, y1, 0.034, BODY_TOP), "side", None, aperture, "teal")
     # Three shallow service drawers with long raised pulls and small ochre labels.
-    for z0, z1 in ((0.602, 0.752), (0.462, 0.612), (0.322, 0.472)):
+    for z0, z1 in ((0.617, 0.763), (0.469, 0.612), (0.321, 0.464)):
         b.box((x1 - 0.003, x1 + 0.018, y0 + 0.035, y1 - 0.035, z0, z1), "teal")
         # The reference pulls are narrow rounded bars, not broad flat drawer strips.
         b.segment(
@@ -398,14 +407,14 @@ def _counter(b):
     for i in range(9):
         y = lo + (hi - lo) * (i + 0.5) / 9
         b.segment(
-            (x1 + 0.022, y - 0.070, z0 + 0.025),
-            (x1 + 0.022, y + 0.070, z1 - 0.025),
+            (x1 + 0.022, min(hi, y + 0.070), z0 + 0.025),
+            (x1 + 0.022, max(lo, y - 0.070), z1 - 0.025),
             0.009,
             "louver",
             6,
         )
     b.box(
-        (x1 + 0.015, x1 + 0.040, y1 - 0.22, y1 - 0.065, z0 + 0.052, z0 + 0.078),
+        (x1 + 0.015, x1 + 0.040, y1 - 0.26, y1 - 0.065, z1 - 0.029, z1 - 0.003),
         "orange",
     )
     # Thick light stone worktop with a source-projected sampled top finish.
