@@ -78,7 +78,7 @@ def project(point):
     )
 
 
-def crate(mesh, extent, wood, picture, shadow, soil):
+def crate(mesh, extent, wood, picture, shadow, soil, finish_reverse=False):
     a, b = extent, extent - 0.027
     mesh.box(-a, a, -a, a, 0, 0.061, wood)
     mesh.box(-b, b, -b, b, 0.056, 0.088, wood)
@@ -123,6 +123,8 @@ def crate(mesh, extent, wood, picture, shadow, soil):
         ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])
         if material == wood and nx + ny > 1e-7:
             mesh.faces[i] = (points, picture, [project(p) for p in points])
+        elif finish_reverse and material == wood and nx + ny < -1e-7:
+            mesh.faces[i] = (points, picture, [project((-x,-y,z)) for x,y,z in points])
     mesh.box(
         -inside - 0.007,
         inside + 0.007,
@@ -311,6 +313,16 @@ def foliage(mesh, name, image, values, extent, images):
                 paint,
             )
 
+    rose_colors = {
+        "robin_garden01_35": (223, 136, 58),
+        "robin_garden01_36": (63, 112, 202),
+        "robin_garden01_37": (142, 92, 175),
+        "robin_garden02_26": (194, 84, 106),
+        "robin_garden02_28": (71, 153, 168),
+    }
+    if name in rose_colors:
+        fill_roses(mesh, images, name, rose_colors[name], extent, rise, stem, canopy)
+        return
     for index, (x, y, z, color, _, area) in enumerate(flowers):
         if name in ("robin_garden01_39", "robin_garden02_27"):
             size = min(0.120, 0.073 + sqrt(area) * 0.004)
@@ -338,6 +350,25 @@ def foliage(mesh, name, image, values, extent, images):
 
     if not shrub:
         add_blooms(mesh, images, name, extent, rise, stem, canopy)
+
+
+def fill_roses(mesh, images, name, color, extent, rise, stem, canopy):
+    paints = [swatch(images, name, "petal_" + str(i), shade(color, gain))
+              for i, gain in enumerate((0.74, 0.97, 1.18))]
+    for n in range(25):
+        angle = n * 2.399963
+        x = extent * ((n%5-2)*0.39 + 0.06*cos(angle))
+        y = extent * ((n//5-2)*0.39 + 0.06*sin(angle))
+        height = rise * (0.81 - 0.29*((x/extent)**2 + (y/extent)**2) + 0.08*sin(angle))
+        z = SOIL_Z + height
+        mesh.segment((0.8*x,0.8*y,SOIL_Z-0.008),(x,y,z),0.007,stem,4)
+        for side in (-1,1):
+            blade(mesh,(x,y,z-0.07),angle+side,0.106,0.036,side,canopy)
+        for j in range(5):
+            theta = angle+j*2*pi/5
+            mesh.ellipsoid(x+0.039*cos(theta),y+0.039*sin(theta),z+0.008*sin(theta),
+                           0.043,0.040,0.034,paints[(n+j)%3],5,2)
+        mesh.ellipsoid(x,y,z+0.027,0.030,0.029,0.032,paints[n%2],5,2)
 
 
 def add_blooms(mesh, images, name, extent, rise, stem, canopy):
@@ -387,7 +418,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     wood, picture, shadow = source_wood(name, image, values, images)
     soil = swatch(images, name, "soil", (47, 43, 31))
     mesh = Mesh()
-    crate(mesh, extent, wood, picture, shadow, soil)
+    crate(mesh, extent, wood, picture, shadow, soil, name in {"robin_garden01_35","robin_garden01_36","robin_garden01_37","robin_garden02_26","robin_garden02_28"})
     foliage(mesh, name, image, values, extent - 0.012, images)
     return (
         mesh,
