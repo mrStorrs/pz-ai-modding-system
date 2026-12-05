@@ -874,6 +874,8 @@ def build(owner, update=False, output=None):
     }
     art = {}
     art_needed = set(needed)
+    if owner == "Estate 39":
+        art_needed.update(f"robin_light_on_{i}" for i in (*range(4), *range(8, 12), *range(24, 28)))
     if owner == "Roccos_Tiles":
         art_needed.update(
             "Roccos_Tiles_Plants_03_" + str(i) for i in (0, 1, 4, 5, 8, 9, 12, 13)
@@ -1885,6 +1887,20 @@ def build(owner, update=False, output=None):
             art,
             meshes,
         )
+        lamp_stems = set()
+        if owner == "Estate 39":
+            from estate_powered_lamps import lamp_pages
+            lamps = lamp_pages(art, lambda name: visual_properties[name])
+            lamp_names = {name for _, _, group in lamps for name, _ in group}
+            named = [(stem, atlas, [(n, m) for n, m in group if n not in lamp_names])
+                     for stem, atlas, group in named]
+            named = [entry for entry in named if entry[2]]
+            for stem, atlas, group in lamps:
+                lamp_stems.add(stem)
+                for name, mesh in group:
+                    meshes[name] = mesh
+                    records[name]["triangles"] = mesh.triangles()
+                named.append((stem, atlas, group))
         named_models = {n for _, _, group in named for n, _ in group}
         numbered = {n: m for n, m in meshes.items() if n not in named_models}
         items = list(numbered.items())
@@ -2063,6 +2079,7 @@ def build(owner, update=False, output=None):
             start += count
             page += 1
         for stem, atlas, group in named:
+            has_powered_glass = stem in lamp_stems
             stem = write_atlas_page(owner, assets, stem, atlas.image)
             atlas_bytes += sum(
                 max(1, atlas.image.width >> level)
@@ -2072,6 +2089,7 @@ def build(owner, update=False, output=None):
             )
             (assets / f"{stem}.mtl").write_text(
                 f"newmtl atlas\nKd 1 1 1\nd 1\nmap_Kd {stem}.png\n"
+                + (f"newmtl powered_glass\nKe 1 1 1\nmap_Kd {stem}.png\n" if has_powered_glass else "")
             )
             for name, mesh in group:
                 path = assets / (name + ".obj")
