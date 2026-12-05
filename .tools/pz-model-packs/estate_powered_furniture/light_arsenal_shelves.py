@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 
+import numpy as np
 from PIL import Image
 
 from estate_tabletop.light_jukebox_m1t1 import project_front
@@ -87,57 +88,6 @@ def tube_path(mesh, points, radius, material, sides=8):
         tube(mesh, start, end, radius, material, sides)
 
 
-def rifle(mesh, y, shelf_top, shift_x=0.0):
-    """A compact firearm form stored along the rack's source-visible depth axis."""
-    part = Mesh()
-    z = shelf_top + 0.023
-    add_box(
-        part,
-        (0.064, 0.152, y - 0.108, y - 0.043, z - 0.027, z + 0.046),
-        "dark",
-        top="shadow",
-        side="black",
-    )
-    add_box(
-        part,
-        (0.055, 0.177, y - 0.047, y + 0.040, z + 0.008, z + 0.066),
-        "frame",
-        top="light",
-        side="dark",
-    )
-    add_box(part, (0.135, 0.158, y + 0.023, y + 0.132, z + 0.031, z + 0.047), "dark")
-    add_box(
-        part,
-        (0.049, 0.110, y - 0.010, y + 0.025, z - 0.031, z + 0.014),
-        "dark",
-        side="black",
-    )
-    mesh.add(part.transformed(dx=shift_x))
-
-
-def slanted_teal_panel(mesh, y0, y1, z0, z1):
-    """Closed shallow equipment panel; the upper edge leans into the rack."""
-    xback, xfront = 0.125, 0.205
-    lower_back = [
-        (xback, y0, z0),
-        (xback, y1, z0),
-        (xback, y1, z1 - 0.018),
-        (xback, y0, z1 - 0.018),
-    ]
-    upper_front = [
-        (xfront, y0 + 0.032, z0 + 0.012),
-        (xfront, y1 + 0.032, z0 + 0.012),
-        (xfront, y1 - 0.014, z1),
-        (xfront, y0 - 0.014, z1),
-    ]
-    mesh.face(list(reversed(lower_back)), "teal")
-    mesh.face(upper_front, "teal")
-    mesh.face([lower_back[0], lower_back[1], upper_front[1], upper_front[0]], "frame")
-    mesh.face([lower_back[1], lower_back[2], upper_front[2], upper_front[1]], "brass")
-    mesh.face([lower_back[2], lower_back[3], upper_front[3], upper_front[2]], "frame")
-    mesh.face([lower_back[3], lower_back[0], upper_front[0], upper_front[3]], "dark")
-
-
 def add_rack(mesh):
     x0, x1 = -0.2251, 0.2169
     y0, y1 = -0.6587, 0.2751
@@ -189,21 +139,10 @@ def add_rack(mesh):
                 "fascia",
                 top="steel",
             )
-        # Three observed repeated gear forms occupy each shelf level.
-        for y in (-0.505, -0.245, 0.015):
-            rifle(mesh, y, top + 0.002, 0.060)
-        # One teal equipment face is repeated at the far end of each level.
-        slanted_teal_panel(mesh, 0.105, 0.252, top - 0.002, top + 0.13)
-        # Narrow compartment dividers leave actual open bays between gear.
-        for y in (-0.37, -0.105):
-            add_box(
-                mesh,
-                (x0 + 0.018, x1 - 0.025, y, y + 0.012, top - 0.003, top + 0.13),
-                "frame",
-                top="light",
-                front="mid",
-                side="dark",
-            )
+        for i, y in enumerate((-0.55, -0.32, -0.09, 0.14)):
+            finish = "stock_white" if i % 2 == 0 else "stock_teal"
+            add_box(mesh, (x0 + 0.035, x1 - 0.035, y, y + 0.041, top, top + 0.19),
+                    "brass", top="light", front=finish, back=finish)
     # Only perimeter rails cross the top; the source has open air between them.
     for y in (y0 - 0.002, y1 - 0.016):
         add_box(
@@ -313,22 +252,6 @@ def add_cabinet(mesh):
         (px, 0.240, 0.115),
     ]
     tube_path(mesh, (path[0], path[1], path[4], *path[5:]), 0.008, "teal", 6)
-    # A low steel outrigger is attached to the cabinet and carries the short teal line.
-    add_box(
-        mesh,
-        (-0.332, x0 + 0.100, y1 - 0.018, y1 + 0.018, 0.195, 0.235),
-        "frame",
-        top="light",
-        front="teal",
-    )
-    tube(
-        mesh,
-        (-0.322, y1 + 0.020, 0.219),
-        (x0 + 0.090, y1 + 0.020, 0.219),
-        0.006,
-        "teal",
-        8,
-    )
     # Exposed cabinet-side bands and real mounting feet preserve its base contour.
     for z in (0.13, 0.235):
         add_box(
@@ -366,12 +289,30 @@ def make(owner, name, props, values, image, images, source_art=None):
     ).hexdigest()
     if digest != expected_hash:
         raise ValueError("Approved source artwork changed: " + name)
+    pixels = np.asarray(crop).astype(np.int32)
     materials = {}
     for material, color in RGB.items():
         key = PREFIX + name.rsplit("_", 1)[1] + "_" + material
         materials[material] = key
         if key not in images:
-            images[key] = Image.new("RGBA", (8, 8), color + (255,))
+            distance = np.sum((pixels[:, :, :3] - color) ** 2, axis=2)
+            distance[pixels[:, :, 3] < 200] = 200000
+            windows = np.lib.stride_tricks.sliding_window_view(distance, (6, 6))
+            y, x = np.unravel_index(windows.mean(axis=(-1, -2)).argmin(), windows.shape[:2])
+            sample = pixels[y:y + 6, x:x + 6, :3].copy()
+            sample[distance[y:y + 6, x:x + 6] > 3800] = color
+            finish = color + (sample - sample.mean(axis=(0, 1))) * 0.65
+            images[key] = Image.fromarray(np.clip(finish, 0, 255).astype(np.uint8)).convert("RGBA")
+    # Rectify each equipment label from the unobstructed top row.
+    reference = source_art[NAMES[0]][1]
+    for label, corners in (
+        ("stock_white", ((12,25), (12,36), (32,46), (32,35))),
+        ("stock_teal", ((27,17), (27,27), (46,37), (46,27))),
+    ):
+        key = PREFIX + label
+        images[key] = reference.transform((24, 14), Image.Transform.QUAD, sum(corners, ()), Image.Resampling.NEAREST)
+        images[key].putalpha(255)
+        materials[label] = key
     if facing == "E":
         offset, angle = (0.0625, -0.0625), -90
     else:
@@ -394,5 +335,5 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError("Triangle budget exceeded: " + str(mesh.triangles()))
     return (
         mesh,
-        "Four-tier open steel gear rack joined to a two-door teal-piped equipment cabinet, with repeated stored firearm-like gear and real shelf bays",
+        "Four-tier open steel gear rack joined to a two-door teal-piped equipment cabinet, with alternating white and teal labeled stock in four open shelf bays",
     )
