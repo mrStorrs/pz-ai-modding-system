@@ -58,7 +58,7 @@ def source_texture(name, source_art, images):
     padded = Image.new("RGBA", (256, 384), fallback + (255,))
     padded.alpha_composite(canvas, (PAD, PAD))
     padded.putalpha(255)
-    images[key] = padded if name.endswith("_32") else ImageEnhance.Brightness(padded).enhance(1.25)
+    images[key] = padded if name.endswith(("_32","_33")) else ImageEnhance.Brightness(padded).enhance(1.25)
     return key
 
 
@@ -162,7 +162,7 @@ def map_screen(point, depth_sum):
     )
 
 
-def leaf_mesh(outline, depth_sum, material, thickness, crown, slope, rear):
+def leaf_mesh(outline, depth_sum, material, thickness, crown, slope, rear, aquatic=False):
     """Build a closed, slightly cupped leaf with a raised midrib surface."""
     center2 = (
         sum(p[0] for p in outline) / len(outline),
@@ -170,6 +170,8 @@ def leaf_mesh(outline, depth_sum, material, thickness, crown, slope, rear):
     )
     center = map_screen(center2, depth_sum)
     normal = (0.5, 0.5, (K / 64) / math.sqrt(2 + (K / 64) ** 2))
+    if aquatic:
+        normal = (0, 0, 1)
     norm = math.sqrt(sum(v * v for v in normal))
     normal = tuple(v / norm for v in normal)
 
@@ -177,6 +179,8 @@ def leaf_mesh(outline, depth_sum, material, thickness, crown, slope, rear):
         u, v = point
         lateral = (u - center2[0]) * slope
         rise = (v - center2[1]) * (abs(slope) * 0.65 - 0.013)
+        if aquatic:
+            rise = (v - center2[1]) * 0.029
         return map_screen(point, depth_sum + lateral + rise)
 
     edge = [tilted(point) for point in outline]
@@ -594,13 +598,18 @@ def add_plant(
         )
         slope = 0.016 * math.sin(index * 2.39 + 0.5)
         blade, attach = leaf_mesh(
-            outline, leaf_depth, material, leaf_thickness, leaf_bulge, slope, rear
+            outline, leaf_depth, material, leaf_thickness, leaf_bulge, slope, rear, leaves is LEAVES_33
         )
         mesh.add(blade)
         # Every stalk begins inside the modeled soil/water fill and overlaps its blade base.
+        stalk_base = root
+        if leaves is LEAVES_33:
+            dx, dy = attach[0]-0.225, attach[1]-0.225
+            factor = min(1, 0.184 / max(0.001,math.hypot(dx,dy)))
+            stalk_base = (0.225+dx*factor, 0.225+dy*factor, soil_z)
         mesh.add(
             tube_between(
-                root,
+                stalk_base,
                 (attach[0], attach[1], attach[2] + 0.012),
                 stem_radius,
                 stem,
@@ -778,7 +787,29 @@ def make(owner, name, props, values, image, images, source_art=None):
         add_planter32(mesh, material, finishes)
         description = "Broad cream planter with brown rim, recessed soil, eight individually supported broad green leaves and stalks"
     else:
-        add_planter33(mesh, material, _planter_finishes(name, images, True))
+        finishes = _planter_finishes(name, images, True)
+        ceramic, rear, stem, fill = finishes
+        # One full frontal blossom repeats around the circumference without pinching its petals.
+        tile = Image.new("RGBA",(22,32))
+        for x in range(tile.width):
+            px = 15+x
+            curve = round(2*((px-32)/17)**2)
+            for y in range(tile.height):
+                tile.putpixel((x,y),image.getpixel((px,65+y-curve))[:3]+(255,))
+        wrap = Image.new("RGBA",(tile.width*6,tile.height))
+        for i in range(6):
+            wrap.paste(tile,(i*tile.width,0))
+        images[ceramic] = wrap
+        # Keep the reflected water colors without baking the upright stems into the surface.
+        water = Image.new("RGBA",(32,12))
+        for row in range(water.height):
+            y = 56 + row//2
+            reflection = [image.getpixel((x,y)) for x in range(10,58)]
+            reflection = [c for c in reflection if c[3]==255 and c[2]>=c[1] and c[2]>c[0]*1.25]
+            for x in range(water.width):
+                water.putpixel((x,row),reflection[x*(len(reflection)-1)//(water.width-1)])
+        images[fill] = water
+        add_planter33(mesh, material, finishes)
         description = "Round floral ceramic planter with brown rim, visible blue water, and ten compact individually supported oval leaves"
     output = project_material(mesh, material)
     if output.triangles() > 5000:
