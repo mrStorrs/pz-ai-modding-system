@@ -770,6 +770,31 @@ def _bud_shrub(
     flower_color=None,
     fine=False,
 ):
+    if fine and seed in (5601,5801):
+        span = 0.46 if seed == 5601 else 0.41
+        tall = 1.14 if seed == 5601 else 1.0
+        for i in range(17):
+            theta = i*2.399963
+            radius = span*math.sqrt((i+0.5)/17)
+            h = tall*(1-0.53*(radius/span)**2)
+            x,y,z = root
+            top = (x+radius*math.cos(theta),y+radius*math.sin(theta),z+h)
+            _rod(mesh,root,top,0.009,materials["bark"],4)
+            for j in range(5):
+                t = 0.23+0.15*j
+                anchor = tuple(a+(b-a)*t for a,b in zip(root,top))
+                az = theta+j*2.40
+                tip = (anchor[0]+0.115*math.cos(az),anchor[1]+0.115*math.sin(az),anchor[2]+0.115)
+                _rod(mesh,anchor,tip,0.005,materials["bark"],3)
+                if j in (1,2):
+                    fork = (anchor[0]-0.097*math.cos(az),anchor[1]-0.097*math.sin(az),anchor[2]+0.087)
+                    _rod(mesh,anchor,fork,0.004,materials["bark"],3)
+                    _leaf(mesh,fork,0.085,0.034,az+2.8,materials["petal"+str(i%3)],0.010)
+                for k in range(2):
+                    q = tuple(a+(b-a)*(0.52+0.46*k) for a,b in zip(anchor,tip))
+                    _leaf(mesh,q,0.094,0.039,az+k*2.4,materials["petal"+str((i+j+k)%3)],0.009)
+                mesh.ellipsoid(*tip,0.037,0.035,0.047,materials["petal"+str(j%3)],4,2)
+        return
     rng = random.Random(seed)
     x0, y0, x1, y1 = bounds
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
@@ -1187,22 +1212,20 @@ def _pot_plant_group(mesh, name, mats):
             count=65,
             fine=True,
         )
-        small = _screen_xy(79, 228, 0)
+        small = _screen_xy(86, 235, 0)
         top2, soil2 = _lathe_pot(
             mesh, small[:2], 0, 0.26, 0.12, mats["wood"], mats["soil"], sides=12
         )
-        centers = [(77, 204, 0.033), (88, 209, 0.032), (82, 216, 0.030)]
-        _sunflower_plant(
-            mesh,
-            soil2,
-            top2,
-            228,
-            centers,
-            (72, 205, 92, 226),
-            mats,
-            5602,
-            leaf_count=16,
-        )
+        x,y,z = soil2
+        for i in range(3):
+            theta=i*2.399963
+            h=0.19+0.036*(i%3)
+            tip=(x+0.09*math.cos(theta),y+0.09*math.sin(theta),z+h)
+            _rod(mesh,soil2,tip,0.006,mats["darkgreen"],4)
+            for j in range(3):
+                attach=tuple(a+(b-a)*(0.27+0.19*j) for a,b in zip(soil2,tip))
+                _leaf(mesh,attach,0.067,0.025,theta+j*2,mats["green"])
+            _flower(mesh,tip,0.066,mats["yellow"],mats["bark"],petals=8,upright=True,heading=0.50*math.sin(theta))
     elif name.endswith("57"):
         left = _screen_xy(37, 234, 0)
         top1, soil1 = _lathe_pot(
@@ -1287,7 +1310,8 @@ def _pot_plant_group(mesh, name, mats):
             mats["wood"],
             mats["soil"],
             sides=14,
-            shape="urn",
+            shape="pot",
+            fill=0.89,
         )
         _bud_shrub(
             mesh,
@@ -1300,21 +1324,21 @@ def _pot_plant_group(mesh, name, mats):
             count=64,
             fine=True,
         )
-        small = _screen_xy(79, 231, 0)
+        small = _screen_xy(83, 238, 0)
         top2, soil2 = _lathe_pot(
             mesh, small[:2], 0, 0.33, 0.13, mats["white"], mats["soil"], sides=11
         )
-        _greenery(
-            mesh,
-            soil2,
-            231,
-            (68, 190, 92, 220),
-            mats,
-            16,
-            5802,
-            (0.06, 0.13),
-            flower_color="orange" if "orange" in mats else "yellow",
-        )
+        x,y,z = soil2
+        for i in range(26):
+            theta=i*2.399963
+            radius=0.126*math.sqrt((i+0.5)/26)
+            tip=(x+radius*math.cos(theta),y+radius*math.sin(theta),z+0.32-0.11*(radius/0.126)**2)
+            _rod(mesh,soil2,tip,0.004,mats["darkgreen"],3)
+            if i%3==0:
+                mesh.ellipsoid(*tip,0.010,0.010,0.013,mats["yellow"],4,2)
+            for j in range(3):
+                anchor=tuple(a+(b-a)*(0.43+0.24*j) for a,b in zip(soil2,tip))
+                _leaf(mesh,anchor,0.041,0.016,theta+j*2,mats["green"])
 
 
 def _sunflower_movedisplay(mesh, name, mats):
@@ -1509,6 +1533,11 @@ def make(owner, name, props, values, image, images, source_art=None):
         images[mats["bench_wood"]] = timber
         _add_florist_bench(mesh, name, mats)
     elif name.endswith(("56", "57", "58")):
+        if name.endswith(("_56","_58")):
+            colors = ((107,76,84),(137,103,110),(158,122,130)) if name.endswith("_56") else ((134,75,90),(169,98,117),(191,124,141))
+            for i,c in enumerate(colors):
+                mats["petal"+str(i)] = _solid(images,name+"_heather_"+str(i),c)
+            mats["bark"] = _solid(images,name+"_woody_stems",(83,61,53))
         _pot_plant_group(mesh, name, mats)
     else:
         for label,rgb in (("stem",(113,125,55)),("leaf0",(131,139,65)),("leaf1",(101,115,52)),
