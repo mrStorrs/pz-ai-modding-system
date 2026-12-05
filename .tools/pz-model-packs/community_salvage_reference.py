@@ -221,11 +221,11 @@ def collection_bin(s, values):
 
 def salvaged_door(s, idx, values):
     if idx == 32:
-        h = s.box(68, 70, 58, 38, 136, 0, top="metal", leftmat="metal")
-        s.panel([(7, 44), (56, 72), (49, 218), (1, 190)], 0, 0.045)
-        h = s.box(39, 49, 33, 35, 5, h, top="wood", leftmat="wood", rightmat="wood")
-        for u, v in ((20, 30), (39, 18), (54, 27), (43, 39)):
-            s.box(u, v, 7, 8, 10, h, top="lightwood", leftmat="tan", rightmat="wood")
+        # Rebuilt from real parts and fitted in world space; see its module.
+        from community_salvaged_door_pile import make as salvaged_door_pile
+
+        mesh, _ = salvaged_door_pile(s.name, values, s.source, s.images)
+        s.mesh.add(mesh)
     else:
         h = s.box(70, 53, 60, 40, 145, 0, top="metal", leftmat="metal")
         s.panel([(8, 31), (64, 59), (55, 211), (2, 182)], 0, 0.045)
@@ -442,11 +442,11 @@ def tire_dresser(s, idx, values):
 
 
 def tv_cabinet(s, idx, values):
-    h = s.box(71, 98, 49, 37, 59, 0, top="lightwood")
-    s.box(36, 25, 19, 42, 49, h, top="darkmetal")
-    s.box(75, 58, 23, 26, 29, h, top="darkwood")
-    for u in (8, 18):
-        s.panel([(u, 50), (u + 6, 53), (u + 4, 149), (u - 2, 146)], 0, 0.042)
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_tv_cabinet_pile import make as tv_cabinet_pile
+
+    mesh, _ = tv_cabinet_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def medical_cart(s, idx, values):
@@ -529,16 +529,11 @@ def signed_dresser(s, idx, values):
 
 
 def green_cabinet(s, idx, values):
-    h = s.box(57, 96, 55, 43, 116, 0, top="green")
-    # Steel shelf with its striped clock below the upper tray.
-    for u, v in ((9, 69), (57, 92), (88, 76), (42, 53)):
-        s.box(u, v, 1.7, 1.7, 23, h, top="metal", leftmat="darkmetal", rightmat="metal")
-    s.panel([(24, 55), (57, 69), (57, 83), (24, 69)], h + 0.015, 0.025)
-    h = s.box(
-        56, 64, 43, 34, 3, h + 23 / RISE, top="paper", leftmat="metal", rightmat="metal"
-    )
-    h = s.box(56, 39, 25, 22, 23, h, top="tan")
-    s.box(54, 20, 21, 18, 16, h)
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_green_cabinet_pile import make as green_cabinet_pile
+
+    mesh, _ = green_cabinet_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def tool_dresser(s, idx, values):

@@ -382,3 +382,37 @@ def swatch(canvas, mask, width, height, seed, box=None, tolerance=28):
     crop[~inside] = med
     panel = Image.fromarray(crop.astype(np.uint8)).convert("RGBA")
     return weathered(panel, width, height, seed)
+
+
+VIEW = (1.0, 1.0, 64 / 78.383666)   # toward the viewer: projects to one screen point
+
+
+def view_plane(centre, half_w, half_h):
+    """Corners of a plane square to the sprite's view, centred on `centre`.
+
+    plane_uv projects a point orthogonally onto it, which for this
+    orientation is the sprite's own projection: rectify it once and give it
+    to every face that faces the viewer, and each reads the pixels it covers.
+    half_w and half_h are world units (about 90 sprite pixels each).
+    """
+    d = _norm(VIEW)
+    ex = _norm((1, -1, 0))
+    ey = _norm(_cross(ex, d))
+    if ey[2] < 0:
+        ey = tuple(-v for v in ey)
+    pt = lambda u, v: tuple(centre[i] + ex[i] * u + ey[i] * v for i in range(3))
+    return [pt(-half_w, -half_h), pt(half_w, -half_h), pt(half_w, half_h),
+            pt(-half_w, half_h)]
+
+
+def faces_viewer(pts):
+    n = _cross(_sub(pts[1], pts[0]), _sub(pts[2], pts[0]))
+    return sum(n[i] * VIEW[i] for i in range(3)) > 1e-9
+
+
+def view_roles(m, start, role, hidden_role):
+    """Give faces added since `start` `role` where they face the viewer and
+    `hidden_role` where they face away."""
+    for k in range(start, len(m.faces)):
+        pts, part, _, plane = m.faces[k]
+        m.faces[k] = (pts, part, role if faces_viewer(pts) else hidden_role, plane)

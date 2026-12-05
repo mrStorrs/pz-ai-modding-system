@@ -30,10 +30,11 @@ generators, worst built fit first, three per batch. Method: "Junk piles" in
 `.codex/skills/zomboid-model/references/family-lessons.md`.
 
 Done: 01_45, 01_56, 02_11, 01_60, 01_44, 01_57, 01_34, 01_58, 01_61, 01_63,
-02_50, 01_9, 01_47, 01_27, 02_21, 01_50, 02_7, 02_5, 01_42, 01_52, 01_24.
+02_50, 01_9, 01_47, 01_27, 02_21, 01_50, 02_7, 02_5, 01_42, 01_52, 01_24,
+01_32, 01_26, 01_54.
 
 Queue (sprite `DylansJunkstacks<ID>`, scene function), all ≥0.95 but still
-textured boxes: 01_32 salvaged_door, 01_26 green_cabinet, 01_54 tv_cabinet,
-01_28 pipe_carton, 01_53 stacked_ovens, 01_46 boxed_tires, 01_41
-signed_dresser, 01_43 salvaged_door, 02_59 stacked_cartons. Remove an ID when
+textured boxes: 01_43 salvaged_door (reuse `cabinet_door` from
+community_salvaged_door_pile.py), 01_28 pipe_carton, 01_53 stacked_ovens, 01_46 boxed_tires, 01_41
+signed_dresser, 02_59 stacked_cartons. Remove an ID when
 its batch installs.
