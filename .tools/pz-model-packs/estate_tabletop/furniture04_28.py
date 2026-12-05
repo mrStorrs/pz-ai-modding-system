@@ -9,7 +9,7 @@ from model_geometry import Mesh
 PREFIX = "estate_mdphp_dec_"
 NAMES = {f"robin_furniture04_{i}" for i in range(28, 32)}
 CANVAS = (128, 256)
-SURFACE_Z = 34 / 96 * 2.4494896
+SURFACE_Z = 70 / 78.383666
 ROTATIONS = {
     "robin_furniture04_28": 180,
     "robin_furniture04_29": 0,
@@ -79,14 +79,14 @@ def _pixels(source_art, sprite, box, size, fallback):
 def _make_materials(source_art, images):
     source = "robin_furniture04_29"
     recipes = {
-        "towel": ((82, 119, 103, 140), (32, 32), (224, 220, 208)),
-        "towel_end": ((98, 128, 106, 138), (32, 32), (197, 193, 183)),
+        "towel": ((61, 121, 69, 126), (32, 32), (224, 220, 208)),
+        "towel_end": ((78, 131, 87, 144), (32, 32), (197, 193, 183)),
         "soap": ((92, 141, 112, 159), (32, 24), (222, 207, 196)),
-        "red_label": ((58, 124, 67, 148), (16, 32), (221, 215, 204)),
-        "teal_label": ((66, 124, 75, 148), (16, 32), (221, 215, 204)),
-        "package_side": ((74, 126, 77, 145), (16, 32), (215, 214, 206)),
-        "jar": ((89, 154, 97, 164), (24, 24), (221, 216, 201)),
-        "lid": ((89, 146, 98, 153), (24, 16), (192, 154, 82)),
+        "red_label": ((62, 131, 69, 149), (16, 32), (221, 215, 204)),
+        "teal_label": ((70, 134, 76, 151), (16, 32), (221, 215, 204)),
+        "package_side": ((61, 129, 67, 132), (16, 32), (215, 214, 206)),
+        "jar": ((77, 159, 87, 163), (24, 24), (221, 216, 201)),
+        "lid": ((77, 150, 86, 155), (24, 16), (192, 154, 82)),
         "brush_blue": ((45, 117, 50, 125), (16, 16), (94, 161, 168)),
         "brush_wood": ((50, 120, 54, 133), (16, 24), (177, 113, 62)),
         "cup_handle": ((83, 142, 86, 145), (16, 16), (91, 103, 122)),
@@ -342,25 +342,17 @@ def _cosmetic_tube(x, y, z, height, label, mats):
     ]
     finish = mats["package_side"]
     mesh.face(rings[0][::-1], finish)
-    for lower, upper in zip(rings, rings[1:]):
+    for band,(lower, upper) in enumerate(zip(rings, rings[1:])):
         for i in range(10):
             j = (i + 1) % 10
-            mesh.face([lower[i], lower[j], upper[j], upper[i]], finish)
+            points=[lower[i], lower[j], upper[j], upper[i]]
+            middle=math.sin((i+0.5)*math.tau/10)
+            if band in (1,2) and abs(middle)>.55:
+                uv=[(.5+(p[0]-x)/.1,(height-p[2]+z)/height) for p in points]
+                mesh.face(points,mats[label],uv)
+            else:
+                mesh.face(points,finish)
     mesh.face(rings[-1], finish)
-    for sign in (-1, 1):
-        face_y = y + sign * 0.021
-        points = [
-            (x - 0.030, face_y, z + 0.069),
-            (x - 0.030, face_y, z + height - 0.032),
-            (x + 0.030, face_y, z + height - 0.032),
-            (x + 0.030, face_y, z + 0.069),
-        ]
-        uv = [(0, 1), (0, 0), (1, 0), (1, 1)]
-        mesh.face(
-            points if sign > 0 else points[::-1],
-            mats[label],
-            uv if sign > 0 else uv[::-1],
-        )
     return mesh
 
 
@@ -368,7 +360,7 @@ def _components(materials):
     z = SURFACE_Z
     groups = []
     towels = _rolled_towel(0, -0.055, z + 0.077, 0.312, 0.077, materials)
-    towels.add(_rolled_towel(-0.027, 0.027, z + 0.143, 0.286, 0.072, materials))
+    towels.add(_rolled_towel(-0.027, 0.092, z + 0.072, 0.286, 0.072, materials))
     groups.append((towels, (0, -0.01, z + 0.137)))
     for height, label in ((0.374, "red_label"), (0.323, "teal_label")):
         groups.append(
@@ -386,7 +378,7 @@ def _components(materials):
             for side in ("bottom", "top", "front", "back", "left", "right")
         }
         faces["top"] = materials["soap"]
-        _box(bar, (x - 0.090, x + 0.090, y - 0.070, y + 0.070), z, z + 0.040, faces)
+        _box(bar, (x - 0.068, x + 0.068, y - 0.050, y + 0.050), z, z + 0.040, faces)
         groups.append((bar, (x, y, z + 0.027)))
 
     # A single cream jar with a tan lid and a visible printed band.
@@ -416,12 +408,12 @@ def _components(materials):
     handle.torus(0, 0, 0, 0.028, 0.006, materials["cup_handle"], sides=12, rings=4)
     for points, material, uv in handle.faces:
         loop = [
-            (cup_x + 0.100 + tx, cup_y - ty, z + 0.066 + tz) for tx, ty, tz in points
+            (cup_x + 0.087 + tx, cup_y + tz, z + 0.066 - ty) for tx, ty, tz in points
         ]
         cup.face(
-            loop[::-1],
+            loop,
             material,
-            uv[::-1],
+            uv,
         )
     cup.smooth({materials["cup_handle"]})
     for index, (dx, dy, color, head) in enumerate(
@@ -480,17 +472,25 @@ def make(owner, name, props, values, image, images, source_art=None):
     angle = ROTATIONS[name]
     radians = math.radians(angle)
     cosine, sine = math.cos(radians), math.sin(radians)
-    for (part, (x, y, z)), (u, v) in zip(_components(materials), PLACEMENTS[name]):
+    offsets = {
+        "robin_furniture04_28": {0: (0, .032)},
+        "robin_furniture04_29": {4: (-.036, 0)},
+        "robin_furniture04_30": {0: (-.065, -.032), 5: (-.039, .046)},
+        "robin_furniture04_31": {0: (0, -.045), 4: (-.014, 0)},
+    }
+    for index, ((part, (x, y, z)), (u, v)) in enumerate(zip(_components(materials), PLACEMENTS[name])):
         dx = (u + values[4] - 64) / 64
         dy = (v + values[5] - 224 + K * z) / 32
         world_x, world_y = (dx + dy) / 2, (dy - dx) / 2
+        shift_x,shift_y=offsets[name].get(index,(0,0))
         result.add(
             part.transformed(
                 angle,
-                dx=world_x - (x * cosine - y * sine),
-                dy=world_y - (x * sine + y * cosine),
+                dx=world_x + shift_x - (x * cosine - y * sine),
+                dy=world_y + shift_y - (x * sine + y * cosine),
             )
         )
+    result = result.transformed(dz=-2.4494896 / 96)
     return (
         result,
         "Supported tabletop bundle of two rolled towels, two soap bars, lidded cream jar, two labeled toiletry tubes, flower cup and two toothbrushes",
