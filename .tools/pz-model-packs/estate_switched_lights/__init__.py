@@ -1,4 +1,4 @@
-from . import lab_track, light02, paper_lamp, ro_miku, speaker, track_m, track_w, vending, teal_jukebox, record_selector, asd_desk, equipment_rack, vanity, sand_garden, ddr1_fridge, ddr2_fridge, vax1_cabinet, msl_cabinet, csl_cabinet
+from . import lab_track, light02, paper_lamp, ro_miku, speaker, track_m, track_w, vending, teal_jukebox, record_selector, asd_desk, equipment_rack, vanity, sand_garden, ddr1_fridge, ddr2_fridge, vax1_cabinet, msl_cabinet, csl_cabinet, asr_short
 
 
 def pages(art, props_of):
@@ -13,4 +13,5 @@ def pages(art, props_of):
     lamps.append(ddr1_fridge.build_page(art, props_of))
     lamps.append(ddr2_fridge.build_page(art, props_of))
     lamps.extend(module.build_page(art, props_of) for module in (vax1_cabinet, msl_cabinet, csl_cabinet))
+    lamps.append(asr_short.build_page(art, props_of))
     return lamps
