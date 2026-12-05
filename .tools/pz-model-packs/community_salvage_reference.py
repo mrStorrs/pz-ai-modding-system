@@ -108,117 +108,6 @@ class Assembly:
             self.mesh.face([face[j], face[i], rear[i], rear[j]], back)
 
 
-def cushion_chair(scene, x, y, base, fabric, frame, values):
-    from community_junkstacks1 import _box, _ellipsoid, _cylinder
-
-    m = scene.mesh
-    for side in (-1, 1):
-        for end in (-1, 1):
-            _cylinder(
-                m,
-                (x + 0.31 * side, y + 0.25 * end, base),
-                (x + 0.31 * side, y + 0.25 * end, base + 0.34),
-                0.025,
-                8,
-                values,
-                frame,
-                frame,
-            )
-        _box(
-            m,
-            x + 0.31 * side,
-            y,
-            base + 0.015,
-            0.045,
-            0.57,
-            0.035,
-            values,
-            frame,
-            frame,
-        )
-        _ellipsoid(
-            m,
-            x + 0.33 * side,
-            y,
-            base + 0.53,
-            0.078,
-            0.33,
-            0.087,
-            values,
-            fabric,
-            fabric,
-            12,
-            6,
-        )
-    _ellipsoid(m, x, y, base + 0.345, 0.36, 0.33, 0.105, values, fabric, fabric, 16, 6)
-    _ellipsoid(
-        m, x, y - 0.28, base + 0.60, 0.37, 0.095, 0.29, values, fabric, fabric, 16, 8
-    )
-
-
-def collection_bin(s, values):
-    from community_junkstacks1 import _box, _ellipsoid, _torus
-
-    blue = "blue"
-    x, y, _ = s.point(76, 108, 0)
-    for dx in (-0.205, 0.205):
-        for dy in (-0.25, 0.25):
-            _box(s.mesh, x + dx, y + dy, 0, 0.043, 0.05, 0.16, values, blue, blue)
-    _box(s.mesh, x, y, 0.105, 0.47, 0.57, 0.89, values, blue, blue)
-    # Barrel-vaulted lid sits flush with both upright side panels.
-    for i in range(12):
-        angles = [math.pi * i / 12, math.pi * (i + 1) / 12]
-        arch = [(x + 0.235 * math.cos(a), 0.995 + 0.23 * math.sin(a)) for a in angles]
-        (x0, z0), (x1, z1) = arch
-        s.mesh.face(
-            [
-                (x0, y - 0.285, z0),
-                (x0, y + 0.285, z0),
-                (x1, y + 0.285, z1),
-                (x1, y - 0.285, z1),
-            ],
-            blue,
-        )
-        for dy in (-0.285, 0.285):
-            face = [(x, y + dy, 0.995), (x1, y + dy, z1), (x0, y + dy, z0)]
-            s.mesh.face(face if dy < 0 else face[::-1], blue)
-    x, y, _ = s.point(45, 119, 0)
-    _ellipsoid(s.mesh, x, y, 0.11, 0.22, 0.27, 0.11, values, "white", "white", 16, 6)
-    _ellipsoid(s.mesh, x, y, 0.27, 0.17, 0.20, 0.20, values, "white", "white", 16, 8)
-    _ellipsoid(
-        s.mesh, x, y + 0.04, 0.41, 0.29, 0.34, 0.17, values, "white", "white", 20, 8
-    )
-    _torus(
-        s.mesh,
-        x,
-        y + 0.04,
-        0.555,
-        0.218,
-        0.043,
-        values,
-        "white",
-        "white",
-        sides=20,
-        rings=8,
-    )
-    _box(s.mesh, x, y - 0.26, 0.39, 0.4, 0.18, 0.41, values, "white", "white")
-    _box(s.mesh, x, y - 0.26, 0.79, 0.42, 0.20, 0.034, values, "white", "white")
-    for i in range(3):
-        _torus(
-            s.mesh,
-            x + i * 0.037,
-            y + 0.04,
-            0.635 + i * 0.144,
-            0.183,
-            0.075,
-            values,
-            "black",
-            "black",
-            sides=24,
-            rings=8,
-        )
-
-
 def salvaged_door(s, idx, values):
     # Both door sprites are rebuilt from real parts; see their modules.
     if idx == 32:
@@ -282,67 +171,14 @@ def stacked_ovens(s, idx, values):
 
 
 def upholstered_chair(s, idx, values):
+    # Both chair sprites are rebuilt from real parts; see their modules.
     if idx == 57:
-        # Rebuilt from real parts and fitted in world space; see its module.
-        from community_wicker_chair_pile import make as wicker_chair_pile
-
-        mesh, _ = wicker_chair_pile(s.name, values, s.source, s.images)
-        s.mesh.add(mesh)
-        return
-    if idx == 60:
-        # Rebuilt from real parts and fitted in world space; see its module.
-        from community_office_chair_pile import make as office_chair_pile
-
-        mesh, _ = office_chair_pile(s.name, values, s.source, s.images)
-        s.mesh.add(mesh)
-        return
-    from community_junkstacks1 import _cylinder
-
-    if idx == 57:
-        h = s.box(61, 120, 57, 60, 38, 0, top="wood")
-        x, y, _ = s.point(64, 86, h)
-        cushion_chair(s, x, y, h, "wood", "darkwood", values)
-        for dx, mat in ((-0.11, "green"), (0.13, "tan")):
-            _cylinder(
-                s.mesh,
-                (x + dx, y, h + 0.46),
-                (x + dx, y, h + 0.67),
-                0.042,
-                10,
-                values,
-                mat,
-                mat,
-            )
-        for u, v, mat in (
-            (12, 112, "red"),
-            (31, 122, "paper"),
-            (52, 132, "blue"),
-            (73, 131, "blue"),
-            (94, 120, "paper"),
-        ):
-            pts = [
-                s.point(u - 7, v - 5, 0.39),
-                s.point(u + 7, v + 2, 0.39),
-                s.point(u, v + 23, 0.13),
-            ]
-            s.mesh.face(pts, mat)
-            s.mesh.face(pts[::-1], mat)
+        from community_wicker_chair_pile import make as pile
     else:
-        x, y, _ = s.point(61, 117, 0)
-        cushion_chair(s, x, y, 0, "blue", "darkmetal", values)
-        h = s.box(43, 65, 24, 21, 17, 0.43, top="paper", leftmat="tan", rightmat="wood")
-        s.box(34, 28, 17, 31, 30, h, top="paper")
-        s.box(
-            86,
-            124,
-            17,
-            21,
-            1,
-            0,
-            top=s.tile([(76, 101), (107, 111), (90, 124), (61, 114)]),
-            leftmat="paper",
-            rightmat="paper",
-        )
+        from community_office_chair_pile import make as pile
+
+    mesh, _ = pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def fenced_salvage(s, idx, values):
