@@ -288,6 +288,8 @@ def _rounded_pebble(mesh, comp, image, values, front_key, images, name, index):
         else:
             high = mid
     zscale = high
+    if name in ROUNDED_NAMES:
+        zscale = min(high, max(0.025, width*0.64/CAMERA_K))
     dy = (bottom + values[5] - max(fit_vertical(zscale))) / 64
     rings = [
         [
@@ -340,7 +342,7 @@ def _rounded_pebble(mesh, comp, image, values, front_key, images, name, index):
 
     def facet(points, use_source=True):
         orientation = _cross(_sub(points[1], points[0]), _sub(points[2], points[0]))
-        if use_source and variant in (1,4,5,8,10,12) and boulder:
+        if use_source and variant in (1,4,5,8,10,12,14) and boulder:
             cx = sum(p[0] for p in rings[0])/count
             cy = sum(p[1] for p in rings[0])/count
             # Project the source onto the nearest of four upright planes.
@@ -354,7 +356,7 @@ def _rounded_pebble(mesh, comp, image, values, front_key, images, name, index):
                 for turn in range(direction):
                     dx,dy = dy,-dx
                 mapped.append(visible_uv((cx+dx,cy+dy,z)))
-            if variant in (4,5,8,10,12):
+            if variant in (4,5,8,10,12,14):
                 atlas_key = f"{front}_facet_{len(mesh.faces)}"
                 field = images[front]
                 texture = Image.new("RGBA",(24,24))
@@ -412,6 +414,11 @@ def _rounded_pebble(mesh, comp, image, values, front_key, images, name, index):
                     for p in points
                 ]
                 mesh.face(points, stone, uv)
+            elif name in ROUNDED_NAMES and use_source:
+                cx = sum(p[0] for p in rings[0])/count
+                cy = sum(p[1] for p in rings[0])/count
+                mapped = [visible_uv((2*cx-x,2*cy-y,z)) for x,y,z in points]
+                mesh.face(points,front,mapped)
             else:
                 mesh.face(points, stone)
 
@@ -589,6 +596,55 @@ def make(owner, name, props, values, image, images, source_art=None):
     point_sets = _separate_stones(mask, image, variant)
     if not point_sets:
         raise ValueError(f"No physical stone or pebble components in {name}")
+    # Overlapping silhouettes are separated using the centers and extents visible in the source crop.
+    clusters = {
+        9: {(1,3): ((28,13,15,10),(9,20,9,5),(21,24,6,4)),
+            (60,20): ((65,24,5,5),(70,29,4,2)),
+            (34,23): ((37,25,3,2),(42,27,3,2))},
+        11: {(38,2): ((40,4,3,2),(49,6,7,4))},
+        14: {(61,20): ((64,25,4,3),(69,22,4,3))},
+        15: {(1,16): ((7,25,7,4),(17,19,7,4)),
+             (31,38): ((35,41,5,4),(45,41,4,3),(47,46,4,3))},
+        17: {(0,7): ((6,12,6,5),(11,16,2.5,2))},
+        18: {(36,15): ((43,22,8,5),(56,20,7,5),(51,27,6,4)),
+             (26,4): ((30,7,4,3),(37,10,7,4))},
+        21: {(21,34): ((24,36,4,2.5),(30,37,4,3))},
+    }.get(variant,{})
+    if clusters:
+        separate = []
+        for points in point_sets:
+            box = _component_record(points)["bbox"]
+            seeds = clusters.get(box[:2])
+            if not seeds:
+                separate.append(points)
+                continue
+            groups = defaultdict(list)
+            for x,y in points:
+                seed = min(seeds,key=lambda s: ((x-s[0])/s[2])**2+((y-s[1])/s[3])**2)
+                groups[seed].append((x,y))
+            separate.extend(groups.values())
+        point_sets = separate
+    if variant == 6:
+        stones = []
+        for points in point_sets:
+            groups = defaultdict(list)
+            for x,y in points:
+                if x >= 32:
+                    group = "cream" if x <= 42 and y >= 29+(x-37)*0.22 else "large"
+                elif x < 28 and y >= 7:
+                    if y <= 12 and x >= 19:
+                        group = "back"
+                    elif y >= 19 and x >= 19:
+                        group = "right"
+                    elif y >= 21 and x < 19:
+                        group = "left"
+                    else:
+                        group = "tan"
+                else:
+                    group = "single"
+                groups[group].append((x,y))
+            stones.extend(part for part in groups.values() if len(part)>=MIN_COMPONENT_PIXELS)
+        point_sets = stones
     if variant == 10:
         separate = [point_sets[0]]
         for points in point_sets[1:]:
