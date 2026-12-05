@@ -371,30 +371,11 @@ def oven_and_tv(s, idx, values):
 
 
 def boxed_tires(s, idx, values):
-    from community_junkstacks1 import _torus
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_boxed_tires_pile import make as boxed_tires_pile
 
-    h = s.box(
-        61, 214, 57, 55, 31, 0, top="black", leftmat="metal", rightmat="darkmetal"
-    )
-    h = s.box(62, 142, 47, 49, 59, h)
-    h = s.box(63, 104, 37, 37, 35, h, top="tan")
-    for u, v, axis in ((45, 85, "y"), (78, 85, "z")):
-        r = 0.195
-        x, y, _ = s.point(u, v, h)
-        _torus(
-            s.mesh,
-            x,
-            y,
-            h + (0.24 if axis == "y" else 0.067),
-            r,
-            0.070,
-            values,
-            "black",
-            "black",
-            sides=20,
-            rings=8,
-            axis=axis,
-        )
+    mesh, _ = boxed_tires_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def generator_table(s, idx, values):
@@ -454,50 +435,19 @@ def vent_cabinet(s, idx, values):
 
 
 def stacked_cartons(s, idx, values):
-    # Four courses, each with two columns by three rows of separate cartons.
-    for layer in range(4):
-        for col in range(2):
-            for row in range(3):
-                u = 61 - col * 30 + row * 19
-                v = 59 + layer * 35 - col * 15 - row * 9.5
-                s.box(
-                    u,
-                    v,
-                    29.6,
-                    18.7,
-                    34.7,
-                    (3 - layer) * 35 / RISE,
-                    top="tan" if layer else None,
-                    leftmat=s.tile([(34, 47), (57, 58), (57, 85), (34, 75)]),
-                    rightmat=s.tile([(65, 61), (85, 51), (85, 76), (65, 86)]),
-                )
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_stacked_cartons_pile import make as stacked_cartons_pile
+
+    mesh, _ = stacked_cartons_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def signed_dresser(s, idx, values):
-    h = s.box(
-        60,
-        84,
-        58,
-        35,
-        65,
-        0,
-        top="white",
-        leftmat=s.tile([(6, 66), (35, 80), (35, 109), (6, 94)]),
-    )
-    for k in range(3):
-        s.box(
-            47,
-            76 + k * 20,
-            41,
-            2.4,
-            18,
-            (2 - k) * 20 / RISE,
-            top="white",
-            rightmat="white",
-        )
-    s.box(56, 32, 46, 19, 41, h, top="darkmetal")
-    s.panel([(2, 95), (37, 113), (37, 151), (2, 130)], 0, 0.025)
-    s.panel([(47, 54), (63, 61), (49, 156), (36, 150)], 0, 0.032, "orange")
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_signed_dresser_pile import make as signed_dresser_pile
+
+    mesh, _ = signed_dresser_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def green_cabinet(s, idx, values):
