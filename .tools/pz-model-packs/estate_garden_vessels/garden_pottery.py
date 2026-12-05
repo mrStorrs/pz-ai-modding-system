@@ -290,6 +290,8 @@ def make_pot(cx, cy, height, max_radius, kind, images, flared=False):
                               (0.598,0.077),(0.579,0.051)]
     scale = height / max(z for z, _radius in profile)
     profile = [(z * scale, min(r, max_radius)) for z, r in profile]
+    if kind == "cream_planter":
+        profile = [(z, r*(1 + 0.47*min(1,z/0.09,(height-z)/0.11))) for z,r in profile]
     material = PREFIX + kind
     glaze(images, material, GLAZES[kind])
     return glazed_vessel(cx, cy, profile, material)
@@ -487,7 +489,20 @@ def bouquet(mesh, cx, cy, vase_top, variant, images, source):
         seed = PREFIX + f"wheat_seed_{index % 3}"
         rgb = ((222, 218, 199), (214, 208, 187), (229, 224, 206))[index % 3]
         images.setdefault(seed, Image.new("RGBA", (4, 4), (*rgb, 255)))
-        mesh.add(extruded_petal(outline, depth_sum, seed, ((index % 5) - 2) * 0.24))
+        head = extruded_petal(outline, depth_sum, seed, ((index % 5) - 2) * 0.24)
+        if variant == 46:
+            finish = PREFIX + f"cream_seed_{index}"
+            patch = Image.new("RGBA",(8,8))
+            cx2,cy2 = center
+            for j in range(8):
+                for i in range(8):
+                    pixel = source.getpixel((round(cx2+(i-3.5)*0.48), round(cy2+(j-3.5)*0.70)))
+                    if pixel[3] < 240 or min(pixel[:3]) < 130:
+                        pixel = source.getpixel((round(cx2),round(cy2)))
+                    patch.putpixel((i,j),pixel[:3]+(255,))
+            images[finish] = patch
+            head.faces = [(pts,finish,uv) for pts,_,uv in head.faces]
+        mesh.add(head)
     return components
 
 
@@ -527,6 +542,19 @@ def build_46(mesh, images, source):
     cx, cy = 0.10, 0.045
     vase_top = 0.64
     mesh.add(make_pot(cx, cy, vase_top, 0.241, "cream_planter", images))
+    wrap = Image.new("RGBA",(64,48))
+    for y in range(48):
+        depth = y / 47
+        width = 17 + 10*math.sin(math.pi*depth)
+        for x in range(64):
+            angle = math.tau*x/64 - math.pi/4
+            sx = round(25+37 + -width*math.sin(angle)*0.9)
+            sy = round(55+128 + depth*48 + 3*abs(math.cos(angle)))
+            color = source.getpixel((sx,sy))
+            if color[3] < 245:
+                color = source.getpixel((62,sy))
+            wrap.putpixel((x,y),color[:3]+(255,))
+    images[PREFIX+"cream_planter"] = wrap
     bouquet(mesh, cx, cy, vase_top, 46, images, source)
 
 
