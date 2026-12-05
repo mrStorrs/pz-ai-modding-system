@@ -64,6 +64,10 @@ def make(owner, name, props, values, image, images, source_art=None):
         key = f"estate_ribbed_locker_{name}_{role}"
         mats[role] = key
         images[key] = Image.new("RGBA", (1, 1), (*rgb, 50 if role == "glass" else 255))
+    singer = name in ("robin_furniture03_56", "robin_furniture03_58")
+    if singer:
+        source = canvas if props["Facing"] == "E" else canvas.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        images[mats["black"]] = source.crop((16, 204, 33, 218)).convert("RGB").convert("RGBA")
     texture = Image.new("RGBA", canvas.size)
     texture.putdata(
         [
@@ -184,6 +188,10 @@ def make(owner, name, props, values, image, images, source_art=None):
             x = x0 + 0.078 + i * (x1 - x0 - 0.116) / 4
             lo, hi = sorted((y - direction * 0.010, y + direction * 0.002))
             box(mesh, (x - 0.040, x + 0.040, lo, hi, 0.024, 0.062), mats["paint"])
+    if singer:
+        for z in (0.084, top - 0.080):
+            box(mesh, (x0 - 0.006, x0 + 0.001, y0 + 0.038, y1 - 0.038,
+                       z, z + 0.011), mats["black"])
     painted = {mats["black"], mats["paint"], mats["wood"]}
     # The RR-CM return uses the opposite cabinet art even though both tile
     # definitions specify E. Keep the gameplay metadata and follow the art.
