@@ -58,7 +58,7 @@ def source_texture(name, source_art, images):
     padded = Image.new("RGBA", (256, 384), fallback + (255,))
     padded.alpha_composite(canvas, (PAD, PAD))
     padded.putalpha(255)
-    images[key] = ImageEnhance.Brightness(padded).enhance(1.25)
+    images[key] = padded if name.endswith("_32") else ImageEnhance.Brightness(padded).enhance(1.25)
     return key
 
 
@@ -762,7 +762,20 @@ def make(owner, name, props, values, image, images, source_art=None):
             "Three open vessels with continuous brown glaze, cream rings and vertical fluting",
         )
     elif name.endswith("_32"):
-        add_planter32(mesh, material, _planter_finishes(name, images, False))
+        finishes = _planter_finishes(name, images, False)
+        ceramic, rear, stem, fill = finishes
+        # Sample the glaze below the soil line, including the rim and stained foot.
+        strip = image.crop((49,104,65,133)).convert("RGB").convert("RGBA")
+        wrap = Image.new("RGBA", (64,strip.height))
+        for i in range(4):
+            wrap.paste(strip if i % 2 == 0 else strip.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (16*i,0))
+        images[ceramic] = wrap
+        soil = [p for p in image.crop((37,90,79,103)).getdata()
+                if p[3] == 255 and p[0] > p[1]*1.12 and p[1] > p[2]*1.1 and p[0] < 105]
+        surface = Image.new("RGBA",(8,8))
+        surface.putdata([soil[i % len(soil)] for i in range(64)])
+        images[fill] = surface
+        add_planter32(mesh, material, finishes)
         description = "Broad cream planter with brown rim, recessed soil, eight individually supported broad green leaves and stalks"
     else:
         add_planter33(mesh, material, _planter_finishes(name, images, True))
