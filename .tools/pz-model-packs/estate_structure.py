@@ -20,6 +20,7 @@ from estate_pub_stock import make as pub_stock
 from estate_wall_counter import make as wall_counter
 from estate_lattice_end_post import make as lattice_end_post
 from estate_cpw_contents import make as cpw_contents
+from estate_alloy_wheels import make as alloy_wheels
 from estate_skirting import INDICES as SKIRTING_INDICES, make as skirting
 from estate_cornice import INDICES as CORNICE_INDICES, make as cornice
 from estate_timber_border import INDICES as BORDER_INDICES, make as timber_border
@@ -31,7 +32,7 @@ from source_assets import tiledefs
 OWNER = "Estate 39"
 GROUPS = {
     "robin_furniture02": (25, 27, 29, 33, 35, 37),
-    "robin_furniture03": (9, 11, 37, 39, 41, 43, 45, 49, 51, 53, 57, 59, 61, 63),
+    "robin_furniture03": (9, 11, 17, 19, 21, 23, 37, 39, 41, 43, 45, 49, 51, 53, 57, 59, 61, 63),
     "robin_light": (23,),
     "robin_furniture_light01": (1, 3, 13, 15),
     "robin_cooking01": (30, 31, 36, 37, 38, 39),
@@ -681,6 +682,8 @@ def make(owner, name, props, values, image, images, source_art):
     if sheet == "robin_cooking01":
         return wall_counter(owner, name, props, values, image, images)
     if sheet == "robin_furniture03":
+        if index in (17, 19, 21, 23):
+            return alloy_wheels(owner, name, props, values, image, images, source_art)
         if index in (37, 39, 57, 59, 61, 63):
             return singer_contents(owner, name, props, values, image, images, source_art)
         if index >= 41:
