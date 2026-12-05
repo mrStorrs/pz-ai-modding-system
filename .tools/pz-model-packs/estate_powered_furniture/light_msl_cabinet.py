@@ -50,6 +50,10 @@ def make(owner, name, props, values, image, images, source_art=None):
     keys = {label: "estate_medical_" + label for label in colors}
     for label, rgb in colors.items():
         images[keys[label]] = Image.new("RGBA", (2, 2), rgb)
+    if not vax:
+        for label in ("unseen", "interior", "cap", "stock", "label"):
+            keys[label] = f"{name}_msl_{label}"
+            images[keys[label]] = material_patch(image, colors[label][:3])
     if vax:
         for label in ("unseen", "stock", "label", "cap", "ochre", "interior"):
             keys[label] = f"{name}_vax_{label}"
@@ -60,14 +64,13 @@ def make(owner, name, props, values, image, images, source_art=None):
     field.alpha_composite(image, (values[4], values[5]))
     images[print_key] = field
     glass_key = f"{name}_window_print"
-    if vax:
-        window = field.copy()
-        # The amber warning label is printed on the glass, while the bay stays clear.
-        window.putdata([
-            (red, green, blue, 255 if red > 155 and green > 85 and red - blue > 85 else 38)
-            for red, green, blue, _ in field.getdata()
-        ])
-        images[glass_key] = window
+    window = field.copy()
+    # The amber warning label is printed on the glass, while the bay stays clear.
+    window.putdata([
+        (red, green, blue, 255 if red > 155 and green > 85 and red - blue > 85 else 38)
+        for red, green, blue, _ in field.getdata()
+    ])
+    images[glass_key] = window
     mesh = Mesh()
     top = 1.57 if vax else 1.82
     win_bottom, win_top = 0.77, (1.38 if vax else 1.54)
@@ -106,10 +109,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     mesh.box(
         -0.386, 0.38, front - 0.006, front + 0.001, win_bottom - 0.004, win_top + 0.005, m["panes"]
     )
-    if vax:
-        # Keep the source window markings registered to the exterior glass.
-        points, _, uv = mesh.faces[-3]
-        mesh.faces[-3] = (points, glass_key, uv)
+    points, _, uv = mesh.faces[-3]
+    mesh.faces[-3] = (points, glass_key, uv)
     for index in range(1 if vax else 3):
         height = win_bottom + 0.037 + (0.169 if vax else 0.21) * index
         mesh.box(-0.386, 0.380, -0.386, front - 0.034, height, height + 0.018, m["interior"])
@@ -154,20 +155,6 @@ def make(owner, name, props, values, image, images, source_art=None):
     for row in range(5):
         z = 0.19 + row * 0.03
         mesh.box(-0.21, 0.21, y0 - 0.016, y0 - 0.010, z, z + 0.010, m["grille"])
-    if not vax:
-        z = 1.185 if vax else 1.112
-        mesh.box(-0.088, 0.057, front, front + 0.009, z, z + 0.148, m["notice"])
-        for number in range(3):
-            x = -0.061 + number * 0.036
-            mesh.box(
-                x,
-                x + 0.021,
-                front + 0.008,
-                front + 0.013,
-                z + 0.049 + 0.012 * (number % 2),
-                z + 0.098,
-                m["interior"],
-            )
     if props["Facing"] == "E":
         mesh = _reflect_diagonal(mesh, dx=-0.016, dy=0.014)
     protected = {
