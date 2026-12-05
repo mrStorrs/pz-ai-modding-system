@@ -292,6 +292,8 @@ def make_pot(cx, cy, height, max_radius, kind, images, flared=False):
     profile = [(z * scale, min(r, max_radius)) for z, r in profile]
     if kind == "cream_planter":
         profile = [(z, r*(1 + 0.47*min(1,z/0.09,(height-z)/0.11))) for z,r in profile]
+    if kind == "dark_vase":
+        profile = [(z,r*(1+0.46*min(1,z/0.11,(height-z)/0.18))) for z,r in profile]
     material = PREFIX + kind
     glaze(images, material, GLAZES[kind])
     return glazed_vessel(cx, cy, profile, material)
@@ -490,8 +492,8 @@ def bouquet(mesh, cx, cy, vase_top, variant, images, source):
         rgb = ((222, 218, 199), (214, 208, 187), (229, 224, 206))[index % 3]
         images.setdefault(seed, Image.new("RGBA", (4, 4), (*rgb, 255)))
         head = extruded_petal(outline, depth_sum, seed, ((index % 5) - 2) * 0.24)
-        if variant == 46:
-            finish = PREFIX + f"cream_seed_{index}"
+        if variant in (46,47):
+            finish = PREFIX + (f"cream_seed_{index}" if variant == 46 else f"dark_seed_{index}")
             patch = Image.new("RGBA",(8,8))
             cx2,cy2 = center
             for j in range(8):
@@ -562,6 +564,24 @@ def build_47(mesh, images, source):
     cx, cy = 0.06, 0.028
     vase_top = 0.64
     mesh.add(make_pot(cx, cy, vase_top, 0.19, "dark_vase", images))
+    # Unwrap the photographed charcoal finish, including the pale marks below the lip.
+    wrap = Image.new("RGBA",(96,64))
+    for row in range(64):
+        v = row/63
+        sy = 122 + round(40*v)
+        width = 12+7*math.sin(math.pi*v)
+        for col in range(96):
+            angle = math.tau*(col+0.5)/96-math.pi/4
+            face = math.cos(angle)
+            offset = -math.sin(angle)*width
+            if face < 0:
+                offset = (0.56+0.34*abs(math.sin(angle)))*width
+            sx = 27+round(38+offset)
+            pixel = source.getpixel((sx,64+sy))
+            if pixel[3] < 240:
+                pixel = source.getpixel((27+41,64+sy))
+            wrap.putpixel((col,row),pixel[:3]+(255,))
+    images[PREFIX+"dark_vase"] = wrap
     bouquet(mesh, cx, cy, vase_top, 47, images, source)
 
 
