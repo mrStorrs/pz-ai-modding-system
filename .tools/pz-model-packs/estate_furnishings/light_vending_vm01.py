@@ -133,6 +133,9 @@ def project_front(mesh, key, skip):
     return out
 
 
+TRAY_HEIGHTS = (0.354, 0.603, 0.852, 1.101, 1.350)
+
+
 def build_e(images, glass):
     black = material(images, "charcoal", (24, 24, 25))
     side = material(images, "side", (30, 30, 31))
@@ -155,7 +158,7 @@ def build_e(images, glass):
     box(m, (x0 + 0.03, x1 - 0.035, y0 + 0.035, y1 - 0.035, 0.15, 0.205), black)
 
     # Four framed display edges surround a real opening, with a closed, lightly tinted pane in front.
-    ylo, yhi = -0.318, 0.285
+    ylo, yhi = -0.318, 0.365
     zlo, zhi = 0.335, 1.58
     box(m, (x1 - 0.03, x1 + 0.012, ylo - 0.045, ylo, zlo - 0.025, zhi + 0.035), teal)
     box(m, (x1 - 0.03, x1 + 0.012, yhi, yhi + 0.045, zlo - 0.025, zhi + 0.035), teal)
@@ -171,18 +174,18 @@ def build_e(images, glass):
     box(m, (x0 + 0.09, x1 - 0.04, ylo - 0.018, ylo + 0.005, zlo, zhi), dark_teal)
     box(m, (x0 + 0.09, x1 - 0.04, yhi - 0.005, yhi + 0.018, zlo, zhi), dark_teal)
 
-    # Four empty trays, with real lips and separate support rails at both sides.
-    for z in (0.505, 0.785, 1.065, 1.345):
-        box(m, (x0 + 0.105, x1 - 0.065, ylo - 0.005, yhi + 0.005, z, z + 0.022), shelf)
+    # Five product trays, with real lips and separate support rails at both sides.
+    for z in TRAY_HEIGHTS:
+        box(m, (x0 + 0.105, x1 - 0.029, ylo - 0.005, yhi + 0.005, z, z + 0.022), shelf)
         box(
             m,
-            (x1 - 0.067, x1 - 0.038, ylo + 0.008, yhi - 0.008, z + 0.012, z + 0.035),
+            (x1 - 0.031, x1 - 0.016, ylo + 0.008, yhi - 0.008, z + 0.012, z + 0.035),
             dark_teal,
         )
         for y in (ylo + 0.015, yhi - 0.043):
             box(m, (x0 + 0.11, x1 - 0.075, y, y + 0.028, z - 0.008, z + 0.012), gold)
         for y in (-0.20, -0.06, 0.08, 0.22):
-            box(m, (x1 - 0.058, x1 - 0.040, y, y + 0.018, z + 0.020, z + 0.036), gold)
+            box(m, (x1 - 0.029, x1 - 0.017, y, y + 0.018, z + 0.020, z + 0.036), gold)
 
     # Upper brand/control fascia and front key-selection pad.
     box(m, (x1 - 0.025, x1 + 0.018, ylo - 0.05, yhi + 0.05, 1.638, 1.755), black)
@@ -249,7 +252,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     if tuple(values) != expected_values or art_hash(values, image) != digest:
         raise ValueError("Approved vending-machine source changed: " + name)
     source_key = source_texture(name, values, image, images)
-    glass = material(images, "glass", (90, 128, 123), 38, (16, 16))
+    glass = material(images, "glass", (90, 128, 123), 18, (16, 16))
     mesh = build_e(images, glass)
     if props["Facing"] == "S":
         mesh = mesh.transformed(90)
@@ -260,5 +263,5 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError("Triangle budget exceeded: " + name)
     return (
         mesh,
-        "Ro-Miku MA-VM01 vending cabinet with four empty supported product shelves behind a glass front, source-facing selection keypad, side mascot panels and lower retrieval bay.",
+        "Ro-Miku MA-VM01 vending cabinet with five supported product shelves behind a glass front, source-facing selection keypad, side mascot panels and lower retrieval bay.",
     )
