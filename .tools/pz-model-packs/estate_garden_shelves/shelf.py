@@ -342,7 +342,7 @@ def jug(mesh, x, y, z, color, mats):
     )
     for a, b in zip(handle, handle[1:]):
         segment_to(mesh, a, b, 0.09, 0.011, mats[color])
-    box(mesh, x + 0.061, y, z + 0.043, 0.0035, 0.111, 0.134, mats["white_blue"])
+    box(mesh, x + (0.061 if color == "white" else 0.065), y, z + 0.043, 0.0035, 0.111, 0.134, mats["white_blue"])
     if color != "white":
         corners, _, _ = mesh.faces[-1]
         mesh.faces[-1] = (corners, mats["jug_mark"], [(0, 1), (1, 1), (1, 0), (0, 0)])
@@ -364,13 +364,19 @@ def carton(mesh, x, y, z, width, depth, height, mats):
 
 def water_can(mesh, x, y, z, mats):
     color = mats["blue_dark"]
-    mesh.frustum(x, y, z - 0.003, 0.093, 0.110, 0.209, color, 12)
-    mesh.frustum(x, y, z + 0.202, 0.108, 0.085, 0.032, mats["blue"], 12)
-    mesh.frustum(x, y + 0.02, z + 0.226, 0.043, 0.047, 0.017, mats["dark"], 10)
-    for a, b in zip(
-        ((0, 0.061, 0.071), (0, 0.137, 0.103), (0, 0.151, 0.231), (0, 0.066, 0.234)),
-        ((0, 0.142, 0.105), (0, 0.152, 0.235), (0, 0.064, 0.235)),
-    ):
+    profile = ((0.093,0,color),(0.110,0.208,color),(0.086,0.234,mats["blue"]),
+               (0.048,0.234,mats["blue"]),(0.042,0.194,mats["dark"]))
+    rings = [[(x+radius*cos(i*pi/6), y+radius*sin(i*pi/6),z+h)
+              for i in range(12)] for radius,h,_ in profile]
+    mesh.face(rings[0][::-1],color)
+    for index,(lower,upper) in enumerate(zip(rings,rings[1:])):
+        for i in range(12):
+            j = (i+1)%12
+            mesh.face((lower[i],lower[j],upper[j],upper[i]),profile[index+1][2])
+    mesh.face(rings[-1],mats["dark"])
+    handle = ((0,0.071,0.074),(0,0.122,0.076),(0,0.158,0.122),
+              (0,0.160,0.211),(0,0.129,0.249),(0,0.073,0.227))
+    for a,b in zip(handle,handle[1:]):
         mesh.segment(
             (x + a[0], y + a[1], z + a[2]),
             (x + b[0], y + b[1], z + b[2]),
@@ -658,8 +664,8 @@ def stock(mesh, family, mats):
             mesh.frustum(cx,y,top+height-0.022,radius,radius*0.94,0.018,mats["white_blue"],12)
             mesh.frustum(cx,y,top+height-0.004,radius*1.035,radius*1.035,0.028,mats[lid],12)
     elif family == "watering":
-        jug(mesh, cx + 0.012, 0.306, z, "blue_dark", mats)
-        jug(mesh, cx - 0.015, 0.171, z, "blue", mats)
+        jug(mesh, cx + 0.052, 0.341, z, "blue_dark", mats)
+        jug(mesh, cx - 0.046, 0.171, z, "blue", mats)
         plant(
             mesh,
             cx,
@@ -826,7 +832,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     canvas = Image.new("RGBA", (128, 256))
     canvas.alpha_composite(image, tuple(values[4:6]))
     mats = palette(name, canvas, images)
-    if family in ("flowers","supplies","canisters"):
+    if family in ("flowers","supplies","canisters","watering"):
         for role in ("wood","leaf","purple","cream","blue_bloom","cardboard"):
             target = RGB[role]
             pixels = [p for p in image.getdata() if p[3]==255
