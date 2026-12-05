@@ -108,7 +108,7 @@ GLAZES = {
 }
 
 
-def make_pot(cx, cy, height, max_radius, kind, images):
+def make_pot(cx, cy, height, max_radius, kind, images, flared=False):
     if kind == "large_red":
         profile = [
             (0.000, 0.116),
@@ -283,6 +283,11 @@ def make_pot(cx, cy, height, max_radius, kind, images):
         ]
     else:
         raise ValueError("Unknown vessel shape: " + kind)
+    if kind == "cream_band" and flared:
+        cut = profile.index((0.58, 0.092))
+        profile[cut:cut+4] = [(0.544,0.078),(0.568,0.066),(0.587,0.069),
+                              (0.600,0.105),(0.610,0.110),(0.610,0.086),
+                              (0.598,0.077),(0.579,0.051)]
     scale = height / max(z for z, _radius in profile)
     profile = [(z * scale, min(r, max_radius)) for z, r in profile]
     material = PREFIX + kind
@@ -486,10 +491,21 @@ def bouquet(mesh, cx, cy, vase_top, variant, images, source):
     return components
 
 
-def build_40(mesh, images):
-    mesh.add(make_pot(0.03, 0.03, 1.28, 0.27, "large_red", images))
-    mesh.add(make_pot(-0.35, 0.22, 0.78, 0.18, "cream_band", images))
-    mesh.add(make_pot(0.35, 0.10, 0.52, 0.10, "small_vial", images))
+def build_40(mesh, images, source):
+    vessels = (
+        ("large_red", 0.03, 0.03, 1.28, 0.27, (51, 12, 57, 101)),
+        ("cream_band", -0.38, 0.24, 0.78, 0.18, (18, 48, 25, 111)),
+        ("small_vial", 0.405, 0.115, 0.52, 0.10, (62, 81, 67, 118)),
+    )
+    for kind, x, y, height, radius, crop in vessels:
+        pot = make_pot(x,y,height,radius,kind,images,flared=True)
+        old = PREFIX + kind
+        finish = old + "_40"
+        strip = source.crop(crop).convert("RGB").convert("RGBA")
+        images[finish] = strip
+        pot.faces = [(points,finish if material == old else material,uv)
+                     for points,material,uv in pot.faces]
+        mesh.add(pot)
 
 
 def build_41(mesh, images):
@@ -522,7 +538,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     source = vetted_canvas(source_art, name)
     mesh = Mesh()
     if name.endswith("_40"):
-        build_40(mesh, images)
+        build_40(mesh, images, image)
         description = "Three distinctly scaled open pottery vessels: tall two-tone urn, cream/brown banded jar, and small cream vial with tapered clay foot"
     elif name.endswith("_41"):
         build_41(mesh, images)
