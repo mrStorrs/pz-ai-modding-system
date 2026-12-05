@@ -256,8 +256,8 @@ def letter_masks(source):
     }
 
 
-def letter_point(u, v, x):
-    y = x - (u - 64) / 64
+def letter_point(u, v, y):
+    x = y + (u - 64) / 64
     z = (224 + 32 * (x + y) - v) / K
     return (x, y, z)
 
@@ -319,12 +319,12 @@ def make(owner, name, props, values, image, images, source_art=None):
     back = material(images, "estate_robin_light_22_letter_back", (42, 40, 39))
 
     mesh = Mesh()
-    add_box(mesh, (-0.54, -0.32, -0.49, 0.42, 1.37, 1.42), top, edge, edge)
+    add_box(mesh, (-0.54, -0.32, -0.49, 0.468, 1.37, 1.42), top, edge, edge)
     mask = letter_masks(source_canvas)
     component_count = add_letter_solids(mesh, source_key, canvas.size, mask, side, back)
     if mesh.triangles() > 5000:
         raise ValueError("Triangle budget exceeded")
     return (
         mesh,
-        f"High wall-mounted shallow shelf slab with gray top, dark finite edges, and {component_count} closed, source-pixel-contoured HOME sign components. The slab's back edge contacts the E-facing wall plane; hidden anchors and lettering supports remain inferred.",
+        f"High wall-mounted shallow shelf slab with gray top, dark finite edges, and {component_count} closed, source-pixel-contoured HOME sign components. The slab's back edge contacts the E-facing wall plane; the HOME peg rail runs along the perpendicular wall.",
     )

@@ -12,6 +12,7 @@ from estate_shoe_contents import make as shoe_contents
 from estate_dresser_contents import make as dresser_contents
 from estate_locker_contents import INDICES as LOCKER_CONTENT_INDICES, make as locker_contents
 from estate_vending_stock import make as vending_stock
+from estate_home_stock import make as home_stock
 from estate_pub_stock import make as pub_stock
 from estate_wall_counter import make as wall_counter
 from estate_skirting import INDICES as SKIRTING_INDICES, make as skirting
@@ -24,6 +25,7 @@ from source_assets import tiledefs
 
 OWNER = "Estate 39"
 GROUPS = {
+    "robin_light": (23,),
     "robin_furniture_light01": (1, 3, 13, 15),
     "robin_cooking01": (30, 31, 36, 37, 38, 39),
     "robin_furniture01": (9, 11, 13, 15, 17, 19, 43, 45, 49, 51, 53, 55, *LOCKER_CONTENT_INDICES),
@@ -663,6 +665,8 @@ def make(owner, name, props, values, image, images, source_art):
         return None
     sheet, raw_index = name.rsplit("_", 1)
     index = int(raw_index)
+    if sheet == "robin_light":
+        return home_stock(owner, name, props, values, image, images)
     if sheet == "robin_furniture_light01":
         return vending_stock(owner, name, props, values, image, images)
     if sheet == "robin_cooking01" and index in (30, 31):
