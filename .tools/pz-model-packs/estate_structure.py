@@ -8,6 +8,7 @@ from PIL import Image
 from estate_corner_bookcase_contents import make as corner_bookcase_contents
 from estate_bookcase_contents import make as bookcase_contents
 from estate_wardrobe_contents import make as wardrobe_contents
+from estate_sgt_costumes import make as sgt_costumes
 from estate_shoe_contents import make as shoe_contents
 from estate_dresser_contents import make as dresser_contents
 from estate_locker_contents import INDICES as LOCKER_CONTENT_INDICES, make as locker_contents
@@ -25,6 +26,7 @@ from source_assets import tiledefs
 
 OWNER = "Estate 39"
 GROUPS = {
+    "robin_furniture03": (9, 11),
     "robin_light": (23,),
     "robin_furniture_light01": (1, 3, 13, 15),
     "robin_cooking01": (30, 31, 36, 37, 38, 39),
@@ -673,6 +675,8 @@ def make(owner, name, props, values, image, images, source_art):
         return pub_stock(owner, name, props, values, image, images)
     if sheet == "robin_cooking01":
         return wall_counter(owner, name, props, values, image, images)
+    if sheet == "robin_furniture03":
+        return sgt_costumes(owner, name, props, values, image, images, source_art)
     if name in ROOF_DONORS:
         donor = ROOF_DONORS[name]
         donor_values, donor_image = source_art[donor]

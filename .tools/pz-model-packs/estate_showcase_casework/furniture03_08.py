@@ -84,33 +84,29 @@ def _hardware(mesh, bounds, material_key):
     mesh.components.append((start, len(mesh.faces), bounds))
 
 
-def _wardrobe(source_key, case_key, handle_key, metal_key):
+def _wardrobe(source_key, case_key, handle_key, metal_key, pane_key):
     mesh = Mesh()
     mesh.components = []
     x0, x1 = -0.429625, 0.16425
     y0, y1 = -0.461375, 0.461
     base_top, roof_bottom, z1 = 0.120, 1.690, 1.767
 
-    # The closed wardrobe needs a continuous opaque rear and a finite outer door.
-    _box(mesh, (x0, x1 - 0.025, y0, y1, 0, roof_bottom + 0.024), source_key, case_key)
-    _box(
-        mesh,
+    # The display glazing wraps the near corner. Leave both openings clear for stocked costumes.
+    for bounds in (
+        (x0, x0 + 0.042, y0, y1, base_top, roof_bottom),
+        (x0 + 0.042, x1, y0, y0 + 0.034, base_top, roof_bottom),
+        (x0, x0 + 0.24, y1 - 0.026, y1, base_top, roof_bottom),
         (x0 - 0.002, x1 + 0.004, y0 - 0.002, y1 + 0.002, 0, base_top),
-        source_key,
-        case_key,
-    )
-    _box(
-        mesh,
-        (x0 - 0.004, x1 + 0.002, y0 - 0.004, y1 + 0.004, roof_bottom - 0.014, z1),
-        source_key,
-        case_key,
-    )
-    _box(
-        mesh,
-        (x1 - 0.034, x1, y0 + 0.028, y1 - 0.027, base_top - 0.012, roof_bottom + 0.006),
-        source_key,
-        case_key,
-    )
+        (x0 - 0.004, x1 + 0.002, y0 - 0.004, y1 + 0.004, roof_bottom, z1),
+        (x1 - 0.024, x1, y0 + 0.034, y0 + 0.096, base_top, roof_bottom),
+        (x1 - 0.024, x1, y0 + 0.096, y1, base_top, base_top + 0.29),
+        (x1 - 0.024, x1, y0 + 0.096, y1, roof_bottom - 0.14, roof_bottom),
+        (x0 + 0.24, x1 - 0.024, y1 - 0.026, y1, base_top, base_top + 0.29),
+    ):
+        _box(mesh, bounds, source_key, case_key)
+    _hardware(mesh, (x1 - 0.008, x1, y0 + 0.096, y1 - 0.012, base_top + 0.29, roof_bottom - 0.14), pane_key)
+    _hardware(mesh, (x0 + 0.24, x1 - 0.008, y1 - 0.008, y1, base_top + 0.29, roof_bottom), pane_key)
+    _hardware(mesh, (x1 - 0.012, x1, y1 - 0.012, y1, base_top + 0.29, roof_bottom), case_key)
 
     # The reference shows flush hinge marks, preserved in the door artwork.
     # A backed vertical pull is mounted near the opposite door stile.
@@ -159,8 +155,8 @@ def _mirror_for_south(mesh):
 
 
 def _validate_parts(mesh):
-    if len(mesh.components) != 6:
-        raise ValueError(f"Expected 6 solids, got {len(mesh.components)}")
+    if len(mesh.components) != 14:
+        raise ValueError(f"Expected 14 solids, got {len(mesh.components)}")
     for component, (start, end, _bounds) in enumerate(mesh.components):
         edges = {}
         volume = 0.0
@@ -202,9 +198,11 @@ def make(owner, name, props, values, image, images, source_art=None):
     case_key = PREFIX + name + "_case"
     handle_key = PREFIX + name + "_handle"
     metal_key = PREFIX + name + "_metal"
+    pane_key = PREFIX + "glass"
     fields = (
+        (pane_key, Image.new("RGBA", (2, 2), (82, 119, 121, 24))),
         (source_key, _opaque_source(source)),
-        (case_key, Image.new("RGBA", (8, 8), (28, 27, 26, 255))),
+        (case_key, _opaque_source(source.crop((9, 112, 28, 194) if FACINGS[name] == "E" else (99, 112, 118, 194)))),
         (handle_key, Image.new("RGBA", (8, 8), (26, 25, 25, 255))),
         (metal_key, Image.new("RGBA", (8, 8), (114, 112, 108, 255))),
     )
@@ -212,7 +210,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         if key not in images:
             images[key] = texture
 
-    mesh = _wardrobe(source_key, case_key, handle_key, metal_key)
+    mesh = _wardrobe(source_key, case_key, handle_key, metal_key, pane_key)
     if name == "robin_furniture03_10":
         mesh = _mirror_for_south(mesh)
     _validate_parts(mesh)
