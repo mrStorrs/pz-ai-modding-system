@@ -7,6 +7,7 @@ import math
 import hashlib
 
 from PIL import Image
+import numpy as np
 
 from model_geometry import Mesh
 
@@ -36,27 +37,23 @@ def _hash(values, image):
 
 
 def _sample(image, bounds, predicate):
-    x0, y0, x1, y1 = bounds
-    pixels = [
-        p[:3]
-        for y in range(y0, y1)
-        for x in range(x0, x1)
-        if (p := image.getpixel((x, y)))[3] > 180 and predicate(p[:3])
-    ]
-    if not pixels:
-        raise ValueError(f"No qualifying VAX-P source finish in {bounds}")
-    pixels.sort(key=lambda c: (sum(c), c))
-    return pixels[len(pixels) // 2]
+    pixels = np.asarray(image.crop(bounds)).copy()
+    mask = np.array([[p[3] > 180 and predicate(tuple(map(int, p[:3]))) for p in row] for row in pixels])
+    if not mask.any():
+        raise ValueError(f"No qualifying VAX-P finish in {bounds}")
+    side = min(6, *mask.shape)
+    counts = np.lib.stride_tricks.sliding_window_view(mask, (side, side)).sum(axis=(-1,-2))
+    y,x = np.unravel_index(counts.argmax(), counts.shape)
+    patch = pixels[y:y+side,x:x+side,:3].copy()
+    patch[~mask[y:y+side,x:x+side]] = np.median(pixels[mask,:3],axis=0)
+    return patch
 
 
 def _material(images, image, key, bounds, predicate, exposure=1.0):
     name = PREFIX + key
     if name not in images:
-        color = tuple(
-            min(255, round(channel * exposure))
-            for channel in _sample(image, bounds, predicate)
-        )
-        images[name] = Image.new("RGBA", (8, 8), color + (255,))
+        patch = _sample(image, bounds, predicate)
+        images[name] = Image.fromarray(np.clip(patch * exposure,0,255).astype(np.uint8)).convert("RGBA")
     return name
 
 
@@ -190,7 +187,7 @@ def _canonical(image, source, name, images):
         "frame_side",
         (20, 130, 62, 165),
         lambda c: 105 < sum(c) // 3 < 175 and max(c) - min(c) < 20,
-        1.3,
+        1.08,
     )
     black = _material(
         images, image, "panel_underside", (68, 132, 88, 150), lambda c: max(c) < 25
@@ -224,7 +221,7 @@ def _canonical(image, source, name, images):
     projected_top = PREFIX + "projected_top_" + name
     projected_side = PREFIX + "projected_side_" + name
     images.setdefault(projected_top, _projection_field(source, 1.08, (192, 192, 192)))
-    images.setdefault(projected_side, _projection_field(source, 1.34, (192, 192, 192)))
+    images.setdefault(projected_side, _projection_field(source, 1.10, (192, 192, 192)))
 
     mesh = Mesh()
     x0, x1, y0, y1 = OUTER
@@ -244,6 +241,7 @@ def _canonical(image, source, name, images):
     _box(mesh, (x1 - 0.095, x1, y0 + 0.06, -0.225, 1.015, 1.105), chassis)
     _box(mesh, (x1 - 0.095, x1, -0.085, 0.335, 1.015, 1.105), chassis)
     _box(mesh, (x0 + 0.005, x1 - 0.005, y0, y0 + 0.115, BASE_Z, TOP_Z), chassis)
+    _box(mesh, (x0 + 0.085, x1 - 0.085, 0.295, 0.335, 1.166, TOP_Z), chassis)
     # The charcoal pad is a finite body with an inset top and a black lower gap.
     _box(mesh, (x0 + 0.09, x1 - 0.09, y0 + 0.105, 0.22, 1.035, 1.195), black)
     _box(
