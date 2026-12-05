@@ -342,7 +342,7 @@ def jug(mesh, x, y, z, color, mats):
     )
     for a, b in zip(handle, handle[1:]):
         segment_to(mesh, a, b, 0.09, 0.011, mats[color])
-    box(mesh, x + (0.061 if color == "white" else 0.065), y, z + 0.043, 0.0035, 0.111, 0.134, mats["white_blue"])
+    box(mesh, x + 0.065, y, z + 0.043, 0.0035, 0.111, 0.134, mats["white_blue"])
     if color != "white":
         corners, _, _ = mesh.faces[-1]
         mesh.faces[-1] = (corners, mats["jug_mark"], [(0, 1), (1, 1), (1, 0), (0, 0)])
@@ -758,6 +758,12 @@ def stock(mesh, family, mats):
             crown=0.363,
             count=9,
         )
+        for i in range(9):
+            angle = 2.399963*i
+            root = (cx,0.241,top+0.245)
+            tip = (cx+0.088*cos(angle),0.241+0.082*sin(angle),top+0.30+0.024*(i%4))
+            mesh.segment(root,tip,0.004,mats["stem"],3)
+            mesh.ellipsoid(*tip,0.010,0.011,0.014,mats["red"],4,2)
         jug(mesh, cx, 0.009, top, "white", mats)
         spray(mesh, cx, -0.103, top, "green", "rose", mats)
         spray(mesh, cx, -0.192, top, "blue", "yellow", mats)
@@ -809,19 +815,13 @@ def rose_crate(mesh, mats):
             )
             segment_to(mesh, root, tip, 0.10, 0.006, mats["stem"])
             color = mats["rose" if (i + j) % 3 else "red"]
-            mesh.ellipsoid(*tip, 0.052, 0.052, 0.035, color, 6, 2)
-            if (i + j) % 3 == 0:
-                mesh.ellipsoid(
-                    tip[0],
-                    tip[1],
-                    tip[2] + 0.022,
-                    0.021,
-                    0.022,
-                    0.019,
-                    mats["red"],
-                    4,
-                    2,
-                )
+            mesh.ellipsoid(*tip,0.034,0.035,0.027,color,5,2)
+            for petal in range(4):
+                turn = angle + petal*pi/2
+                mesh.ellipsoid(tip[0]+0.025*cos(turn),tip[1]+0.025*sin(turn),
+                               tip[2]+0.008+0.006*(petal%2),0.031,0.032,0.021,color,5,2)
+            mesh.ellipsoid(tip[0],tip[1],tip[2]+0.026,0.016,0.016,0.016,mats["red"],4,2)
+
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -829,7 +829,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     canvas = Image.new("RGBA", (128, 256))
     canvas.alpha_composite(image, tuple(values[4:6]))
     mats = palette(name, canvas, images)
-    if family in ("flowers","supplies","canisters","watering"):
+    if family in ("flowers","supplies","canisters","watering","roses"):
         for role in ("wood","leaf","purple","cream","blue_bloom","cardboard"):
             target = RGB[role]
             pixels = [p for p in image.getdata() if p[3]==255
@@ -838,7 +838,7 @@ def make(owner, name, props, values, image, images, source_art=None):
                 patch = Image.new("RGBA",(4,4))
                 patch.putdata([pixels[i*(len(pixels)-1)//15] for i in range(16)])
                 images[mats[role]] = patch
-    if family == "flowers":
+    if family in ("flowers","roses"):
         foliage = [c for c in image.getdata() if c[3]==255 and c[1]>c[0]*1.25
                    and c[1]>c[2]*1.40 and 62<c[1]<137]
         patch = Image.new("RGBA",(4,4))
