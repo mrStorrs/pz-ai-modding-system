@@ -185,6 +185,9 @@ def _materials(images, name, source):
                     (x, y), tuple(max(0, min(255, c + grain)) for c in base) + (255,)
                 )
         images[mats["wood"]] = wood
+        if name.endswith("25"):
+            images[mats["terracotta"]] = Image.new("RGBA",(1,1),(153,94,57,255))
+            images[mats["gray"]] = Image.new("RGBA",(1,1),(104,106,103,255))
     return mats
 
 
@@ -211,7 +214,7 @@ def _rod(mesh, a, b, radius, mat, sides=7):
         mesh.segment(a, b, radius, mat, sides)
 
 
-def _lathe_pot(mesh, center, z0, height, radius, mat, soil_mat, sides=12, shape="pot"):
+def _lathe_pot(mesh, center, z0, height, radius, mat, soil_mat, sides=12, shape="pot", fill=None):
     x, y = center
     sides = sides if radius > 0.115 else min(8, sides)
     if shape == "bowl":
@@ -244,6 +247,10 @@ def _lathe_pot(mesh, center, z0, height, radius, mat, soil_mat, sides=12, shape=
             (1.0, 1.02),
         ]
         thickness = 0.085
+        if shape == "stock_stack":
+            profile = [(0,0.67),(0.09,0.82),(0.24,0.85),(0.28,0.96),(0.36,0.96),
+                       (0.38,0.84),(0.51,0.88),(0.55,1.0),(0.63,1.0),(0.65,0.89),
+                       (0.82,0.94),(0.87,1.04),(1,1.02)]
         if shape == "stack":
             profile[3:4] = [(0.55, 0.97), (0.63, 1.02), (0.68, 0.92), (0.83, 0.94)]
     outer = []
@@ -260,7 +267,7 @@ def _lathe_pot(mesh, center, z0, height, radius, mat, soil_mat, sides=12, shape=
         )
     inner_top_radius = radius * (profile[-1][1] - thickness)
     inner_bottom_radius = max(radius * 0.44, inner_top_radius * 0.70)
-    soil_z = z0 + height * (0.63 if shape == "urn" else 0.73)
+    soil_z = z0 + height * (fill if fill is not None else (0.63 if shape == "urn" else 0.73))
     inner_bottom = [
         (
             x + inner_bottom_radius * math.cos(i * math.tau / sides),
@@ -429,13 +436,20 @@ def _apply_finishes(mesh, source, mats, images, name):
         nx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1])
         ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])
         nz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
-        if nx + ny + 0.81 * nz > 0 and i not in mesh.face_normals:
+        if name.endswith(("_24","_25")) and material == mats["darkwood"] and abs(nz) > abs(nx)+abs(ny):
+            continue
+        rear_stock = name.endswith(("_24","_25")) and material in (mats["wood"],mats["darkwood"]) and nx+ny < 0 and abs(nz) < 0.001
+        projected = points
+        if rear_stock:
+            cx,cy,_ = _screen_xy(63,224,0)
+            projected = [(2*cx-x,2*cy-y,z) for x,y,z in points]
+        if (nx + ny + 0.81 * nz > 0 or rear_stock) and i not in mesh.face_normals:
             uv = [
                 (
                     max(0, min(1, (63.5 + 64 * (x - y)) / 127)),
                     max(0, min(1, (223.5 + 32 * (x + y) - K * z) / 255)),
                 )
-                for x, y, z in points
+                for x, y, z in projected
             ]
             finish = colors[material]
             mesh.faces[i] = (points, finish, uv)
@@ -913,16 +927,16 @@ def _add_crate_stock(mesh, name, mats):
     _crate(mesh, root[:2], width, depth, height, mats["wood"], mats["darkwood"])
     _box(
         mesh,
-        (root[0], root[1], height - 0.041),
+        (root[0], root[1], height - 0.122),
         (width - 0.009, depth - 0.009, 0.046),
         mats["darkwood"],
     )
     if name.endswith("24"):
         data = [
-            (-0.23, -0.02, 0.128, 0.31, "terracotta", "stack"),
+            (-0.244, -0.064, 0.128, 0.31, "terracotta", "stack"),
             (0.01, -0.26, 0.128, 0.31, "terracotta", "stack"),
-            (-0.20, 0.23, 0.159, 0.24, "white", "bowl"),
-            (0.115, 0.215, 0.158, 0.23, "white", "bowl"),
+            (-0.215, 0.244, 0.155, 0.24, "white", "bowl"),
+            (0.127, 0.228, 0.154, 0.23, "white", "bowl"),
             (0.271, -0.079, 0.133, 0.26, "white", "pot"),
         ]
     else:
@@ -934,7 +948,7 @@ def _add_crate_stock(mesh, name, mats):
             (0.267, -0.009, 0.132, 0.26, "white", "pot"),
         ]
     for dx, dy, radius, h, category, shape in data:
-        z0 = height + 0.003
+        z0 = height - 0.076
         _lathe_pot(
             mesh,
             (root[0] + dx, root[1] + dy),
@@ -944,7 +958,8 @@ def _add_crate_stock(mesh, name, mats):
             mats[category],
             mats["soil"],
             sides=12,
-            shape=shape,
+            fill=0.30 if shape == "urn" else 0.87,
+            shape="stock_stack" if shape in ("stack","pot") else shape,
         )
 
 
