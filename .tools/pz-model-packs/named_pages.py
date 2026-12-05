@@ -44,6 +44,7 @@ def _groups(owner, door_names):
     import community_scrap_shells as shells
     import map_door_models as doors
     from community_salvage_reference import NAMES as salvage
+    from community_salvage_reference import PILES
 
     def junk(name):
         return junk1.make if name in junk1.NAMES else junk2.make
@@ -52,7 +53,9 @@ def _groups(owner, door_names):
     cabinet = {"DylansJunkstacks01_45"}
     return [
         ("salvage-filing-cabinet", cabinet, cabinet, junk),
-        ("reference-salvage", set(salvage) - cabinet, set(salvage), junk),
+        ("junk-piles-", set(PILES), set(PILES), junk),
+        ("reference-salvage", set(salvage) - cabinet - set(PILES), set(salvage) - set(PILES),
+         junk),
         ("junk-finishes", stacks - set(salvage), stacks, junk),
         ("cathaya-industrial", set(industrial.NAMES), set(industrial.NAMES),
          lambda name: industrial.make),

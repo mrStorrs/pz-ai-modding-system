@@ -358,6 +358,24 @@ SCENES = {
     "DylansJunkstacks02_59": stacked_cartons,
     "DylansJunkstacks02_7": shipping_crates,
 }
+
+
+def fitted_pile(s, idx, values):
+    # Rebuilt from real parts and fitted in world space; see PILES.
+    import importlib
+
+    module = importlib.import_module(PILES[s.name])
+    mesh, _ = module.make(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
+
+
+# Junkstacks rebuilt from fitted parts that the junk generators used to make.
+PILES = {
+    "DylansJunkstacks02_15": "community_table_load_pile",
+    "DylansJunkstacks02_28": "community_bar_stools_pile",
+    "DylansJunkstacks01_20": "community_stacked_chairs_pile",
+}
+SCENES.update({name: fitted_pile for name in PILES})
 NAMES = frozenset(SCENES)
 
 
