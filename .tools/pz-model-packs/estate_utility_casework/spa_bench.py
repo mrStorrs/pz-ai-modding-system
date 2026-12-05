@@ -28,12 +28,12 @@ def sample_patch(source_art, sprite, box, key, images, brightness=1.0):
         opaque = [(180, 155, 112)]
     rgb = tuple(sorted(p[i] for p in opaque)[len(opaque) // 2] for i in range(3))
     rgb = tuple(max(0, min(255, round(c * brightness))) for c in rgb)
-    tile = Image.new("RGBA", (16, 16))
-    px = tile.load()
-    for y in range(16):
-        for x in range(16):
-            d = ((x * 7 + y * 11) % 5) - 2
-            px[x, y] = tuple(max(0, min(255, c + d)) for c in rgb) + (255,)
+    tile = Image.new("RGBA", im.size)
+    tile.putdata([
+        tuple(max(0,min(255,round(c*brightness))) for c in p[:3])+(255,)
+        if p[3]>=128 and max(abs(round(p[k]*brightness)-rgb[k]) for k in range(3))<42
+        else rgb+(255,) for p in im.getdata()
+    ])
     images[key] = tile
     return key
 
@@ -83,8 +83,9 @@ def table(mesh, name, source_art, images):
     }
     idx = int(name.rsplit("_", 1)[1])
     cu, cv = centers[idx]
-    x0, y0 = pixel_xy(cu - 48, cv, 0)
-    x1, y1 = pixel_xy(cu + 48, cv, 0)
+    offset = 4.5 if idx in (36,38) else -4.5
+    x0, y0 = pixel_xy(cu - 48, cv - 1.5 + offset, 0)
+    x1, y1 = pixel_xy(cu + 48, cv - 1.5 - offset, 0)
     xmin, xmax = sorted((x0, x1))
     ymin, ymax = sorted((y0, y1))
     palette = "robin_furniture04_36"
@@ -173,13 +174,19 @@ def table(mesh, name, source_art, images):
             cream,
         )
     # Inset pale slab and narrow raised timber perimeter; no lower shelf board.
-    closed_box(
-        mesh, xmin - 0.004, xmax + 0.004, ymin - 0.004, ymax + 0.004, 0.795, 0.825, wood
-    )
     edge = 0.026
-    closed_box(
-        mesh, xmin + edge, xmax - edge, ymin + edge, ymax - edge, 0.824, 0.855, stone
-    )
+    for y in (ymin-.004,ymax-edge):
+        closed_box(mesh,xmin-.004,xmax+.004,y,y+edge+.004,.795,.825,wood)
+    for x in (xmin-.004,xmax-edge):
+        closed_box(mesh,x,x+edge+.004,ymin+edge,ymax-edge,.795,.825,wood)
+    glass="spa_trolley_glass"
+    if glass not in images:
+        pane=source_art[palette][1].crop((34,17,46,28))
+        pixels=[(*p[:3],p[3]) if 150<=p[3]<=170 and 150<=p[0]<190
+                else (163,170,174,161) for p in pane.getdata()]
+        pane.putdata(pixels)
+        images[glass]=pane
+    closed_box(mesh,xmin+.019,xmax-.019,ymin+.019,ymax-.019,.824,.855,glass)
     for y in (ymin + 0.014, ymax - 0.037):
         closed_box(mesh, xmin + 0.014, xmax - 0.014, y, y + 0.021, 0.847, 0.899, stone)
     for x in (xmin + 0.014, xmax - 0.037):
@@ -253,29 +260,25 @@ def accessories(mesh, name, source_art, images, bounds):
         36: {
             "diffuser": (26, 164),
             "bowl": (59, 153),
-            "brush": (48, 169),
-            "bottles": ((76, 159), (87, 161)),
+            "jar": (48, 169),
             "tools": ((53, 178), (62, 178)),
         },
         37: {
             "diffuser": (99, 164),
             "bowl": (66, 153),
-            "brush": (77, 169),
-            "bottles": ((49, 159), (38, 161)),
+            "jar": (77, 169),
             "tools": ((72, 178), (63, 178)),
         },
         38: {
             "diffuser": (44, 173),
             "bowl": (77, 162),
-            "brush": (66, 178),
-            "bottles": ((94, 168), (105, 170)),
+            "jar": (66, 178),
             "tools": ((71, 187), (80, 187)),
         },
         39: {
             "diffuser": (81, 173),
             "bowl": (48, 162),
-            "brush": (59, 178),
-            "bottles": ((31, 168), (20, 170)),
+            "jar": (59, 178),
             "tools": ((54, 187), (45, 187)),
         },
     }[idx]
@@ -287,7 +290,7 @@ def accessories(mesh, name, source_art, images, bounds):
         source_art, palette, (44, 28, 52, 36), "spa_cosmetic_cream", images, 1.08
     )
     cap = sample_patch(
-        source_art, palette, (54, 7, 59, 18), "spa_cosmetic_cap", images, 1.08
+        source_art, palette, (75, 16, 78, 20), "spa_cosmetic_cap", images, 1.08
     )
     pink = sample_patch(
         source_art, palette, (50, 15, 59, 24), "spa_bowl_pink", images, 1.0
@@ -301,7 +304,7 @@ def accessories(mesh, name, source_art, images, bounds):
     cream = sample_patch(
         source_art, palette, (17, 48, 23, 56), "spa_tool_handle", images, 1.05
     )
-    top_z = 0.849
+    top_z = 0.855
     x0, x1, y0, y1, _ = bounds
 
     def tabletop(u, v):
@@ -360,28 +363,25 @@ def accessories(mesh, name, source_art, images, bounds):
         )
     u, v = placements["bowl"]
     bowl(mesh, tabletop(u, v), top_z, glass, pink)
-    for j, (u, v) in enumerate(placements["bottles"]):
-        bottle(mesh, tabletop(u, v), top_z, glass, cap, 1.0 if j == 0 else 0.89)
-    # Round brush head and its short pale handle are separate, contacting parts.
-    u, v = placements["brush"]
+    bottle_centers = {
+        36: ((.0513, .0589), (.0433, -.1011)),
+        37: ((.0513, .0669), (-.1168, .0669)),
+        38: ((.3325, .0589), (.3245, -.1011)),
+        39: ((.0513, .3481), (-.1168, .3481)),
+    }
+    for j, center in enumerate(bottle_centers[idx]):
+        bottle(mesh, center, top_z, glass, cap, 1.0 if j == 0 else 0.89)
+    u, v = placements["jar"]
     x, y = tabletop(u, v)
-    mesh.ellipsoid(x, y, top_z + 0.041, 0.112, 0.090, 0.043, tan, 12, 4)
-    mesh.ellipsoid(x, y, top_z + 0.012, 0.062, 0.048, 0.012, cream, 10, 3)
-    cylinder(
-        mesh,
-        (x + 0.025, y - 0.015, top_z + 0.020),
-        (x + 0.115, y - 0.038, top_z + 0.005),
-        0.014,
-        cream,
-        8,
-    )
+    round_solid(mesh,x,y,top_z,[(.076,0),(.086,.013),(.086,.071)],cream,16)
+    round_solid(mesh,x,y,top_z+.071,[(.089,0),(.092,.022),(.084,.033)],tan,16)
     for u, v in placements["tools"]:
         x, y = tabletop(u, v)
         round_solid(
             mesh, x, y, top_z, [(0.010, 0), (0.013, 0.018), (0.010, 0.048)], cream, 8
         )
-        round_solid(mesh, x, y, top_z + 0.043, [(0.014, 0), (0.014, 0.105)], dark, 8)
-        mesh.ellipsoid(x, y, top_z + 0.148, 0.014, 0.014, 0.018, dark, 8, 3)
+        round_solid(mesh, x, y, top_z + 0.043, [(0.014, 0), (0.014, 0.072), (.005, .108)], dark, 8)
+
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -397,7 +397,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     bounds = table(mesh, name, source_art, images)
     accessories(mesh, name, source_art, images, bounds)
     return mesh, (
-        "Open square bronze-frame spa service trolley with four grounded legs, "
+        "Rectangular bronze-frame spa service trolley with four grounded legs, "
         "lower perimeter stretchers, pale inset top and apron, five-reed diffuser, "
-        "two capped cosmetic bottles, open pink bowl, round body brush and two tools"
+        "two capped cosmetic bottles, open pink bowl, lidded round jar and two tools"
     )
