@@ -37,6 +37,7 @@ from source_assets import tiledefs
 
 OWNER = "Estate 39"
 GROUPS = {
+    "robin_wall01": (3, 7, 19, 23, 35, 51, 55),
     "robin_garden01": (1, 3, 5, 7, 54, 55),
     "robin_furniture02": (25, 27, 29, 33, 35, 37, 62),
     "robin_furniture03": (9, 11, 17, 19, 21, 23, 25, 27, 29, 31, 37, 39, 41, 43, 45, 49, 51, 53, 57, 59, 61, 63),
@@ -706,6 +707,8 @@ def make(owner, name, props, values, image, images, source_art):
         return target_board_alternate(owner, name, props, values, image, images)
     if sheet == "robin_decoration01" and index in (32, 33, 34, 35):
         return sakura_curtain(owner, name, props, values, image, images)
+    if sheet == "robin_wall01":
+        return lattice_end_post(owner, name, props, values, image, images)
     if sheet == "robin_light":
         return home_stock(owner, name, props, values, image, images)
     if sheet == "robin_furniture_light01":
