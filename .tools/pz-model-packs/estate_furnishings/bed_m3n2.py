@@ -190,12 +190,23 @@ def display_board(name, values, art, images):
     )
     source = source_texture(images, art, name)
 
-    x0, x1 = -0.445, 0.457
+    x0, x1 = -0.428, 0.457
     y0, y1 = -0.417, -0.327
     z0, z1 = 0.0, 2.0576
     panel_front = y1 + 0.006
     # The solid body and perimeter frame carry the visible load to the floor.
     box(mesh, (x0, x1, y0, y1, z0, z1), metal)
+    # Rectify the lower metal plate for the exposed back, keeping its rivet spacing.
+    backing = f"{metal}_back"
+    plate = art[name][1].transform(
+        (48, 66), Image.Transform.QUAD, (7, 101, 7, 154, 52, 177, 52, 124),
+        Image.Resampling.NEAREST,
+    ).convert("RGB").convert("RGBA")
+    images[backing] = Image.new("RGBA", (48, 132))
+    images[backing].paste(plate, (0, 0))
+    images[backing].paste(plate.transpose(Image.Transpose.ROTATE_180), (0, 66))
+    points, _, _ = mesh.faces[-4]
+    mesh.faces[-4] = points, backing, [(0, 1), (1, 1), (1, 0), (0, 0)]
     rail_x = 0.045
     rail_z = 0.055
     joint = 0.003
