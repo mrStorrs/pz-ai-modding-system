@@ -18,7 +18,7 @@ HASHES = {
     "robin_furniture04_49": "99ca8be94fa39c05f0639a048d5735c761d98ad7ea626cdce48c7760e76944d1",
 }
 PREFIX = "estate_vaxm_dec_"
-TABLE_Z = 34 / 96 * 2.4494896
+TABLE_Z = 70 / 78.383666
 
 
 def _source(values, image):
@@ -68,7 +68,23 @@ def _materials(source, name, images):
     for label, color in palette.items():
         key = PREFIX + name + "_" + label
         if key not in images:
-            images[key] = Image.new("RGBA", (8, 8), color + (255,))
+            # Keep the enamel shading from a contiguous patch of the original housing.
+            opaque=source.getchannel("A").getbbox()
+            best_score=-1
+            best=None
+            for y in range(max(90,opaque[1]),opaque[3]-3):
+                for x in range(opaque[0],opaque[2]-3):
+                    crop=source.crop((x,y,x+4,y+4))
+                    pixels=list(crop.getdata())
+                    score=sum(1 for p in pixels if p[3]>180 and max(abs(p[k]-color[k]) for k in range(3))<20)
+                    if score>best_score:
+                        best_score,best=score,pixels
+                    if score==16:break
+                if best_score==16:break
+            tex=Image.new("RGBA",(4,4),color+(255,))
+            if best:
+                tex.putdata([(*p[:3],255) if p[3]>180 and max(abs(p[k]-color[k]) for k in range(3))<20 else color+(255,) for p in best])
+            images[key]=tex
         result[label] = key
     return result
 
@@ -108,9 +124,10 @@ def _microscope(m):
     z = TABLE_Z
 
     # Three overlapping, closed stages carry the upright optical assembly.
-    _rounded_housing(mesh, (-0.08, 0.28, 0.12, 0.28, z, z + 0.085), 0.022, m["teal"])
+    _rounded_housing(mesh, (-0.08, 0.28, 0.12, 0.28, z, z + 0.031), 0.022, m["dark"])
+    _rounded_housing(mesh, (-0.08, 0.28, 0.12, 0.28, z + .031, z + 0.076), 0.022, m["teal"])
     _rounded_housing(
-        mesh, (-0.07, 0.28, 0.12, 0.28, z + 0.045, z + 0.181), 0.020, m["body"]
+        mesh, (-0.07, 0.28, 0.121, 0.279, z + 0.076, z + 0.181), 0.020, m["body"]
     )
     _box(mesh, (-0.045, 0.25, 0.14, 0.26, z + 0.156, z + 0.184), m["body_light"])
 
@@ -118,10 +135,10 @@ def _microscope(m):
     _rounded_housing(
         mesh, (0.015, 0.169, 0.150, 0.285, z + 0.18, z + 0.455), 0.028, m["body"]
     )
-    _box(mesh, (0.015, 0.225, 0.15, 0.29, z + 0.425, z + 0.475), m["body_light"])
-    _box(mesh, (0.06, 0.245, 0.14, 0.29, z + 0.335, z + 0.365), m["teal"])
+    _box(mesh, (0.015, 0.225, 0.15, 0.29, z + 0.417, z + 0.425), m["body_light"])
+    _rounded_housing(mesh, (0.008, 0.245, 0.135, 0.309, z + 0.425, z + 0.446), 0.030, m["teal"])
     _rounded_housing(
-        mesh, (0.008, 0.245, 0.135, 0.309, z + 0.445, z + 0.557), 0.030, m["body"]
+        mesh, (0.008, 0.245, 0.135, 0.309, z + 0.446, z + 0.557), 0.030, m["body"]
     )
     _rounded_housing(
         mesh, (0.016, 0.236, 0.146, 0.294, z + 0.550, z + 0.578), 0.024, m["body_light"]
@@ -151,23 +168,23 @@ def _microscope(m):
     _tube(
         mesh,
         (0.205, 0.275, z + 0.510),
-        (0.242, 0.275, z + 0.510),
+        (0.258, 0.275, z + 0.510),
         0.047,
         m["dark"],
         16,
     )
     _tube(
         mesh,
-        (0.239, 0.275, z + 0.510),
-        (0.252, 0.275, z + 0.510),
+        (0.256, 0.275, z + 0.510),
+        (0.263, 0.275, z + 0.510),
         0.029,
         m["glass"],
         16,
     )
     _tube(
         mesh,
-        (0.251, 0.275, z + 0.510),
-        (0.257, 0.275, z + 0.510),
+        (0.262, 0.275, z + 0.510),
+        (0.265, 0.275, z + 0.510),
         0.014,
         m["dark"],
         12,
@@ -189,7 +206,7 @@ def _microscope(m):
         8,
     )
 
-    # A finite tray to the left holds six individual narrow sample tubes.
+    # A finite tray to the left holds sixteen individual narrow sample tubes.
     _box(mesh, (-0.345, -0.155, 0.20, 0.37, z, z + 0.035), m["body_shadow"])
     _box(mesh, (-0.34, -0.16, 0.205, 0.365, z + 0.025, z + 0.060), m["body_light"])
     for column in range(4):
@@ -197,7 +214,17 @@ def _microscope(m):
         for row in range(4):
             y = 0.215 + row * 0.040
             _tube(mesh, (x, y, z + 0.050), (x, y, z + 0.280), 0.011, m["rack"], 8)
-            _tube(mesh, (x, y, z + 0.272), (x, y, z + 0.293), 0.013, m["body_light"], 8)
+            points,_,uv=mesh.faces[-9]
+            mesh.faces[-9]=(points,m["dark"],uv)
+            rim=Mesh()
+            rim.torus(x,y,z+.282,.010,.003,m["body_light"],8,4)
+            mesh.add(rim)
+    for i in range(5):
+        y=.195+i*.040
+        _box(mesh,(-.347,-.156,y-.004,y+.004,z+.111,z+.121),m["body_shadow"])
+    for i in range(5):
+        x=-.349+i*.046
+        _box(mesh,(x-.003,x+.003,.193,.359,z+.112,z+.119),m["body_light"])
     # Retaining lips keep the sample tubes supported in the tray.
     _box(mesh, (-0.348, -0.153, 0.198, 0.207, z + 0.035, z + 0.125), m["body"])
     _box(mesh, (-0.348, -0.153, 0.363, 0.372, z + 0.035, z + 0.125), m["body"])
@@ -232,6 +259,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         mesh = _rotate_n_to_w(mesh)
     if mesh.triangles() > 5000:
         raise ValueError(f"VAX-M exceeds triangle budget: {name} {mesh.triangles()}")
+    mesh = mesh.transformed(dz=-2.4494896 / 96)
     return (
         mesh,
         "Teal-trimmed microscope with paired eyepieces, supported stage, lens and sixteen sample tubes",
