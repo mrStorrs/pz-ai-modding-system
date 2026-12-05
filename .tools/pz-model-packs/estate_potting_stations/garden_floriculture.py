@@ -671,7 +671,7 @@ def _flower(
 
 
 def _flower_target(
-    mesh, root, ground_sy, sx, sy, size, materials, color="yellow", petals=10
+    mesh, root, ground_sy, sx, sy, size, materials, color="yellow", petals=10, upright=False
 ):
     height = max(0.08, (ground_sy - sy) / K)
     p = _screen_xy(sx, sy, height)
@@ -683,17 +683,18 @@ def _flower_target(
         materials[color],
         materials["wood"] if color == "yellow" else materials["soil"],
         petals,
+        upright=upright,
     )
     return p
 
 
-def _small_bloom_cluster(mesh, root, ground_sy, centers, mat, seed):
+def _small_bloom_cluster(mesh, root, ground_sy, centers, mat, seed, size_scale=1):
     rng = random.Random(seed)
     for sx, sy in centers:
         z = max(0.12, (ground_sy - sy) / K)
         point = _screen_xy(sx, sy, z)
         _rod(mesh, root, (point[0], point[1], point[2] + 0.003), 0.004, mat, 5)
-        r = rng.uniform(0.018, 0.026)
+        r = rng.uniform(0.018, 0.026)*size_scale
         mesh.ellipsoid(
             point[0], point[1], point[2], r, r * 0.78, r * 0.60, mat, sides=5, rings=2
         )
@@ -1057,10 +1058,11 @@ def _add_florist_bench(mesh, name, mats):
         224,
         32,
         150,
-        0.049,
+        0.086,
         mats,
         color="yellow" if name.endswith("29") else "orange",
         petals=8,
+        upright=True,
     )
     _flower_target(
         mesh,
@@ -1068,10 +1070,11 @@ def _add_florist_bench(mesh, name, mats):
         224,
         38,
         158,
-        0.039,
+        0.072,
         mats,
         color="yellow" if name.endswith("29") else "orange",
         petals=8,
+        upright=True,
     )
     _small_bloom_cluster(
         mesh,
@@ -1080,6 +1083,7 @@ def _add_florist_bench(mesh, name, mats):
         ((25, 117), (28, 126), (29, 119), (37, 123)),
         mats["white"],
         2902,
+        size_scale=1.85,
     )
     sprays = (
         (
@@ -1114,95 +1118,48 @@ def _add_florist_bench(mesh, name, mats):
         b = _screen_xy(*tip, (224 - tip[1]) / K - 0.045 * i)
         _rod(mesh, soil, a, 0.012, mats["darkgreen"], 6)
         _rod(mesh, a, b, 0.007, mats["darkgreen"], 5)
+        if name.endswith("_30"):
+            for k in range(6):
+                t = 0.40+k*0.115
+                base = tuple(p+(q-p)*t for p,q in zip(a,b))
+                _leaf(mesh,base,0.16,0.065,2.399*k+i,mats["green"])
         for j, (u, v) in enumerate(buds + [tip]):
             center = _screen_xy(u, v, (224 - v) / K + 0.06 * math.sin(j * 1.1))
             origin = tuple(x + (y - x) * min(1, 0.39 + j * 0.096) for x, y in zip(a, b))
             _rod(mesh, origin, center, 0.005, mats["green"], 5)
-            mesh.ellipsoid(*center, 0.029, 0.024, 0.039, color, 6, 2)
+            mesh.ellipsoid(*center, 0.029, 0.024, 0.072, color, 6, 2)
             _leaf(mesh, origin, 0.088, 0.042, j * 2.4, mats["green"], 0.012)
 
-    table_center = _screen_xy(87, 222, 0)
-    _shelf_table(mesh, table_center[:2], 0.70, 0.36, 0.58, mats["wood"])
-    _carton(
-        mesh,
-        (table_center[0] - 0.20, table_center[1] + 0.26),
-        (0.30, 0.30, 0.32),
-        mats["tan"],
-        mats["wood"],
-        opening=False,
-        label=mats["pink"] if name.endswith("29") else mats["yellow"],
-    )
-    _carton(
-        mesh,
-        (table_center[0] + 0.02, table_center[1] + 0.30),
-        (0.27, 0.26, 0.24),
-        mats["tan"],
-        mats["wood"],
-        opening=False,
-        label=mats["yellow"]
-        if name.endswith("29")
-        else mats["orange"]
-        if "orange" in mats
-        else mats["pink"],
-    )
-    # Jars, a source-visible tall blue bottle and shears occupy the top shelf.
-    for idx, (dx, color) in enumerate(
-        ((-0.20, "white"), (-0.06, "gray"), (0.11, "blue"))
-    ):
-        _bottle(
-            mesh,
-            (table_center[0] + dx, table_center[1] - 0.09),
-            0.58,
-            0.16 if idx != 2 else 0.24,
-            0.045 if idx != 2 else 0.05,
-            mats[color],
-            mats["soil"],
-        )
-    _shears(
-        mesh,
-        (table_center[0] + 0.22, table_center[1] - 0.12),
-        0.59,
-        mats["metal"],
-        mats["pink"],
-    )
-    # Lower shelf has two small planted pots; leaf count and color differ by source.
-    for i, (dx, flower) in enumerate(((-0.12, "yellow"), (0.12, "white"))):
-        pcenter = (table_center[0] + dx, table_center[1] - 0.03)
-        top2, soil2 = _lathe_pot(
-            mesh, pcenter, 0.22, 0.18, 0.11, mats["white"], mats["soil"], sides=10
-        )
-        _greenery(
-            mesh,
-            soil2,
-            221,
-            (77 + i * 10, 191, 97 + i * 10, 215),
-            mats,
-            3,
-            3300 + i + int(name[-2:]),
-            (0.07, 0.13),
-            flower_color=flower,
-        )
-    # Ground boxes retain their independent contact patches.
-    floor = _screen_xy(67, 232, 0)
-    _carton(
-        mesh,
-        (floor[0] - 0.08, floor[1] + 0.12),
-        (0.31, 0.30, 0.28),
-        mats["tan"],
-        mats["wood"],
-        opening=False,
-        label=mats["pink"] if name.endswith("29") else mats["yellow"],
-    )
-    extra_floor = _screen_xy(87, 236, 0)
-    _carton(
-        mesh,
-        (extra_floor[0] + 0.05, extra_floor[1] + 0.02),
-        (0.23, 0.24, 0.20),
-        mats["tan"],
-        mats["wood"],
-        opening=False,
-        label=mats["yellow"] if name.endswith("29") else mats["orange"],
-    )
+    table_center = _screen_xy(88,216,0)
+    x,y,_ = table_center
+    width,depth = 0.79,0.31
+    for z in (0.02,0.56):
+        _box(mesh,(x,y,z),(width,depth,0.045),mats["bench_wood"])
+    for side in (-1,1):
+        _box(mesh,(x+side*0.33,y,0),(0.056,0.245,0.56),mats["gray"])
+    for j,(dx,cap) in enumerate(((-0.27,"gray"),(-0.14,"blue"),(-0.01,"gray"))):
+        h = (0.135,0.108,0.158)[j]
+        jar = (x+dx,y-0.015)
+        mesh.ellipsoid(*jar,0.605+h*0.46,0.055,0.055,h*0.48,mats["white"],10,3)
+        _rod(mesh,(*jar,0.605+h*0.87),(*jar,0.605+h),0.053,mats[cap],10)
+    if name.endswith("_30"):
+        _bottle(mesh,(x+0.11,y-0.06),0.608,0.29,0.086,mats["aqua"],mats["white"])
+    _shears(mesh,(x+0.259,y+0.005),0.606,mats["metal"],mats["shear_grip"])
+    for j,dx in enumerate((-0.136,0.125)):
+        _,soil2 = _lathe_pot(mesh,(x+dx,y),0.065,0.15,0.102,mats["white"],mats["soil"],fill=0.85)
+        for i in range(12):
+            angle = i*2.399963
+            tip = (soil2[0]+0.088*math.cos(angle),soil2[1]+0.085*math.sin(angle),soil2[2]+0.07+0.045*math.cos(i))
+            _rod(mesh,soil2,tip,0.004,mats["darkgreen"],3)
+            _leaf(mesh,tip,0.055,0.022,angle,mats["green"])
+            if j:
+                mesh.ellipsoid(*tip,0.021,0.020,0.018,mats["yellow" if name.endswith("_29") else "orange"],5,2)
+    for j,(dx,dy,z) in enumerate(((0,0,0),(0,0,0.177),(0.23,0,0))):
+        cx,cy=x+dx-0.13,y+0.284+dy
+        _box(mesh,(cx,cy,z),(0.222,0.222,0.177),mats["kraft"])
+        _box(mesh,(cx,cy,z+0.177),(0.21,0.009,0.002),mats["soil"])
+        _box(mesh,(cx,cy+0.111,z+0.066),(0.069,0.004,0.052),
+             mats["pink" if j==1 else "yellow" if name.endswith("_29") else "orange"])
 
 
 def _pot_plant_group(mesh, name, mats):
@@ -1519,6 +1476,16 @@ def make(owner, name, props, values, image, images, source_art=None):
                 images[mats[label]] = texture
         _add_boxed_supplies(mesh, name, mats)
     elif name.endswith(("29", "30")):
+        for key,rgb in (("kraft",(151,119,79)),("bench_wood",(175,141,97)),
+                        ("gray",(76,71,69)),("aqua",(103,189,201)),("shear_grip",(102,44,60))):
+            mats[key] = _solid(images,name+"_"+key,rgb)
+        sample = source.crop((91,185,98,188)).convert("RGB")
+        base = (173,139,93)
+        tones = [sum(px)/3 for px in sample.getdata()]
+        median = sorted(tones)[len(tones)//2]
+        timber = Image.new("RGBA",sample.size)
+        timber.putdata([tuple(round(c+max(-14,min(14,v-median))) for c in base)+(255,) for v in tones])
+        images[mats["bench_wood"]] = timber
         _add_florist_bench(mesh, name, mats)
     elif name.endswith(("56", "57", "58")):
         _pot_plant_group(mesh, name, mats)
