@@ -406,7 +406,22 @@ def make(owner, name, props, values, image, images, source_art=None):
         add_mount(
             mesh, tuple((a + b) / 2 for a, b in zip(start, end)), side, post_mat, 0.017
         )
-        count += 1
+        left, top = xs.min() - 3, ys.min() - 3
+        width, height = xs.max() - left + 4, ys.max() - top + 4
+        grid_y, grid_x = np.indices((height, width))
+        nearest = ((grid_x[..., None] + left - xs) ** 2 +
+                   (grid_y[..., None] + top - ys) ** 2).argmin(axis=2)
+        colors = data[ys[nearest], xs[nearest]].copy()
+        colors[:, :, 3] = 255
+        detail = PREFIX + name + "_connector_finish"
+        images[detail] = Image.fromarray(colors)
+        for face_index, (points, _, _) in enumerate(mesh.faces):
+            uv = [(float(np.clip((64 + 64 * (x-y) - left - 0.5) / (width-1), 0, 1)),
+                   float(np.clip((224 + 32 * (x+y) - K*z - top - 0.5) / (height-1), 0, 1)))
+                  for x, y, z in points]
+            mesh.faces[face_index] = points, detail, uv
+        mesh.smooth({detail})
+        return mesh, f"Source-textured foot connector with closed ends on the {side} edge"
 
     mesh.smooth({rail_mat})
     return (
