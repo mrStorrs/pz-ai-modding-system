@@ -48,11 +48,47 @@ def sampled(images, art, name, role, predicate, fallback, gain=1.0):
     return key
 
 
+def painted_panel(images, source_art):
+    key = PREFIX + "painted_panel"
+    if key in images:
+        return key
+    image = source_art["robin_furniture03_24"][1].convert("RGBA")
+    # A continuous patch retains the stipple and scuffs of the exposed cabinet end.
+    pixels = image.load()
+    size = 12
+    patches = []
+    for y in range(0, image.height - size, 2):
+        for x in range(0, image.width - size, 2):
+            colors = [pixels[x+i, y+j] for j in range(size) for i in range(size)]
+            if all(a > 248 and g > r*1.35 and b > r*1.2 for r,g,b,a in colors):
+                patches.append((len(set(colors)), x, y))
+    _, x, y = max(patches)
+    patch = image.crop((x,y,x+size,y+size))
+    finish = Image.new("RGBA", (48,48))
+    for j in range(4):
+        for i in range(4):
+            finish.paste(patch, (size*i,size*j))
+    images[key] = finish
+    return key
+
+
 def texture(images, image, name, values):
     key = PREFIX + name + "_source"
     if key not in images:
         width, height = values[6] + SOURCE_PAD * 2, values[7] + SOURCE_PAD * 2
         canvas = Image.new("RGBA", (width, height))
+        image = image.convert("RGBA").copy()
+        if name.endswith(("_24", "_30")):
+            original = image.copy()
+            for cx, cy, width, height in source_handle_pixels({name:(values,image)}, name):
+                for y in range(math.floor(cy-height/2)-1, math.ceil(cy+height/2)+1):
+                    for x in range(math.floor(cx-width/2)-1, math.ceil(cx+width/2)+1):
+                        r,g,b,a = original.getpixel((x,y))
+                        if a and r > g*1.12 and g > b*1.06:
+                            candidates = [original.getpixel((x,y+d)) for d in (-2,2,-3,3,-4,4)]
+                            paint = next((c for c in candidates if c[3]>245 and max(c[:3])-min(c[:3])<24), None)
+                            if paint is not None:
+                                image.putpixel((x,y),paint)
         canvas.alpha_composite(
             image.convert("RGBA"), (values[4] + SOURCE_PAD, values[5] + SOURCE_PAD)
         )
@@ -138,8 +174,8 @@ def handle_world(component, values, is_east, front):
 
 
 def add_handle(mesh, is_east, front, q, z, half, radius, material):
-    outer = front + 0.012
-    inner = front + 0.002
+    outer = front + 0.027
+    inner = front - 0.003
     if is_east:
         a, b = (outer, q - half, z), (outer, q + half, z)
         for end in (q - half * 0.7, q + half * 0.7):
@@ -339,14 +375,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         )
 
     source_key = texture(images, image, name, values)
-    teal = sampled(
-        images,
-        source_art,
-        name,
-        "teal",
-        lambda c: c[1] > c[0] * 1.45 and c[2] > c[0] * 1.25,
-        (39, 106, 96),
-    )
+    teal = painted_panel(images, source_art)
     ivory = sampled(
         images,
         source_art,
@@ -356,6 +385,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         (194, 185, 166),
     )
     dark = solid(images, name + "_dark", (41, 45, 43))
+    slat = solid(images, name + "_slat", (74, 69, 61))
     brace = solid(images, name + "_frame", (134, 136, 126))
     gold = solid(images, name + "_pull", (180, 138, 77))
     x0, x1, y0, y1 = BOUNDS[name]
@@ -397,13 +427,23 @@ def make(owner, name, props, values, image, images, source_art=None):
         piece(d0 + 0.039, d1 - 0.033, q0 + 0.041, q1 - 0.040, 0.274, 0.313, ivory)
         piece(d1 - 0.031, d1 - 0.006, q0 + 0.042, q1 - 0.041, 0.407, 0.763, dark)
         piece(d0 + 0.035, d1 - 0.019, q0 + 0.034, q1 - 0.035, 0.755, 0.798, dark)
-        for index in range(13):
-            q = q0 + 0.061 + index * (q1 - q0 - 0.141) / 12
-            piece(d1 - 0.006, d1 + 0.001, q, q + 0.009, 0.425, 0.745, brace)
+        # Louvers climb toward the far end of the service door in both facings.
+        panel_lo, panel_hi = q0 + 0.055, q1 - 0.052
+        rise, run = 0.30, 0.17
+        for index in range(12):
+            start = panel_lo - run + index * 0.095
+            left, right = max(panel_lo, start), min(panel_hi, start + run)
+            if right <= left:
+                continue
+            def louver_point(q):
+                z = 0.435 + rise * (q - start) / run
+                pos = panel_hi + panel_lo - q if is_east else q
+                return axis_point(axis, d1 - 0.004, pos, z)
+            line(m, louver_point(left), louver_point(right), 0.009, slat, 4)
     piece(d0 - 0.003, d1 + 0.006, q0, q1, 0.833, 0.892, ivory, 1)
     for point in source_handle_pixels(source_art, name):
         q, z, half, radius = handle_world(point, values, is_east, d1 + 0.004)
-        add_handle(m, is_east, d1 - 0.004, q, z, half, radius, gold)
+        add_handle(m, is_east, d1 + (0.010 if is_drawer else -0.006), q, z, half, radius, gold)
 
     bq0, bq1 = BOARD_Q[name]
     bq0 += 0.001 if is_drawer else 0
@@ -426,15 +466,6 @@ def make(owner, name, props, values, image, images, source_art=None):
         values,
         False,
         False,
-    )
-    piece(
-        board_d0 - 0.025,
-        board_d0 - 0.004,
-        bq0 + 0.007,
-        bq1 - 0.006,
-        0.880,
-        1.786,
-        brace,
     )
     for index, q in enumerate((bq0 + 0.032, bq1 - 0.032)):
         piece(
