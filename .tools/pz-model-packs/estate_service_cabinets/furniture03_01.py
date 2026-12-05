@@ -137,6 +137,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         palette,
         lambda p: 100 < min(p) < 200 and max(p) - min(p) < 50,
     )
+    # The east-facing source exposes an uninterrupted charcoal panel and teal drawer paint.
+    images[dark] = palette.crop((13,187,25,207)).convert("RGB").convert("RGBA")
+    images[teal] = palette.crop((69,213,77,219)).convert("RGB").convert("RGBA")
     mesh = Mesh()
 
     # The source footprint is shifted: it spans x=-.46..+.12 and y=-.52..+.50.
@@ -155,12 +158,14 @@ def make(owner, name, props, values, image, images, source_art=None):
         0.758,
         (dark, teal, dark, dark, dark, teal),
     )
-    for z in (0.312, 0.452, 0.592, 0.733):
+    pull_range = (-0.350,-0.270) if props["Facing"] == "S" else (0.235,0.315)
+    for z in (0.280, 0.420, 0.560, 0.700):
         _box(mesh, 0.120, 0.138, -0.440, 0.430, z, z + 0.035, rail)
-        _box(mesh, 0.119, 0.148, 0.235, 0.315, z - 0.180, z - 0.162, gold)
+        _box(mesh, 0.119, 0.148, *pull_range, z - 0.061, z - 0.035, gold)
 
     # Thin stone worktop with source-measured footprint and softened rim corners.
-    _slab(mesh, -0.4581, 0.1219, -0.5193, 0.5007, 0.777, 0.877, 0.018, top, edge)
+    slab_bounds = (-0.491625,0.098325,-0.508375,0.508375) if props["Facing"] == "W" else (-0.4581,0.1219,-0.5193,0.5007)
+    _slab(mesh, *slab_bounds, 0.777, 35 * 2.4494896 / 96, 0.018, top, edge)
 
     facing = props.get("Facing", "S")
     mesh = _rotate(mesh, facing)
