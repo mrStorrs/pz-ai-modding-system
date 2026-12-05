@@ -129,6 +129,35 @@ def add_estate_glazing(mesh, name, image, u0, v0, sign, point, images):
     return True
 
 
+def finish_estate_slider(mesh, texture, key, index, point, images, thickness):
+    bounds=texture.getbbox()
+    left,top,right,bottom=bounds
+    handle_x={4:64,5:2,6:22,7:43}[index]
+    middle=(top+bottom)//2
+    rows=[y for y in range(middle-37,middle+37)
+          if texture.getpixel((handle_x,y))[3]>220 and texture.getpixel((handle_x,y))[0]<92]
+    if not rows:
+        raise ValueError(f"Missing door pull at {index}")
+    # Lift the pull off the painted leaf so the grip clears the timber on either side.
+    pull=key+"_pull"
+    images[pull]=texture.crop((handle_x,min(rows),handle_x+1,max(rows)+1)).resize((4,24))
+    def block(x0,y0,x1,y1,d0,d1,material):
+        a,b=point(x0,y0,d0),point(x1,y1,d1)
+        mesh.box(min(a[0],b[0]),max(a[0],b[0]),min(a[1],b[1]),max(a[1],b[1]),
+                 min(a[2],b[2]),max(a[2],b[2]),material)
+    first,last=min(rows),max(rows)+1
+    for side in (-1,1):
+        for y in (first,last-2):
+            block(handle_x-1,y,handle_x+1,y+2,side*thickness/2,side*0.054,pull)
+        block(handle_x-1,first,handle_x+1,last,side*0.049,side*0.066,pull)
+    rail=key+"_head"
+    colors=[texture.getpixel((x,top+4)) for x in range(left+3,right-3)]
+    swatch=Image.new("RGBA",(len(colors),1))
+    swatch.putdata([c if c[3]==255 else (114,76,49,255) for c in colors])
+    images[rail]=swatch.resize((len(colors),5))
+    block(left+2,top+2,right-2,top+5,-0.034,0.034,rail)
+
+
 def spans(indices):
     for _, run in groupby(enumerate(sorted(indices)), key=lambda pair: pair[1] - pair[0]):
         values = [value for _, value in run]
@@ -279,6 +308,8 @@ def make(owner, name, props, values, image, images, source_art=None):
         return edge + offset, edge - across, height
 
     mesh = profile_mesh(texture, occupied, key, point, thickness)
+    if estate_slider and index in (4,5,6,7):
+        finish_estate_slider(mesh,texture,key,index,point,images,thickness)
     glazed = estate_slider and index not in (14, 15) and add_estate_glazing(
         mesh, name, image, u0, v0, sign, point, images
     )
