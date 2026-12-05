@@ -80,7 +80,11 @@ def palette_image(rgb, kind):
     image = Image.new("RGBA", (32, 32))
     for y in range(32):
         for x in range(32):
-            if kind == "wood":
+            if kind == "pine":
+                grain = 4*math.sin(y*1.4 + 0.6*math.sin(x*0.2)) - (14 if y%11==0 else 0)
+            elif kind == "charcoal":
+                grain = 1.7*math.sin(x*0.4+y*0.6) + ((x*7+y*13)%5)-2
+            elif kind == "wood":
                 grain = 5 * math.sin(x * 2.2 + math.sin(y * 0.08)) + (
                     8 if x % 8 == 0 else 0
                 )
@@ -187,7 +191,7 @@ class Builder:
         if self.name.endswith("_30") and back in ("coal","case_body","case_lid","porcelain","tan"):
             mesh.face(points,self.key(back))
             return
-        if (self.name.endswith("_23") and back in ("tray_kraft","black_parcel","soil")) or (self.name.endswith("_29") and back in ("sack","crease","fold","shipping","tan","pink","orange")):
+        if self.name.endswith("_31") or (self.name.endswith("_23") and back in ("tray_kraft","black_parcel","soil")) or (self.name.endswith("_29") and back in ("sack","crease","fold","shipping","tan","pink","orange")):
             axis = max(range(3),key=lambda k:abs(n[k]))
             u,v = [k for k in range(3) if k!=axis]
             def normalize(value,dim):
@@ -717,13 +721,41 @@ def arrangement_30(b):
 
 
 def arrangement_31(b):
-    x, y, z = b.screen_box(65, 88, 0, 0.40, 0.38, 0.483, "dark")
-    _, _, soil = b.pot_on(x, y, z - 0.002, 24, 27, "white", 0.72)
-    b.ellipsoid((x, y, soil[2] + 0.106), (0, 0, 1), 0.145, 0.129, 0.115, "shrub", 8, 3)
-    b.leaf_mass(soil, 67, 6, 33, "leaf", 9, 26, 310, 0.069, 0.025)
-    _, soil = b.square_open_box(20, 88, 0, 35, 0.18, 0.018, "tan", soil=True)
-    b.leaf_mass(soil, 27, 2, 74, "leaf", 10, 42, 311, 0.156, 0.055)
-    b.pot(46, 90, 0, 30, 43, "terracotta", 0.72, "stack")
+    x, y, deck = b.screen_box(65, 88, 0, 0.40, 0.38, 0.483, "charcoal")
+    _, _, root = b.pot_on(x, y, deck, 24, 27, "white", 0.88)
+    for i in range(67):
+        angle = i * 2.399963
+        radius = 0.125 * math.sqrt(i / 67)
+        dx, dy = math.cos(angle), math.sin(angle)
+        h = 0.055 + 0.098 * math.sqrt(1 - i / 67)
+        b.segment((x+dx*radius*0.55,y+dy*radius*0.55,root[2]-0.002),
+                  (x+dx*radius,y+dy*radius,root[2]+h),0.005,"herb",4)
+        b.ellipsoid((x+dx*radius, y+dy*radius, root[2]+h),
+                    (0.35*dx,0.35*dy,1),0.051,0.022,0.018,
+                    ("herb","sage","herb","lime")[i%4],5,2)
+    _, root = b.square_open_box(20,88,0,35,0.18,0.018,"pine",soil=True)
+    for j in range(3):
+        a = j*2.1
+        dx, dy = math.cos(a), math.sin(a)
+        h = (0.65,0.81,0.72)[j]
+        tip = (root[0]+dx*0.085,root[1]+dy*0.085,root[2]+h)
+        b.segment(root,tip,0.012,"stem",6)
+        for i in range(6):
+            t = 0.22+0.145*i
+            node = tuple(v+(w-v)*t for v,w in zip(root,tip))
+            for side in (-1,1):
+                angle = a + side*1.5 + 0.47*i
+                ux, uy = math.cos(angle), math.sin(angle)
+                b.ellipsoid((node[0]+ux*0.058,node[1]+uy*0.058,node[2]+0.016),
+                            (ux,uy,0.24),0.082,0.037,0.016,
+                            "green" if (i+j)%3 else "herb",6,2)
+    _, _, fill = b.pot_on(x+0.12,y+0.366,0,30,43,"terracotta",0.82,"stack")
+    for i in range(23):
+        angle = i*2.399963
+        radius = 0.099*math.sqrt(i/23)
+        b.ellipsoid((fill[0]+radius*math.cos(angle),fill[1]+radius*math.sin(angle),fill[2]+0.004),
+                    (0,0,1),0.012,0.017,0.013,"mulch" if i%3 else "straw",5,2)
+    b.box(x-0.46,x-0.20,y-0.04,y+0.20,0,0.375,"kraft")
 
 
 def arrangement_38(b):
@@ -778,6 +810,10 @@ def make(owner, name, props, values, image, images, source_art=None):
         colors.update(tray_kraft=(193,159,108),black_parcel=(50,47,45))
     if name.endswith("_29"):
         colors.update(sack=(155,124,85),crease=(124,96,67),fold=(182,151,106),shipping=(186,176,154))
+    if name.endswith("_31"):
+        colors.update(charcoal=(60,55,53), pine=(198,157,102), kraft=(149,119,82),
+                      herb=(101,137,69), sage=(158,171,115), lime=(182,191,133),
+                      green=(48,104,53), stem=(88,91,52), mulch=(139,118,74), straw=(165,145,88))
     if name.endswith("_30"):
         colors.update(coal=(59,55,54),cobalt=(62,90,139),porcelain=(211,208,192),case_body=(69,120,113),case_lid=(83,143,132),aloe=(173,189,126),jar=(176,160,124))
     builder = Builder(name, values, image, images, colors)
