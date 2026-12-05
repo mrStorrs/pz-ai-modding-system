@@ -1,7 +1,6 @@
 """Three source-shaped ceramic vessels and a purple flower arrangement."""
 
 import math
-import random
 
 from PIL import Image
 
@@ -36,23 +35,28 @@ PALETTE = {
 }
 
 
-def _texture(images, material):
+def _texture(images, material, source):
     if material in images:
         return
-    rgb = PALETTE[material]
-    image = Image.new("RGBA", (16, 16))
-    draw = image.load()
-    rng = random.Random(sum(map(ord, material)) * 7919)
-    for y in range(16):
-        for x in range(16):
-            if "purple" in material:
-                variation = rng.choice((-5, -2, 0, 1, 3, 5))
-            elif "leaf" in material:
-                variation = rng.choice((-7, -4, -1, 0, 2, 5, 7))
-            else:
-                variation = rng.choice((-4, -2, -1, 0, 1, 2, 4))
-            draw[x, y] = tuple(max(0, min(255, c + variation)) for c in rgb) + (255,)
-    images[material] = image
+    target = PALETTE[material]
+    if "right" in material:
+        bounds = (56, 23, 81, 66)
+    elif "left" in material:
+        bounds = (4, 38, 27, 65)
+    elif "pot" in material:
+        bounds = (31, 36, 54, 55)
+    else:
+        bounds = (23, 2, 63, 33)
+    pixels = source.load()
+    matches = []
+    for y in range(bounds[1], bounds[3]-2):
+        for x in range(bounds[0], bounds[2]-2):
+            patch = [pixels[x+i,y+j] for j in range(3) for i in range(3)]
+            if all(c[3] >= 240 for c in patch):
+                distance = sum((c[k]-target[k])**2 for c in patch for k in range(3))
+                matches.append((distance,x,y))
+    _, x, y = min(matches)
+    images[material] = source.crop((x,y,x+3,y+3)).convert("RGB").convert("RGBA")
 
 
 def _world(u, s, z):
@@ -300,44 +304,16 @@ def _center_vessel(mesh, center):
 
 
 def _right_vessel(mesh, center):
-    outer = (
-        (0.000, 0.118),
-        (0.025, 0.148),
-        (0.060, 0.170),
-        (0.105, 0.196),
-        (0.160, 0.216),
-        (0.225, 0.228),
-        (0.294, 0.225),
-        (0.358, 0.212),
-        (0.416, 0.190),
-        (0.463, 0.158),
-        (0.502, 0.117),
-        (0.526, 0.077),
-        (0.548, 0.060),
-        (0.566, 0.072),
-        (0.580, 0.078),
-    )
-    inner = (
-        (0.566, 0.056),
-        (0.536, 0.048),
-        (0.502, 0.082),
-        (0.458, 0.122),
-        (0.400, 0.155),
-        (0.330, 0.182),
-        (0.240, 0.184),
-        (0.120, 0.132),
-        (0.035, 0.090),
-    )
+    outer = ((0.000,0.118),(0.055,0.181),(0.132,0.218),(0.22,0.228),
+             (0.29,0.204),(0.35,0.152),(0.397,0.075),(0.414,0.056),
+             (0.532,0.055),(0.548,0.069),(0.567,0.087),(0.580,0.079))
+    inner = ((0.576,0.056),(0.548,0.045),(0.409,0.042),(0.34,0.115),
+             (0.22,0.185),(0.045,0.115))
     _lathe(
-        mesh,
-        center,
-        SURFACE_Z,
-        tuple(outer[i] for i in (0, 2, 4, 5, 7, 10, 12, 14)),
-        inner[::4],
-        12,
+        mesh, center, SURFACE_Z, outer, inner, 24,
         "table_flower_right",
         "table_flower_inside",
-        radial_flutes=6,
+        radial_flutes=12,
         flute_amplitude=0.010,
         flute_colors=("table_flower_right_light", "table_flower_right_dark"),
         radial_scale=0.68,
@@ -480,26 +456,16 @@ def make(owner, name, props, values, image, images, source_art=None):
     ):
         raise ValueError(f"Placement properties drifted: {name}")
     for material in PALETTE:
-        _texture(images, material)
-    band = Image.new("RGBA", (12, 128))
-    band.putdata(
-        [
-            (
-                *(
-                    (214, 187, 146)
-                    if y in range(28, 40) or (y > 40 and y % 18 < 6)
-                    else (172, 143, 108)
-                    if y > 23
-                    else (119, 88, 54)
-                ),
-                255,
-            )
-            for y in range(128)
-            for x in range(12)
-        ]
-    )
+        _texture(images, material, image)
+    # Sample a vertical strip through the short vase to preserve its worn ridges.
+    band = Image.new("RGBA",(8,32))
+    for y in range(32):
+        sy = round(64 - 26*y/31)
+        for x in range(8):
+            band.putpixel((x,y),image.getpixel((11+x,sy))[:3]+(255,))
     images["table_flower_band_finish"] = band
-    mesh = _arrangement()
+    # The mapped SGT-CC worktop has Surface 35 and the flower tile has offset 34.
+    mesh = _arrangement().transformed(dz=2.4494896 / 96)
     return (
         mesh,
         "three supported open ceramic vases: low horizontally banded pot, central white flower pot with purple bouquet, and tall fluted bulb vase",
