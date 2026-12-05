@@ -250,7 +250,7 @@ def project_material(mesh, material):
     return result
 
 
-def add_pottery_group(mesh, images):
+def add_pottery_group(mesh, images, source):
     cream = (222, 208, 178)
     clay = (153, 113, 81)
     brown = (132, 103, 78)
@@ -268,6 +268,18 @@ def add_pottery_group(mesh, images):
     )
     glaze(images, ribbed, rings + ((1, cream),))
     glaze(images, fluted, ((0.10, brown), (0.92, (153, 123, 91)), (1, cream)), flutes=7)
+    # The pale crock's worn rings are visible end to end on its left flank.
+    strip = source.crop((10,65,21,110)).convert("RGB").convert("RGBA")
+    images[ribbed] = strip
+    shoulder_finish = images[shoulder].copy()
+    for y in range(shoulder_finish.height):
+        v = y / (shoulder_finish.height-1)
+        if v < 0.49:
+            sy = round(13 + v*63)
+            for x in range(shoulder_finish.width):
+                sx = 47 + x % 8
+                shoulder_finish.putpixel((x,y),source.getpixel((sx,sy))[:3]+(255,))
+    images[shoulder] = shoulder_finish
     # Rear brown-shouldered jar; its lower foot is occluded by the two foreground pieces.
     back_jar = [
         (0.00, 0.145),
@@ -313,7 +325,7 @@ def add_pottery_group(mesh, images):
         (0.08, 0.04),
     ]
     front_crock = [(z, r * 1.20) for z, r in front_crock]
-    mesh.add(glazed_vessel(0.020, 0.410, front_crock, ribbed))
+    mesh.add(glazed_vessel(-0.008, 0.434, front_crock, ribbed))
     # Narrow-necked, fluted oval vase with rounded body and open mouth.
     front_vase = [
         (0, 0.090),
@@ -338,8 +350,19 @@ def add_pottery_group(mesh, images):
         (0.10, 0.081),
         (0.075, 0.026),
     ]
-    front_vase = [(z, r * 1.25) for z, r in front_vase]
-    mesh.add(glazed_vessel(0.327, 0.143, front_vase, fluted))
+    front_vase = [(z * (0.78 if 0.13 <= z <= 0.69 else 1), r * 1.25)
+                  for z,r in front_vase]
+    vase = glazed_vessel(0.356, 0.120, front_vase, fluted, 32)
+    for index,(points,material,uv) in enumerate(vase.faces):
+        if material != fluted:
+            continue
+        shaped = []
+        for x,y,z in points:
+            dx,dy = x-0.356,y-0.120
+            ripple = 1 + 0.048 * math.cos(16*math.atan2(dy,dx)) if 0.025 <= z <= 0.76 else 1
+            shaped.append((0.356+dx*ripple,0.120+dy*ripple,z))
+        vase.faces[index] = shaped,material,uv
+    mesh.add(vase)
 
 
 LEAVES_32 = [
@@ -765,7 +788,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     material = source_texture(name, source_art, {} if name.endswith("_22") else images)
     mesh = Mesh()
     if name.endswith("_22"):
-        add_pottery_group(mesh, images)
+        add_pottery_group(mesh, images, image)
         return (
             mesh,
             "Three open vessels with continuous brown glaze, cream rings and vertical fluting",
