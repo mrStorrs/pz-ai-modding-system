@@ -875,7 +875,7 @@ def build(owner, update=False, output=None):
     art = {}
     art_needed = set(needed)
     if owner == "Estate 39":
-        art_needed.update(f"robin_furniture_light01_on_{i}" for i in (0, 2, 12, 14, 38, 39))
+        art_needed.update(f"robin_furniture_light01_on_{i}" for i in (0, 2, 8, 9, 10, 11, 12, 14, 38, 39))
         art_needed.update(f"robin_light_on_{i}" for i in (*range(12), *range(24, 30), *range(36, 48)))
     if owner == "Roccos_Tiles":
         art_needed.update(
