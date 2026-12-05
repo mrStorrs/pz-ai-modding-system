@@ -10,7 +10,7 @@ from model_geometry import Mesh
 
 
 PREFIX = "estate_vaxmb_recordbox"
-SURFACE_Z = 34 / 96 * 2.4494896
+SURFACE_Z = 35 / 96 * 2.4494896
 CAMERA = (0.6123724357, 0.6123724357, 0.5)
 
 
@@ -278,8 +278,8 @@ def _build(images, source, alpha, name):
     planter = _screen_anchor(76, 143, z0)
     case = _screen_anchor(100, 165, z0)
     cup = _screen_anchor(47, 169, z0)
-    bottle_a = _screen_anchor(68, 170, z0)
-    bottle_b = _screen_anchor(80, 170, z0)
+    bottle_a = _screen_anchor(66, 167, z0)
+    bottle_b = _screen_anchor(81, 173, z0)
 
     teal_mats = [f"{PREFIX}_teal", f"{PREFIX}_teal_light"]
     mauve_mats = [f"{PREFIX}_mauve", f"{PREFIX}_mauve_light"]
@@ -372,7 +372,18 @@ def _build(images, source, alpha, name):
         sides=12,
         exponent=4,
     )
-    _recessed_case(mesh, case, z0, f"{PREFIX}_walnut")
+    for offset in (-0.078,0.078):
+        cx,cy=case[0]+offset,case[1]
+        mesh.box(cx-0.069,cx+0.069,cy-0.132,cy+0.132,z0,z0+0.409,f"{PREFIX}_walnut")
+        mesh.box(cx-0.051,cx+0.051,cy-0.124,cy+0.117,z0+0.409,z0+0.420,f"{PREFIX}_brown_pages")
+        for edge in (-0.061,0.061):
+            mesh.box(cx+edge-0.008,cx+edge+0.008,cy-0.135,cy+0.135,z0,z0+0.425,f"{PREFIX}_walnut")
+        for dz in (0.043,0.076):
+            mesh.box(cx-0.064,cx+0.064,cy+0.131,cy+0.135,z0+dz,z0+dz+0.012,f"{PREFIX}_recess")
+    for center, radius, height in ((bottle_a,0.031,0.34),(bottle_b,0.035,0.33)):
+        cx,cy=center
+        mesh.frustum(cx,cy,z0+height-0.002,radius,radius,0.019,f"{PREFIX}_stopper",10)
+
 
     # Fit the whole authored arrangement to the source anchor without moving its supports off the shelf plane.
     fit_dx, fit_dy = -0.109225, -0.078025
@@ -427,6 +438,8 @@ def make(owner, name, props, values, image, images, source_art=None):
         "pencil": (191, 151, 68),
         "glass": (190, 205, 203),
         "porcelain": (220, 220, 214),
+        "stopper": (187,189,185),
+        "brown_pages": (122,103,95),
         "walnut": (86, 59, 48),
         "recess": (40, 39, 36),
     }
@@ -434,8 +447,16 @@ def make(owner, name, props, values, image, images, source_art=None):
         k = f"{PREFIX}_{material}"
         if k not in images:
             images[k] = Image.new("RGBA", (16, 16), rgb + (255,))
+    for finish, rect in (("leaf",(66,7,71,12)),("leaf_light",(70,6,75,11)),
+                         ("planter",(63,25,69,31)),("brown_pages",(84,24,88,27))):
+        patch=image.crop(rect).convert("RGBA")
+        for y in range(patch.height):
+            for x in range(patch.width):
+                if patch.getpixel((x,y))[3]<255:
+                    patch.putpixel((x,y),(*palette[finish],255))
+        images[f"{PREFIX}_{finish}"]=patch
     mesh = _build(images, source, alpha, name)
     return (
         mesh,
-        "stacked medical/reference books, a recessed walnut record case, planted square pot, open pencil cup, and two stoppered laboratory bottles",
+        "stacked medical/reference books, two walnut record volumes, planted square pot, open pencil cup, and two stoppered laboratory bottles",
     )
