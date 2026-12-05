@@ -17,6 +17,7 @@ from estate_locker_contents import INDICES as LOCKER_CONTENT_INDICES, make as lo
 from estate_vending_stock import make as vending_stock
 from estate_home_stock import make as home_stock
 from estate_pub_stock import make as pub_stock
+from estate_high_counter import make as high_counter
 from estate_wall_counter import make as wall_counter
 from estate_lattice_end_post import make as lattice_end_post
 from estate_cpw_contents import make as cpw_contents
@@ -36,7 +37,7 @@ GROUPS = {
     "robin_furniture03": (9, 11, 17, 19, 21, 23, 25, 27, 29, 31, 37, 39, 41, 43, 45, 49, 51, 53, 57, 59, 61, 63),
     "robin_light": (23,),
     "robin_furniture_light01": (1, 3, 13, 15),
-    "robin_cooking01": (30, 31, 36, 37, 38, 39),
+    "robin_cooking01": (28, 29, 30, 31, 36, 37, 38, 39),
     "robin_furniture01": (9, 11, 13, 15, 17, 19, 43, 45, 49, 51, 53, 55, *LOCKER_CONTENT_INDICES),
     "robin_roof01": (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 17, 18, 19, 22, 23, 26, 27, 28, 29, 33, 43, 44),
     "robin_roof_01a": (
@@ -696,6 +697,8 @@ def make(owner, name, props, values, image, images, source_art):
         return home_stock(owner, name, props, values, image, images)
     if sheet == "robin_furniture_light01":
         return vending_stock(owner, name, props, values, image, images)
+    if sheet == "robin_cooking01" and index in (28, 29):
+        return high_counter(owner, name, props, values, image, images)
     if sheet == "robin_cooking01" and index in (30, 31):
         return pub_stock(owner, name, props, values, image, images)
     if sheet == "robin_cooking01":
