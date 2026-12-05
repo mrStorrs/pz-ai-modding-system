@@ -677,4 +677,62 @@ tile
 			}
 		}
  }
+ tileset
+ {
+ name = robin_furniture02,
+/* robin_furniture02_59 */
+		tile
+		{
+			xy = 3x7,
+
+			box
+			{
+				translate = 0x0x-4658,
+				rotate = 0x-899802x0,
+				min = -350x0x-5000,
+				max = 350x20900x5000,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+/* robin_furniture02_60 */
+		tile
+		{
+			xy = 4x7,
+
+			box
+			{
+				translate = 0x0x-4658,
+				rotate = 0x-899802x0,
+				min = -350x0x-5000,
+				max = 350x20900x5000,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+/* robin_furniture02_61 */
+		tile
+		{
+			xy = 5x7,
+
+			box
+			{
+				translate = 0x0x-4658,
+				rotate = 0x-899802x0,
+				min = -350x0x-5000,
+				max = 350x20900x5000,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+ }
 }
