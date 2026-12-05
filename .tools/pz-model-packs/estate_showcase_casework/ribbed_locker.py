@@ -64,8 +64,8 @@ def make(owner, name, props, values, image, images, source_art=None):
         key = f"estate_ribbed_locker_{name}_{role}"
         mats[role] = key
         images[key] = Image.new("RGBA", (1, 1), (*rgb, 50 if role == "glass" else 255))
-    singer = name in ("robin_furniture03_56", "robin_furniture03_58")
-    if singer:
+    finished_case = name in ("robin_furniture03_56", "robin_furniture03_58", "robin_furniture03_60", "robin_furniture03_62")
+    if finished_case:
         source = canvas if props["Facing"] == "E" else canvas.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
         images[mats["black"]] = source.crop((16, 204, 33, 218)).convert("RGB").convert("RGBA")
     texture = Image.new("RGBA", canvas.size)
@@ -188,7 +188,7 @@ def make(owner, name, props, values, image, images, source_art=None):
             x = x0 + 0.078 + i * (x1 - x0 - 0.116) / 4
             lo, hi = sorted((y - direction * 0.010, y + direction * 0.002))
             box(mesh, (x - 0.040, x + 0.040, lo, hi, 0.024, 0.062), mats["paint"])
-    if singer:
+    if finished_case:
         for z in (0.084, top - 0.080):
             box(mesh, (x0 - 0.006, x0 + 0.001, y0 + 0.038, y1 - 0.038,
                        z, z + 0.011), mats["black"])

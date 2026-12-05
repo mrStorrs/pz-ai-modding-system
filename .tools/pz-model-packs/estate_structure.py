@@ -29,7 +29,7 @@ from source_assets import tiledefs
 
 OWNER = "Estate 39"
 GROUPS = {
-    "robin_furniture03": (9, 11, 41, 43, 45, 49, 51, 53, 57, 59),
+    "robin_furniture03": (9, 11, 41, 43, 45, 49, 51, 53, 57, 59, 61, 63),
     "robin_light": (23,),
     "robin_furniture_light01": (1, 3, 13, 15),
     "robin_cooking01": (30, 31, 36, 37, 38, 39),
@@ -679,7 +679,7 @@ def make(owner, name, props, values, image, images, source_art):
     if sheet == "robin_cooking01":
         return wall_counter(owner, name, props, values, image, images)
     if sheet == "robin_furniture03":
-        if index in (57, 59):
+        if index in (57, 59, 61, 63):
             return singer_contents(owner, name, props, values, image, images, source_art)
         if index >= 41:
             return fsbl_contents(owner, name, props, values, image, images, source_art)
