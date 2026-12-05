@@ -269,19 +269,34 @@ def whole_mesh(images):
                 k = (j + 1) % n
                 face([a[j], a[k], b[k], b[j]], key)
 
-    # Black structural chassis and separate shaped brass armor leave visible joint gaps.
-    loft(
-        [
-            (0.95, 0.115, 0.10),
-            (1.04, 0.16, 0.11),
-            (1.23, 0.18, 0.11),
-            (1.29, 0.085, 0.075),
-        ],
-        "black",
-    )
+    def armor(levels, palette, mapper=point, sides=12):
+        rings = []
+        for z, width, depth, offset in levels:
+            rings.append([
+                mapper(width * math.cos(j * math.tau / sides),
+                       offset + depth * math.sin(j * math.tau / sides), z)
+                for j in range(sides)
+            ])
+        face(rings[0][::-1], palette[0])
+        face(rings[-1], palette[-1])
+        for lower, upper in zip(rings, rings[1:]):
+            for j in range(sides):
+                k = (j + 1) % sides
+                # A brushed ridge catches the light on the side of each stamped plate.
+                tone = palette[j * len(palette) // sides]
+                face([lower[j], lower[k], upper[k], upper[j]], tone)
+
+    brass = ("bronze", "gold", "goldlight", "gold", "bronze", "gold")
+    iron = ("darksteel", "black", "darksteel", "steel", "darksteel", "black")
+    armor([(1.012, .101, .084, 0), (1.075, .131, .112, -.008),
+           (1.178, .174, .130, -.007), (1.242, .175, .109, 0),
+           (1.296, .080, .070, 0)], iron)
     for side in (-1, 1):
-        local_bone((side * 0.112, -0.083, 1.238), (side * 0.060, -0.113, 1.064), 0.022, "bronze")
-        local_bone((side * 0.083, -0.106, 1.219), (side * 0.047, -0.116, 1.087), 0.010, "steel")
+        def shoulder_blade(r, f, z):
+            return point(r + side * .084, f - .074, z)
+        armor([(1.077, .014, .024, -.012), (1.142, .058, .048, -.016),
+               (1.214, .079, .063, 0), (1.254, .054, .044, .007),
+               (1.266, .027, .019, .016)], brass, shoulder_blade)
         poly = [
             (side * 0.025, 1.055),
             (side * 0.14, 1.08),
@@ -325,6 +340,9 @@ def whole_mesh(images):
     bone(point(-0.035, 0.09, 1.22), headpoint(0, 0.065, 1.35), 0.025, "goldlight", 8)
     loft([(1.235, 0.06, 0.06), (1.27, 0.085, 0.075), (1.32, 0.045, 0.045)], "bronze")
     local_bone((0, 0.102, 1.175), (0, 0.102, 1.265), 0.040, "bronze")
+    armor([(1.353, .042, .043, -.018), (1.401, .068, .071, -.018),
+           (1.481, .072, .085, -.008), (1.535, .052, .061, -.006),
+           (1.553, .033, .039, -.002)], brass, headpoint)
     hp = [(-0.06, 1.34), (0.085, 1.34), (0.10, 1.465), (0.035, 1.57), (-0.06, 1.57)]
     for r, rev in [(-0.055, True), (0.055, False)]:
         face([headpoint(r, f, z) for f, z in (hp[::-1] if rev else hp)], "gold")
@@ -427,7 +445,13 @@ def whole_mesh(images):
             "gold",
         )
     # Pelvis, waistband, and a finite open-backed flared apron keep the legs genuinely separate.
-    loft([(0.62, 0.13, 0.09), (0.95, 0.13, 0.13)], "black")
+    armor([(.645, .073, .067, -.006), (.723, .137, .100, -.021),
+           (.790, .150, .109, -.012), (.855, .132, .084, 0),
+           (.930, .110, .078, 0), (.965, .120, .092, 0)], iron)
+    for height, width in ((.84, .130), (.89, .120), (.935, .116)):
+        armor([(height, width * .87, .080, 0),
+               (height + .016, width, .093, 0),
+               (height + .031, width * .95, .085, 0)], brass)
     loft([(0.92, 0.13, 0.16), (0.97, 0.155, 0.20), (1.02, 0.14, 0.17)], "black")
     loft(
         [(0.945, 0.146, 0.175), (0.965, 0.173, 0.211), (0.997, 0.160, 0.197)],
@@ -515,7 +539,15 @@ def whole_mesh(images):
         bone(ankle, knee, 0.025, "darksteel", 8)
         shaft = tuple(ankle[j] + 0.47 * (knee[j] - ankle[j]) for j in range(3))
         bone(ankle, shaft, 0.037, "black", 8)
-        bone(knee, hip, 0.052, "black", 8)
+        bone(knee, hip, 0.033, "black", 8)
+        def along_leg(r, f, z):
+            t = (z - knee[2]) / (hip[2] - knee[2])
+            return (knee[0] + t * (hip[0] - knee[0]) + r * R[0] + f * F[0],
+                    knee[1] + t * (hip[1] - knee[1]) + r * R[1] + f * F[1], z)
+        armor([(knee[2]+.044, .037, .039, 0), (knee[2]+.095, .050, .061, .008),
+               (hip[2]-.054, .058, .062, 0), (hip[2]-.009, .043, .048, 0)],
+              iron, along_leg, 8)
+        ell(hip, .051, .050, .051, "bronze", 8, 4)
         ell(knee, 0.047, 0.047, 0.047, "dark", 8, 4)
         for t in (0.23, 0.72):
             p = tuple(ankle[j] + t * (knee[j] - ankle[j]) for j in range(3))
