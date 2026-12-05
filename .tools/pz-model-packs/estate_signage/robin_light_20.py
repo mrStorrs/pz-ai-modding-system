@@ -35,7 +35,7 @@ PROPERTIES = {
 WALL = -0.5
 SCREEN_HEIGHT = 78.383666
 SHELF_BOTTOM = 1.5182
-SHELF_TOP = 1.65
+SHELF_TOP = 1.56
 
 
 def _canvas(values, crop):
@@ -153,7 +153,7 @@ def _container(mesh, images, art, x, y, top_z, radius, body, lid, kind):
             x,
             y,
             top_z - 0.035,
-            [(0, radius * 0.41), (0.028, radius * 0.41)],
+            [(0, radius * 0.41), (0.035, radius * 0.41)],
             lid,
             8,
         )
@@ -182,7 +182,7 @@ def _container(mesh, images, art, x, y, top_z, radius, body, lid, kind):
             (0, radius * 0.88),
             (0.025, radius),
             (height * 0.76, radius),
-            (height * 0.86, radius * 0.93),
+            (height - max(0.025, min(0.05, height * 0.18)), radius * 0.93),
         ]
         _profiled_body(mesh, x, y, base, body_profile, body, 10)
         lid_h = max(0.025, min(0.05, height * 0.18))
@@ -354,113 +354,40 @@ def make(owner, name, props, values, image, images, source_art=None):
     _box(m, (WALL + 0.022, WALL + 0.052, -0.47, -0.445, 1.83, 2.395), frame)
     _box(m, (WALL + 0.022, WALL + 0.052, 0.295, 0.32, 1.83, 2.395), frame)
 
-    # Thin shelf top and perimeter frame leave the underside and container bays open.
-    shelf_x0, shelf_x1 = -0.30, 0.118
-    shelf_y0, shelf_y1 = -0.15, 0.48
-    _box(
-        m, (shelf_x0, shelf_x1, shelf_y0, shelf_y1, SHELF_TOP - 0.018, SHELF_TOP), shelf
-    )
-    # Lower frame is skeletal; this leaves the observed cubby spaces open.
-    # There is no continuous lower panel: only the source-visible perimeter rails remain.
-    frame_top = SHELF_TOP - 0.014
-    _box(
-        m,
-        (shelf_x0, shelf_x0 + 0.026, shelf_y0, shelf_y1, SHELF_BOTTOM, frame_top),
-        shelf,
-    )
-    _box(
-        m,
-        (shelf_x1 - 0.025, shelf_x1, shelf_y0, shelf_y1, SHELF_BOTTOM, frame_top),
-        shelf,
-    )
-    for y in (shelf_y0, shelf_y1 - 0.026):
-        _box(
-            m,
-            (shelf_x0 + 0.004, shelf_x1 - 0.004, y, y + 0.026, SHELF_BOTTOM, frame_top),
-            shelf,
-        )
-    _box(
-        m,
-        (WALL, shelf_x0 + 0.01, shelf_y0, shelf_y1, SHELF_BOTTOM, SHELF_BOTTOM + 0.022),
-        frame,
-    )
-    # Five source-visible front dividers form open cubbies and support the upper board.
-    for y in (-0.141, -0.036, 0.083, 0.200, 0.317, 0.449):
-        _box(
-            m,
-            (0.105, 0.125, y, y + 0.018, SHELF_BOTTOM + 0.022, SHELF_TOP - 0.012),
-            shelf,
-        )
-        _box(
-            m,
-            (0.035, 0.11, y, y + 0.018, SHELF_BOTTOM + 0.022, SHELF_BOTTOM + 0.040),
-            shelf,
-        )
-        _box(
-            m, (0.035, 0.11, y, y + 0.018, SHELF_TOP - 0.020, SHELF_TOP - 0.002), shelf
-        )
-    # Wall cleats and paired diagonal braces carry the shelf into the attachedW plane.
-    _box(
-        m,
-        (
-            shelf_x0,
-            shelf_x1 + 0.012,
-            shelf_y0,
-            shelf_y0 + 0.017,
-            SHELF_TOP,
-            SHELF_TOP + 0.043,
-        ),
-        shelf,
-    )
-    _box(
-        m,
-        (
-            shelf_x0,
-            shelf_x1 + 0.012,
-            shelf_y1 - 0.017,
-            shelf_y1,
-            SHELF_TOP,
-            SHELF_TOP + 0.043,
-        ),
-        shelf,
-    )
-    _box(
-        m,
-        (
-            shelf_x1,
-            shelf_x1 + 0.016,
-            shelf_y0,
-            shelf_y1,
-            SHELF_TOP + 0.028,
-            SHELF_TOP + 0.044,
-        ),
-        shelf,
-    )
-    for y in (-0.34, 0.30):
-        _box(
-            m, (WALL, WALL + 0.035, y, y + 0.05, SHELF_BOTTOM, SHELF_TOP + 0.012), frame
-        )
-        brace = Mesh()
-        brace.segment(
-            (WALL + 0.025, y + 0.025, SHELF_BOTTOM + 0.025),
-            (shelf_x0 + 0.025, y + 0.025, SHELF_TOP - 0.018),
-            0.012,
-            shelf,
-            8,
-        )
-        _closed_positive(brace)
-        m.add(brace)
-
-    # Three distinct narrow bottles and six shallow jars reflect the source layout and palette.
+    # The jars span three floor wires and the bottles rest on the cross wires.
+    x0,x1=-0.34,-0.010
+    y0,y1=-0.342,0.53
+    wire=0.014
+    for i in range(6):
+        x=x0+i*(x1-x0)/5
+        _box(m,(x-wire/2,x+wire/2,y0,y1,SHELF_TOP-wire,SHELF_TOP),shelf)
+    for i in range(12):
+        y=y0+i*(y1-y0)/11
+        _box(m,(x0,x1,y-wire/2,y+wire/2,SHELF_TOP-2*wire,SHELF_TOP-wire),shelf)
+    for low,high in ((SHELF_TOP-0.024,SHELF_TOP-0.008),(SHELF_TOP+0.071,SHELF_TOP+0.087)):
+        for x in (x0,x1):
+            _box(m,(x-wire/2,x+wire/2,y0,y1,low,high),shelf)
+        for y in (y0,y1):
+            _box(m,(x0,x1,y-wire/2,y+wire/2,low,high),shelf)
+    for i in range(8):
+        y=y0+i*(y1-y0)/7
+        for x in (x0,x1):
+            _box(m,(x-wire/2,x+wire/2,y-wire/2,y+wire/2,SHELF_TOP-0.015,SHELF_TOP+0.076),shelf)
+    _box(m,(WALL,WALL+0.037,y0,y1,SHELF_TOP-0.048,SHELF_TOP+0.105),frame)
+    for y in (y0+0.045,y1-0.045):
+        _box(m,(WALL,x1,y-0.012,y+0.012,SHELF_TOP-0.036,SHELF_TOP-0.021),shelf)
+        m.segment((WALL+0.014,y,SHELF_TOP+0.093),(x0,y,SHELF_TOP-0.025),0.012,shelf,6)
     goods = [
-        (16, 77, 1.94, 0.041, "rose_glass", "bottle"),
-        (26, 81, 1.94, 0.037, "green_glass", "bottle"),
-        (37, 81, 1.93, 0.036, "teal_glass", "bottle"),
-        (44, 78, 1.88, 0.062, "cream_container", "jar"),
-        (57, 74, 1.85, 0.064, "cream_container", "jar"),
-        (68, 75, 1.85, 0.064, "cream_container", "jar"),
-        (60, 87, 1.80, 0.058, "cream_container", "jar"),
-        (70, 82, 1.78, 0.060, "cream_container", "jar"),
+        (20,67,-0.27,0.038,"green_glass","bottle"),
+        (26,72,-0.197,0.034,"green_glass","bottle"),
+        (30,73,-0.125,0.034,"rose_glass","bottle"),
+        (35,75,-0.056,0.032,"teal_glass","bottle"),
+        (41,80,-0.252,0.055,"cream_container","jar"),
+        (50,75,-0.252,0.055,"cream_container","jar"),
+        (60,77,-0.252,0.050,"cream_container","jar"),
+        (51,90,-0.087,0.057,"cream_container","jar"),
+        (59,85,-0.087,0.052,"cream_container","jar"),
+        (67,82,-0.087,0.054,"cream_container","jar"),
     ]
     body_by_name = {
         "rose_glass": rose_glass,
@@ -468,35 +395,26 @@ def make(owner, name, props, values, image, images, source_art=None):
         "teal_glass": teal_glass,
         "cream_container": neutral_container,
     }
-    for u, v, top_z, radius, material_name, kind in goods:
-        x, y = _source_xy(u, v, top_z)
+    for u, v, x, radius, material_name, kind in goods:
+        _, y, top_z = _source_point(u,v,x)
         body = body_by_name[material_name]
-        lid_fallback = (
-            (155, 135, 83)
-            if u < 55
-            else (83, 115, 151)
-            if u < 65
-            else (89, 159, 143)
-            if u < 70 and v < 80
-            else (82, 105, 149)
-            if v > 80
-            else (154, 155, 150)
-            if u < 86
-            else (73, 143, 134)
-        )
-        lid = _material(
-            images,
-            art,
-            "lid_" + material_name + "_" + str(u),
-            (u - 3, v - 3, u + 4, v + 4),
-            lambda c: min(c) > 80 and max(c) - min(c) > 18,
-            lid_fallback,
-        )
+        lid_rgb=art.getpixel((u,v))[:3]
+        lid=PREFIX+f"lid_{u}_{v}"
+        images[lid]=Image.new("RGBA",(3,3),(*lid_rgb,255))
+        if kind=="jar":
+            sample=art.crop((u-2,v+5,u+2,v+9))
+            colors=[p for p in sample.getdata() if p[3]>220]
+            if colors:
+                body=PREFIX+f"ceramic_{u}_{v}"
+                swatch=Image.new("RGBA",sample.size)
+                swatch.putdata([(*tuple(max(0,min(255,int(c*1.1))) for c in colors[i%len(colors)][:3]),255)
+                                for i in range(sample.width*sample.height)])
+                images[body]=swatch
         _container(m, images, art, x, y, top_z, radius, body, lid, kind)
 
     for material in (green_glass, rose_glass, teal_glass):
         rgb = images[material].getpixel((0, 0))[:3]
-        images[material] = Image.new("RGBA", (4, 4), (*rgb, 219))
+        images[material] = Image.new("RGBA", (4, 4), (*rgb, 255))
     m.smooth({green_glass, rose_glass, teal_glass, neutral_container})
     if m.triangles() > 5000:
         raise ValueError(
@@ -508,5 +426,5 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError("Wall attachment has drifted from x=-0.5")
     return (
         m,
-        "Wall-supported chalkboard display with framed source print, open white shelf frame, three glass bottles and five lidded jars",
+        "Wall-supported chalkboard display with framed source print, open white shelf frame, four glass bottles and six lidded jars",
     )
