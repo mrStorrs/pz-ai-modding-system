@@ -442,7 +442,11 @@ def bonsai(mesh, x, y, z, mats):
     ):
         end = (x + dx, y + dy, base + dz)
         segment_to(mesh, fork, end, 0.14, 0.009, mats["cardboard"])
-        mesh.ellipsoid(*end, 0.076, 0.081, 0.041 + 0.009 * (i % 2), mats["leaf"], 5, 3)
+        for j in range(3):
+            angle = i*2.4 + j*2.1
+            tip = (end[0]+0.052*cos(angle),end[1]+0.056*sin(angle),end[2]+0.018*j)
+            mesh.segment(end,tip,0.006,mats["cardboard"],3)
+            mesh.ellipsoid(*tip,0.047,0.050,0.033,mats["leaf"],5,2)
 
 
 def fern(mesh, x, y, z, mats):
@@ -596,14 +600,13 @@ def stock(mesh, family, mats):
         )
         box(mesh, cx, 0.268, top - 0.003, 0.142, 0.162, 0.076, mats["green"])
         box(mesh, cx, 0.268, top + 0.071, 0.081, 0.101, 0.006, mats["label"])
-        open_pot(mesh, cx, 0.101, top, 0.072, 0.057, mats["cardboard"], mats["soil"])
-        mesh.frustum(
-            cx - 0.027, 0.013, top - 0.003, 0.053, 0.053, 0.203, mats["green"], 7
-        )
+        open_pot(mesh, cx + 0.108, 0.116, top, 0.072, 0.057, mats["cardboard"], mats["soil"])
+        box(mesh,cx-0.027,0.013,top,0.104,0.113,0.17,mats["green"])
+        box(mesh,cx-0.027,0.013,top+0.17,0.085,0.095,0.027,mats["green"])
         mesh.frustum(
             cx - 0.027, 0.013, top + 0.194, 0.020, 0.019, 0.049, mats["dark"], 6
         )
-        box(mesh, cx + 0.025, 0.012, top + 0.062, 0.008, 0.057, 0.078, mats["label"])
+        box(mesh, cx + 0.027, 0.012, top + 0.062, 0.008, 0.057, 0.078, mats["label"])
         spray(mesh, cx + 0.051, -0.125, top, "blue", "yellow", mats)
         spray(mesh, cx - 0.087, -0.192, top, "blue", "yellow", mats)
     elif family == "canisters":
@@ -820,6 +823,21 @@ def make(owner, name, props, values, image, images, source_art=None):
     canvas = Image.new("RGBA", (128, 256))
     canvas.alpha_composite(image, tuple(values[4:6]))
     mats = palette(name, canvas, images)
+    if family in ("flowers","supplies"):
+        for role in ("wood","leaf","purple","cream","blue_bloom","cardboard"):
+            target = RGB[role]
+            pixels = [p for p in image.getdata() if p[3]==255
+                      and all(abs(p[k]-target[k])<22 for k in range(3))]
+            if len(pixels)>=16:
+                patch = Image.new("RGBA",(4,4))
+                patch.putdata([pixels[i*(len(pixels)-1)//15] for i in range(16)])
+                images[mats[role]] = patch
+    if family == "flowers":
+        foliage = [c for c in image.getdata() if c[3]==255 and c[1]>c[0]*1.25
+                   and c[1]>c[2]*1.40 and 62<c[1]<137]
+        patch = Image.new("RGBA",(4,4))
+        patch.putdata([foliage[i*(len(foliage)-1)//15] for i in range(16)])
+        images[mats["leaf"]] = patch
     mesh = Mesh()
     shelves(mesh, family, mats)
     stock(mesh, family, mats)
