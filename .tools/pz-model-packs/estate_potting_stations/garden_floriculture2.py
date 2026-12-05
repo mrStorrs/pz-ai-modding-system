@@ -184,6 +184,9 @@ class Builder:
     def emit(self, mesh, points, back):
         n = normal(points)
         source_facing = sum(n[i] * CAMERA[i] for i in range(3)) > 0.10
+        if self.name.endswith("_30") and back in ("coal","case_body","case_lid","porcelain","tan"):
+            mesh.face(points,self.key(back))
+            return
         if (self.name.endswith("_23") and back in ("tray_kraft","black_parcel","soil")) or (self.name.endswith("_29") and back in ("sack","crease","fold","shipping","tan","pink","orange")):
             axis = max(range(3),key=lambda k:abs(n[k]))
             u,v = [k for k in range(3) if k!=axis]
@@ -657,39 +660,60 @@ def arrangement_29(b):
 
 
 def arrangement_30(b):
-    b.screen_box(55, 128, 0, 0.87, 0.73, 0.07, "wood")
-    x, y, z = b.screen_box(40, 103, 0.063, 0.48, 0.44, 0.386, "dark")
-    right = b.screen_box(89, 103, 0.066, 0.36, 0.36, 0.26, "dark")
-    _, _, soil = b.pot_on(
-        x - 0.058, y + 0.059, z - 0.002, 21, 22, "white", 0.75, "bowl"
-    )
-    root = (soil[0], soil[1], soil[2] - 0.015)
-    for dx, dy, height in (
-        (-0.07, -0.092, 0.40),
-        (0.11, -0.082, 0.54),
-        (0.15, 0.014, 0.37),
-        (0.034, -0.18, 0.45),
-    ):
-        joint = (root[0] + dx * 0.48, root[1] + dy * 0.52, root[2] + height * 0.59)
-        tip = (root[0] + dx, root[1] + dy, root[2] + height)
-        b.segment(root, joint, 0.008, "wood", 4)
-        b.segment(joint, tip, 0.0055, "wood", 4)
-    bx, by = x + 0.117, y - 0.095
-    b.box(
-        bx - 0.103,
-        bx + 0.118,
-        by - 0.105,
-        by + 0.103,
-        z - 0.003,
-        z + 0.118,
-        "teal_case",
-    )
-    b.box(bx - 0.018, bx + 0.052, by - 0.013, by + 0.018, z + 0.115, z + 0.142, "paper")
-    _, soil = b.square_open_box(62, 119, 0.064, 31, 0.252, 0.020, "tan", soil=True)
-    b.leaf_mass(soil, 62, 84, 106, "leaf", 9, 21, 300, 0.099, 0.040)
-    tx, ty, tz = right
-    b.pot_on(tx + 0.067, ty + 0.055, tz - 0.002, 12, 22, "tan", 0.75)
-    b.pot_on(tx - 0.029, ty - 0.072, tz - 0.002, 13, 23, "white", 0.83)
+    x,y,z = b.screen_box(55,128,0,0.98,0.82,0.065,"wood")
+    b.box(x-0.46,x+0.44,y-0.36,y+0.06,z,z+0.51,"coal")
+    b.box(x+0.16,x+0.44,y+0.065,y+0.35,z,z+0.34,"coal")
+    deck=z+0.51
+    vx,vy=x-0.31,y-0.14
+    profile=((0,0.056),(0.035,0.10),(0.093,0.133),(0.135,0.128),(0.16,0.121),
+             (0.177,0.114),(0.19,0.104),(0.212,0.088),(0.229,0.060),(0.241,0.047))
+    rings=[[(vx+radius*math.cos(i*TAU/16),vy+radius*math.sin(i*TAU/16),deck+h) for i in range(16)] for h,radius in profile]
+    b.mesh.face(rings[0][::-1],b.key("cobalt"))
+    for j,(lo,hi) in enumerate(zip(rings,rings[1:])):
+        for i in range(16):
+            k=(i+1)%16
+            b.mesh.face([lo[i],lo[k],hi[k],hi[i]],b.key("cobalt" if j in (0,1,4,7) else "porcelain"))
+    inner=[(vx+(px-vx)*0.68,vy+(py-vy)*0.68,pz) for px,py,pz in rings[-1]]
+    recess=[(px,py,pz-0.014) for px,py,pz in inner]
+    for i in range(16):
+        k=(i+1)%16
+        b.mesh.face([rings[-1][i],rings[-1][k],inner[k],inner[i]],b.key("porcelain"))
+        b.mesh.face([inner[i],inner[k],recess[k],recess[i]],b.key("cobalt"))
+    b.mesh.face(recess,b.key("soil"))
+    root=(vx,vy,deck+0.227)
+    for i in range(5):
+        angle=i*2.399963
+        tip=(vx+0.24*math.cos(angle),vy+0.24*math.sin(angle),root[2]+0.24+i*0.025)
+        joint=tuple(a+0.59*(c-a) for a,c in zip(root,tip))
+        b.segment(root,joint,0.009,"wood",5)
+        b.segment(joint,tip,0.006,"wood",4)
+        b.segment(joint,(tip[0]+0.092*math.cos(angle+1.4),tip[1]+0.092*math.sin(angle+1.4),tip[2]-0.08),0.004,"wood",4)
+    b.segment((x-0.104,y-0.22,deck+0.012),(x-0.104,y-0.075,deck+0.012),0.012,"case_lid",8)
+    b.segment((x-0.104,y-0.075,deck+0.012),(x-0.104,y-0.049,deck+0.010),0.008,"porcelain",8)
+    cx,cy=x+0.15,y-0.14
+    b.box(cx-0.216,cx+0.216,cy-0.127,cy+0.127,deck,deck+0.135,"case_body")
+    b.box(cx-0.219,cx+0.219,cy-0.130,cy+0.130,deck+0.135,deck+0.167,"case_lid")
+    for offset in (-0.055,0.055):
+        b.box(cx+offset-0.009,cx+offset+0.009,cy-0.014,cy+0.014,deck+0.167,deck+0.195,"porcelain")
+    b.box(cx-0.064,cx+0.064,cy-0.015,cy+0.015,deck+0.194,deck+0.208,"porcelain")
+    _,soil=b.square_open_box(39,109,z,31,0.245,0.018,"tan",soil=True)
+    for i in range(18):
+        az=i*2.399963
+        reach=0.20-0.008*i
+        xx,yy,zz=soil;dx,dy=math.cos(az),math.sin(az)
+        mid=(xx+reach*0.48*dx,yy+reach*0.48*dy,zz+0.12)
+        tip=(xx+reach*dx,yy+reach*dy,zz+0.18+0.011*i)
+        w=0.036
+        ring=[soil,(mid[0]-w*dy,mid[1]+w*dx,mid[2]),tip,(mid[0]+w*dy,mid[1]-w*dx,mid[2])]
+        for j in range(4):
+            k=(j+1)%4
+            b.mesh.face([ring[j],ring[k],(mid[0],mid[1],mid[2]+0.009)],b.key("aloe"))
+            b.mesh.face([ring[k],ring[j],(mid[0],mid[1],mid[2]-0.009)],b.key("leaf"))
+    for i,(dx,dy,h) in enumerate(((0.24,0.24,0.14),(0.36,0.13,0.20))):
+        base=(x+dx,y+dy,z+0.34)
+        top=(base[0],base[1],base[2]+h)
+        b.segment(base,top,0.05,"jar" if i==0 else "porcelain",10)
+        b.segment(top,(top[0],top[1],top[2]+0.017),0.052,"case_lid" if i==0 else "tan",10)
 
 
 def arrangement_31(b):
@@ -754,6 +778,8 @@ def make(owner, name, props, values, image, images, source_art=None):
         colors.update(tray_kraft=(193,159,108),black_parcel=(50,47,45))
     if name.endswith("_29"):
         colors.update(sack=(155,124,85),crease=(124,96,67),fold=(182,151,106),shipping=(186,176,154))
+    if name.endswith("_30"):
+        colors.update(coal=(59,55,54),cobalt=(62,90,139),porcelain=(211,208,192),case_body=(69,120,113),case_lid=(83,143,132),aloe=(173,189,126),jar=(176,160,124))
     builder = Builder(name, values, image, images, colors)
     BUILDERS[name](builder)
     if builder.mesh.triangles() > 5000:
