@@ -331,6 +331,12 @@ def make(owner, name, props, values, image, images, source_art=None):
     rack = materialize(rack.transformed(angle), materials)
     mesh = project_front(rack, key, set(materials.values()) - {materials["fascia"]})
     mesh.add(project_front(cabinet, key, {materials["teal"], materials["black"]}))
+    if facing == "E":
+        # The two basement racks stand exactly one cell apart along X.
+        fitted = Mesh()
+        for points, material, uv in mesh.faces:
+            fitted.face([(x / 1.1315, y, z) for x, y, z in points], material, uv)
+        mesh = fitted
     if mesh.triangles() > 1500:
         raise ValueError("Triangle budget exceeded: " + str(mesh.triangles()))
     return (
