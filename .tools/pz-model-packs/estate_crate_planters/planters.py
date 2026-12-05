@@ -321,6 +321,34 @@ def foliage(mesh, name, image, values, extent, images):
         "robin_garden02_26": (194, 84, 106),
         "robin_garden02_28": (71, 153, 168),
     }
+    if name == "robin_garden02_27":
+        pale = swatch(images,name,"cream_buds",(227,221,178))
+        olive = swatch(images,name,"olive_tips",(118,132,48))
+        for i in range(13):
+            theta = i*2.399963
+            radius = extent*0.86*sqrt(i/12)
+            z = SOIL_Z+rise*(0.43-0.25*(radius/extent)**2)
+            lobe(mesh,(radius*cos(theta),radius*sin(theta),z),(0.15,0.14,0.115),canopy)
+        for i in range(49):
+            angle = i*2.399963
+            x = extent*((i%7-3)*0.29+0.043*cos(angle))
+            y = extent*((i//7-3)*0.29+0.043*sin(angle))
+            z = SOIL_Z+rise*(0.62-0.22*((x/extent)**2+(y/extent)**2)+0.08*sin(angle))
+            root = (x*0.89,y*0.89,SOIL_Z-0.009)
+            tip = (x,y,z)
+            mesh.segment(root,tip,0.006,stem,3)
+            for j in range(3):
+                theta = angle+j*2.4
+                blade(mesh,(x,y,z-j*0.038),theta,0.074,0.018,1,olive)
+                dx,dy = 0.031*cos(theta),0.031*sin(theta)
+                base = (x,y,z-0.030)
+                bud = (x+dx,y+dy,z+0.014*j)
+                if j:
+                    mesh.segment(base,bud,0.003,stem,3)
+                else:
+                    bud = tip
+                mesh.ellipsoid(*bud,0.017,0.016,0.020,pale,4,2)
+        return
     if name in ("robin_garden01_38", "robin_garden01_62"):
         full = name.endswith("_38")
         colors = ((204,205,182), (154,156,211), (113,135,191))
@@ -500,7 +528,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     wood, picture, shadow = source_wood(name, image, values, images)
     soil = swatch(images, name, "soil", (47, 43, 31))
     mesh = Mesh()
-    crate(mesh, extent, wood, picture, shadow, soil, name in {"robin_garden01_38","robin_garden01_62","robin_garden01_39","robin_garden01_34","robin_garden01_35","robin_garden01_36","robin_garden01_37","robin_garden02_26","robin_garden02_28"})
+    crate(mesh, extent, wood, picture, shadow, soil, name in {"robin_garden02_27","robin_garden01_38","robin_garden01_62","robin_garden01_39","robin_garden01_34","robin_garden01_35","robin_garden01_36","robin_garden01_37","robin_garden02_26","robin_garden02_28"})
     foliage(mesh, name, image, values, extent - 0.012, images)
     return (
         mesh,
