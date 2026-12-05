@@ -11,6 +11,25 @@ from model_geometry import Mesh
 NAMES = {f"robin_furniture_light01_{i}" for i in (32, 33, 34, 35)}
 
 
+def material_patch(image, color):
+    # Sample a contiguous opaque patch to preserve the tile artist's surface wear.
+    best = None
+    error = float("inf")
+    pixels = image.load()
+    for y in range(0, image.height - 3, 2):
+        for x in range(0, image.width - 3, 2):
+            sample = [pixels[x + dx, y + dy] for dy in range(4) for dx in range(4)]
+            if any(p[3] < 255 for p in sample):
+                continue
+            distance = sum(sum(abs(p[k] - color[k]) for k in range(3)) for p in sample)
+            if distance < error:
+                best = (x, y, x + 4, y + 4)
+                error = distance
+    if best and error < 16 * 90:
+        return image.crop(best)
+    return Image.new("RGBA", (4, 4), (*color, 255))
+
+
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != "Estate 39" or name not in NAMES:
         return None
@@ -31,11 +50,24 @@ def make(owner, name, props, values, image, images, source_art=None):
     keys = {label: "estate_medical_" + label for label in colors}
     for label, rgb in colors.items():
         images[keys[label]] = Image.new("RGBA", (2, 2), rgb)
+    if vax:
+        for label in ("unseen", "stock", "label", "cap", "ochre", "interior"):
+            keys[label] = f"{name}_vax_{label}"
+            images[keys[label]] = material_patch(image, colors[label][:3])
     m = keys
     print_key = f"{name}_medical_art"
     field = Image.new("RGBA", (128, 256), colors["case"])
     field.alpha_composite(image, (values[4], values[5]))
     images[print_key] = field
+    glass_key = f"{name}_window_print"
+    if vax:
+        window = field.copy()
+        # The amber warning label is printed on the glass, while the bay stays clear.
+        window.putdata([
+            (red, green, blue, 255 if red > 155 and green > 85 and red - blue > 85 else 38)
+            for red, green, blue, _ in field.getdata()
+        ])
+        images[glass_key] = window
     mesh = Mesh()
     top = 1.57 if vax else 1.82
     win_bottom, win_top = 0.77, (1.38 if vax else 1.54)
@@ -74,11 +106,15 @@ def make(owner, name, props, values, image, images, source_art=None):
     mesh.box(
         -0.386, 0.38, front - 0.006, front + 0.001, win_bottom - 0.004, win_top + 0.005, m["panes"]
     )
-    for index in range(3):
+    if vax:
+        # Keep the source window markings registered to the exterior glass.
+        points, _, uv = mesh.faces[-3]
+        mesh.faces[-3] = (points, glass_key, uv)
+    for index in range(1 if vax else 3):
         height = win_bottom + 0.037 + (0.169 if vax else 0.21) * index
         mesh.box(-0.386, 0.380, -0.386, front - 0.034, height, height + 0.018, m["interior"])
         mesh.box(-0.385, 0.379, front - 0.038, front - 0.030, height + 0.005, height + 0.022, m["label"])
-        for column in range(6):
+        for column in range(3 if vax else 6):
             x = -0.303 + column * 0.119
             lid = m["ochre"] if (column + index) % 3 == 0 else m["cap"]
             y = front - 0.139
@@ -118,19 +154,20 @@ def make(owner, name, props, values, image, images, source_art=None):
     for row in range(5):
         z = 0.19 + row * 0.03
         mesh.box(-0.21, 0.21, y0 - 0.016, y0 - 0.010, z, z + 0.010, m["grille"])
-    z = 1.185 if vax else 1.112
-    mesh.box(-0.088, 0.057, front, front + 0.009, z, z + 0.148, m["notice"])
-    for number in range(3):
-        x = -0.061 + number * 0.036
-        mesh.box(
-            x,
-            x + 0.021,
-            front + 0.008,
-            front + 0.013,
-            z + 0.049 + 0.012 * (number % 2),
-            z + 0.098,
-            m["interior"],
-        )
+    if not vax:
+        z = 1.185 if vax else 1.112
+        mesh.box(-0.088, 0.057, front, front + 0.009, z, z + 0.148, m["notice"])
+        for number in range(3):
+            x = -0.061 + number * 0.036
+            mesh.box(
+                x,
+                x + 0.021,
+                front + 0.008,
+                front + 0.013,
+                z + 0.049 + 0.012 * (number % 2),
+                z + 0.098,
+                m["interior"],
+            )
     if props["Facing"] == "E":
         mesh = _reflect_diagonal(mesh, dx=-0.016, dy=0.014)
     protected = {
@@ -143,7 +180,11 @@ def make(owner, name, props, values, image, images, source_art=None):
         m["unseen"],
         m["notice"],
     }
+    window_faces = [i for i, (_, key, _) in enumerate(mesh.faces) if key == glass_key]
     mesh = project_front(mesh, print_key, protected)
+    for i in window_faces:
+        points, _, uv = mesh.faces[i]
+        mesh.faces[i] = (points, glass_key, uv)
     desc = "VAX vaccine" if vax else "MSL first-aid"
     return (
         mesh,
