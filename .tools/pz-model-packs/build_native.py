@@ -1017,6 +1017,10 @@ def build(owner, update=False, output=None):
             out_of_scope[name] = excluded
             unresolved.pop(name, None)
             continue
+        if owner == "Estate 39" and name in {"robin_furniture02_56", "robin_furniture02_57", "robin_furniture02_58"}:
+            supported[name] = "Estate native frosted glass registered at tile loading"
+            unresolved.pop(name, None)
+            continue
         if "solidfloor" in props:
             supported[name] = "Viewpoint native floor rendering"
             unresolved.pop(name, None)

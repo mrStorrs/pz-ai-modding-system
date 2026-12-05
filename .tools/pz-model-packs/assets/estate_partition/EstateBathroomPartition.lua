@@ -1,12 +1,17 @@
-local function registerEstateBathroomPartition()
+local function registerEstatePartitions()
     local manager = TileGeometryManager.getInstance()
-    local west = manager:getGeometry("Estate 39", "robin_furniture02", 6, 2)
-    local north = manager:getGeometry("Estate 39", "robin_furniture02", 7, 2)
-    if not west or west:isEmpty() or not north or north:isEmpty() then
-        error("[cjsEstate393DModels] Missing bathroom partition geometry")
+    local indices = {22, 23, 56, 57, 58}
+    local meshes = {}
+    for i, index in ipairs(indices) do
+        local mesh = manager:getGeometry("Estate 39", "robin_furniture02", index % 8, math.floor(index / 8))
+        if not mesh or mesh:isEmpty() then
+            error("[cjsEstate393DModels] Missing partition geometry for robin_furniture02_" .. index)
+        end
+        meshes[i] = mesh
     end
-    manager:copyGeometry("game", "robin_furniture02", 6, 2, west)
-    manager:copyGeometry("game", "robin_furniture02", 7, 2, north)
+    for i, index in ipairs(indices) do
+        manager:copyGeometry("game", "robin_furniture02", index % 8, math.floor(index / 8), meshes[i])
+    end
 end
 
-Events.OnLoadedTileDefinitions.Add(registerEstateBathroomPartition)
+Events.OnLoadedTileDefinitions.Add(registerEstatePartitions)
