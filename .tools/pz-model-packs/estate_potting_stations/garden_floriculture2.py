@@ -184,6 +184,14 @@ class Builder:
     def emit(self, mesh, points, back):
         n = normal(points)
         source_facing = sum(n[i] * CAMERA[i] for i in range(3)) > 0.10
+        if self.name.endswith("_23") and back in ("tray_kraft","black_parcel","soil"):
+            axis = max(range(3),key=lambda k:abs(n[k]))
+            u,v = [k for k in range(3) if k!=axis]
+            def normalize(value,dim):
+                lo=min(q[dim] for q in points)
+                return (value-lo)/max(1e-10,max(q[dim] for q in points)-lo)
+            mesh.face(points,self.key(back),[(normalize(q[u],u),normalize(q[v],v)) for q in points])
+            return
         material = self.fitted_finish(back) if source_facing else self.key(back)
         uv = (
             [source_uv(p, self.values, self.image) for p in points]
@@ -590,11 +598,27 @@ def arrangement_23(b):
                 z + 0.038,
                 "wood",
             )
-    b.square_open_box(33, 67, 0.36, 30, 0.26, 0.027, "tan", soil=True)
-    b.pot(62, 50, 0.36, 26, 35, "terracotta", 0.38)
-    b.pot(55, 47, 0.36, 23, 26, "terracotta", 0.50)
-    b.pot(85, 62, 0.36, 26, 28, "white", 0.68)
-    b.screen_box(62, 76, 0.36, 0.30, 0.26, 0.15, "dark")
+    for i,(points,material,uv) in enumerate(b.mesh.faces):
+        n = normal(points)
+        if material == b.key("wood") and abs(n[2]) < 0.01:
+            uv = [source_uv((2*x-px,2*y-py,pz),b.values,b.image) for px,py,pz in points]
+            b.mesh.faces[i] = (points,b.fitted_finish("wood"),uv)
+        if abs(n[2]) < 0.01 and min(q[2] for q in points) >= 0.26:
+            reverse = n[0]+n[1] < 0
+            uv = [source_uv((2*x-px if reverse else px,2*y-py if reverse else py,pz-0.211),b.values,b.image) for px,py,pz in points]
+            b.mesh.faces[i] = (points,b.fitted_finish("wood"),uv)
+        elif n[2] > 0.99:
+            b.mesh.faces[i] = (points,b.key("wood"),uv)
+    z = 0.363
+    def screen_center(dx,dy,span):
+        return (64+64*(x+dx-y-dy)-b.values[4],
+                224+32*(x+dx+y+dy)-K*z-b.values[5]+32*span)
+    tray_u,tray_v = screen_center(-0.23,0.17,0.25)
+    b.square_open_box(tray_u,tray_v,z,32,0.22,0.025,"tray_kraft",soil=True)
+    b.pot_on(x-0.23,y-0.15,z,20,24,"terracotta",0.72,"stack")
+    b.pot_on(x+0.025,y-0.24,z,24,33,"terracotta",0.71,"stack")
+    b.pot_on(x+0.27,y-0.065,z,25,26,"white",0.82,"stack")
+    b.box(x+0.012,x+0.355,y+0.098,y+0.38,z,z+0.15,"black_parcel")
 
 
 def arrangement_29(b):
@@ -727,6 +751,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     colors.update(teal_case=(76, 133, 125), shrub=(109, 142, 74))
     if name.endswith(("_23", "_29", "_30", "_31")):
         colors["white"] = (211, 211, 203)
+    if name.endswith("_23"):
+        colors.update(tray_kraft=(193,159,108),black_parcel=(50,47,45))
     builder = Builder(name, values, image, images, colors)
     BUILDERS[name](builder)
     if builder.mesh.triangles() > 5000:
