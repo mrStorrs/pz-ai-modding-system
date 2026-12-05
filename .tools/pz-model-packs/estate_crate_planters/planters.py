@@ -320,6 +320,27 @@ def foliage(mesh, name, image, values, extent, images):
         "robin_garden02_26": (194, 84, 106),
         "robin_garden02_28": (71, 153, 168),
     }
+    if name == "robin_garden01_39":
+        colors = ((164,150,204), (135,155,213), (194,199,131))
+        for i in range(13):
+            angle = i*2.399963
+            radius = extent*0.98*sqrt(i/12)
+            x,y = radius*cos(angle),radius*sin(angle)
+            z = SOIL_Z + rise*(0.77-0.41*(radius/extent)**2)
+            mesh.segment((x*0.8,y*0.8,SOIL_Z-0.01),(x,y,z),0.011,stem,5)
+            for j in range(4):
+                blade(mesh,(x,y,z-0.10),angle+j*pi/2,0.15,0.050,1,canopy)
+            color = colors[i%3]
+            finish = swatch(images,name,"mophead_"+str(i%3),color)
+            highlight = swatch(images,name,"floret_"+str(i%3),shade(color,1.16))
+            mesh.ellipsoid(x,y,z,0.115,0.108,0.075,finish,8,3)
+            for j in range(15):
+                azimuth = j*2.399963
+                level = (j+0.5)/15
+                spread = sqrt(1-level**2)
+                mesh.ellipsoid(x+0.108*spread*cos(azimuth),y+0.103*spread*sin(azimuth),
+                               z+0.069*level,0.022,0.020,0.014,highlight if j%3 else finish,4,2)
+        return
     if name == "robin_garden01_34":
         ivory = swatch(images, name, "ivory_petal", (229, 223, 209))
         pollen = swatch(images, name, "ochre_disk", (192, 140, 56))
@@ -434,7 +455,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     wood, picture, shadow = source_wood(name, image, values, images)
     soil = swatch(images, name, "soil", (47, 43, 31))
     mesh = Mesh()
-    crate(mesh, extent, wood, picture, shadow, soil, name in {"robin_garden01_34","robin_garden01_35","robin_garden01_36","robin_garden01_37","robin_garden02_26","robin_garden02_28"})
+    crate(mesh, extent, wood, picture, shadow, soil, name in {"robin_garden01_39","robin_garden01_34","robin_garden01_35","robin_garden01_36","robin_garden01_37","robin_garden02_26","robin_garden02_28"})
     foliage(mesh, name, image, values, extent - 0.012, images)
     return (
         mesh,
