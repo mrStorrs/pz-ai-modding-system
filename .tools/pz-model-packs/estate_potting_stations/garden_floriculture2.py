@@ -184,7 +184,7 @@ class Builder:
     def emit(self, mesh, points, back):
         n = normal(points)
         source_facing = sum(n[i] * CAMERA[i] for i in range(3)) > 0.10
-        if self.name.endswith("_23") and back in ("tray_kraft","black_parcel","soil"):
+        if (self.name.endswith("_23") and back in ("tray_kraft","black_parcel","soil")) or (self.name.endswith("_29") and back in ("sack","crease","fold","shipping","tan","pink","orange")):
             axis = max(range(3),key=lambda k:abs(n[k]))
             u,v = [k for k in range(3) if k!=axis]
             def normalize(value,dim):
@@ -623,38 +623,37 @@ def arrangement_23(b):
 
 def arrangement_29(b):
     _, (x, y, _) = b.square_open_box(61, 75, 0, 58, 0.34, 0.018, "tan", soil=False)
-    b.box(x - 0.212, x + 0.212, y - 0.212, y + 0.281, 0.014, 0.326, "tan")
-    for i, (dx, dy, height) in enumerate(
-        ((-0.106, -0.081, 0.39), (0.013, -0.104, 0.44), (0.105, -0.060, 0.34))
-    ):
-        sx, sy = x + dx, y + dy
-        b.box(
-            sx - 0.061, sx + 0.061, sy - 0.051, sy + 0.051, 0.319, 0.319 + height, "tan"
-        )
-        b.box(
-            sx - 0.049,
-            sx + 0.049,
-            sy - 0.049,
-            sy + 0.049,
-            0.318 + height,
-            0.333 + height,
-            "wood",
-        )
-        b.box(
-            sx - 0.017,
-            sx + 0.017,
-            sy - 0.054,
-            sy - 0.050,
-            0.34,
-            0.322 + height,
-            "paper",
-        )
-    b.pot(20, 97, 0, 27, 43, "terracotta", 0.55)
-    b.pot(77, 83, 0, 25, 37, "white", 0.64)
-    b.pot(89, 72, 0, 20, 31, "gray", 0.70)
-    b.screen_box(51, 99, 0, 0.20, 0.17, 0.17, "tan")
-    b.screen_box(63, 90, 0, 0.13, 0.12, 0.13, "wood")
-    b.screen_box(45, 87, 0.125, 0.105, 0.098, 0.128, "paper")
+    for i,dx in enumerate((-0.132,0,0.132)):
+        sx,sy=x-0.039,y-dx
+        height=(0.62,0.69,0.65)[i]
+        bottom = [(sx+a,sy+d,0.018) for a,d in ((-.114,-.053),(.114,-.053),(.114,.053),(-.114,.053))]
+        shoulder = [(u,v,height-0.075) for u,v,_ in bottom]
+        top = [(sx+(u-sx)*0.82,sy+(v-sy)*0.30,height) for u,v,_ in bottom]
+        for low,high in ((bottom,shoulder),(shoulder,top)):
+            for k in range(4):
+                j=(k+1)%4
+                b.emit(b.mesh,[low[k],low[j],high[j],high[k]],"sack")
+        b.emit(b.mesh,bottom[::-1],"sack")
+        b.emit(b.mesh,top,"crease")
+
+        for side in (-1,1):
+            stripe = sy+side*0.053
+            b.box(sx-0.016,sx+0.016,stripe-0.001,stripe+0.001,0.32,height-0.074,"fold")
+    for dx,dz,w in ((-0.063,0.17,0.065),(0.058,0.186,0.095)):
+        b.box(x+dx-w/2,x+dx+w/2,y+0.226,y+0.230,dz,dz+0.056,"shipping")
+    # The near flap folds outward from the rim.
+    flap = Mesh()
+    flap.box(-0.213,0.213,0,0.145,-0.006,0.006,b.key("sack"))
+    for points,material,uv in flap.faces:
+        b.mesh.face([(x+0.225+v*0.79,y+u,0.34-v*0.62+w) for u,v,w in reversed(points)],material,list(reversed(uv)))
+    b.pot_on(x-0.375,y+0.29,0,26,39,"terracotta",0.77)
+    b.pot_on(x+0.487,y+0.145,0,24,34,"white",0.81)
+    b.pot_on(x+0.465,y-0.15,0,23,35,"white",0.79)
+    for j,(dx,dy,z) in enumerate(((0.03,0.43,0),(0.03,0.43,0.164),(0.235,0.43,0))):
+        cx,cy=x+dx,y+dy
+        b.box(cx-0.096,cx+0.096,cy-0.094,cy+0.094,z,z+0.164,"sack")
+        b.box(cx-0.089,cx+0.089,cy-0.004,cy+0.004,z+0.164,z+0.166,"crease")
+        b.box(cx-0.032,cx+0.032,cy+0.093,cy+0.097,z+0.053,z+0.103,"pink" if j==1 else "orange")
 
 
 def arrangement_30(b):
@@ -753,6 +752,8 @@ def make(owner, name, props, values, image, images, source_art=None):
         colors["white"] = (211, 211, 203)
     if name.endswith("_23"):
         colors.update(tray_kraft=(193,159,108),black_parcel=(50,47,45))
+    if name.endswith("_29"):
+        colors.update(sack=(155,124,85),crease=(124,96,67),fold=(182,151,106),shipping=(186,176,154))
     builder = Builder(name, values, image, images, colors)
     BUILDERS[name](builder)
     if builder.mesh.triangles() > 5000:
