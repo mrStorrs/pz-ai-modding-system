@@ -78,7 +78,7 @@ def cabinet_faces(p):
     return side, front, top
 
 
-def cabinet_door(m, p, handle=True):
+def cabinet_door(m, p, handle=True, rod_r=0.012):
     """The cabinet, its plinth, the leaning door with its handle, and the rod."""
     x0, x1, y0, y1, h = _cabinet(p)
     m.box(x0, x1, y0, y1, 0.06, h, "cabinet",
@@ -100,10 +100,12 @@ def cabinet_door(m, p, handle=True):
         m.box(hx - 0.02, hx + 0.02, hy, hy + 0.04, hz - 0.08, hz + 0.08, "door", {"*": "metal"})
         m.box(hx - 0.12, hx + 0.02, hy + 0.04, hy + 0.06, hz - 0.015, hz + 0.015, "door",
               {"*": "metal"})
+    if not rod_r:
+        return
     # Rod standing behind the door's far edge.
     ry = (f[0][1] + y1) / 2
     rx = min(max(p["rx"], -0.49), f[0][0] + 0.03)
-    m.cylinder((rx, ry, 0), (rx, ry, p["rh"]), 0.012, "rod", "metal", sides=6)
+    m.cylinder((rx, ry, 0), (rx, ry, p["rh"]), rod_r, "rod", "metal", sides=6)
 
 
 def _tray(p):

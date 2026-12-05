@@ -220,38 +220,22 @@ def collection_bin(s, values):
 
 
 def salvaged_door(s, idx, values):
+    # Both door sprites are rebuilt from real parts; see their modules.
     if idx == 32:
-        # Rebuilt from real parts and fitted in world space; see its module.
-        from community_salvaged_door_pile import make as salvaged_door_pile
-
-        mesh, _ = salvaged_door_pile(s.name, values, s.source, s.images)
-        s.mesh.add(mesh)
+        from community_salvaged_door_pile import make as pile
     else:
-        h = s.box(70, 53, 60, 40, 145, 0, top="metal", leftmat="metal")
-        s.panel([(8, 31), (64, 59), (55, 211), (2, 182)], 0, 0.045)
-        s.box(87, 36, 14, 16, 8, h, top="wood", leftmat="paper", rightmat="wood")
-        s.panel([(59, 15), (77, 21), (67, 45), (50, 41)], h, 0.02, "pink")
+        from community_door_books_pile import make as pile
+
+    mesh, _ = pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def pipe_carton(s, idx, values):
-    from community_junkstacks1 import _cylinder
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_pipe_carton_pile import make as pipe_carton_pile
 
-    h = s.box(59, 109, 44, 51, 66, 0, top="blue")
-    h = s.box(59, 56, 40, 39, 48, h, top="tan")
-    for u, v, layer in ((62, 47, 0), (69, 42, 0), (66, 36, 1)):
-        x, y, _ = s.point(u, v, h + layer * 0.12 + 0.075)
-        _cylinder(
-            s.mesh,
-            (x - 0.46, y, h + layer * 0.12 + 0.075),
-            (x, y, h + layer * 0.12 + 0.075),
-            0.078,
-            12,
-            values,
-            "metal",
-            "metal",
-            inner_radius=0.055,
-        )
-    s.box(78, 20, 14, 10, 25, h, top="rust", leftmat="rust", rightmat="rust")
+    mesh, _ = pipe_carton_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def flagged_fridge(s, idx, values):
@@ -290,23 +274,11 @@ def salvage_shelf(s, idx, values):
 
 
 def stacked_ovens(s, idx, values):
-    from community_junkstacks1 import _cylinder
+    # Rebuilt from real parts and fitted in world space; see its module.
+    from community_stacked_ovens_pile import make as stacked_ovens_pile
 
-    h = s.box(54, 148, 52, 59, 32, 0, top="wood")
-    for u, v, l, r, ht in (
-        (77, 96, 40, 27, 35),
-        (77, 65, 40, 27, 33),
-        (75, 28, 34, 18, 23),
-    ):
-        h = s.box(u, v, l, r, ht, h)
-    s.box(59, 134, 35, 15, 13, 32 / RISE, top="maroon")
-    for u, v, ht, z, mat in (
-        (20, 121, 21, 32 / RISE, "blue"),
-        (38, 122, 14, 45 / RISE, "maroon"),
-        (89, 51, 16, 100 / RISE, "maroon"),
-    ):
-        x, y, _ = s.point(u, v, z)
-        _cylinder(s.mesh, (x, y, z), (x, y, z + ht / RISE), 0.081, 12, values, mat, mat)
+    mesh, _ = stacked_ovens_pile(s.name, values, s.source, s.images)
+    s.mesh.add(mesh)
 
 
 def upholstered_chair(s, idx, values):
