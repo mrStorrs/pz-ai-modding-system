@@ -230,19 +230,41 @@ def _build(name, canvas, images):
     images[mat["white"]] = Image.new("RGBA", (8, 8), (229, 226, 220, 255))
 
     images[mat["case_rib"]] = Image.new("RGBA", (6, 6), (30, 119, 110, 255))
-    paper_back = Image.new("RGBA", (32, 40))
-    for y in range(40):
-        for x in range(32):
-            phase = (x + y // 7) % 12
-            color = (
-                (179, 91, 100)
-                if phase < 3
-                else (224, 174, 151)
-                if phase < 5
-                else (242, 218, 195)
+    art = canvas.crop(canvas.getbbox())
+    if name != CANONICAL:
+        art = art.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+
+    def paper_patch(key, quad):
+        images[mat[key]] = (
+            art.transform(
+                (20, 26), Image.Transform.QUAD, quad, Image.Resampling.NEAREST
             )
-            paper_back.putpixel((x, y), (*color, 255))
-    images[mat["paper_stripe"]] = paper_back
+            .convert("RGB")
+            .convert("RGBA")
+        )
+
+    # Carry the mottled enamel into the molded back without repeating the front stickers.
+    enamel = art.crop((48, 20, 52, 24)).convert("RGB")
+    for key in ("teal", "case_back", "case_rib"):
+        base = images[mat[key]].getpixel((0, 0))[:3]
+        samples = list(enamel.getdata())
+        average = sum(sum(p) for p in samples) / (3 * len(samples))
+        patch = Image.new("RGBA", enamel.size)
+        patch.putdata(
+            [
+                tuple(
+                    max(0, min(255, round(c + max(-10, min(10, sum(p) / 3 - average)))))
+                    for c in base
+                )
+                + (255,)
+                for p in samples
+            ]
+        )
+        images[mat[key]] = patch
+    mat["gift_ribbon"] = k("gift_ribbon")
+    paper_patch("gift_ribbon", (42, 91, 42, 101, 46, 103, 46, 93))
+    paper_patch("lavender", (32, 89, 32, 98, 38, 101, 38, 92))
+    paper_patch("paper_stripe", (55, 76, 55, 94, 64, 99, 64, 80))
 
     mesh = Mesh()
     cx, cy = -0.166, -0.106
@@ -268,6 +290,35 @@ def _build(name, canvas, images):
         },
         0.055,
     )
+
+    # Keep the stickers on the broad face even where the shoulder curves away.
+    front_art = k("printed_case_front")
+    images[front_art] = (
+        art.transform(
+            (44, 72),
+            Image.Transform.QUAD,
+            (23, 29, 23, 85, 58, 67, 58, 12),
+            Image.Resampling.NEAREST,
+        )
+        .convert("RGB")
+        .convert("RGBA")
+    )
+    panel = images[front_art]
+    panel.paste(
+        panel.crop((0, 32, 44, 35)).resize((44, 8), Image.Resampling.NEAREST), (0, 35)
+    )
+    for i, (points, material, uv) in enumerate(mesh.faces):
+        if material == mat["source"] and max(p[2] for p in points) > min(
+            p[2] for p in points
+        ):
+            mesh.faces[i] = (
+                points,
+                front_art,
+                [
+                    ((x1 - p[0]) / (x1 - x0), max(0, min(1, (0.94 - p[2]) / 0.865)))
+                    for p in points
+                ],
+            )
 
     # The rear half has molded ribs and the belt wraps the rounded corners.
     for x in (cx - 0.23, cx - 0.14, cx + 0.14, cx + 0.23):
@@ -341,53 +392,46 @@ def _build(name, canvas, images):
             {"all": mat["source"]},
         )
 
-    # Two small suitcase wheels and their forward-angled mounting arms.
-    for x, y in ((-0.276, 0.192), (-0.175, 0.090)):
-        mesh.segment((x, 0.035, 0.12), (x, y - 0.015, 0.10), 0.014, mat["metal"], 8)
-        _cylinder_x(mesh, x - 0.025, x + 0.025, y, 0.045, 0.045, mat["dark"], 10)
-        _box(
-            mesh,
-            (x - 0.031, x + 0.031, y - 0.024, y + 0.024, 0.085, 0.105),
-            {"all": mat["metal"]},
-        )
+    for x in (cx - 0.245, cx + 0.245):
+        for y in (cy - 0.083, cy + 0.083):
+            _cylinder_x(mesh, x - 0.023, x + 0.023, y, 0.046, 0.046, mat["dark"], 12)
+            _cylinder_x(mesh, x - 0.025, x + 0.025, y, 0.046, 0.021, mat["metal"], 12)
+            _box(
+                mesh,
+                (x - 0.018, x + 0.018, y - 0.018, y + 0.018, 0.045, 0.096),
+                {"all": mat["metal"]},
+            )
+
+    mesh = _reflect_diagonal(mesh, cx - cy, cy - cx)
 
     # A small lilac present and the taller striped flower wrap sit together
     # beside the case, each with a finite base at Z=0.
-    gx, gy = 0.14, -0.05
+    gx, gy = 0.14, 0.215
     _box(
         mesh,
-        (gx - 0.125, gx + 0.125, gy - 0.10, gy + 0.10, 0, 0.30),
-        {
-            "-x": mat["lavender"],
-            "+x": mat["source"],
-            "-y": mat["lavender"],
-            "+y": mat["source"],
-            "+z": mat["source"],
-            "-z": mat["lavender"],
-        },
+        (gx - 0.125, gx + 0.125, gy - 0.10, gy + 0.10, 0, 0.278),
+        {"all": mat["lavender"]},
     )
     _box(
         mesh,
-        (gx - 0.125, gx + 0.125, gy - 0.10, gy + 0.10, 0.28, 0.305),
-        {"all": mat["source"]},
+        (gx - 0.128, gx + 0.128, gy - 0.103, gy + 0.103, 0.278, 0.305),
+        {"all": mat["lavender"]},
     )
+    for cx0, cx1, cy0, cy1, top in (
+        (gx - 0.019, gx + 0.019, gy - 0.104, gy + 0.104, 0.31),
+        (gx - 0.129, gx + 0.129, gy - 0.014, gy + 0.014, 0.315),
+    ):
+        _box(mesh, (cx0, cx1, cy0, cy1, 0.304, top), {"all": mat["gift_ribbon"]})
     _box(
         mesh,
-        (gx - 0.016, gx + 0.016, gy - 0.10, gy + 0.10, 0.30, 0.318),
-        {"all": mat["source"]},
-    )
-    _box(
-        mesh,
-        (gx - 0.125, gx + 0.125, gy - 0.014, gy + 0.014, 0.30, 0.318),
-        {"all": mat["source"]},
-    )
-    _box(
-        mesh,
-        (gx - 0.05, gx + 0.05, gy - 0.04, gy + 0.04, 0.305, 0.325),
-        {"all": mat["source"]},
+        (gx - 0.019, gx + 0.019, gy + 0.099, gy + 0.103, 0, 0.304),
+        {"all": mat["gift_ribbon"]},
     )
 
-    fx, fy = 0.30, 0.01
+    mesh.ellipsoid(
+        gx, gy, 0.324, 0.030, 0.027, 0.018, mat["lavender"], sides=8, rings=3
+    )
+    fx, fy = 0.395, -0.010
     _open_wrap(
         mesh,
         fx,
@@ -397,40 +441,53 @@ def _build(name, canvas, images):
         0,
         0.47,
         0.055,
-        mat["source"],
+        mat["paper_stripe"],
         mat["paper_stripe"],
         mat["paper"],
     )
-    # A second small printed parcel is tucked behind the wrapper.
-    px, py = 0.445, -0.185
+    # Tie the projecting folded paper at the front of the bouquet.
+    for side in (-1, 1):
+        mesh.ellipsoid(
+            fx + side * 0.032,
+            fy + 0.102,
+            0.19,
+            0.042,
+            0.016,
+            0.029,
+            mat["pink"],
+            sides=8,
+            rings=3,
+        )
+    mesh.ellipsoid(
+        fx, fy + 0.108, 0.19, 0.019, 0.015, 0.022, mat["gold"], sides=8, rings=3
+    )
+    # The small cream parcel sits behind the striped bouquet.
+    px, py = 0.42, -0.208
     _box(
         mesh,
-        (px - 0.09, px + 0.09, py - 0.07, py + 0.07, 0, 0.36),
-        {
-            "-x": mat["paper"],
-            "+x": mat["source"],
-            "-y": mat["paper"],
-            "+y": mat["source"],
-            "+z": mat["source"],
-            "-z": mat["paper"],
-        },
+        (px - 0.09, px + 0.09, py - 0.07, py + 0.07, 0, 0.34),
+        {"all": mat["paper"]},
     )
     _box(
         mesh,
-        (px - 0.09, px + 0.09, py - 0.07, py + 0.07, 0.34, 0.365),
-        {"all": mat["source"]},
+        (px - 0.092, px + 0.092, py - 0.072, py + 0.072, 0.34, 0.36),
+        {"all": mat["paper"]},
     )
     _box(
         mesh,
-        (px - 0.012, px + 0.012, py - 0.07, py + 0.07, 0.34, 0.373),
-        {"all": mat["source"]},
+        (px - 0.012, px + 0.012, py - 0.073, py + 0.073, 0.36, 0.365),
+        {"all": mat["paper_stripe"]},
     )
     _box(
         mesh,
-        (px - 0.09, px + 0.09, py - 0.012, py + 0.012, 0.34, 0.373),
-        {"all": mat["source"]},
+        (px - 0.012, px + 0.012, py + 0.069, py + 0.072, 0, 0.36),
+        {"all": mat["paper_stripe"]},
     )
-
+    _box(
+        mesh,
+        (px - 0.012, px + 0.012, py - 0.072, py - 0.069, 0, 0.36),
+        {"all": mat["paper_stripe"]},
+    )
     # Stems enter the wrap and support a compact cluster of distinct rounded
     # orange, cream and pink flower heads with leaves between them.
     flower_specs = [
@@ -446,20 +503,50 @@ def _build(name, canvas, images):
     ]
     for dx, dy, z, radius, material in flower_specs:
         x, y = fx + dx, fy + dy
-        mesh.segment((x, y, 0.055), (x, y, z - radius * 0.65), 0.006, mat["leaf"], 6)
+        z = 0.48 + (z - 0.57) * 0.55
+        mesh.segment(
+            (fx + dx * 0.65, fy + dy * 0.38, 0.055),
+            (x, y, z - radius * 0.65),
+            0.006,
+            mat["leaf"],
+            6,
+        )
         mesh.ellipsoid(
             x, y, z, radius, radius * 0.86, radius * 0.72, material, sides=6, rings=2
         )
-        for angle in (0, math.pi / 2, math.pi, 3 * math.pi / 2):
-            lx = x + math.cos(angle) * radius * 0.75
-            ly = y + math.sin(angle) * radius * 0.75
+        mesh.ellipsoid(
+            x,
+            y,
+            z + 0.029,
+            radius * 0.32,
+            radius * 0.32,
+            0.018,
+            mat["gold"],
+            sides=6,
+            rings=2,
+        )
+        for j in range(5):
+            angle = j * math.tau / 5
+            lx = x + math.cos(angle) * radius * 0.73
+            ly = y + math.sin(angle) * radius * 0.73
             mesh.ellipsoid(
                 lx,
                 ly,
-                z,
+                z + 0.007,
+                radius * 0.62,
+                radius * 0.53,
+                radius * 0.37,
+                material,
+                sides=6,
+                rings=2,
+            )
+            mesh.ellipsoid(
+                lx,
+                ly,
+                z - 0.018,
+                radius * 0.67,
                 radius * 0.38,
-                radius * 0.25,
-                radius * 0.16,
+                radius * 0.23,
                 mat["leaf"],
                 sides=5,
                 rings=2,
