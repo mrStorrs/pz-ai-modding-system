@@ -35,9 +35,19 @@ def make(owner, name, props, values, image, images, source_art=None):
         "vial": (180, 198, 201),
         "cap": (71, 70, 67),
     }
+    pixels = np.asarray(image.convert("RGBA"))
+    rgb = pixels[:, :, :3].astype(np.int32)
     for label, color in colors.items():
-        key = f"estate_vax_r_{label}"
-        images[key] = Image.new("RGBA", (2, 2), color + (255,))
+        key = f"estate_vax_r_{name}_{label}"
+        distance = np.sum((rgb - color) ** 2, axis=2)
+        distance[pixels[:, :, 3] < 200] = 200000
+        windows = np.lib.stride_tricks.sliding_window_view(distance, (4, 4))
+        y, x = np.unravel_index(windows.mean(axis=(-1, -2)).argmin(), windows.shape[:2])
+        patch = rgb[y:y + 4, x:x + 4].copy()
+        patch[distance[y:y + 4, x:x + 4] > 2500] = color
+        if label in ("vial", "cap", "rack"):
+            patch = np.clip(color + (patch - np.mean(patch, axis=(0, 1))) * 0.45, 0, 255)
+        images[key] = Image.fromarray(patch.astype(np.uint8)).convert("RGBA")
         colors[label] = key
     c = colors
     m = Mesh()
