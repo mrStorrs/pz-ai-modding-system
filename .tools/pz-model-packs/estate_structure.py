@@ -20,6 +20,7 @@ from estate_pub_stock import make as pub_stock
 from estate_high_counter import make as high_counter
 from estate_fv04_planters import make as fv04_planters
 from estate_target_board_alternate import make as target_board_alternate
+from estate_garden_bench_supplies import make as garden_bench_supplies
 from estate_wall_counter import make as wall_counter
 from estate_lattice_end_post import make as lattice_end_post
 from estate_cpw_contents import make as cpw_contents
@@ -35,7 +36,7 @@ from source_assets import tiledefs
 
 OWNER = "Estate 39"
 GROUPS = {
-    "robin_garden01": (54, 55),
+    "robin_garden01": (1, 3, 5, 7, 54, 55),
     "robin_furniture02": (25, 27, 29, 33, 35, 37, 62),
     "robin_furniture03": (9, 11, 17, 19, 21, 23, 25, 27, 29, 31, 37, 39, 41, 43, 45, 49, 51, 53, 57, 59, 61, 63),
     "robin_light": (23,),
@@ -696,6 +697,8 @@ def make(owner, name, props, values, image, images, source_art):
         return None
     sheet, raw_index = name.rsplit("_", 1)
     index = int(raw_index)
+    if sheet == "robin_garden01" and index in (1, 3, 5, 7):
+        return garden_bench_supplies(owner, name, props, values, image, images)
     if sheet == "robin_garden01" and index in (54, 55):
         return fv04_planters(owner, name, props, values, image, images)
     if sheet == "robin_furniture02" and index == 62:
