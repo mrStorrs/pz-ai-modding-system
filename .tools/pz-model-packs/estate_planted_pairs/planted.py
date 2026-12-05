@@ -522,6 +522,30 @@ def add_clustered_flowers(mesh, images, name, family, label, root, bloom, leafy)
             )
 
 
+def woody_pair(mesh, images, name, label, x, y, z):
+    large = label == "large"
+    bark = tile(images, name, label + "_branch", (84, 52, 44) if large else (86, 76, 44), True)
+    foliage = tile(images, name, label + "_blade", (109, 72, 62) if large else (66, 93, 115), True)
+    flower = tile(images, name, label + "_blossom", (66, 48, 117) if large else (203, 166, 45), True)
+    for index in range(5 if large else 2):
+        angle = index * 2.399
+        reach = 0.095 * index if large else 0.048 * index
+        height = (1.16 if large else 0.96) - index * 0.12
+        root = (x, y, z - 0.018)
+        tip = (x + reach*cos(angle), y + reach*sin(angle), z + height)
+        shoot(mesh, root, tip, 0.013 if large else 0.008, bark, 5)
+        for level in range(8):
+            base = lerp(root, tip, 0.18 + 0.095 * level)
+            theta = level * 2.399 + angle
+            spread = 0.20 if large else 0.125
+            end = (base[0]+spread*cos(theta), base[1]+spread*sin(theta), base[2]+0.10)
+            shoot(mesh, base, end, 0.005, bark, 3)
+            leaf(mesh, lerp(base,end,0.25), end, 0.035 if large else 0.028, foliage)
+            if level >= 6:
+                mesh.ellipsoid(*end, 0.036, 0.031, 0.037, flower, 5, 2)
+        mesh.ellipsoid(*tip, 0.033, 0.027, 0.024, flower, 5, 2)
+
+
 def make(owner, name, props, values, image, images, source_art=None):
     family = PAIR[name]
     large, small, mirror, raise_v = LAYOUT[family]
@@ -544,7 +568,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         recess = tile(images, name, label + "_inside", shade(BASE[ceramic], 0.56))
         finish = glaze(images, name, label, canvas, ceramic, u, v, radius, h)
         z = vessel(mesh, x, y, radius, h, profile, color_key, recess, dirt, finish)
-        if family == "dracaena" and label == "large":
+        if family == "woody":
+            woody_pair(mesh, images, name, label, x, y, z)
+        elif family == "dracaena" and label == "large":
             dracaena(mesh, images, name, x, y, z, canvas)
         else:
             sites = plant_sites(canvas, data, other, color, (bloom,), label == "small")
