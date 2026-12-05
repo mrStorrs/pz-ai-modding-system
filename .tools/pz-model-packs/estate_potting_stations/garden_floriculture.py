@@ -1318,37 +1318,58 @@ def _pot_plant_group(mesh, name, mats):
 
 
 def _sunflower_movedisplay(mesh, name, mats):
-    params = {
-        "robin_garden01_59": (
-            (63, 229),
-            [(55, 97, 0.155), (79, 91, 0.155), (76, 126, 0.145)],
-            (35, 129, 93, 200),
-        ),
-        "robin_garden01_60": (
-            (80, 232),
-            [(75, 99, 0.155), (96, 95, 0.155), (68, 128, 0.145)],
-            (49, 133, 109, 202),
-        ),
-        "robin_garden01_61": (
-            (42, 232),
-            [(35, 100, 0.155), (61, 95, 0.155), (51, 129, 0.145)],
-            (13, 133, 72, 205),
-        ),
-    }
-    (px, py), heads, bounds = params[name]
-    base = _screen_xy(px, py, 0)
-    top, soil = _lathe_pot(
-        mesh,
-        base[:2],
-        0,
-        0.47,
-        0.21,
-        mats["white"],
-        mats["soil"],
-        sides=16,
-        shape="urn",
-    )
-    _sunflower_plant(mesh, soil, top, py, heads, bounds, mats, int(name[-2:]) + 5900)
+    mirrored = name.endswith("_61")
+    shift = 17 if name.endswith("_60") else -22 if mirrored else 0
+    lift = 0 if name.endswith("_59") else 4
+    px,py = 63+shift,229+lift
+    base = _screen_xy(px,py,0)
+    _,root = _lathe_pot(mesh,base[:2],0,0.54,0.222,mats["white"],mats["soil"],sides=16,shape="urn",fill=0.89)
+    for i,(points,material,uv) in enumerate(mesh.faces):
+        if material == mats["white"]:
+            uv=[((math.atan2(y-base[1],x-base[0])/math.tau)%1,1-z/0.54) for x,y,z in points]
+            if max(u for u,v in uv)-min(u for u,v in uv)>0.5:
+                uv=[(1 if u<0.001 else u,v) for u,v in uv]
+            mesh.faces[i]=(points,material,uv)
+    for index,(u,v,radius) in enumerate(((47,110,0.171),(74,100,0.191),(75,136,0.167))):
+        u = px+(63-u if mirrored else u-63)
+        v += lift
+        height=(py-v)/K + (0.065,-0.053,0.021)[index]
+        tip = _screen_xy(u,v,height)
+        _rod(mesh,root,tip,0.013,mats["stem"],6)
+        head_start = len(mesh.faces)
+        _flower(mesh,tip,radius,mats["petals"],mats["disk"],petals=12,petal_scale=0.63,
+                upright=True,heading=((0.44,-0.37,0.16) if mirrored else (-0.44,0.37,-0.16))[index])
+        heading = ((0.44,-0.37,0.16) if mirrored else (-0.44,0.37,-0.16))[index]
+        azimuth = math.pi/4+heading
+        ax,ay=math.cos(azimuth),math.sin(azimuth)
+        tilt=0.48
+        for face in range(head_start,len(mesh.faces)):
+            points,material,uv=mesh.faces[face]
+            pitched=[]
+            for x,y,z in points:
+                dx,dy,dz=x-tip[0],y-tip[1],z-tip[2]
+                d=dx*ax+dy*ay
+                e=-dx*ay+dy*ax
+                f=d*math.cos(tilt)-dz*math.sin(tilt)
+                pitched.append((tip[0]+ax*f-ay*e,tip[1]+ay*f+ax*e,tip[2]+d*math.sin(tilt)+dz*math.cos(tilt)))
+            mesh.faces[face]=(pitched,material,uv)
+        normal = (0.625*ax,0.625*ay,0.781)
+        back = tuple(a-0.049*b for a,b in zip(tip,normal))
+        _rod(mesh,back,tip,radius*0.59,mats["leaf1"],12)
+        for j in range(10):
+            t=0.09+j*0.083
+            attach=tuple(a+(b-a)*t for a,b in zip(root,tip))
+            az=(j*2.40+index*2.1)*(-1 if mirrored else 1)
+            length=0.32-0.094*t
+            dx,dy=math.cos(az),math.sin(az)
+            x,y,z=attach
+            mid=(x+0.5*length*dx,y+0.5*length*dy,z+0.044)
+            end=(x+length*dx,y+length*dy,z-0.082)
+            width=0.071
+            ring=[attach,(mid[0]-width*dy,mid[1]+width*dx,mid[2]),end,(mid[0]+width*dy,mid[1]-width*dx,mid[2])]
+            for k in range(4):
+                for depth,l,h in ((0.012,k,(k+1)%4),(-0.009,(k+1)%4,k)):
+                    mesh.face([ring[l],ring[h],(mid[0],mid[1],mid[2]+depth)],mats["leaf"+str((index+j)%2)])
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -1490,6 +1511,15 @@ def make(owner, name, props, values, image, images, source_art=None):
     elif name.endswith(("56", "57", "58")):
         _pot_plant_group(mesh, name, mats)
     else:
+        for label,rgb in (("stem",(113,125,55)),("leaf0",(131,139,65)),("leaf1",(101,115,52)),
+                          ("petals",(216,184,66)),("disk",(134,72,34))):
+            mats[label]=_solid(images,name+"_"+label,rgb)
+        glaze = Image.new("RGBA",(32,24))
+        for y in range(24):
+            for x in range(32):
+                shine = 0.81 + 0.16*math.cos(math.tau*x/32) + 0.18*math.exp(-((x-6)/2.4)**2-((y-15)/8)**2)
+                glaze.putpixel((x,y),tuple(round(c*shine) for c in (207,204,201))+(255,))
+        images[mats["white"]]=glaze
         _sunflower_movedisplay(mesh, name, mats)
     _apply_finishes(mesh, source, mats, images, name)
     return (
