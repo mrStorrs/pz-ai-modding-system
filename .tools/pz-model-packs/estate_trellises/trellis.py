@@ -255,7 +255,7 @@ def leaves(mesh, center, angle, length, width, rise, color):
 def shoot(mesh, root, point, stem):
     extend = 0.023 / dist(root, point)
     tip = tuple(b + (b - a) * extend for a, b in zip(root, point))
-    mesh.segment(root, tip, 0.009, stem, 4)
+    mesh.segment(root, tip, 0.009, stem, 3)
 
 
 def mottled_leaf(images, name, label, rgb):
@@ -287,6 +287,19 @@ def plant(mesh, images, name, family, plants, vines, high):
     stem = swatch(images, name, "stem", raise_color(climber_rgb, 0.67))
     for y in POT_Y:
         for offset, z in ((-0.069, SOIL + 0.115), (0.050, SOIL + 0.165)):
+            if family in ("pink","yellow","green","brown"):
+                root = (POT_X, y+offset, SOIL-0.012)
+                for k in range(7):
+                    angle = k*2.399
+                    tip = (root[0]+0.082*cos(angle),root[1]+0.082*sin(angle),z+0.105)
+                    shoot(mesh,root,tip,stem)
+                    for side in (-1,1):
+                        branch = (tip[0]+0.053*cos(angle+side),tip[1]+0.053*sin(angle+side),tip[2]-0.025)
+                        junction = tuple(a+(b-a)*0.48 for a,b in zip(root,tip))
+                        mesh.segment(junction,branch,0.005,stem,3)
+                        leaves(mesh,branch,angle+side,0.073,0.029,0.056,leafy)
+                        leaves(mesh,tip,angle+side*0.75,0.067,0.019,0.047,leafy)
+                continue
             mesh.ellipsoid(
                 POT_X + 0.024, y + offset, z, 0.140, 0.124, 0.182, leafy, 6, 3
             )
@@ -324,9 +337,9 @@ def plant(mesh, images, name, family, plants, vines, high):
                 x,
                 y,
                 z + 0.027,
-                0.050,
-                0.044,
-                0.067,
+                0.024 if family == "pink" else 0.050,
+                0.023 if family == "pink" else 0.044,
+                0.045 if family == "pink" else 0.067,
                 mottled_leaf(images, name, f"cluster_{i}", rgb),
                 4,
                 2,
@@ -376,6 +389,21 @@ def plant(mesh, images, name, family, plants, vines, high):
             leaves(mesh, point, 2.1 * level + index + pi, 0.090, 0.031, -0.046, climber)
 
 
+def source_patch(canvas, bounds, target):
+    pixels = canvas.load()
+    best = None
+    for y in range(bounds[1], bounds[3]-3, 2):
+        for x in range(bounds[0], bounds[2]-3, 2):
+            patch = [pixels[x+i,y+j] for j in range(4) for i in range(4)]
+            if min(p[3] for p in patch) < 245:
+                continue
+            error = sum((p[k]-target[k])**2 for p in patch for k in range(3))
+            if best is None or error < best[0]:
+                best = (error,x,y)
+    _,x,y = best
+    return canvas.crop((x,y,x+4,y+4)).convert("RGB").convert("RGBA")
+
+
 def make(owner, name, props, values, image, images, source_art=None):
     family, low, high = PLANT[name]
     reflected = props["Facing"] == "S"
@@ -398,6 +426,12 @@ def make(owner, name, props, values, image, images, source_art=None):
     mesh = stand(wood, planter, soil, high)
     plants, vines = foliage_cells(source, family, low, high)
     plant(mesh, images, name, family, plants, vines, high)
+    if family in ("pink","yellow","green","brown"):
+        images[wood] = source_patch(source,(10,180,94,230),(164,131,82))
+        images[planter] = source_patch(source,(10,165,86,207),(210,187,151) if pot == "cream" else (190,151,94))
+        for key in list(images):
+            if key.startswith(f"estate_trellis_{name}_cluster_") or key == f"estate_trellis_{name}_understory":
+                images[key] = source_patch(source,(15,128,90,181),rgb_median([color for _,_,color in plants]))
     return (
         front_paint(mesh, reflected, materials),
         f"Wooden two-pot trellis bench with {family} shrub foliage and separate climbing leaves",
