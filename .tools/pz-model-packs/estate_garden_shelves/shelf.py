@@ -700,8 +700,9 @@ def stock(mesh, family, mats):
         water_can(mesh, cx - 0.021, 0.009, top, mats)
         fern(mesh, cx, -0.180, top, mats)
     elif family == "topiary":
-        carton(mesh, cx, 0.245, z, 0.201, 0.240, 0.245, mats)
+        carton(mesh, cx, 0.253, z, 0.201, 0.240, 0.163, mats)
         carton(mesh, cx, 0.047, z, 0.172, 0.162, 0.163, mats)
+        carton(mesh, cx, 0.146, z+0.166, 0.141, 0.174, 0.118, mats)
         plant(
             mesh,
             cx,
@@ -729,21 +730,17 @@ def stock(mesh, family, mats):
             crown=0.325,
             count=7,
         )
-        plant(
-            mesh,
-            cx,
-            -0.105,
-            top,
-            0.106,
-            0.137,
-            "white",
-            "green",
-            mats,
-            "red",
-            0.179,
-            0.333,
-            5,
-        )
+        base = open_pot(mesh,cx+0.044,-0.072,top,0.085,0.142,mats["white"],mats["soil"])
+        fork = (cx+0.038,-0.071,base+0.165)
+        mesh.segment((cx+0.044,-0.072,base-0.012),fork,0.012,mats["stem"],5)
+        for i in range(3):
+            angle = i*2.15
+            tip = (fork[0]+0.102*cos(angle),fork[1]+0.105*sin(angle),fork[2]+0.09+0.033*i)
+            mesh.segment(fork,tip,0.009,mats["stem"],4)
+            for j in range(4):
+                f = 0.30+j*0.22
+                bud = tuple(v+(w-v)*f for v,w in zip(fork,tip))
+                mesh.ellipsoid(*bud,0.018,0.022,0.031,mats["red"],5,2)
         jar(mesh, cx - 0.040, -0.220, top, 0.061, 0.219, "powder", mats)
     else:
         rose_crate(mesh, mats)
