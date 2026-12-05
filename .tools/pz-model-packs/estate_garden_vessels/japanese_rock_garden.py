@@ -213,6 +213,13 @@ def _rounded_pebble(mesh, comp, image, values, front_key, images, name, index):
     profile = ((0.0, 0.87), (0.22, 1.0), (0.72, shoulder), (1.0, peak))
     if name.endswith("_0") and boulder:
         profile = ((0.0, 0.79), (0.24, 0.99), (0.88, 0.93), (1.0, 0.73))
+    if boulder and index == 0:
+        if name.endswith("_1"):
+            profile = ((0,0.83),(0.20,1.0),(0.57,0.82),(0.84,0.56),(1.0,0.29))
+        elif name.endswith("_8"):
+            profile = ((0,0.94),(0.18,1.0),(0.49,0.84),(0.79,0.50),(1.0,0.20))
+        elif name.endswith("_10"):
+            profile = ((0,0.86),(0.22,1.0),(0.58,0.74),(0.84,0.46),(1.0,0.19))
     for tier, (z, radius) in enumerate(
         profile
         if boulder
@@ -232,6 +239,8 @@ def _rounded_pebble(mesh, comp, image, values, front_key, images, name, index):
                 if tier == 0
                 else math.sin(i * 3.1 + index * 1.9) * min(z * 0.18, 0.105)
             )
+            if boulder and index == 0 and name in {"robin_garden02_1","robin_garden02_8","robin_garden02_10"} and z == 1:
+                lift = 0.017*math.cos(theta-0.55)
             level.append(
                 (
                     edge * math.cos(theta) + z * shift,
@@ -319,7 +328,47 @@ def _rounded_pebble(mesh, comp, image, values, front_key, images, name, index):
 
     def facet(points, use_source=True):
         orientation = _cross(_sub(points[1], points[0]), _sub(points[2], points[0]))
-        if use_source and name == "robin_garden02_0" and boulder:
+        if use_source and name in {"robin_garden02_1","robin_garden02_8","robin_garden02_10"} and boulder:
+            cx = sum(p[0] for p in rings[0])/count
+            cy = sum(p[1] for p in rings[0])/count
+            # Project the source onto the nearest of four upright planes.
+            axes = ((1,1),(-1,1),(-1,-1),(1,-1))
+            direction = max(range(4),key=lambda k: orientation[0]*axes[k][0]+orientation[1]*axes[k][1])
+            if orientation[2] > 1.3*math.hypot(*orientation[:2]):
+                direction = 0
+            mapped = []
+            for x,y,z in points:
+                dx,dy = x-cx,y-cy
+                for turn in range(direction):
+                    dx,dy = dy,-dx
+                mapped.append(visible_uv((cx+dx,cy+dy,z)))
+            if variant in (8,10):
+                atlas_key = f"{front}_facet_{len(mesh.faces)}"
+                field = images[front]
+                texture = Image.new("RGBA",(24,24))
+                cx = sum(v[0] for v in rings[0])/count
+                cy = sum(v[1] for v in rings[0])/count
+                for py in range(24):
+                    for px in range(24):
+                        b,c = px/23, py/23
+                        if b+c>1:
+                            b,c = b/(b+c),c/(b+c)
+                        pos = tuple((1-b-c)*u+b*v+c*w for u,v,w in zip(*points))
+                        dx,dy = pos[0]-cx,pos[1]-cy
+                        weights = [max(0,dx*a+dy*d)**3 for a,d in axes]
+                        weights[0] += 0.001*radius_scale**3
+                        total = sum(weights)
+                        colors = []
+                        for k in range(4):
+                            u,v = visible_uv((cx+dx,cy+dy,pos[2]))
+                            colors.append(field.getpixel((round(u*(width-1)),round(v*(height-1)))))
+                            dx,dy = dy,-dx
+                        texture.putpixel((px,py),tuple(round(sum(w*color[ch] for w,color in zip(weights,colors))/total) for ch in range(3))+(255,))
+                images[atlas_key] = texture
+                mesh.face(points,atlas_key,[(0,0),(1,0),(0,1)])
+            else:
+                mesh.face(points,front,mapped)
+        elif use_source and name == "robin_garden02_0" and boulder:
             cx = sum(p[0] for p in rings[0])/count
             cy = sum(p[1] for p in rings[0])/count
             mapped = []
@@ -528,6 +577,15 @@ def make(owner, name, props, values, image, images, source_art=None):
     point_sets = _separate_stones(mask, image, variant)
     if not point_sets:
         raise ValueError(f"No physical stone or pebble components in {name}")
+    if variant == 10:
+        separate = [point_sets[0]]
+        for points in point_sets[1:]:
+            left, top, right, bottom = _component_record(points)["bbox"]
+            if bottom-top > 5*(right-left):
+                point_sets[0].extend(points)
+            else:
+                separate.append(points)
+        point_sets = separate
     components = [_component_record(points) for points in point_sets]
     front_key = f"jrg_{name}_source_front"
     mesh = Mesh()
