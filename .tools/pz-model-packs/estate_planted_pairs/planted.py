@@ -403,18 +403,30 @@ def strap(mesh, a, b, c, d, width, material):
             ]
         )
     mesh.face(list(reversed(rings[0])), material)
-    for first, second in zip(rings, rings[1:]):
+    for row,(first, second) in enumerate(zip(rings, rings[1:])):
         for i in range(4):
             j = (i + 1) % 4
-            mesh.face([first[i], first[j], second[j]], material)
-            mesh.face([first[i], second[j], second[i]], material)
+            u = (0,0.5,1,0.5)
+            v0,v1 = row/3,(row+1)/3
+            mesh.face([first[i], first[j], second[j]], material,[(u[i],v0),(u[j],v0),(u[j],v1)])
+            mesh.face([first[i], second[j], second[i]], material,[(u[i],v0),(u[j],v1),(u[i],v1)])
     mesh.face(rings[-1], material)
 
 
-def dracaena(mesh, images, name, x, y, z):
+def dracaena(mesh, images, name, x, y, z, canvas):
     stem = tile(images, name, "dracaena_stem", (74, 105, 45))
     green = tile(images, name, "dracaena_green", (119, 151, 61), True)
     dark = tile(images, name, "dracaena_shadow", (64, 97, 36), True)
+    blade_colors = sorted([p for p in canvas.getdata() if p[3]==255 and p[1]>p[0]*1.1
+                           and p[1]>p[2]*1.7 and 40<p[1]<170],key=lambda p:p[1])
+    for key,start in ((green,0.30),(dark,0.10)):
+        texture = Image.new("RGBA",(12,24))
+        for v in range(24):
+            for u in range(12):
+                vein = max(0,1-abs(u-5.5)/5.5)
+                percentile = start+0.43*vein+0.035*((v+2*u)%4)
+                texture.putpixel((u,v),blade_colors[int(percentile*(len(blade_colors)-1))])
+        images[key] = texture
     for j, (dx, dy, h) in enumerate(
         (
             (-0.101, 0.046, 1.14),
@@ -501,7 +513,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     large, small, mirror, raise_v = LAYOUT[family]
     if props["Facing"] in ("S", "N"):
         large = (mirror - large[0], large[1] + raise_v, *large[2:])
-        small = (mirror - small[0], small[1] + raise_v, *small[2:])
+        companion_spacing = 2 if family == "dracaena" else 0
+        small = (mirror - small[0] + companion_spacing, small[1] + raise_v, *small[2:])
     canvas = Image.new("RGBA", (128, 256))
     canvas.alpha_composite(image, tuple(values[4:6]))
     mesh = Mesh()
@@ -518,7 +531,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         finish = glaze(images, name, label, canvas, ceramic, u, v, radius, h)
         z = vessel(mesh, x, y, radius, h, profile, color_key, recess, dirt, finish)
         if family == "dracaena" and label == "large":
-            dracaena(mesh, images, name, x, y, z)
+            dracaena(mesh, images, name, x, y, z, canvas)
         else:
             sites = plant_sites(canvas, data, other, color, (bloom,), label == "small")
             seeds = occupy(
