@@ -263,7 +263,8 @@ def foliage(mesh, name, image, values, extent, images):
             if shrub and x and y:
                 continue
             where = (extent * x, extent * y, SOIL_Z + 0.055 + 0.038 * (1 - abs(x + y)))
-            lobe(mesh, where, (extent * 0.48, extent * 0.48, 0.13), canopy)
+            if name not in ("robin_garden01_38", "robin_garden01_62"):
+                lobe(mesh, where, (extent * 0.48, extent * 0.48, 0.13), canopy)
 
     if shrub:
         for tier, (radius, height) in enumerate(
@@ -320,6 +321,50 @@ def foliage(mesh, name, image, values, extent, images):
         "robin_garden02_26": (194, 84, 106),
         "robin_garden02_28": (71, 153, 168),
     }
+    if name in ("robin_garden01_38", "robin_garden01_62"):
+        full = name.endswith("_38")
+        colors = ((204,205,182), (154,156,211), (113,135,191))
+        green = swatch(images,name,"sword_leaf",(111,139,74))
+        for i in range(22 if full else 13):
+            az = i*2.399963
+            radius = extent*0.79*sqrt((i+0.5)/(22 if full else 13))
+            x,y = radius*cos(az),radius*sin(az)
+            height = rise*(0.96-0.39*(radius/extent)**2 + 0.085*sin(az))
+            dx,dy = 0.11*cos(az),0.11*sin(az)
+            root = (x,y,SOIL_Z-0.012)
+            tip = (x+dx,y+dy,SOIL_Z+height)
+            mesh.segment(root,tip,0.007,stem,4)
+            for j in range(4):
+                theta = az+j*2.4
+                length = 0.18+0.04*(j%2)
+                base = (x+dx*j*0.07,y+dy*j*0.07,SOIL_Z+height*j*0.07)
+                end = (base[0]+length*cos(theta),base[1]+length*sin(theta),base[2]+height*0.47)
+                mid = tuple((a+b)*0.5 for a,b in zip(base,end))
+                side = 0.040
+                ring = [base,(mid[0]-side*sin(theta),mid[1]+side*cos(theta),mid[2]),end,
+                        (mid[0]+side*sin(theta),mid[1]-side*cos(theta),mid[2])]
+                for k in range(4):
+                    for lift,first,last in ((0.006,k,(k+1)%4),(-0.006,(k+1)%4,k)):
+                        mesh.face([ring[first],ring[last],(mid[0],mid[1],mid[2]+lift)],green)
+            finish = swatch(images,name,"spike_"+str(i%3),colors[i%3])
+            for j in range(7):
+                t = 1-j*0.050
+                theta = az+j*2.399963
+                width = 0.014+0.0018*j
+                mesh.ellipsoid(x+dx*t+width*0.63*cos(theta),y+dy*t+width*0.63*sin(theta),
+                               SOIL_Z+height*t,width,width,0.023,finish,5,2)
+        for i in range(20 if full else 12):
+            theta = i*2.399963
+            radius = extent*0.79*sqrt((i+0.5)/(20 if full else 12))
+            x,y = radius*cos(theta),radius*sin(theta)
+            z = SOIL_Z+0.12+0.08*sin(theta)**2
+            mesh.segment((x,y,SOIL_Z-0.006),(x,y,z),0.005,stem,3)
+            rgb = ((189,136,157),(223,201,112),(117,132,187))[i%3]
+            paint = swatch(images,name,"low_flower_"+str(i%3),rgb)
+            for j in range(3):
+                a = theta+j*2*pi/3
+                mesh.ellipsoid(x+0.014*cos(a),y+0.014*sin(a),z,0.019,0.017,0.014,paint,4,2)
+        return
     if name == "robin_garden01_39":
         colors = ((164,150,204), (135,155,213), (194,199,131))
         for i in range(13):
@@ -455,7 +500,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     wood, picture, shadow = source_wood(name, image, values, images)
     soil = swatch(images, name, "soil", (47, 43, 31))
     mesh = Mesh()
-    crate(mesh, extent, wood, picture, shadow, soil, name in {"robin_garden01_39","robin_garden01_34","robin_garden01_35","robin_garden01_36","robin_garden01_37","robin_garden02_26","robin_garden02_28"})
+    crate(mesh, extent, wood, picture, shadow, soil, name in {"robin_garden01_38","robin_garden01_62","robin_garden01_39","robin_garden01_34","robin_garden01_35","robin_garden01_36","robin_garden01_37","robin_garden02_26","robin_garden02_28"})
     foliage(mesh, name, image, values, extent - 0.012, images)
     return (
         mesh,
