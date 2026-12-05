@@ -875,7 +875,7 @@ def build(owner, update=False, output=None):
     art = {}
     art_needed = set(needed)
     if owner == "Estate 39":
-        art_needed.update(f"robin_light_on_{i}" for i in (*range(4), *range(8, 12), *range(24, 28)))
+        art_needed.update(f"robin_light_on_{i}" for i in (*range(12), *range(24, 30), *range(36, 44)))
     if owner == "Roccos_Tiles":
         art_needed.update(
             "Roccos_Tiles_Plants_03_" + str(i) for i in (0, 1, 4, 5, 8, 9, 12, 13)
@@ -1890,7 +1890,9 @@ def build(owner, update=False, output=None):
         lamp_stems = set()
         if owner == "Estate 39":
             from estate_powered_lamps import lamp_pages
-            lamps = lamp_pages(art, lambda name: visual_properties[name])
+            from estate_switched_lights import pages as switched_pages
+            lamps = lamp_pages(art, visual_properties.__getitem__)
+            lamps.extend(switched_pages(art, visual_properties.__getitem__))
             lamp_names = {name for _, _, group in lamps for name, _ in group}
             named = [(stem, atlas, [(n, m) for n, m in group if n not in lamp_names])
                      for stem, atlas, group in named]
