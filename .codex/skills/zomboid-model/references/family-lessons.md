@@ -223,3 +223,10 @@ Rebuild one pile, then integrate a batch (all from the workspace root, with
    before-after SPRITES` before installing; fast-forward the pack's main
    (live-linked), remove the worktree and branch; commit the generators to the
    workspace by path. The rebuild queue is in `MODEL_AGENT_WORK.md`.
+6. Junkstacks outside the salvage set route through `PILES` in
+   `community_salvage_reference.py` and pack on split `junk-piles-N` pages.
+   Removing sprites from `junk-finishes` repacks it: many OBJs change UVs
+   only. Confirm with renders before and after, not pack_equivalence alone.
+   The native audit fails "winding" on degenerate faces: repeated points
+   (cone tips as quads) or ring points clamped onto each other at the tile
+   edge. Use a triangle for a tip and shrink a ring rather than clamp it.
