@@ -6,7 +6,13 @@ public final class EstatePower {
     public static boolean handles(IsoObject object) {
         IsoSprite sprite = object == null ? null : object.getSprite();
         if (sprite == null) return false;
-        return "robin_furniture_light01_16".equals(sprite.name) ||
+        return "robin_furniture_light01_24".equals(sprite.name) ||
+                "robin_furniture_light01_25".equals(sprite.name) ||
+                "robin_furniture_light01_26".equals(sprite.name) ||
+                "robin_furniture_light01_27".equals(sprite.name) ||
+                "robin_furniture_light01_22".equals(sprite.name) ||
+                "robin_furniture_light01_23".equals(sprite.name) ||
+                "robin_furniture_light01_16".equals(sprite.name) ||
                 "robin_furniture_light01_17".equals(sprite.name) ||
                 "robin_furniture_light01_18".equals(sprite.name) ||
                 "robin_furniture_light01_19".equals(sprite.name) ||
