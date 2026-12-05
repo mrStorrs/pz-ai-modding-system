@@ -10,8 +10,23 @@ from model_geometry import Mesh
 NAMES = {f"robin_furniture_light01_{i}" for i in range(24, 28)}
 
 
-def build(m):
-    mesh = Mesh()
+class VanityMesh(Mesh):
+    def __init__(self, far_half):
+        super().__init__()
+        self.far_half = far_half
+
+    def box(self, x0, x1, y0, y1, z0, z1, color):
+        # Give each detachable half a closed end inside its own tile.
+        if x0 < 0.5 < x1:
+            if self.far_half:
+                x0 = 0.5001
+            else:
+                x1 = 0.4999
+        super().box(x0, x1, y0, y1, z0, z1, color)
+
+
+def build(m, far_half):
+    mesh = VanityMesh(far_half)
     # Left vanity, recessed seating space and stepped aqua fascia.
     for x in (-0.409, 0.429):
         mesh.box(x - 0.034, x + 0.033, -0.367, 0.375, 0, 0.814, m["dark"])
@@ -41,9 +56,9 @@ def build(m):
     for x, y, height, color in (
         (-0.295, 0.166, 0.158, "pink"),
         (-0.213, 0.167, 0.109, "cream"),
-        (0.106, -0.170, 0.131, "pink"),
-        (0.199, -0.170, 0.157, "pink"),
-        (0.301, -0.169, 0.108, "cream"),
+        (0.106, -0.055, 0.131, "pink"),
+        (0.199, -0.055, 0.157, "pink"),
+        (0.301, -0.055, 0.108, "cream"),
     ):
         mesh.frustum(x, y, 0.824, 0.032, 0.030, height, m[color], 6)
         mesh.frustum(x, y, 0.820 + height, 0.017, 0.017, 0.022, m["metal"], 6)
@@ -139,6 +154,25 @@ def plaque_texture(image, facing):
     return texture
 
 
+def material_patch(image, color):
+    # Sample a contiguous opaque patch to preserve the tile artist's surface wear.
+    best = None
+    error = float("inf")
+    pixels = image.load()
+    for y in range(0, image.height - 3, 2):
+        for x in range(0, image.width - 3, 2):
+            sample = [pixels[x + dx, y + dy] for dy in range(4) for dx in range(4)]
+            if any(p[3] < 255 for p in sample):
+                continue
+            distance = sum(sum(abs(p[k] - color[k]) for k in range(3)) for p in sample)
+            if distance < error:
+                best = (x, y, x + 4, y + 4)
+                error = distance
+    if best and error < 16 * 90:
+        return image.crop(best)
+    return Image.new("RGBA", (4, 4), (*color, 255))
+
+
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != "Estate 39" or name not in NAMES:
         return None
@@ -157,9 +191,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         "leaf": (91, 124, 66),
         "flower": (114, 119, 194),
     }
-    mats = {label: f"estate_vanity_{label}" for label in colors}
+    mats = {label: f"estate_vanity_{name}_{label}" for label in colors}
     for label, rgb in colors.items():
-        images[mats[label]] = Image.new("RGBA", (2, 2), (*rgb, 255))
+        images[mats[label]] = material_patch(image.convert("RGBA"), rgb)
     if props["SpriteGridPos"] != "0,0":
         mats["plaque"] = f"estate_vanity_{name}_plaque"
         images[mats["plaque"]] = plaque_texture(image.convert("RGBA"), props["Facing"])
@@ -176,7 +210,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         for x in range(y % 3, 16, 4):
             draw.rectangle((x, y, x + 1, y + 1), fill=(170, 115, 148, 255))
     images[mats["pouch"]] = pouch
-    mesh = build(mats)
+    mesh = build(mats, props["SpriteGridPos"] != "0,0")
     gx, gy = map(int, props["SpriteGridPos"].split(","))
     cells = ((0, 0), (1, 0))
     if props["Facing"] == "E":
