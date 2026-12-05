@@ -38,8 +38,8 @@ The salvage queue is empty. Next: the other Junkstacks sprites (built by
 a fitted-part module routed through `PILES` in
 `community_salvage_reference.py`; they pack on split `junk-piles-N` pages.
 Done: 02_15, 02_28 (0.94), 01_20 (0.93; thin legs cap the score), 01_38,
-02_40, 02_38. Queue:
-01_59, 02_12, 01_25, 01_62, 01_35,
+02_40, 02_38, 01_59, 02_12, 01_25. Queue:
+01_62, 01_35,
 01_6, 02_8, 01_4, 01_29, 01_21, 01_51, 02_32, 02_34, 01_33, 02_0, 02_20,
 02_52, 01_40, 01_5, 02_29, 02_36, 02_44, 02_2, 02_54, 02_9, 01_22, 01_49,
 01_17, 01_23, 01_3, 02_1, 01_11, 02_63, 02_35, 02_56, 01_12, 01_1, 01_30,
