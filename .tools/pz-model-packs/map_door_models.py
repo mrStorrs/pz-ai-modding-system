@@ -132,7 +132,7 @@ def add_estate_glazing(mesh, name, image, u0, v0, sign, point, images):
 def finish_estate_slider(mesh, texture, key, index, point, images, thickness):
     bounds=texture.getbbox()
     left,top,right,bottom=bounds
-    handle_x={4:64,5:2,6:22,7:43}[index]
+    handle_x={4:64,5:2,6:22,7:43,12:5,13:44,14:36,15:13}[index]
     middle=(top+bottom)//2
     rows=[y for y in range(middle-37,middle+37)
           if texture.getpixel((handle_x,y))[3]>220 and texture.getpixel((handle_x,y))[0]<92]
@@ -308,9 +308,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         return edge + offset, edge - across, height
 
     mesh = profile_mesh(texture, occupied, key, point, thickness)
-    if estate_slider and index in (4,5,6,7):
+    if estate_slider:
         finish_estate_slider(mesh,texture,key,index,point,images,thickness)
-    glazed = estate_slider and index not in (14, 15) and add_estate_glazing(
+    glazed = estate_slider and add_estate_glazing(
         mesh, name, image, u0, v0, sign, point, images
     )
     if source_name != name:
