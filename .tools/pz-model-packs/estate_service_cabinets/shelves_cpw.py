@@ -8,6 +8,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / ".tools/pz-model-packs"))
 from model_geometry import Mesh
+from nearest_pixels import nearest_pixels
 
 
 NAMES = {
@@ -53,15 +54,17 @@ def bin_wood_image(images, source_art):
     if key in images:
         return key
     _, source = source_art["robin_furniture02_28"]
-    sample = np.asarray(source.convert("RGBA").crop((12, 82, 44, 114)))
-    opaque = sample[sample[:, :, 3] >= 128, :3]
-    color = tuple(min(255, round(c * 1.22)) for c in opaque.mean(axis=0))
-    crop = Image.new("RGBA", (16, 16))
-    for y in range(crop.height):
-        for x in range(crop.width):
-            grain = 2 if y % 5 == 0 else 0
-            crop.putpixel((x, y), tuple(max(0, c - grain) for c in color) + (255,))
-    images[key] = crop
+    # Rectify a slat from the front wall of the source bin.
+    images[key] = (
+        source.transform(
+            (5, 16),
+            Image.Transform.QUAD,
+            (54, 85, 54, 96, 58, 94, 58, 83),
+            Image.Resampling.NEAREST,
+        )
+        .convert("RGB")
+        .convert("RGBA")
+    )
     return key
 
 
@@ -128,82 +131,16 @@ def rect_ring(mesh, bounds, thickness, z0, z1, material):
         )
 
 
-def plane_bounds(image, values, z, rows=None):
-    hull = plane_hull(image, values, z, rows)
-    x, y = zip(*hull)
-    return min(x), max(x), min(y), max(y)
-
-
-def plane_hull(image, values, z, rows=None):
-    pixels = np.asarray(image.convert("RGBA"))
-    mask = pixels[:, :, 3] >= 128
-    if rows is not None:
-        y0, y1 = rows
-        mask[:y0] = False
-        mask[y1:] = False
-    py, px = np.where(mask)
-    if len(px) < 4:
-        raise ValueError("source component has too few opaque pixels")
-    u = (px + values[4] - 64) / 64
-    v = (py + values[5] - 224 + 78.383666 * z) / 32
-    x, y = (u + v) / 2, (v - u) / 2
-    points = sorted(set(zip(np.round(x, 6), np.round(y, 6))))
-    if len(points) < 3:
-        raise ValueError("source component hull is degenerate")
-
-    def cross(o, a, b):
-        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-
-    lower = []
-    for p in points:
-        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 1e-10:
-            lower.pop()
-        lower.append(p)
-    upper = []
-    for p in reversed(points):
-        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 1e-10:
-            upper.pop()
-        upper.append(p)
-    hull = lower[:-1] + upper[:-1]
-    # Pixel stair-stepping is not physical; retain the major object-space corners.
-    while len(hull) > 8:
-        gaps = []
-        for i, p in enumerate(hull):
-            a, b = hull[i - 1], hull[(i + 1) % len(hull)]
-            gaps.append(
-                abs(cross(a, p, b)) / max(1e-8, np.linalg.norm(np.subtract(b, a)))
-            )
-        hull.pop(int(np.argmin(gaps)))
-    return [(float(x), float(y)) for x, y in hull]
-
-
-def extruded_hull(mesh, hull, z0, z1, material):
-    x0, x1 = min(x for x, y in hull), max(x for x, y in hull)
-    y0, y1 = min(y for x, y in hull), max(y for x, y in hull)
-    uv = [
-        ((x - x0) / max(1e-8, x1 - x0), (y - y0) / max(1e-8, y1 - y0)) for x, y in hull
-    ]
-    top = [(x, y, z1) for x, y in hull]
-    bottom = [(x, y, z0) for x, y in hull]
-    mesh.face(top, material, uv)
-    mesh.face(bottom[::-1], material, uv[::-1])
-    for i in range(len(hull)):
-        j = (i + 1) % len(hull)
-        mesh.face(
-            [bottom[i], bottom[j], top[j], top[i]],
-            material,
-            [uv[i], uv[j], uv[j], uv[i]],
-        )
-
-
-def source_mesh(name, props, values, image, board_material, bin_material):
+def source_mesh(name, props, board_material, bin_material, band_material):
     mesh = Mesh()
     is_bin = name.endswith(("_28", "_32"))
-    board_rows = (0, 52) if is_bin else None
-    board_hull = plane_hull(image, values, 1.2155, board_rows)
-    extruded_hull(mesh, board_hull, 1.1655, 1.2155, board_material)
-    lo_x, hi_x = min(x for x, _ in board_hull), max(x for x, _ in board_hull)
-    lo_y, hi_y = min(y for _, y in board_hull), max(y for _, y in board_hull)
+    facing, section = NAMES[name]
+    low, high = ((0, 0.5), (-0.5, 0.5), (-0.5, 0))[section]
+    depth = (-0.5, -0.145)
+    along = (low, high)
+    lo_x, hi_x = depth if facing == "E" else along
+    lo_y, hi_y = along if facing == "E" else depth
+    box(mesh, (lo_x, hi_x, lo_y, hi_y, 1.1655, 1.2155), board_material)
     if props["Facing"] == "E":
         middle = (lo_y + hi_y) / 2
         box(
@@ -238,14 +175,14 @@ def source_mesh(name, props, values, image, board_material, bin_material):
         0.043,
         bin_material,
     )
-    for low, high in ((0.016, 0.057), (0.095, 0.124), (0.197, 0.223)):
-        rect_ring(mesh, bounds, rail, low, high, bin_material)
+    for low, high in ((0.016, 0.072), (0.087, 0.135), (0.189, 0.239)):
+        rect_ring(mesh, bounds, rail, low, high, band_material)
 
     # Staves line the four inner walls and extend above the woven bands.
     for axis, (start, span, low, high) in enumerate(
         ((x0, width, y0, y1), (y0, depth, x0, x1))
     ):
-        count = 14 if span > 0.5 else 7
+        count = 12 if span > 0.5 else 5
         for i in range(count):
             along = start + (i + 0.47) * span / count
             height = 0.388 + (0.011 if i % 3 == 1 else 0)
@@ -253,10 +190,10 @@ def source_mesh(name, props, values, image, board_material, bin_material):
                 if axis == 0:
                     add_box(
                         mesh,
-                        along - 0.014,
+                        along - 0.023,
                         across,
                         0.029,
-                        0.026,
+                        0.046,
                         0.022,
                         height - 0.029,
                         bin_material,
@@ -265,10 +202,10 @@ def source_mesh(name, props, values, image, board_material, bin_material):
                     add_box(
                         mesh,
                         across,
-                        along - 0.014,
+                        along - 0.023,
                         0.029,
                         0.022,
-                        0.026,
+                        0.046,
                         height - 0.029,
                         bin_material,
                     )
@@ -301,6 +238,71 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError(f"unexpected grid cell for {name}: {cell}")
     wood = wood_image(images, source_art)
     binwood = bin_wood_image(images, source_art)
-    mesh = source_mesh(name, props, values, image, wood, binwood)
-    description = "source-camera fitted solid shelf plank; tile zero also contains the open slatted bin"
+    band = "cpw_bin_rail"
+    if band not in images:
+        art = source_art["robin_furniture02_28"][1]
+        images[band] = (
+            art.transform(
+                (32, 5),
+                Image.Transform.QUAD,
+                (39, 105, 39, 110, 77, 91, 77, 86),
+                Image.Resampling.NEAREST,
+            )
+            .convert("RGB")
+            .convert("RGBA")
+        )
+    mesh = source_mesh(name, props, wood, binwood, band)
+    # Source tiles divide the artwork at screen-space seams; reassemble it before sampling.
+    canvas = Image.new("RGBA", (512, 380))
+    for tile, (direction, index) in NAMES.items():
+        if direction != facing:
+            continue
+        packed, art = source_art[tile]
+        art = art.crop((0, 0, art.width, 52)) if index == 0 else art
+        canvas.alpha_composite(
+            art,
+            (
+                160 + packed[4] + 64 * index * (1 if facing == "S" else -1),
+                packed[5] + 32 * index,
+            ),
+        )
+    pixels = np.asarray(canvas)
+    visible = (pixels[:, :, 3] > 128) & (pixels[:, :, 0] > 40)
+    for i in (1, 2, 3, 4, 5):
+        points, _, _ = mesh.faces[i]
+        face = Image.new("RGBA", (72, 24 if i == 1 else 6))
+        uv = ((0, 0), (1, 0), (1, 1), (0, 1))
+        data = []
+        valid = []
+        for t in range(face.height):
+            for u in range(face.width):
+                h = (u + 0.5) / face.width
+                v = (t + 0.5) / face.height
+                xyz = [
+                    (1 - v) * ((1 - h) * points[0][k] + h * points[1][k])
+                    + v * ((1 - h) * points[3][k] + h * points[2][k])
+                    for k in range(3)
+                ]
+                x, y, z = xyz
+                if facing == "S":
+                    x += _section
+                else:
+                    y += _section
+                px, py = (
+                    round(224 + 64 * (x - y)),
+                    round(224 + 32 * (x + y) - 78.383666 * z),
+                )
+                if visible[py, px]:
+                    valid.append((u, t))
+                data.append(tuple(pixels[py, px, :3]) + (255,))
+        if valid:
+            nearest = nearest_pixels(valid, face.width, face.height)
+            face.putdata([data[v * face.width + u] for u, v in nearest])
+            key = f"cpw_{name}_plank_{i}"
+            images[key] = face
+            mesh.faces[i] = (points, key, uv)
+    bottom, _, _ = mesh.faces[0]
+    _, grain, _ = mesh.faces[1]
+    mesh.faces[0] = (bottom, grain, [(0, 0), (0, 1), (1, 1), (1, 0)])
+    description = "Continuous three-section wood mantel with source grain on both broad faces and a freestanding slatted basket at one end"
     return mesh, description
