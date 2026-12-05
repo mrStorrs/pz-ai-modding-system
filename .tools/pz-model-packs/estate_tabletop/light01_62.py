@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from itertools import permutations
 import sys
 from pathlib import Path
 
@@ -30,19 +31,16 @@ def projected_uv(point):
 def source_material(images, name, source, label, predicate, fallback):
     key = PREFIX + name + "_" + label
     if key not in images:
-        pixels = [
-            pixel[:3]
-            for pixel in source.convert("RGBA").getdata()
-            if pixel[3] >= 128 and predicate(pixel[:3])
-        ]
-        if pixels:
-            rgb = tuple(
-                sorted(pixel[channel] for pixel in pixels)[len(pixels) // 2]
-                for channel in range(3)
-            )
-        else:
-            rgb = fallback
-        images[key] = Image.new("RGBA", (8, 8), rgb + (255,))
+        pixels = np.asarray(source.crop(source.getbbox()))
+        mask = np.array([[p[3] >= 128 and predicate(tuple(map(int, p[:3]))) for p in row] for row in pixels])
+        side = 6
+        counts = np.lib.stride_tricks.sliding_window_view(mask, (side, side)).sum(axis=(-1, -2))
+        y, x = np.unravel_index(counts.argmax(), counts.shape)
+        patch = pixels[y:y + side, x:x + side, :3].copy()
+        tone = np.median(pixels[mask, :3], axis=0) if mask.any() else fallback
+        patch[~mask[y:y + side, x:x + side]] = tone
+        patch = tone + (patch - patch.mean(axis=(0, 1))) * 0.55
+        images[key] = Image.fromarray(np.clip(patch, 0, 255).astype(np.uint8)).convert("RGBA")
     return key
 
 
@@ -190,8 +188,10 @@ def source_mesh(images, name, source, surface):
     panel_y = 0.072
     panel_z = surface_height(panel_y, front_y, front_z, -0.025, back_z)
     bezel = source_material(
-        images, name, source, "screen_bezel", lambda c: max(c) < 115, (60, 70, 68)
+        images, name, source, "screen_bezel", lambda c: 20 < c[0] < 62 and c[1] > c[0] + 24 and abs(c[1] - c[2]) < 14, (28, 72, 69)
     )
+    main_screen = PREFIX + name + "_display"
+    status_screen = PREFIX + name + "_status"
     main_x = -0.075 if name.endswith("_62") else 0.015
     small_x = 0.215 if name.endswith("_62") else -0.222
     planar_prism(
@@ -213,11 +213,11 @@ def source_mesh(images, name, source, surface):
         (1.0, 0.0, 0.0),
         tangent,
         normal,
-        0.118,
-        0.079,
+        0.143,
+        0.104,
         0.002,
         bezel,
-        projection,
+        main_screen,
         bezel,
     )
 
@@ -245,9 +245,9 @@ def source_mesh(images, name, source, surface):
         0.041,
         0.048,
         0.002,
-        bezel,
-        projection,
-        bezel,
+        dark,
+        status_screen,
+        dark,
     )
 
     # Lower front controls: a narrow status window and restrained molded seams.
@@ -366,6 +366,23 @@ def make(owner, name, props, values, image, images, source_art=None):
     if props["Facing"] == "E":
         mesh = mesh.transformed(degrees=270)
     mesh = align_bbox(mesh, source, {projection})
+    # Each display samples only the lit area inside its own source bezel.
+    if name.endswith("_62"):
+        quads = (((25,30),(40,22),(48,35),(33,43)), ((49,19),(55,16),(58,22),(52,25)))
+    else:
+        quads = (((16,35),(23,23),(38,30),(31,43)), ((5,22),(8,16),(14,19),(11,25)))
+    for index, (points, material, _) in enumerate(mesh.faces):
+        if material not in (PREFIX + name + "_display", PREFIX + name + "_status"):
+            continue
+        corners = quads[int(material.endswith("_status"))]
+        source_uv = np.array([((x + values[4])/127, (y + values[5])/255) for x,y in corners])
+        current = np.array([projected_uv(point) for point in points])
+        centered = current - current.mean(axis=0)
+        def error(order):
+            aligned = source_uv[list(order)]
+            return np.sum((aligned - aligned.mean(axis=0) - centered)**2)
+        order = min(permutations(range(4)), key=error)
+        mesh.faces[index] = points, projection, [tuple(source_uv[j]) for j in order]
     return mesh, (
         "Finite light-gray VAX-G countertop terminal with an angled source-textured display/control plane, "
         "separate dark status window, lower front controls, flush side vents and a fitted rear service cover."
