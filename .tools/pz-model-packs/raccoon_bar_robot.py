@@ -93,10 +93,12 @@ def limb(m, a, b, r0, r1, part, role, sides=8):
          ax[0] * ref[1] - ax[1] * ref[0]]
     un = math.sqrt(sum(v * v for v in u))
     u = [v / un for v in u]
-    v = [ax[1] * u[2] - ax[2] * u[1], ax[2] * u[0] - ax[0] * u[2], ax[0] * u[1] - ax[1] * u[0]]
+    v = [ax[1] * u[2] - ax[2] * u[1], ax[2] * u[0] - ax[0] * u[2],
+         ax[0] * u[1] - ax[1] * u[0]]
 
     def ring(c, r):
-        return [tuple(c[j] + r * (u[j] * math.cos(t) + v[j] * math.sin(t)) for j in range(3))
+        return [tuple(c[j] + r * (u[j] * math.cos(t) + v[j] * math.sin(t))
+                      for j in range(3))
                 for t in (math.tau * i / sides for i in range(sides))]
 
     lo, hi = ring(a, r0), ring(b, r1)
@@ -162,7 +164,8 @@ def build(p=P):
 
 HEAD = [(50, 103), (58, 101), (69, 104), (69, 121), (52, 121)]
 APRON = [(42, 156), (82, 152), (84, 189), (46, 191), (42, 176)]
-LARM = [(6, 142), (20, 134), (30, 128), (45, 121), (49, 130), (36, 141), (22, 149), (6, 151)]
+LARM = [(6, 142), (20, 134), (30, 128), (45, 121), (49, 130), (36, 141), (22, 149),
+        (6, 151)]
 RARM = [(71, 124), (85, 127), (85, 153), (72, 172), (58, 176), (57, 165), (71, 150)]
 BOTTLE = [(55, 150), (64, 150), (64, 178), (55, 178)]
 
