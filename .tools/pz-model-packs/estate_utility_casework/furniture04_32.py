@@ -263,39 +263,27 @@ class Builder:
         self.add_component(part, material + " reagent bottle")
 
     def flask(self, x, y, base, material):
-        part = Mesh()
-        part.ellipsoid(
-            x,
-            y,
-            base + 0.038,
-            0.04,
-            0.036,
-            0.036,
-            self.keys[material],
-            sides=10,
-            rings=4,
-        )
-        self.add_component(part, material + " flask body")
-        self.cylinder(x, y, base - 0.002, base + 0.010, 0.041, "white", 10)
-        self.cylinder(x, y, base + 0.05, base + 0.092, 0.014, material, 8)
-        self.cylinder(x, y, base + 0.09, base + 0.096, 0.018, "rim", 8)
+        self.cylinder(x,y,base,base+.048,.033,"white",12)
+        self.cylinder(x,y,base+.048,base+.069,.029,material,12)
+        self.cylinder(x,y,base+.069,base+.102,.024,"teal_dark",12)
 
     def test_tube(self, x, y, base):
-        self.cylinder(x, y, base, base + 0.13, 0.018, "white", 10)
-        self.cylinder(x, y, base + 0.125, base + 0.14, 0.021, "rim", 10)
-        self.box(
-            (x - 0.024, x + 0.024, y - 0.026, y + 0.026, base - 0.007, base + 0.005),
-            "fascia",
-        )
+        part=Mesh()
+        sides=12
+        rings=[_circle_xy(x,y,z,r,sides) for z,r in (
+            (base,.024),(base+.121,.024),(base+.121,.018),(base+.012,.018))]
+        part.face(rings[0][::-1],self.keys["white"])
+        part.face(rings[-1],self.keys["fascia"])
+        for lower,upper,role in zip(rings,rings[1:],("white","rim","steel")):
+            for i in range(sides):
+                j=(i+1)%sides
+                part.face((lower[i],lower[j],upper[j],upper[i]),self.keys[role])
+        self.add_component(part,"open specimen tube")
 
     def build(self):
         hx, hy = LENGTH / 2, WIDTH / 2
         top = SURFACE
-        inner_x, inner_y = hx - 0.035, hy - 0.035
-        self.box((-hx, hx, -hy, hy, top - 0.065, top), "steel")
-        self.box(
-            (-inner_x, inner_x, -inner_y, inner_y, top - 0.003, top + 0.009), "teal"
-        )
+        self.box((-hx, hx, -hy, hy, top - 0.065, top + 0.009), "glass")
         lip_width, lip_top = 0.034, top + 0.033
         self.box(
             (
@@ -366,7 +354,7 @@ class Builder:
                         0.045,
                         apron_low + 0.02,
                     ),
-                    "steel",
+                    "leg",
                 )
                 self.box(
                     (x - 0.027, x + 0.027, y - 0.027, y + 0.027, 0.026, 0.05), "fascia"
@@ -389,44 +377,45 @@ class Builder:
                 )
                 for step in range(11)
             )
-            self.sweep(short_brace, 0.019, "fascia", sides=6)
+            self.sweep(short_brace, 0.019, "leg", sides=6)
         self.sweep(
-            ((-leg_x, 0, brace_mid), (leg_x, 0, brace_mid)), 0.020, "fascia", sides=6
+            ((-leg_x, 0, brace_mid), (leg_x, 0, brace_mid)), 0.020, "leg", sides=6
         )
 
-        base = top + 0.006
-        self.box((-0.31, 0.31, -0.09, 0.09, base, base + 0.009), "teal_dark")
-        self.box((-0.34, 0.34, -0.102, -0.09, base + 0.007, base + 0.018), "steel")
-        self.box((-0.34, 0.34, 0.09, 0.102, base + 0.007, base + 0.018), "steel")
+        base = top + 0.009
+        self.box((-0.404, 0.404, -0.207, 0.207, base, base + 0.014), "teal_dark")
+        base += 0.014
+        self.box((-0.34, 0.34, -0.102, -0.09, base, base + 0.018), "steel")
+        self.box((-0.34, 0.34, 0.09, 0.102, base, base + 0.018), "steel")
         for x in (-0.31, 0, 0.31):
             self.box((x - 0.008, x + 0.008, -0.101, 0.101, base, base + 0.019), "aqua")
         for y in (-0.063, 0.063):
             self.sweep(
-                ((-0.27, y, base + 0.021), (0.25, y, base + 0.021)),
+                ((-0.27, y, base + 0.021), (0.267, y, base + 0.021)),
                 0.013,
                 "aqua",
                 sides=8,
             )
-            self.cylinder(0.27, y, base + 0.018, base + 0.032, 0.012, "white", 8)
+            self.cylinder(0.27, y, base, base + 0.032, 0.012, "white", 8)
         for x in (-0.29, 0.29):
             self.box(
                 (x - 0.012, x + 0.012, -0.08, 0.08, base + 0.006, base + 0.022), "steel"
             )
 
         for y in (-0.065, 0.065):
-            x, y = self.item_xy(0.34, y)
+            x, y = self.item_xy(0.36, y)
             self.bottle(x, y, base, "amber", 0.9)
-        for x, y in ((-0.25, 0.18), (-0.05, 0.25)):
+        for x, y in ((-0.25, 0.153), (-0.15, 0.161)):
             x, y = self.item_xy(x, y)
             self.flask(x, y, base, "aqua")
-        for y in (-0.135, -0.065):
-            x, y = self.item_xy(-0.13, y)
+        for x in (-0.16, -0.076):
+            x, y = self.item_xy(x, -.157)
             self.test_tube(x, y, base)
 
         x0, x1, y0, y1 = 0.06, 0.115, 0.13, 0.17
         if self.facing in ("E", "N"):
             x0, x1, y0, y1 = -x1, -x0, -y1, -y0
-        self.box((x0, x1, y0, y1, base + 0.003, base + 0.013), "rim")
+        self.box((x0, x1, y0, y1, base, base + 0.013), "rim")
         x0, x1, y0, y1 = 0.07, 0.105, 0.135, 0.165
         if self.facing in ("E", "N"):
             x0, x1, y0, y1 = -x1, -x0, -y1, -y0
@@ -451,7 +440,27 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError(
             "source canvas hash differs from the inspected approved sprite"
         )
-    mesh = Builder(name, values, image, images).build()
+    builder = Builder(name, values, image, images)
+    _, reference = source_art["robin_furniture04_35"]
+    finishes = {
+        "glass": ((53,16,59,21),(157,164,168),161),
+        "leg": ((53,52,60,79),(80,76,69),255),
+        "teal_dark": ((37,28,49,35),(51,126,123),255),
+        "fascia": ((12,34,34,48),(79,108,109),255),
+    }
+    for role,(bounds,tone,alpha) in finishes.items():
+        patch=reference.crop(bounds)
+        colors=[]
+        for color in patch.getdata():
+            if color[3]>100 and max(abs(color[i]-tone[i]) for i in range(3))<26:
+                colors.append((*color[:3],alpha))
+            else:
+                colors.append((*tone,alpha))
+        patch.putdata(colors)
+        key=PREFIX+name+"_"+role
+        images[key]=patch
+        builder.keys[role]=key
+    mesh = builder.build()
     return (
         mesh,
         "Steel lab bench with teal raised-rim worktop, caster feet, curved lower braces, paired reagent bottles, flasks, test tubes and central rack",
