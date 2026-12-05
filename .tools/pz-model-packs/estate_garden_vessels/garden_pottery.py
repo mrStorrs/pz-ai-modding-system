@@ -508,10 +508,19 @@ def build_40(mesh, images, source):
         mesh.add(pot)
 
 
-def build_41(mesh, images):
-    mesh.add(make_pot(0.12, -0.13, 0.80, 0.27, "large_ribbed", images))
-    mesh.add(make_pot(-0.32, 0.03, 0.62, 0.14, "cream_band", images))
-    mesh.add(make_pot(0.27, 0.30, 0.68, 0.18, "brown_shoulder", images))
+def build_41(mesh, images, source):
+    vessels = (
+        ("large_ribbed",0.12,-0.15,0.80,0.27,(58,12,64,76)),
+        ("cream_band",-0.32,0.03,0.62,0.14,(10,29,15,68)),
+        ("brown_shoulder",0.27,0.30,0.68,0.18,(31,31,38,90)),
+    )
+    for kind,x,y,height,radius,crop in vessels:
+        pot = make_pot(x,y,height,radius,kind,images,flared=True)
+        material = PREFIX+kind
+        finish = material+"_41"
+        images[finish] = source.crop(crop).convert("RGB").convert("RGBA")
+        pot.faces = [(pts,finish if key == material else key,uv) for pts,key,uv in pot.faces]
+        mesh.add(pot)
 
 
 def build_46(mesh, images, source):
@@ -541,7 +550,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         build_40(mesh, images, image)
         description = "Three distinctly scaled open pottery vessels: tall two-tone urn, cream/brown banded jar, and small cream vial with tapered clay foot"
     elif name.endswith("_41"):
-        build_41(mesh, images)
+        build_41(mesh, images, image)
         description = "Three open pottery vessels: broad ribbed cream jar, smaller banded cream pot and brown-shouldered cream bottle with clay bases"
     elif name.endswith("_46"):
         build_46(mesh, images, source)
