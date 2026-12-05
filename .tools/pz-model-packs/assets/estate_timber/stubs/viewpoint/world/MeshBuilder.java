@@ -1,0 +1,1 @@
+package viewpoint.world; public class MeshBuilder { native TileMesh build(); native void add(zombie.tileDepth.TileGeometryFile.Geometry g); }

@@ -613,4 +613,68 @@ box
 			}
 		}
  }
+ tileset
+ {
+ name = robin_wallspecial01,
+tile
+		{
+			xy = 0x0,
+
+			box
+			{
+				translate = -4837x0x0,
+				rotate = 0x0x0,
+				min = -321x0x-5000,
+				max = 321x24495x5000,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+tile
+		{
+			xy = 1x0,
+
+			box
+			{
+				translate = 0x0x-4687,
+				rotate = 0x-899802x0,
+				min = -321x0x-5000,
+				max = 321x24495x5000,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+/* robin_wallspecial01_2 */
+		tile
+		{
+			xy = 2x0,
+
+			box
+			{
+				translate = -4837x0x0,
+				rotate = 0x0x0,
+				min = -321x0x-5000,
+				max = 321x24495x5000,
+			}
+
+			box
+			{
+				translate = -55x0x-4788,
+				rotate = 0x0x0,
+				min = -4953x0x-338,
+				max = 4953x24495x338,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+ }
 }

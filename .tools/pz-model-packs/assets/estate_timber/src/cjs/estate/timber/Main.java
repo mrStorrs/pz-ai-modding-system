@@ -24,14 +24,17 @@ public final class Main {
         var transformer = new ClassFileTransformer() {
             @Override public byte[] transform(ClassLoader loader, String name, Class<?> type,
                     ProtectionDomain domain, byte[] bytes) {
+                if ("viewpoint/world/TileMeshes".equals(name)) return LatticePatch.apply(bytes);
                 return TARGET.equals(name) ? patch(bytes) : null;
             }
         };
         instrumentation.addTransformer(transformer, true);
         try {
+            var targets = new java.util.ArrayList<Class<?>>(2);
             for (Class<?> type : instrumentation.getAllLoadedClasses()) {
-                if (type.getName().equals("viewpoint.world.FloorGather")) instrumentation.retransformClasses(type);
+                if (type.getName().equals("viewpoint.world.FloorGather") || type.getName().equals("viewpoint.world.TileMeshes")) targets.add(type);
             }
+            if (!targets.isEmpty()) instrumentation.retransformClasses(targets.toArray(Class<?>[]::new));
             installed = true;
         } catch (Exception | Error failure) {
             instrumentation.removeTransformer(transformer);

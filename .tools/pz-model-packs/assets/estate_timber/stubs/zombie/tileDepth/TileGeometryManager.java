@@ -1,0 +1,1 @@
+package zombie.tileDepth; public class TileGeometryManager { public native java.util.ArrayList<String> getModIDs(); public static native TileGeometryManager getInstance(); public native java.util.ArrayList<TileGeometryFile.Geometry> getGeometry(String mod,String sheet,int x,int y); }
