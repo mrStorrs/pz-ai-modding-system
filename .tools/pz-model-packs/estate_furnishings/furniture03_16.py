@@ -103,12 +103,29 @@ def _materials(images, source_art):
         if src.getpixel((x, y))[3] > 200
     ]
     mean = tuple(round(sum(c[i] for c in opaque) / len(opaque)) for i in range(3))
-    images[keys["frame"]] = _solid(tuple(min(255, round(c * 1.24)) for c in mean))
-    images[keys["dark"]] = _solid((56, 55, 55))
-    images[keys["white"]] = _solid((255, 228, 240))
-    images[keys["red"]] = _solid((224, 27, 94))
-    images[keys["teal"]] = _solid((16, 128, 123))
-    images[keys["gold"]] = _solid((143, 86, 0))
+    images[keys["frame"]] = _solid(mean)
+    images[keys["dark"]] = _solid(tuple(round(c * 0.72) for c in mean))
+    # The three enamel tags carry different border finishes in the original art.
+    for key, sprite, start in (("red",20,33), ("teal",20,75), ("gold",22,53)):
+        values, pixels = source_art[f"robin_furniture03_{sprite}"]
+        tag = Image.new("RGBA", (20, 6))
+        for col in range(20):
+            x = start + min(14, max(0, col - 2)) - values[4]
+            stripe = [y for y in range(pixels.height)
+                      if pixels.getpixel((x,y))[3] >= 240
+                      and max(pixels.getpixel((x,y))[:3]) - min(pixels.getpixel((x,y))[:3]) > 55]
+            if not stripe:
+                raise ValueError(f"Missing enamel stripe on {key} at {x}")
+            top = stripe[0]
+            bottom = max(y for y in stripe if y < top + 6)
+            for row in range(6):
+                border = row in (0,5) or col in (0,19)
+                samples = [pixels.getpixel((x,y)) for y in range(max(0,top-2),bottom+3)]
+                opaque = [c for c in samples if c[3] >= 250]
+                color = max(opaque, key=lambda c:sum(c[:3])) if border else pixels.getpixel((x,round(top+(bottom-top)*(row-1)/3)))
+                tag.putpixel((col,row),color[:3]+(255,))
+        images[keys[key]] = tag
+    images[keys["white"]] = _solid(mean)
     return keys
 
 
@@ -192,37 +209,42 @@ def _whole(images, source_art):
                 zc - height / 2,
                 zc + height / 2,
             )
-            fill = (
-                x - width / 2 + 0.012,
-                x + width / 2 - 0.012,
-                y1 + 0.008,
-                y1 + 0.011,
-                zc - height / 2 + 0.010,
-                zc + height / 2 - 0.010,
-            )
-            m.add(_tilted_box(backing, k["white"], 0.17))
-            m.add(_tilted_box(fill, k[color], 0.17))
+            plate = _tilted_box(backing, k["white"], 0.17)
+            for index, (points, key, uv) in enumerate(plate.faces):
+                if all(y > y1 for x, y, z in points):
+                    corners = [(float(x > backing[0]), float(z < zc)) for x, y, z in points]
+                    plate.faces[index] = points, k[color], corners
+            m.add(plate)
     return m
 
 
 def _partition_local(mesh, axis, cell, seam):
     result = Mesh()
-    labels = {PREFIX + key for key in ("white", "red", "teal", "gold")}
-    for points, material, uv in mesh.faces:
-        boundary = 0.5 if material in labels else seam
-        vertices = list(zip(points, uv))
-        if cell == 0:
-            direction, limit = 1.0, boundary
-        else:
-            direction, limit = -1.0, 1.0 - boundary
-        nx, ny = (direction, 0.0) if axis == 0 else (0.0, direction)
-        clipped = clean_polygon(clip_polygon(vertices, nx, ny, limit))
-        if len(clipped) >= 3:
-            result.face(
-                [point for point, _ in clipped],
-                material,
-                [coord for _, coord in clipped],
-            )
+    direction = 1 if cell == 0 else -1
+    limit = seam if cell == 0 else 1 - seam
+    nx, ny = (direction, 0) if axis == 0 else (0, direction)
+    for start in range(0, len(mesh.faces), 6):
+        solid = mesh.faces[start:start + 6]
+        distances = [nx*x + ny*y - limit for points, _, _ in solid for x,y,z in points]
+        cut = min(distances) < -1e-7 and max(distances) > 1e-7
+        cap = {}
+        for points, material, uv in solid:
+            polygon = clean_polygon(clip_polygon(list(zip(points, uv)), nx, ny, limit))
+            if len(polygon) < 3:
+                continue
+            verts, coords = zip(*polygon)
+            result.face(verts, material, coords)
+            if cut:
+                for a,b in zip(verts, verts[1:] + verts[:1]):
+                    if all(abs(nx*x + ny*y - limit) < 1e-6 for x,y,z in (a,b)):
+                        cap[b] = a
+        if cap:
+            ring = [next(iter(cap))]
+            while cap:
+                point = cap.pop(ring[-1])
+                if point != ring[0]:
+                    ring.append(point)
+            result.face(ring, PREFIX+"frame", [(p[1-axis],p[2]) for p in ring])
     return result
 
 
