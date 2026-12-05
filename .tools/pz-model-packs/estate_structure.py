@@ -654,7 +654,15 @@ def stair(props, image, key, images):
         texture = Image.new("RGBA", (width, depth))
         texture.putdata([(*p[:3], 255) if p[3] >= 250 else (*color, 255) for p in pixels])
         images[key] = texture
-        images[edge] = Image.new("RGBA", (2, 2), (*[round(c * 0.72) for c in color], 255))
+        # The front edge occupies four scanlines below the top in the donor sprite.
+        edge_texture = Image.new("RGBA", (48, 4))
+        for x in range(edge_texture.width):
+            for y in range(edge_texture.height):
+                sample_x = 30 + x
+                sample_y = round(62 - 0.5 * (sample_x - 35)) + y
+                pixel = image.getpixel((sample_x, sample_y))
+                edge_texture.putpixel((x, y), (*pixel[:3], 255) if pixel[3] >= 240 else (*color, 255))
+        images[edge] = edge_texture
 
     mesh = Mesh()
     storey = math.sqrt(6)
@@ -662,8 +670,18 @@ def stair(props, image, key, images):
         y0 = 0.3 - i * 0.2
         z = (section + (i + 1) / 5) * storey / 3
         mesh.box(-0.495, 0.495, y0, y0 + 0.2, z - 0.089, z, edge)
-        points, _, _ = mesh.faces[-5]
-        mesh.faces[-5] = (points, key, ((0, 0), (1, 0), (1, 1), (0, 1)))
+        for offset in range(6):
+            points, _, _ = mesh.faces[-6 + offset]
+            if offset < 2:
+                mat = key
+                uv = [((x + 0.495) / 0.99, (y - y0) / 0.2) for x, y, _ in points]
+            elif offset < 4:
+                mat = edge
+                uv = [((x + 0.495) / 0.99, (z - height) / 0.089) for x, _, height in points]
+            else:
+                mat = edge
+                uv = [((y - y0) / 0.99, (z - height) / 0.089) for _, y, height in points]
+            mesh.faces[-6 + offset] = points, mat, [(max(0,min(1,u)),max(0,min(1,v))) for u,v in uv]
     if role.endswith("W"):
         mesh = mesh.transformed(degrees=-90)
     return mesh, "Five full-width treads with rectified source grain and native stair rise"
