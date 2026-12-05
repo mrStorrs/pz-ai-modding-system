@@ -319,7 +319,16 @@ def _rounded_pebble(mesh, comp, image, values, front_key, images, name, index):
 
     def facet(points, use_source=True):
         orientation = _cross(_sub(points[1], points[0]), _sub(points[2], points[0]))
-        if use_source and _dot(orientation, RAY) > (
+        if use_source and name == "robin_garden02_0" and boulder:
+            cx = sum(p[0] for p in rings[0])/count
+            cy = sum(p[1] for p in rings[0])/count
+            mapped = []
+            for x,y,z in points:
+                depth = (x-cx+y-cy)/2
+                side = (x-cx-y+cy)/2
+                mapped.append(visible_uv((cx+abs(depth)+side,cy+abs(depth)-side,z)))
+            mesh.face(points,front,mapped)
+        elif use_source and _dot(orientation, RAY) > (
             0.24 * math.sqrt(_dot(orientation, orientation)) if boulder else 0
         ):
             mesh.face(points, front, [visible_uv(p) for p in points])
