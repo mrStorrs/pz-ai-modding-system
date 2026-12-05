@@ -19,6 +19,7 @@ from estate_home_stock import make as home_stock
 from estate_pub_stock import make as pub_stock
 from estate_wall_counter import make as wall_counter
 from estate_lattice_end_post import make as lattice_end_post
+from estate_cpw_contents import make as cpw_contents
 from estate_skirting import INDICES as SKIRTING_INDICES, make as skirting
 from estate_cornice import INDICES as CORNICE_INDICES, make as cornice
 from estate_timber_border import INDICES as BORDER_INDICES, make as timber_border
@@ -29,6 +30,7 @@ from source_assets import tiledefs
 
 OWNER = "Estate 39"
 GROUPS = {
+    "robin_furniture02": (25, 27, 29, 33, 35, 37),
     "robin_furniture03": (9, 11, 37, 39, 41, 43, 45, 49, 51, 53, 57, 59, 61, 63),
     "robin_light": (23,),
     "robin_furniture_light01": (1, 3, 13, 15),
@@ -684,6 +686,8 @@ def make(owner, name, props, values, image, images, source_art):
         if index >= 41:
             return fsbl_contents(owner, name, props, values, image, images, source_art)
         return sgt_costumes(owner, name, props, values, image, images, source_art)
+    if sheet == "robin_furniture02":
+        return cpw_contents(owner, name, props, values, image, images, source_art)
     if name in ROOF_DONORS:
         donor = ROOF_DONORS[name]
         donor_values, donor_image = source_art[donor]
