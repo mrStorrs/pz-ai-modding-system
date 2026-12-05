@@ -643,17 +643,20 @@ def stock(mesh, family, mats):
             cx,
             0.213,
             top,
-            0.153,
-            0.147,
+            0.168,
+            0.122,
             "white",
             "leaf",
             mats,
-            "ivory",
-            crown=0.150,
-            count=6,
+            None,
+            crown=0.115,
+            count=8,
         )
-        jar(mesh, cx, -0.063, top, 0.087, 0.324, "teal", mats)
-        jar(mesh, cx, -0.211, top, 0.069, 0.264, "blue_dark", mats)
+        for y,radius,height,lid in ((-0.061,0.084,0.324,"teal"),(-0.223,0.064,0.264,"blue_dark")):
+            mesh.frustum(cx,y,top,radius*0.91,radius,0.018,mats["white_blue"],12)
+            mesh.frustum(cx,y,top+0.018,radius,radius,height-0.040,mats["white_blue"],12)
+            mesh.frustum(cx,y,top+height-0.022,radius,radius*0.94,0.018,mats["white_blue"],12)
+            mesh.frustum(cx,y,top+height-0.004,radius*1.035,radius*1.035,0.028,mats[lid],12)
     elif family == "watering":
         jug(mesh, cx + 0.012, 0.306, z, "blue_dark", mats)
         jug(mesh, cx - 0.015, 0.171, z, "blue", mats)
@@ -823,7 +826,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     canvas = Image.new("RGBA", (128, 256))
     canvas.alpha_composite(image, tuple(values[4:6]))
     mats = palette(name, canvas, images)
-    if family in ("flowers","supplies"):
+    if family in ("flowers","supplies","canisters"):
         for role in ("wood","leaf","purple","cream","blue_bloom","cardboard"):
             target = RGB[role]
             pixels = [p for p in image.getdata() if p[3]==255
@@ -838,6 +841,18 @@ def make(owner, name, props, values, image, images, source_art=None):
         patch = Image.new("RGBA",(4,4))
         patch.putdata([foliage[i*(len(foliage)-1)//15] for i in range(16)])
         images[mats["leaf"]] = patch
+    if family == "canisters":
+        top_pixels = image.crop((0,0,image.width,image.height//2)).getdata()
+        greens = [p for p in top_pixels if p[3]==255 and p[1]>p[0]*1.12
+                  and p[1]>p[2]*1.20 and 59<p[1]<147]
+        patch = Image.new("RGBA",(8,8))
+        patch.putdata([greens[i*(len(greens)-1)//63] for i in range(64)])
+        images[mats["leaf"]] = patch
+        cream = [c for c in image.getdata() if c[3]==255 and 202<=c[0]<=222 and 178<=c[1]<=202
+                 and 145<=c[2]<=173 and 15<=c[0]-c[1]<=32]
+        if cream:
+            base = tuple(round(median(c[k] for c in cream)) for k in range(3))
+            images[mats["cream"]] = Image.new("RGBA",(4,4),base+(255,))
     mesh = Mesh()
     shelves(mesh, family, mats)
     stock(mesh, family, mats)
