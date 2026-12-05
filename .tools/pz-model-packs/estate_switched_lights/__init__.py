@@ -1,7 +1,8 @@
-from . import lab_track, light02, paper_lamp, ro_miku, track_m, track_w
+from . import lab_track, light02, paper_lamp, ro_miku, speaker, track_m, track_w
 
 
 def pages(art, props_of):
     lamps = [module.build_page(art, props_of) for module in (track_m, track_w, lab_track, light02, paper_lamp)]
     lamps.extend(ro_miku.pages(art, props_of))
+    lamps.append(speaker.build_page(art, props_of))
     return lamps
