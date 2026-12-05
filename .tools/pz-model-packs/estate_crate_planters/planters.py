@@ -331,6 +331,23 @@ def foliage(mesh, name, image, values, extent, images):
         "robin_garden02_26": (194, 84, 106),
         "robin_garden02_28": (71, 153, 168),
     }
+    if name == "robin_garden01_33":
+        petals = [swatch(images,name,"rust_petal_"+str(i),c) for i,c in
+                  enumerate(((171,76,44),(203,109,53),(215,136,59)))]
+        pollen = swatch(images,name,"flower_heart",(104,73,36))
+        for i in range(30):
+            a = i*2.399963
+            radius = extent * 0.95 * sqrt((i+0.5)/30)
+            x,y = radius*cos(a),radius*sin(a)
+            z = SOIL_Z+rise*(0.85-0.47*(radius/extent)**2+0.11*sin(a))
+            mesh.segment((x*0.86,y*0.86,SOIL_Z-0.012),(x,y,z),0.007,stem,4)
+            for j in range(5):
+                theta = a+j*2*pi/5
+                blade(mesh,(x,y,z-j*0.042-0.048),theta,0.105,0.028,1,canopy)
+                mesh.ellipsoid(x+0.029*cos(theta),y+0.029*sin(theta),z+0.008*cos(theta),
+                               0.026,0.023,0.019,petals[(i+j)%3],5,2)
+            mesh.ellipsoid(x,y,z+0.012,0.019,0.019,0.015,pollen,4,2)
+        return
     if name == "robin_garden02_27":
         pale = swatch(images,name,"cream_buds",(227,221,178))
         olive = swatch(images,name,"olive_tips",(118,132,48))
@@ -539,7 +556,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     soil = swatch(images, name, "soil", (47, 43, 31))
     mesh = Mesh()
     shrub_finish = name in SHRUBS
-    crate(mesh, extent, wood, picture, shadow, soil, shrub_finish or name in {"robin_garden02_27","robin_garden01_38","robin_garden01_62","robin_garden01_39","robin_garden01_34","robin_garden01_35","robin_garden01_36","robin_garden01_37","robin_garden02_26","robin_garden02_28"})
+    crate(mesh, extent, wood, picture, shadow, soil, shrub_finish or name in {"robin_garden01_33","robin_garden02_27","robin_garden01_38","robin_garden01_62","robin_garden01_39","robin_garden01_34","robin_garden01_35","robin_garden01_36","robin_garden01_37","robin_garden02_26","robin_garden02_28"})
     foliage(mesh, name, image, values, extent - 0.012, images)
     return (
         mesh,
