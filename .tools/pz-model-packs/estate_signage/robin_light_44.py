@@ -1,7 +1,6 @@
 """Finite E-facing Ro-Miku wall lantern with its attached printed shop sign."""
 
 import math
-import random
 
 import numpy as np
 from PIL import Image
@@ -23,7 +22,7 @@ def _source_canvas(source_art):
 
 
 def _sample_material(
-    images, key, source, region, predicate, fallback, gain=1.0, size=24
+    images, key, source, region, predicate, fallback, gain=1.0
 ):
     material = PREFIX + key
     if material in images:
@@ -32,23 +31,17 @@ def _sample_material(
     rgb, alpha = pixels[:, :, :3].astype(np.int16), pixels[:, :, 3]
     r, g, b = rgb[:, :, 0], rgb[:, :, 1], rgb[:, :, 2]
     mask = (alpha >= 128) & predicate(r, g, b)
-    base = (
-        np.median(rgb[mask], axis=0).astype(float)
-        if np.any(mask)
-        else np.asarray(fallback, dtype=float)
-    )
-    base = np.clip(base * gain, 0, 255)
-    result = Image.new("RGBA", (size, size))
-    rng = random.Random(PREFIX + key)
-    for y in range(size):
-        for x in range(size):
-            grain = rng.randrange(-3, 4)
-            result.putpixel(
-                (x, y),
-                tuple(int(np.clip(channel + grain, 0, 255)) for channel in base)
-                + (255,),
-            )
-    images[material] = result
+    # Take a contiguous patch so the timber streaks and glass shading survive rotation.
+    side = min(8, mask.shape[0], mask.shape[1])
+    windows = np.lib.stride_tricks.sliding_window_view(mask, (side, side))
+    counts = windows.sum(axis=(-1, -2))
+    y, x = np.unravel_index(counts.argmax(), counts.shape)
+    sample = rgb[y:y + side, x:x + side].copy()
+    selected = mask[y:y + side, x:x + side]
+    base = np.median(rgb[mask], axis=0) if mask.any() else fallback
+    sample[~selected] = base
+    sample = base + (sample - base) * 0.45
+    images[material] = Image.fromarray(np.clip(sample * gain, 0, 255).astype(np.uint8)).convert("RGBA")
     return material
 
 
@@ -253,11 +246,8 @@ def _lantern(mesh, mats, source):
             )
     _box(mesh, (x0, x1, y0, y1, 1.70, 1.755), mats["darkwood"])
     _box(mesh, (x0, x1, y0, y1, 1.92, 1.96), mats["darkwood"])
-    # Opaque pale glass panels follow the source's two visible faces and two-light division.
-    pane_mat = mats["glass"]
     for z0, z1 in ((1.586, 1.703), (1.751, 1.925)):
-        _box(mesh, (x1 - 0.010, x1, y0 + post, y1 - post, z0, z1), pane_mat)
-        _box(mesh, (x0 + post, x1 - post, y1 - 0.010, y1, z0, z1), pane_mat)
+        _box(mesh, (x0 + 0.004, x1 - 0.004, y0 + 0.004, y1 - 0.004, z0, z1), mats["glass"])
     # Hipped wooden cap and a small top finial.
     _loft_box(
         mesh,
@@ -267,8 +257,8 @@ def _lantern(mesh, mats, source):
     )
     _box(mesh, (-0.39, -0.35, -0.015, 0.055, 2.055, 2.075), mats["darkwood"])
     # Paired hanging straps join the lamp base and the sign's top edge.
-    for x, y in ((-0.46, 0.035), (-0.46, -0.005)):
-        _cylinder(mesh, (x, y, 1.50), (x, y, 1.26), 0.012, mats["metal"], sides=6)
+    for y in (0.035, -0.005):
+        _cylinder(mesh, (-0.44, y, 1.50), (-0.488, y, 1.23), 0.012, mats["metal"], sides=6)
     # The finite plaque back contacts the wall; its front print is the source's exact sign region.
     _sign(mesh, source, mats["sign"], mats["darkwood"])
 
