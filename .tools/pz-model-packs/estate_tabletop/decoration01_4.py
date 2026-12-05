@@ -68,19 +68,15 @@ def world_at(u, v, z):
 def color_material(images, name, source, label, predicate, fallback):
     key = PREFIX + name + "_" + label
     if key not in images:
-        colors = [
-            pixel[:3]
-            for pixel in source.convert("RGBA").getdata()
-            if pixel[3] >= 128 and predicate(pixel[:3])
-        ]
-        if colors:
-            rgb = tuple(
-                sorted(pixel[channel] for pixel in colors)[len(colors) // 2]
-                for channel in range(3)
-            )
-        else:
-            rgb = fallback
-        images[key] = Image.new("RGBA", (8, 8), rgb + (255,))
+        pixels = np.asarray(source.crop(source.getbbox()))
+        mask = np.array([[p[3] >= 128 and predicate(tuple(map(int, p[:3]))) for p in row] for row in pixels])
+        counts = np.lib.stride_tricks.sliding_window_view(mask, (5, 5)).sum(axis=(-1, -2))
+        y,x = np.unravel_index(counts.argmax(), counts.shape)
+        sample = pixels[y:y+5, x:x+5, :3].copy()
+        tone = np.median(pixels[mask, :3], axis=0) if mask.any() else fallback
+        sample[~mask[y:y+5,x:x+5]] = tone
+        finish = tone + (sample - sample.mean(axis=(0,1))) * 0.65
+        images[key] = Image.fromarray(np.clip(finish, 0, 255).astype(np.uint8)).convert("RGBA")
     return key
 
 
@@ -359,7 +355,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         close_inner=False,
     )
     soil_z = top + 0.12
-    soil_insert(mesh, plant_xy, soil_z, 0.080, 0.006, wood, 10)
+    soil_insert(mesh, plant_xy, soil_z, 0.080, 0.006, wood, 14)
     foliage_xy = plant_xy
     stem_base = (foliage_xy[0], foliage_xy[1], soil_z + 0.005)
     bloom_z = top + 0.73
@@ -494,6 +490,8 @@ def make(owner, name, props, values, image, images, source_art=None):
         )
 
     refine_anchor_and_height(mesh, surface, tray_top)
+    if props["Facing"] == "E":
+        mesh = mesh.transformed(dx=-0.046)
     return mesh, (
         "Finite shallow wood serving tray with source-sampled grain, three open blue-lined cups, "
         "open cobalt-banded cream jug, and a hollow ceramic lavender planter with connected stems, "
