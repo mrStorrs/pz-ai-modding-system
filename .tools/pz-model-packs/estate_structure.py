@@ -11,6 +11,7 @@ from estate_wardrobe_contents import make as wardrobe_contents
 from estate_shoe_contents import make as shoe_contents
 from estate_dresser_contents import make as dresser_contents
 from estate_locker_contents import INDICES as LOCKER_CONTENT_INDICES, make as locker_contents
+from estate_wall_counter import make as wall_counter
 from estate_skirting import INDICES as SKIRTING_INDICES, make as skirting
 from estate_cornice import INDICES as CORNICE_INDICES, make as cornice
 from estate_timber_border import INDICES as BORDER_INDICES, make as timber_border
@@ -21,6 +22,7 @@ from source_assets import tiledefs
 
 OWNER = "Estate 39"
 GROUPS = {
+    "robin_cooking01": (36, 37, 38, 39),
     "robin_furniture01": (9, 11, 13, 15, 17, 19, 43, 45, 49, 51, 53, 55, *LOCKER_CONTENT_INDICES),
     "robin_roof01": (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 17, 18, 19, 22, 23, 26, 27, 28, 29, 33, 43, 44),
     "robin_roof_01a": (
@@ -658,6 +660,8 @@ def make(owner, name, props, values, image, images, source_art):
         return None
     sheet, raw_index = name.rsplit("_", 1)
     index = int(raw_index)
+    if sheet == "robin_cooking01":
+        return wall_counter(owner, name, props, values, image, images)
     if name in ROOF_DONORS:
         donor = ROOF_DONORS[name]
         donor_values, donor_image = source_art[donor]
