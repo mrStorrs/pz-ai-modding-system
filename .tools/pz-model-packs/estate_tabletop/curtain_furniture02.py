@@ -54,32 +54,18 @@ def make_cloth_texture(name, image, images):
     key = f"curtain02_{name}_cloth"
     if key in images:
         return key
-    rgba, cloth, _ = color_masks(image)
-    rgba, _, _ = color_masks(image)
-    ys, xs = np.where(cloth)
-    if len(xs) < 1000:
-        raise ValueError(f"Missing cloth source pixels for {name}")
-    x0, x1, y0 = int(xs.min()), int(xs.max()), int(ys.min())
-    rows = np.arange(rgba.shape[0])[:, None]
-    panel_alpha = (rgba[:, x0 : x1 + 1, 3] >= 32) & (rows >= 78)
-    y1 = int(np.where(panel_alpha)[0].max())
-    source = rgba[y0 : y1 + 1, x0 : x1 + 1].copy()
-    mask = cloth[y0 : y1 + 1, x0 : x1 + 1]
-    valid_rows = np.where(mask.any(axis=1))[0]
-    if not len(valid_rows):
-        raise ValueError(f"Empty textile field for {name}")
-    for row in range(source.shape[0]):
-        if mask[row].any():
-            known = np.where(mask[row])[0]
-            for col in range(source.shape[1]):
-                nearest = known[np.argmin(np.abs(known - col))]
-                source[row, col] = source[row, nearest]
-        else:
-            nearest = valid_rows[np.argmin(np.abs(valid_rows - row))]
-            source[row] = source[nearest]
-    source[:, :, :3] = np.clip(
-        np.rint(source[:, :, :3].astype(np.float32) * 1.26), 0, 255
-    ).astype(np.uint8)
+    rgba = np.asarray(image.convert("RGBA"))
+    x0, x1, tops, bottoms, y0, y1 = cloth_bounds(image)
+    source = rgba[y0:y1 + 1, x0:x1 + 1].copy()
+    # Preserve the dark threads and hem inside each column's textile silhouette.
+    for col, (top, bottom) in enumerate(zip(tops, bottoms)):
+        rows = np.arange(y0, y1 + 1)
+        valid = np.flatnonzero((rows >= top) & (rows <= bottom) & (source[:, col, 3] >= 32))
+        if valid.size:
+            missing = np.flatnonzero(~np.isin(np.arange(len(rows)), valid))
+            if missing.size:
+                nearest = np.abs(missing[:, None] - valid).argmin(axis=1)
+                source[missing, col] = source[valid[nearest], col]
     images[key] = Image.fromarray(source, "RGBA")
     return key
 
@@ -158,6 +144,8 @@ def rod_fit(name, facing, image):
     z = source_z(facing, mid_x, mid_y)
     extents = np.where(gray.any(axis=0))[0]
     x0, x1 = float(extents.min() + 1), float(extents.max() - 1)
+    center = (x0 + x1) / 2
+    x0, x1 = center - 32, center + 32
     bracket_world = wall_xy(facing, bracket_x)
     return x0, x1, z, bracket_world
 
@@ -294,7 +282,7 @@ def add_cloth(mesh, name, facing, image, material, rail_z, rail_radius):
     x0, x1, top_values, bottom_values, image_y0, image_y1 = cloth_bounds(image)
     width = x1 - x0
     columns = max(9, int(math.ceil(width / 3)) + 1)
-    rows = 9
+    rows = 2
     state = PANEL_STATES[name]
     folds = 6 if state == "full" else 3
     amplitude = 0.01 if state == "full" else 0.008
@@ -395,7 +383,9 @@ def make(owner, name, props, values, image, images, source_art=None):
     image = restore_canvas(values, image)
     metal = make_metal_texture(source_art, images)
     mesh = Mesh()
-    rail_z, radius = add_rail_and_bracket(mesh, facing, image, metal)
+    rod_source = "robin_furniture02_43" if facing == "N" else "robin_furniture02_47"
+    rail_image = restore_canvas(*source_art[rod_source])
+    rail_z, radius = add_rail_and_bracket(mesh, facing, rail_image, metal)
     state = PANEL_STATES[name]
     if state != "rod-only":
         fabric = make_cloth_texture(name, image, images)
