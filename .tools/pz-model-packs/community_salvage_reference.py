@@ -410,6 +410,9 @@ PILES = {
     "DylansJunkstacks02_1": "community_cabinet_carton_pile",
     "DylansJunkstacks01_11": "community_toilet_washer_pile",
     "DylansJunkstacks02_63": "community_door_filing_pile",
+    "DylansJunkstacks02_35": "community_carton_mirror_pile",
+    "DylansJunkstacks02_56": "community_cage_tank_pile",
+    "DylansJunkstacks01_12": "community_drum_signs_pile",
 }
 SCENES.update({name: fitted_pile for name in PILES})
 NAMES = frozenset(SCENES)
