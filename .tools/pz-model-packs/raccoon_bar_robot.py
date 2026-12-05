@@ -280,6 +280,8 @@ def whole_mesh(images):
         "black",
     )
     for side in (-1, 1):
+        local_bone((side * 0.112, -0.083, 1.238), (side * 0.060, -0.113, 1.064), 0.022, "bronze")
+        local_bone((side * 0.083, -0.106, 1.219), (side * 0.047, -0.116, 1.087), 0.010, "steel")
         poly = [
             (side * 0.025, 1.055),
             (side * 0.14, 1.08),
@@ -427,8 +429,16 @@ def whole_mesh(images):
     # Pelvis, waistband, and a finite open-backed flared apron keep the legs genuinely separate.
     loft([(0.62, 0.13, 0.09), (0.95, 0.13, 0.13)], "black")
     loft([(0.92, 0.13, 0.16), (0.97, 0.155, 0.20), (1.02, 0.14, 0.17)], "black")
-    ellipse_ring(0.16, 0.20, 0.965, 0.020, "black")
-    ellipse_ring(0.16, 0.20, 0.985, 0.010, "silver")
+    loft(
+        [(0.945, 0.146, 0.175), (0.965, 0.173, 0.211), (0.997, 0.160, 0.197)],
+        "black",
+        16,
+    )
+    loft(
+        [(0.980, 0.166, 0.205), (0.984, 0.171, 0.211), (0.989, 0.165, 0.204)],
+        "silver",
+        16,
+    )
     rows = []
     for z in (0.95, 0.775, 0.60):
         rows.append([apron_point(-1 + j / 4, z) for j in range(9)])
@@ -502,7 +512,9 @@ def whole_mesh(images):
         ell((ankle[0], ankle[1], 0.040), 0.043, 0.043, 0.025, "black", 8, 4)
         solepoint = (ankle[0], ankle[1], 0.038)
         bone(solepoint, ankle, 0.032, "black", 8)
-        bone(ankle, knee, 0.036, "black", 8)
+        bone(ankle, knee, 0.025, "darksteel", 8)
+        shaft = tuple(ankle[j] + 0.47 * (knee[j] - ankle[j]) for j in range(3))
+        bone(ankle, shaft, 0.037, "black", 8)
         bone(knee, hip, 0.052, "black", 8)
         ell(knee, 0.047, 0.047, 0.047, "dark", 8, 4)
         for t in (0.23, 0.72):
@@ -510,6 +522,7 @@ def whole_mesh(images):
             ell(p, 0.037, 0.037, 0.028, "darksteel", 8, 4)
         t = 0.40 if index == 0 else 0.30
         guard = tuple(knee[j] + t * (hip[j] - knee[j]) for j in range(3))
+        guard = (guard[0] + F[0] * 0.043, guard[1] + F[1] * 0.043, guard[2])
         ell(guard, 0.043, 0.037, 0.055, "gold", 8, 4)
         ell(
             (guard[0] + 0.01, guard[1] + 0.02, guard[2] - 0.04),
@@ -585,7 +598,7 @@ def whole_mesh(images):
 
 def coat(m, images, art):
     """Share source-finished gold fields while restricting seeds to their actual visible facets."""
-    eligible = {PREFIX + k for k in ("gold", "goldlight", "bronze")}
+    eligible = {PREFIX + k for k in ("gold", "goldlight", "bronze", "black", "darksteel", "steel", "dark")}
     groups = {}
     for i, (ps, ma, uv) in enumerate(m.faces):
         if ma not in eligible:
@@ -639,13 +652,15 @@ def coat(m, images, art):
                             and c[0] > c[1] * 0.98
                             and c[1] > c[2] * 1.07
                         )
-                        if c[3] > 220 and (gold or light):
+                        neutral = max(c[:3]) - min(c[:3]) < 32 and 12 < max(c[:3]) < 155
+                        metal = ma in {PREFIX + k for k in ("gold", "goldlight", "bronze")}
+                        if c[3] > 220 and ((metal and (gold or light)) or (not metal and neutral)):
                             tex.putpixel((px - x0, py - y0), c[:3] + (255,))
                             seeds.add((px, py))
             tex.info.update(
                 seed_count=len(seeds),
                 physical_facet_count=len(faces),
-                domain="union of actual visible same-metal facets only; non-gold mechanisms rejected; unknown fields plain",
+                domain="visible metal facets, with brass and neutral-metal samples separated",
             )
             images[key] = tex
         for i, poly in faces:
