@@ -985,46 +985,53 @@ def _add_boxed_supplies(mesh, name, mats):
             x,y,_ = _screen_xy(sx,sy,0)
             _lathe_pot(mesh,(x,y),0,h,r,mats[c],mats["soil"],sides=14,fill=0.85)
     elif name.endswith("28"):
-        root = _screen_xy(63, 232, 0)
-        _crate(
-            mesh,
-            (root[0] - 0.23, root[1] + 0.03),
-            0.32,
-            0.34,
-            0.31,
-            mats["tan"],
-            mats["wood"],
-            slats=2,
-        )
-        _carton(
-            mesh,
-            (root[0] - 0.09, root[1] - 0.20),
-            (0.33, 0.30, 0.35),
-            mats["tan"],
-            mats["wood"],
-            opening=False,
-            label=mats["white"],
-        )
-        # Two nested terracotta stock pots at the foreground.
-        cx, cy, _ = _screen_xy(60, 229, 0)
-        _lathe_pot(
-            mesh,
-            (cx, cy),
-            0,
-            0.37,
-            0.147,
-            mats["terracotta"],
-            mats["soil"],
-            shape="stack",
-        )
-        pedestal = _screen_xy(88, 234, 0)
-        _box(mesh, (pedestal[0], pedestal[1], 0), (0.45, 0.42, 0.62), mats["gray"])
-        px, py = pedestal[:2]
-        top, soil = _lathe_pot(
-            mesh, (px, py), 0.62, 0.38, 0.17, mats["white"], mats["soil"], sides=12
-        )
-        _flower_target(mesh, soil, 239, 90, 142, 0.045, mats, color="purple", petals=7)
-        _greenery(mesh, soil, 239, (80, 156, 99, 179), mats, 12, 2801, (0.15, 0.23))
+        opened = _screen_xy(45,229,0)
+        sealed = _screen_xy(57,211,0)
+        pedestal = _screen_xy(90,228,0)
+        stacked = _screen_xy(68,242,0)
+        x,y,_ = opened
+        for direction in (-1,1):
+            _box(mesh,(x+direction*0.148,y,0),(0.016,0.30,0.30),mats["pale_kraft"])
+            _box(mesh,(x,y+direction*0.142,0),(0.28,0.016,0.30),mats["pale_kraft"])
+        _box(mesh,(x,y,0.002),(0.28,0.268,0.258),mats["soil"])
+        _carton(mesh,sealed[:2],(0.34,0.32,0.39),mats["brown_kraft"],mats["soil"])
+        _lathe_pot(mesh,stacked[:2],0,0.47,0.157,mats["terracotta"],mats["soil"],shape="stock_stack",fill=0.85)
+        for i,(points,material,uv) in enumerate(mesh.faces):
+            if material in (mats["pale_kraft"],mats["brown_kraft"]) and max(v[2] for v in points)>min(v[2] for v in points):
+                axis = 0 if max(v[0] for v in points)-min(v[0] for v in points)>0.001 else 1
+                start = min(v[axis] for v in points)
+                span = max(v[axis] for v in points)-start
+                wall_height = 0.30 if material == mats["pale_kraft"] else 0.39
+                uv = [((v[axis]-start)/span,1-v[2]/wall_height) for v in points]
+            elif material == mats["terracotta"]:
+                uv = [((math.atan2(v[1]-stacked[1],v[0]-stacked[0])/math.tau)%1,1-v[2]/0.47) for v in points]
+                if max(u for u,_ in uv)-min(u for u,_ in uv)>0.5:
+                    uv = [(1 if u<0.001 else u,v) for u,v in uv]
+            mesh.faces[i] = (points,material,uv)
+        px,py,_ = pedestal
+        _box(mesh,(px,py,0),(0.43,0.42,0.56),mats["charcoal"])
+        _, soil = _lathe_pot(mesh,(px,py),0.56,0.33,0.15,mats["white"],mats["soil"],sides=16,fill=0.88)
+        x,y,z = soil
+        tip = (x+0.006,y-0.004,z+0.40)
+        _rod(mesh,soil,tip,0.009,mats["green"],5)
+        for j in range(7):
+            theta = j*2.399963
+            dx,dy = math.cos(theta),math.sin(theta)
+            length = 0.122+0.029*(j%2)
+            mid = (x+0.48*length*dx,y+0.48*length*dy,z+0.15)
+            ring = [soil,(mid[0]-0.023*dy,mid[1]+0.023*dx,mid[2]),
+                    (x+length*dx,y+length*dy,z+0.26+0.025*(j%3)),
+                    (mid[0]+0.023*dy,mid[1]-0.023*dx,mid[2])]
+            for i in range(4):
+                for d,lo,hi in ((0.006,i,(i+1)%4),(-0.006,(i+1)%4,i)):
+                    mesh.face([ring[lo],ring[hi],(mid[0],mid[1],mid[2]+d)],mats["green"])
+        mesh.ellipsoid(*tip,0.050,0.046,0.047,mats["purple"],8,3)
+        for j in range(13):
+            az=j*2.399963
+            level=(j+0.5)/13
+            radius=0.044*math.sqrt(1-level**2)
+            mesh.ellipsoid(tip[0]+radius*math.cos(az),tip[1]+radius*math.sin(az),tip[2]+0.042*level,
+                           0.016,0.015,0.017,mats["lilac"],5,2)
 
 
 def _add_florist_bench(mesh, name, mats):
@@ -1476,6 +1483,27 @@ def make(owner, name, props, values, image, images, source_art=None):
             images[mats["terracotta"]] = Image.new("RGBA",(1,1),(142,85,56,255))
             images[mats["white"]] = Image.new("RGBA",(1,1),(204,204,195,255))
             mats["label"] = _solid(images,name+"_kraft_label",(174,159,118))
+        if name.endswith("_28"):
+            for label,rgb in (("pale_kraft",(198,168,117)),("brown_kraft",(150,121,81)),
+                              ("charcoal",(59,55,54)),("lilac",(151,118,163))):
+                mats[label] = _solid(images,name+"_"+label,rgb)
+            for label,origin in (("charcoal",(71,73)),("pale_kraft",(10,83)),("brown_kraft",(23,54))):
+                patch = source.crop((28+origin[0],139+origin[1],34+origin[0],145+origin[1])).convert("RGB")
+                base = images[mats[label]].getpixel((0,0))[:3]
+                tones = [sum(px)/3 for px in patch.getdata()]
+                middle = sorted(tones)[len(tones)//2]
+                tile = Image.new("RGBA",patch.size)
+                limit = 3 if label == "brown_kraft" else 15
+                tile.putdata([tuple(max(0,min(255,round(c+max(-limit,min(limit,t-middle))))) for c in base)+(255,) for t in tones])
+                images[mats[label]] = tile
+            for label,crop,base in (("terracotta",(33,92,46,99),(106,62,48)),
+                                    ("pale_kraft",(6,80,14,90),(195,164,112))):
+                patch = source.crop((28+crop[0],139+crop[1],28+crop[2],139+crop[3])).convert("RGB")
+                light = [sum(px)/3 for px in patch.getdata()]
+                middle = sorted(light)[len(light)//2]
+                texture = Image.new("RGBA",patch.size)
+                texture.putdata([tuple(max(0,min(255,round(c+max(-28,min(28,1.6*(v-middle)))))) for c in base)+(255,) for v in light])
+                images[mats[label]] = texture
         _add_boxed_supplies(mesh, name, mats)
     elif name.endswith(("29", "30")):
         _add_florist_bench(mesh, name, mats)
