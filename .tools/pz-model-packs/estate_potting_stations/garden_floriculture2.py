@@ -191,7 +191,7 @@ class Builder:
         if self.name.endswith("_30") and back in ("coal","case_body","case_lid","porcelain","tan"):
             mesh.face(points,self.key(back))
             return
-        if self.name.endswith(("_31","_38","_39")) or (self.name.endswith("_23") and back in ("tray_kraft","black_parcel","soil")) or (self.name.endswith("_29") and back in ("sack","crease","fold","shipping","tan","pink","orange")):
+        if self.name.endswith(("_31","_38","_39","_40")) or (self.name.endswith("_23") and back in ("tray_kraft","black_parcel","soil")) or (self.name.endswith("_29") and back in ("sack","crease","fold","shipping","tan","pink","orange")):
             axis = max(range(3),key=lambda k:abs(n[k]))
             u,v = [k for k in range(3) if k!=axis]
             def normalize(value,dim):
@@ -861,12 +861,51 @@ def arrangement_39(b):
 
 
 def arrangement_40(b):
-    _, _, soil = b.pot(38, 113, 0, 40, 31, "terracotta", 0.74)
-    b.leaf_mass(soil, 38, -3, 95, "pink", 55, 70, 400, 0.107, 0.044)
-    b.flower_shrub(soil, 38, 9, 88, 1.08, "pink", 21, 401, 31)
-    _, _, soil = b.pot(73, 111, 0, 22, 26, "white", 0.72)
-    b.leaf_mass(soil, 73, 78, 100, "leaf", 11, 22, 402, 0.073, 0.041)
-    b.flower_shrub(soil, 73, 81, 100, 0.52, "white", 6, 403, 12)
+    _,_,root=b.pot(33,106,0,39,39,"terracotta",0.92)
+    x,y,z=root
+    for kind,box in (("blossom",(22,14,29,21)),("dusty",(20,49,27,56)),
+                     ("enamel",(58,69,65,76))):
+        patch=b.image.crop(box).convert("RGBA")
+        for py in range(patch.height):
+            for px in range(patch.width):
+                if patch.getpixel((px,py))[3]<255:
+                    patch.putpixel((px,py),(*b.palette[kind],255))
+        b.images[b.key(kind)]=patch
+    for stem in range(5):
+        a=stem*2.399963
+        dx,dy=math.cos(a),math.sin(a)
+        h=(0.84,0.68,0.66,0.74,0.79)[stem]
+        reach=(0.06,0.31,0.33,0.27,0.25)[stem]
+        end=(x+dx*reach,y+dy*reach,z+h)
+        b.segment(root,end,0.016,"umber",6)
+        for j in range(7):
+            side=a+(1 if j%2 else -1)*(1+0.17*j)
+            ux,uy=math.cos(side),math.sin(side)
+            t=0.13+j*0.116
+            node=tuple(v+(w-v)*t for v,w in zip(root,end))
+            length=0.23*(1-0.40*t)
+            bud=(node[0]+length*ux,node[1]+length*uy,node[2]+0.12)
+            b.segment(node,bud,0.007,"umber",4)
+            for k in range(5):
+                t2=0.18+0.20*k
+                center=tuple(v+(w-v)*t2 for v,w in zip(node,bud))
+                b.ellipsoid(center,(ux+0.2*math.cos(k),uy+0.2*math.sin(k),0.72),
+                            0.041,0.030,0.024,"blossom" if (stem+j+k)%3 else "dusty",6,2)
+    _,_,small=b.pot_on(x+0.384,y+0.005,0,23,29,"white",0.88)
+    for i in range(33):
+        a=i*2.399963
+        t=(i+0.5)/33
+        r=0.151*math.sqrt(1-t*t)
+        dx,dy=math.cos(a),math.sin(a)
+        end=(small[0]+r*dx,small[1]+r*dy,small[2]+0.074+0.215*t)
+        b.segment(small,end,0.007,"sprig",4)
+        b.ellipsoid(end,(dx,dy,0.62),0.070,0.045,0.032,"enamel",6,2)
+        if i%2==0:
+            bloom=(end[0]+dx*0.032,end[1]+dy*0.032,end[2]+0.034)
+            for j in range(4):
+                angle=j*math.pi/2+a
+                b.ellipsoid((bloom[0]+0.014*math.cos(angle),bloom[1]+0.014*math.sin(angle),bloom[2]),
+                            (math.cos(angle),math.sin(angle),0.30),0.020,0.013,0.009,"ivory",5,2)
 
 
 BUILDERS = {
@@ -893,6 +932,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         colors.update(tray_kraft=(193,159,108),black_parcel=(50,47,45))
     if name.endswith("_29"):
         colors.update(sack=(155,124,85),crease=(124,96,67),fold=(182,151,106),shipping=(186,176,154))
+    if name.endswith("_40"):
+        colors.update(blossom=(174,137,147),dusty=(138,108,115),enamel=(71,94,48),
+                      umber=(93,69,65),sprig=(59,85,40),ivory=(222,218,211))
     if name.endswith("_39"):
         colors.update(plum=(106,73,83),blush=(161,116,129),bark=(65,45,44),
                       moss=(69,96,37),hedge=(49,75,33),coral=(185,81,71),
