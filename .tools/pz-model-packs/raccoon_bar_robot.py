@@ -1,197 +1,230 @@
-"""A jointed brass service automaton, fitted to the bartender's serving pose."""
+"""Brass bartender automaton (RaccoonCityB42 shisan_bar_7) built from real parts.
+
+A brass service robot stands in a serving pose: boxy helmet with a red eye,
+a ribbed chest frame, a grey apron flaring from its belt, its left arm held
+out to the side and its right forearm crossed in front holding a green
+bottle; jointed black legs end in brass feet. Each limb is fitted joint by
+joint to the sprite: a joint's screen position is fitted and its depth is
+set, so its height follows from the projection. Every part takes the
+sprite through its own plane square to the view, masked to that part, and
+its hidden faces take a worn swatch of its own pixels.
+"""
 
 import math
-from PIL import Image
-from model_geometry import Mesh
 
-SPRITE = "shisan_bar_7"
-PIXELS = math.sqrt(2) * 64
+import numpy as np
+from PIL import Image, ImageDraw
+
+from fitted_parts import Model, assemble, bottle, make_plane, swatch, view_plane, view_roles
+from source_fit import source_canvas
+
+NAME = SPRITE = "shisan_bar_7"
+CANVAS = [853, 270, 85, 155, 0, 101, 128, 256]
+
+# Joint depths toward the viewer (X + Y) in tile units: the body stands in one
+# plane with the right leg striding forward and the right forearm crossing in
+# front. A joint's height follows from its fitted screen position.
+DEPTH = {
+    "head": 0.0, "neck": 0.0, "chest": 0.02, "waist": 0.02, "hem": 0.08,
+    "lsh": 0.0, "lel": 0.0, "lwr": 0.05, "lpalm": 0.06,
+    "rsh": 0.0, "rel": 0.12, "rwr": 0.32,
+    "lhip": 0.0, "lkn": 0.02, "lan": 0.0, "ltoe": 0.1,
+    "rhip": 0.0, "rkn": 0.1, "ran": 0.2, "rtoe": 0.32,
+}
+
+P = {
+    # joint screen positions in sprite pixels / 100
+    "head_x": 0.5925, "head_y": 1.1425, "neck_x": 0.585, "neck_y": 1.2,
+    "chest_x": 0.61, "chest_y": 1.42, "waist_x": 0.605, "waist_y": 1.5,
+    "hem_x": 0.63, "hem_y": 1.85,
+    "lsh_x": 0.4775, "lsh_y": 1.245, "lel_x": 0.3775, "lel_y": 1.315,
+    "lwr_x": 0.2175, "lwr_y": 1.435, "lpalm_x": 0.08, "lpalm_y": 1.475,
+    "rsh_x": 0.7525, "rsh_y": 1.255, "rel_x": 0.785, "rel_y": 1.56,
+    "rwr_x": 0.635, "rwr_y": 1.655,
+    "lhip_x": 0.55, "lhip_y": 1.78, "lkn_x": 0.59, "lkn_y": 2.015,
+    "lan_x": 0.54, "lan_y": 2.2125, "ltoe_x": 0.4675, "ltoe_y": 2.2425,
+    "rhip_x": 0.71, "rhip_y": 1.8025, "rkn_x": 0.75, "rkn_y": 2.03,
+    "ran_x": 0.78, "ran_y": 2.2775, "rtoe_x": 0.715, "rtoe_y": 2.35,
+    # sizes in tile units
+    "head_w": 0.0575, "head_h": 0.1625, "chest_w": 0.2, "chest_d": 0.245, "waist_w": 0.1525,
+    "hem_w": 0.1875, "arm_r": 0.045, "fore_r": 0.0375, "thigh_r": 0.065, "shin_r": 0.05,
+    "foot_r": 0.04,
+}
+
+PARTS = ("head", "torso", "arms", "apron", "legs", "bottle")
+ACROSS = (1 / math.sqrt(2), -1 / math.sqrt(2), 0.0)
+TOWARD = (1 / math.sqrt(2), 1 / math.sqrt(2), 0.0)
 
 
-def joint(x, y, z):
-    """Locate an anatomical landmark from its source pixel and floor height."""
-    across = (x - 64) / 64
-    along = (y - 224 + 78.383666 * z) / 32
+def joint(p, k):
+    """World point of joint k: its fitted screen pixel at its depth."""
+    along = DEPTH[k]
+    across = (p[k + "_x"] * 100 - 64) / 64
+    z = max((32 * along - p[k + "_y"] * 100 + 224) / 78.383666, 0.04)
     return ((along + across) / 2, (along - across) / 2, z)
 
 
-def unit(v):
-    length = math.sqrt(sum(n * n for n in v))
-    return tuple(n / length for n in v)
+def _ring(c, w, d, sides):
+    return [tuple(c[j] + w * math.cos(t) * ACROSS[j] + d * math.sin(t) * TOWARD[j]
+                  for j in range(3)) for t in (math.tau * i / sides for i in range(sides))]
 
 
-def cross(a, b):
-    return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+def loft(m, sections, part, role, sides=14):
+    """Horizontal elliptical sections (centre, across radius, depth radius)."""
+    rings = [_ring(c, w, d, sides) for c, w, d in sections]
+    for (c0, _, _), (c1, _, _), lo, hi in zip(sections, sections[1:], rings, rings[1:]):
+        mid = [(c0[k] + c1[k]) / 2 for k in range(3)]
+        for i in range(sides):
+            j = (i + 1) % sides
+            face = [lo[i], lo[j], hi[j], hi[i]]
+            out = [sum(q[k] for q in face) / 4 - mid[k] for k in range(3)]
+            m.quad(face, part, role, None, out)
+    m.quad(rings[0], part, role, None, (0, 0, -1))
+    m.quad(rings[-1], part, role, None, (0, 0, 1))
 
 
-def finish(images, source, key, box, tint=1.0):
-    """Wrap a small material sample around the part with a continuous patina."""
-    patch = source.crop(box).convert("RGB")
-    width, height = 64, 32
-    tex = Image.new("RGB", (width, height))
-    for y in range(height):
-        for x in range(width):
-            angle = math.tau * (x + .5) / width
-            shade = tint * (.85 + .17 * math.cos(angle-.7) + .09 * math.cos(3*angle+.2))
-            # Reflect the crop at its edges to keep narrow material samples seamless.
-            u = abs((x % (2 * patch.width)) - patch.width)
-            v = abs((y % (2 * patch.height)) - patch.height)
-            sample = patch.getpixel((min(u, patch.width-1), min(v, patch.height-1)))
-            if key in ("brass", "amber", "steel", "iron"):
-                base = {"brass": (171,132,67), "amber": (135,99,53),
-                        "steel": (137,141,137), "iron": (48,50,49)}[key]
-                wear = .82 + sum(sample) / 1600
-                color = tuple(c * wear for c in base)
-            else:
-                color = sample
-            tex.putpixel((x,y), tuple(min(255,round(c*shade)) for c in color))
-    images["bartender_" + key] = tex.convert("RGBA")
+def limb(m, a, b, r0, r1, part, role, sides=8):
+    """Tapered round limb from a (radius r0) to b (radius r1)."""
+    ax = [b[i] - a[i] for i in range(3)]
+    n = math.sqrt(sum(v * v for v in ax)) or 1e-6
+    ax = [v / n for v in ax]
+    ref = (0, 0, 1) if abs(ax[2]) < 0.8 else (1, 0, 0)
+    u = [ax[1] * ref[2] - ax[2] * ref[1], ax[2] * ref[0] - ax[0] * ref[2],
+         ax[0] * ref[1] - ax[1] * ref[0]]
+    un = math.sqrt(sum(v * v for v in u))
+    u = [v / un for v in u]
+    v = [ax[1] * u[2] - ax[2] * u[1], ax[2] * u[0] - ax[0] * u[2], ax[0] * u[1] - ax[1] * u[0]]
+
+    def ring(c, r):
+        return [tuple(c[j] + r * (u[j] * math.cos(t) + v[j] * math.sin(t)) for j in range(3))
+                for t in (math.tau * i / sides for i in range(sides))]
+
+    lo, hi = ring(a, r0), ring(b, r1)
+    centre = [(a[k] + b[k]) / 2 for k in range(3)]
+    for i in range(sides):
+        j = (i + 1) % sides
+        face = [lo[i], lo[j], hi[j], hi[i]]
+        out = [sum(q[k] for q in face) / 4 - centre[k] for k in range(3)]
+        m.quad(face, part, role, None, out)
+    m.quad(lo, part, role, None, [-x for x in ax])
+    m.quad(hi, part, role, None, ax)
+
+
+def _r(p, k, lo=0.015, hi=0.3):
+    return min(max(p[k], lo), hi)
+
+
+def build(p=P):
+    m = Model()
+    j = {k: joint(p, k) for k in DEPTH}
+    start = len(m.faces)
+    hx, hy, hz = j["head"]
+    hw, hh = _r(p, "head_w", 0.04, 0.15), _r(p, "head_h", 0.06, 0.25)
+    m.box(hx - hw, hx + hw, hy - hw, hy + hw, hz - hh / 2, hz + hh / 2, "head",
+          {"*": "head"})
+    view_roles(m, start, "head", "head_plain")
+    start = len(m.faces)
+    cw, cd = _r(p, "chest_w", 0.08, 0.3), _r(p, "chest_d", 0.06, 0.25)
+    ww = _r(p, "waist_w", 0.06, 0.25)
+    loft(m, [(j["waist"], ww, ww * 0.8), (j["chest"], cw, cd),
+             (j["neck"], cw * 0.55, cd * 0.6)], "torso", "torso")
+    limb(m, j["neck"], (hx, hy, hz - hh / 2), 0.03, 0.03, "torso", "torso", 6)
+    view_roles(m, start, "torso", "torso_plain")
+    start = len(m.faces)
+    ar, fr = _r(p, "arm_r"), _r(p, "fore_r")
+    for chain in (("lsh", "lel", "lwr", "lpalm"), ("rsh", "rel", "rwr")):
+        pts = [j[k] for k in chain]
+        limb(m, pts[0], pts[1], ar * 1.25, ar, "arms", "arms")
+        limb(m, pts[1], pts[2], fr, fr * 0.8, "arms", "arms")
+        if len(pts) > 3:
+            limb(m, pts[2], pts[3], fr * 0.8, fr * 0.6, "arms", "arms", 6)
+    view_roles(m, start, "arms", "arms_plain")
+    start = len(m.faces)
+    hem_w = _r(p, "hem_w", 0.1, 0.35)
+    loft(m, [(j["waist"], ww + 0.01, ww * 0.85), (j["hem"], hem_w, hem_w * 0.7)],
+         "apron", "apron", 18)
+    view_roles(m, start, "apron", "apron_plain")
+    start = len(m.faces)
+    tr, sr, fo = _r(p, "thigh_r"), _r(p, "shin_r"), _r(p, "foot_r")
+    for side in "lr":
+        hip, kn, an, toe = (j[side + k] for k in ("hip", "kn", "an", "toe"))
+        limb(m, hip, kn, tr, tr * 0.8, "legs", "legs")
+        limb(m, kn, an, sr, sr * 0.75, "legs", "legs")
+        heel = (an[0] + (an[0] - toe[0]) * 0.4, an[1] + (an[1] - toe[1]) * 0.4, fo)
+        limb(m, heel, (toe[0], toe[1], fo), fo, fo * 0.8, "legs", "legs", 8)
+    view_roles(m, start, "legs", "legs_plain")
+    start = len(m.faces)
+    bx, by, bz = j["rwr"]
+    bottle(m, bx - 0.02, by + 0.02, bz - 0.12, 0.03, 0.3, "bottle", "bottle")
+    view_roles(m, start, "bottle", "bottle_plain")
+    return m
+
+
+HEAD = [(50, 103), (58, 101), (69, 104), (69, 121), (52, 121)]
+APRON = [(42, 156), (82, 152), (84, 189), (46, 191), (42, 176)]
+LARM = [(6, 142), (20, 134), (30, 128), (45, 121), (49, 130), (36, 141), (22, 149), (6, 151)]
+RARM = [(71, 124), (85, 127), (85, 153), (72, 172), (58, 176), (57, 165), (71, 150)]
+BOTTLE = [(55, 150), (64, 150), (64, 178), (55, 178)]
+
+
+def _poly(canvas, pts):
+    im = Image.new("L", (canvas.shape[1], canvas.shape[0]))
+    ImageDraw.Draw(im).polygon(pts, fill=255)
+    return np.asarray(im) > 0
+
+
+def masks(canvas):
+    opaque = canvas[..., 3] >= 160
+    r, g, b = (canvas[..., i].astype(int) for i in range(3))
+    mx = np.maximum(np.maximum(r, g), b)
+    yy = np.arange(canvas.shape[0])[:, None]
+    brass = (r > b + 30) & (mx > 60)
+    bottle_ = _poly(canvas, BOTTLE) & opaque & (g > r + 10) & (g > b)
+    head = _poly(canvas, HEAD) & opaque
+    arms = (_poly(canvas, LARM) | (_poly(canvas, RARM) & brass)) & opaque
+    arms &= ~bottle_ & ~head
+    # The apron is grey plaid with dark checks: take its whole outline.
+    apron = _poly(canvas, APRON) & opaque & ~arms & ~bottle_
+    legs = opaque & (yy >= 186) & ~apron & ~arms
+    torso = opaque & ~head & ~arms & ~apron & ~legs & ~bottle_
+    return {"head": head, "torso": torso, "arms": arms, "apron": apron, "legs": legs,
+            "bottle": bottle_}
 
 
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != "RaccoonCityB42" or name != SPRITE:
         return None
-    source = Image.new("RGBA", (128,256))
-    source.alpha_composite(image, (values[4],values[5]))
-    for key, box, tint in (
-        ("brass",(68,124,73,129),1.04), ("amber",(46,134,49,138),1.02),
-        ("iron",(55,195,59,201),1.15), ("steel",(77,148,80,151),.95),
-        ("apron",(63,175,76,182),1.02), ("leather",(63,149,70,152),.83),
-        ("glass",(59,159,62,164),1.15), ("sensor",(62,113,65,116),1.24),
-    ):
-        finish(images,source,key,box,tint)
-    mesh = Mesh()
+    if list(values[2:]) != CANVAS[2:]:
+        raise ValueError("Unexpected source packing for the bar robot")
+    image = image.convert("RGBA")
+    canvas = source_canvas(values, image)
+    parts = masks(canvas)
+    prefix = "bartender_"
+    planes = {}
+    plane = make_plane(images, prefix, planes, image, values)
+    centre = _centre()
+    roles = {}
+    for k, part in enumerate(PARTS):
+        mask = parts[part]
+        plain = swatch(canvas, mask, 32, 32, 701 + k, tolerance=18)
+        roles[part] = plane(part, view_plane(centre, 0.55, 0.95), mask, (128, 224), 0.001,
+                            plain)
+        images[prefix + part + "_plain"] = plain
+        roles[part + "_plain"] = prefix + part + "_plain"
+    return (
+        assemble(build(), roles, planes, prefix),
+        "Brass bartender automaton with a boxy helmet, ribbed chest, apron and jointed "
+        "legs, holding out one arm and a bottle in the other hand",
+    )
 
-    def shell(start, end, rings, metal, sides=12):
-        axis = unit(tuple(b-a for a,b in zip(start,end)))
-        # Keep plate width in the frontal plane, even on diagonal forearms.
-        right = (.7071,-.7071,0)
-        if abs(sum(a*b for a,b in zip(right,axis))) > .92:
-            right = (0,0,1)
-        front = unit(cross(axis,right))
-        right = cross(front,axis)
-        rows = []
-        for t,width,depth in rings:
-            center = [a+(b-a)*t for a,b in zip(start,end)]
-            row = []
-            for j in range(sides):
-                a = math.tau*j/sides
-                row.append(tuple(center[k]+(right[k]*width*math.cos(a)+front[k]*depth*math.sin(a))/PIXELS for k in range(3)))
-            rows.append(row)
-        mat = "bartender_"+metal
-        mesh.face(rows[0][::-1],mat)
-        mesh.face(rows[-1],mat)
-        for i,(low,high) in enumerate(zip(rows,rows[1:])):
-            for j in range(sides):
-                k=(j+1)%sides
-                u,v=j/sides,(j+1)/sides
-                bottom,top=1-rings[i][0],1-rings[i+1][0]
-                mesh.face([low[j],low[k],high[k],high[j]],mat,[(u,bottom),(v,bottom),(v,top),(u,top)])
 
-    def link(a,b,r,metal):
-        shell(a,b,[(0,r*.79,r*.79),(.14,r,r),(.85,r,r),(1,r*.78,r*.78)],metal,8)
+def _centre():
+    """World point under the figure's middle at sprite pixel (48, 168)."""
+    z = 0.8
+    across = (48 - 64) / 64
+    along = (168 - 224 + 78.383666 * z) / 32
+    return ((along + across) / 2, (along - across) / 2, z)
 
-    def bearing(center,r,metal):
-        x,y,z=center
-        shell((x,y,z-r/PIXELS),(x,y,z+r/PIXELS),
-              [(0,r*.38,r*.38),(.22,r*.82,r*.82),(.5,r,r),(.78,r*.82,r*.82),(1,r*.38,r*.38)],metal)
 
-    def upright(landmarks,metal,sides=14):
-        # Horizontal sections keep a domed helmet and flared apron vertical.
-        rows=[]
-        for x,y,z,w,d in landmarks:
-            center=joint(x,y,z)
-            rows.append([tuple(center[k]+offset for k,offset in enumerate((
-                (w*math.cos(a)+d*math.sin(a))/128,
-                (-w*math.cos(a)+d*math.sin(a))/128,0))) for a in
-                (math.tau*j/sides for j in range(sides))])
-        mat="bartender_"+metal
-        mesh.face(rows[0][::-1],mat)
-        mesh.face(rows[-1],mat)
-        for i,(low,high) in enumerate(zip(rows,rows[1:])):
-            for j in range(sides):
-                k=(j+1)%sides
-                mesh.face([low[j],low[k],high[k],high[j]],mat,
-                          [(j/sides,1-i/(len(rows)-1)),(k/sides if k else 1,1-i/(len(rows)-1)),
-                           ((j+1)/sides,1-(i+1)/(len(rows)-1)),(j/sides,1-(i+1)/(len(rows)-1))])
-
-    upright([(61,157,.90,10,8),(60,148,1.00,12,9),(60,141,1.09,14,10),
-             (60,132,1.20,15,11),(60,125,1.27,12,9),(60,122,1.30,6,6)],"iron")
-    # Offset paired plates in depth along the same viewing ray as their source landmarks.
-    for x in (53,67):
-        upright([(x,140,1.048,2,3),(x,136,1.093,5,4),(x,130,1.166,6,5),
-                 (x,126,1.220,4,3)],"amber")
-    for x in (52,68):
-        upright([(x,144,1.105,3,4),(x,139,1.17,6,7),(x,132,1.251,7,8),
-                 (x,127,1.31,5,7),(x,125,1.326,2,4)],"brass")
-    upright([(60,160,.85,9,8),(61,156,.91,12,9),(61,151,.97,13,10),
-             (61,148,1.00,10,8)],"leather")
-    upright([(62,182,.61,16,11),(61,176,.69,17,12),(61,165,.82,15,10),
-             (61,155,.94,12,9)],"apron",18)
-    link(joint(60,125,1.28),joint(60,118,1.37),4,"steel")
-    upright([(61,122,1.32,4,4),(61,118,1.37,6,5),(61,114,1.43,7,6),
-             (60,109,1.49,6,6),(60,105,1.54,4,4),(60,104,1.55,2,2)],"brass")
-    for x in (55,66):
-        bearing(joint(x,115,1.43),2.8,"iron")
-    bearing(joint(65,114,1.44),2.0,"sensor")
-    link(joint(56,111,1.498),joint(63,111,1.498),1.8,"iron")
-    link(joint(57,112,1.494),joint(62,112,1.494),.65,"steel")
-    for shoulder,elbow,wrist in (
-        ((47,125,1.29),(37,133,1.18),(17,144,1.03)),
-        ((76,130,1.24),(79,151,1.045),(62,170,.92)),
-    ):
-        a,b,c=(joint(*q) for q in (shoulder,elbow,wrist))
-        link(joint(60,130,1.25),a,3.4,"iron")
-        bearing(a,5.0,"amber")
-        shell(a,b,[(0,2.6,2.7),(.20,4.2,3.8),(.65,3.6,3.5),(1,2,2)],"brass")
-        bearing(b,3.3,"steel")
-        shell(b,c,[(0,2.1,2),(.17,3.3,3.4),(.48,3.0,3.1),(1,1.7,2)],"brass")
-        bearing(c,2.4,"amber")
-    palm=joint(13,145,.99)
-    link(joint(17,144,1.01),palm,2.0,"amber")
-    for px,py in ((8,146),(9,149),(12,148)):
-        link(palm,joint(px,py,.97),.85,"brass")
-    upright([(60,174,.84,1.7,1.7),(60,172,.86,2.3,2.3),(60,163,.97,2.3,2.3),
-             (60,161,1.00,1,1),(60,157,1.05,1,1)],"glass",10)
-    for x in (58,62):
-        link(joint(63,169,.92),joint(x,171,.90),1.1,"brass")
-    for hip,knee,ankle,toe in (
-        ((55,179,.66),(56,198,.36),(57,216,.10),(48,221,.025)),
-        ((70,181,.65),(75,202,.38),(78,224,.095),(71,232,.025)),
-    ):
-        h,k,a,t=(joint(*q) for q in (hip,knee,ankle,toe))
-        shell(k,h,[(0,3,3),(.25,4.8,4.4),(.68,5.7,5.2),(1,3.7,4)],"iron")
-        bearing(k,4.2,"amber")
-        shell(a,k,[(0,2.6,2.8),(.22,2.9,3.1),(.65,4.2,4.6),(1,2.9,3.0)],"iron")
-        bearing(a,3.1,"steel")
-        x,y,z=t
-        center=((x+a[0])/2,(y+a[1])/2,0)
-        bearing((center[0],center[1],.040),3.4,"iron")
-        shell(t,a,[(0,2.9,1.5),(.22,4,2.4),(.67,3.5,3.1),(1,2.3,2)],"amber")
-        sole=Mesh()
-        sole.ellipsoid(center[0],center[1],.026,.044,.067,.026,"bartender_iron",10,4)
-        mesh.add(sole)
-    # Fit visible brass highlights to the source. Other angles retain the wrapped finish.
-    for key in ("brass", "amber"):
-        base = "bartender_" + key
-        field = Image.new("RGBA", (96,144))
-        tile = images[base]
-        for y in range(field.height):
-            for x in range(field.width):
-                c = source.getpixel((x,y+100))
-                aged_brass = c[0] >= c[1] > c[2] * 1.12 and c[0] > 45
-                neutral_glint = min(c[:3]) > 145 and max(c[:3])-min(c[:3]) < 38
-                field.putpixel((x,y), c if c[3] > 245 and (aged_brass or neutral_glint)
-                               else tile.getpixel((x % tile.width,y % tile.height)))
-        images[base+"_front"] = field
-        for i,(points,mat,uv) in enumerate(mesh.faces):
-            if mat != base:
-                continue
-            a,b,c = points[:3]
-            normal = unit(cross(tuple(j-k for j,k in zip(b,a)),tuple(j-k for j,k in zip(c,a))))
-            if .6124*(normal[0]+normal[1]) + .5*normal[2] > .55:
-                coords = [((64+64*(x-y))/95,(124+32*(x+y)-78.383666*z)/143)
-                          for x,y,z in points]
-                if all(0 <= u <= 1 and 0 <= v <= 1 for u,v in coords):
-                    mesh.faces[i] = points,base+"_front",coords
-    return mesh,"Freestanding brass service automaton with articulated limbs, apron and held bottle"
+def labelled(p=P):
+    return [(pts, part) for pts, part, _, _ in build(p).faces]
