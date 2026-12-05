@@ -2,6 +2,7 @@
 
 import hashlib
 
+import numpy as np
 from PIL import Image
 from model_geometry import Mesh
 
@@ -124,9 +125,18 @@ def _fill_texture(images, name, source):
 def _sample_material(images, image, name, label, target):
     key = f"estate_wb_bin_{name}_{label}"
     if key not in images:
-        colors = [p[:3] for p in image.convert("RGBA").getdata() if p[3] >= 128]
-        rgb = min(colors, key=lambda c: sum((c[i] - target[i]) ** 2 for i in range(3)))
-        images[key] = Image.new("RGBA", (1, 1), rgb + (255,))
+        pixels = np.asarray(image.convert("RGBA")).astype(float)
+        patches = np.lib.stride_tricks.sliding_window_view(pixels, (4, 4), axis=(0, 1))
+        score = np.abs(patches[:, :, :3] - np.asarray(target)[:, None, None]).mean(
+            axis=(2, 3, 4)
+        )
+        score += (255 - patches[:, :, 3].min(axis=(2, 3))) * 4
+        y, x = np.unravel_index(score.argmin(), score.shape)
+        patch = pixels[y : y + 4, x : x + 4, :3]
+        rgb = np.asarray(target) + np.clip(patch - patch.mean(axis=(0, 1)), -9, 9)
+        images[key] = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).convert(
+            "RGBA"
+        )
     return key
 
 
@@ -211,8 +221,9 @@ def _sign_panel(mesh, y, sign, texture, inner, wood):
     yback = sign * (HALF - 0.04)
     x0, x1 = -HALF + 0.001, HALF - 0.001
     z0, z1 = BASE_TOP, BODY_TOP
-    hx0, hx1 = -0.095, 0.095
-    hz0, hz1 = 0.385, 0.575
+    left, right = (7, 21) if sign > 0 else (10, 24)
+    hx0, hx1 = (2 * HALF * u / 32 - HALF for u in (left, right))
+    hz0, hz1 = (HEIGHT * (1 - v / 61) for v in (25, 10))
     uv_sign = lambda p: ((p[0] + HALF) / (2 * HALF), 1 - p[2] / HEIGHT)
     uv_other = lambda p: ((p[0] + HALF) / (2 * HALF), 1 - p[2] / HEIGHT)
     for material, y, side_sign, uvfn in (
@@ -309,20 +320,39 @@ def make(owner, name, props, values, image, images, source_art=None):
     red = _sample_material(images, image, name, "red_refuse", (153, 61, 44))
     mesh = Mesh()
 
-    # Bottom panel and four finite side walls. The two decorated side pairs
-    # repeat on the unseen opposite face, inferred from the orthogonal variant.
     mesh.box(
         -HALF - 0.002, HALF + 0.002, -HALF - 0.002, HALF + 0.002, 0, BASE_TOP, frame
     )
-    _sign_panel(mesh, HALF, 1, sign_tex, dark, frame)
-    _sign_panel(mesh, -HALF, -1, sign_tex, dark, frame)
+    opening_side = 1 if facing == "S" else -1
+    sign_source = images[sign_tex]
+    timber = f"estate_wb_bin_{name}_rear_timber"
+    # Use vertical grain beside the opening to finish the unprinted panels.
+    strip = sign_source.crop((2, 5, 6, 28))
+    panel = Image.new("RGBA", (32, 61))
+    for column in range(8):
+        grain = (
+            strip
+            if column % 2 == 0
+            else strip.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        )
+        panel.paste(grain.resize((4, 61), Image.Resampling.NEAREST), (column * 4, 0))
+    edge = sign_source.crop((0, 2, 2, 30)).resize((2, 61), Image.Resampling.NEAREST)
+    panel.paste(edge, (0, 0))
+    panel.paste(edge.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (30, 0))
+    plinth = sign_source.crop((2, 57, 29, 60)).resize((32, 3), Image.Resampling.NEAREST)
+    panel.paste(plinth, (0, 58))
+    images[timber] = panel
+    _sign_panel(mesh, opening_side * HALF, opening_side, sign_tex, dark, frame)
+    back = Mesh()
+    _plain_panel_x(back, HALF, -opening_side, timber, dark, frame)
+    mesh.add(back.transformed(90))
     _plain_panel_x(mesh, HALF, 1, label_tex, dark, frame)
-    _plain_panel_x(mesh, -HALF, -1, label_tex, dark, frame)
+    _plain_panel_x(mesh, -HALF, -1, timber, dark, frame)
 
     # Top is an actual open rim, not a textured lid. The inner black cavity
     # walls and floor terminate below the lip.
     _top_ring(mesh, top_tex, frame, facing)
-    _fill_box(mesh, fill_tex, facing, -0.175, 0.175, -0.175, 0.175, 0.018, 0.768, dark)
+    _fill_box(mesh, fill_tex, facing, -0.208, 0.208, -0.208, 0.208, 0.732, 0.768, dark)
 
     # A small red/white refuse fragment is visible above the dark fill; its
     # exact identity is uncertain, so it is represented as a simple closed can.
