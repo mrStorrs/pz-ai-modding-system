@@ -1,6 +1,7 @@
 """Finite Ro-MG ASR-S wall-backed command counter and equipment."""
 
 import math
+import numpy as np
 from PIL import Image, ImageDraw
 from model_geometry import Mesh
 
@@ -140,6 +141,24 @@ def _build_s(name, canvas, images, tall):
         for u in range(wood.width):
             amount = round(4 * math.sin(v * 0.57) + 10 * math.sin(v * 2.15 + u * 0.04))
             wood.putpixel((u, v), (182 + amount, 145 + amount, 96 + amount, 255))
+    if tall:
+        pixels = np.asarray(canvas.crop(canvas.getbbox())).astype(np.int32)
+        for role, target in (("wood", (171, 135, 91)), ("wall_cyan", (69, 121, 121)), ("metal_plain", (99, 99, 99))):
+            distance = np.sum((pixels[:, :, :3] - target) ** 2, axis=2)
+            distance[pixels[:, :, 3] < 150] = 200000
+            windows = np.lib.stride_tricks.sliding_window_view(distance, (8, 8))
+            y, x = np.unravel_index(windows.mean(axis=(-1, -2)).argmin(), windows.shape[:2])
+            sample = pixels[y:y+8, x:x+8, :3].copy()
+            sample[distance[y:y+8, x:x+8] > 5000] = target
+            if role == "wall_cyan":
+                sample = np.clip(target + (sample - sample.mean(axis=(0, 1))) * 0.35, 0, 255)
+            patch = Image.fromarray(sample.astype(np.uint8)).convert("RGBA")
+            if role == "wood":
+                wood = patch
+            else:
+                if role == "wall_cyan":
+                    patch.putalpha(202)
+                images[m[role]] = patch
     images[m["wood"]] = wood
     images[m["paper"]] = _field(
         canvas,
@@ -156,6 +175,9 @@ def _build_s(name, canvas, images, tall):
     depth = 0.84
     height = 1.95 if tall else 1.20
     x0, x1 = cx - width / 2, cx + width / 2
+    # Adjacent map cells share one tile of width along the counter row.
+    if tall:
+        x1 = x0 + 1.0
     y0, y1 = cy - depth / 2, cy + depth / 2
     wall_t = 0.08
     wall_x0 = x0
