@@ -1,4 +1,4 @@
-"""Estate 39's wall-mounted MK-WCL counter in its four furniture facings."""
+"""Estate 39's wall-mounted MK-WCL and MK-BCL counters in its four furniture facings."""
 
 from statistics import median
 
@@ -7,7 +7,7 @@ from nearest_pixels import nearest_pixels
 
 
 def make(owner, name, props, values, image, images, source_art=None):
-    if owner != "Estate 39" or props.get("GroupName") != "Ro-Miku MK-WCL":
+    if owner != "Estate 39" or props.get("GroupName") not in {"Ro-Miku MK-WCL", "Ro-Miku MK-BCL"}:
         return None
     height = int(props["Surface"]) / 96 * 2.4494896
     ox, oy = values[4:6]

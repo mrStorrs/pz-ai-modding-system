@@ -37,7 +37,7 @@ GROUPS = {
     "robin_furniture03": (9, 11, 17, 19, 21, 23, 25, 27, 29, 31, 37, 39, 41, 43, 45, 49, 51, 53, 57, 59, 61, 63),
     "robin_light": (23,),
     "robin_furniture_light01": (1, 3, 13, 15),
-    "robin_cooking01": (28, 29, 30, 31, 36, 37, 38, 39),
+    "robin_cooking01": tuple(range(28, 40)),
     "robin_furniture01": (9, 11, 13, 15, 17, 19, 43, 45, 49, 51, 53, 55, *LOCKER_CONTENT_INDICES),
     "robin_roof01": (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 17, 18, 19, 22, 23, 26, 27, 28, 29, 33, 43, 44),
     "robin_roof_01a": (
