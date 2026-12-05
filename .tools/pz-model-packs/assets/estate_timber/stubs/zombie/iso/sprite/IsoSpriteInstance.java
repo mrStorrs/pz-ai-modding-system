@@ -1,0 +1,1 @@
+package zombie.iso.sprite; public class IsoSpriteInstance { public boolean flip; public float offX,offY,offZ; public float scaleX=1,scaleY=1,alpha=1,targetAlpha=1,tintr=1,tintg=1,tintb=1; }

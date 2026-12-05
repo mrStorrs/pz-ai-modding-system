@@ -1,0 +1,1 @@
+package zombie.iso.sprite; public class IsoSprite { public String name; public short soffX,soffY; public zombie.core.textures.ColorInfo tintMod=new zombie.core.textures.ColorInfo(); }

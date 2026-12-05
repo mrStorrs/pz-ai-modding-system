@@ -1,0 +1,1 @@
+package zombie.core.textures; public class ColorInfo { public float r=1,g=1,b=1; }

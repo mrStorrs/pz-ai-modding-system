@@ -1,0 +1,1 @@
+package viewpoint.packs; public class ModelPacks { public static PackBind bind(zombie.iso.sprite.IsoSprite s){return null;} }

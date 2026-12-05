@@ -2128,6 +2128,13 @@ def build(owner, update=False, output=None):
         (staged / "42.22/mod.info").write_text(
             f"name=CJS {display} 3D Models\nid={modid}\ndescription=Viewpoint models using authored {display} furniture geometry.\nposter=poster.png\nauthor=CJ Storrs\nmodversion={version}\nversionMin=42.22.0\nrequire=\\{owner},\\Viewpoint\n"
         )
+        if owner == "Estate 39":
+            component = Path(__file__).parent / "assets/estate_timber"
+            java = staged / "42.22/media/java"
+            java.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["bash", component / "build.sh", java / "EstateTimber.jar"], check=True)
+            with (staged / "42.22/mod.info").open("a") as descriptor:
+                descriptor.write("javaJarFile=media/java/EstateTimber.jar\njavaPkgName=cjs.estate.timber\n")
         if meshes:
             art[next(iter(meshes))][1].save(staged / "42.22/poster.png")
         lua = staged / "42.22/media/lua/client"
