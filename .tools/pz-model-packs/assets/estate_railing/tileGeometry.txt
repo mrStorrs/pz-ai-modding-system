@@ -1,0 +1,216 @@
+tileGeometry
+{
+ VERSION = 2,
+ tileset
+ {
+ name = robin_stair01,
+/* robin_stair01_32 */
+		tile
+		{
+			xy = 0x4,
+
+			box
+			{
+				translate = -4905x-270x-358,
+				rotate = 0x198x0,
+				min = -45x0x-5000,
+				max = 45x9370x5000,
+			}
+
+			box
+			{
+				translate = -4905x-270x-358,
+				rotate = 0x198x0,
+				min = -300x9370x-5000,
+				max = 300x10000x5000,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+/* robin_stair01_33 */
+		tile
+		{
+			xy = 1x4,
+
+			box
+			{
+				translate = -55x-270x-4905,
+				rotate = 0x-899802x0,
+				min = -45x0x-5000,
+				max = 45x9370x5000,
+			}
+
+			box
+			{
+				translate = -55x-270x-4905,
+				rotate = 0x-899802x0,
+				min = -300x9370x-5000,
+				max = 300x10000x5000,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+/* robin_stair01_36 */
+		tile
+		{
+			xy = 4x4,
+
+			box
+			{
+				translate = -4905x-270x-459,
+				rotate = 0x198x0,
+				min = -45x0x-5100,
+				max = 45x9370x5100,
+			}
+
+			box
+			{
+				translate = -4905x-270x-459,
+				rotate = 0x198x0,
+				min = -300x9370x-5100,
+				max = 300x10000x5100,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+/* robin_stair01_37 */
+		tile
+		{
+			xy = 5x4,
+
+			box
+			{
+				translate = -357x-270x-4905,
+				rotate = 0x-899802x0,
+				min = -45x0x-5300,
+				max = 45x9370x5300,
+			}
+
+			box
+			{
+				translate = -357x-270x-4905,
+				rotate = 0x-899802x0,
+				min = -300x9370x-5300,
+				max = 300x10000x5300,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+/* robin_stair01_40 */
+		tile
+		{
+			xy = 0x5,
+
+			box
+			{
+				translate = -4905x-270x-358,
+				rotate = 0x198x0,
+				min = -45x0x-5000,
+				max = 45x9370x5000,
+			}
+
+			box
+			{
+				translate = -4905x-270x-358,
+				rotate = 0x198x0,
+				min = -300x9370x-5000,
+				max = 300x10000x5000,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+/* robin_stair01_41 */
+		tile
+		{
+			xy = 1x5,
+
+			box
+			{
+				translate = -55x-270x-4905,
+				rotate = 0x-899802x0,
+				min = -45x0x-5000,
+				max = 45x9370x5000,
+			}
+
+			box
+			{
+				translate = -55x-270x-4905,
+				rotate = 0x-899802x0,
+				min = -300x9370x-5000,
+				max = 300x10000x5000,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+/* robin_stair01_44 */
+		tile
+		{
+			xy = 4x5,
+
+			box
+			{
+				translate = -4905x-270x-459,
+				rotate = 0x198x0,
+				min = -45x0x-5100,
+				max = 45x9370x5100,
+			}
+
+			box
+			{
+				translate = -4905x-270x-459,
+				rotate = 0x198x0,
+				min = -300x9370x-5100,
+				max = 300x10000x5100,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+/* robin_stair01_45 */
+		tile
+		{
+			xy = 5x5,
+
+			box
+			{
+				translate = -357x-270x-4905,
+				rotate = 0x-899802x0,
+				min = -45x0x-5300,
+				max = 45x9370x5300,
+			}
+
+			box
+			{
+				translate = -357x-270x-4905,
+				rotate = 0x-899802x0,
+				min = -300x9370x-5300,
+				max = 300x10000x5300,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+ }
+}

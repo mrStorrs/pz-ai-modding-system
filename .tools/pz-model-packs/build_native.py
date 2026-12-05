@@ -2127,6 +2127,12 @@ def build(owner, update=False, output=None):
         if owner == "Estate 39":
             partition = Path(__file__).parent / "assets/estate_partition/EstateBathroomPartition.lua"
             shutil.copyfile(partition, lua / partition.name)
+        if owner == "Estate 39":
+            railing = Path(__file__).parent / "assets/estate_railing"
+            media = staged / "common/media"
+            media.mkdir(exist_ok=True)
+            shutil.copyfile(railing / "tileGeometry.txt", media / "tileGeometry.txt")
+            shutil.copyfile(railing / "EstateRailingGeometry.lua", lua / "EstateRailingGeometry.lua")
         (lua / (modid + ".lua")).write_text(
             f'Events.OnGameStart.Add(function()\n    if not Viewpoint.ModelPacks.register("{modid}", "media/models/package.properties") then\n        error("[{modid}] Model registration failed")\n    end\nend)\n'
         )
