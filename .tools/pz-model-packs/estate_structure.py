@@ -21,6 +21,7 @@ from estate_high_counter import make as high_counter
 from estate_fv04_planters import make as fv04_planters
 from estate_target_board_alternate import make as target_board_alternate
 from estate_garden_bench_supplies import make as garden_bench_supplies
+from estate_garden_vessels.decoration01_36 import make as sakura_curtain
 from estate_wall_counter import make as wall_counter
 from estate_lattice_end_post import make as lattice_end_post
 from estate_cpw_contents import make as cpw_contents
@@ -50,7 +51,7 @@ GROUPS = {
         46, 47, 50, 51, 52, 53, 54, 58, 59, 60, 61, 62, 63, 65, 73,
         83, 84, 91, 92,
     ),
-    "robin_decoration01": tuple(AWNING_FACINGS),
+    "robin_decoration01": (32, 33, 34, 35, *AWNING_FACINGS),
     "robin_wallspecial01": (3, *CORNICE_INDICES, *BORDER_INDICES, *SKIRTING_INDICES),
     "robin_stair01": (*range(6), *range(8, 14)),
 }
@@ -703,6 +704,8 @@ def make(owner, name, props, values, image, images, source_art):
         return fv04_planters(owner, name, props, values, image, images)
     if sheet == "robin_furniture02" and index == 62:
         return target_board_alternate(owner, name, props, values, image, images)
+    if sheet == "robin_decoration01" and index in (32, 33, 34, 35):
+        return sakura_curtain(owner, name, props, values, image, images)
     if sheet == "robin_light":
         return home_stock(owner, name, props, values, image, images)
     if sheet == "robin_furniture_light01":

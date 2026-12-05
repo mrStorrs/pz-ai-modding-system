@@ -8,7 +8,7 @@ from PIL import Image
 from model_geometry import Mesh
 
 
-NAMES = {f"robin_decoration01_{i}" for i in range(36, 40)}
+NAMES = {f"robin_decoration01_{i}" for i in range(32, 40)}
 PROJECTION_K = 78.383666
 FRONT_DEPTH = -0.397
 WALL_DEPTH = -0.5
@@ -178,6 +178,11 @@ def _bake_exposure(image, factor):
 
 
 def _face(mesh, points, uv, material, outward):
+    if len(points) == 4 and material.startswith(("robin_decoration01_33_", "robin_decoration01_34_")):
+        # The gathered fabric twists across the opening, giving each triangle its own normal.
+        for indices in ((0, 1, 2), (0, 2, 3)):
+            _face(mesh, [points[i] for i in indices], [uv[i] for i in indices], material, outward)
+        return
     if len(points) < 3:
         return
     a = tuple(points[1][j] - points[0][j] for j in range(3))
@@ -228,6 +233,7 @@ def _add_panel(mesh, image, values, facing, front_key, back_key, edge_key):
             return (FRONT_DEPTH - SHEET_THICKNESS, point[1], point[2])
         return (point[0], FRONT_DEPTH - SHEET_THICKNESS, point[2])
 
+    open_mask = image.getchannel("A") if front_key.startswith(("robin_decoration01_33_", "robin_decoration01_34_")) else None
     divisions = 8
     front_grid, back_grid = [], []
     for v, left, right in profile:
@@ -254,6 +260,14 @@ def _add_panel(mesh, image, values, facing, front_key, back_key, edge_key):
                 back_grid[row + 1][column + 1],
                 back_grid[row + 1][column],
             ]
+            if open_mask is not None:
+                # Include neighboring texels so filtering at the print edge stays intact.
+                bounds = (math.floor(min(v[0] for v in f)) - 1,
+                          math.floor(min(v[1] for v in f)) - 1,
+                          math.ceil(max(v[0] for v in f)) + 1,
+                          math.ceil(max(v[1] for v in f)) + 1)
+                if open_mask.crop(bounds).getbbox() is None:
+                    continue
             fpoints = [item[2] for item in f]
             bpoints = [item[2] for item in b]
             fuv = [(item[0] / width, item[1] / height) for item in f]
@@ -329,7 +343,9 @@ def _add_panel(mesh, image, values, facing, front_key, back_key, edge_key):
 def make(owner, name, props, values, image, images, source_art=None):
     if owner != "Estate 39" or name not in NAMES:
         return None
-    facing = props.get("Facing")
+    open_facings = {"robin_decoration01_32": "E", "robin_decoration01_33": "E",
+                    "robin_decoration01_34": "S", "robin_decoration01_35": "S"}
+    facing = open_facings.get(name, props.get("Facing"))
     if facing not in {"E", "S"}:
         raise ValueError(f"Unexpected curtain facing for {name}: {facing}")
     front_key = name + "_front_print"
