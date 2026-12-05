@@ -320,6 +320,22 @@ def foliage(mesh, name, image, values, extent, images):
         "robin_garden02_26": (194, 84, 106),
         "robin_garden02_28": (71, 153, 168),
     }
+    if name == "robin_garden01_34":
+        ivory = swatch(images, name, "ivory_petal", (229, 223, 209))
+        pollen = swatch(images, name, "ochre_disk", (192, 140, 56))
+        for i in range(32):
+            angle = i * 2.399963
+            radius = extent * sqrt((i+0.5)/32)
+            x, y = radius*cos(angle), radius*sin(angle)
+            height = SOIL_Z + rise*(0.94 - 0.40*radius/extent + 0.08*cos(2*angle))
+            mesh.segment((x*0.84,y*0.84,SOIL_Z-0.01),(x,y,height),0.006,stem,4)
+            blade(mesh,(x,y,height-0.12),angle,0.083,0.024,1,canopy)
+            for j in range(6):
+                theta = angle + j*pi/3
+                mesh.ellipsoid(x+0.033*cos(theta),y+0.033*sin(theta),height,
+                               0.024,0.023,0.012,ivory,4,2)
+            mesh.ellipsoid(x,y,height+0.010,0.023,0.023,0.016,pollen,5,2)
+        return
     if name in rose_colors:
         fill_roses(mesh, images, name, rose_colors[name], extent, rise, stem, canopy)
         return
@@ -418,7 +434,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     wood, picture, shadow = source_wood(name, image, values, images)
     soil = swatch(images, name, "soil", (47, 43, 31))
     mesh = Mesh()
-    crate(mesh, extent, wood, picture, shadow, soil, name in {"robin_garden01_35","robin_garden01_36","robin_garden01_37","robin_garden02_26","robin_garden02_28"})
+    crate(mesh, extent, wood, picture, shadow, soil, name in {"robin_garden01_34","robin_garden01_35","robin_garden01_36","robin_garden01_37","robin_garden02_26","robin_garden02_28"})
     foliage(mesh, name, image, values, extent - 0.012, images)
     return (
         mesh,
