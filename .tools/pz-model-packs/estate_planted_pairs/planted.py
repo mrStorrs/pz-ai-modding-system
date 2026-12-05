@@ -324,6 +324,8 @@ def grow(mesh, images, name, tag, x, y, z, seeds, wood, leafy, dense):
             center = (x + radius * cos(angle), y + radius * sin(angle), z + height)
             shoot(mesh, (x, y, z - 0.020 + i * 0.001), center, 0.007, bark, 3)
             scale = (1.03 - 0.052 * i) if tag == "large" else 0.79
+            if PAIR[name] in ("white_berries", "red_berries"):
+                scale *= 0.64
             mesh.ellipsoid(
                 *center, 0.153 * scale, 0.132 * scale, 0.160 * scale, color, 6, 2
             )
@@ -477,7 +479,8 @@ def add_clustered_flowers(mesh, images, name, family, label, root, bloom, leafy)
     x, y, z = root
     stalk = tile(images, name, label + "_flower_stalk", shade(leafy, 0.90))
     bright = tile(images, name, label + "_flower_tips", shade(bloom, 1.18), True)
-    for index in range(11 if label == "large" else 9):
+    count = (25 if label == "large" else 17) if berry else (11 if label == "large" else 9)
+    for index in range(count):
         angle = index * 2.399963
         radius = (
             0.10 + 0.07 * (index % 3) / 2
@@ -485,8 +488,10 @@ def add_clustered_flowers(mesh, images, name, family, label, root, bloom, leafy)
             else 0.070 + 0.027 * (index % 2)
         )
         height = (
-            0.31 + 0.49 * index / 10 if label == "large" else 0.11 + 0.22 * index / 8
+            0.31 + 0.49 * index / (count - 1) if label == "large" else 0.11 + 0.22 * index / (count - 1)
         )
+        if berry:
+            radius *= 1.2
         if lavender:
             height += 0.09
         tip = (x + radius * cos(angle), y + radius * sin(angle), z + height)
@@ -495,6 +500,15 @@ def add_clustered_flowers(mesh, images, name, family, label, root, bloom, leafy)
             lift = -0.058 * knot if lavender else 0.031 * knot
             dx = 0.021 * cos(angle + knot * pi)
             dy = 0.021 * sin(angle + knot * pi)
+            if berry:
+                base = lerp(root, tip, 0.91)
+                fruit = (tip[0] + dx, tip[1] + dy, tip[2] + lift)
+                shoot(mesh, base, fruit, 0.004, stalk, 3)
+                angle_leaf = angle + knot * pi + 0.7
+                leaf_tip = (base[0] + 0.065*cos(angle_leaf), base[1] + 0.065*sin(angle_leaf), base[2] + 0.025)
+                blade = tile(images, name, label + "_fruit_leaf", leafy, True)
+                if knot == 0:
+                    leaf(mesh, base, leaf_tip, 0.019, blade)
             mesh.ellipsoid(
                 tip[0] + dx,
                 tip[1] + dy,
@@ -503,7 +517,7 @@ def add_clustered_flowers(mesh, images, name, family, label, root, bloom, leafy)
                 0.022 if lavender else 0.021,
                 0.035 if lavender else 0.020,
                 bright,
-                5,
+                4 if berry else 5,
                 2,
             )
 
