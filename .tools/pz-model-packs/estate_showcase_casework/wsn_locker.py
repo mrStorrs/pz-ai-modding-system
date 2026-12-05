@@ -1,10 +1,10 @@
-"""Source-fitted shallow WSN wall locker with supported relief equipment."""
+"""Source-fitted WSN wall locker with a recessed floral panel."""
 
 from collections import deque
 import hashlib
 import json
 import math
-import statistics
+from nearest_pixels import nearest_pixels
 
 from PIL import Image
 from model_geometry import Mesh
@@ -24,16 +24,6 @@ SOURCE = {
         "facing": "E",
         "outer": ((61, 37), (6, 64), (6, 119), (61, 92)),
         "inner": ((57, 40), (10, 67), (10, 116), (57, 89)),
-        "content": ((53, 44), (13, 64), (13, 112), (53, 92)),
-        "content_regions": (
-            (14, 64, 24, 86),
-            (23, 57, 34, 83),
-            (32, 58, 43, 84),
-            (41, 54, 52, 80),
-            (14, 91, 27, 107),
-            (27, 95, 41, 111),
-            (40, 99, 53, 114),
-        ),
     },
     "robin_decoration01_15": {
         "values": (962, 299, 58, 83, 63, 37, 128, 256),
@@ -43,16 +33,6 @@ SOURCE = {
         "facing": "S",
         "outer": ((63, 37), (119, 64), (119, 119), (63, 92)),
         "inner": ((67, 40), (115, 67), (115, 116), (67, 89)),
-        "content": ((71, 44), (111, 64), (111, 112), (71, 92)),
-        "content_regions": (
-            (71, 48, 81, 71),
-            (78, 49, 88, 75),
-            (85, 53, 96, 80),
-            (93, 60, 105, 87),
-            (70, 91, 84, 106),
-            (82, 96, 98, 112),
-            (96, 101, 111, 115),
-        ),
     },
 }
 EXPECTED_PROPS = {
@@ -88,13 +68,15 @@ def _screen(point):
 
 def _point(row, u, v, depth=FRONT):
     if row["facing"] == "S":
+        x, y = WALL + FRONT + (u - 64) / 64, WALL + FRONT
+    else:
+        x, y = WALL + FRONT, WALL + FRONT - (u - 64) / 64
+    z = (224 + 32 * (x + y) - v) / K
+    if row["facing"] == "S":
         y = WALL + depth
-        x = y + (u - 64.0) / 64.0
     else:
         x = WALL + depth
-        y = x - (u - 64.0) / 64.0
-    z = (224.0 + 32.0 * (x + y) - v) / K
-    return (x, y, z)
+    return x, y, z
 
 
 def _uv(u, v, size):
@@ -150,37 +132,45 @@ def _canvas(image, values):
 
 def _patch(canvas, box, accept):
     x0, y0, x1, y1 = box
-    colors = [
-        canvas.getpixel((x + PAD, y + PAD))[:3]
-        for y in range(y0, y1)
-        for x in range(x0, x1)
-        if accept(*canvas.getpixel((x + PAD, y + PAD))[:3])
+    width, height = x1 - x0, y1 - y0
+    coords = [
+        (x, y)
+        for y in range(height)
+        for x in range(width)
+        if accept(*canvas.getpixel((x0 + x + PAD, y0 + y + PAD))[:3])
     ]
-    if not colors:
+    if not coords:
         raise ValueError(f"No source-owned WSN material pixels in {box}")
-    return Image.new(
-        "RGBA",
-        (8, 8),
-        tuple(int(statistics.median(c[i] for c in colors)) for i in range(3)) + (255,),
+    patch = Image.new("RGBA", (width, height))
+    patch.putdata(
+        [
+            canvas.getpixel((x0 + x + PAD, y0 + y + PAD))[:3] + (255,)
+            for x, y in nearest_pixels(coords, width, height)
+        ]
     )
+    colors = list(patch.getdata())
+    base = tuple(sorted(p[i] for p in colors)[len(colors) // 2] for i in range(3))
+    patch.putdata(
+        [
+            tuple(max(base[i] - 4, min(base[i] + 4, p[i])) for i in range(3)) + (255,)
+            for p in colors
+        ]
+    )
+    return patch
 
 
 def _materials(name, art, values, images):
     root = PREFIX + name + "_"
     if root + "source" in images:
-        return {
-            k: root + k for k in ("source", "panel", "frame", "frame_side")
-        }, images[root + "source"].size
+        return {k: root + k for k in ("source", "panel", "frame_side")}, images[
+            root + "source"
+        ].size
     canvas = _canvas(art, values)
     images[root + "source"] = canvas
     row = SOURCE[name]
     if row["facing"] == "S":
         regions = {
             "panel": ((101, 80, 108, 87), lambda r, g, b: max(r, g, b) < 60),
-            "frame": (
-                (64, 77, 70, 83),
-                lambda r, g, b: r > 180 and g > 165 and b > 140,
-            ),
             "frame_side": (
                 (64, 84, 70, 90),
                 lambda r, g, b: 90 < r < 185 and r > g > b,
@@ -189,10 +179,6 @@ def _materials(name, art, values, images):
     else:
         regions = {
             "panel": ((13, 80, 20, 87), lambda r, g, b: max(r, g, b) < 60),
-            "frame": (
-                (58, 77, 64, 83),
-                lambda r, g, b: r > 180 and g > 165 and b > 140,
-            ),
             "frame_side": (
                 (58, 84, 64, 90),
                 lambda r, g, b: 90 < r < 185 and r > g > b,
@@ -200,9 +186,7 @@ def _materials(name, art, values, images):
         }
     for key, (box, accept) in regions.items():
         images[root + key] = _patch(canvas, box, accept)
-    return {
-        k: root + k for k in ("source", "panel", "frame", "frame_side")
-    }, canvas.size
+    return {k: root + k for k in ("source", "panel", "frame_side")}, canvas.size
 
 
 def _face(mesh, row, points, material, size, source=False):
@@ -252,65 +236,8 @@ def _solid(
             size,
         )
     mesh._shells = getattr(mesh, "_shells", []) + [
-        (start, len(mesh.faces), "WSN relief")
+        (start, len(mesh.faces), "WSN panel")
     ]
-
-
-def _inside(point, polygon):
-    x, y = point
-    inside = False
-    for i in range(len(polygon)):
-        x0, y0 = polygon[i]
-        x1, y1 = polygon[(i + 1) % len(polygon)]
-        if ((y0 > y) != (y1 > y)) and x < (x1 - x0) * (y - y0) / (y1 - y0) + x0:
-            inside = not inside
-    return inside
-
-
-def _region_hull(canvas, region, allowed, threshold=30):
-    u0, v0, u1, v1 = region
-    corners = set()
-    for y in range(v0, v1):
-        for x in range(u0, u1):
-            r, g, b, a = canvas.getpixel((x + PAD, y + PAD))
-            frame_pixel = (
-                r > 180 and g > 165 and b > 140 and max((r, g, b)) - min((r, g, b)) < 55
-            )
-            if (
-                _inside((x, y), allowed)
-                and a >= 128
-                and max(r, g, b) >= threshold
-                and not frame_pixel
-            ):
-                corners.update(
-                    (
-                        (x - 0.5, y - 0.5),
-                        (x + 0.5, y - 0.5),
-                        (x + 0.5, y + 0.5),
-                        (x - 0.5, y + 0.5),
-                    )
-                )
-    if not corners:
-        return ((u0, v0), (u1, v0), (u1, v1), (u0, v1))
-    ordered = sorted(corners)
-
-    def half(seq):
-        out = []
-        for q in seq:
-            while (
-                len(out) >= 2
-                and (
-                    (out[-1][0] - out[-2][0]) * (q[1] - out[-1][1])
-                    - (out[-1][1] - out[-2][1]) * (q[0] - out[-1][0])
-                )
-                <= 0
-            ):
-                out.pop()
-            out.append(q)
-        return out
-
-    hull = half(ordered)[:-1] + half(ordered[::-1])[:-1]
-    return tuple(hull) if len(hull) >= 3 else ((u0, v0), (u1, v0), (u1, v1), (u0, v1))
 
 
 def _frame(mesh, row, materials, size):
@@ -334,7 +261,7 @@ def _frame(mesh, row, materials, size):
         reverse = sum(n[k] * cam[k] for k in range(3)) < 0
         if reverse:
             points.reverse()
-        _face(mesh, row, points, materials["frame"], size, True)
+        _face(mesh, row, points, materials["source"], size, True)
         back_by_front = {of[i]: ob[i], of[j]: ob[j], inf[j]: inb[j], inf[i]: inb[i]}
         back = [back_by_front[p] for p in points[::-1]]
         _face(mesh, row, back, materials["frame_side"], size)
@@ -420,29 +347,11 @@ def _make_one(name, props, values, image, images, source_art):
         back_material=mats["panel"],
     )
     _frame(mesh, row, mats, size)
-    # The backing reaches the frame all around; an added inner ledge would cover the stored forms.
-    # Source-colored contents are separate, shallow reliefs supported by the backing.
-    canvas = images[mats["source"]]
-    for index, region in enumerate(row["content_regions"]):
-        u0, v0, u1, v1 = region
-        hull = _region_hull(canvas, (u0 - 3, v0 - 4, u1 + 3, v1 + 4), row["inner"])
-        _solid(
-            mesh,
-            row,
-            hull,
-            0.066 + index * 0.0005,
-            0.038 + index * 0.0009,
-            mats["source"],
-            size,
-            True,
-            side_material=mats["panel"],
-            back_material=mats["panel"],
-        )
     _validate(mesh)
     if mesh.triangles() > 5000:
         raise ValueError(f"{name} exceeds triangle budget")
     return mesh, (
-        f"Shallow wall-mounted military locker with closed source-fitted shell, inset dark backing and seven raised source-fitted equipment and camouflage reliefs; {mesh.triangles()} triangles."
+        f"Wall-mounted locker with the original framed blossom panel and recessed backing; {mesh.triangles()} triangles."
     )
 
 
