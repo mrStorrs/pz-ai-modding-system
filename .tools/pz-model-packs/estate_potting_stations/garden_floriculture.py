@@ -428,7 +428,7 @@ def _apply_finishes(mesh, source, mats, images, name):
         key = f"{PREFIX}{name}_{category}_fitted"
         images[key] = texture
         colors[mat] = key
-    if name.endswith("_27"):
+    if name.endswith(("_26","_27")):
         colors.pop(mats["tan"],None)
     faces_by_finish = {key: [] for key in colors.values()}
     for i, (points, material, uv) in enumerate(mesh.faces):
@@ -1412,19 +1412,30 @@ def make(owner, name, props, values, image, images, source_art=None):
     if name.endswith(("24", "25")):
         _add_crate_stock(mesh, name, mats)
     elif name.endswith(("26",)):
+        for key,rgb in (("gray",(61,56,54)),("blue",(93,186,195)),("tan",(191,159,101)),
+                        ("pink",(104,48,64)),("bud",(192,147,68))):
+            mats[key] = _solid(images,name+"_station_"+key,rgb)
         root = _screen_xy(37, 223, 0)
         _box(mesh, (root[0], root[1], 0), (0.48, 0.48, 0.66), mats["gray"])
-        right = _screen_xy(93, 222, 0)
+        right = _screen_xy(96, 222, 0)
         _box(mesh, (right[0], right[1], 0), (0.45, 0.44, 0.64), mats["gray"])
         tray = (root[0] - 0.072, root[1] - 0.058)
         _box(mesh, (tray[0], tray[1], 0.66), (0.31, 0.27, 0.045), mats["black"])
         plant = (tray[0], tray[1])
-        top, soil = _lathe_pot(
-            mesh, plant[:2], 0.705, 0.16, 0.105, mats["wood"], mats["soil"], sides=10
-        )
-        _greenery(mesh, soil, 223, (31, 145, 54, 165), mats, 12, 2601, (0.05, 0.11))
+        soil = (plant[0],plant[1],0.707)
+        bark = _solid(images,name+"_bonsai_trunk",(97,64,44))
+        for j in range(7):
+            theta = j*2.399963
+            height = 0.14+0.022*j
+            reach = 0.13-0.014*j
+            top = (soil[0]+reach*math.cos(theta),soil[1]+reach*math.sin(theta),soil[2]+height)
+            _rod(mesh,soil,top,0.011,bark,5)
+            mesh.ellipsoid(*top,0.072,0.060,0.027,mats["darkgreen"],7,2)
+            for k in range(4):
+                az = theta+k*1.57
+                _leaf(mesh,top,0.070,0.024,az,mats["green"])
         # Two distinct blue liquid bottles and the lidded tool case are source-observed.
-        for dx, dy, height in ((0.13, -0.132, 0.38), (0.066, -0.092, 0.34)):
+        for dx, dy, height in ((0.145, -0.145, 0.38), (0.145, -0.04, 0.34)):
             _bottle(
                 mesh,
                 (root[0] + dx, root[1] + dy),
@@ -1435,8 +1446,8 @@ def make(owner, name, props, values, image, images, source_art=None):
                 mats["white"],
             )
         case = (right[0], right[1] + 0.008)
-        case_color = _solid(images, name + "_case", (143, 72, 56))
-        lid_color = _solid(images, name + "_case_lid", (165, 82, 62))
+        case_color = _solid(images, name + "_case", (113,55,43))
+        lid_color = _solid(images, name + "_case_lid", (138,72,53))
         _box(mesh, (case[0], case[1], 0.638), (0.414, 0.254, 0.153), case_color)
         _box(mesh, (case[0], case[1], 0.788), (0.428, 0.266, 0.051), lid_color)
         _rod(
@@ -1457,19 +1468,21 @@ def make(owner, name, props, values, image, images, source_art=None):
         _box(mesh, (case[0], case[1], 0.865), (0.12, 0.022, 0.013), mats["white"])
         scissors = (root[0] + 0.051, root[1] + 0.128)
         _shears(mesh, scissors[:2], 0.656, mats["metal"], mats["pink"])
-        planter = _screen_xy(65, 234, 0)
+        planter = _screen_xy(65, 240, 0)
         _box(mesh, (planter[0], planter[1], 0), (0.33, 0.31, 0.36), mats["tan"])
-        _greenery(
-            mesh,
-            (planter[0], planter[1], 0.34),
-            234,
-            (48, 201, 82, 228),
-            mats,
-            18,
-            2602,
-            (0.06, 0.13),
-            flower_color="yellow",
-        )
+        cx,cy,_ = planter
+        _box(mesh,(cx,cy,0.356),(0.292,0.272,0.009),mats["soil"])
+        for i in range(35):
+            az = i*2.399963
+            radius = 0.14*math.sqrt((i+0.5)/35)
+            x,y = cx+radius*math.cos(az),cy+radius*math.sin(az)
+            h = 0.35-0.13*(radius/0.14)**2+0.07*math.sin(az)
+            tip = (x,y,0.36+h)
+            _rod(mesh,(cx+0.5*(x-cx),cy+0.5*(y-cy),0.362),tip,0.004,mats["darkgreen"],3)
+            for j in range(4):
+                _leaf(mesh,(x,y,tip[2]-j*0.035),0.039,0.014,az+j*2.4,mats["green"])
+            if i%3==0:
+                mesh.ellipsoid(*tip,0.010,0.010,0.012,mats["bud"],4,2)
     elif name.endswith(("27", "28")):
         if name.endswith("27"):
             paper = Image.new("RGBA",(24,24))
