@@ -2124,6 +2124,9 @@ def build(owner, update=False, output=None):
             art[next(iter(meshes))][1].save(staged / "42.22/poster.png")
         lua = staged / "42.22/media/lua/client"
         lua.mkdir(parents=True, exist_ok=True)
+        if owner == "Estate 39":
+            partition = Path(__file__).parent / "assets/estate_partition/EstateBathroomPartition.lua"
+            shutil.copyfile(partition, lua / partition.name)
         (lua / (modid + ".lua")).write_text(
             f'Events.OnGameStart.Add(function()\n    if not Viewpoint.ModelPacks.register("{modid}", "media/models/package.properties") then\n        error("[{modid}] Model registration failed")\n    end\nend)\n'
         )

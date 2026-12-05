@@ -76,11 +76,17 @@ def validate(root):
             ],
             check=True,
         )
-    for path in (root / "42.22/media/lua/client").glob("*.lua"):
+    client = root / "42.22/media/lua/client"
+    registration = client / (info["id"] + ".lua")
+    if not registration.is_file():
+        raise ValueError(f"Missing model pack registration: {registration}")
+    for path in client.glob("*.lua"):
         subprocess.run(
             ["lua5.1", "-e", "assert(loadfile(" + json.dumps(str(path)) + "))"],
             check=True,
         )
+        if path != registration:
+            continue
         stub = (
             "local callback; Events={OnGameStart={Add=function(f) assert(not callback); callback=f end}}; "
             "local calls=0; Viewpoint={ModelPacks={register=function(id,path) "
