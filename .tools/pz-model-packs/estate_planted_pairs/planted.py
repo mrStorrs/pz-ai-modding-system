@@ -546,6 +546,32 @@ def woody_pair(mesh, images, name, label, x, y, z):
         mesh.ellipsoid(*tip, 0.033, 0.027, 0.024, flower, 5, 2)
 
 
+def lavender_pair(mesh, images, name, label, x, y, z):
+    tall = label == "large"
+    stem = tile(images, name, label + "_sprigs", (73, 84, 49), True)
+    green = tile(images, name, label + "_green", (110, 129, 77) if tall else (72, 91, 52), True)
+    blossoms = [tile(images, name, label + "_floret_" + str(i), rgb, True)
+                for i, rgb in enumerate(((76, 43, 99), (123, 64, 127)) if tall
+                                        else ((140, 77, 96), (170, 97, 113)))]
+    for i in range(10 if tall else 26):
+        angle = i * 2.399963
+        reach = (0.045 + 0.03*(i%8)) if tall else (0.06 + 0.013*(i%12))
+        h = (1.03 - 0.058*(i%8)) if tall else (0.30 - 0.013*(i%12))
+        root = (x+0.035*cos(angle), y+0.035*sin(angle), z-0.012)
+        tip = (x+reach*cos(angle), y+reach*sin(angle), z+h)
+        shoot(mesh,root,tip,0.008 if tall else 0.005,stem,4)
+        for j in range(6):
+            base = lerp(root,tip,0.17+j*0.115)
+            theta = angle + j*2.399963
+            width = 0.105 if tall else 0.074
+            end = (base[0]+width*cos(theta), base[1]+width*sin(theta), base[2]+width*0.85)
+            leaf(mesh,base,end,0.025 if tall else 0.020,green)
+        for j in range(4 if tall else 2):
+            pos = lerp(root,tip,1-j*(0.078 if tall else 0.10))
+            size = 0.030 if tall else 0.016
+            mesh.ellipsoid(*pos,size,size*0.85,size,blossoms[(i+j)%2],5,2)
+
+
 def make(owner, name, props, values, image, images, source_art=None):
     family = PAIR[name]
     large, small, mirror, raise_v = LAYOUT[family]
@@ -564,11 +590,18 @@ def make(owner, name, props, values, image, images, source_art=None):
     ):
         u, v, radius, h, ceramic, profile = data
         x, y, _ = point_at(u, v, 0)
+        if family == "lavender" and label == "small":
+            ox, oy, _ = point_at(other[0], other[1], 0)
+            distance = dist((x,y),(ox,oy))
+            x += 0.058*(x-ox)/distance
+            y += 0.058*(y-oy)/distance
         color_key = tile(images, name, label + "_ceramic", BASE[ceramic])
         recess = tile(images, name, label + "_inside", shade(BASE[ceramic], 0.56))
         finish = glaze(images, name, label, canvas, ceramic, u, v, radius, h)
         z = vessel(mesh, x, y, radius, h, profile, color_key, recess, dirt, finish)
-        if family == "woody":
+        if family == "lavender":
+            lavender_pair(mesh, images, name, label, x, y, z)
+        elif family == "woody":
             woody_pair(mesh, images, name, label, x, y, z)
         elif family == "dracaena" and label == "large":
             dracaena(mesh, images, name, x, y, z, canvas)
