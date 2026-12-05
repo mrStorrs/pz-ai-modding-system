@@ -27,11 +27,11 @@ K = 78.383666
 PREFIX = "estate_vax_a_"
 S_MIRROR_X = -0.015625
 S_MIRROR_Y = 0.015625
-RING_SEGMENTS = 12
+RING_SEGMENTS = 10
 FIT_DX = -0.02
 FIT_DY = -0.02
 FIT_Z = 0.97
-SOURCE_EXPOSURE = 1.20
+SOURCE_EXPOSURE = 1.06
 
 
 def _canvas(values, image):
@@ -298,11 +298,17 @@ def _canonical(images, name, values, image, palette):
     if source_key not in images:
         images[source_key] = _opaque(_canvas(values, image))
     source = source_key
-    case_side = _solid(
-        images,
-        PREFIX + "case_side",
-        tuple(int(value * 0.78) for value in palette["case"]),
-    )
+    # Use the largest contiguous patch of the original housing finish on unseen panels.
+    pixels = np.asarray(image.convert("RGBA"))
+    rgb = pixels[:, :, :3].astype(np.int16)
+    mask = (pixels[:, :, 3] >= 220) & (rgb.min(axis=2) > 110) & (np.ptp(rgb, axis=2) < 28)
+    side = 6
+    counts = np.lib.stride_tricks.sliding_window_view(mask, (side, side)).sum(axis=(-1, -2))
+    y, x = np.unravel_index(counts.argmax(), counts.shape)
+    sample = rgb[y:y + side, x:x + side].copy()
+    sample[~mask[y:y + side, x:x + side]] = palette["case"]
+    case_side = PREFIX + name + "_case_finish"
+    images[case_side] = Image.fromarray((sample * 0.86).astype(np.uint8)).convert("RGBA")
     bezel = _solid(images, PREFIX + "screen_bezel", palette["aqua"])
     screen = _solid(images, PREFIX + "screen_glass", palette["screen"])
     aqua = _solid(images, PREFIX + "vessel_aqua", palette["aqua"])
@@ -370,7 +376,7 @@ def _canonical(images, name, values, image, palette):
     # Keyboard/control deck extends from the housing and retains its sampled face finish.
     _prism(
         mesh,
-        (-0.045, 0.205, -0.180, 0.180, SUPPORT_Z, 1.070),
+        (-0.083, 0.144, -0.180, 0.180, SUPPORT_Z, 1.070),
         0.010,
         source,
         source,
@@ -384,7 +390,7 @@ def _canonical(images, name, values, image, palette):
         y = 0.137 - index * 0.033
         _prism(
             mesh,
-            (0.195, 0.211, y - 0.010, y + 0.010, 0.955, 1.034),
+            (0.134, 0.147, y - 0.010, y + 0.010, 0.955, 1.034),
             0.003,
             cyan,
             cyan,
@@ -461,14 +467,14 @@ def make(owner, name, props, values, image, images, source_art=None):
                 material = PREFIX + (
                     "tray_wood"
                     if corner[1] > 0.19 and corner[2] < SUPPORT_Z + 0.05
-                    else "case_side"
+                    else name + "_case_finish"
                 )
-                uv = [(0.5, 0.5)] * len(points)
+                uv = None
         fitted.face(mapped, material, uv)
     mesh = fitted
     mesh.smooth(
         (
-            PREFIX + "case_side",
+            PREFIX + name + "_case_finish",
             PREFIX + "screen_bezel",
             PREFIX + "screen_glass",
             PREFIX + "vessel_aqua",
