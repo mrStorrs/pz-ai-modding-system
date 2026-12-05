@@ -17,6 +17,7 @@ from estate_vending_stock import make as vending_stock
 from estate_home_stock import make as home_stock
 from estate_pub_stock import make as pub_stock
 from estate_wall_counter import make as wall_counter
+from estate_lattice_end_post import make as lattice_end_post
 from estate_skirting import INDICES as SKIRTING_INDICES, make as skirting
 from estate_cornice import INDICES as CORNICE_INDICES, make as cornice
 from estate_timber_border import INDICES as BORDER_INDICES, make as timber_border
@@ -40,7 +41,7 @@ GROUPS = {
         83, 84, 91, 92,
     ),
     "robin_decoration01": tuple(AWNING_FACINGS),
-    "robin_wallspecial01": (*CORNICE_INDICES, *BORDER_INDICES, *SKIRTING_INDICES),
+    "robin_wallspecial01": (3, *CORNICE_INDICES, *BORDER_INDICES, *SKIRTING_INDICES),
     "robin_stair01": (*range(6), *range(8, 14)),
 }
 # These roof pieces use the same metalwork at different packed elevations.
@@ -712,6 +713,8 @@ def make(owner, name, props, values, image, images, source_art):
             return corner_bookcase_contents(index, values, image, images)
         return locker_contents(index, values, image, images)
     if sheet == "robin_wallspecial01":
+        if index == 3:
+            return lattice_end_post(owner, name, props, values, image, images, source_art)
         if index in SKIRTING_INDICES:
             finish = "Timber" if index < 40 else "Painted"
             return skirting(index, source_art, images), f"{finish} skirting with molded profile, mitered return and interrupted doorway pieces"
