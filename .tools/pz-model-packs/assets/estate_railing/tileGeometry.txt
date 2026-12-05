@@ -222,7 +222,7 @@ tileGeometry
 				translate = 288x0x-4848,
 				rotate = 0x-899802x0,
 				min = -10x0x-5000,
-				max = 10x16868x5000,
+				max = 10x16613x5000,
 			}
 box
 			{
@@ -254,7 +254,7 @@ box
 				translate = 289x7684x-4826,
 				rotate = 0x-899802x0,
 				min = -150x6815x2530,
-				max = 150x16288x2670,
+				max = 150x15650x2670,
 			}
 
 			properties
@@ -297,14 +297,14 @@ box
 				translate = 0x0x-5111,
 				rotate = 0x-899802x0,
 				min = -10x0x-5000,
-				max = 10x9781x5000,
+				max = 10x9398x5000,
 			}
 box
 			{
 				translate = 0x0x-5111,
 				rotate = 0x-899802x0,
 				min = -150x0x3830,
-				max = 150x9192x3970,
+				max = 150x8427x3970,
 			}
 
 			properties
@@ -329,7 +329,7 @@ box
 				translate = -4670x0x0,
 				rotate = 0x0x0,
 				min = -150x6525x-2370,
-				max = 150x15466x-2230,
+				max = 150x14956x-2230,
 			}
 
 			properties
@@ -354,7 +354,7 @@ box
 				translate = -4670x7684x0,
 				rotate = 0x0x0,
 				min = -150x6960x-2170,
-				max = 150x16433x-2030,
+				max = 150x15668x-2030,
 			}
 
 			properties
@@ -422,7 +422,7 @@ box
 				translate = 288x0x-4848,
 				rotate = 0x-899802x0,
 				min = -10x0x-5000,
-				max = 10x16868x5000,
+				max = 10x16613x5000,
 			}
 box
 			{
@@ -454,7 +454,7 @@ box
 				translate = 289x7684x-4826,
 				rotate = 0x-899802x0,
 				min = -150x6815x2530,
-				max = 150x16288x2670,
+				max = 150x15650x2670,
 			}
 
 			properties
@@ -497,14 +497,14 @@ box
 				translate = 0x0x-5111,
 				rotate = 0x-899802x0,
 				min = -10x0x-5000,
-				max = 10x9781x5000,
+				max = 10x9398x5000,
 			}
 box
 			{
 				translate = 0x0x-5111,
 				rotate = 0x-899802x0,
 				min = -150x0x3830,
-				max = 150x9192x3970,
+				max = 150x8427x3970,
 			}
 
 			properties
@@ -529,7 +529,7 @@ box
 				translate = -4670x0x0,
 				rotate = 0x0x0,
 				min = -150x6525x-2370,
-				max = 150x15466x-2230,
+				max = 150x14956x-2230,
 			}
 
 			properties
@@ -554,7 +554,7 @@ box
 				translate = -4670x7684x0,
 				rotate = 0x0x0,
 				min = -150x6960x-2170,
-				max = 150x16433x-2030,
+				max = 150x15668x-2030,
 			}
 
 			properties
