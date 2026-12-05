@@ -190,6 +190,17 @@ def _make_canonical(mats):
             mats["door"],
             mats["body"],
         )
+        ux = (edge_b[0] - edge_a[0]) / length
+        uy = (edge_b[1] - edge_a[1]) / length
+        def slat_point(u,z):
+            return (edge_a[0] + ux*u + uy*0.027, edge_a[1] + uy*u - ux*0.027, z)
+        for index in range(13):
+            start = -0.29 + index*0.059
+            lower, upper = max(0.042,start), min(length-0.042,start+0.34)
+            if upper - lower > 0.014:
+                mesh.segment(slat_point(lower,0.735-(lower-start)*1.8),
+                             slat_point(upper,0.735-(upper-start)*1.8),
+                             0.007, mats["slat"], 4)
         # Raised turquoise frame rails are bonded over the finite door slab.
         for u0, u1, n0, n1, z0, z1 in (
             (0.018, length - 0.018, 0.013, 0.039, 0.088, 0.083 + rail + 0.008),
@@ -211,7 +222,7 @@ def _make_canonical(mats):
                 mats["body"],
             )
         # Small pale latch/hinge tabs are visible at the outer door edges.
-        for z in (0.31, 0.55):
+        for z in (0.264, 0.596):
             u = 0.055 if abs(edge_a[1] - edge_b[1]) < 1e-9 else length - 0.068
             _door_box(
                 mesh,
@@ -245,6 +256,10 @@ def make(owner, name, props, values, image, images, source_art=None):
     if tuple(values[-2:]) != (128, 256) or source_art is None:
         raise ValueError("Exact original counter source canvases are required")
     mats = {key: _texture(images, source_art, key) for key in SAMPLES}
+    mats["slat"] = PREFIX+"slat"
+    images[mats["slat"]] = Image.new("RGBA",(4,4),(59,56,53,255))
+    mats["door"] = PREFIX+"recess"
+    images[mats["door"]] = Image.new("RGBA",(4,4),(33,31,30,255))
     mesh = _plan_scale(_make_canonical(mats), 0.95).transformed(degrees=turn)
     return (
         mesh,
