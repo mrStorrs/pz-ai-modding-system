@@ -191,7 +191,7 @@ class Builder:
         if self.name.endswith("_30") and back in ("coal","case_body","case_lid","porcelain","tan"):
             mesh.face(points,self.key(back))
             return
-        if self.name.endswith("_31") or (self.name.endswith("_23") and back in ("tray_kraft","black_parcel","soil")) or (self.name.endswith("_29") and back in ("sack","crease","fold","shipping","tan","pink","orange")):
+        if self.name.endswith(("_31","_38")) or (self.name.endswith("_23") and back in ("tray_kraft","black_parcel","soil")) or (self.name.endswith("_29") and back in ("sack","crease","fold","shipping","tan","pink","orange")):
             axis = max(range(3),key=lambda k:abs(n[k]))
             u,v = [k for k in range(3) if k!=axis]
             def normalize(value,dim):
@@ -759,12 +759,56 @@ def arrangement_31(b):
 
 
 def arrangement_38(b):
-    _, _, soil = b.pot(42, 104, 0, 42, 31, "white", 0.73)
-    b.leaf_mass(soil, 42, -2, 76, "leaf", 60, 60, 380, 0.096, 0.049)
-    _, _, soil = b.pot(13, 103, 0, 18, 23, "gray", 0.68)
-    b.flower_shrub(soil, 13, 76, 98, 0.50, "orange", 6, 381, 12)
-    _, _, soil = b.pot(62, 104, 0, 20, 25, "terracotta", 0.70)
-    b.leaf_mass(soil, 56, 66, 94, "leaf", 10, 29, 382, 0.086, 0.046)
+    _, _, root = b.pot(42,104,0,40,39,"white",0.88)
+    x,y,z = root
+    # Opaque patches carry the original foliage mottling around each crown.
+    for kind, box in (("olive",(22,17,28,23)),("sage",(32,9,38,15)),
+                      ("green",(18,36,24,42)),("herb_tip",(52,76,58,82))):
+        patch=b.image.crop(box).convert("RGBA")
+        for py in range(patch.height):
+            for px in range(patch.width):
+                if patch.getpixel((px,py))[3]<255:
+                    patch.putpixel((px,py),(*b.palette[kind],255))
+        b.images[b.key(kind)]=patch
+    trunk=(x+0.016,y-0.025,z+0.76)
+    b.segment(root,trunk,0.025,"branch",7)
+    for i in range(19):
+        angle=i*2.399963
+        t=(i+0.5)/19
+        reach=0.115+0.24*math.sin(math.pi*t)**0.55
+        dx,dy=math.cos(angle),math.sin(angle)
+        start=(x+0.016*t,y-0.025*t,z+0.06+0.60*t)
+        end=(x+reach*dx,y+reach*dy,z+0.11+0.65*t)
+        b.segment(start,end,0.011,"branch",5)
+        for j in range(7):
+            along=0.27+0.119*j
+            joint=tuple(v+along*(w-v) for v,w in zip(start,end))
+            direction=angle+(1 if j%2 else -1)*0.91
+            ux,uy=math.cos(direction),math.sin(direction)
+            offset=0.070 if j%3 else 0.044
+            cluster=(joint[0]+ux*offset,joint[1]+uy*offset,joint[2]+0.022)
+            b.segment(joint,cluster,0.005,"branch",3)
+            b.ellipsoid(cluster,
+                        (ux,uy,0.31),0.057,0.049,0.040,("olive","green","sage")[((i*7+j)%5)%3],6,2)
+    _,_,flower=b.pot_on(x+0.075,y+0.363,0,18,23,"gray",0.83)
+    for i in range(7):
+        angle=i*2.399963
+        dx,dy=math.cos(angle),math.sin(angle)
+        r=0.086*math.sqrt(i/7)
+        tip=(flower[0]+r*dx,flower[1]+r*dy,flower[2]+0.14+0.032*math.cos(i))
+        b.segment(flower,tip,0.006,"green",5)
+        b.ellipsoid((flower[0]+r*dx,flower[1]+r*dy,flower[2]+0.071),
+                    (dx,dy,0.65),0.051,0.025,0.012,"green",5,2)
+        b.ellipsoid(tip,(dx*0.3,dy*0.3,1),0.028,0.028,0.027,"marigold",7,3)
+    _,_,herb=b.pot_on(x+0.367,y+0.067,0,22,27,"terracotta",0.85)
+    for i in range(42):
+        angle=i*2.399963
+        t=i/42
+        r=0.113*math.sqrt(t)
+        dx,dy=math.cos(angle),math.sin(angle)
+        tip=(herb[0]+r*dx,herb[1]+r*dy,herb[2]+0.047+0.105*math.sqrt(1-t))
+        b.segment((herb[0]+r*dx*0.55,herb[1]+r*dy*0.55,herb[2]),tip,0.005,"green",4)
+        b.ellipsoid(tip,(dx*0.39,dy*0.39,1),0.028,0.029,0.025,("green","herb_tip","herb_tip")[i%3],5,2)
 
 
 def arrangement_39(b):
@@ -810,6 +854,9 @@ def make(owner, name, props, values, image, images, source_art=None):
         colors.update(tray_kraft=(193,159,108),black_parcel=(50,47,45))
     if name.endswith("_29"):
         colors.update(sack=(155,124,85),crease=(124,96,67),fold=(182,151,106),shipping=(186,176,154))
+    if name.endswith("_38"):
+        colors.update(branch=(95,78,61), olive=(110,138,77), green=(64,106,53),
+                      sage=(152,169,110), herb_tip=(132,151,95), marigold=(216,122,59))
     if name.endswith("_31"):
         colors.update(charcoal=(60,55,53), pine=(198,157,102), kraft=(149,119,82),
                       herb=(101,137,69), sage=(158,171,115), lime=(182,191,133),
