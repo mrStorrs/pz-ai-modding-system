@@ -428,6 +428,8 @@ def _apply_finishes(mesh, source, mats, images, name):
         key = f"{PREFIX}{name}_{category}_fitted"
         images[key] = texture
         colors[mat] = key
+    if name.endswith("_27"):
+        colors.pop(mats["tan"],None)
     faces_by_finish = {key: [] for key in colors.values()}
     for i, (points, material, uv) in enumerate(mesh.faces):
         if material not in colors:
@@ -475,7 +477,7 @@ def _apply_finishes(mesh, source, mats, images, name):
             )
 
 
-def _carton(mesh, center, dims, tan, dark, opening=False, label=None):
+def _carton(mesh, center, dims, tan, dark, opening=False, label=None, folded=False):
     x, y = center
     dx, dy, h = dims
     if not opening:
@@ -514,7 +516,13 @@ def _carton(mesh, center, dims, tan, dark, opening=False, label=None):
     mesh.face(inner_bottom, dark)
     # Two open flaps are separate finite sheets along the rear and right rim.
     _box(mesh, (x, y - dy * 0.34, h - 0.015), (dx * 0.92, dy * 0.32, 0.025), tan)
-    _box(mesh, (x + dx * 0.32, y, h - 0.015), (dx * 0.32, dy * 0.92, 0.025), tan)
+    if folded:
+        flap = Mesh()
+        flap.box(-dx*0.15,dx*0.15,-dy*0.46,dy*0.46,-0.009,0.009,tan)
+        for points,material,uv in flap.faces:
+            mesh.face([(x+dx*0.50+(u+dx*0.15)*0.72,y+v,h-(u+dx*0.15)*0.69+w) for u,v,w in points],material,uv)
+    else:
+        _box(mesh, (x + dx * 0.32, y, h - 0.015), (dx * 0.32, dy * 0.92, 0.025), tan)
     if label:
         _box(
             mesh, (x, y + dy / 2 + 0.002, h * 0.56), (dx * 0.30, 0.008, h * 0.20), label
@@ -965,40 +973,17 @@ def _add_crate_stock(mesh, name, mats):
 
 def _add_boxed_supplies(mesh, name, mats):
     if name.endswith("27"):
-        root = _screen_xy(61, 225, 0)
-        _carton(
-            mesh,
-            (root[0] - 0.18, root[1] + 0.16),
-            (0.37, 0.36, 0.35),
-            mats["tan"],
-            mats["soil"],
-            opening=True,
-            label=mats["white"],
-        )
-        _carton(
-            mesh,
-            (root[0] + 0.09, root[1] - 0.10),
-            (0.43, 0.42, 0.45),
-            mats["tan"],
-            mats["wood"],
-            opening=False,
-            label=mats["white"],
-        )
-        _carton(
-            mesh,
-            (root[0] - 0.12, root[1] - 0.16),
-            (0.35, 0.34, 0.42),
-            mats["tan"],
-            mats["wood"],
-            opening=False,
-            label=mats["white"],
-        )
-        for sx, sy, r, h, c in (
-            (89, 225, 0.15, 0.32, "white"),
-            (76, 232, 0.105, 0.23, "terracotta"),
-        ):
-            x, y, _ = _screen_xy(sx, sy, 0)
-            _lathe_pot(mesh, (x, y), 0, h, r, mats[c], mats["soil"], sides=12)
+        opened = _screen_xy(32,228,0)
+        sealed = _screen_xy(62,215,0)
+        _carton(mesh,opened[:2],(0.34,0.33,0.27),mats["tan"],mats["soil"],opening=True,folded=True)
+        _carton(mesh,sealed[:2],(0.48,0.48,0.48),mats["tan"],mats["soil"])
+        for center,width,height in ((sealed,0.48,0.48),):
+            x,y,_ = center
+            _box(mesh,(x+width/2,y,height*0.47),(0.006,width*0.30,0.077),mats["label"])
+        _box(mesh,(opened[0],opened[1]+0.165,0.12),(0.13,0.006,0.078),mats["label"])
+        for sx,sy,r,h,c in ((94,226,0.162,0.34,"white"),(75,235,0.101,0.22,"terracotta")):
+            x,y,_ = _screen_xy(sx,sy,0)
+            _lathe_pot(mesh,(x,y),0,h,r,mats[c],mats["soil"],sides=14,fill=0.85)
     elif name.endswith("28"):
         root = _screen_xy(63, 232, 0)
         _crate(
@@ -1479,6 +1464,18 @@ def make(owner, name, props, values, image, images, source_art=None):
             flower_color="yellow",
         )
     elif name.endswith(("27", "28")):
+        if name.endswith("27"):
+            paper = Image.new("RGBA",(24,24))
+            # Sample the broad uninterrupted kraft panel below the rear lid.
+            for yy in range(24):
+                for xx in range(24):
+                    u,v = xx/23,yy/23
+                    px,py = round(44+12*u),round(190+6*u+6*v)
+                    paper.putpixel((xx,yy),source.getpixel((px,py))[:3]+(255,))
+            images[mats["tan"]] = paper
+            images[mats["terracotta"]] = Image.new("RGBA",(1,1),(142,85,56,255))
+            images[mats["white"]] = Image.new("RGBA",(1,1),(204,204,195,255))
+            mats["label"] = _solid(images,name+"_kraft_label",(174,159,118))
         _add_boxed_supplies(mesh, name, mats)
     elif name.endswith(("29", "30")):
         _add_florist_bench(mesh, name, mats)
