@@ -229,7 +229,7 @@ def source_texture(name, values, image, images):
     return key
 
 
-def project_front(mesh, key, skip_materials):
+def project_front(mesh, key, skip_materials, height_limit=None):
     out = Mesh()
     for points, mat, uv in mesh.faces:
         a = np.asarray(points[1]) - points[0]
@@ -239,7 +239,8 @@ def project_front(mesh, key, skip_materials):
         if length < 1e-10:
             raise ValueError("degenerate jukebox surface")
         normal /= length
-        if mat not in skip_materials and float(normal @ CAMERA) > 0.04:
+        within_panel = height_limit is None or max(p[2] for p in points) < height_limit
+        if within_panel and mat not in skip_materials and float(normal @ CAMERA) > 0.04:
             projected = []
             for x, y, z in points:
                 px = 64 + 64 * (x - y)
@@ -289,22 +290,41 @@ def build_e(images, glass_key, solid_sides=False):
     x0, x1, y0, y1, z0, zmax = BOUNDS
     rounded_prism(m, x0, x1, y0, y1, 0.07, 0.825, 0.025, case)
     box(m, (x0 - 0.008, x1 + 0.008, y0 - 0.008, y1 + 0.008, 0, 0.11), wood)
-    # Real arched casing leaves a separate window aperture for the selector mechanism.
-    outer = arch_profile(0.40, 0.79, 1.165, 0.352, 10)
-    inner = arch_profile(0.345, 0.835, 1.165, 0.295, 10)
-    arch_frame(
-        m,
-        -0.405,
-        0.125,
-        outer,
-        inner,
-        cyan if solid_sides else trim,
-        cabinet,
-        None if solid_sides else glass_key,
-    )
-    pane = arch_profile(0.349, 0.832, 1.165, 0.298, 10)
-    arch_pane(m, 0.109, 0.115, pane, glass_key)
-    arch_pane(m, -0.408, -0.398, inner, rear)
+    if solid_sides:
+        # Real arched casing leaves a separate window aperture for the selector mechanism.
+        outer = arch_profile(0.40, 0.79, 1.165, 0.352, 10)
+        inner = arch_profile(0.345, 0.835, 1.165, 0.295, 10)
+        arch_frame(
+            m,
+            -0.405,
+            0.125,
+            outer,
+            inner,
+            cyan if solid_sides else trim,
+            cabinet,
+            None if solid_sides else glass_key,
+        )
+        pane = arch_profile(0.349, 0.832, 1.165, 0.298, 10)
+        arch_pane(m, 0.109, 0.115, pane, glass_key)
+        arch_pane(m, -0.408, -0.398, inner, rear)
+
+    else:
+        # The canopy rolls forward across the records, with a flat timber strip behind it.
+        hood=[(x0,0.815),(x0,1.495),(-0.25,1.495)]
+        for i in range(1,13):
+            angle=i*math.pi/24
+            hood.append((-0.25+0.386*math.sin(angle),1.104+0.391*math.cos(angle)))
+        hood.extend([(0.136,0.815)])
+        rail=material(images,"hood_rail",(48,39,33))
+        for i,((ax,az),(bx,bz)) in enumerate(zip(hood,hood[1:])):
+            surface=cabinet if i<2 else glass_key
+            target=(-(bz-az),0,bx-ax)
+            face_oriented(m,[(ax,-0.422,az),(bx,-0.422,bz),(bx,0.422,bz),(ax,0.422,az)],surface,
+                          target)
+            for y in (-0.422,0.422):
+                m.segment((ax,y,az),(bx,y,bz),0.011,rail,6)
+        for y in (-0.419,0.419):
+            face_oriented(m,[(px,y,pz) for px,pz in hood],glass_key,(0,y,0))
 
     # Record edges face the window while the common spindle runs across the cabinet.
     rack = Mesh()
@@ -315,13 +335,20 @@ def build_e(images, glass_key, solid_sides=False):
     ):
         record(rack, position, 0.118, 1.155, 0.171, 0.015, vinyl, color, 12)
     m.add(rack.transformed(90))
-    box(m, (-0.32, 0.067, -0.315, 0.315, 0.859, 0.927), cyan)
+    box(m, (-0.32, 0.067, -0.315, 0.315, 0.859 if solid_sides else 0.825, 0.927), cyan)
     for y in (-0.31, 0.29):
         box(m, (-0.163, -0.069, y, y + 0.028, 0.925, 1.171), record_rim)
-    box(m, (-0.415, -0.403, -0.281, 0.281, 0.27, 0.67), rear)
-    for index in range(6):
-        z = 0.39 + index * 0.032
-        box(m, (-0.418, -0.414, -0.21, 0.21, z, z + 0.009), black)
+    if solid_sides:
+        box(m, (-0.415, -0.403, -0.281, 0.281, 0.27, 0.67), rear)
+        for index in range(6):
+            z = 0.39 + index * 0.032
+            box(m, (-0.418, -0.414, -0.21, 0.21, z, z + 0.009), black)
+
+    else:
+        box(m, (x0-0.008, x0+0.002, -0.291, 0.291, 0.25, 0.69), rear)
+        for index in range(6):
+            z = 0.39 + index * 0.032
+            box(m, (x0-0.014, x0-0.007, -0.21, 0.21, z, z + 0.009), black)
 
     # Front selector display, hardware strip, title plaque and lower wood grille.
     box(m, (0.135, 0.153, -0.09, 0.13, 0.735, 0.80), black)
@@ -395,10 +422,10 @@ def make(owner, name, props, values, image, images, source_art=None):
     if props["Facing"] == "S":
         mesh = mesh.transformed(90)
     mesh = scale_height(mesh, 1.076)
-    mesh = project_front(mesh, source_key, {glass_key} | mechanism_finishes())
+    mesh = project_front(mesh, source_key, {glass_key, PREFIX+"hood_rail"} | mechanism_finishes(), height_limit=0.905)
     if mesh.triangles() > 5000:
         raise ValueError("Triangle budget exceeded: " + name)
     return (
         mesh,
-        "Rounded dark plastic jukebox with arched tinted selector window, five supported grooved vinyl records, front selector display and buttons, lower wooden grille/title panels, side equalizer and opposite speaker grille.",
+        "Rounded dark plastic jukebox with arched tinted selector window, seven spindle-mounted records, front selector display and buttons, lower wooden grille/title panels, side equalizer and opposite speaker grille.",
     )
