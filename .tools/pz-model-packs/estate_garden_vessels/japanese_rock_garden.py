@@ -200,6 +200,14 @@ def _rounded_pebble(mesh, comp, image, values, front_key, images, name, index):
     width, height = right - left, bottom - top
     if min(width, height) < 2:
         return
+    if name == "robin_garden02_4" and index >= 2:
+        image = image.copy()
+        pale = [image.getpixel(pt) for pt in comp["points"] if min(image.getpixel(pt)[:3]) > 145]
+        if pale:
+            replacement = sorted(pale,key=sum)[len(pale)//2]
+            for pt in comp["points"]:
+                if min(image.getpixel(pt)[:3]) < 120:
+                    image.putpixel(pt,replacement)
     aspect = height / width
     pixels = comp["points"]
     # Keep the crown aligned with the upper source outline on tall stones.
@@ -218,6 +226,10 @@ def _rounded_pebble(mesh, comp, image, values, front_key, images, name, index):
             profile = ((0,0.83),(0.20,1.0),(0.57,0.82),(0.84,0.56),(1.0,0.29))
         elif name.endswith("_8"):
             profile = ((0,0.94),(0.18,1.0),(0.49,0.84),(0.79,0.50),(1.0,0.20))
+        elif name.endswith("_5"):
+            profile = ((0,0.81),(0.22,1.0),(0.66,0.89),(0.91,0.62),(1,0.35))
+        elif name.endswith("_12"):
+            profile = ((0,0.84),(0.24,1.0),(0.67,0.78),(0.91,0.56),(1,0.30))
         elif name.endswith("_10"):
             profile = ((0,0.86),(0.22,1.0),(0.58,0.74),(0.84,0.46),(1.0,0.19))
     for tier, (z, radius) in enumerate(
@@ -328,7 +340,7 @@ def _rounded_pebble(mesh, comp, image, values, front_key, images, name, index):
 
     def facet(points, use_source=True):
         orientation = _cross(_sub(points[1], points[0]), _sub(points[2], points[0]))
-        if use_source and name in {"robin_garden02_1","robin_garden02_8","robin_garden02_10"} and boulder:
+        if use_source and variant in (1,4,5,8,10,12) and boulder:
             cx = sum(p[0] for p in rings[0])/count
             cy = sum(p[1] for p in rings[0])/count
             # Project the source onto the nearest of four upright planes.
@@ -342,7 +354,7 @@ def _rounded_pebble(mesh, comp, image, values, front_key, images, name, index):
                 for turn in range(direction):
                     dx,dy = dy,-dx
                 mapped.append(visible_uv((cx+dx,cy+dy,z)))
-            if variant in (8,10):
+            if variant in (4,5,8,10,12):
                 atlas_key = f"{front}_facet_{len(mesh.faces)}"
                 field = images[front]
                 texture = Image.new("RGBA",(24,24))
