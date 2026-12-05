@@ -27,6 +27,7 @@ SOURCE = {
 # The source-projected E bounds match the pre-existing measured cuboid envelope.
 E_BOUNDS = (-0.4145, 0.1855, -0.4718, 0.4776, 0.0, 1.86)
 S_BOUNDS = (-0.4718, 0.4776, -0.4145, 0.1855, 0.0, 1.86)
+TRAY_HEIGHTS = (0.455, 0.705, 0.955, 1.205, 1.455)
 _BOX_SERIAL = 0
 
 
@@ -123,6 +124,8 @@ def _box(mesh, bounds, material, images, values, projected=()):
         face_material = material
         if isinstance(material, dict):
             face_material = material.get(side, material["default"])
+        if "_outer_enamel" in face_material:
+            uv=[(0,0),(1,0),(1,1),(0,1)]
         mesh.face(points, face_material, uv)
 
 
@@ -230,13 +233,39 @@ def _build(name, values, image, images):
 
     wall = 0.032
     base_top = 0.235
+    exterior=PREFIX+name+"_outer_enamel"
+    side_crop=(8,47,16,69) if facing=="E" else (88,55,96,77)
+    swatch=image.crop(side_crop).convert("RGBA")
+    pixels=[p for p in swatch.getdata() if p[3]>220 and max(p[:3])<94]
+    paint=Image.new("RGBA",(8,8))
+    shade=sorted(sum(p[:3])//3 for p in pixels)[len(pixels)//2]
+    shade=min(46,max(32,shade))
+    paint.putdata([(shade+i%3-1,shade+i%3-1,shade+i%3,255) for i in range(64)])
+    images[exterior]=paint
     # Back, side, roof and floor slabs form an open-front carcass around a real cavity.
     if facing == "E":
-        add_box("rear carcass panel", (x0, x0 + wall, y0, y1, z0, z1), interior)
-        add_box("left carcass wall", (x0, x1, y0, y0 + wall, z0, z1), interior)
+        add_box("rear carcass panel", (x0, x0 + wall, y0, y1, z0, z1), {"default":interior,"x-":exterior})
+        add_box("left carcass wall", (x0, x1, y0, y0 + wall, z0, z1), {"default":interior,"y-":exterior})
     else:
-        add_box("rear carcass panel", (x0, x1, y0, y0 + wall, z0, z1), interior)
-        add_box("left carcass wall", (x0, x0 + wall, y0, y1, z0, z1), interior)
+        add_box("rear carcass panel", (x0, x1, y0, y0 + wall, z0, z1), {"default":interior,"y-":exterior})
+        add_box("left carcass wall", (x0, x0 + wall, y0, y1, z0, z1), {"default":interior,"x-":exterior})
+    for z,h,color in ((0.040,0.018,magenta),(1.81,0.026,casing)):
+        if facing=="E":
+            bounds=(x0,x1,y0-0.004,y0,z,z+h)
+        else:
+            bounds=(x0-0.004,x0,y0,y1,z,z+h)
+        add_box("side trim",bounds,color)
+    def back_panel(width,lower,upper,depth0,depth1,finish):
+        if facing=="E":
+            bounds=(x0-depth1,x0-depth0,-width,width,lower,upper)
+        else:
+            bounds=(-width,width,y0-depth1,y0-depth0,lower,upper)
+        add_box("rear access panel",bounds,finish)
+    access=exterior+"_access"
+    images[access]=Image.new("RGBA",(4,4),(shade+9,shade+8,shade+8,255))
+    back_panel(0.31,0.14,0.72,0,0.006,access)
+    for j in range(7):
+        back_panel(0.23,0.32+j*0.036,0.331+j*0.036,0.006,0.011,exterior)
     side_face = ("y+",) if facing == "E" else ("x+",)
     side_materials = {"default": interior, side_face[0]: source_key}
     vent_z0, vent_z1 = 0.14, 0.27
@@ -376,7 +405,7 @@ def _build(name, values, image, images):
     pane_z0 = max(base_top + 0.035, pane_z0)
     pane_z1 = min(z1 - 0.12, pane_z1)
     glass = _source_glass(
-        image, (46, 70, 73, 90), PREFIX + name + "_tinted_glass", images, alpha=54
+        image, (46, 70, 73, 90), PREFIX + name + "_tinted_glass", images, alpha=19
     )
     if facing == "E":
         pane_bounds = (front - 0.025, front - 0.014, pane_lo, pane_hi, pane_z0, pane_z1)
@@ -389,8 +418,7 @@ def _build(name, values, image, images):
     mesh.add(pane)
     parts.append(("tinted display glazing", pane))
 
-    # Keep the four shelf lips visible through the tinted front.
-    shelf_levels = (1.38, 1.12, 0.88, 0.63)
+    shelf_levels = reversed(TRAY_HEIGHTS)
     inner_width = (pane_lo + 0.01, pane_hi - 0.01)
     for index, level in enumerate(shelf_levels):
         shelf = Mesh()
@@ -729,5 +757,5 @@ def make(owner, name, props, values, image, images, source_art=None):
         raise ValueError(f"triangle budget exceeded for {name}: {mesh.triangles()}")
     return (
         mesh,
-        "Floor-supported display machine with source-fitted casing, shelves, tinted glazing, controls, venting and an open delivery recess; Surface=74 remains interaction metadata because IsSurfaceOffset is absent",
+        "Floor-supported display machine with source-fitted casing, five product trays, tinted glazing, controls, venting and an open delivery recess; Surface=74 remains interaction metadata because IsSurfaceOffset is absent",
     )

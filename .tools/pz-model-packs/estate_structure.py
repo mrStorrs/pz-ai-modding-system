@@ -24,7 +24,7 @@ from source_assets import tiledefs
 
 OWNER = "Estate 39"
 GROUPS = {
-    "robin_furniture_light01": (1, 3),
+    "robin_furniture_light01": (1, 3, 13, 15),
     "robin_cooking01": (30, 31, 36, 37, 38, 39),
     "robin_furniture01": (9, 11, 13, 15, 17, 19, 43, 45, 49, 51, 53, 55, *LOCKER_CONTENT_INDICES),
     "robin_roof01": (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 17, 18, 19, 22, 23, 26, 27, 28, 29, 33, 43, 44),

@@ -1,4 +1,4 @@
-"""Removable MA-VM01 drink stock, mapped from the two container overlays."""
+"""Removable MA-VM drink stock, mapped from the two container overlays."""
 
 from statistics import median
 
@@ -8,10 +8,14 @@ from model_geometry import Mesh
 
 
 def make(owner, name, props, values, image, images, source_art=None):
-    if owner != "Estate 39" or name not in ("robin_furniture_light01_1","robin_furniture_light01_3"):
+    if owner != "Estate 39" or name not in ("robin_furniture_light01_1","robin_furniture_light01_3","robin_furniture_light01_13","robin_furniture_light01_15"):
         return None
-    from estate_furnishings.light_vending_vm01 import TRAY_HEIGHTS
-    south = name.endswith("_3")
+    blue = name.endswith(("_13","_15"))
+    if blue:
+        from estate_garden_vessels.light01_12 import TRAY_HEIGHTS
+    else:
+        from estate_furnishings.light_vending_vm01 import TRAY_HEIGHTS
+    south = name.endswith(("_3","_15"))
     flat,_,_=rectify(image,*values[4:6],0.5 if south else -0.5,160)
     flat=flat.crop(flat.getbbox())
     mesh=Mesh()
@@ -28,8 +32,8 @@ def make(owner, name, props, values, image, images, source_art=None):
             label=f"{name}_drink_{tier}_{col}"
             images[label]=patch
             y=-0.248+0.134*(4-col)
-            x=0.091
-            foot=z+0.022
+            x=0.083 if blue else 0.091
+            foot=z+(0.012 if blue else 0.022)
             start=len(mesh.faces)
             mesh.frustum(x,y,foot,0.056,0.061,0.008,silver,10)
             mesh.frustum(x,y,foot+0.008,0.061,0.061,0.162,label,10)
@@ -43,4 +47,4 @@ def make(owner, name, props, values, image, images, source_art=None):
                 mesh.faces[i]=(points,label,[(u0,1),(u1,1),(u1,0),(u0,0)])
     if south:
         mesh=mesh.transformed(90)
-    return mesh,"Five rows of labeled, rimmed beverage cans on the five MA-VM01 display trays."
+    return mesh,"Five rows of labeled, rimmed beverage cans on the five MA-VM display trays."
