@@ -181,7 +181,16 @@ def _build_s(name, canvas, images):
         if samples
         else (224, 224, 218)
     )
-    images[plain] = Image.new("RGBA", (8, 8), (*base, 255))
+    # Sample the lower side panel in isometric coordinates to carry its worn paint around the case.
+    panel = Image.new("RGBA", (20, 26), (*base, 255))
+    for v in range(panel.height):
+        for u in range(panel.width):
+            x = 96 + u if name == CANONICAL else 31 - u
+            y = 157 + v - u // 2
+            pixel = canvas.getpixel((x, y))
+            if pixel[3] == 255 and min(pixel[:3]) > 80 and max(pixel[:3]) - min(pixel[:3]) < 45:
+                panel.putpixel((u, v), pixel)
+    images[plain] = panel
     images[marked] = _field(canvas, marked, (224, 224, 218), mark_pixels)
     images[trim] = _field(
         canvas,
@@ -266,12 +275,12 @@ def _build_s(name, canvas, images):
     )
 
     # Actual source-visible cartons, jars, and vials sit on their shelf surfaces.
-    for i, u in enumerate((34, 40)):
+    for i, u in enumerate((35, 40)):
         pos = _front_point(u, 105, 0.075)
         h = 0.18 + 0.012 * (i % 2)
         x, y, z = pos
         _box(
-            mesh, (x - 0.021, x + 0.021, y - 0.032, y + 0.032, 1.32, 1.32 + h), contents
+            mesh, (x - 0.021, x + 0.021, y - 0.032, y + 0.032, 1.32, 1.32 + h - 0.018), contents
         )
         _box(
             mesh,
@@ -281,7 +290,7 @@ def _build_s(name, canvas, images):
     for u in (48, 54, 60, 66, 72, 78):
         x, y, z = _front_point(u, 105, 0.075)
         _bottle(mesh, (x, y, 1.32 + 0.19 / 2), 0.024, 0.028, 0.19, contents, cap)
-    for i, u in enumerate((34, 44, 54, 64, 74)):
+    for i, u in enumerate((36, 44, 54, 64, 74)):
         x, y, z = _front_point(u, 128, 0.075)
         _bottle(mesh, (x, y, 0.89 + 0.22 / 2), 0.039, 0.043, 0.22, contents, cap)
     for i, u in enumerate((35, 40, 45, 50, 55, 60, 65, 70, 75, 80)):
@@ -341,6 +350,10 @@ def make(owner, name, props, values, image, images, source_art=None):
             ([(y, x, z) for x, y, z in reversed(points)], material, uv[::-1])
             for points, material, uv in mesh.faces
         ]
+        mesh.face_normals = {
+            i: [(ny, nx, nz) for nx, ny, nz in reversed(normals)]
+            for i, normals in mesh.face_normals.items()
+        }
     _fit_projected_bounds(mesh)
     _mapped_materials(mesh, projected)
     description = "Floor-standing medicine cabinet with a glazed stocked display, two supported shelves, lower door, printed side emblem, rear service hatch, and vented base"
