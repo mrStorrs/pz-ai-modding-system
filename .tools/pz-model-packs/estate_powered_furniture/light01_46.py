@@ -1,7 +1,7 @@
 """Finite source-shaped Ro-Miku GLC counter and its illuminated display."""
 
 import math
-import random
+import numpy as np
 from PIL import Image
 
 from model_geometry import Mesh
@@ -12,19 +12,18 @@ SURFACE_Z = 17 * 2.4494896 / 96
 PROJECTION_RADIUS = math.sqrt(64 * 64 + 32 * 32 + 78.383666 * 78.383666)
 
 
-def material(images, name, rgb, seed=0, size=16, variation=3):
+def material(images, name, rgb, source):
     key = PREFIX + name
     if key not in images:
-        rng = random.Random(seed + sum(ord(ch) for ch in name))
-        image = Image.new("RGBA", (size, size))
-        for y in range(size):
-            for x in range(size):
-                n = rng.randrange(-variation, variation + 1)
-                image.putpixel(
-                    (x, y),
-                    tuple(max(0, min(255, value + n)) for value in rgb) + (255,),
-                )
-        images[key] = image
+        pixels = np.asarray(source).astype(np.int32)
+        difference = np.sum((pixels[:, :, :3] - rgb) ** 2, axis=2)
+        difference[pixels[:, :, 3] < 180] = 200000
+        windows = np.lib.stride_tricks.sliding_window_view(difference, (6, 6))
+        y, x = np.unravel_index(windows.mean(axis=(-1, -2)).argmin(), windows.shape[:2])
+        sample = pixels[y:y + 6, x:x + 6, :3].copy()
+        sample[difference[y:y + 6, x:x + 6] > 4000] = rgb
+        finish = rgb + (sample - sample.mean(axis=(0, 1))) * 0.75
+        images[key] = Image.fromarray(np.clip(finish, 0, 255).astype(np.uint8)).convert("RGBA")
     return key
 
 
@@ -321,7 +320,7 @@ def extract_orb(full, center, radius, key, images):
             ):
                 candidates.append((x, y))
     if not candidates:
-        return material(images, key, (28, 139, 153))
+        return material(images, key, (28, 139, 153), full)
     tex = Image.new("RGBA", (size, size))
     for ty in range(size):
         v = (ty + 0.5) / size
@@ -377,6 +376,13 @@ def stone_faces(mesh, bounds, source, material, images):
         images[key] = texture
         points, _, _ = mesh.faces[index]
         mesh.faces[index] = (points, key, texture_uv)
+        opposite_points = mesh.faces[index - 1][0]
+        # Keep the stone grain upright on the opposing vertical face.
+        z_low = bounds[4]
+        axis_index = 0 if abs(opposite_points[0][0] - opposite_points[2][0]) > 0.001 else 1
+        low = min(p[axis_index] for p in opposite_points)
+        opposite_uv = [(float(p[axis_index] > low), float(p[2] == z_low)) for p in opposite_points]
+        mesh.faces[index - 1] = opposite_points, key, opposite_uv
 
 
 def make(owner, name, props, values, image, images, source_art=None):
@@ -386,34 +392,33 @@ def make(owner, name, props, values, image, images, source_art=None):
     }:
         return None
     suffix = name.rsplit("_", 1)[1]
-    ident = 4600 + int(suffix)
     full = restore_canvas(values, image)
 
-    stone = material(images, suffix + "_counter_stone", (98, 92, 86), ident, 32, 7)
+    stone = material(images, suffix + "_counter_stone", (98, 92, 86), image)
     stone_dark = material(
-        images, suffix + "_counter_shadow", (69, 67, 64), ident + 1, 16, 4
+        images, suffix + "_counter_shadow", (69, 67, 64), image
     )
     walnut = material(
-        images, suffix + "_counter_wood", (157, 121, 77), ident + 2, 24, 7
+        images, suffix + "_counter_wood", (157, 121, 77), image
     )
     edgewood = material(
-        images, suffix + "_counter_edge", (190, 157, 115), ident + 3, 16, 4
+        images, suffix + "_counter_edge", (190, 157, 115), image
     )
-    topdark = material(images, suffix + "_counter_top", (35, 34, 34), ident + 4, 16, 3)
-    frame = material(images, suffix + "_frame_charcoal", (58, 57, 55), ident + 5, 16, 2)
-    red = material(images, suffix + "_orbit_red", (200, 55, 50), ident + 6, 16, 5)
-    gold = material(images, suffix + "_orb_gold", (230, 175, 65), ident + 7, 16, 5)
-    silver = material(images, suffix + "_hardware", (176, 189, 188), ident + 8, 16, 6)
-    page = material(images, suffix + "_paper", (203, 199, 175), ident + 9, 16, 5)
+    topdark = material(images, suffix + "_counter_top", (35, 34, 34), image)
+    frame = material(images, suffix + "_frame_charcoal", (58, 57, 55), image)
+    red = material(images, suffix + "_orbit_red", (200, 55, 50), image)
+    gold = material(images, suffix + "_orb_gold", (230, 175, 65), image)
+    silver = material(images, suffix + "_hardware", (176, 189, 188), image)
+    page = material(images, suffix + "_paper", (203, 199, 175), image)
     burgundy = material(
-        images, suffix + "_book_burgundy", (122, 30, 53), ident + 10, 16, 5
+        images, suffix + "_book_burgundy", (122, 30, 53), image
     )
-    navy = material(images, suffix + "_book_navy", (39, 64, 111), ident + 11, 16, 5)
-    teal = material(images, suffix + "_book_teal", (41, 111, 104), ident + 12, 16, 5)
+    navy = material(images, suffix + "_book_navy", (39, 64, 111), image)
+    teal = material(images, suffix + "_book_teal", (41, 111, 104), image)
     teal_dark = material(
-        images, suffix + "_book_teal_dark", (26, 78, 74), ident + 14, 16, 5
+        images, suffix + "_book_teal_dark", (26, 78, 74), image
     )
-    brown = material(images, suffix + "_book_brown", (135, 82, 56), ident + 13, 16, 6)
+    brown = material(images, suffix + "_book_brown", (135, 82, 56), image)
     orb_big = extract_orb(
         full,
         (66, 161) if suffix == "47" else (45, 159),
@@ -453,13 +458,13 @@ def make(owner, name, props, values, image, images, source_art=None):
         stack = (-0.012, 0.285)
         red_books = (0.124, 0.214)
         navy_book = (0.126, 0.141)
-        brown_book = (0.147, 0.307)
+        brown_book = (0.147, 0.339)
     else:
         large, small, ring_plane = (-0.208, 0.088, 0.78), (-0.058, -0.026, 0.96), "yz"
         stack = (0.285, -0.014)
         red_books = (0.217, 0.216)
         navy_book = (0.143, 0.211)
-        brown_book = (0.311, 0.213)
+        brown_book = (0.342, 0.213)
     side = 1 if suffix == "47" else 0
     sphere_front = (0.0, 0.018, 0.0) if side else (0.018, 0.0, 0.0)
     hoop(m, add3(large, sphere_front), 0.157, 0.012, red, plane=ring_plane)
@@ -600,8 +605,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     )
     placed_book(
         m,
-        red_books[0] - 0.095,
-        red_books[1] + 0.006,
+        red_books[0] + (0 if side else 0.055),
+        red_books[1] + (0.055 if side else 0),
         z0,
         facing,
         book_box,
@@ -628,9 +633,9 @@ def make(owner, name, props, values, image, images, source_art=None):
     )
     placed_book(
         m,
-        navy_book[0] - 0.012,
-        navy_book[1],
-        z0 + 0.369,
+        navy_book[0] - (0 if side else 0.014),
+        navy_book[1] - (0.014 if side else 0),
+        z0 + 0.370,
         facing,
         flat_book,
         0.18,
