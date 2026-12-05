@@ -1,7 +1,5 @@
 """Source-fitted Ro-Miku Pub-L pendant sign and wall-mounted arm."""
 
-import math
-
 from PIL import Image, ImageEnhance
 
 from model_geometry import Mesh
@@ -61,7 +59,7 @@ def source_wood(canvas, key, box, images):
                 source[x, y] = source[px, py]
             else:
                 source[x, y] = (r, g, b, 255)
-    crop = ImageEnhance.Brightness(crop).enhance(1.25)
+    crop = ImageEnhance.Brightness(crop).enhance(1.08)
     if key not in images:
         images[key] = crop
     return key
@@ -72,7 +70,7 @@ def source_sign(canvas, key, box, images):
         crop = canvas.crop(box).convert("RGBA")
         base = Image.new("RGBA", crop.size, (34, 37, 36, 255))
         base.alpha_composite(crop)
-        images[key] = ImageEnhance.Brightness(base).enhance(1.26)
+        images[key] = ImageEnhance.Brightness(base).enhance(1.08)
     return key
 
 
@@ -85,7 +83,7 @@ def source_tint(canvas, key, box, images, color, brightness=1.0):
     return key
 
 
-def prism(mesh, uv_poly, y_front, thickness, material, back_material, uv_box=None):
+def prism(mesh, uv_poly, y_front, thickness, material, back_material, uv_box=None, edge_material=None):
     """Close an XZ-plane polygon with its source-facing side pointing +Y."""
     x0 = min(u for u, _ in uv_poly) if uv_box is None else uv_box[0]
     v0 = min(v for _, v in uv_poly) if uv_box is None else uv_box[1]
@@ -97,10 +95,12 @@ def prism(mesh, uv_poly, y_front, thickness, material, back_material, uv_box=Non
     front = [xyz(u, v, y_front) for u, v in uv_poly]
     back = [xyz(u, v, y_front - thickness) for u, v in uv_poly]
     mesh.face(front, material, uv)
-    mesh.face(back[::-1], back_material, uv[::-1])
+    # Swap the printed corners across the sloped panel so reverse lettering reads correctly.
+    back_uv = [uv[i] for i in (1, 0, 3, 2)] if edge_material else uv
+    mesh.face(back[::-1], back_material, back_uv[::-1])
     for i in range(len(front)):
         j = (i + 1) % len(front)
-        mesh.face([front[i], back[i], back[j], front[j]], back_material)
+        mesh.face([front[i], back[i], back[j], front[j]], edge_material or back_material)
 
 
 def add_source_rod(mesh, a, b, radius, material, y=0.30, sides=8):
@@ -145,6 +145,8 @@ def make(owner, name, props, values, image, images, source_art=None):
         if key not in images:
             images[key] = Image.new("RGBA", (16, 16), (*rgb, 255))
 
+    images[darkwood] = ImageEnhance.Brightness(images[beam_mat]).enhance(0.78)
+    images[blue] = canvas.crop((53, 108, 56, 112)).convert("RGB").convert("RGBA")
     mesh = Mesh()
 
     # The west-wall plate and the arm are joined at the wall edge. The visible
@@ -157,7 +159,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     # The hanging panel is a closed finite slab. Its face carries the exact
     # observed cyan frame and dark printed sign; rails below add real relief.
     panel = [(20, 66), (47, 79), (47, 105), (20, 92)]
-    prism(mesh, panel, 0.395, 0.055, sign, black, (19, 64, 49, 108))
+    prism(mesh, panel, 0.395, 0.055, sign, sign, (19, 64, 49, 108), black)
 
     # Two dark hanger straps join the arm underside to the board crown.
     add_source_rod(mesh, (27.5, 61), (27.5, 70), 0.009, black, 0.40)
@@ -174,34 +176,12 @@ def make(owner, name, props, values, image, images, source_art=None):
     # The fine right-hand strand is a cord with individually supported beads.
     cord_x = 55.4
     add_source_rod(mesh, (cord_x, 75.3), (cord_x, 108), 0.0042, teal, 0.395, 6)
-    for index, v in enumerate((77, 81, 85, 89, 93, 97, 101)):
+    for v in (77, 81, 85, 89, 93, 97, 101):
         x, y, z = xyz(cord_x, v, 0.395)
-        link = Mesh()
-        link.torus(0, 0, 0, 0.011, 0.0035, pale, 8, 4)
-        for points, material, uv in link.faces:
-            if index % 2:
-                transformed = [(x + a, y - c, z + b) for a, b, c in points]
-            else:
-                transformed = [(x + c, y + a, z + b) for a, b, c in points]
-            mesh.face(transformed, material, uv)
+        mesh.ellipsoid(x, y, z, 0.010, 0.010, 0.014, pale, 6, 3)
 
     globe = xyz(54.5, 109.5, 0.395)
     mesh.ellipsoid(*globe, 0.040, 0.030, 0.069, blue, 12, 5)
-    lip = PREFIX + "glaze_reflection"
-    images[lip] = Image.new("RGBA", (4, 4), (131, 204, 204, 255))
-    for theta in (-0.65, 0.50, 2.39):
-        profile = []
-        for i in range(7):
-            angle = -1.38 + 2.76 * i / 6
-            profile.append(
-                (
-                    globe[0] + 0.040 * math.cos(angle) * math.cos(theta),
-                    globe[1] + 0.031 * math.cos(angle) * math.sin(theta),
-                    globe[2] + 0.069 * math.sin(angle),
-                )
-            )
-        for a, b in zip(profile, profile[1:]):
-            mesh.segment(a, b, 0.0034, lip, 5)
     drop_top = xyz(54.8, 113.2, 0.39)
     mesh.segment(drop_top, xyz(54.8, 115.0, 0.39), 0.009, red, 6)
     tassel = [(53.5, 114), (57.5, 114), (57.3, 123), (54.5, 124)]
