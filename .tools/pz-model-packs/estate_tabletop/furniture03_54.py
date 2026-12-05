@@ -137,22 +137,13 @@ def make(owner, name, props, values, image, images, source_art=None):
         or props.get("GroupName") != "Ro-Miku SGT-MT"
     ):
         raise ValueError(f"Unexpected source identity for {name}")
-    source_keys = {
-        "front": PREFIX + name + "_front_source",
-        "side": PREFIX + name + "_side_source",
-        "top": PREFIX + name + "_top_source",
-    }
-    for role, exposure in (("front", 1.25), ("side", 1.0), ("top", 1.08)):
-        key = source_keys[role]
-        if key not in images:
-            source_image = image.convert("RGBA").copy()
-            if exposure != 1.0:
-                table = [min(255, round(c * exposure)) for c in range(256)]
-                rgb = source_image.convert("RGB").point(table * 3)
-                rgb.putalpha(source_image.getchannel("A"))
-                source_image = rgb
-            images[key] = source_image
-    teal = solid(images, "teal", (33, 112, 107))
+    top_art = PREFIX + name + "_top_source"
+    images[top_art] = image.convert("RGBA")
+    sample_x = 68 if name.endswith("_54") else 24
+    patch = image.crop((sample_x, 66, sample_x + 8, 74)).convert("RGBA")
+    teal = PREFIX + name + "_enamel"
+    images[teal] = patch
+    vent = solid(images, "vent-recess", (32, 30, 30))
     bright = solid(images, "top-bright-metal", (205, 205, 205))
     edge = solid(images, "dark-metal", (75, 72, 71))
     steel = solid(images, "caster-steel", (138, 134, 133))
@@ -164,7 +155,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         0.038,
         0.12,
         0.161,
-        0.765,
+        0.786,
         0.79,
         0.8749,
     )
@@ -172,7 +163,6 @@ def make(owner, name, props, values, image, images, source_art=None):
     side_axis = "y" if front_axis == "x" else "x"
     f = x1 - post if front_axis == "x" else y1 - post
     s = y1 - post if side_axis == "y" else x1 - post
-    source_front_face = 5 if front_axis == "x" else 3
     source_side_face = 3 if side_axis == "y" else 5
     m = Mesh()
 
@@ -190,8 +180,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         ),
         teal,
         {
-            source_front_face: source_keys["front"],
-            source_side_face: source_keys["side"],
+            source_side_face: vent,
         },
     )
 
@@ -204,16 +193,16 @@ def make(owner, name, props, values, image, images, source_art=None):
     box(m, (x0, x0 + post, y0 + post - 0.001, y1 - post + 0.001, z_rail, 0.16), teal)
     box(m, (x1 - post, x1, y0 + post - 0.001, y1 - post + 0.001, z_rail, 0.16), teal)
 
-    # Two white pull bars and their short mounting posts sit on the source-facing drawer plane.
+    # Three white pull bars and their short mounting posts sit on the source-facing drawer plane.
     if front_axis == "x":
-        a, b = y0 + post + 0.085, y1 - post - 0.085
+        a, b = y0 + post + 0.018, y1 - post - 0.018
 
         def pull(z):
             for y in (a, b):
                 m.segment((f + 0.000, y, z), (f + 0.024, y, z), 0.006, bright, 8)
-            m.segment((f + 0.024, a, z), (f + 0.024, b, z), 0.009, bright, 10)
+            m.segment((f + 0.024, a, z), (f + 0.024, b, z), 0.019, bright, 10)
 
-        for z in (0.625, 0.485):
+        for z in (0.755, 0.615, 0.475):
             pull(z)
         for z in (0.435, 0.575):
             box(
@@ -222,14 +211,14 @@ def make(owner, name, props, values, image, images, source_art=None):
                 edge,
             )
     else:
-        a, b = x0 + post + 0.085, x1 - post - 0.085
+        a, b = x0 + post + 0.018, x1 - post - 0.018
 
         def pull(z):
             for x in (a, b):
                 m.segment((x, f + 0.000, z), (x, f + 0.024, z), 0.006, bright, 8)
-            m.segment((a, f + 0.024, z), (b, f + 0.024, z), 0.009, bright, 10)
+            m.segment((a, f + 0.024, z), (b, f + 0.024, z), 0.019, bright, 10)
 
-        for z in (0.625, 0.485):
+        for z in (0.755, 0.615, 0.475):
             pull(z)
         for z in (0.435, 0.575):
             box(
@@ -250,7 +239,7 @@ def make(owner, name, props, values, image, images, source_art=None):
     else:
         lattice(m, q0, q1, pz0, pz1, "x", s + 0.0029, "x", edge)
 
-    prism(m, x0, x1, y0, y1, z_cap - 0.004, z_top, 0.018, edge, source_keys["top"])
+    prism(m, x0, x1, y0, y1, z_cap - 0.004, z_top, 0.018, edge, top_art)
 
     # Four caster wheels have steel forks and bearing supports and touch Z=0.
     wheel_r = 0.038
@@ -272,28 +261,18 @@ def make(owner, name, props, values, image, images, source_art=None):
                 (cx, cy - 0.024, z_wheel), (cx, cy + 0.024, z_wheel), 0.012, steel, 8
             )
             for dy in (-0.024, 0.024):
-                m.segment(
-                    (cx - 0.024, cy + dy, 0.042),
-                    (cx + 0.024, cy + dy, 0.042),
-                    0.006,
-                    steel,
-                    8,
-                )
+                box(m, (cx-0.012,cx+0.012,cy+dy-0.004,cy+dy+0.004,
+                        z_wheel-0.004,0.071), steel)
         else:
             grounded_wheel(m, cx, cy, "x", wheel_r, rubber)
             m.segment(
                 (cx - 0.024, cy, z_wheel), (cx + 0.024, cy, z_wheel), 0.012, steel, 8
             )
             for dx in (-0.024, 0.024):
-                m.segment(
-                    (cx + dx, cy - 0.024, 0.042),
-                    (cx + dx, cy + 0.024, 0.042),
-                    0.006,
-                    steel,
-                    8,
-                )
+                box(m, (cx+dx-0.004,cx+dx+0.004,cy-0.012,cy+0.012,
+                        z_wheel-0.004,0.071), steel)
         m.segment((cx, cy, z_rail + 0.005), (cx, cy, 0.065), 0.008, steel, 8)
 
-    map_source_faces(m, values, set(source_keys.values()))
-    desc = "Teal rolling workshop tool counter with two handled drawers, dark perforated side, chamfered metal cap, four joined caster supports and grounded wheels"
+    map_source_faces(m, values, {top_art})
+    desc = "Teal rolling workshop tool counter with three drawer pulls, dark perforated side, chamfered metal cap, four joined caster supports and grounded wheels"
     return m, desc
