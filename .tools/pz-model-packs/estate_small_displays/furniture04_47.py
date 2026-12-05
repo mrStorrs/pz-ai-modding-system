@@ -456,6 +456,7 @@ def make(owner, name, props, values, image, images, source_art=None):
                     patch.putpixel((x,y),(*palette[finish],255))
         images[f"{PREFIX}_{finish}"]=patch
     mesh = _build(images, source, alpha, name)
+    mesh = mesh.transformed(dz=-2.4494896 / 96)
     return (
         mesh,
         "stacked medical/reference books, two walnut record volumes, planted square pot, open pencil cup, and two stoppered laboratory bottles",
