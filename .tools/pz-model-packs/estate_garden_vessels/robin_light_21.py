@@ -117,7 +117,9 @@ def add_screen_box(
 
 def add_screen_prism(mesh, outline, x_front, depth, material):
     front = [projected_point(u, v, x_front) for u, v in outline]
-    back = [projected_point(u, v, x_front - depth) for u, v in outline]
+    if sum(a[1] * b[2] - a[2] * b[1] for a, b in zip(front, front[1:] + front[:1])) < 0:
+        front.reverse()
+    back = [(x - depth, y, z) for x, y, z in front]
     mesh.face(front, material)
     mesh.face(list(reversed(back)), material)
     for i in range(len(outline)):
@@ -193,13 +195,15 @@ def make(owner, name, props, values, image, images, source_art=None):
     shelf_z = 1.594
     shelf_x0, shelf_x1 = -0.5, -0.35
     shelf_y0, shelf_y1 = -0.50, 0.344
-    mesh.box(shelf_x0, shelf_x1, shelf_y0, shelf_y1, shelf_z - 0.050, shelf_z, teal)
+    mesh.box(shelf_x0, shelf_x1, shelf_y0, shelf_y1, shelf_z - 0.026, shelf_z, teal)
 
     # The pale lower rack is a shallow supported shelf, not a deep solid cabinet.
     rack_x_back, rack_x_front = -0.50, -0.24
     rack_y0, rack_y1 = -0.44, 0.42
     deck_z = 1.47
-    mesh.box(rack_x_back, rack_x_front, rack_y0, rack_y1, deck_z - 0.018, deck_z, white)
+    mesh.box(rack_x_back, rack_x_back + 0.023, rack_y0, rack_y1, deck_z - 0.018, deck_z, white)
+    for y in np.linspace(rack_y0, rack_y1 - 0.012, 9):
+        mesh.box(rack_x_back, rack_x_front, y, y + 0.012, deck_z - 0.014, deck_z, white)
     mesh.box(
         rack_x_front - 0.015,
         rack_x_front,
@@ -240,6 +244,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     mesh.box(
         -0.38, -0.34, rack_y0 + 0.025, rack_y1 - 0.018, rail_z, rail_z + 0.024, metal
     )
+    for y in (rack_y0 + 0.032, rack_y1 - 0.035):
+        mesh.box(rack_x_back, -0.365, y, y + 0.015, rail_z + 0.003, rail_z + 0.021, metal)
     for i, u in enumerate((25, 31, 37, 43, 49)):
         x = -0.35 - (i % 2) * 0.014
         _, y, z = projected_point(u, 89 + i * 0.7, x)
@@ -269,40 +275,16 @@ def make(owner, name, props, values, image, images, source_art=None):
         white,
     )
 
-    # The two tan hanging pieces taper below their attachment points.
-    for u, v, w, h in ((35, 127.5, 10.0, 25), (50, 121.5, 15.0, 23)):
-        x_front = -0.18
-        outline = (
-            (u - w * 0.40, v - h * 0.50),
-            (u + w * 0.40, v - h * 0.50),
-            (u + w * 0.50, v - h * 0.10),
-            (u + w * 0.36, v + h * 0.38),
-            (u + w * 0.12, v + h * 0.50),
-            (u - w * 0.30, v + h * 0.39),
-            (u - w * 0.50, v - h * 0.02),
-        )
-        add_screen_prism(mesh, outline, x_front, 0.030, tan)
-        bag_top = projected_point(u, v - h * 0.48, x_front)
-        mount = (shelf_x1, bag_top[1], shelf_z - 0.050)
-        mesh.segment(mount, bag_top, 0.006, metal, sides=8)
-
-    # A pale narrow hanging piece remains visible between the tan forms.
-    pale_u, pale_v, pale_width, pale_height = 42, 124, 8.0, 21.0
-    pale_outline = (
-        (pale_u - 0.38 * pale_width, pale_v - 0.50 * pale_height),
-        (pale_u + 0.38 * pale_width, pale_v - 0.50 * pale_height),
-        (pale_u + 0.50 * pale_width, pale_v - 0.15 * pale_height),
-        (pale_u + 0.38 * pale_width, pale_v + 0.30 * pale_height),
-        (pale_u + 0.12 * pale_width, pale_v + 0.50 * pale_height),
-        (pale_u - 0.24 * pale_width, pale_v + 0.42 * pale_height),
-        (pale_u - 0.50 * pale_width, pale_v + 0.08 * pale_height),
-        (pale_u - 0.46 * pale_width, pale_v - 0.32 * pale_height),
-    )
-    pale_front = -0.22
-    add_screen_prism(mesh, pale_outline, pale_front, 0.024, white)
-    pale_top = projected_point(pale_u, pale_v - pale_height * 0.48, pale_front)
-    pale_mount = (shelf_x1, pale_top[1], shelf_z - 0.050)
-    mesh.segment(pale_mount, pale_top, 0.006, metal, sides=8)
+    for u, v, width, length, finish in (
+        (34, 123, 5, 16, tan), (41, 119, 6, 18, white),
+        (50, 116, 9, 19, tan), (58, 114, 3, 14, metal)
+    ):
+        outline = ((u - 0.9, v), (u + 0.9, v), (u + width / 2, v + 4),
+                   (u + width * 0.40, v + length - 2), (u, v + length),
+                   (u - width * 0.40, v + length - 2), (u - width / 2, v + 4))
+        add_screen_prism(mesh, outline, rack_x_front, 0.017, finish)
+        top = projected_point(u, v, rack_x_front)
+        mesh.segment(top, (top[0], top[1], deck_z), 0.012, finish, sides=8)
 
     # The pale hanging fitting has a narrow handle and three source-visible tines.
     fork_u = 26
@@ -313,6 +295,8 @@ def make(owner, name, props, values, image, images, source_art=None):
         (fork_u - 1.1, 128),
     )
     add_screen_prism(mesh, fork_handle, rack_x_front, 0.024, white)
+    fork_top = projected_point(fork_u, 113, rack_x_front)
+    mesh.segment(fork_top, (fork_top[0], fork_top[1], deck_z), 0.010, white, sides=8)
     for du in (-1.6, 0.0, 1.6):
         end = projected_point(fork_u + du, 140, rack_x_front)
         start = projected_point(fork_u + du * 0.6, 128, rack_x_front)
