@@ -212,5 +212,405 @@ tileGeometry
 				Translucent = true,
 			}
 		}
+
+		tile
+		{
+			xy = 0x2,
+
+			box
+			{
+				translate = 288x0x-4848,
+				rotate = 0x-899802x0,
+				min = -10x0x-5000,
+				max = 10x16868x5000,
+			}
+box
+			{
+				translate = 288x0x-4848,
+				rotate = 0x-899802x0,
+				min = -150x6380x2730,
+				max = 150x15321x2870,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+
+		tile
+		{
+			xy = 1x2,
+
+			box
+			{
+				translate = 289x7684x-4826,
+				rotate = 0x-899802x0,
+				min = -10x0x-5000,
+				max = 10x16868x5000,
+			}
+box
+			{
+				translate = 289x7684x-4826,
+				rotate = 0x-899802x0,
+				min = -150x6815x2530,
+				max = 150x16288x2670,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+
+		tile
+		{
+			xy = 2x2,
+
+			box
+			{
+				translate = 282x16334x-4849,
+				rotate = 0x-899802x0,
+				min = -10x0x-5000,
+				max = 10x8218x5000,
+			}
+box
+			{
+				translate = 282x16334x-4849,
+				rotate = 0x-899802x0,
+				min = -150x4074x-370,
+				max = 150x8218x-230,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+
+		tile
+		{
+			xy = 3x2,
+
+			box
+			{
+				translate = 0x0x-5111,
+				rotate = 0x-899802x0,
+				min = -10x0x-5000,
+				max = 10x9781x5000,
+			}
+box
+			{
+				translate = 0x0x-5111,
+				rotate = 0x-899802x0,
+				min = -150x0x3830,
+				max = 150x9192x3970,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+
+		tile
+		{
+			xy = 0x3,
+
+			box
+			{
+				translate = -4670x0x0,
+				rotate = 0x0x0,
+				min = -10x0x-5000,
+				max = 10x16868x5000,
+			}
+box
+			{
+				translate = -4670x0x0,
+				rotate = 0x0x0,
+				min = -150x6525x-2370,
+				max = 150x15466x-2230,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+
+		tile
+		{
+			xy = 1x3,
+
+			box
+			{
+				translate = -4670x7684x0,
+				rotate = 0x0x0,
+				min = -10x0x-5000,
+				max = 10x16868x5000,
+			}
+box
+			{
+				translate = -4670x7684x0,
+				rotate = 0x0x0,
+				min = -150x6960x-2170,
+				max = 150x16433x-2030,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+
+		tile
+		{
+			xy = 2x3,
+
+			box
+			{
+				translate = -4670x16334x0,
+				rotate = 0x0x0,
+				min = -10x0x-5000,
+				max = 10x8218x5000,
+			}
+box
+			{
+				translate = -4670x16334x0,
+				rotate = 0x0x0,
+				min = -150x4239x730,
+				max = 150x8218x870,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+
+		tile
+		{
+			xy = 3x3,
+
+			box
+			{
+				translate = -4670x0x0,
+				rotate = 0x0x0,
+				min = -10x0x-5000,
+				max = 10x9781x5000,
+			}
+box
+			{
+				translate = -4670x0x0,
+				rotate = 0x0x0,
+				min = -150x140x-3970,
+				max = 150x9781x-3830,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+
+		tile
+		{
+			xy = 0x6,
+
+			box
+			{
+				translate = 288x0x-4848,
+				rotate = 0x-899802x0,
+				min = -10x0x-5000,
+				max = 10x16868x5000,
+			}
+box
+			{
+				translate = 288x0x-4848,
+				rotate = 0x-899802x0,
+				min = -150x6380x2730,
+				max = 150x15321x2870,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+
+		tile
+		{
+			xy = 1x6,
+
+			box
+			{
+				translate = 289x7684x-4826,
+				rotate = 0x-899802x0,
+				min = -10x0x-5000,
+				max = 10x16868x5000,
+			}
+box
+			{
+				translate = 289x7684x-4826,
+				rotate = 0x-899802x0,
+				min = -150x6815x2530,
+				max = 150x16288x2670,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+
+		tile
+		{
+			xy = 2x6,
+
+			box
+			{
+				translate = 282x16334x-4849,
+				rotate = 0x-899802x0,
+				min = -10x0x-5000,
+				max = 10x8218x5000,
+			}
+box
+			{
+				translate = 282x16334x-4849,
+				rotate = 0x-899802x0,
+				min = -150x4074x-370,
+				max = 150x8218x-230,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+
+		tile
+		{
+			xy = 3x6,
+
+			box
+			{
+				translate = 0x0x-5111,
+				rotate = 0x-899802x0,
+				min = -10x0x-5000,
+				max = 10x9781x5000,
+			}
+box
+			{
+				translate = 0x0x-5111,
+				rotate = 0x-899802x0,
+				min = -150x0x3830,
+				max = 150x9192x3970,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+
+		tile
+		{
+			xy = 0x7,
+
+			box
+			{
+				translate = -4670x0x0,
+				rotate = 0x0x0,
+				min = -10x0x-5000,
+				max = 10x16868x5000,
+			}
+box
+			{
+				translate = -4670x0x0,
+				rotate = 0x0x0,
+				min = -150x6525x-2370,
+				max = 150x15466x-2230,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+
+		tile
+		{
+			xy = 1x7,
+
+			box
+			{
+				translate = -4670x7684x0,
+				rotate = 0x0x0,
+				min = -10x0x-5000,
+				max = 10x16868x5000,
+			}
+box
+			{
+				translate = -4670x7684x0,
+				rotate = 0x0x0,
+				min = -150x6960x-2170,
+				max = 150x16433x-2030,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+
+		tile
+		{
+			xy = 2x7,
+
+			box
+			{
+				translate = -4670x16334x0,
+				rotate = 0x0x0,
+				min = -10x0x-5000,
+				max = 10x8218x5000,
+			}
+box
+			{
+				translate = -4670x16334x0,
+				rotate = 0x0x0,
+				min = -150x4239x730,
+				max = 150x8218x870,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
+
+		tile
+		{
+			xy = 3x7,
+
+			box
+			{
+				translate = -4670x0x0,
+				rotate = 0x0x0,
+				min = -10x0x-5000,
+				max = 10x9781x5000,
+			}
+box
+			{
+				translate = -4670x0x0,
+				rotate = 0x0x0,
+				min = -150x140x-3970,
+				max = 150x9781x-3830,
+			}
+
+			properties
+			{
+				Translucent = true,
+			}
+		}
  }
 }

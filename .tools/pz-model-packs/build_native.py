@@ -1021,6 +1021,10 @@ def build(owner, update=False, output=None):
             supported[name] = "Estate native frosted glass registered at tile loading"
             unresolved.pop(name, None)
             continue
+        if owner == "Estate 39" and name in {'robin_stair01_16', 'robin_stair01_17', 'robin_stair01_18', 'robin_stair01_19', 'robin_stair01_24', 'robin_stair01_25', 'robin_stair01_26', 'robin_stair01_27', 'robin_stair01_48', 'robin_stair01_49', 'robin_stair01_50', 'robin_stair01_51', 'robin_stair01_56', 'robin_stair01_57', 'robin_stair01_58', 'robin_stair01_59'}:
+            supported[name] = "Estate sloped glass rail registered at tile loading"
+            unresolved.pop(name, None)
+            continue
         if "solidfloor" in props:
             supported[name] = "Viewpoint native floor rendering"
             unresolved.pop(name, None)
