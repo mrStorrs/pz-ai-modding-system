@@ -1227,7 +1227,7 @@ def _pot_plant_group(mesh, name, mats):
                 _leaf(mesh,attach,0.067,0.025,theta+j*2,mats["green"])
             _flower(mesh,tip,0.066,mats["yellow"],mats["bark"],petals=8,upright=True,heading=0.50*math.sin(theta))
     elif name.endswith("57"):
-        left = _screen_xy(37, 234, 0)
+        left = _screen_xy(35, 238, 0)
         top1, soil1 = _lathe_pot(
             mesh, left[:2], 0, 0.35, 0.105, mats["white"], mats["soil"], sides=11
         )
@@ -1261,44 +1261,33 @@ def _pot_plant_group(mesh, name, mats):
         top2, soil2 = _lathe_pot(
             mesh, center[:2], 0, 0.32, 0.17, mats["wood"], mats["soil"], sides=13
         )
-        _greenery(
-            mesh,
-            soil2,
-            235,
-            (36, 137, 85, 193),
-            mats,
-            49,
-            5701,
-            (0.126, 0.195),
-            dense=True,
-        )
-        for i, (u, v) in enumerate(((58, 163), (61, 151), (64, 145))):
-            point = _screen_xy(u, v, (235 - v) / K + 0.045 * (i - 1))
-            _rod(
-                mesh,
-                (soil2[0], soil2[1], soil2[2] - 0.018),
-                point,
-                0.007,
-                mats["darkgreen"],
-                4,
-            )
-            mesh.ellipsoid(*point, 0.145, 0.124, 0.144, mats["green"], 6, 3)
-        right = _screen_xy(88, 235, 0)
+        x,y,z=soil2
+        for i in range(19):
+            az = i*2.399963
+            radius = 0.36*math.sqrt((i+0.5)/19)
+            h = 1.06-0.34*(radius/0.36)**2
+            tip=(x+radius*math.cos(az),y+radius*math.sin(az),z+h)
+            _rod(mesh,soil2,tip,0.009,mats["darkgreen"],4)
+            for k in range(7):
+                t=0.34+k*0.104
+                branch=tuple(a+(b-a)*t for a,b in zip(soil2,tip))
+                theta=az+k*2.40
+                end=(branch[0]+0.10*math.cos(theta),branch[1]+0.10*math.sin(theta),branch[2]+0.037)
+                _rod(mesh,branch,end,0.004,mats["darkgreen"],3)
+                _leaf(mesh,end,0.155,0.074,theta,mats["green" if k%3 else "lightgreen"],0.015)
+        right = _screen_xy(95, 240, 0)
         top3, soil3 = _lathe_pot(
             mesh, right[:2], 0, 0.29, 0.17, mats["white"], mats["soil"], sides=13
         )
-        _greenery(
-            mesh,
-            soil3,
-            235,
-            (73, 177, 108, 208),
-            mats,
-            22,
-            5702,
-            (0.09, 0.17),
-            flower_color="blue",
-            dense=True,
-        )
+        x,y,z=soil3
+        for i in range(24):
+            az=i*2.399963
+            radius=0.14*math.sqrt((i+0.5)/24)
+            tip=(x+radius*math.cos(az),y+radius*math.sin(az),z+0.38-0.15*(radius/0.14)**2)
+            _rod(mesh,soil3,tip,0.005,mats["darkgreen"],3)
+            for j in range(3):
+                point=tuple(a+(b-a)*(0.48+j*0.22) for a,b in zip(soil3,tip))
+                _leaf(mesh,point,0.126,0.052,az+j*2.4,mats["indigo"+str(i%2)])
     else:
         main = _screen_xy(52, 234, 0)
         top, soil = _lathe_pot(
@@ -1538,6 +1527,9 @@ def make(owner, name, props, values, image, images, source_art=None):
             for i,c in enumerate(colors):
                 mats["petal"+str(i)] = _solid(images,name+"_heather_"+str(i),c)
             mats["bark"] = _solid(images,name+"_woody_stems",(83,61,53))
+        if name.endswith("_57"):
+            mats["indigo0"]=_solid(images,name+"_violet_leaf",(79,80,112))
+            mats["indigo1"]=_solid(images,name+"_indigo_leaf",(99,99,133))
         _pot_plant_group(mesh, name, mats)
     else:
         for label,rgb in (("stem",(113,125,55)),("leaf0",(131,139,65)),("leaf1",(101,115,52)),
