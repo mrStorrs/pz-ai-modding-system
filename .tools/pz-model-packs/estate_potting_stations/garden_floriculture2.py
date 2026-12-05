@@ -191,7 +191,7 @@ class Builder:
         if self.name.endswith("_30") and back in ("coal","case_body","case_lid","porcelain","tan"):
             mesh.face(points,self.key(back))
             return
-        if self.name.endswith(("_31","_38")) or (self.name.endswith("_23") and back in ("tray_kraft","black_parcel","soil")) or (self.name.endswith("_29") and back in ("sack","crease","fold","shipping","tan","pink","orange")):
+        if self.name.endswith(("_31","_38","_39")) or (self.name.endswith("_23") and back in ("tray_kraft","black_parcel","soil")) or (self.name.endswith("_29") and back in ("sack","crease","fold","shipping","tan","pink","orange")):
             axis = max(range(3),key=lambda k:abs(n[k]))
             u,v = [k for k in range(3) if k!=axis]
             def normalize(value,dim):
@@ -812,13 +812,52 @@ def arrangement_38(b):
 
 
 def arrangement_39(b):
-    _, _, soil = b.pot(43, 113, 0, 34, 26, "white", 0.72)
-    b.leaf_mass(soil, 43, -2, 95, "pink", 53, 70, 390, 0.102, 0.044)
-    b.flower_shrub(soil, 43, 8, 88, 1.14, "pink", 18, 391, 27)
-    _, _, soil = b.pot(14, 108, 0, 18, 22, "white", 0.70)
-    b.flower_shrub(soil, 14, 83, 102, 0.48, "orange", 6, 392, 12)
-    _, _, soil = b.pot(72, 111, 0, 22, 24, "white", 0.72)
-    b.leaf_mass(soil, 72, 81, 101, "leaf", 9, 24, 393, 0.080, 0.044)
+    _,_,root=b.pot(34,102,0,32,36,"white",0.90)
+    x,y,z=root
+    for kind,box in (("plum",(23,45,28,50)),("blush",(29,7,34,12)),
+                     ("hedge",(50,73,57,80)),("moss",(60,77,67,84))):
+        patch=b.image.crop(box).convert("RGBA")
+        for py in range(patch.height):
+            for px in range(patch.width):
+                if patch.getpixel((px,py))[3]<255:
+                    patch.putpixel((px,py),(*b.palette[kind],255))
+        b.images[b.key(kind)]=patch
+    b.segment(root,(x+0.021,y-0.013,z+0.93),0.022,"bark",7)
+    for i in range(24):
+        h=(i+0.5)/24
+        a=i*2.399963
+        dx,dy=math.cos(a),math.sin(a)
+        start=(x+0.021*h,y-0.013*h,z+0.035+0.82*h)
+        reach=(0.19+0.24*math.sin(math.pi*h))*(1-0.70*h)
+        end=(x+dx*reach,y+dy*reach,z+0.15+0.82*h)
+        b.segment(start,end,0.012,"bark",5)
+        for j in range(8):
+            t=0.14+0.118*j
+            node=tuple(v+(w-v)*t for v,w in zip(start,end))
+            az=a+(1 if j%2 else -1)*0.88
+            ux,uy=math.cos(az),math.sin(az)
+            b.ellipsoid((node[0]+0.025*ux,node[1]+0.025*uy,node[2]+0.012),
+                        (ux,uy,0.58),0.040,0.031,0.025,"plum" if (i+j)%3 else "blush",6,2)
+    _,_,flower=b.pot_on(x+0.075,y+0.345,0,18,23,"white",0.84)
+    for i in range(7):
+        a=i*2.399963
+        dx,dy=math.cos(a),math.sin(a)
+        r=0.090*math.sqrt(i/7)
+        tip=(flower[0]+r*dx,flower[1]+r*dy,flower[2]+0.15+0.033*math.cos(i))
+        b.segment(flower,tip,0.006,"succulent",5)
+        b.ellipsoid((flower[0]+0.058*dx,flower[1]+0.058*dy,flower[2]+0.068),
+                    (dx,dy,0.70),0.061,0.030,0.015,"succulent",6,2)
+        b.ellipsoid(tip,(0,0,1),0.021,0.029,0.026,"coral",6,2)
+        b.ellipsoid((tip[0],tip[1],tip[2]+0.017),(0,0,1),0.008,0.012,0.011,"pollen",5,2)
+    _,_,herb=b.pot_on(x+0.389,y+0.014,0,27,31,"white",0.88)
+    b.ellipsoid((herb[0],herb[1],herb[2]+0.113),(0,0,1),0.122,0.133,0.133,"hedge",10,4)
+    for i in range(58):
+        a=i*2.399963
+        t=(i+0.5)/58
+        r=0.140*math.sqrt(1-t*t)
+        dx,dy=math.cos(a),math.sin(a)
+        center=(herb[0]+r*dx,herb[1]+r*dy,herb[2]+0.025+0.215*t)
+        b.ellipsoid(center,(dx,dy,0.9),0.048,0.042,0.035,"moss" if i%3 else "hedge",6,2)
 
 
 def arrangement_40(b):
@@ -854,6 +893,10 @@ def make(owner, name, props, values, image, images, source_art=None):
         colors.update(tray_kraft=(193,159,108),black_parcel=(50,47,45))
     if name.endswith("_29"):
         colors.update(sack=(155,124,85),crease=(124,96,67),fold=(182,151,106),shipping=(186,176,154))
+    if name.endswith("_39"):
+        colors.update(plum=(106,73,83),blush=(161,116,129),bark=(65,45,44),
+                      moss=(69,96,37),hedge=(49,75,33),coral=(185,81,71),
+                      succulent=(81,139,100),pollen=(218,162,68))
     if name.endswith("_38"):
         colors.update(branch=(95,78,61), olive=(110,138,77), green=(64,106,53),
                       sage=(152,169,110), herb_tip=(132,151,95), marigold=(216,122,59))
