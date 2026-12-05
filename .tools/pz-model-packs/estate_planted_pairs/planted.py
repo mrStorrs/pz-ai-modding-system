@@ -545,6 +545,21 @@ def make(owner, name, props, values, image, images, source_art=None):
             dense = family in ("white_berries", "red_berries", "lavender") and (
                 label == "small" or family != "lavender"
             )
+            if family == "olive":
+                stalk = tile(images,name,label+"_central_stem",shade(color,0.68))
+                for index in range(2 if label=="large" else 1):
+                    height = 0.99-index*0.24 if label=="large" else 0.69
+                    root = (x+index*0.018,y,z-0.015)
+                    tip = (x+index*0.068,y-index*0.048,z+height)
+                    shoot(mesh,root,tip,0.013,stalk,5)
+                    for n in range(12):
+                        t = 0.13+0.066*n
+                        anchor = lerp(root,tip,t)
+                        angle = n*2.399+index
+                        reach = (0.14 if label=="large" else 0.095)*(1-0.40*t)
+                        end = (anchor[0]+reach*cos(angle),anchor[1]+reach*sin(angle),anchor[2]+0.065)
+                        foliage = tile(images,name,label+"_lanceolate",color,True)
+                        leaf(mesh,anchor,end,0.025 if label=="large" else 0.021,foliage)
             grow(mesh, images, name, label, x, y, z, seeds, bark, color, dense)
             add_clustered_flowers(
                 mesh, images, name, family, label, (x, y, z), bloom, color
