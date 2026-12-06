@@ -629,7 +629,14 @@ def finish(m, images, art):
             for x in range(128):
                 r, g, b, alpha = im.getpixel((x, y))
                 purple = b > g * 1.2 and r > g * 1.05 and r > 25
-                wear = y > 205 and r > 20 and abs(r - g) < 35 and abs(g - b) < 35
+                # The bright tread crosses the lower sampling region in the source.
+                wear = (
+                    y > 205
+                    and r > 20
+                    and max(r, g, b) < 105
+                    and abs(r - g) < 35
+                    and abs(g - b) < 35
+                )
                 # Labels and black fixtures are separate finite parts, excluded underneath.
                 printed = (i == 2 and 30 < x < 67 and 138 < y < 185) or (
                     i == 10 and 24 < x < 60 and 158 < y < 205

@@ -4,6 +4,7 @@ import math, statistics
 from functools import lru_cache
 from collections import defaultdict, deque, Counter
 from PIL import Image, ImageDraw, ImageChops, ImageFilter
+from fitted_parts import weathered
 from model_geometry import Mesh
 
 NAMES = {"shisan_bar_30", "shisan_bar_31"}
@@ -390,7 +391,17 @@ def finish_part(images, variant, label, canvas, roi):
     return base, bounds
 
 
-def decorate(part, base, bounds):
+def add_reverse_finish(images, base, seed):
+    front = images[base + "_front"]
+    # Reshuffling strips breaks up the baked front highlights on the unseen surface.
+    size = (min(front.width, 32), min(front.height, 64))
+    reverse = weathered(front, *size, seed)
+    images[base + "_back"] = Image.blend(
+        images[base].resize(size, Image.Resampling.NEAREST), reverse, 0.45
+    )
+
+
+def decorate(part, base, bounds, reverse_finish=False):
     out = Mesh()
     tri = Mesh()
     for face_index, (ps, key, uv) in enumerate(part.faces):
@@ -416,11 +427,12 @@ def decorate(part, base, bounds):
             (64 * (x - y) + 64, 224 + 32 * (x + y) - 78.383666 * z) for x, y, z in ps
         ]
         key = base
-        if sum(normal[j] * CAM[j] for j in range(3)) > 0 and all(
+        toward_source = sum(normal[j] * CAM[j] for j in range(3)) > 0
+        if (toward_source or reverse_finish) and all(
             bounds[0] - 1 <= x <= bounds[2] + 1 and bounds[1] - 1 <= y <= bounds[3] + 1
             for x, y in projected
         ):
-            key = base + "_front"
+            key = base + ("_front" if toward_source else "_back")
             uv = [
                 (
                     max(0, min(1, (x - bounds[0] - 0.5) / (bounds[2] - bounds[0] - 1))),
@@ -471,6 +483,7 @@ def refine_surface(poly, tris, limit=12):
 def membrane(variant, label, canvas, images, depth):
     roi = PARTS[variant][label]
     base, bounds = finish_part(images, variant, label, canvas, roi)
+    add_reverse_finish(images, base, variant)
     original_depth = depth
 
     def curved_depth(x, y):
@@ -505,7 +518,7 @@ def membrane(variant, label, canvas, images, depth):
                 a, b = ids[k], ids[(k + 1) % 3]
                 if edge_count[tuple(sorted((a, b)))] == 1:
                     part.face([front[b], front[a], back[a], back[b]], base + "_rim")
-    return decorate(part, base, bounds)
+    return decorate(part, base, bounds, reverse_finish=True)
 
 
 def solid_path(variant, label, canvas, images, roi, stations, sides=10):
@@ -543,7 +556,9 @@ def solid_path(variant, label, canvas, images, roi, stations, sides=10):
     sweep(
         part, fitted, base, sides, footprint=footprint if label != "upper_tip" else None
     )
-    part = decorate(part, base, bounds)
+    if label == "torso":
+        add_reverse_finish(images, base, variant)
+    part = decorate(part, base, bounds, reverse_finish=label == "torso")
     offset = (
         0.12
         if variant == 30 and label in ("raised_arm", "hand")

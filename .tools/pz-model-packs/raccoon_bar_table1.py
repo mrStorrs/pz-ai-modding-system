@@ -2,11 +2,15 @@
 
 import math
 from collections import deque
-from PIL import Image, ImageFilter
+from PIL import Image
 from model_geometry import Mesh
 from mesh_clip import partition
 
 NAMES = {f"shisan_bar_{i}" for i in range(96, 100)}
+TOP_CENTER = (0.558, 0.006)
+TOP_RADII = (0.779, 0.555)
+TOP_Z = 0.467
+RIM_DEPTH = 0.044
 
 
 def textures(images, art):
@@ -17,6 +21,7 @@ def textures(images, art):
         "dark": (43, 45, 39),
         "paper": (194, 192, 176),
         "packet_side": (120, 103, 86),
+        "packet_back": (105, 48, 40),
     }
     for k, c in colors.items():
         if p + k not in images:
@@ -60,19 +65,24 @@ def textures(images, art):
             source.alpha_composite(
                 im, (offset + v[4] + 64 * (gx - gy), v[5] + 32 * (gx + gy))
             )
+        if view == "S":
+            # The outer post supplies worn metal without teal, rim or shadow pixels.
+            images[p + "frame"] = source.crop((41, 211, 44, 229))
         field = Image.new("RGBA", (128, 96))
         known = set()
         queue = deque()
         for y in range(96):
             for x in range(128):
-                wx = 0.57 + 0.84 * (x / 127 * 2 - 1)
-                wy = 0.035 + 0.48 * (y / 95 * 2 - 1)
-                if ((wx - 0.57) / 0.84) ** 2 + ((wy - 0.035) / 0.48) ** 2 > 0.98:
+                wx = TOP_CENTER[0] + TOP_RADII[0] * (x / 127 * 2 - 1)
+                wy = TOP_CENTER[1] + TOP_RADII[1] * (y / 95 * 2 - 1)
+                if ((wx - TOP_CENTER[0]) / TOP_RADII[0]) ** 2 + (
+                    (wy - TOP_CENTER[1]) / TOP_RADII[1]
+                ) ** 2 > 0.98:
                     continue
                 if view == "E":
                     wx, wy = -wy, wx
                 sx = round(64 * (wx - wy) + 64)
-                sy = round(224 + 32 * (wx + wy) - 78.383666 * 0.53)
+                sy = round(224 + 32 * (wx + wy) - 78.383666 * TOP_Z)
                 if (
                     any(in_paper(sx, sy, poly) for poly in polygons)
                     or ((sx - packet[0]) / packet[2]) ** 2
@@ -94,7 +104,7 @@ def textures(images, art):
                     field.putpixel((xx, yy), field.getpixel((x, y)))
                     known.add((xx, yy))
                     queue.append((xx, yy))
-        images[finish] = field.filter(ImageFilter.GaussianBlur(1.5))
+        images[finish] = field
     if p + "newspaper" not in images:
         whole = Image.new("RGBA", (210, 300))
         for idx, gx in [(96, 0), (97, 1)]:
@@ -137,6 +147,7 @@ def textures(images, art):
         k: p + k
         for k in [
             *colors,
+            "frame",
             "teal_S",
             "teal_E",
             "newspaper",
@@ -185,22 +196,22 @@ def beam(m, a, b, w, k):
 
 def top(m, t):
     n = 48
-    cx, cy = 0.57, 0.035
-    rx, ry = 0.84, 0.48
+    cx, cy = TOP_CENTER
+    rx, ry = TOP_RADII
     bottom = [
         (
             cx + rx * math.cos(i * math.tau / n),
             cy + ry * math.sin(i * math.tau / n),
-            0.489,
+            TOP_Z - RIM_DEPTH,
         )
         for i in range(n)
     ]
-    outer = [(x, y, 0.53) for x, y, z in bottom]
+    outer = [(x, y, TOP_Z) for x, y, z in bottom]
     inner = [
         (
             cx + (rx - 0.009) * math.cos(i * math.tau / n),
             cy + (ry - 0.009) * math.sin(i * math.tau / n),
-            0.53,
+            TOP_Z,
         )
         for i in range(n)
     ]
@@ -257,19 +268,21 @@ def whole(images, art, f):
     t["teal"] = t["teal_" + f]
     m = Mesh()
     top(m, t)
-    feet = [(-0.14, 0.23), (1.02, 0.26), (0.98, -0.43)]
-    for x, y in feet:
-        beam(m, (x, y, 0), (x, y, 0.49), 0.028, t["metal"])
-    for i, (x, y) in enumerate(feet):
-        xx, yy = feet[(i + 1) % 3]
-        beam(m, (x, y, 0.025), (xx, yy, 0.025), 0.026, t["metal"])
-    beam(m, (1.02, 0.26, 0.03), (-0.14, 0.23, 0.48), 0.023, t["metal"])
-    beam(m, (1.02, 0.26, 0.03), (0.98, -0.43, 0.48), 0.023, t["metal"])
+    underside = TOP_Z - RIM_DEPTH
+    left, right = -0.053, 1.09
+    front, rear = 0.29, -0.28
+    for x in (left, right):
+        for y in (front, rear):
+            beam(m, (x, y, 0), (x, y, underside + 0.005), 0.052, t["frame"])
+    # Offset the crossed rails slightly to avoid coplanar faces at the weld.
+    for a, b, height in ((front, rear, 0.026), (rear, front, 0.032)):
+        beam(m, (left, a, height), (right, b, height), 0.032, t["metal"])
+        beam(m, (right, a, 0.035), (0.66, a, underside), 0.028, t["metal"])
     if f == "S":
         paper(
             m,
             [
-                projected(x, y, 0.532)
+                projected(x, y, TOP_Z + 0.002)
                 for x, y in [(117, 202), (105, 213), (127, 223), (151, 210)]
             ],
             t["magazine"],
@@ -278,7 +291,7 @@ def whole(images, art, f):
         paper(
             m,
             [
-                projected(x, y, 0.534)
+                projected(x, y, TOP_Z + 0.004)
                 for x, y in [(100, 183), (81, 199), (131, 214), (149, 198)]
             ],
             t["newspaper"],
@@ -293,22 +306,40 @@ def whole(images, art, f):
 
         paper(
             m,
-            [ep(x, y, 0.532) for x, y in [(40, 176), (28, 188), (48, 200), (69, 188)]],
+            [
+                ep(x, y, TOP_Z + 0.002)
+                for x, y in [(40, 176), (28, 188), (48, 200), (69, 188)]
+            ],
             t["magazine_E"],
             t["paper"],
         )
         paper(
             m,
-            [ep(x, y, 0.534) for x, y in [(19, 180), (-8, 203), (20, 212), (46, 188)]],
+            [
+                ep(x, y, TOP_Z + 0.004)
+                for x, y in [(19, 180), (-8, 203), (20, 212), (46, 188)]
+            ],
             t["newspaper_E"],
             t["paper"],
             True,
         )
-    # The other facing reveals a red/white broad face; S exposes the brown triangular gusset.
-    packet_start = len(m.faces)
-    x, y, z = (0.87, 0.27, 0.53) if f == "S" else (0.21, -0.35, 0.53)
-    xl, xr = x - 0.047, x + 0.047
-    yl, yr = y - 0.065, y + 0.065
+    # S exposes the brown gusset. E shows the broad printed face.
+    if f == "S":
+        x, y, z = projected(104, 228, TOP_Z)
+        yaw = -45
+    else:
+        a, b, z = projected(72, 205, TOP_Z)
+        x, y = b, -a
+        yaw = 0
+    m.add(packet(t).transformed(yaw, x, y, z))
+    return m
+
+
+def packet(t):
+    m = Mesh()
+    x = z = 0
+    xl, xr = -0.047, 0.047
+    yl, yr = -0.065, 0.065
     h = 0.125
     m.face([(xl, yl, z), (xr, yl, z), (xr, yr, z), (xl, yr, z)], t["packet_side"])
     m.face(
@@ -318,12 +349,12 @@ def whole(images, art, f):
     )
     m.face(
         [(xl, yr, z), (x, yr, z + h), (x, yl, z + h), (xl, yl, z)],
-        t["packet_front"],
+        t["packet_back"],
         [(0, 1), (0, 0), (1, 0), (1, 1)],
     )
     m.face([(xl, yl, z), (x, yl, z + h), (xr, yl, z)], t["packet_side"])
     m.face([(xl, yr, z), (xr, yr, z), (x, yr, z + h)], t["packet_side"])
-    for i in range(packet_start, len(m.faces)):
+    for i in range(len(m.faces)):
         ps, key, uv = m.faces[i]
         m.faces[i] = (ps[::-1], key, uv[::-1])
     return m

@@ -18,6 +18,18 @@ K = 78.383666
 TOP = 87 / K
 UNDERSIDE = 81 / K
 STEP = 20.5 / K
+PEDESTAL_RINGS = (
+    (0.146, 0.243, -0.168, 0.045, 0.004),
+    (0.764, 0.150, -0.044, 0.225, 0.004),
+    (UNDERSIDE, -0.040, 0.105, 0.075, 0.125),
+)
+FOOTREST = (0.135, 0.474, -0.380, -0.044, 0.14, 0.025)
+FRONT_FINISH = "pedestal_front"
+BACK_FINISH = "pedestal_back"
+BACK_EDGES = (0, 1, 12)
+FRONT_EDGES = tuple(range(2, 12))
+PANEL_TEXELS = 12
+BAND_TEXELS = 32
 ANGLES = {"S": 0, "E": 270, "N": 180, "W": 90}
 ANCHORS = {"S": (0, 0), "E": (0, 0), "N": (-1, 1), "W": (2, 1)}
 ITEM_MASKS = {
@@ -57,24 +69,90 @@ def inside(p, poly):
     return bool(count % 2)
 
 
+def pedestal_rings():
+    return [
+        (height, profile(x0, 0.484375, -0.390625, y1, radius, cut))
+        for height, x0, y1, radius, cut in PEDESTAL_RINGS
+    ]
+
+
+def pedestal_panels(rings):
+    for band, ((z0, lower), (z1, upper)) in enumerate(zip(rings, rings[1:])):
+        for edge in range(len(lower)):
+            next_edge = (edge + 1) % len(lower)
+            yield band, edge, (
+                (*lower[edge], z0),
+                (*lower[next_edge], z0),
+                (*upper[next_edge], z1),
+                (*upper[edge], z1),
+            )
+
+
+def pedestal_finish(images, canvases):
+    # The W sprite shows the corner and both back panels, E shows the rounded front.
+    panels = list(pedestal_panels(pedestal_rings()))
+    for key, edges, facing in (
+        (BACK_FINISH, BACK_EDGES, "W"),
+        (FRONT_FINISH, FRONT_EDGES, "E"),
+    ):
+        canvas = canvases[facing]
+        tex = Image.new("RGBA", (PANEL_TEXELS * len(edges), BAND_TEXELS * 2))
+        for band, edge, points in panels:
+            if edge not in edges:
+                continue
+            samples = {}
+            for y in range(BAND_TEXELS):
+                v = (y + 0.5) / BAND_TEXELS
+                for x in range(PANEL_TEXELS):
+                    u = (x + 0.5) / PANEL_TEXELS
+                    # Follow the same diagonal as the OBJ polygon fan.
+                    weights = (
+                        (1 - u, u + v - 1, 1 - v, 0)
+                        if u + v >= 1
+                        else (v, 0, u, 1 - u - v)
+                    )
+                    p = tuple(
+                        sum(weight * pt[i] for weight, pt in zip(weights, points))
+                        for i in range(3)
+                    )
+                    px, py = project(*p, facing)
+                    r, g, b, a = canvas.getpixel((math.floor(px), math.floor(py)))
+                    # Low-saturation pixels belong to the metal footrest beneath the paint.
+                    limit = 144 if facing == "W" else 112
+                    if a >= 200 and max(r, b) <= limit and max(r, b) - g >= 20:
+                        samples[x, y] = tuple(round(c * 1.12) for c in (r, g, b)) + (255,)
+            x0 = edges.index(edge) * PANEL_TEXELS
+            y0 = (1 - band) * BAND_TEXELS
+            for y in range(BAND_TEXELS):
+                row = [x for x in range(PANEL_TEXELS) if (x, y) in samples]
+                for x in range(PANEL_TEXELS):
+                    nearest = (min(row, key=lambda i: abs(i - x)), y) if row else None
+                    if nearest is None and samples:
+                        nearest = min(samples, key=lambda p: abs(p[1] - y) + abs(p[0] - x))
+                    color = samples.get(nearest, (68, 35, 82, 255))
+                    tex.putpixel((x0 + x, y0 + y), color)
+        images[PREFIX + key] = tex
+
+
 def materials(images, source_art):
     if PREFIX + "top" in images:
         return
     if not source_art or not NAMES.issubset(source_art):
-        raise ValueError("Corner counter requires all4 original source sprites")
+        raise ValueError("Corner counter requires all four original source sprites")
     canvases = {}
     for n in sorted(NAMES):
         v, im = source_art[n]
         canvas = Image.new("RGBA", (128, 256))
         canvas.alpha_composite(im, (v[4], v[5]))
         canvases[{0: "S", 8: "E", 16: "N", 24: "W"}[int(n.rsplit("_", 1)[1])]] = canvas
+    pedestal_finish(images, canvases)
     domains = {
         "top": profile(-0.125, 0.5, -0.421875, 0.203125, 0.15625, 0.15625),
-        "step": profile(0.15625, 0.484375, -0.390625, -0.0625, 0.14, 0.025),
+        "step": profile(*FOOTREST),
     }
     ranges = {
         "top": (-0.125, 0.5, -0.421875, 0.203125, TOP),
-        "step": (0.15625, 0.5, -0.421875, -0.0625, STEP),
+        "step": (*FOOTREST[:4], STEP),
     }
     for key, poly in domains.items():
         x0, x1, y0, y1, z = ranges[key]
@@ -131,9 +209,6 @@ def materials(images, source_art):
         "rim": (172, 177, 169),
         "edge": (208, 209, 193),
         "purple": (58, 21, 77),
-        "brown": (61, 39, 33),
-        "arc": (57, 24, 67),
-        "triangle": (122, 79, 142),
         "post": (51, 39, 31),
         "pot": (91, 44, 25),
         "potrim": (136, 72, 46),
@@ -143,21 +218,9 @@ def materials(images, source_art):
         "gold": (177, 139, 71),
         "goldlight": (214, 183, 112),
         "golddark": (112, 81, 35),
-        "wear": (103, 87, 57),
-        "metalback": (125, 132, 129),
     }
     for key, col in colors.items():
         images[PREFIX + key] = Image.new("RGBA", (4, 4), col + (255,))
-    arc = Image.new("RGBA", (64, 4))
-    for x in range(64):
-        t = x / 63
-        color = tuple(
-            round(a * (1 - t) + b * t)
-            for a, b in zip(colors["purple"], colors["brown"])
-        ) + (255,)
-        for y in range(4):
-            arc.putpixel((x, y), color)
-    images[PREFIX + "arc"] = arc
 
 
 def clean(points):
@@ -263,36 +326,22 @@ def make(owner, name, props, values, image, images, source_art=None):
     solid(top, UNDERSIDE, TOP - 0.014, "rim")
     wood = profile(-0.1171875, 0.4921875, -0.4140625, 0.1953125, 0.1484375, 0.1484375)
     solid(wood, TOP - 0.014, TOP, "edge", "top")
-    rings = [
-        (0.20, profile(0.27, 0.484375, -0.390625, -0.21875, 0.08, 0)),
-        (60 / K, profile(0.07, 0.484375, -0.390625, 0.01, 0.10, 0)),
-        (UNDERSIDE, profile(-0.09, 0.484375, -0.390625, 0.16, 0.14, 0.125)),
-    ]
+    rings = pedestal_rings()
     face([(x, y, rings[0][0]) for x, y in rings[0][1][::-1]], "post")
     face([(x, y, rings[-1][0]) for x, y in rings[-1][1]], "purple")
-    for (z0, a), (z1, b) in zip(rings, rings[1:]):
-        for j in range(len(a)):
-            k = (j + 1) % len(a)
-            ps = [
-                (a[j][0], a[j][1], z0),
-                (a[k][0], a[k][1], z0),
-                (b[k][0], b[k][1], z1),
-                (b[j][0], b[j][1], z1),
-            ]
-            key = (
-                "triangle"
-                if j == 0 and z1 == UNDERSIDE
-                else (
-                    "purple"
-                    if j < 2 or j == len(a) - 1
-                    else "brown" if j == 2 else "arc"
-                )
-            )
-            u0 = max(0, min(1, (j - 3) / 8))
-            u1 = max(0, min(1, (j - 2) / 8))
-            face(
-                ps, key, [(u0, 1), (u1, 1), (u1, 0), (u0, 0)] if key == "arc" else None
-            )
+    for band, edge, points in pedestal_panels(rings):
+        if edge in BACK_EDGES:
+            key = BACK_FINISH
+            panel = BACK_EDGES.index(edge)
+        else:
+            key = FRONT_FINISH
+            panel = FRONT_EDGES.index(edge)
+        width, height = images[PREFIX + key].size
+        u0 = panel * PANEL_TEXELS / (width - 1)
+        u1 = ((panel + 1) * PANEL_TEXELS - 1) / (width - 1)
+        v0 = (1 - band) * BAND_TEXELS / (height - 1)
+        v1 = ((2 - band) * BAND_TEXELS - 1) / (height - 1)
+        face(points, key, [(u0, v1), (u1, v1), (u1, v0), (u0, v0)])
     # The narrow real floor post continues below the raised foot platform.
     bottom = [
         (0.4453125, -0.4140625, 0),
@@ -311,13 +360,8 @@ def make(owner, name, props, values, image, images, source_art=None):
     for j in range(4):
         k = (j + 1) % 4
         face([bottom[j], bottom[k], upper[k], upper[j]], "purple")
-    step = profile(0.15625, 0.484375, -0.390625, -0.0625, 0.14, 0.025)
+    step = profile(*FOOTREST)
     solid(step, 18 / K, STEP, "edge", "step")
-    # Original source wear/fastener marks sit on the two exposed back faces.
-    for y, z in [(-0.36, 0.29), (-0.25, 0.29), (-0.36, 0.46)]:
-        ell(0.485, y, z, 0.004, 0.007, 0.006, "wear", 8, 4)
-    for x, z in [(0.43, 0.29), (0.32, 0.29)]:
-        ell(x, -0.391, z, 0.007, 0.004, 0.006, "wear", 8, 4)
     # Soil-filled tapered pot: the visible inner wall and recessed soil are real geometry.
     cx, cy = 0.03515625, -0.30859375
     z0 = TOP
@@ -497,7 +541,7 @@ def make(owner, name, props, values, image, images, source_art=None):
         q = Mesh()
         q.frustum(x, y - 0.008, z - 0.003, 0.006, 0.001, 0.016, PREFIX + "goldlight", 5)
         m.add(q)
-    m.smooth({PREFIX + k for k in ("pot", "arc", "gold", "goldlight", "leaf")})
+    m.smooth({PREFIX + k for k in ("pot", FRONT_FINISH, "gold", "goldlight", "leaf")})
     facing = props["Facing"]
     m = m.transformed(ANGLES[facing])
     px, py = ANCHORS[facing]

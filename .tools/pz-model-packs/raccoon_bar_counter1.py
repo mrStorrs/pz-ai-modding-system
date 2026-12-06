@@ -1,8 +1,13 @@
 """Four original facings of a tapered purple bar, stepped service bay and modeled drinks."""
 
+from collections import deque
 import math
+
+import numpy as np
 from PIL import Image
+
 from model_geometry import Mesh
+from source_fit import rectify, source_canvas
 
 P = "bar_counter1_"
 NAMES = {"shisan_bar_" + str(i) for i in (1, 9, 17, 25)}
@@ -14,6 +19,9 @@ BODY_X = 0.515625
 FRONT_TOP = 0.05
 FRONT_BASE = -0.34
 BACK = -0.390625
+SLAB_REAR = -0.265625
+SLAB_FRONT = 0.203125
+SLAB_TOP_INSET = 0.006
 DATA = {
     "shisan_bar_1": (0, [(66, 139), (83, 143)], (53, 136.5), (42, 121), (47, 117)),
     "shisan_bar_9": (
@@ -41,6 +49,70 @@ def canvas(art):
     return out
 
 
+def facing_offset(name):
+    px, py = {"shisan_bar_17": (-1, 1), "shisan_bar_25": (2, 1)}.get(name, (0, 0))
+    return px / 128 + py / 64, -px / 128 + py / 64
+
+
+def countertop_finish(art):
+    size = (128, 64)
+    inset = SLAB_TOP_INSET
+    corners = [
+        (-XL + inset, SLAB_FRONT - inset, TOP),
+        (XL - inset, SLAB_FRONT - inset, TOP),
+        (XL - inset, SLAB_REAR + inset, TOP),
+        (-XL + inset, SLAB_REAR + inset, TOP),
+    ]
+    painted = Image.new("RGBA", size)
+    blank = Image.new("RGBA", (1, 1))
+    # The north and west views expose the chipped service edge and cover opposite bottle shadows.
+    for name in ("shisan_bar_17", "shisan_bar_25", "shisan_bar_1", "shisan_bar_9"):
+        values, source = art[name]
+        red, green, blue, alpha = source_canvas(values, source).transpose(2, 0, 1)
+        region = (
+            (alpha >= 200)
+            & (red >= 120)
+            & (green >= 105)
+            & (red > green + 13)
+            & (green > blue + 10)
+            & (red < 235)
+            & (red < green * 1.38)
+        )
+        angle = math.radians(DATA[name][0])
+        c, s = round(math.cos(angle)), round(math.sin(angle))
+        dx, dy = facing_offset(name)
+        world = [(x * c - y * s + dx, x * s + y * c + dy, z) for x, y, z in corners]
+        observed = rectify(
+            source, values, world, region, *size, min_coverage=0.5, nearest=True, fill=blank
+        )
+        pixels = np.array(observed)
+        r, g, b = pixels[..., :3].astype(int).transpose(2, 0, 1)
+        accepted = (
+            (g >= 156)
+            & (b >= 115)
+            & (r - g >= 24)
+            & (r - g <= 45)
+            & (g - b >= 29)
+            & (g - b <= 45)
+        )
+        # The chips break the clean wood colors only along the observed service edge.
+        accepted[:7] = r[:7] > 0
+        pixels[..., 3] = accepted * 255
+        painted = Image.alpha_composite(Image.fromarray(pixels), painted)
+
+    # Continue the nearest exposed finish underneath the modeled countertop objects.
+    width, height = size
+    pixels = painted.load()
+    queue = deque((x, y) for y in range(height) for x in range(width) if pixels[x, y][3])
+    while queue:
+        x, y = queue.popleft()
+        for xx, yy in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if 0 <= xx < width and 0 <= yy < height and not pixels[xx, yy][3]:
+                pixels[xx, yy] = pixels[x, y]
+                queue.append((xx, yy))
+    return painted
+
+
 def finishes(images, art):
     if P + "top" in images:
         return
@@ -51,7 +123,6 @@ def finishes(images, art):
     patch.putalpha(255)
     images[P + "customer_E"] = patch
     for key, source, box in [
-        ("top", s, (96, 141, 104, 146)),
         ("customer", s, (46, 150, 60, 174)),
         ("side", s, (115, 180, 120, 200)),
         ("purple", n, (30, 198, 45, 210)),
@@ -60,32 +131,7 @@ def finishes(images, art):
         patch = source.crop(box)
         patch.putalpha(255)
         images[P + key] = patch
-    wood = images[P + "top"].resize((128, 64), Image.Resampling.BILINEAR)
-    valid = {}
-    for yy in range(64):
-        for xx in range(128):
-            x = -XL + 2 * XL * (xx + 0.5) / 128
-            y = -0.265625 + 0.46875 * (yy + 0.5) / 64
-            px = round(64 + 64 * (-x + y) - 1)
-            py = round(224 + 32 * (-x - y) - 87 + 1)
-            r, g, b, a = n.getpixel((px, py))
-            if (
-                yy < 7
-                and a > 180
-                and r > 65
-                and g > 55
-                and b > 40
-                and r > g * 1.03
-                and g > b * 1.025
-            ):
-                valid[(xx, yy)] = (r, g, b, 255)
-    for yy in range(64):
-        for xx in range(128):
-            color = valid.get((xx, yy))
-            if color is None:
-                color = wood.getpixel((xx, yy))
-            wood.putpixel((xx, yy), color)
-    images[P + "top"] = wood
+    images[P + "top"] = countertop_finish(art)
     side = s.transform(
         (64, 128),
         Image.Transform.AFFINE,
@@ -185,13 +231,13 @@ def box(mesh, x0, x1, y0, y1, z0, z1, key):
 
 def slab(mesh):
     rows = []
-    for inset, z in [(0.009, UNDER - 0.001), (0, TOP - 0.012), (0.006, TOP)]:
+    for inset, z in [(0.009, UNDER - 0.001), (0, TOP - 0.012), (SLAB_TOP_INSET, TOP)]:
         rows.append(
             [
-                (-XL + inset, -0.265625 + inset, z),
-                (XL - inset, -0.265625 + inset, z),
-                (XL - inset, 0.203125 - inset, z),
-                (-XL + inset, 0.203125 - inset, z),
+                (-XL + inset, SLAB_REAR + inset, z),
+                (XL - inset, SLAB_REAR + inset, z),
+                (XL - inset, SLAB_FRONT - inset, z),
+                (-XL + inset, SLAB_FRONT - inset, z),
             ]
         )
     mesh.face(rows[0][::-1], P + "rim", [(0, 1), (1, 1), (1, 0), (0, 0)])
@@ -510,10 +556,9 @@ def make(owner, name, props, values, image, images, source_art=None):
     m = m.transformed(angle)
     emblem(m, name, art, images)
     # Reverse artwork carries small source anchor differences while retaining floor Z0.
-    px = {"shisan_bar_17": -1, "shisan_bar_25": 2}.get(name, 0)
-    py = 1 if name in ("shisan_bar_17", "shisan_bar_25") else 0
-    if px or py:
-        m = m.transformed(dx=px / 128 + py / 64, dy=-px / 128 + py / 64)
+    dx, dy = facing_offset(name)
+    if dx or dy:
+        m = m.transformed(dx=dx, dy=dy)
     contents(m, name, images, canvas(art[name]))
     m.smooth(
         {key for key in images if "_bottle" in key or key.endswith("_cup")}

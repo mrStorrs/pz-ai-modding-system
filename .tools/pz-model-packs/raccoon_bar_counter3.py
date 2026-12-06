@@ -3,6 +3,7 @@
 import math
 from PIL import Image
 from model_geometry import Mesh
+from source_fit import project
 
 NAMES = {"shisan_bar_" + str(i) for i in (3, 11, 19, 27)}
 PREFIX = "bar_counter3_"
@@ -14,6 +15,11 @@ X = 0.515625
 REAR = -0.390625
 FRONT_BOTTOM = -0.328125
 FRONT_TOP = 0.203125
+TREAD_X = X - 0.01
+TREAD_Y0, TREAD_Y1 = -0.210, -0.0625
+TREAD_Z = 20.5 / 78.383666
+DOOR_X = X - 0.045
+DOOR_Z0, DOOR_Z1 = 0.035, SHOULDER - 0.025
 
 
 def front(z):
@@ -47,6 +53,20 @@ def make(owner, name, props, values, image, images, source_art=None):
             for y in range(im.height):
                 for x in range(im.width):
                     im.putpixel((x, y), (*source(n, x0 + x, y0 + y)[:3], 255))
+            images[k] = im
+        return k
+
+    def rectified(key, sprite, size, surface):
+        k = PREFIX + key
+        if k not in images:
+            im = Image.new("RGBA", size)
+            values, _ = source_art[sprite]
+            for iy in range(im.height):
+                v = (iy + 0.5) / im.height
+                for ix in range(im.width):
+                    u = (ix + 0.5) / im.width
+                    rgb = source(sprite, *project(surface(u, v), values))[:3]
+                    im.putpixel((ix, iy), (*rgb, 255))
             images[k] = im
         return k
 
@@ -136,7 +156,17 @@ def make(owner, name, props, values, image, images, source_art=None):
                     out.putpixel((ix, iy), (*c[:3], 255))
             images[k] = out
         endkeys.append(k)
-    doorpaint = sampled("door_original", (29, 189, 36, 210), "shisan_bar_19")
+    north_x, north_y = ANCHORS["N"]
+    doorpaint = rectified(
+        "door_original",
+        "shisan_bar_19",
+        (100, 70),
+        lambda u, v: (
+            north_x + DOOR_X * (1 - 2 * u),
+            north_y - REAR + 0.007,
+            DOOR_Z1 - v * (DOOR_Z1 - DOOR_Z0),
+        ),
+    )
     m = Mesh()
     parts = []
 
@@ -226,12 +256,39 @@ def make(owner, name, props, values, image, images, source_art=None):
     rear_strip(-X + 0.04, X - 0.04, UNDER - 0.040, UNDER)
     for xa, xb in [(-X + 0.04, -X + 0.067), (X - 0.067, X - 0.04)]:
         rear_strip(xa, xb, SHOULDER + 0.035, UNDER - 0.040)
-    # Lower cabinet door and narrow frame; recessed purple panel and four visible hinges.
-    box(-X + 0.045, X - 0.045, REAR, REAR + 0.05, 0.035, SHOULDER - 0.025, black)
-    box(-X + 0.058, X - 0.058, REAR - 0.007, REAR, 0.068, SHOULDER - 0.041, doorpaint)
-    for xx in [-X + 0.052, X - 0.078]:
-        for zz in [0.14, 0.64]:
-            box(xx, xx + 0.026, REAR - 0.011, REAR - 0.005, zz, zz + 0.060, black)
+
+    # The fasteners share the door's artwork coordinates across the narrow bevel.
+    def cabinet_box(x0, x1, y0, y1, z0, z1):
+        start = len(m.faces)
+        box(x0, x1, y0, y1, z0, z1, black)
+        for i in range(start, len(m.faces)):
+            ps, _, _ = m.faces[i]
+            if all(y == y0 for _, y, _ in ps):
+                m.faces[i] = (
+                    ps,
+                    doorpaint,
+                    [
+                        (
+                            (x + DOOR_X) / (2 * DOOR_X),
+                            (DOOR_Z1 - z) / (DOOR_Z1 - DOOR_Z0),
+                        )
+                        for x, _, z in ps
+                    ],
+                )
+
+    cabinet_box(-DOOR_X, DOOR_X, REAR, REAR + 0.05, DOOR_Z0, DOOR_Z1)
+    cabinet_box(-X + 0.058, X - 0.058, REAR - 0.007, REAR, 0.125, SHOULDER - 0.041)
+    for columns, rows in (
+        ((0.04, 0.96), (0.165, 0.65)),
+        ((0.335, 0.68), (0.055, 0.785)),
+    ):
+        for u in columns:
+            for v in rows:
+                x = DOOR_X * (2 * u - 1)
+                z = DOOR_Z1 - v * (DOOR_Z1 - DOOR_Z0)
+                cabinet_box(
+                    x - 0.016, x + 0.016, REAR - 0.011, REAR, z - 0.016, z + 0.016
+                )
     box(-X + 0.045, X - 0.045, REAR - 0.004, REAR + 0.01, 0.015, 0.065, base)
 
     # Rounded slab with a distinct opaque stone/laminate rim and clean original tan top.
@@ -262,36 +319,42 @@ def make(owner, name, props, values, image, images, source_art=None):
         parts.append((topkey, start, len(m.faces)))
 
     slab(-X, X, -0.265625, 0.203125, UNDER, TOP, 0.018, rim, tan)
-    # Foot shelf is attached to the sloped front, with a ridged tread and finite rounded rim.
-    step = 20.5 / 78.383666
+    # Rectify the source tread's ribs and wear onto the shelf's walkable face.
+    tread = rectified(
+        "tread_original",
+        "shisan_bar_3",
+        (96, 12),
+        lambda u, v: (
+            TREAD_X * (2 * u - 1),
+            TREAD_Y0 + v * (TREAD_Y1 - TREAD_Y0),
+            TREAD_Z,
+        ),
+    )
     step_start = len(m.faces)
     slab(
-        -X + 0.01, X - 0.01, -0.210, -0.0625, step - 0.028, step, 0.022, silver, silver
+        -TREAD_X,
+        TREAD_X,
+        TREAD_Y0,
+        TREAD_Y1,
+        TREAD_Z - 0.028,
+        TREAD_Z,
+        0.022,
+        silver,
+        tread,
     )
     bronze = color("worn_step_ends", (139, 106, 76))
     for i in range(step_start + 2, len(m.faces)):
         ps, k, uv = m.faces[i]
         if all(abs(x) > 0.475 for x, y, z in ps):
             m.faces[i] = (ps, bronze, uv)
-    for i in range(27):
-        xx = -X + 0.035 + i * (2 * X - 0.07) / 26
-        box(
-            xx - 0.005,
-            xx + 0.005,
-            -0.193,
-            -0.077,
-            step,
-            step + 0.007,
-            color("tread_highlight", (216, 217, 209)),
-        )
     for xx in [-0.40, 0.40]:
         box(
             xx - 0.025,
             xx + 0.025,
-            front(step) - 0.025,
+            front(TREAD_Z) - 0.025,
             -0.19,
-            step - 0.03,
-            step - 0.01,
+            TREAD_Z - 0.03,
+            TREAD_Z - 0.01,
             purple,
         )
     positions = {
@@ -352,9 +415,6 @@ def make(owner, name, props, values, image, images, source_art=None):
                 out.putpixel((xx, yy), (*rgb, 255))
         images[k] = out
         return k
-
-    for xx in [-0.46, 0.46]:
-        box(xx - 0.014, xx + 0.014, -0.174, -0.146, step, step + 0.075, silver)
 
     # Objects use circular cross-sections in object space, rather than screen-depth boxes.
     def lathe(cx, cy, rings, key, sides=16):
