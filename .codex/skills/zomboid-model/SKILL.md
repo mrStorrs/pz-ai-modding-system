@@ -54,6 +54,13 @@ Follow these steps for every new or rebuilt family. The rules below and
    packs, including third-party packs enabled in the live profile. Render the
    finish on that host from both sides with depth testing. Use the native
    fallback for comparisons only when the host has no active replacement.
+   Model every humanoid object as a cardboard cutout, including mannequins,
+   human-shaped statues and humanoid robots such as the bar robot. Trace the
+   figure's silhouette and openings into a thin, closed board. Use the source
+   figure art on the printed front, preserving its pose, colors and grime.
+   Give the back and cut edges a cardboard finish. Preserve any separate base
+   or fixture as solid geometry. Check the exported front, back and both edges
+   with backface culling enabled so a missing face is visible in review.
 2. **Build one assembly in world space.** Write a parametric canonical model
    (named dimensions in tile units, origin at the tile centre, Z up) made of
    closed, supported solids. Derive the other facings by turning that assembly;
