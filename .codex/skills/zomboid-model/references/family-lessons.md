@@ -216,7 +216,7 @@ Rebuild one pile, then integrate a batch (all from the workspace root, with
    $PWD/.runtime/claude-worktrees/NAME -b NAME main`;
    `build_native.py --owner UnofficialMappersCommunityTilePack
    --update-unlinked --output WORKTREE` (about 2 min);
-   `pack_equivalence.py cjsCommunityTilePack3DModels WORKTREE` must list only
+   `pack_equivalence.py mods/cjsCommunityTilePack3DModels WORKTREE` must list only
    the batch's sprites; commit in the worktree; `source_fit.py built SPRITES
    --pack WORKTREE` must match the generator scores; `check_reproducible.py
    OWNER WORKTREE` must report an exact reproduction; `python3 $T $O

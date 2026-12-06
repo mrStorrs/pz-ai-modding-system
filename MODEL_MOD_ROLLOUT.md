@@ -16,19 +16,19 @@ selected Viewpoint packs and Grapeseed's user-confirmed models are preserved.
 
 | Pack / details | Models | Triangles | Atlas MiB¹ | Local commit | Inventory commands |
 |---|---:|---:|---:|---|---|
-| [Estate39](cjsEstate393DModels/README.md) | 610 | 13,338 | 29.22 | `bd3a15c` | [Spawn](cjsEstate393DModels/SPAWN.md) |
-| [PertsPartyTiles](cjsPertsPartyTiles3DModels/README.md) | 22 | 2,779 | 1.33 | `e52fcc0` | [Spawn](cjsPertsPartyTiles3DModels/SPAWN.md) |
-| [RoccosTiles](cjsRoccosTiles3DModels/README.md) | 1,007 | 71,376 | 45.49 | `08da24f` | [Spawn](cjsRoccosTiles3DModels/SPAWN.md) |
-| [HavenFall](cjsHavenFall3DModels/README.md) | 836 | 60,162 | 55.78 | `099833d` | [Spawn](cjsHavenFall3DModels/SPAWN.md) |
-| [LiuDingTiles](cjsLiuDingTiles3DModels/README.md) | 232 | 29,670 | 13.28 | `b3a54e3` | [Spawn](cjsLiuDingTiles3DModels/SPAWN.md) |
-| [RaccoonCity](cjsRaccoonCity3DModels/README.md) | 1,621 | 184,956 | 95.62 | `23726e0` | [Spawn](cjsRaccoonCity3DModels/SPAWN.md) |
-| [MelosTilesForMiles](cjsMelosTilesForMiles3DModels/README.md) | 479 | 8,612 | 37.19 | `502be97` | [Spawn](cjsMelosTilesForMiles3DModels/SPAWN.md) |
-| [ErikasTiles](cjsErikasTiles3DModels/README.md) | 76 | 3,744 | 2.66 | `de5de1a` | [Spawn](cjsErikasTiles3DModels/SPAWN.md) |
-| [CommunityTilePack](cjsCommunityTilePack3DModels/README.md) | 468 | 210,660 | 23.91 | `de4dffd` | [Spawn](cjsCommunityTilePack3DModels/SPAWN.md) |
-| [Constown](cjsConstown3DModels/README.md) | 231 | 16,668 | 11.95 | `a05c303` | [Spawn](cjsConstown3DModels/SPAWN.md) |
-| [CathayaValley](cjsCathayaValley3DModels/README.md) | 256 | 17,796 | 21.25 | `a14ce31` | [Spawn](cjsCathayaValley3DModels/SPAWN.md) |
-| [WillowbrookBastion](cjsWillowbrookBastion3DModels/README.md) | 986 | 126,789 | 58.44 | `2987744` | [Spawn](cjsWillowbrookBastion3DModels/SPAWN.md) |
-| [RavenCreek](cjsRavenCreek3DModels/README.md) | 4 | 40 | 1.33 | `f7cea8c` | [Spawn](cjsRavenCreek3DModels/SPAWN.md) |
+| [Estate39](mods/cjsEstate393DModels/README.md) | 610 | 13,338 | 29.22 | `bd3a15c` | [Spawn](mods/cjsEstate393DModels/SPAWN.md) |
+| [PertsPartyTiles](mods/cjsPertsPartyTiles3DModels/README.md) | 22 | 2,779 | 1.33 | `e52fcc0` | [Spawn](mods/cjsPertsPartyTiles3DModels/SPAWN.md) |
+| [RoccosTiles](mods/cjsRoccosTiles3DModels/README.md) | 1,007 | 71,376 | 45.49 | `08da24f` | [Spawn](mods/cjsRoccosTiles3DModels/SPAWN.md) |
+| [HavenFall](mods/cjsHavenFall3DModels/README.md) | 836 | 60,162 | 55.78 | `099833d` | [Spawn](mods/cjsHavenFall3DModels/SPAWN.md) |
+| [LiuDingTiles](mods/cjsLiuDingTiles3DModels/README.md) | 232 | 29,670 | 13.28 | `b3a54e3` | [Spawn](mods/cjsLiuDingTiles3DModels/SPAWN.md) |
+| [RaccoonCity](mods/cjsRaccoonCity3DModels/README.md) | 1,621 | 184,956 | 95.62 | `23726e0` | [Spawn](mods/cjsRaccoonCity3DModels/SPAWN.md) |
+| [MelosTilesForMiles](mods/cjsMelosTilesForMiles3DModels/README.md) | 479 | 8,612 | 37.19 | `502be97` | [Spawn](mods/cjsMelosTilesForMiles3DModels/SPAWN.md) |
+| [ErikasTiles](mods/cjsErikasTiles3DModels/README.md) | 76 | 3,744 | 2.66 | `de5de1a` | [Spawn](mods/cjsErikasTiles3DModels/SPAWN.md) |
+| [CommunityTilePack](mods/cjsCommunityTilePack3DModels/README.md) | 468 | 210,660 | 23.91 | `de4dffd` | [Spawn](mods/cjsCommunityTilePack3DModels/SPAWN.md) |
+| [Constown](mods/cjsConstown3DModels/README.md) | 231 | 16,668 | 11.95 | `a05c303` | [Spawn](mods/cjsConstown3DModels/SPAWN.md) |
+| [CathayaValley](mods/cjsCathayaValley3DModels/README.md) | 256 | 17,796 | 21.25 | `a14ce31` | [Spawn](mods/cjsCathayaValley3DModels/SPAWN.md) |
+| [WillowbrookBastion](mods/cjsWillowbrookBastion3DModels/README.md) | 986 | 126,789 | 58.44 | `2987744` | [Spawn](mods/cjsWillowbrookBastion3DModels/SPAWN.md) |
+| [RavenCreek](mods/cjsRavenCreek3DModels/README.md) | 4 | 40 | 1.33 | `f7cea8c` | [Spawn](mods/cjsRavenCreek3DModels/SPAWN.md) |
 | **Total new packs** | **6,828** | **746,590** | **397.44** | | |
 
 ¹ Unpadded RGBA atlas budget including four mip levels; not measured GPU
@@ -117,7 +117,7 @@ source, preview and geometry checks above passed; in-game checks remain pending.
 83 families / 44,752 triangles (maximum new mesh 1,260). The original toolbox,
 cabinet and safe are byte-identical and CJ reported them working perfectly.
 Expanded models pass source/native/preview checks; expanded in-game checks remain
-pending. [Inventory commands](cjsGrapeseed3DModels/SPAWN.md).
+pending. [Inventory commands](mods/cjsGrapeseed3DModels/SPAWN.md).
 
 Verified mod/config rollback:
 `.runtime/grapeseed-model-expansion/preinstall-20261115-072136/`.

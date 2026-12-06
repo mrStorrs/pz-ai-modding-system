@@ -23,7 +23,7 @@ Use this skill for Project Zomboid mod work. Prefer the layout already used by n
 
 ## GitHub Repo Setup And Push Discipline
 
-Use these rules for Project Zomboid mod repos in `~/projects/game-mods/zomboid`.
+Use these rules for Project Zomboid mod repos in `~/projects/game-mods/zomboid/mods`.
 
 - Keep the local mod folder name and `mod.info` `id=` stable unless the user explicitly asks to rename them.
 - Local repos use `main` as the default branch. If initializing, run `git init -b main`; if a repo already exists without `main`, create `main` from `master` or current `HEAD` before the first push.
