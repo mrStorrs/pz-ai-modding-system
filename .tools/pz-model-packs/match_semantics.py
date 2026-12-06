@@ -28,7 +28,7 @@ def main():
     report = json.loads((AUDIT / "audit.json").read_text())
     owner = "Willowbrook Bastion!"
     coverage = json.loads(
-        (WORKSPACE / "cjsWillowbrookBastion3DModels/coverage.json").read_text()
+        (WORKSPACE / "mods" / "cjsWillowbrookBastion3DModels/coverage.json").read_text()
     )
     names = {
         n: "Dylans" + n[2:]

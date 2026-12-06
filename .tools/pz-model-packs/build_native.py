@@ -757,7 +757,7 @@ def build(owner, update=False, output=None):
     display, modid = json.loads((Path(__file__).parent / "owners.json").read_text())[
         owner
     ]
-    root = (output or WORKSPACE / modid).resolve()
+    root = (output or WORKSPACE / "mods" / modid).resolve()
     if root.exists():
         if not update:
             raise ValueError("Refusing to overwrite existing project: " + str(root))

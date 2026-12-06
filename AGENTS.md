@@ -1,6 +1,6 @@
 # Zomboid Workspace Instructions
 
-This workspace contains Project Zomboid mods. Its Codex Zomboid skills are project-local in `.codex/skills/` so they only apply when Codex is working from this repo.
+Independent mod repositories live under `mods/<project-folder>/`. Create and import mod projects there. Run workspace tools from the workspace root. The Codex Zomboid skills are project-local in `.codex/skills/` so they only apply when Codex is working from this repo.
 
 ## Project-Local Codex Skills
 

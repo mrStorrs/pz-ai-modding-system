@@ -382,5 +382,5 @@ if __name__ == "__main__":
         sorted(NAMES),
         root / "review-final",
         workspace / ".runtime/begonia-model-quality/worktrees/cjsRaccoonCity3DModels",
-        workspace / "cjsRaccoonCity3DModels",
+        workspace / "mods" / "cjsRaccoonCity3DModels",
     )

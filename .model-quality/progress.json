@@ -2,7 +2,7 @@
   "schema": 1,
   "packs": {
     "cjsCathayaValley3DModels": {
-      "source": "cjsCathayaValley3DModels",
+      "source": "mods/cjsCathayaValley3DModels",
       "review_commit": "ffc3894625e3550147a7201321a7652959cb8ec2",
       "installed_commit": "ffc3894625e3550147a7201321a7652959cb8ec2",
       "runtime": "Helicopter rebuilt; live first-person confirmation pending",
@@ -973,7 +973,7 @@
       }
     },
     "cjsCommunityTilePack3DModels": {
-      "source": "cjsCommunityTilePack3DModels",
+      "source": "mods/cjsCommunityTilePack3DModels",
       "review_commit": "778ae368fde97c9f8a6f848f52c663c351679318",
       "installed_commit": "778ae368fde97c9f8a6f848f52c663c351679318",
       "runtime": "Cathaya junk piles, industrial additions and six scrap cars pending in-game confirmation",
@@ -2966,7 +2966,7 @@
       }
     },
     "cjsErikasTiles3DModels": {
-      "source": "cjsErikasTiles3DModels",
+      "source": "mods/cjsErikasTiles3DModels",
       "review_commit": "739177dfc0167a820e6a761cca91349b13f4cd40",
       "installed_commit": "739177dfc0167a820e6a761cca91349b13f4cd40",
       "runtime": "pending",
@@ -5412,7 +5412,7 @@
       }
     },
     "cjsGrapeseed3DModels": {
-      "source": "cjsGrapeseed3DModels",
+      "source": "mods/cjsGrapeseed3DModels",
       "review_commit": "301a6286807b1febe53407a502cc1ce97be3ba02",
       "installed_commit": "301a6286807b1febe53407a502cc1ce97be3ba02",
       "runtime": "267 bindings registered, 7 inventory probes passed",
@@ -6343,7 +6343,7 @@
       }
     },
     "cjsHavenFall3DModels": {
-      "source": "cjsHavenFall3DModels",
+      "source": "mods/cjsHavenFall3DModels",
       "review_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159",
       "installed_commit": "77c72dd9b073478d61d672f6bd4373e477ca1159",
       "runtime": "836 bindings registered, 7 inventory probes passed",
@@ -11065,7 +11065,7 @@
       }
     },
     "cjsPertsPartyTiles3DModels": {
-      "source": "cjsPertsPartyTiles3DModels",
+      "source": "mods/cjsPertsPartyTiles3DModels",
       "review_commit": "e7c243fd5028c3b1afd13010c265a60295f39b33",
       "installed_commit": "e7c243fd5028c3b1afd13010c265a60295f39b33",
       "runtime": "pending",
@@ -19355,7 +19355,7 @@
       }
     },
     "cjsRavenCreek3DModels": {
-      "source": "cjsRavenCreek3DModels",
+      "source": "mods/cjsRavenCreek3DModels",
       "review_commit": "f7cea8ca1b3a43f000ea426b0e0865bc1bae95b9",
       "installed_commit": "f7cea8ca1b3a43f000ea426b0e0865bc1bae95b9",
       "runtime": "pending",
@@ -19376,7 +19376,7 @@
       }
     },
     "cjsRoccosTiles3DModels": {
-      "source": "cjsRoccosTiles3DModels",
+      "source": "mods/cjsRoccosTiles3DModels",
       "review_commit": "dc209a4d512187da79a09988e593d3126d5cb6dd",
       "installed_commit": "dc209a4d512187da79a09988e593d3126d5cb6dd",
       "runtime": "pending",

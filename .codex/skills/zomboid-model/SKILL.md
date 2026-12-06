@@ -186,7 +186,7 @@ with `width-coordinate`; apply the pixel-center conversion exactly once.
 - Run the installed Viewpoint manifest parser and mesh/MTL/PNG loader against
   every model. Check coverage, finite vertices, normals/winding, non-degenerate
   triangles, UVs, bounding boxes, dependency paths, and texture memory/budgets.
-  `cjsGrapeseed3DModels/tests/` is a local example; inspect current APIs before
+  `mods/cjsGrapeseed3DModels/tests/` is a local example; inspect current APIs before
   reusing its reflective test harness.
 - Treat coverage and visual quality as separate gates. Before shipping a family,
   compare its source art, previous model and rebuilt whole assembly from front,

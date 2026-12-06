@@ -4,7 +4,7 @@ from model_geometry import Atlas, Mesh
 from source_assets import tiledefs, texturepack
 
 workspace = Path(__file__).resolve().parents[2]
-root = workspace / "cjsRavenCreek3DModels"
+root = workspace / "mods" / "cjsRavenCreek3DModels"
 if (root / "42.22/mod.info").exists():
     assert (
         "id=cjsRavenCreek3DModels" in (root / "42.22/mod.info").read_text()

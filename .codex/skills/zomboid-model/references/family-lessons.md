@@ -212,7 +212,7 @@ Rebuild one pile, then integrate a batch (all from the workspace root, with
    `fitted_parts.view_plane(centre, half_w, half_h)` and apply
    `view_roles(m, start, role, hidden_role)` to the faces added since
    `start`: every face toward the viewer reads its own pixels. Faces turned away take a crop of the fill, not a median swatch.
-5. Batch: `git -C cjsCommunityTilePack3DModels worktree add
+5. Batch: `git -C mods/cjsCommunityTilePack3DModels worktree add
    $PWD/.runtime/claude-worktrees/NAME -b NAME main`;
    `build_native.py --owner UnofficialMappersCommunityTilePack
    --update-unlinked --output WORKTREE` (about 2 min);

@@ -1,6 +1,6 @@
 ---
 name: zomboid-modding
-description: Project Zomboid mod creation and maintenance workflow for local B42.20 mods. Use when Codex is creating, forking, fixing, packaging, installing, linking, or debugging a Project Zomboid mod; working in a Zomboid mods directory; adding or fixing loot distribution, EasyDistro, spawn rates, capsules, packs, or wrapper loot; importing live mods into `~/projects/game-mods/zomboid`; installing project-backed mods into the B42.20 live mods folder as symlinks; updating save/default/preset mod lists; adding Lua/scripts/assets/mod.info/posters; initializing a project mod repo; or troubleshooting mods not appearing in the in-game mod list, especially due to the `42.20/` and lowercase `common/` folder structure on Linux.
+description: Project Zomboid mod creation and maintenance workflow for local B42.20 mods. Use when Codex is creating, forking, fixing, packaging, installing, linking, or debugging a Project Zomboid mod; working in a Zomboid mods directory; adding or fixing loot distribution, EasyDistro, spawn rates, capsules, packs, or wrapper loot; importing live mods into `~/projects/game-mods/zomboid/mods`; installing project-backed mods into the B42.20 live mods folder as symlinks; updating save/default/preset mod lists; adding Lua/scripts/assets/mod.info/posters; initializing a project mod repo; or troubleshooting mods not appearing in the in-game mod list, especially due to the `42.20/` and lowercase `common/` folder structure on Linux.
 ---
 
 # Zomboid Modding
@@ -10,14 +10,14 @@ Use this skill for Project Zomboid mod work. Prefer the layout already used by n
 ## First Checks
 
 - Read and apply `b42.20-codex-instructions.md`; B42.20 is the only active and supported build for this workspace.
-- Inspect the current folder and nearby mods before creating files: `pwd`, `find . -maxdepth 3 -type f -iname mod.info | sort`, and one or two similar `cjs*` mods.
+- Inspect the current folder and nearby mods before creating files: `pwd`, `find mods -maxdepth 3 -type f -iname mod.info | sort`, and one or two similar `cjs*` mods.
 - Preserve existing user edits and existing mod IDs. Do not rename IDs, folders, or version folders unless the user asks or the current layout is broken.
 - For existing third-party or Workshop-backed mods, check the local Workshop copy before importing, forking, or patching locally. Inspect `/media/cjstorrs/windows/Program Files (x86)/Steam/steamapps/workshop/content/108600` and match by `mod.info` `id=`, active version folder, and relevant files to see whether the fix or update already exists upstream.
 - If the Workshop copy already contains the needed fix or a newer compatible update, prefer refreshing/replacing the live copy from Workshop over maintaining a local project patch. Do not import or fork a Workshop mod just to fix an issue already fixed upstream.
 - When adding CJS-only behavior to an existing third-party or Workshop-backed mod, prefer a separate CJS patch/tweaks mod over overwriting upstream files. Overwrite the upstream/live copy only when a patch cannot safely layer the behavior, when the user explicitly asks, or when replacing stale local files with a verified current Workshop payload.
-- For new or forked CJS mods, work in `~/projects/game-mods/zomboid/<modName>` first. Install into the live Zomboid mods folder only after project validation.
+- For new or forked CJS mods, work in `~/projects/game-mods/zomboid/mods/<modName>` first. Install into the live Zomboid mods folder only after project validation.
 - In the B42.20 live mods root, mods must be direct children of `mods/`, not under `Contents/mods/`.
-- Project-backed mods live under `~/projects/game-mods/zomboid/<modName>`. Their live installs are symlinks back to those project folders, not copied folders.
+- Project-backed mods live under `~/projects/game-mods/zomboid/mods/<modName>`. Their live installs are symlinks back to those project folders, not copied folders.
 - For every new or imported mod project, initialize the project repo and GitHub remote using the GitHub repo setup rules below before editing.
 - Before making changes, create an initial baseline commit containing only the copied/imported mod files unless the user explicitly asks not to commit, then push it.
 
@@ -87,7 +87,7 @@ Follow [Mod Loadouts and Continue](../../../AGENTS.md#mod-loadouts-and-continue)
 
 ## Project-Backed Live Links
 
-Project-backed mods in this workspace are installed into `/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods` as symlinks back to `~/projects/game-mods/zomboid/<modName>`. The live symlink name should match the project folder casing exactly.
+Project-backed mods in this workspace are installed into `/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods` as symlinks back to `~/projects/game-mods/zomboid/mods/<modName>`. The live symlink name should match the project folder casing exactly.
 
 Do not replace a project-backed live symlink with a copied folder. If a real live folder has a matching project folder, treat it as stale live drift and replace it with a symlink after verifying the match by folder name or `mod.info` id.
 
@@ -95,14 +95,14 @@ Exception: if the user explicitly asks or approves abandoning a project-backed c
 
 ## Project Mod Link Scripts
 
-Use `~/projects/game-mods/zomboid/link-project-mod.sh <modFolder>` to link one project-backed mod into the live Zomboid mods folder. It creates or replaces the live entry with a symlink back to `~/projects/game-mods/zomboid/<modFolder>` and uses the project folder's exact casing for the live symlink name.
+Use `~/projects/game-mods/zomboid/link-project-mod.sh <modFolder>` to link one project-backed mod into the live Zomboid mods folder. It creates or replaces the live entry with a symlink back to `~/projects/game-mods/zomboid/mods/<modFolder>` and uses the project folder's exact casing for the live symlink name.
 
 Use `~/projects/game-mods/zomboid/link-zomboid-project-mods.sh` for broad live reconciliation. With no mod argument, it only reconciles project-backed mods that are already present live as folders or symlinks; it does not link every project-only folder. With a positional mod folder or `MOD_NAME=<modFolder>`, it links that single project folder.
 
 When importing an existing live CJS Zomboid mod into the game-mods project:
 
 - Use source `/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods` unless the user gives another Zomboid mods path.
-- Use destination `~/projects/game-mods/zomboid`.
+- Use destination `~/projects/game-mods/zomboid/mods`.
 - Treat only top-level directories matching `cjs*` as mods; do not import files such as `cjs-other-changes.md`.
 - Preserve mod files faithfully, but keep project git repositories separate from live mod folders.
 - Use a targeted import command for the specific mod; the link scripts are symlink-only and should not be used for live-to-project copying.
@@ -111,7 +111,7 @@ When linking one project-backed mod into the live Zomboid mods folder:
 
 - After making changes to a project-backed mod, run the link script before finishing. Do not ask the user. Just do it. We can always roll back from the project git repo.
 - Prefer `DRY_RUN=1 ~/projects/game-mods/zomboid/link-project-mod.sh <modFolder>`, then `~/projects/game-mods/zomboid/link-project-mod.sh <modFolder>`; this replaces any stale live copy with a symlink back to the project folder using the project folder's casing.
-- If using the lower-level link script directly, set `SOURCE_ROOT=~/projects/game-mods/zomboid`, `DEST_ROOT=/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods`, and `MOD_NAME=<modFolder>`.
+- If using the lower-level link script directly, set `SOURCE_ROOT=~/projects/game-mods/zomboid/mods`, `DEST_ROOT=/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods`, and `MOD_NAME=<modFolder>`.
 - Use targeted one-mod links for single mods; do not link every project-only mod into the live folder unless explicitly asked.
 - After linking, verify the live mod is a symlink to the project folder: `find /home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods -maxdepth 1 -type l -name '<modFolder>' -printf '%p -> %l\n'`.
 - After validation and live linking, commit the project mod repo before finishing unless the user explicitly asked not to commit. Stage only the files changed for the task, do not include unrelated pre-existing work, then push the commit.
@@ -208,7 +208,7 @@ Before finishing:
 - Run `lua5.1 -e "assert(loadfile('path/to/file.lua'))"` when Lua syntax can be checked locally.
 - For batches, only compile Lua with `loadfile`; do not execute files outside Project Zomboid because game globals such as `Events`, `Perks`, and `SkillBook` will be absent.
 - Run `find modFolder -maxdepth 4 -type f -o -type d | sort` and verify `42.20/` plus lowercase `common/` are present.
-- For project-backed live installs, verify the live entry is a direct child symlink under the B42.20 live mods root pointing back to `~/projects/game-mods/zomboid/<modName>`, has the project folder's exact casing, resolves to the versioned `mod.info` selected by B42.20, and has valid poster/icon paths. Require `42.20/mod.info` for new or B42.20-specific CJS payloads; allow a verified generic `42/mod.info` fallback from a compatible upstream mod.
+- For project-backed live installs, verify the live entry is a direct child symlink under the B42.20 live mods root pointing back to `~/projects/game-mods/zomboid/mods/<modName>`, has the project folder's exact casing, resolves to the versioned `mod.info` selected by B42.20, and has valid poster/icon paths. Require `42.20/mod.info` for new or B42.20-specific CJS payloads; allow a verified generic `42/mod.info` fallback from a compatible upstream mod.
 - Run the Post-Change Review Gate for any code, script, asset-reference, packaging, sandbox, mod-list, or live-install change.
 - Commit the task changes after the live link or direct Workshop refresh succeeds, then push the committed branch. If unrelated changes are present, leave them unstaged and call them out; if only task changes remain, the project mod repo should be clean.
 - Tell the user what still requires in-game validation; most PZ Lua behavior cannot be fully proven outside the game.

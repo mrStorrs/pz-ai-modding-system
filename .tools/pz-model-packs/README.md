@@ -12,7 +12,7 @@ python3 .tools/pz-model-packs/build_native.py --owner 'Estate 39'
 python3 .tools/pz-model-packs/match_source_shapes.py
 python3 .tools/pz-model-packs/build_native.py --owner 'Estate 39' --update-unlinked
 python3 .tools/pz-model-packs/contact_sheet.py 'Estate 39'
-python3 .tools/pz-model-packs/preview_pack.py --root cjsEstate393DModels --output .runtime/model-map-audit/estate-preview.png
+python3 .tools/pz-model-packs/preview_pack.py --root mods/cjsEstate393DModels --output .runtime/model-map-audit/estate-preview.png
 ```
 
 `owners.json` contains the current source-owner queue. The initial native-only

@@ -110,7 +110,7 @@ def main(dry_run):
     audit.mkdir(exist_ok=True)
     (audit / "install-plan.diff").write_text("".join(diff))
     for owner, mod in owners:
-        root = WORKSPACE / mod
+        root = WORKSPACE / "mods" / mod
         info = dict(
             line.split("=", 1)
             for line in (root / "42.22/mod.info").read_text().splitlines()
@@ -149,7 +149,7 @@ def main(dry_run):
             [
                 {
                     "path": str(MODS / mod),
-                    "target": str(WORKSPACE / mod),
+                    "target": str(WORKSPACE / "mods" / mod),
                     "existed": (MODS / mod).exists() or (MODS / mod).is_symlink(),
                 }
                 for owner, mod in owners
@@ -164,7 +164,7 @@ def main(dry_run):
                 "Game started during installation; remaining work stopped"
             )
         destination = MODS / mod
-        root = WORKSPACE / mod
+        root = WORKSPACE / "mods" / mod
         if destination.exists() or destination.is_symlink():
             if not destination.is_symlink() or destination.resolve() != root:
                 raise RuntimeError("Unexpected existing entry: " + str(destination))

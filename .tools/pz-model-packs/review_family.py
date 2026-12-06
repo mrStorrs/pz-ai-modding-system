@@ -192,7 +192,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     baseline = args.before
     if baseline is None:
-        primary = ROOT / args.approved.name
+        primary = ROOT / "mods" / args.approved.name
         baseline = primary if (primary / "coverage.json").is_file() else args.approved
     review(
         args.module.resolve(),

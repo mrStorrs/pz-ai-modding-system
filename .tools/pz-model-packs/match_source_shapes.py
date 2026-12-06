@@ -128,7 +128,7 @@ def main():
     matches = {}
     configs = json.loads((Path(__file__).parent / "owners.json").read_text())
     for owner, (_, modid) in configs.items():
-        coverage = json.loads((WORKSPACE / modid / "coverage.json").read_text())
+        coverage = json.loads((WORKSPACE / "mods" / modid / "coverage.json").read_text())
         wanted = set(coverage["requested_candidates"])
         for root in roots[owner]:
             for stem in dict.fromkeys(

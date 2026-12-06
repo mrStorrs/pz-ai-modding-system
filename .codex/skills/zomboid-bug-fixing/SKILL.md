@@ -12,7 +12,7 @@ Use this skill when a Project Zomboid mod is broken and you need to find the cau
 ### 1. Locate the real working copy
 
 - Read and apply `b42.20-codex-instructions.md`; diagnose only the active B42.20 game and user-data tree.
-- Prefer the project repo at `~/projects/game-mods/zomboid/<modName>`.
+- Prefer the project repo at `~/projects/game-mods/zomboid/mods/<modName>`.
 - If the live entry at `/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/mods/<modName>` is already a symlink, resolve it with `readlink -f` and work in that project folder.
 - If the mod only exists as a real live folder, identify whether it is Workshop-backed before importing it. Do not import a Workshop-backed live folder until the Workshop-first check confirms upstream does not already contain the fix.
 - Project-backed live installs are symlinks back to project folders; work in the resolved project folder, not in a copied live folder.
@@ -29,7 +29,7 @@ Use this skill when a Project Zomboid mod is broken and you need to find the cau
 
 - For existing third-party or Workshop-backed mods, inspect the local Workshop source before editing a project or live copy. Check `/media/cjstorrs/windows/Program Files (x86)/Steam/steamapps/workshop/content/108600`, match by `mod.info` `id=`, active version folder, and changed files, then compare it to the installed/live copy.
 - If Workshop already has a compatible fix or update, prefer refreshing/replacing the live copy from Workshop instead of creating or keeping a local patch. Do not patch around a bug that upstream has already fixed.
-- If Workshop does not contain the fix and the mod only exists as a real live folder, import it into `~/projects/game-mods/zomboid/<modName>`, initialize the repo and GitHub remote using the repo setup rules below, create and push an initial baseline commit of the untouched imported files unless the user explicitly asks not to commit, then do all fixes in the project repo.
+- If Workshop does not contain the fix and the mod only exists as a real live folder, import it into `~/projects/game-mods/zomboid/mods/<modName>`, initialize the repo and GitHub remote using the repo setup rules below, create and push an initial baseline commit of the untouched imported files unless the user explicitly asks not to commit, then do all fixes in the project repo.
 - If a project-backed local copy is stale and Workshop fixes the issue, remove or replace the project-backed copy only when the user explicitly asks or approves. Otherwise, report that upstream appears fixed and identify the local drift.
 - Skip the Workshop check only for clearly CJS-owned mods or mods that are not Workshop-sourced.
 

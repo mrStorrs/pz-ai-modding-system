@@ -13,7 +13,7 @@ def main(owner, pattern, output):
     display, modid = json.loads((Path(__file__).parent / "owners.json").read_text())[
         owner
     ]
-    coverage = json.loads((WORKSPACE / modid / "coverage.json").read_text())
+    coverage = json.loads((WORKSPACE / "mods" / modid / "coverage.json").read_text())
     groups = collections.defaultdict(list)
     for name in coverage["requested_candidates"]:
         p = report["custom_moveables"][name]["properties"]

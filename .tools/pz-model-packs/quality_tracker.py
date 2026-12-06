@@ -38,7 +38,7 @@ def initialize():
     if DATA.exists():
         raise RuntimeError("Tracker already exists; do not erase review evidence")
     packs = {}
-    for path in sorted(ROOT.glob("cjs*3DModels/coverage.json")):
+    for path in sorted(ROOT.glob("mods/cjs*3DModels/coverage.json")):
         mod = path.parent.name
         staged = ROOT / ".runtime/begonia-model-quality/worktrees" / mod
         source = staged if (staged / "coverage.json").exists() else path.parent

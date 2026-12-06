@@ -43,7 +43,7 @@ sys.path.insert(0, str(TOOLS))
 import source_fit as sf  # noqa: E402
 
 OWNER = "UnofficialMappersCommunityTilePack"
-PACK = WORKSPACE / "cjsCommunityTilePack3DModels"
+PACK = WORKSPACE / "mods" / "cjsCommunityTilePack3DModels"
 AUDIT = WORKSPACE / ".runtime/model-map-audit/audit.json"
 PALETTE = [(230, 60, 60), (60, 200, 60), (70, 110, 255), (240, 220, 60), (250, 250, 250),
            (200, 90, 230), (60, 220, 220), (255, 150, 40), (150, 150, 150), (120, 70, 30)]

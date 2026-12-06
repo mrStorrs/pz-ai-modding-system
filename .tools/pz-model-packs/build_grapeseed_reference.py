@@ -157,7 +157,7 @@ def write_models(staged, tag, meshes, atlas):
 
 def build(output):
     output = output.resolve(strict=True)
-    if output in (LIVE.resolve(), (ROOT / PACK_ID).resolve()):
+    if output in (LIVE.resolve(), (ROOT / "mods" / PACK_ID).resolve()):
         raise ValueError("Update Grapeseed in an unlinked Git worktree")
     report = json.loads(AUDIT_PATH.read_text())
     coverage = legacy_catalog(report, output)

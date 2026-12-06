@@ -11,7 +11,7 @@ WORKSPACE = Path(__file__).resolve().parents[2]
 def main(owner, variants=False, pattern=None):
     audit = json.loads((WORKSPACE / ".runtime/model-map-audit/audit.json").read_text())
     _, modid = json.loads((Path(__file__).parent / "owners.json").read_text())[owner]
-    coverage = json.loads((WORKSPACE / modid / "coverage.json").read_text())
+    coverage = json.loads((WORKSPACE / "mods" / modid / "coverage.json").read_text())
     groups = {}
     for n in sorted(coverage["unresolved"]):
         p = audit["custom_moveables"][n]["properties"]
