@@ -2,6 +2,11 @@
 # independent Project Zomboid mod repos, and the parent repo must not absorb them.
 /*/
 
+# Keep the investigation ledger requested for the workspace visible to git.
+!/docs/
+!/docs/memory-leak/
+!/docs/memory-leak/**
+
 # Track project-local Codex instructions and skills.
 !/.codex/
 /.codex/*
