@@ -47,8 +47,11 @@ Follow these steps for every new or rebuilt family. The rules below and
 1. **Identify the object.** Name the real-world object type and list its parts,
    supports and openings from the source art, e.g. "A-frame barricade: two
    trestles of front and rear plank legs, hinge caps, lamps, front sign, rear
-   board". Count legs, shelves and rails before designing geometry. A plausible
-   outline with the wrong structure is a failed model.
+   board". Record the number of whole objects before counting legs, shelves or rails.
+   For touching objects such as paired wheels, check that a side or rear view shows the separation.
+   For an invisible fixture, trace the placed sprites near the player across floors and adjacent squares.
+   Render the bound pieces together in each placed orientation and check joints and span continuity.
+   For a targeted addition, verify unrelated meshes and atlas pages remain byte-identical.
    For paint, trim or attachments on another object, identify the host sprite
    from the placed tile stack. Resolve its binding across the active Viewpoint
    packs, including third-party packs enabled in the live profile. Render the
@@ -94,8 +97,8 @@ Follow these steps for every new or rebuilt family. The rules below and
 ## Pace for catalogue batches
 
 - Record the start time when picking up a design. Iterate on its own four-angle preview. Once its structure, source wear and required checks pass, queue it for integration. Each additional polish pass needs a specific visible defect or failed check.
-- Use **10 minutes on one design or two unsuccessful fixes for the same defect**, whichever comes first, as the default checkpoint. At the next action boundary, tell CJ what is failing and how many designs are installed toward the next email. Save the best candidate, comparison and remaining defect in the ledger. If the fix is still open-ended, move to the next independent design and revisit the open item before catalogue close-out.
-- Integrate ready designs from the same pack together. Run the full build, native loader, atlas budget, semantic comparison and reproducibility check on the integration. Inspect each changed design's actual exported views before installation. Count distinct designs toward the requested email interval only after verifying the live files.
+- Use **10 minutes on one design or two unsuccessful fixes for the same defect**, whichever comes first, as the default checkpoint. At the next action boundary, tell CJ what is failing and how many designs have reached the current batch milestone. Save the best candidate, comparison and remaining defect in the ledger. If the fix is still open-ended, move to the next independent design and revisit the open item before catalogue close-out.
+- Integrate ready designs from the same pack together. Run the full build, native loader, atlas budget, semantic comparison and reproducibility check on the integration. Inspect each changed design's actual exported views before installation. When CJ requests email updates, count distinct designs toward the interval after verifying the live files.
 
 ## Catalogue before modeling
 
@@ -247,9 +250,10 @@ the user's save on your own. Record user confirmations as runtime evidence.
 
 The reusable [HTML template](assets/family-review.html) owns the layout, navigation and save logic. The [Python builder](scripts/build_family_review.py) embeds the batch data and images. Edit those two tracked files when the workflow changes. Keep generated decks and returned feedback in the batch workspace.
 
+- For delegated batches, use the [saved worker prompt](../../../docs/viewpoint/model-family-worker-prompt.md). Assign one family per worker, have each worker inspect every exported variant, then combine the batch into one deck.
 - Show **one family per page**. The variant selector changes the original isometric reference and the matching **Current** and **New** four-angle renders together. Keep their camera order, scale and orientation consistent. Include the modeler’s review and an assembled view for multi-tile objects.
 - Give each family a stable `queue_id`, a pack, a label and an ordered `variants` list of `[sprite, "pack-folder/sprite"]` pairs in `batch.json`. Preserve batch order once shared. Each numbered directory (`01/`, `02/`, …) supplies `review.md`, `new/SPRITE.webp` and, when applicable, `assembly.png`. Both render strips are 900 × 200 with the source in column one and the four exported views in the remaining columns. The catalogue supplies `refs/PACK/SPRITE.png` and `images/PACK/SPRITE.webp`.
 - Build with Python and Pillow from the skill directory using `python3 scripts/build_family_review.py BATCH_DIR CATALOGUE_DIR OUTPUT.html --title "Batch review"`. Use a fresh output filename. For a correction, include only the rejected families, retain their queue IDs, and add `--previous-batch ORIGINAL_BATCH_DIR` so **Current** shows exactly what the reviewer rejected.
 - Start new and correction decks on family one with zero ratings. Left means Bad and right means Good. Keep checkboxes, swipe, variant and pack selection, and a family note box. Saving downloads a self-contained rated HTML that can be reopened or shared offline. Preserve the cursor, selected variant, notes, ratings, and the sprite selected when each note or rating was made.
-- To process returned feedback, read the saved file’s `state` and `catalog` JSON blocks. A rating key is a zero-based index into **that file’s** catalogue. Resolve it to `queue_id` and use `noteVariants` or `ratedVariants` to locate the sprite. Keep the returned HTML as the original feedback.
+- To process returned feedback, read the saved file’s `state` and `catalog` JSON blocks. A rating key is a zero-based index into **that file’s** catalogue. Resolve it to `queue_id` and use `noteVariants` or `ratedVariants` to locate the sprite. Keep the returned HTML as the original feedback. On approval, record the batch and asset revision for each `queue_id`. Integrate the approved retry when it supersedes an earlier version.
 - After template changes, open a freshly built deck offline. Check all three images for every variant, change variants, type a note containing `</script>`, and use both arrow ratings. Save and reopen partway through and again after completion. Verify ratings, notes, variant identity and completion survive. When a background Firefox tab is requested, verify the deck opened without changing the active tab or window focus.
