@@ -1,0 +1,9 @@
+{
+  "removed": "extendedBatteryLife",
+  "backup": "/home/cjstorrs/projects/game-mods/zomboid/.runtime/remove-extended-battery-life/20261206-062041",
+  "configs": [
+    "mods/default.txt",
+    "Saves/Sandbox/2026-12-04_15-27-23/mods.txt",
+    "Lua/pz_modlist_settings.cfg"
+  ]
+}
