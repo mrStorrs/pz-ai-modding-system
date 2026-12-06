@@ -306,7 +306,7 @@ tweaks directories, instead of resolving a partial directory.
 | 4 | Blackpine County (`3565649631`, `BlackpineCounty`) | `INSTALLED_AND_REVIEWED` | Perts Party Tiles (`2837923608`, `PertsPartyTiles`); Melos Tiles for Miles (`2879745353`, `melos_tiles_for_miles_pack`); Project Seasons (`3412105017`, `Project_Seasons_B42`); compiled asset use also requires Community Tile Pack (`3628736763`, `UnofficialMappersCommunityTilePack`) and Erika's Tiles (`3346506593`, `Erikas_Tiles`) | Clear: 40 B42 cells, full rectangle `38_55` through `45_59` | All 73 comments and all 11 pinned bug-thread posts reviewed; current payload, lotheaders/lotpacks, room/building/spawn metadata, stairs, campfires, assets, dependencies, tiledefs, and reported issues audited | Private `pz-blackpine-county-cjs-tweaks`; project/id `blackpineCountyCjsTweaks`; pushed at `d9e1982` | Exact Workshop copies plus project symlink; save/default/`b42-4` ordered once each; two offline tests and review gate pass |
 | 5 | Wildsteel (`3691773420`, `WILDSTEEL`) | `INSTALLED_AND_REVIEWED` | None required; current page and selected descriptor declare none, and the payload has no custom pack or tiledef | Clear: B42 cells `56_22`, `56_23`, `57_22`, `57_23` | All 46 comments and both discussion topics reviewed; current payload, lotheaders/lotpacks, room/building/spawn metadata, stairs, map objects, assets, and reported issues audited | Private `pz-wildsteel-cjs-tweaks`; project/id `wildsteelCjsTweaks`; pushed at `5b09135` | Direct Workshop map copy plus project symlink; save/default/`b42-4` ordered once each; three offline tests and review gate pass |
 | 6 | Greenport (`3747595202`, `GreenportB42`) | `INCOMPATIBLE` | None required; Workshop API, page, and all selected descriptors declare none | Conflict: current nine-cell B42 POT payload overlaps active `PIE42` at `32_28` and `33_28` | All 25 comments and the sole three-reply discussion reviewed; current payload and reported ground-item, map-zone, stair/floor, map-UI, loot-map, asset, and MP issues audited | Not created because the conflicting candidate was not installed; proven findings are preserved below if the conflict is later resolved | Skipped: no live copy, tweaks symlink, load-list edit, backup, or ledger mutation |
-| 7 | Begonia Town (`3736155379`, `Begonia_Town`) | `INSTALLED_AND_REVIEWED` | LiuDing Tiles (`3736154771`, `LiuDing_Tiles`) and already-active Rocco's Tiles (`3666137359`, `Roccos_Tiles`); no recursive dependencies | Clear: ten B42 cells, `44_29` through `48_30` | All 48 comments and the sole four-reply bug discussion reviewed; current payload, lotheaders/lotpacks, buildings/rooms, stairs, zones, animals, assets, Lua, and dependencies audited | Private `pz-begonia-town-cjs-tweaks` at `86952aa`; dependency-level private `pz-liu-ding-tiles-cjs-tweaks` at `1129d28` | Exact Workshop copies plus two project symlinks; save/default/`b42-4` ordered once each; three offline tests and review gate pass |
+| 7 | Begonia Town (`3736155379`, `Begonia_Town`) | `INSTALLED_AND_REVIEWED` | LiuDing Tiles (`3736154771`, `LiuDing_Tiles`) and already-active Rocco's Tiles (`3666137359`, `Roccos_Tiles`); no recursive dependencies | Clear: ten B42 cells, `44_29` through `48_30` | All 48 comments and the sole four-reply bug discussion reviewed; current payload, lotheaders/lotpacks, buildings/rooms, stairs, zones, animals, assets, Lua, and dependencies audited | Private `pz-begonia-town-cjs-tweaks` at `41ca575`; dependency-level private `pz-liu-ding-tiles-cjs-tweaks` at `1129d28` | Exact current Workshop map copy plus project symlink; explicit B42.20 descriptor; save/default/`b42-4` ordered once each; four offline regressions and review gate pass; Peek A View removed from live state |
 | 8 | Greenleaf (`3602388131`, `Greenleaf B42 version`) | `INCOMPATIBLE` | None required; current Workshop page and selected descriptor declare none | Conflict: current 12-cell POT payload overlaps active `42Grapeseed` at `24_42`, `25_42`, and `26_42`; `Constown42` also owns `24_42` | All 96 comments and the sole discussion reviewed; current payload, cells, lotheaders/lotpacks, rooms/buildings, zones, stairs, tiles, tiledef, scripts, Lua, and reported issues audited | Not created because the conflicting candidate was not installed; proven findings are preserved below if the conflict is later resolved | Skipped: no live copy, tweaks symlink, load-list edit, backup, or ledger mutation |
 | 9 | Cathaya Valley (`3576150391`, `Cathaya Valley 2.0 B42 version`) | `INSTALLED_AND_REVIEWED` | Community Tile Pack (`3628736763`, `UnofficialMappersCommunityTilePack`), already active and byte-for-byte current; no recursive dependencies | Clear: core cells `28_49`, `28_50`, `28_51`, `29_49`, `29_50`, `29_51`; optional highway excluded because it overlaps the core at `29_49`-`29_51` | All 25 comments and the sole discussion reviewed; current core/highway payloads, lotheaders/lotpacks, buildings/rooms, zones, spawn metadata, stairs, assets, tiledefs, loot tables, and reported issues audited | Private `pz-cathaya-valley-cjs-tweaks`; functional commit pushed at `d7b514d`; local bytecode-ignore cleanup at `5549a66` awaits push authorization | Exact Workshop core copy plus project symlink; save/default/`b42-4` ordered once each; offline regression and review gate pass |
 | 10 | Little Town (`3526415658`, `littletown`) | `INSTALLED_AND_REVIEWED` | None required; Workshop page and selected B42 descriptor declare none, and the POT payload uses current vanilla tiles only | Clear: B42 cells `50_43`, `50_44`, `51_43`, `51_44` | All 28 comments and all zero discussions reviewed; current payload, lotheaders/lotpacks, buildings/rooms, zones, spawn metadata, stairs, furniture grids, light switches, garage doors, assets, and reported issues audited | Private `pz-little-town-cjs-tweaks`; project/id `littleTownCjsTweaks`; pushed at `6fd71cf` | Exact Workshop copy plus project symlink; save/default/`b42-4` ordered once each; two offline tests and review gate pass |
@@ -528,31 +528,37 @@ tweaks directories, instead of resolving a partial directory.
   pushed at `1129d28`; its regression and CRLF-aware review pass.
 - All 48 Begonia comments and the sole four-reply bug discussion were reviewed.
   The June 4 loot-respawn report remains current and the author confirmed that
-  loot zones had not been created. Begonia's `objects.lua` contains 230 parking
-  stalls, four Ranch records, one SpawnPoint, and 42 ZombiesType records, but no
-  `TownZone`, `TownZones`, or `TrailerPark`. Build 42 loot respawn requires one of
-  those zone types, so the inherited Muldraugh forest zones prevent refill.
+  loot zones had not been created in the older payload. The refreshed current
+  Workshop `objects.lua` contains 230 parking stalls, 121 upstream `TownZone`
+  records, six Ranch records, one SpawnPoint, and 57 ZombiesType records. The
+  CJS override preserves that upstream data and appends 345 disjoint building
+  room rectangles for the loot-respawn gate.
 - The separate `begoniaTownCjsTweaks` map override preserves every upstream map
   object and appends 345 disjoint `TownZone` rectangles covering the exact x/y
-  union of all 24,642 compiled building-room squares. It also restores a solid
-  magenta carpet floor only at `11980,7519,1`, the unsafe destination of the
-  west-facing top stair at `11981,7519,0`. The private repo
-  `pz-begonia-town-cjs-tweaks` is pushed at `86952aa`; both regressions, Lua
-  syntax, packaging, source-delta, live-link, and post-install review pass.
-- Begonia's four Ranch records use current vanilla names and dimensions,
+  union of all 24,642 compiled building-room squares. The map mirror was
+  refreshed from the current Workshop payload updated 2026-08-08, including the
+  nested biome-map assets. The private repo
+  `pz-begonia-town-cjs-tweaks` contains the current repair commit; both
+  regressions, Lua syntax, packaging, source-delta, live-link, and post-install
+  review pass.
+- The stale July payload contained the police roof tiles but no z=2
+  `emptyoutside` room attached to the police building. The current Workshop
+  `46_30.lotheader` adds the bounded roof footprint at x=11972..11991 and
+  y=7736..7747; the CJS mirror carries that compiled metadata and the matching
+  lotpack without hand-editing binary data. The offline roof regression confirms
+  the room belongs to the police building and that 223 of 240 footprint squares
+  contain z=2 roof tiles. This repair did not launch Project Zomboid; an already
+  running session was left untouched, so entering the building and unload/reload
+  behavior remain explicit new-save checks.
+- Begonia's six Ranch records use current vanilla names and dimensions,
   including `cowlarge`, so intermittent animal appearance did not justify a
-  mutation. The reported police station is one compiled building with complete
-  basement, ground, upper-floor, and roof room metadata; all ten lotheaders have
-  unique room meta IDs. Its roof/cutaway report remains an explicit unload and
-  reload check rather than a guessed metadata rewrite.
-- After current vanilla, LiuDing, and Rocco definitions are combined, Begonia
-  still references 1,658 unavailable sprite names at 14,458 placements. No
-  exact owned source pack was found, so replacements were not guessed or
-  redistributed. The payload also has no biome maps. Project Zomboid was not
-  launched; loot respawn, the stair, the one 3D-item conversion, animals, and
-  police roof/cutaway behavior remain explicit single-player/multiplayer checks.
-- Begonia Town's full incremental pre-install backup is
-  `/home/cjstorrs/games/Project Zomboid Linux 42.20.0/user-data/Zomboid/.codex-backups/map-rollout-20260719-begonia-town-preinstall`.
+  mutation. The historical unavailable-sprite audit remains documented in the
+  project README; the refreshed payload includes current biome-map assets.
+- Begonia Town's pre-change backup, including the old live map, the removed
+  `PeekAView` folder, load lists, and the newest save, is
+  `/home/cjstorrs/projects/game-mods/zomboid/.runtime/backups/20260819-1617-begonia-roof-peek`.
+  `PeekAView` was not present in any active save/default/preset list and is now
+  absent from the live mods root; the recoverable copy remains in that archive.
 - Greenleaf resolves to Workshop item `3602388131`, display name and mod ID
   `Greenleaf B42 version`, and map folder `Greenleaf`. Its refreshed current
   Workshop payload occupies 12 cells: the rectangle `24_39` through `26_42`.
