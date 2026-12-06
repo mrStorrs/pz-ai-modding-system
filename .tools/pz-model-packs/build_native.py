@@ -287,6 +287,7 @@ from raccoon_vending_machine4 import make as raccoon_vending_machine4_model
 from raccoon_industrial_searchlight import make as raccoon_industrial_searchlight_model
 from estate_structure import catalogue_entries as estate_structure_entries
 from estate_structure import make as estate_structure_model
+import constown_poles
 from named_pages import named_pages
 from map_door_models import (
     add_blank_slot_art,
@@ -795,6 +796,7 @@ def build(owner, update=False, output=None):
         | estate_structure_entries(report, owner)
         | community_cathaya_entries(report, owner)
         | community_shell_entries(report, owner)
+        | constown_poles.catalogue_entries(report, owner)
     )
     report["custom_moveables"].update(structural)
     needed.update(structural)
@@ -1009,6 +1011,8 @@ def build(owner, update=False, output=None):
         if len({position for name, position in group}) > 1
         for name, position in group
     }
+    # The installed Constown sign palette was sampled from the furniture catalogue.
+    constown_display_art = {n: v for n, v in art.items() if n not in structural} if owner == "Constown42" else art
     for name, source in sorted(resolved.items()):
         source_properties = report["custom_moveables"][name]["properties"]
         props = visual_properties[name]
@@ -1040,6 +1044,7 @@ def build(owner, update=False, output=None):
             continue
         authored = None
         for reference_model in (
+            constown_poles.make,
             raccoon_palisade_model,
             partial(estate_structure_model, source_art=art),
             partial(map_door_model, source_art=art),
@@ -1105,7 +1110,7 @@ def build(owner, update=False, output=None):
             partial(constown_household_model, source_art=art),
             partial(constown_seating_model, source_art=art),
             partial(constown_store_signs_model, source_art=art),
-            partial(constown_wall_displays_model, source_art=art),
+            partial(constown_wall_displays_model, source_art=constown_display_art),
             liuding_model,
             rocco_cabinet_model,
             rocco_crate_model,
@@ -1981,7 +1986,8 @@ def build(owner, update=False, output=None):
             raise ValueError(f"Missing structural models: {sorted(missing_structural)}")
         # Keep the existing furniture atlas allocations when adding structural tiles.
         items.sort(key=lambda item: item[0] in structural)
-        structural_start = len(items) - len(structural)
+        numbered_structural = structural.keys() & numbered.keys() if owner == "Constown42" else structural
+        structural_start = len(items) - len(numbered_structural)
         atlas_bytes = 0
         start = 0
         page = 0
@@ -2173,6 +2179,15 @@ def build(owner, update=False, output=None):
             f'Events.OnGameStart.Add(function()\n    if not Viewpoint.ModelPacks.register("{modid}", "media/models/package.properties") then\n        error("[{modid}] Model registration failed")\n    end\nend)\n'
         )
         (staged / ".gitignore").write_text("__pycache__/\n*.pyc\n")
+        catalogue_summary = """Original artwork and authored geometry belong to the source creators. Usable
+native geometry is retained; missing or coarse shapes receive low-poly furniture
+profiles. Irregular clutter and display figures include explicitly recorded
+approximations: single-view sprites cannot establish their hidden surfaces."""
+        if owner == "Constown42":
+            catalogue_summary = """The 231 furniture and decoration variants include open lockers, joined furniture,
+rolling wire carts, tabletop equipment, framed prints, and mounted signs. Eight
+additional fixed tiles form three-storey Pineville utility poles and continuous
+overhead wires in both street orientations. See [QUALITY.md](QUALITY.md)."""
         (staged / "README.md").write_text(
             f"""# CJS {display} 3D Models
 
@@ -2188,10 +2203,7 @@ See coverage.json for every sprite, source hashes, exclusions and mesh provenanc
 {'The four Kitagawa figure variants are intentionally omitted; see coverage.json for the recorded exclusion.' if owner == 'RaccoonCityB42' else ''}
 {'Visual approval is tracked separately in [QUALITY.md](QUALITY.md).' if (root / 'QUALITY.md').exists() else 'Catalogue coverage does not establish reference fidelity; separate visual review is required.'}
 
-Original artwork and authored geometry belong to the source creators. Usable
-native geometry is retained; missing or coarse shapes receive low-poly furniture
-profiles. Irregular clutter and display figures include explicitly recorded
-approximations: single-view sprites cannot establish their hidden surfaces.
+{catalogue_summary}
 
 Budget: {budget['total_triangles']:,} triangles total; {budget['max_triangles']:,} maximum
 per mesh. {page} shared atlas pages, {atlas_bytes/1048576:.2f} MiB unpadded RGBA

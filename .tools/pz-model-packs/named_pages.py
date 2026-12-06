@@ -19,6 +19,9 @@ COMMUNITY = "UnofficialMappersCommunityTilePack"
 
 
 def _groups(owner, door_names):
+    if owner == "Constown42":
+        import constown_poles as poles
+        return [("pineville-poles", poles.NAMES, poles.NAMES, lambda _: poles.make)]
     if owner == "Estate 39":
         import estate_structure as structure
         from estate_furnishings import desk_m3t2
