@@ -1,0 +1,40 @@
+{
+  "pack": "CJS Willowbrook Bastion 3D Models",
+  "label": "zhb8 / Bar / Counter",
+  "variants": [
+    [
+      "zhb8_10",
+      "cjsWillowbrookBastion3DModels/zhb8_10"
+    ],
+    [
+      "zhb8_3",
+      "cjsWillowbrookBastion3DModels/zhb8_3"
+    ],
+    [
+      "zhb8_4",
+      "cjsWillowbrookBastion3DModels/zhb8_4"
+    ],
+    [
+      "zhb8_5",
+      "cjsWillowbrookBastion3DModels/zhb8_5"
+    ],
+    [
+      "zhb8_6",
+      "cjsWillowbrookBastion3DModels/zhb8_6"
+    ],
+    [
+      "zhb8_7",
+      "cjsWillowbrookBastion3DModels/zhb8_7"
+    ],
+    [
+      "zhb8_8",
+      "cjsWillowbrookBastion3DModels/zhb8_8"
+    ],
+    [
+      "zhb8_9",
+      "cjsWillowbrookBastion3DModels/zhb8_9"
+    ]
+  ],
+  "rating": "",
+  "queue_id": 1546
+}
