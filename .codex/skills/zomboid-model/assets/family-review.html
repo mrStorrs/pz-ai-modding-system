@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="rated-filename" content="review-rated.html" />
+    <title>Model family review</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: #121a19;
+        color: #edf2ed;
+        font:
+          16px/1.45 system-ui,
+          sans-serif;
+      }
+      main,
+      header,
+      nav,
+      footer {
+        max-width: 1100px;
+        margin: auto;
+        padding: 16px;
+      }
+      header,
+      nav,
+      .heading,
+      fieldset {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 1px solid #42504d;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      h2 {
+        font-size: clamp(23px, 3vw, 36px);
+        line-height: 1.15;
+        margin: 4px 0 12px;
+      }
+      article,
+      #done {
+        background: #25302f;
+        border: 1px solid #465451;
+        border-radius: 18px;
+        padding: clamp(12px, 3vw, 28px);
+        touch-action: pan-y;
+      }
+      button,
+      select,
+      fieldset label {
+        font: inherit;
+        border-radius: 8px;
+        padding: 9px 14px;
+        cursor: pointer;
+      }
+      button,
+      select {
+        color: inherit;
+        background: #303e3b;
+        border: 1px solid #64736d;
+      }
+      button:disabled {
+        opacity: 0.4;
+      }
+      figure {
+        min-width: 0;
+        margin: 0;
+        text-align: center;
+      }
+      figure:first-child {
+        border-right: 1px solid #73867a;
+      }
+      figcaption {
+        font-size: 13px;
+        padding: 6px 0;
+      }
+      fieldset {
+        justify-content: center;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      fieldset label {
+        min-width: 125px;
+        text-align: center;
+        font-weight: 700;
+        color: #14231e;
+      }
+      .bad {
+        background: #f5b5a9;
+      }
+      .good {
+        background: #a8dec3;
+      }
+      legend {
+        position: absolute;
+        clip-path: inset(50%);
+      }
+      footer,
+      .muted {
+        color: #bacac1;
+      }
+      select {
+        max-width: 100%;
+      }
+      @media (max-width: 650px) {
+        header,
+        nav,
+        main,
+        footer {
+          padding: 10px;
+        }
+        figcaption {
+          font-size: 11px;
+        }
+        .heading label {
+          max-width: 100%;
+        }
+      }
+      #comparison {
+        display: grid;
+        grid-template-columns: minmax(80px, 1fr) 4fr;
+        gap: 8px 16px;
+        margin: 12px 0 18px;
+        align-items: center;
+      }
+      #comparison .ref {
+        grid-row: span 2;
+        border: 0;
+      }
+      #comparison img {
+        display: block;
+        width: 100%;
+        background: #2b3137;
+        image-rendering: pixelated;
+      }
+      #ref {
+        height: 160px;
+        object-fit: contain;
+      }
+      #comparison h3,
+      #comparison figcaption {
+        font-size: 15px;
+        margin: 0;
+        padding: 3px;
+        text-align: left;
+        font-weight: 700;
+      }
+      @media (max-width: 600px) {
+        #comparison {
+          display: block;
+        }
+        #ref {
+          height: 90px;
+          width: auto !important;
+          max-width: 100%;
+        }
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        margin: 4px 0 14px;
+        padding: 9px;
+        resize: vertical;
+        font: inherit;
+        color: inherit;
+        background: #182220;
+        border: 1px solid #64736d;
+        border-radius: 8px;
+      }
+      details {
+        margin: 8px 0 14px;
+      }
+      summary {
+        cursor: pointer;
+      }
+      #reviewText {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <template id="ui"
+      ><header>
+        <h1>Model family review</h1>
+        <button id="save">Save rated HTML</button>
+      </header>
+      <nav>
+        <button id="back">Previous</button
+        ><span id="count" aria-live="polite"></span
+        ><button id="next">Next</button>
+      </nav>
+      <main>
+        <article>
+          <label
+            >Pack
+            <select id="pack"></select
+          ></label>
+          <div class="heading">
+            <div>
+              <small id="sheetName" class="muted"></small>
+              <h2 id="name"></h2>
+            </div>
+            <label
+              >Variant
+              <select id="variant"></select
+            ></label>
+          </div>
+          <div id="comparison">
+            <figure class="ref">
+              <figcaption>Reference</figcaption>
+              <img id="ref" alt="Original isometric sprite" />
+            </figure>
+            <section>
+              <h3>Current</h3>
+              <img id="current" alt="Current model from four angles" />
+            </section>
+            <section>
+              <h3>New</h3>
+              <img id="new" alt="New model from the same four angles" />
+            </section>
+          </div>
+          <details id="whole" hidden>
+            <summary>Assembled model</summary>
+            <div id="wholeImages"></div>
+          </details>
+          <details>
+            <summary>Modeler’s review</summary>
+            <pre id="reviewText"></pre>
+          </details>
+          <label for="note">Family notes</label
+          ><textarea id="note" rows="3"></textarea>
+          <fieldset>
+            <legend>Rate this family</legend>
+            <label class="bad"><input type="checkbox" value="bad" /> Bad</label
+            ><label class="good"
+              ><input type="checkbox" value="good" /> Good</label
+            >
+          </fieldset>
+        </article>
+        <section id="done" hidden>
+          <h2>Review complete</h2>
+          <p id="summary"></p>
+          <button id="again">Review ratings</button>
+        </section>
+      </main>
+      <footer>
+        Press ← for Bad or → for Good. You can also swipe or use the checkboxes.
+        Save rated HTML to keep or share your progress.
+      </footer></template
+    >
+    <div id="app"></div>
+    <script type="application/json" id="catalog">
+      []
+    </script>
+    <script type="application/json" id="pictures">
+      {}
+    </script>
+    <script type="application/json" id="state">
+      { "i": 0, "ratings": {} }
+    </script>
+    <script id="logic">
+      const $ = (s) => document.querySelector(s),
+        elt = (t) => document.createElement(t);
+      $("#app").append($("#ui").content.cloneNode(true));
+      const cards = JSON.parse($("#catalog").textContent),
+        pics = JSON.parse($("#pictures").textContent),
+        state = JSON.parse($("#state").textContent),
+        ratings = state.ratings;
+      let i = Math.min(state.i, cards.length),
+        v = 0,
+        start = null;
+      for (const p of new Set(cards.map((c) => c.pack)))
+        $("#pack").add(new Option(p, p));
+      function paint() {
+        const [, ref, current, next] = cards[i].variants[v];
+        for (const [key, id] of [
+          ["ref", ref],
+          ["current", current],
+          ["new", next],
+        ])
+          $("#" + key).src = pics[id];
+      }
+      const notes = state.notes || {},
+        noteVariants = state.noteVariants || {},
+        ratedVariants = state.ratedVariants || {};
+      $("#note").oninput = (e) => {
+        if (e.target.value) {
+          notes[i] = e.target.value;
+          noteVariants[i] = cards[i].variants[v][0];
+        } else {
+          delete notes[i];
+          delete noteVariants[i];
+        }
+      };
+      function show() {
+        const finished = i === cards.length;
+        $("#done").hidden = !finished;
+        $("article").hidden = finished;
+        $("#back").disabled = i === 0;
+        $("#next").disabled = i >= cards.length - 1;
+        const values = Object.values(ratings);
+        $("#count").textContent =
+          (finished
+            ? ""
+            : "Family " + (i + 1) + " of " + cards.length + " · ") +
+          values.length +
+          " rated";
+        if (finished) {
+          $("#summary").textContent =
+            values.filter((x) => x === "good").length +
+            " good · " +
+            values.filter((x) => x === "bad").length +
+            " bad";
+          return;
+        }
+        const assemblies = cards[i].assemblies || [];
+        $("#whole").hidden = !assemblies.length;
+        $("#wholeImages").replaceChildren(
+          ...assemblies.map((id) => {
+            const im = elt("img");
+            im.src = pics[id];
+            im.alt = "Assembled model comparison";
+            im.style.width = "100%";
+            return im;
+          }),
+        );
+        $("#reviewText").textContent = cards[i].review;
+        $("#note").value = notes[i] || "";
+        const card = cards[i];
+        $("#pack").value = card.pack;
+        const label = card.label.split(" / ");
+        $("#sheetName").textContent = label.length > 1 ? label.shift() : "";
+        $("#name").textContent = label.join(" ");
+        $("#variant").replaceChildren(
+          ...card.variants.map(([n], j) => new Option(n, j)),
+        );
+        v = 0;
+        for (const b of document.querySelectorAll("fieldset input"))
+          b.checked = ratings[i] === b.value;
+        paint();
+      }
+      function rate(choice) {
+        if (i >= cards.length) return;
+        ratedVariants[i] = cards[i].variants[v][0];
+        ratings[i] = choice;
+        if (i + 1 < cards.length) i++;
+        else {
+          const first = cards.findIndex((_, j) => !ratings[j]);
+          i = first < 0 ? cards.length : first;
+        }
+        show();
+      }
+      $("#variant").onchange = (e) => {
+        v = Number(e.target.value);
+        paint();
+      };
+      $("#pack").onchange = (e) => {
+        i = cards.findIndex((c) => c.pack === e.target.value);
+        show();
+      };
+      $("#back").onclick = () => {
+        if (i > 0) i--;
+        show();
+      };
+      $("#next").onclick = () => {
+        if (i + 1 < cards.length) i++;
+        show();
+      };
+      $("#again").onclick = () => {
+        i = 0;
+        show();
+      };
+      for (const b of document.querySelectorAll("fieldset input"))
+        b.onchange = () => {
+          if (b.checked) rate(b.value);
+          else {
+            delete ratings[i];
+            delete ratedVariants[i];
+            show();
+          }
+        };
+      document.addEventListener("keydown", (e) => {
+        if (
+          !["ArrowLeft", "ArrowRight"].includes(e.key) ||
+          e.altKey ||
+          e.ctrlKey ||
+          e.metaKey ||
+          e.shiftKey ||
+          e.target.closest("select,textarea,[contenteditable=true]") ||
+          i === cards.length
+        )
+          return;
+        e.preventDefault();
+        if (!e.repeat) rate(e.key === "ArrowLeft" ? "bad" : "good");
+      });
+      $("article").onpointerdown = (e) => {
+        start = e.target.closest("input,label,select,button,textarea")
+          ? null
+          : [e.clientX, e.clientY];
+      };
+      $("article").onpointercancel = () => (start = null);
+      $("article").onpointerup = (e) => {
+        if (start) {
+          const dx = e.clientX - start[0],
+            dy = e.clientY - start[1];
+          if (Math.abs(dx) > 55 && Math.abs(dx) > 1.6 * Math.abs(dy))
+            rate(dx > 0 ? "good" : "bad");
+        }
+        start = null;
+      };
+      $("#save").onclick = () => {
+        $("#state").textContent = JSON.stringify({
+          i,
+          ratings,
+          notes,
+          noteVariants,
+          ratedVariants,
+          v,
+        }).replaceAll("<", "\\u003c");
+        const close = "</scr" + "ipt>";
+        const chunks = [
+          '<!doctype html><html lang="en">',
+          document.head.outerHTML,
+          "<body>",
+          $("#ui").outerHTML,
+          '<div id="app"></div>',
+        ];
+        for (const id of ["catalog", "pictures", "state"])
+          chunks.push(
+            '<script type="application/json" id="' + id + '">',
+            $("#" + id).textContent,
+            close,
+          );
+        chunks.push($("#logic").outerHTML, "</body></html>");
+        const link = elt("a"),
+          url = URL.createObjectURL(
+            new Blob(chunks, { type: "text/html;charset=utf-8" }),
+          );
+        link.href = url;
+        link.download = document.querySelector(
+          'meta[name="rated-filename"]',
+        ).content;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      };
+      show();
+      if (
+        i < cards.length &&
+        state.v > 0 &&
+        state.v < cards[i].variants.length
+      ) {
+        v = state.v;
+        $("#variant").value = v;
+        paint();
+      }
+    </script>
+  </body>
+</html>

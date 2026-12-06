@@ -242,3 +242,14 @@ items; place them with the furniture placement tool to see the world model.
 Test all supported orientations, pickup/replacement, container access, wall
 alignment and multi-piece assembly as relevant. Do not inject test objects into
 the user's save on your own. Record user confirmations as runtime evidence.
+
+## Maintain the offline HTML family review
+
+The reusable [HTML template](assets/family-review.html) owns the layout, navigation and save logic. The [Python builder](scripts/build_family_review.py) embeds the batch data and images. Edit those two tracked files when the workflow changes. Keep generated decks and returned feedback in the batch workspace.
+
+- Show **one family per page**. The variant selector changes the original isometric reference and the matching **Current** and **New** four-angle renders together. Keep their camera order, scale and orientation consistent. Include the modeler’s review and an assembled view for multi-tile objects.
+- Give each family a stable `queue_id`, a pack, a label and an ordered `variants` list of `[sprite, "pack-folder/sprite"]` pairs in `batch.json`. Preserve batch order once shared. Each numbered directory (`01/`, `02/`, …) supplies `review.md`, `new/SPRITE.webp` and, when applicable, `assembly.png`. Both render strips are 900 × 200 with the source in column one and the four exported views in the remaining columns. The catalogue supplies `refs/PACK/SPRITE.png` and `images/PACK/SPRITE.webp`.
+- Build with Python and Pillow from the skill directory using `python3 scripts/build_family_review.py BATCH_DIR CATALOGUE_DIR OUTPUT.html --title "Batch review"`. Use a fresh output filename. For a correction, include only the rejected families, retain their queue IDs, and add `--previous-batch ORIGINAL_BATCH_DIR` so **Current** shows exactly what the reviewer rejected.
+- Start new and correction decks on family one with zero ratings. Left means Bad and right means Good. Keep checkboxes, swipe, variant and pack selection, and a family note box. Saving downloads a self-contained rated HTML that can be reopened or shared offline. Preserve the cursor, selected variant, notes, ratings, and the sprite selected when each note or rating was made.
+- To process returned feedback, read the saved file’s `state` and `catalog` JSON blocks. A rating key is a zero-based index into **that file’s** catalogue. Resolve it to `queue_id` and use `noteVariants` or `ratedVariants` to locate the sprite. Keep the returned HTML as the original feedback.
+- After template changes, open a freshly built deck offline. Check all three images for every variant, change variants, type a note containing `</script>`, and use both arrow ratings. Save and reopen partway through and again after completion. Verify ratings, notes, variant identity and completion survive. When a background Firefox tab is requested, verify the deck opened without changing the active tab or window focus.
