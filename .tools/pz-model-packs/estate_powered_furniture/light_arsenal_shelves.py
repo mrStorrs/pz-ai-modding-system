@@ -2,12 +2,10 @@
 
 import hashlib
 import json
-import math
 
-import numpy as np
 from PIL import Image
 
-from estate_tabletop.light_jukebox_m1t1 import project_front
+from estate_tabletop.light_arsenal_counter_s import _reflect_diagonal
 from model_geometry import Mesh
 
 OWNER = "Estate 39"
@@ -43,303 +41,107 @@ PROPERTIES = {
     }
     for name, (_, _, facing) in EXPECTED.items()
 }
-RGB = {
-    "frame": (74, 74, 73),
-    "dark": (48, 48, 50),
-    "shadow": (89, 89, 92),
-    "mid": (113, 113, 114),
-    "steel": (149, 149, 149),
-    "light": (191, 191, 191),
-    "white": (200, 200, 201),
-    "teal": (35, 153, 143),
-    "brass": (156, 129, 96),
-    "black": (60, 60, 62),
-    "fascia": (94, 93, 92),
-}
 
 
-def add_box(mesh, bounds, material, top=None, front=None, side=None, back=None):
-    x0, x1, y0, y1, z0, z1 = bounds
-    a, b, c, d = (x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)
-    e, f, g, h = (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)
-    for points, color in (
-        ([a, d, c, b], material),
-        ([e, f, g, h], top or material),
-        ([a, b, f, e], back or material),
-        ([d, h, g, c], front or material),
-        ([a, e, h, d], material),
-        ([b, c, g, f], side or material),
-    ):
-        mesh.face(points, color)
+def finishes(name, frame, images):
+    materials = {}
+
+    def save(label, patch):
+        key = PREFIX + name + "_" + label
+        patch.putalpha(255)
+        images[key] = patch
+        materials[label] = key
+
+    # The two unobstructed top-row boards show the fan shroud and reverse plate.
+    for label, left, top in (("fans", 16.5, 126.1), ("plate", 30.1, 117.5)):
+        corners = (left, top, left, top + 10.3,
+                   left + 23.2, top + 21.9, left + 23.2, top + 11.6)
+        save(label, frame.transform((32, 15), Image.Transform.QUAD, corners,
+                                    Image.Resampling.NEAREST))
+    for label, bounds in {
+        "rail": (8, 156, 11, 168), "shelf": (87, 123, 90, 126),
+        "metal": (67, 168, 72, 171), "side": (102, 170, 107, 176),
+        "lid": (90, 150, 94, 153), "brass": (22, 125, 24, 126),
+        "teal": (83, 177, 84, 183), "vent": (67, 185, 68, 186),
+        "indicator": (67, 174, 70, 175), "foot": (66, 233, 68, 235),
+    }.items():
+        save(label, frame.crop(bounds))
+    return materials
 
 
-def tube(mesh, start, end, radius, material, sides=8):
-    mesh.segment(start, end, radius, material, sides)
+def build_rack(mesh, m):
+    x0, x1, y0, y1 = -.446, -.020, -.506, .436
+    for x in (x0, x1 - .037):
+        for y in (y0, y1 - .034):
+            mesh.box(x, x + .037, y, y + .034, 0, 1.091, m["rail"])
+    for shelf in (.050, .400, .751, 1.101):
+        mesh.box(x0, x1, y0, y1, shelf - .050, shelf, m["shelf"])
+        for i, y in enumerate((.310, .100, -.108, -.318)):
+            lo, hi = shelf + .014, shelf + .174
+            mesh.box(x0 + .016, x1 - .011, y - .050, y + .006, shelf, lo + .008, m["brass"])
+            mesh.box(x0 + .013, x1 - .014, y - .047, y, lo, hi, m["side"])
+            # Both board surfaces are visible from the open back of the rack.
+            for face, label, uv in (
+                (-3, "fans" if i % 2 == 0 else "plate", [(0,1),(0,0),(1,0),(1,1)]),
+                (-4, "plate" if i % 2 == 0 else "fans", [(1,1),(0,1),(0,0),(1,0)]),
+            ):
+                points, _, _ = mesh.faces[face]
+                mesh.faces[face] = (points, m[label], uv)
+            mesh.box(x1 - .021, x1 - .005, y - .045, y - .008, lo, hi + .006, m["brass"])
+            mesh.box(x0 + .018, x1 - .017, y - .043, y - .005,
+                     hi, hi + .014, m["lid" if i % 2 == 0 else "teal"])
 
 
-def tube_path(mesh, points, radius, material, sides=8):
-    for index, (start, end) in enumerate(zip(points, points[1:])):
-        if index + 2 < len(points):
-            direction = tuple(end[axis] - start[axis] for axis in range(3))
-            length = math.sqrt(sum(value * value for value in direction))
-            end = tuple(
-                end[axis] + direction[axis] / length * 0.004 for axis in range(3)
-            )
-        tube(mesh, start, end, radius, material, sides)
-
-
-def add_rack(mesh):
-    x0, x1 = -0.2251, 0.2169
-    y0, y1 = -0.6587, 0.2751
-    # The open steel rack is the source's taller/deeper assembly.
-    # Four corner uprights and intermediate braces define the real open frame.
-    for x in (x0 + 0.006, x1 - 0.024):
-        for y in (y0 + 0.008, y1 - 0.024):
-            add_box(
-                mesh,
-                (x, x + 0.018, y, y + 0.018, 0.012, 1.212),
-                "frame",
-                top="light",
-                front="mid",
-                side="dark",
-            )
-    for y in (y0 + 0.20, y0 + 0.48, y0 + 0.76):
-        add_box(
-            mesh,
-            (x1 - 0.025, x1 - 0.003, y, y + 0.014, 0.02, 1.195),
-            "brass",
-            top="light",
-            front="frame",
-            side="dark",
-        )
-    shelf_z = (0.13, 0.42, 0.71, 1.00)
-    for bottom in shelf_z:
-        top = bottom + 0.034
-        add_box(
-            mesh,
-            (x0 - 0.002, x1 + 0.002, y0 - 0.002, y1 + 0.002, bottom, top),
-            "frame",
-            top="shadow",
-            front="dark",
-            side="mid",
-        )
-        # A thin brass-colored retaining rail follows the visible +X shelf edge.
-        add_box(
-            mesh,
-            (x1 - 0.003, x1 + 0.009, y0 + 0.014, y1 - 0.014, top - 0.002, top + 0.014),
-            "brass",
-            top="light",
-            front="brass",
-            side="dark",
-        )
-        for xa, xb in ((x0 - 0.005, x0 + 0.012), (x1 - 0.013, x1 + 0.004)):
-            add_box(
-                mesh,
-                (xa, xb, y0 + 0.016, y1 - 0.016, bottom - 0.072, top + 0.046),
-                "fascia",
-                top="steel",
-            )
-        for i, y in enumerate((-0.55, -0.32, -0.09, 0.14)):
-            finish = "stock_white" if i % 2 == 0 else "stock_teal"
-            add_box(mesh, (x0 + 0.035, x1 - 0.035, y, y + 0.041, top, top + 0.19),
-                    "brass", top="light", front=finish, back=finish)
-    # Only perimeter rails cross the top; the source has open air between them.
-    for y in (y0 - 0.002, y1 - 0.016):
-        add_box(
-            mesh,
-            (x0 - 0.002, x1 + 0.002, y, y + 0.018, 1.180, 1.204),
-            "frame",
-            top="light",
-            front="dark",
-            side="mid",
-        )
-    add_box(
-        mesh,
-        (x0 - 0.003, x1 + 0.003, y0 - 0.004, y1 + 0.004, 0.0, 0.045),
-        "dark",
-        top="frame",
-        front="shadow",
-        side="mid",
-    )
-
-
-def add_cabinet(mesh):
-    x0, x1 = -0.1003, 0.3243
-    y0, y1 = -0.0195, 0.5033
-    ztop = 0.9240
-    add_box(
-        mesh,
-        (x0, x1, y0, y1, 0.018, ztop),
-        "shadow",
-        top="light",
-        front="white",
-        side="frame",
-        back="frame",
-    )
-    add_box(
-        mesh,
-        (x0 - 0.008, x1 + 0.008, y0 - 0.006, y1 + 0.008, 0.0, 0.064),
-        "dark",
-        top="frame",
-        front="mid",
-        side="dark",
-    )
-    # Two closed front doors retain the seam, raised borders, vents, and fittings.
-    for z0, z1 in ((0.074, 0.474), (0.486, 0.860)):
-        add_box(
-            mesh,
-            (x0 + 0.018, x1 - 0.018, y1 - 0.004, y1 + 0.008, z0, z1),
-            "steel",
-            top="light",
-            front="white",
-            side="frame",
-        )
-        for x in (x0 + 0.030, x1 - 0.030):
-            add_box(
-                mesh,
-                (x, x + 0.010, y1 + 0.006, y1 + 0.013, z0 + 0.015, z1 - 0.015),
-                "mid",
-            )
-    add_box(
-        mesh, (x0 + 0.014, x1 - 0.014, y1 - 0.003, y1 + 0.015, 0.475, 0.486), "dark"
-    )
-    # The source has turquoise edge piping and a split vertical grab rail.
-    tube(
-        mesh,
-        (x1 - 0.072, y1 + 0.019, 0.13),
-        (x1 - 0.072, y1 + 0.019, 0.845),
-        0.009,
-        "teal",
-        8,
-    )
-    for z in (0.16, 0.81):
-        add_box(
-            mesh,
-            (x1 - 0.094, x1 - 0.050, y1 + 0.010, y1 + 0.025, z - 0.010, z + 0.010),
-            "frame",
-            top="light",
-            front="brass",
-        )
-    for z in (0.30, 0.70):
-        for offset in (0.0, 0.038, 0.076):
-            add_box(
-                mesh,
-                (
-                    x0 + 0.245,
-                    x0 + 0.330,
-                    y1 + 0.004,
-                    y1 + 0.012,
-                    z + offset,
-                    z + offset + 0.006,
-                ),
-                "dark",
-            )
-        add_box(
-            mesh,
-            (x0 + 0.224, x0 + 0.239, y1 + 0.005, y1 + 0.014, z + 0.024, z + 0.064),
-            "teal",
-        )
-    # Teal piping wraps over the cabinet's exposed +X side and down to the base.
-    px = x1 + 0.001
-    path = [
-        (px, 0.442, 0.905),
-        (px, 0.465, 0.875),
-        (px, 0.465, 0.64),
-        (px, 0.465, 0.49),
-        (px, 0.465, 0.24),
-        (px, 0.440, 0.16),
-        (px, 0.345, 0.115),
-        (px, 0.240, 0.115),
-    ]
-    tube_path(mesh, (path[0], path[1], path[4], *path[5:]), 0.008, "teal", 6)
-    # Exposed cabinet-side bands and real mounting feet preserve its base contour.
-    for z in (0.13, 0.235):
-        add_box(
-            mesh, (x1 - 0.002, x1 + 0.010, y0 + 0.03, y1 - 0.03, z, z + 0.009), "teal"
-        )
-    for y in (y0 + 0.04, y1 - 0.055):
-        add_box(
-            mesh,
-            (x0 + 0.014, x0 + 0.060, y, y + 0.045, 0.0, 0.025),
-            "frame",
-            top="light",
-        )
-
-
-def materialize(mesh, materials):
-    result = Mesh()
-    for points, material, uv in mesh.faces:
-        result.face(points, materials[material], uv)
-    return result
+def build_cabinet(mesh, m):
+    x0, x1, y0, y1 = .052, .419, -.377, .084
+    mesh.box(x0 + .012, x1 - .012, y0 + .012, y1 - .012, 0, .053, m["foot"])
+    mesh.box(x0, x1, y0, y1, .042, .963, m["side"])
+    mesh.box(x0, x1, y0, y1, .959, .977, m["lid"])
+    mesh.box(x1 - .040, x1 - .012, y0, y1, .977, .980, m["teal"])
+    for z in (.054, .517):
+        mesh.box(x0 + .003, x1 - .010, y1 - .005, y1 + .014, z, z + .444, m["metal"])
+        mesh.box(x1 - .092, x1 - .010, y1 + .014, y1 + .022, z, z + .442, m["lid"])
+        for delta in (.083, .116, .150):
+            mesh.box(x0 + .032, x0 + .137, y1 + .014, y1 + .018,
+                     z + delta, z + delta + .013, m["vent"])
+        mesh.box(x0 + .043, x0 + .113, y1 + .014, y1 + .019,
+                 z + .279, z + .301, m["indicator"])
+        for height in (z + .071, z + .368):
+            mesh.box(x1 - .072, x1 - .041, y1 + .010, y1 + .047,
+                     height, height + .023, m["side"])
+        mesh.box(x1 - .070, x1 - .043, y1 + .032, y1 + .054,
+                 z + .075, z + .387, m["teal"])
+    for height in (.154, .669):
+        mesh.box(x1, x1 + .006, y0 + .015, y1 - .012, height, height + .018, m["teal"])
+    # The turquoise conduit returns around the front corner into the side panel.
+    points = [(x1-.055,y1+.037,.154), (x1-.055,y1+.037,.089),
+              (x1-.019,y1+.037,.058), (x1+.018,y1+.013,.062),
+              (x1+.018,y1-.090,.128), (x1+.018,y0+.023,.128)]
+    for start, end in zip(points, points[1:]):
+        mesh.segment(start, end, .012, m["teal"], 8)
 
 
 def make(owner, name, props, values, image, images, source_art=None):
-    if owner != OWNER or name not in NAMES:
+    if owner != OWNER or name not in EXPECTED:
         return None
-    if source_art is None or not set(NAMES).issubset(source_art):
-        raise ValueError("Both source orientations are required")
-    expected_hash, expected_values, facing = EXPECTED[name]
-    if tuple(values) != expected_values or props != PROPERTIES[name]:
-        raise ValueError("Approved source metadata changed: " + name)
-    source_values, crop = source_art[name]
-    if tuple(source_values) != expected_values:
-        raise ValueError("Approved source atlas coordinates changed: " + name)
-    digest = hashlib.sha256(
-        json.dumps(list(expected_values[2:])).encode() + crop.convert("RGBa").tobytes()
-    ).hexdigest()
-    if digest != expected_hash:
-        raise ValueError("Approved source artwork changed: " + name)
-    pixels = np.asarray(crop).astype(np.int32)
-    materials = {}
-    for material, color in RGB.items():
-        key = PREFIX + name.rsplit("_", 1)[1] + "_" + material
-        materials[material] = key
-        if key not in images:
-            distance = np.sum((pixels[:, :, :3] - color) ** 2, axis=2)
-            distance[pixels[:, :, 3] < 200] = 200000
-            windows = np.lib.stride_tricks.sliding_window_view(distance, (6, 6))
-            y, x = np.unravel_index(windows.mean(axis=(-1, -2)).argmin(), windows.shape[:2])
-            sample = pixels[y:y + 6, x:x + 6, :3].copy()
-            sample[distance[y:y + 6, x:x + 6] > 3800] = color
-            finish = color + (sample - sample.mean(axis=(0, 1))) * 0.65
-            images[key] = Image.fromarray(np.clip(finish, 0, 255).astype(np.uint8)).convert("RGBA")
-    # Rectify each equipment label from the unobstructed top row.
-    reference = source_art[NAMES[0]][1]
-    for label, corners in (
-        ("stock_white", ((12,25), (12,36), (32,46), (32,35))),
-        ("stock_teal", ((27,17), (27,27), (46,37), (46,27))),
-    ):
-        key = PREFIX + label
-        images[key] = reference.transform((24, 14), Image.Transform.QUAD, sum(corners, ()), Image.Resampling.NEAREST)
-        images[key].putalpha(255)
-        materials[label] = key
-    if facing == "E":
-        offset, angle = (0.0625, -0.0625), -90
-    else:
-        offset, angle = (-0.164, -0.164), 0
-    rack = Mesh()
-    add_rack(rack)
-    cabinet = Mesh()
-    add_cabinet(cabinet)
-    cabinet = materialize(
-        cabinet.transformed(dx=offset[0], dy=offset[1]).transformed(angle), materials
-    )
-    key = f"estate_rack_{name}_source"
-    field = Image.new("RGBA", (128, 256), (63, 64, 60, 255))
-    field.alpha_composite(image, (values[4], values[5]))
-    images[key] = field
-    rack = materialize(rack.transformed(angle), materials)
-    mesh = project_front(rack, key, set(materials.values()) - {materials["fascia"]})
-    mesh.add(project_front(cabinet, key, {materials["teal"], materials["black"]}))
-    if facing == "E":
-        # The two basement racks stand exactly one cell apart along X.
-        fitted = Mesh()
-        for points, material, uv in mesh.faces:
-            fitted.face([(x / 1.1315, y, z) for x, y, z in points], material, uv)
-        mesh = fitted
-    if mesh.triangles() > 1500:
-        raise ValueError("Triangle budget exceeded: " + str(mesh.triangles()))
-    return (
-        mesh,
-        "Four-tier open steel gear rack joined to a two-door teal-piped equipment cabinet, with alternating white and teal labeled stock in four open shelf bays",
-    )
+    digest, coords, facing = EXPECTED[name]
+    base_values, base_image = source_art[name]
+    if tuple(values) != coords or tuple(base_values) != coords or props != PROPERTIES[name]:
+        raise ValueError("Arsenal shelf metadata changed: " + name)
+    actual = hashlib.sha256(json.dumps(list(coords[2:])).encode()
+                            + base_image.convert("RGBa").tobytes()).hexdigest()
+    if actual != digest:
+        raise ValueError("Arsenal shelf source changed: " + name)
+    frame = Image.new("RGBA", tuple(values[6:8]))
+    frame.alpha_composite(image, tuple(values[4:6]))
+    if facing == "S":
+        frame = frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT).transform(
+            frame.size, Image.Transform.AFFINE, (1, 0, 2, 0, 1, 0),
+            Image.Resampling.NEAREST)
+    materials = finishes(name, frame, images)
+    mesh = Mesh()
+    build_rack(mesh, materials)
+    build_cabinet(mesh, materials)
+    if facing == "S":
+        mesh = _reflect_diagonal(mesh, dx=-.015625, dy=.015625)
+    return mesh, "Four open steel shelf tiers carrying sixteen upright twin-fan and teal-backed equipment modules beside a vented two-door cabinet with a turquoise return conduit."
