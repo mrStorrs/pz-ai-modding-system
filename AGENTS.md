@@ -11,6 +11,7 @@ Before Project Zomboid mod or save work in this workspace, read the relevant loc
 - `.codex/skills/zomboid-bug-fixing/SKILL.md` for logs, Lua errors, broken behavior, missing assets, save-compatible fixes, and loot/spawn bugs.
 - `.codex/skills/zomboid-revive/SKILL.md` for safely reviving and fully healing a dead local B42.20 character in a backed-up save.
 - `.codex/skills/zomboid-review/SKILL.md` after any Project Zomboid mod code, packaging, live-install, mod-list, or asset-reference change.
+Whenever adding mods, run the `zomboid-review` skill before reporting completion. Include every newly added mod in the review scope, including unmodified Workshop installs and newly enabled mods already on disk.
 
 Do not recreate symlinks from `~/.codex/skills` unless the user explicitly asks. Global symlinks make these skills active outside this workspace.
 
