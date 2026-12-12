@@ -177,6 +177,7 @@ Guidelines:
 - Server/gameplay authority code belongs in `42.20/media/lua/server/`.
 - Use existing PZ Lua patterns: `Events.OnGameStart`, `Events.OnTick`, `Events.OnCreatePlayer`, and `getCore()` where appropriate.
 - When touching Java internals, first search local mods for existing patterns using `rg "getClassField|getClassFieldVal|Reflection.getField"`. Use reflection cautiously and print one clear `[modId]` warning on failure.
+- ZombieBuddy inlines `@Patch` advice bytecode into the target game class, so everything an advice method calls or reads directly must be `public`, and every enclosing class must be `public` too. Advice cannot use lambdas. Weaving succeeds either way; a violation throws `IllegalAccessError` the first time the patched game method runs. Helpers may use private members internally. Add a test that reads the compiled advice and fails on non-public mod members (see `cjsLastingSkeletons` `GameNativeTest.adviceAccess`).
 
 ## Performance Checks
 

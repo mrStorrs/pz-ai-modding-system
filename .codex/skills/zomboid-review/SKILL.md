@@ -87,6 +87,7 @@ Run only the probes relevant to the changed files and user request.
 
 - Verify Java-exposed method names and signatures from active local vanilla usage, decompiled/bytecode evidence, or known working mods before approving new calls. Public Java methods alone do not prove Lua exposure: verify the owner is exposed and prefer the wrapper API used by current vanilla Lua (for example, WorldMapSymbolsV2 instead of raw WorldMapSymbols).
 - For compile-only Java engine stubs, verify class versus interface ownership and emitted invocation opcodes against the active JAR. Matching descriptors and successful advice weaving alone do not prevent runtime `IncompatibleClassChangeError`.
+- For ZombieBuddy advice, successful weaving does not prove member access: the advice runs inlined in the game class, so any non-public mod method, field, class or lambda it reaches throws `IllegalAccessError` on first call. Inspect the compiled advice or require a test that enforces public access.
 - Flag dynamic Java userdata probes such as `object[methodName]`, `if object.someMethod then`, or dot-style method guards. Known PZ userdata may not support them reliably.
 - Prefer direct colon calls only after verifying the method owner and signature. Be cautious with `pcall` ladders; Kahlua may still log Java binding errors.
 - For ISUI integration tests, load the active game's actual Lua wrappers where practical. Do not mock a Java method onto ISUIElement merely because UIElement exposes it; verify the Lua call path as well as the native descriptor.
